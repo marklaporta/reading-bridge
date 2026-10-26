@@ -22,18 +22,27 @@ npm run typecheck
 
 ## What's in this prototype
 
-- **Levels 1 to 8 (18 lessons).** Every question has 4 choices, except "The story said it / We figured it out", which is the question itself. Close wrong answers (like happy and proud) only get their own step where the answer has to be worked out; where it is a word match, they are mixed in at random.
+- **Levels 1 to 8 (15 lessons).** Every question has 4 choices, except "The story said it / We figured it out", which is the question itself. Each lesson adds one new demand; steps that only repeated the one before were cut. Close wrong answers (like happy and proud) only get their own step where the answer has to be worked out; where it is a word match, they are mixed in at random.
 
-  | Level | Skill | Steps |
-  | --- | --- | --- |
-  | 1 | Find the stated feeling | one lesson, close choices mixed in |
-  | 2 | A word that means the same ("glad" means happy) | one lesson, close choices mixed in (never one the story word could also mean, like "scared" for "nervous") |
-  | 3 | Two characters | one sentence, two sentences |
-  | 4 | Said vs true ("Jill said Jack was happy") | what they said, said or true?, three characters |
-  | 5 | Feeling from actions ("Sam started to cry") | no close choices, 2 close choices, two characters |
-  | 6 | Key details in a fable | who and what, where/when/how, why |
-  | 7 | Said it or figured it out? | same words, different words, figure out what isn't said |
-  | 8 | The big idea | best title, the lesson |
+  | Step | New demand |
+  | --- | --- |
+  | 1a | Find the feeling the sentence states |
+  | 2a | The story uses a synonym ("glad" means happy) |
+  | 3a | Two people, each with their own feeling: check who is asked about |
+  | 4a | Said vs true: "Jill said Jack was happy" doesn't tell us how Jack felt |
+  | 4b | A third person in the story |
+  | 5a | The feeling isn't named: work it out from what someone does |
+  | 5b | Close wrong answers, where it now takes inference |
+  | 5c | Two people doing different things |
+  | 6a | Short fables: key details (who, what, where, when, how) |
+  | 6b | Why things happen |
+  | 7a | Did the story say it, or did we figure it out? |
+  | 7b | The story said it in different words |
+  | 7c | Figure out what the story doesn't say |
+  | 8a | Best title for the whole story |
+  | 8b | The lesson the fable teaches |
+
+  Fable lessons read each fable once and ask 2 or 3 questions about it. Lesson ids are stable, so a cut step leaves a gap (levels 4 and 6 are `L04b`, `L04c`, `L06a`, `L06c`); what she sees is the step's place in its level.
 
   Levels 6 to 8 use 10 Aesop fables retold from *The Aesop for Children* (1919, public domain), in [src/content/fables.ts](src/content/fables.ts).
 
@@ -42,7 +51,7 @@ npm run typecheck
 - **Feedback that teaches looking back:** a wrong answer highlights the sentence that holds the answer, and she tries again. Only first-try answers count toward accuracy.
 - **Hints that name the mistake:** each wrong choice knows why it is wrong. Picking another character's feeling says "That's how Leo felt. The question asks about Finn." Picking what someone said asks "Does the story say it is true?"
 - **Tip card:** each lesson opens with one card saying what it asks for or what changed, then "Start".
-- **Slow-down nudge:** an answer faster than the speed bar (80 ms a word of story and question, between 0.8 and 6 seconds) shows "Read the story first, then pick" right away, so she learns about the speed rule before it costs her a lesson.
+- **Slow-down nudge:** an answer faster than the speed bar (80 ms a word of story and question, between 0.8 and 6 seconds; only the question when the story is the same as the last one) shows "Read the story first, then pick" right away, so she learns about the speed rule before it costs her a lesson.
 - **A new variant on every retry:** levels 1 to 5 are built from templates and word lists ([src/content/generator.ts](src/content/generator.ts)), so a retry tests the same skill with different names and feelings. This means she can't pass by memorising answers.
 - **Review:** after level 1, about 2 of each lesson's 10 questions come from earlier passed levels. From level 5 on, where stories stop naming the feeling, review only draws on level 5 and later.
 - **Alpha's rules** ([src/engine/xp.ts](src/engine/xp.ts)):

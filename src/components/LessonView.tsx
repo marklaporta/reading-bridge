@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import type { RunOutcome } from '../App';
 import { FocusTimer } from '../engine/focus';
 import { lessonProgress, recordRun, type Progress } from '../engine/progress';
-import type { LessonRun } from '../engine/run';
+import { storyText, type LessonRun, type RunQuestion } from '../engine/run';
 import { computeXp, rapidGuessMs } from '../engine/xp';
 import type { Choice, LureType } from '../content/types';
 import { timeback } from '../timeback/mock';
-import { levelInfo } from '../content/generator';
+import { levelInfo, stepLabel } from '../content/generator';
 
 // Used when a lure has no hint of its own. All of them point her back at the story.
 const LURE_HINTS: Partial<Record<LureType, string>> = {
@@ -22,9 +22,12 @@ function hintFor(choice: Choice) {
   return choice.hint ?? (choice.lure && LURE_HINTS[choice.lure]) ?? 'Look at the highlighted sentence and try again.';
 }
 
-function wordsToRead(q: { sentences: { text: string }[]; prompt: string }) {
-  return [...q.sentences.map((x) => x.text), q.prompt].join(' ').split(/\s+/).length;
+// She only has to read the story again when it changed since the last question.
+function wordsToRead(q: RunQuestion, sameStory: boolean) {
+  return (sameStory ? q.prompt : `${storyText(q)} ${q.prompt}`).split(/\s+/).length;
 }
+
+const AUTO_NEXT_MS = 1100;
 
 interface Props {
   run: LessonRun;
@@ -54,13 +57,21 @@ export function LessonView({ run, progress, onFinish }: Props) {
   }, [run.runId]);
 
   const q = run.questions[index];
+
+  // A right first answer moves on by itself; after a miss she reads why and clicks Next.
+  useEffect(() => {
+    if (!solved || wrongPicks.length > 0) return;
+    const t = setTimeout(next, AUTO_NEXT_MS);
+    return () => clearTimeout(t);
+  }, [solved]);
   // Dev-only hook so automated browser tests can answer correctly.
   if (import.meta.env.DEV) (window as unknown as { __answer?: number }).__answer = q.answer;
   const missed = wrongPicks.length > 0;
+  const sameStory = index > 0 && storyText(run.questions[index - 1]) === storyText(q);
 
   const choose = (i: number) => {
     if (solved || wrongPicks.includes(i)) return;
-    if (!missed && Date.now() - shownAt.current < rapidGuessMs(wordsToRead(q))) {
+    if (!missed && Date.now() - shownAt.current < rapidGuessMs(wordsToRead(q, sameStory))) {
       setRapid((r) => r + 1);
       setRushed(true);
     }
@@ -107,10 +118,7 @@ export function LessonView({ run, progress, onFinish }: Props) {
     <main className="lesson">
       <header className="lesson-head">
         <div className="lesson-title">
-          <span className="step-id">
-            {run.lesson.level}
-            {run.lesson.step}
-          </span>{' '}
+          <span className="step-id">{stepLabel(run.lesson)}</span>{' '}
           {run.lesson.name}
         </div>
         <ol className="dots" aria-label={`Question ${index + 1} of ${run.questions.length}`}>
@@ -143,7 +151,7 @@ export function LessonView({ run, progress, onFinish }: Props) {
       ) : (
         <div className="split">
           <section className="passage" aria-label="Story">
-            <h2 className="pane-label">Read</h2>
+            <h2 className="pane-label">{sameStory ? 'Same story' : 'Read'}</h2>
             <p className={`passage-text${q.sentences.length > 3 ? ' long' : ''}`}>
               {q.sentences.map((s) => (
                 <span key={s.id} className={missed && q.evidence.includes(s.id) ? 'evidence' : undefined}>

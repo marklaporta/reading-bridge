@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { LESSONS } from '../content/generator';
+import { LESSONS, stepLabel } from '../content/generator';
 import type { LessonSpec } from '../content/types';
 import { isUnlocked, lessonProgress, type Progress } from '../engine/progress';
 import type { TimebackEvent } from '../timeback/adapter';
@@ -56,7 +56,7 @@ export function DevPanel({ progress, onJump, onReset }: Props) {
                   const status = lp.passed ? 'passed' : isUnlocked(progress, l.id) ? 'current' : 'locked';
                   return (
                     <option key={l.id} value={l.id}>
-                      {l.level}{l.step} · {l.name} ({status})
+                      {stepLabel(l)} · {l.name} ({status})
                     </option>
                   );
                 })}

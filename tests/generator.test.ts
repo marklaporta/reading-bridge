@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generateLesson, LESSONS } from '../src/content/generator';
+import { generateLesson, LESSONS, stepLabel } from '../src/content/generator';
 import { FEELINGS, NAMES } from '../src/content/words';
 import { FABLES } from '../src/content/fables';
 
@@ -36,11 +36,26 @@ const allQuestions = (prefix: string) =>
 const closeCounts = (prefix: string) => allQuestions(prefix).map((q) => q.choices.filter((c) => c.lure === 'close').length);
 
 describe('the ladder', () => {
-  it('has 18 lessons with ids that match their level', () => {
+  it('has 15 lessons; surviving lessons keep their ids', () => {
     expect(LESSONS.map((l) => l.id)).toEqual([
-      'L01a', 'L02a', 'L03a', 'L03b', 'L04a', 'L04b', 'L04c', 'L05a', 'L05b', 'L05c',
-      'L06a', 'L06b', 'L06c', 'L07a', 'L07b', 'L07c', 'L08a', 'L08b',
+      'L01a', 'L02a', 'L03a', 'L04b', 'L04c', 'L05a', 'L05b', 'L05c',
+      'L06a', 'L06c', 'L07a', 'L07b', 'L07c', 'L08a', 'L08b',
     ]);
+  });
+
+  it('labels steps by their place in the level', () => {
+    expect(LESSONS.map(stepLabel)).toEqual(['1a', '2a', '3a', '4a', '4b', '5a', '5b', '5c', '6a', '6b', '7a', '7b', '7c', '8a', '8b']);
+  });
+
+  it('level 3 mixes one-sentence and two-sentence stories', () => {
+    const counts = new Set(allQuestions('L03a').map((q) => q.sentences.length));
+    expect([...counts].sort()).toEqual([1, 2]);
+  });
+
+  it('lesson 6a asks where, when and how as well as who and what', () => {
+    const prompts = allQuestions('L06a').map((q) => q.prompt);
+    expect(prompts.some((p) => /^(Who|What)/.test(p))).toBe(true);
+    expect(prompts.some((p) => /^(Where|When|How)/.test(p))).toBe(true);
   });
 
   it('every question has 4 choices, except "said it or figured it out"', () => {
@@ -69,9 +84,10 @@ describe('the ladder', () => {
     expect(closeCounts('L05b').every((n) => n === 2)).toBe(true);
   });
 
-  it('level 4 includes "doesn\'t say" answers from step b', () => {
-    expect(generateLesson(lesson('L04b'), 5).some((q) => q.answerKind === 'not-in-text')).toBe(true);
-    expect(generateLesson(lesson('L04a'), 5).every((q) => q.answerKind === 'stated')).toBe(true);
+  it('level 4 starts with both "what did they say" and "the story doesn\'t say"', () => {
+    const qs = allQuestions('L04b');
+    expect(qs.some((q) => q.answerKind === 'not-in-text')).toBe(true);
+    expect(qs.some((q) => q.prompt.startsWith('What does'))).toBe(true);
   });
 
   it('level 8 has a title step and a lesson step', () => {

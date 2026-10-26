@@ -3,7 +3,7 @@
 // the same skill. Levels 6 to 8 draw on the fable pool (passages.ts).
 import { makeRng, pick, sample, shuffle, type Rng } from '../engine/rng';
 import { ACTION_CUES } from './actions';
-import { passageQuestion, poolSize } from './passages';
+import { passageLesson, passageQuestion, poolSize } from './passages';
 import { FEELINGS, FEELINGS_WITH_SYNONYMS, NAMES, type Feeling } from './words';
 import type { Choice, LessonSpec, LureType, Question, Sentence, Step } from './types';
 
@@ -270,9 +270,19 @@ interface LevelInfo {
   level: number;
   title: string;
   skill: string;
-  /** One per step, a then b then c. Most levels have three steps. */
+  /**
+   * Which steps the level has, when not simply a, b, c. Lesson ids keep the step
+   * letter they were first published with, so a cut step leaves a gap.
+   */
+  steps?: Step[];
+  /** One per step. */
   names: string[];
   tips: string[];
+  /**
+   * Expected XP per step: minutes for a strong reader to pass (80 words a minute
+   * plus 5 seconds a question), rounded. It is also the XP cap.
+   */
+  xp: number[];
 }
 
 /** Levels from here on are fables (passages.ts). */
@@ -283,59 +293,81 @@ export const LEVELS: LevelInfo[] = [
     level: 1, title: 'Find the feeling', skill: 'Literal recall',
     names: ['Find how a character feels'],
     tips: ['Read the sentence. It tells you how someone feels. Pick the exact feeling word.'],
+    xp: [2],
   },
   {
     level: 2, title: 'Words that mean the same', skill: 'Literal recall',
     names: ['Match a feeling word to one that means the same'],
     tips: ['The story uses a different word. "Glad" means happy. Pick the word that means the same.'],
+    xp: [2],
   },
   {
     level: 3, title: 'Two characters', skill: 'Who is who',
-    names: ["Tell two characters' feelings apart (one sentence)", "Tell two characters' feelings apart (two sentences)"],
-    tips: ['Two people feel different things. Check who the question asks about.', 'Now each person has their own sentence.'],
+    // One step: whether the two feelings share a sentence or not makes no real
+    // difference, so questions mix both.
+    names: ["Tell two characters' feelings apart"],
+    tips: ['Two people feel different things. Check who the question asks about.'],
+    xp: [3],
   },
   {
     level: 4, title: 'Said or true?', skill: 'Said vs true',
-    names: ['Tell what a character says from what is true (what they said)', 'Tell what a character says from what is true (said or true?)', 'Tell what a character says from what is true (three characters)'],
-    tips: ['"Jill said Jack was happy" tells us what Jill said. It does not tell us how Jack really felt.', 'Some questions ask how someone REALLY felt. If only another person said it, the story doesn\'t say.', 'Now there is a third person in the story.'],
+    // Step a ("what did Jill say?") was cut: its choices differed only by the
+    // feeling word, so it was level 1 again. Step b already asks it.
+    steps: ['b', 'c'],
+    names: ['Tell what a character says from what is true', 'Tell what a character says from what is true (three characters)'],
+    tips: ['"Jill said Jack was happy" tells us what Jill said, not how Jack really felt. If only someone said it, the story doesn\'t say.', 'Now there is a third person in the story.'],
+    xp: [3, 4],
   },
   {
     level: 5, title: 'Feelings from actions', skill: 'Inference',
     names: ['Figure out a feeling from what someone does', 'Figure out a feeling from what someone does (close choices)', 'Figure out two characters\' feelings from what they do'],
     tips: ['The story won\'t name the feeling. Look at what the person does. Crying means sad.', 'Now some choices are close. Think about what the person does.', 'Now two people do different things.'],
+    xp: [4, 4, 5],
   },
   {
     level: 6, title: 'Short fables', skill: 'Key details',
-    names: ['Find who and what in a fable', 'Find where, when and how in a fable', 'Find why things happen in a fable'],
-    tips: ['Now you will read short stories called fables. Find who and what in the story.', 'Now some questions ask where, when or how.', 'Now some questions ask why. Look for the part that tells the reason.'],
+    // Step b (where, when, how) was cut: it asked for details at the same level as
+    // step a, so step a now asks both (passages.ts).
+    steps: ['a', 'c'],
+    names: ['Find key details in a fable', 'Find why things happen in a fable'],
+    tips: ['Now you will read short stories called fables. Find who, what, where, when or how.', 'Now some questions ask why. Look for the part that tells the reason.'],
+    xp: [5, 7],
   },
   {
     level: 7, title: 'Said it or figured it out?', skill: 'Stated or inferred',
     names: ['Tell what the story said from what we figured out', 'Tell said from figured out (different words)', 'Figure out what the story doesn\'t say'],
     tips: ['If the story says it, pick "The story said it." If we had to think to know it, pick "We figured it out."', 'Now the story might say it in different words. It still counts as said.', 'Now you will figure out things the story doesn\'t say.'],
+    xp: [8, 8, 8],
   },
   {
     level: 8, title: 'The big idea', skill: 'Main idea',
     names: ['Pick the best title for a fable', 'Find the lesson in a fable'],
     tips: ['A good title fits the WHOLE story, not just one part.', 'Fables teach a lesson. What did the story teach?'],
+    xp: [11, 8],
   },
 ];
 
 export const LESSONS: LessonSpec[] = LEVELS.flatMap((l) =>
   l.names.map((name, i) => {
-    const step = STEPS[i];
+    const step = (l.steps ?? STEPS)[i];
     return {
       id: `L${String(l.level).padStart(2, '0')}${step}`,
       level: l.level,
       step,
       name,
       skill: l.skill,
-      expectedXp: l.level >= FIRST_FABLE_LEVEL ? 8 : 5,
+      expectedXp: l.xp[i],
       questionCount: l.level >= FIRST_FABLE_LEVEL ? Math.min(10, poolSize(l.level, step)) : 10,
       tip: l.tips[i],
     };
   }),
 );
+
+/** What she sees, e.g. "4a": the step's place in its level, which can differ from its id. */
+export function stepLabel(lesson: LessonSpec) {
+  const steps = LESSONS.filter((l) => l.level === lesson.level);
+  return `${lesson.level}${'abc'[steps.indexOf(lesson)]}`;
+}
 
 export function levelInfo(level: number) {
   return LEVELS.find((l) => l.level === level)!;
@@ -350,7 +382,7 @@ function makeOne(rng: Rng, lesson: LessonSpec): Omit<Question, 'id'> {
     case 2:
       return synonymFeeling(rng, Math.floor(rng() * 3));
     case 3:
-      return twoCharacters(rng, lesson.step);
+      return twoCharacters(rng, rng() < 0.5 ? 'a' : 'b');
     case 4:
       return saidVsTrue(rng, lesson.step);
     case 5:
@@ -365,6 +397,12 @@ const NAME_PATTERN = new RegExp(`\\b(${NAMES.join('|')})\\b`, 'g');
 /** Build a lesson's questions. Same seed, same questions; new seed, new variants. */
 export function generateLesson(lesson: LessonSpec, seed: number): Question[] {
   const rng = makeRng(seed);
+  if (lesson.level >= FIRST_FABLE_LEVEL) {
+    return passageLesson(rng, lesson.level, lesson.step, lesson.questionCount).map((q, i) => ({
+      ...q,
+      id: `${lesson.id}-${seed}-${i + 1}`,
+    }));
+  }
   const out: Question[] = [];
   const seen = new Set<string>();
   let guard = 0;

@@ -30,6 +30,23 @@ function reviewable(lesson: LessonSpec, earlier: LessonSpec) {
   return lesson.level < INFERENCE_LEVEL || earlier.level >= INFERENCE_LEVEL;
 }
 
+/** Split into runs of consecutive questions that share a story. */
+function byStory(questions: RunQuestion[]): RunQuestion[][] {
+  const groups: RunQuestion[][] = [];
+  let last = '';
+  for (const q of questions) {
+    const story = storyText(q);
+    if (story === last) groups[groups.length - 1].push(q);
+    else groups.push([q]);
+    last = story;
+  }
+  return groups;
+}
+
+export function storyText(q: Question) {
+  return q.sentences.map((x) => x.text).join(' ');
+}
+
 export function startRun(lesson: LessonSpec, progress: Progress, seed = newSeed()): LessonRun {
   const fresh = generateLesson(lesson, seed);
   const earlier = LESSONS.filter((l) => reviewable(lesson, l) && lessonProgress(progress, l.id).passed);
@@ -43,7 +60,10 @@ export function startRun(lesson: LessonSpec, progress: Progress, seed = newSeed(
       const q = generateLesson(from, seed + 100 + i)[0];
       review.push({ ...q, id: `${q.id}-review`, reviewOf: from.id });
     }
-    questions = shuffle(rng, [...fresh.slice(0, lesson.questionCount - reviewCount), ...review]);
+    // Review replaces fresh questions, so the lesson keeps its length. Questions on
+    // the same story stay together; review slots in between stories.
+    const groups = byStory(fresh.slice(0, lesson.questionCount - reviewCount));
+    questions = shuffle(rng, [...groups, ...review.map((q) => [q])]).flat();
   }
   return {
     runId: crypto.randomUUID(),
