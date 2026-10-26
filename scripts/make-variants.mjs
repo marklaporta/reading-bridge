@@ -19,6 +19,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { FABLES } from '../src/content/fables.ts';
 import { FACTS, factQuestions } from '../src/content/nonfiction.ts';
+import { LONG_TEXTS } from '../src/content/longtexts.ts';
 
 /** Compare answers ignoring curly vs straight quotes, which a model may retype. */
 const same = (t) => (t ?? '').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').trim();
@@ -213,6 +214,69 @@ function factReviewProblems(v, review) {
   return p;
 }
 
+// ---------- longer passages ----------
+function longProblems(orig, v) {
+  const p = [];
+  const shape = (t) => (t.paragraphs ?? []).map((x) => x.length).join(',');
+  if (shape(v) !== shape(orig)) p.push(`paragraph or sentence count changed (${shape(v)} vs ${shape(orig)})`);
+  if (!Array.isArray(v.questions) || v.questions.length !== orig.questions.length) return [...p, 'question count changed'];
+  v.questions.forEach((q, i) => {
+    const o = orig.questions[i];
+    if (q.step !== o.step || q.kind !== o.kind) p.push(`question ${i + 1}: step or kind changed`);
+    if (JSON.stringify(q.evidence) !== JSON.stringify(o.evidence)) p.push(`question ${i + 1}: evidence changed`);
+    if (q.lures?.length !== o.lures.length) p.push(`question ${i + 1}: lure count changed`);
+    if (/paragraph \d/.test(o.prompt) !== /paragraph \d/.test(q.prompt ?? '')) p.push(`question ${i + 1}: paragraph question changed`);
+  });
+  if (orig.kind === 'fact' && (!v.picture || !v.caption)) p.push('picture or caption missing');
+  return p;
+}
+
+const longWritePrompt = (t, n) => `You write reading practice for a 7 to 9 year old who is moving from grade 2 to grade 3.
+
+Below is a ${t.kind === 'fact' ? 'nonfiction article' : 'story'} of ${t.paragraphs.length} paragraphs, as JSON. Write variant number ${n}: a NEW ${t.kind === 'fact' ? 'article about a DIFFERENT real North American bird or animal. Every fact must be true and suitable for a children\'s science text' : 'story with different characters, places and details but the same shape and the same kind of lesson. Nothing scary or unkind'}. Keep exactly the same number of paragraphs and the same number of sentences in each paragraph, with each sentence doing the same job, so the same sentences hold the answer to each question. Questions that name a paragraph ("paragraph 2") must still name that paragraph. Short sentences (under 17 words), common words, grade 2 to 3.${t.kind === 'fact' ? ' Keep any **bold** word marked the same way, and keep the last sentence as the author\'s opinion.' : ''}
+
+Rewrite the title,${t.kind === 'fact' ? ' picture (one emoji), caption,' : ''} every question, answer, lure and explanation to fit. Keep the same questions in the same order, with the same "step", "kind", "evidence" (written as "p2.3": paragraph 2, sentence 3) and lure types. A lure must be clearly wrong from the text, and the answer must be the only defensible choice.
+
+Reply with only the JSON object, with fields: id (a new kebab-case id), kind, title, source (keep as is),${t.kind === 'fact' ? ' picture, caption,' : ''} paragraphs, questions.
+
+${JSON.stringify(t, null, 2)}`;
+
+const longReviewPrompt = (v) => {
+  const blind = v.questions.map((q, i) => ({ n: i + 1, prompt: q.prompt, choices: [q.answer, ...q.lures.map((l) => l[0])].sort() }));
+  return `You review reading passages for a 7 to 9 year old (grades 2 to 3). Be strict${v.kind === 'fact' ? ' about facts and' : ''} about whether each question has exactly one defensible answer.
+
+Some questions are deliberately easy. Only list a problem if it would confuse or mislead a child, if a question has more than one defensible answer${v.kind === 'fact' ? ', or if a fact is wrong' : ''}.
+
+${v.kind === 'fact' ? `HEADING: ${v.title}\nPICTURE CAPTION: ${v.caption}` : `TITLE: ${v.title}`}
+
+${v.paragraphs.map((p, i) => `(Paragraph ${i + 1}) ${p.map((x) => x.replace(/\*\*/g, '')).join(' ')}`).join('\n\n')}
+
+QUESTIONS (answer each yourself from the text alone):
+${JSON.stringify(blind, null, 2)}
+
+Reply with only JSON:
+{
+  "answers": [ { "n": 1, "choice": "<exact text of the choice you pick>" }, ... ],
+  "gradeFit": true or false,
+  "appropriate": true or false,${v.kind === 'fact' ? '\n  "factual": true or false,' : ''}
+  "natural": true or false,
+  "problems": [ "short note", ... ]
+}`;
+};
+
+function longReviewProblems(v, review) {
+  const p = [...(review.problems ?? [])];
+  if (!review.gradeFit) p.push('reviewer: not grade 2 to 3');
+  if (!review.appropriate) p.push('reviewer: not appropriate');
+  if (v.kind === 'fact' && !review.factual) p.push('reviewer: a fact is wrong');
+  if (review.natural === false) p.push('reviewer: does not read naturally');
+  v.questions.forEach((q, i) => {
+    const got = review.answers?.find((a) => a.n === i + 1)?.choice;
+    if (same(got) !== same(q.answer)) p.push(`blind answer disagreed on question ${i + 1}: picked "${got}", key "${q.answer}"`);
+  });
+  return p;
+}
+
 // ---------- run ----------
 // Stop early, before 40 identical failures, if claude -p can't run at all.
 try {
@@ -226,27 +290,35 @@ const kept = [];
 const log = [];
 const tried = new Set((existsSync(REVIEW_OUT) ? JSON.parse(readFileSync(REVIEW_OUT, 'utf8')) : []).map((e) => e.from));
 const texts = [
-  ...FABLES.map((t) => ({ t, fact: false })),
-  ...FACTS.map((t) => ({ t, fact: true })),
+  ...FABLES.map((t) => ({ t, type: 'fable' })),
+  ...FACTS.map((t) => ({ t, type: 'fact' })),
+  ...LONG_TEXTS.map((t) => ({ t, type: 'long' })),
 ].filter(({ t }) => !tried.has(t.id));
-for (const { t: orig, fact } of texts) {
+const KINDS = {
+  fable: { write: writePrompt, check: structureProblems, review: reviewPrompt, verdict: reviewProblems },
+  fact: { write: factWritePrompt, check: factProblems, review: factReviewPrompt, verdict: factReviewProblems },
+  long: { write: longWritePrompt, check: longProblems, review: longReviewPrompt, verdict: longReviewProblems },
+};
+for (const { t: orig, type } of texts) {
+  const k = KINDS[type];
   for (let n = 1; n <= PER; n++) {
     const entry = { from: orig.id, n, passed: false, problems: [] };
     try {
-      const v = claude(WRITER, fact ? factWritePrompt(orig, n) : writePrompt(orig, n));
+      const v = claude(WRITER, k.write(orig, n));
       entry.id = v.id;
-      entry.problems.push(...(fact ? factProblems(orig, v) : structureProblems(orig, v)));
-      const { r, p } = readabilityProblems({ ...v, sentences: (v.sentences ?? []).map((x) => x.replace(/\*\*/g, '')) });
+      entry.problems.push(...k.check(orig, v));
+      const sentences = (v.sentences ?? v.paragraphs?.flat() ?? []).map((x) => x.replace(/\*\*/g, ''));
+      const { r, p } = readabilityProblems({ ...v, sentences });
       entry.readability = r;
       entry.problems.push(...p);
       if (entry.problems.length === 0) {
-        const review = claude(REVIEWER, fact ? factReviewPrompt(v) : reviewPrompt(v));
+        const review = claude(REVIEWER, k.review(v));
         entry.review = review;
-        entry.problems.push(...(fact ? factReviewProblems(v, review) : reviewProblems(v, review)));
+        entry.problems.push(...k.verdict(v, review));
       }
       if (entry.problems.length === 0) {
         entry.passed = true;
-        const title = fact ? orig.heading : orig.title;
+        const title = type === 'fact' ? orig.heading : orig.title;
         kept.push({ ...v, from: orig.id, source: `${orig.source}; variant of "${title}" written by Claude` });
       }
     } catch (e) {

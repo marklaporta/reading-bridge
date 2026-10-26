@@ -1,17 +1,20 @@
-// Passage lessons: fables (fables.ts), fact passages (nonfiction.ts) and pairs of
-// texts to compare (pairs.ts). A lesson reads a few texts and asks two or more
+// Passage lessons: fables (fables.ts), fact passages (nonfiction.ts), longer
+// passages (longtexts.ts) and pairs of texts to compare (pairs.ts). A lesson reads a few texts and asks two or more
 // questions about each, so she reads each one once. Lessons whose texts have only
 // one question of their own add one from the step before, so the new demand never
 // makes up the whole lesson.
 import { pick, shuffle, type Rng } from '../engine/rng';
 import { FABLES, FIGURED, SAID, type Fable, type PassageQuestion, type PassageStep } from './fables';
+import { LONG_TEXTS, type LongText } from './longtexts';
 import { FACTS, factQuestions, type FactPassage } from './nonfiction';
 import { PAIRS, type Pair, type PairQuestion } from './pairs';
 import type { Choice, Question, Sentence } from './types';
 import variants from './variants.json';
 
+type TextKind = 'fable' | 'fact' | 'long';
+
 type Draw =
-  | { texts: 'fable' | 'fact'; own: PassageStep[]; before?: PassageStep[] }
+  | { texts: TextKind; own: PassageStep[]; before?: PassageStep[] }
   | { texts: 'pair' };
 
 // Which tagged questions each passage lesson asks (by lesson id), and which
@@ -35,18 +38,22 @@ const DRAWS: Record<string, Draw> = {
   L12a: { texts: 'fable', own: ['Pr'] },
   N03a: { texts: 'fact', own: ['Nf'] },
   L13a: { texts: 'pair' },
+  L14a: { texts: 'long', own: ['La'] },
+  L14b: { texts: 'long', own: ['Lb'] },
+  L14c: { texts: 'long', own: ['Lc'] },
 };
 
 /** Questions asked about each text before moving on to the next one. */
 const PER_TEXT = 2;
 
-/** A fable or a fact passage, with all of its questions. */
+/** A fable, a fact passage or a longer passage, with all of its questions. */
 interface Text {
   id: string;
-  kind: 'fable' | 'fact';
+  kind: TextKind;
   sentences: string[];
   questions: PassageQuestion[];
   fact?: FactPassage;
+  long?: LongText;
 }
 
 const fableText = (f: Fable): Text => ({ id: f.id, kind: 'fable', sentences: f.sentences, questions: f.questions });
@@ -58,26 +65,43 @@ const factText = (f: FactPassage): Text => ({
   fact: f,
 });
 
+// A longer passage's evidence names paragraph and sentence ('p2.3'); here it
+// becomes a sentence index, like the other texts.
+const longText = (t: LongText): Text => {
+  const starts = t.paragraphs.map((_, i) => t.paragraphs.slice(0, i).flat().length);
+  const index = (e: string) => {
+    const [p, n] = e.slice(1).split('.').map(Number);
+    return starts[p - 1] + n - 1;
+  };
+  return {
+    id: t.id,
+    kind: 'long',
+    sentences: t.paragraphs.flat(),
+    questions: t.questions.map((q) => ({ ...q, evidence: q.evidence.map(index) })),
+    long: t,
+  };
+};
+
 // Variants made by scripts/make-variants.mjs, already structure-, readability- and
 // review-checked. Each text has a few versions (the original first, then its
 // variants), and retries rotate through them in order, so she never gets the
 // version she just saw when there is another one.
-type Variant = (Fable | FactPassage) & { from?: string; source: string };
+type Variant = (Fable | FactPassage | LongText) & { from?: string; source: string };
 const VARIANTS = variants as Variant[];
 
 function originalOf(v: Variant) {
   return v.from ?? FABLES.find((f) => v.source.includes(`variant of "${f.title}"`))?.id;
 }
 
-const ORIGINALS: Text[] = [...FABLES.map(fableText), ...FACTS.map(factText)];
+const ORIGINALS: Text[] = [...FABLES.map(fableText), ...FACTS.map(factText), ...LONG_TEXTS.map(longText)];
+const textOf = (kind: TextKind, v: Variant) =>
+  kind === 'fact' ? factText(v as FactPassage) : kind === 'long' ? longText(v as LongText) : fableText(v as Fable);
 const VERSIONS = new Map<string, Text[]>(
   ORIGINALS.map((t) => [
     t.id,
     [
       t,
-      ...VARIANTS.filter((v) => originalOf(v) === t.id).map((v) =>
-        t.kind === 'fact' ? factText(v as FactPassage) : fableText(v as Fable),
-      ),
+      ...VARIANTS.filter((v) => originalOf(v) === t.id).map((v) => textOf(t.kind, v)),
     ],
   ]),
 );
@@ -99,7 +123,7 @@ function versionFor(id: string, attempt: number, steps: PassageStep[]) {
 
 const pool: Text[] = [...VERSIONS.values()].flat();
 
-function questionsFor(texts: 'fable' | 'fact', steps: PassageStep[]) {
+function questionsFor(texts: TextKind, steps: PassageStep[]) {
   return pool
     .filter((t) => t.kind === texts)
     .flatMap((t) => t.questions.filter((q) => steps.includes(q.step)).map((q) => ({ text: t, q })));
@@ -164,6 +188,7 @@ function toQuestion(rng: Rng, text: Text, q: PassageQuestion): Omit<Question, 'i
   const body = text.sentences.slice(0, q.upTo ?? text.sentences.length).map((t, i) => ({ id: `s${i + 1}`, text: t }));
   const evidence = q.evidence.map((e) => (e === 'heading' ? 'h' : e === 'caption' ? 'c' : `s${e + 1}`));
   const base = { prompt: q.prompt, ...choicesFor(rng, q), evidence, answerKind: q.kind, explanation: q.explain };
+  if (text.long) return { ...base, ...longPassage(text.long) };
   if (!text.fact) return { ...base, sentences: body };
   const heading: Sentence = { id: 'h', text: text.fact.heading, role: 'heading' };
   const caption: Sentence = { id: 'c', text: text.fact.caption, role: 'caption' };
@@ -190,5 +215,31 @@ function pairQuestion(rng: Rng, pair: Pair, q: PairQuestion): Omit<Question, 'id
     evidence: q.evidence.map((e) => idOf('ab'.indexOf(e[0]), Number(e.slice(1)))),
     answerKind: q.kind,
     explanation: q.explain,
+  };
+}
+
+/** A longer passage: a title (and a picture for facts), then numbered paragraphs. */
+function longPassage(t: LongText): Pick<Question, 'sentences' | 'sections'> {
+  let n = 0;
+  const paragraphs = t.paragraphs.map((p) => p.map((text) => ({ id: `s${++n}`, text })));
+  const extras: Sentence[] =
+    t.kind === 'fact'
+      ? [
+          { id: 'h', text: t.title, role: 'heading' },
+          { id: 'c', text: t.caption ?? '', role: 'caption' },
+        ]
+      : [];
+  const sentences = [...extras, ...paragraphs.flat()];
+  return {
+    sentences,
+    sections: [
+      {
+        title: t.kind === 'story' ? t.title : undefined,
+        picture: t.picture,
+        sentenceIds: sentences.map((x) => x.id),
+        paragraphs: paragraphs.map((p) => p.map((x) => x.id)),
+        numbered: t.questions.some((q) => /paragraph/i.test(q.prompt)),
+      },
+    ],
   };
 }

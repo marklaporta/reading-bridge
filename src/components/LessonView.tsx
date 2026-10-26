@@ -11,7 +11,7 @@ import { levelInfo, stepLabel } from '../content/generator';
 // Used when a lure has no hint of its own. All of them point her back at the story.
 const LURE_HINTS: Partial<Record<LureType, string>> = {
   close: 'Close! That feeling is a lot like the right one. Look at the highlighted sentence.',
-  'word-match': "That word is in the story, but it doesn't answer the question.",
+  'word-match': "That is in the passage, but it doesn't answer the question.",
   plausible: "Look again. The highlighted part doesn't say that.",
   'too-narrow': "That's only one part. Pick the one that fits the whole story.",
   'thinks-inferred': 'Look again: those words are in the story.',
@@ -56,13 +56,19 @@ function Passage({ q, highlight }: { q: RunQuestion; highlight: string[] }) {
                 {caption && <figcaption className={mark(caption.id)}>{caption.text}</figcaption>}
               </figure>
             )}
-            <p className={`passage-text${body > 3 || sections.length > 1 ? ' long' : ''}`}>
-              {parts.filter((x) => !x.role).map((x) => (
-                <span key={x.id} className={mark(x.id)}>
-                  <Rich text={x.text} />{' '}
-                </span>
-              ))}
-            </p>
+            {(section.paragraphs ?? [parts.filter((x) => !x.role).map((x) => x.id)]).map((ids, p) => (
+              <p
+                key={p}
+                className={`passage-text${body > 3 || sections.length > 1 ? ' long' : ''}${section.paragraphs ? ' paragraph' : ''}`}
+              >
+                {section.numbered && <span className="paragraph-number">{p + 1}</span>}
+                {ids.map((id) => q.sentences.find((x) => x.id === id)!).map((x) => (
+                  <span key={x.id} className={mark(x.id)}>
+                    <Rich text={x.text} />{' '}
+                  </span>
+                ))}
+              </p>
+            ))}
           </div>
         );
       })}
@@ -98,6 +104,17 @@ export function LessonView({ run, progress, onFinish }: Props) {
   }, [run.runId]);
 
   const q = run.questions[index];
+
+  // A new story starts at the top of the passage pane.
+  const story = storyText(q);
+  useEffect(() => {
+    document.querySelector('.passage')?.scrollTo({ top: 0 });
+  }, [story]);
+
+  // After a miss, bring the highlighted sentence into view in a long passage.
+  useEffect(() => {
+    if (wrongPicks.length === 1) document.querySelector('.passage .evidence')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }, [wrongPicks.length]);
 
   // A right first answer moves on by itself; after a miss she reads why and clicks Next.
   useEffect(() => {
@@ -192,7 +209,7 @@ export function LessonView({ run, progress, onFinish }: Props) {
       ) : (
         <div className="split">
           <section className="passage" aria-label="Story">
-            <h2 className="pane-label">{sameStory ? 'Same story' : 'Read'}</h2>
+            <h2 className="pane-label">{sameStory ? 'Same passage' : 'Read'}</h2>
             <Passage q={q} highlight={missed ? q.evidence : []} />
           </section>
 

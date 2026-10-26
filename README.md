@@ -22,7 +22,7 @@ npm run typecheck
 
 ## What's in this prototype
 
-- **16 levels, 27 lessons.** Every question has 4 choices, except "The story said it / We figured it out", which is the question itself. Each lesson adds one new demand. Close wrong answers (like happy and proud) only get their own step where the answer has to be worked out; where it is a word match, they are mixed in at random. Nonfiction (N) is interleaved with the stories where the difficulty matches.
+- **17 levels, 30 lessons.** Every question has 4 choices, except "The story said it / We figured it out", which is the question itself. Each lesson adds one new demand. Close wrong answers (like happy and proud) only get their own step where the answer has to be worked out; where it is a word match, they are mixed in at random. Nonfiction (N) is interleaved with the stories where the difficulty matches.
 
   | Step | Id | New demand | Grade 3 standard |
   | --- | --- | --- | --- |
@@ -53,6 +53,9 @@ npm run typecheck
   | 14b | L12b | Who is telling the story: a person in it ("I") or not | RL.3.6 |
   | 15a | N03a | Nonfiction: facts vs what the author thinks | RI.3.6, RI.3.8 |
   | 16a | L13a | Compare two fables, or two fact passages, side by side | RL.3.9, RI.3.9 |
+  | 17a | L14a | Longer reading: a 2-paragraph story and article (about 130 words each) | RL.3.10, RI.3.10 |
+  | 17b | L14b | 3 paragraphs (about 195 words): what a paragraph is about, and answers that join two paragraphs | RL.3.10, RI.3.8, RI.3.10 |
+  | 17c | L14c | A full grade 3 length story and article: 5 paragraphs (about 280 words) | RL.3.10, RI.3.10 |
 
   Passage lessons read each text once and ask 2 or 3 questions about it (the best-title and prediction lessons ask one per text). Lesson ids are stable, so a cut step leaves a gap and nonfiction has its own `N` ids; what she sees is the step's place in the ladder. The standard for each lesson is in `LEVELS` in [src/content/generator.ts](src/content/generator.ts).
 
@@ -61,9 +64,10 @@ npm run typecheck
   - 10 fact passages about North American animals, with facts from Thornton W. Burgess, *The Burgess Animal Book for Children* (1920, public domain, Project Gutenberg #2441), in grade 2 to 3 wording. Each has a heading, a picture (an emoji stands in for a photo) with a caption, a bold word and one opinion sentence: [src/content/nonfiction.ts](src/content/nonfiction.ts).
   - 8 pairs to compare (4 fables that teach the same lesson, 4 animal pairs): [src/content/pairs.ts](src/content/pairs.ts).
   - Idioms and point-of-view scenes, built from templates like levels 1 to 5: [src/content/phrases.ts](src/content/phrases.ts).
+  - Longer reading: 3 stories retold from James Baldwin, *Fifty Famous Stories Retold* (1896, public domain, Project Gutenberg #18442), and 3 bird articles with facts from Thornton W. Burgess, *The Burgess Bird Book for Children* (1919, public domain, Project Gutenberg #3074): [src/content/longtexts.ts](src/content/longtexts.ts). The passage pane scrolls, shows paragraph numbers when questions name a paragraph, and scrolls to the highlighted sentence after a miss.
 
 - **Not covered yet** (grade 3 standards this doesn't reach):
-  - Longer texts (RL.3.10, RI.3.10). Passages here are 5 to 8 short sentences; grade 3 texts run to several paragraphs, so reading stamina is the biggest gap.
+  - Reading stamina beyond one grade 3 passage (RL.3.10, RI.3.10): the longest lesson reads two 5-paragraph passages (about 280 words each). Longer chapter books aren't here.
   - Chapters, scenes and stanzas (RL.3.5), and poems: there are no long stories or poems yet.
   - Pictures and maps that add meaning (RL.3.7, RI.3.7): the emoji pictures only stand in for photos.
   - Search tools, sidebars and links (RI.3.5): only headings, captions and bold words.
@@ -119,7 +123,7 @@ npm run review      # blind review of the hand-written content
 
 ## Not built yet
 
-- Longer, multi-paragraph texts (see "Not covered yet" above).
+- More long passages, so retries of the longer-reading lessons rotate through more than a story and an article per length.
 - Adaptive difficulty instead of fixed lessons: each question already carries its skill and dials, so a picker could choose by what she can do now.
 
 The full design is in the project design doc.

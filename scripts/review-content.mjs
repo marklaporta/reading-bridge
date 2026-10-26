@@ -8,7 +8,7 @@
 //   npm run review
 //
 // Covers the story-parts, character and prediction questions on the fables, the fact
-// passages, the compare pairs, the idioms and the point-of-view scenes. Results go to
+// passages, the longer passages, the compare pairs, the idioms and the point-of-view scenes. Results go to
 // src/content/content-review.json. Runs claude -p on your own Claude subscription.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -16,6 +16,7 @@ import { FABLES } from '../src/content/fables.ts';
 import { FACTS, factQuestions } from '../src/content/nonfiction.ts';
 import { PAIRS } from '../src/content/pairs.ts';
 import { IDIOMS, SCENES } from '../src/content/phrases.ts';
+import { LONG_TEXTS } from '../src/content/longtexts.ts';
 
 /** Compare answers ignoring curly vs straight quotes, which a model may retype. */
 const same = (t) => (t ?? '').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').trim();
@@ -102,6 +103,18 @@ for (const p of PAIRS) {
     id: `pair:${p.id}`,
     text: `TEXT 1: ${a.title ?? a.heading}\n${a.sentences.map(plain).join(' ')}\n\nTEXT 2: ${b.title ?? b.heading}\n${b.sentences.map(plain).join(' ')}`,
     questions: p.questions,
+  });
+}
+for (const t of LONG_TEXTS) {
+  units.push({
+    id: `long:${t.id}`,
+    fact: t.kind === 'fact',
+    text: [
+      t.kind === 'fact' ? `HEADING: ${t.title}\nPICTURE CAPTION: ${t.caption}` : `TITLE: ${t.title}`,
+      ...t.paragraphs.map((p, i) => `(Paragraph ${i + 1}) ${p.map(plain).join(' ')}`),
+    ].join('\n\n'),
+    sentences: t.paragraphs.flat(),
+    questions: t.questions,
   });
 }
 units.push({

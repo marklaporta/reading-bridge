@@ -6,6 +6,7 @@ import { versionsOf } from '../src/content/passages';
 import { FACTS } from '../src/content/nonfiction';
 import { PAIRS } from '../src/content/pairs';
 import { IDIOMS } from '../src/content/phrases';
+import { LONG_TEXTS, wordCount } from '../src/content/longtexts';
 
 const SEEDS = Array.from({ length: 40 }, (_, i) => i * 7919 + 1);
 
@@ -40,18 +41,18 @@ const allQuestions = (prefix: string) =>
 const closeCounts = (prefix: string) => allQuestions(prefix).map((q) => q.choices.filter((c) => c.lure === 'close').length);
 
 describe('the ladder', () => {
-  it('has 27 lessons; surviving lessons keep their ids', () => {
+  it('has 30 lessons; surviving lessons keep their ids', () => {
     expect(LESSONS.map((l) => l.id)).toEqual([
       'L01a', 'L02a', 'L03a', 'L04b', 'L04c', 'L05a', 'L05b', 'L05c',
       'N01a', 'N01b', 'L06a', 'L06c', 'L07a', 'L07b', 'L07c', 'N02a', 'N02b', 'L08a', 'L08b',
-      'L09a', 'L10a', 'L11a', 'L11b', 'L12a', 'L12b', 'N03a', 'L13a',
+      'L09a', 'L10a', 'L11a', 'L11b', 'L12a', 'L12b', 'N03a', 'L13a', 'L14a', 'L14b', 'L14c',
     ]);
   });
 
   it('labels steps by their place in the ladder', () => {
     expect(LESSONS.map(stepLabel)).toEqual([
       '1a', '2a', '3a', '4a', '4b', '5a', '5b', '5c', '6a', '6b', '7a', '7b', '8a', '8b', '8c', '9a', '9b',
-      '10a', '10b', '11a', '12a', '13a', '13b', '14a', '14b', '15a', '16a',
+      '10a', '10b', '11a', '12a', '13a', '13b', '14a', '14b', '15a', '16a', '17a', '17b', '17c',
     ]);
   });
 
@@ -255,6 +256,55 @@ describe('words, prediction and point of view', () => {
       const answer = q.choices[q.answer].text;
       if (answer === 'Someone who is not in the story') expect(iStory).toBe(false);
       else expect(iStory).toBe(true);
+    }
+  });
+});
+
+describe('longer reading', () => {
+  const byStep = (step: string) => LONG_TEXTS.filter((t) => t.questions.every((q) => q.step === step));
+  const bands: Record<string, { paragraphs: number[]; words: [number, number] }> = {
+    La: { paragraphs: [2], words: [110, 160] },
+    Lb: { paragraphs: [3], words: [170, 230] },
+    Lc: { paragraphs: [4, 5], words: [250, 330] },
+  };
+
+  it('grows from 2 to 3 to 5 paragraphs, with a story and a fact passage at each length', () => {
+    for (const [step, band] of Object.entries(bands)) {
+      const texts = byStep(step);
+      expect(texts.map((t) => t.kind).sort(), step).toEqual(['fact', 'story']);
+      for (const t of texts) {
+        expect(band.paragraphs, t.id).toContain(t.paragraphs.length);
+        expect(wordCount(t), t.id).toBeGreaterThanOrEqual(band.words[0]);
+        expect(wordCount(t), t.id).toBeLessThanOrEqual(band.words[1]);
+      }
+    }
+  });
+
+  it('keeps sentences short and points evidence at real sentences', () => {
+    for (const t of LONG_TEXTS) {
+      for (const sentence of t.paragraphs.flat()) expect(sentence.replace(/\*\*/g, '').split(/\s+/).length, sentence).toBeLessThanOrEqual(18);
+      for (const q of t.questions) for (const e of q.evidence) {
+        const [p, n] = e.slice(1).split('.').map(Number);
+        expect(t.paragraphs[p - 1]?.[n - 1], `${t.id}: ${q.prompt} ${e}`).toBeDefined();
+      }
+    }
+  });
+
+  it('asks about a paragraph and about two paragraphs together once there are three or more', () => {
+    for (const t of LONG_TEXTS.filter((x) => x.paragraphs.length >= 3)) {
+      expect(t.questions.some((q) => /paragraph \d/.test(q.prompt)), t.id).toBe(true);
+      const spans = t.questions.map((q) => new Set(q.evidence.map((e) => e.split('.')[0])).size);
+      expect(spans.some((n) => n >= 2), t.id).toBe(true);
+    }
+  });
+
+  it('reads one story and one fact passage per lesson, with numbered paragraphs from step b', () => {
+    for (const id of ['L14a', 'L14b', 'L14c']) {
+      const qs = generateLesson(lesson(id), 4);
+      const stories = new Set(qs.map((q) => q.sentences.map((x) => x.text).join(' ')));
+      expect(stories.size, id).toBe(2);
+      expect(qs.every((q) => q.sections?.[0].paragraphs), id).toBe(true);
+      expect(qs.every((q) => q.sections![0].numbered === (id !== 'L14a')), id).toBe(true);
     }
   });
 });

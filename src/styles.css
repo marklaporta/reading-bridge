@@ -71,6 +71,14 @@ h1, h2, p { margin: 0; }
 .passage-text.long { font-size: 1.55rem; }
 .passage-text .evidence, .passage .evidence { background: var(--evidence); border-radius: 6px; box-shadow: 0 0 0 4px var(--evidence); }
 .passage-body { display: grid; gap: 24px; }
+/* Long passages scroll inside their pane, so the question stays in view. */
+.passage { max-height: calc(100vh - 62px); overflow-y: auto; position: sticky; top: 0; }
+.passage-text.paragraph { position: relative; margin-bottom: 18px; }
+.paragraph-number {
+  position: absolute; left: -34px; top: 0.35em; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.8rem; font-weight: 700;
+  background: var(--accent-soft); color: var(--accent);
+}
 .passage-body.two { gap: 28px; }
 .passage-body.two .passage-section + .passage-section { border-top: 1px solid var(--line); padding-top: 24px; }
 .passage-body.two .passage-text { font-size: 1.35rem; }
@@ -144,6 +152,8 @@ h1, h2, p { margin: 0; }
 
 @media (max-width: 760px) {
   .split { grid-template-columns: 1fr; }
+  .passage { max-height: none; position: static; }
+  .paragraph-number { position: static; display: inline-grid; margin-right: 8px; }
   .passage { border-right: none; border-bottom: 1px solid var(--line); }
   .passage, .question { padding: 24px 16px; }
   .passage-text { font-size: 1.6rem; }

@@ -11,9 +11,11 @@ import type { AnswerKind, LureType } from './types';
 
 export type PassageStep =
   | '6a' | '6b' | '6c' | '7a' | '7b' | '7c' | '8a' | '8b'
-  // story parts, character, predict (fables); Na to Nf: nonfiction (nonfiction.ts)
+  // story parts, character, predict (fables); Na to Nf: nonfiction (nonfiction.ts);
   | 'Sp' | 'Ch' | 'Pr'
-  | 'Na' | 'Nb' | 'Nc' | 'Nd' | 'Ne' | 'Nf';
+  | 'Na' | 'Nb' | 'Nc' | 'Nd' | 'Ne' | 'Nf'
+  // longer reading, by length (longtexts.ts)
+  | 'La' | 'Lb' | 'Lc';
 
 export interface PassageQuestion {
   step: PassageStep;

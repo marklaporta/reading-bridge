@@ -29,6 +29,10 @@ export interface Section {
   /** Stands in for a photo (nonfiction). */
   picture?: string;
   sentenceIds: string[];
+  /** Longer passages: sentence ids grouped by paragraph. */
+  paragraphs?: string[][];
+  /** Show paragraph numbers, for questions that refer to them. */
+  numbered?: boolean;
 }
 
 export interface Choice {

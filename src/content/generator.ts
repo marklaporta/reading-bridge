@@ -496,6 +496,19 @@ export const LEVELS: LevelInfo[] = [
     standards: ['RL.3.9, RI.3.9'],
     xp: [10],
   },
+  {
+    key: 'L14', title: 'Longer reading', skill: 'Reading stamina', kind: 'passage',
+    // The new demand is length and joining paragraphs, not new skills: each step is a
+    // story and a fact passage of 2, then 3, then 5 paragraphs (longtexts.ts).
+    names: ['Read a two-paragraph story and article', 'Connect ideas across three paragraphs', 'Read a full-length story and article'],
+    tips: [
+      'Now the passages are longer: two paragraphs. Take your time. You can look back at the passage for every question.',
+      'Now there are three paragraphs. Some answers are in two paragraphs, so look in both. The numbers show which paragraph is which.',
+      'Now the passages are as long as a grade 3 passage. Read it all once, then look back to find each answer.',
+    ],
+    standards: ['RL.3.10, RI.3.10', 'RL.3.10, RI.3.8, RI.3.10', 'RL.3.10, RI.3.10'],
+    xp: [9, 11, 13],
+  },
 ];
 
 export const LESSONS: LessonSpec[] = LEVELS.flatMap((l, n) =>
