@@ -28,6 +28,8 @@ export interface LongText {
   kind: 'story' | 'fact';
   title: string;
   source: string;
+  /** The public-domain book it comes from (listed in SOURCES.md). */
+  sourceUrl: string;
   /** Fact passages only. */
   picture?: string;
   caption?: string;
@@ -38,6 +40,8 @@ export interface LongText {
 
 const BALDWIN = 'Retold from James Baldwin, Fifty Famous Stories Retold (1896), public domain';
 const BIRDS = 'Facts from The Burgess Bird Book for Children (1919), public domain';
+const BALDWIN_URL = 'https://www.gutenberg.org/ebooks/18442';
+const BIRDS_URL = 'https://www.gutenberg.org/ebooks/3074';
 const P = 'plausible' as const;
 const O = 'opposite' as const;
 const W = 'word-match' as const;
@@ -53,6 +57,7 @@ export const LONG_TEXTS: LongText[] = [
     kind: 'story',
     title: 'King Alfred and the Cakes',
     source: BALDWIN,
+    sourceUrl: BALDWIN_URL,
     paragraphs: [
       [
         'Long ago, Alfred was the king of England.',
@@ -86,6 +91,7 @@ export const LONG_TEXTS: LongText[] = [
     kind: 'fact',
     title: 'Woodpeckers at Work',
     source: BIRDS,
+    sourceUrl: BIRDS_URL,
     picture: '🌳',
     caption: 'A woodpecker holds on to the side of a tree.',
     paragraphs: [
@@ -121,6 +127,7 @@ export const LONG_TEXTS: LongText[] = [
     kind: 'story',
     title: 'The Bell of Atri',
     source: BALDWIN,
+    sourceUrl: BALDWIN_URL,
     paragraphs: [
       [
         'Long ago, the king of a town called Atri hung a big bell in the town square.',
@@ -160,6 +167,7 @@ export const LONG_TEXTS: LongText[] = [
     kind: 'fact',
     title: 'The Tiny Hummingbird',
     source: BIRDS,
+    sourceUrl: BIRDS_URL,
     picture: '🌺',
     caption: 'A hummingbird drinks from a red flower.',
     paragraphs: [
@@ -203,6 +211,7 @@ export const LONG_TEXTS: LongText[] = [
     kind: 'story',
     title: 'Whittington and His Cat',
     source: BALDWIN,
+    sourceUrl: BALDWIN_URL,
     paragraphs: [
       [
         'Long ago, a poor boy named Dick Whittington lived in the country.',
@@ -254,6 +263,7 @@ export const LONG_TEXTS: LongText[] = [
     kind: 'fact',
     title: 'The Long Trip of the Canada Goose',
     source: BIRDS,
+    sourceUrl: BIRDS_URL,
     picture: '🪿',
     caption: 'Canada geese fly across the sky in a V.',
     paragraphs: [

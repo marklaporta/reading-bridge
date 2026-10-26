@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { generateLesson, LESSONS, standardsOf, stepLabel } from '../src/content/generator';
 import { FEELINGS, NAMES } from '../src/content/words';
@@ -7,6 +8,7 @@ import { FACTS } from '../src/content/nonfiction';
 import { PAIRS } from '../src/content/pairs';
 import { IDIOMS } from '../src/content/phrases';
 import { LONG_TEXTS, wordCount } from '../src/content/longtexts';
+import variants from '../src/content/variants.json';
 
 const SEEDS = Array.from({ length: 40 }, (_, i) => i * 7919 + 1);
 
@@ -306,5 +308,21 @@ describe('longer reading', () => {
       expect(qs.every((q) => q.sections?.[0].paragraphs), id).toBe(true);
       expect(qs.every((q) => q.sections![0].numbered === (id !== 'L14a')), id).toBe(true);
     }
+  });
+});
+
+describe('sources', () => {
+  const listed = readFileSync(new URL('../SOURCES.md', import.meta.url), 'utf8');
+  const texts: { id: string; sourceUrl?: string }[] = [...FABLES, ...FACTS, ...LONG_TEXTS, ...(variants as { id: string; sourceUrl?: string }[])];
+
+  it('credits every passage that comes from a book with a link listed in SOURCES.md', () => {
+    for (const t of texts) {
+      expect(t.sourceUrl, t.id).toMatch(/^https:\/\/www\.gutenberg\.org\/ebooks\/\d+$/);
+      expect(listed, `${t.id}: ${t.sourceUrl}`).toContain(`(${t.sourceUrl})`);
+    }
+  });
+
+  it('lists every original passage by id in SOURCES.md', () => {
+    for (const t of [...FABLES, ...FACTS, ...LONG_TEXTS]) expect(listed, t.id).toContain(`\`${t.id}\``);
   });
 });

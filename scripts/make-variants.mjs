@@ -319,7 +319,7 @@ for (const { t: orig, type } of texts) {
       if (entry.problems.length === 0) {
         entry.passed = true;
         const title = type === 'fact' ? orig.heading : orig.title;
-        kept.push({ ...v, from: orig.id, source: `${orig.source}; variant of "${title}" written by Claude` });
+        kept.push({ ...v, from: orig.id, source: `${orig.source}; variant of "${title}" written by Claude`, sourceUrl: orig.sourceUrl });
       }
     } catch (e) {
       entry.problems.push(`error: ${e.message.split('\n')[0]}`);

@@ -59,7 +59,7 @@ npm run typecheck
 
   Passage lessons read each text once and ask 2 or 3 questions about it (the best-title and prediction lessons ask one per text). Lesson ids are stable, so a cut step leaves a gap and nonfiction has its own `N` ids; what she sees is the step's place in the ladder. The standard for each lesson is in `LEVELS` in [src/content/generator.ts](src/content/generator.ts).
 
-  Texts:
+  Texts (every source, with links to the exact public-domain editions, is in [SOURCES.md](SOURCES.md)):
   - 10 Aesop fables retold from *The Aesop for Children* (1919, public domain): [src/content/fables.ts](src/content/fables.ts).
   - 10 fact passages about North American animals, with facts from Thornton W. Burgess, *The Burgess Animal Book for Children* (1920, public domain, Project Gutenberg #2441), in grade 2 to 3 wording. Each has a heading, a picture (an emoji stands in for a photo) with a caption, a bold word and one opinion sentence: [src/content/nonfiction.ts](src/content/nonfiction.ts).
   - 8 pairs to compare (4 fables that teach the same lesson, 4 animal pairs): [src/content/pairs.ts](src/content/pairs.ts).

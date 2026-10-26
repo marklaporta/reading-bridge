@@ -20,6 +20,8 @@ export interface FactPassage {
   caption: string;
   sentences: string[];
   source: string;
+  /** The public-domain book the facts come from (listed in SOURCES.md). */
+  sourceUrl: string;
   /** The bold word in the sentences (marked **like this**) and what it means here. */
   word: { term: string; meaning: string; lures: [string, string, string] };
   /** Index of the sentence that is an opinion, not a fact. */
@@ -28,6 +30,7 @@ export interface FactPassage {
 }
 
 const SOURCE = 'Facts from The Burgess Animal Book for Children (1920), public domain';
+const SOURCE_URL = 'https://www.gutenberg.org/ebooks/2441';
 
 export const FACTS: FactPassage[] = [
   {
@@ -43,6 +46,7 @@ export const FACTS: FactPassage[] = [
       'I think beavers are the best builders in the woods.',
     ],
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     word: { term: 'dam', meaning: 'A wall that holds back water', lures: ['A kind of tree', 'A beaver’s tooth', 'A deep hole in the mud'] },
     opinion: 4,
     questions: [
@@ -67,6 +71,7 @@ export const FACTS: FactPassage[] = [
       'A muskrat’s lodge is the coziest house in the marsh.',
     ],
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     word: { term: 'lodge', meaning: 'An animal’s house', lures: ['A kind of plant', 'A pond', 'A boat'] },
     opinion: 4,
     questions: [
@@ -91,6 +96,7 @@ export const FACTS: FactPassage[] = [
       'Sleeping through the winter sounds like a wonderful idea.',
     ],
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     word: { term: 'hibernate', meaning: 'Sleep through the whole winter', lures: ['Dig a new hole', 'Eat a lot of grass', 'Run away from danger'] },
     opinion: 4,
     questions: [
@@ -115,6 +121,7 @@ export const FACTS: FactPassage[] = [
       'Squirrels are the cleverest animals in the park.',
     ],
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     word: { term: 'stored', meaning: 'Saved to use later', lures: ['Lost forever', 'Cracked open', 'Bought at a store'] },
     opinion: 4,
     questions: [
@@ -139,6 +146,7 @@ export const FACTS: FactPassage[] = [
       'Skunks are the most polite animals in the woods.',
     ],
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     word: { term: 'scent', meaning: 'A smell', lures: ['A kind of bug', 'A white stripe', 'A loud noise'] },
     opinion: 4,
     questions: [
@@ -163,6 +171,7 @@ export const FACTS: FactPassage[] = [
       'A porcupine has the strangest coat of any animal.',
     ],
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     word: { term: 'quills', meaning: 'Sharp spines on an animal’s body', lures: ['Soft feathers', 'Long claws', 'Pieces of bark'] },
     opinion: 4,
     questions: [
@@ -187,6 +196,7 @@ export const FACTS: FactPassage[] = [
       'Baby opossums are the funniest babies in the woods.',
     ],
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     word: { term: 'pouch', meaning: 'A pocket on an animal’s body', lures: ['A long tail', 'A nest in a tree', 'A baby animal'] },
     opinion: 4,
     questions: [
@@ -211,6 +221,7 @@ export const FACTS: FactPassage[] = [
       'Cottontails are the cutest animals in the meadow.',
     ],
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     word: { term: 'dashes', meaning: 'Runs very fast', lures: ['Sits very still', 'Falls asleep', 'Eats some grass'] },
     opinion: 4,
     questions: [
@@ -235,6 +246,7 @@ export const FACTS: FactPassage[] = [
       'Watching bats fly at dusk is the best part of a summer night.',
     ],
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     word: { term: 'insects', meaning: 'Small bugs', lures: ['Small birds', 'Tree branches', 'Furry animals'] },
     opinion: 4,
     questions: [
@@ -259,6 +271,7 @@ export const FACTS: FactPassage[] = [
       'Moles are the hardest workers in the garden.',
     ],
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     word: { term: 'tunnels', meaning: 'Long holes under the ground', lures: ['Tall piles of dirt', 'Small worms', 'Big front feet'] },
     opinion: 4,
     questions: [

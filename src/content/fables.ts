@@ -34,11 +34,14 @@ export interface Fable {
   id: string;
   title: string;
   source: string;
+  /** The public-domain edition the retelling follows (listed in SOURCES.md). */
+  sourceUrl: string;
   sentences: string[];
   questions: PassageQuestion[];
 }
 
 const SOURCE = 'Retold from The Aesop for Children (1919), public domain';
+const SOURCE_URL = 'https://www.gutenberg.org/ebooks/19994';
 
 export const SAID = 'The story said it';
 export const FIGURED = 'We figured it out';
@@ -61,6 +64,7 @@ export const FABLES: Fable[] = [
     id: 'lion-mouse',
     title: 'The Lion and the Mouse',
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     sentences: [
       'A lion was sleeping under a tree.',
       'A little mouse ran across his nose and woke him up.',
@@ -94,6 +98,7 @@ export const FABLES: Fable[] = [
     id: 'crow-pitcher',
     title: 'The Crow and the Pitcher',
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     sentences: [
       'It was a hot day, and a crow was very thirsty.',
       'The crow found a pitcher with a little water at the bottom.',
@@ -125,6 +130,7 @@ export const FABLES: Fable[] = [
     id: 'dog-bone',
     title: 'The Dog and His Reflection',
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     sentences: [
       'A dog had a big, juicy bone in his mouth.',
       'He was walking home across a bridge over a stream.',
@@ -157,6 +163,7 @@ export const FABLES: Fable[] = [
     id: 'fox-grapes',
     title: 'The Fox and the Grapes',
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     sentences: [
       'A hungry fox saw some ripe grapes hanging from a vine.',
       'The grapes were high above his head.',
@@ -188,6 +195,7 @@ export const FABLES: Fable[] = [
     id: 'ants-grasshopper',
     title: 'The Ants and the Grasshopper',
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     sentences: [
       'All summer, the ants worked hard to store food for the winter.',
       'The grasshopper did not work; he sang and played in the sun.',
@@ -219,6 +227,7 @@ export const FABLES: Fable[] = [
     id: 'wind-sun',
     title: 'The North Wind and the Sun',
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     sentences: [
       'The Wind and the Sun argued about who was stronger.',
       'They saw a man walking in a coat.',
@@ -251,6 +260,7 @@ export const FABLES: Fable[] = [
     id: 'tortoise-hare',
     title: 'The Tortoise and the Hare',
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     sentences: [
       'A hare laughed at a tortoise for being so slow.',
       'So the tortoise asked him to race.',
@@ -283,6 +293,7 @@ export const FABLES: Fable[] = [
     id: 'boy-wolf',
     title: 'The Shepherd Boy and the Wolf',
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     sentences: [
       'A shepherd boy watched the sheep near a village.',
       'For fun, he shouted, "Wolf! Wolf!" and the people came running, but there was no wolf.',
@@ -314,6 +325,7 @@ export const FABLES: Fable[] = [
     id: 'fox-stork',
     title: 'The Fox and the Stork',
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     sentences: [
       'A fox asked a stork to come to dinner.',
       'For a joke, the fox served soup in a flat dish.',
@@ -348,6 +360,7 @@ export const FABLES: Fable[] = [
     id: 'golden-goose',
     title: 'The Goose and the Golden Egg',
     source: SOURCE,
+    sourceUrl: SOURCE_URL,
     sentences: [
       'A farmer had a goose that laid one golden egg every day.',
       'The farmer sold the eggs and became rich.',
