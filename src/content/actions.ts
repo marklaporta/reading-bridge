@@ -1,4 +1,4 @@
-// Level 6: the feeling is never named; she works it out from what the character does.
+// Level 5: the feeling is never named; she works it out from what the character does.
 // Each cue lists close feelings that are still clearly wrong for it, so the
 // "close choice" step never makes two answers defensible.
 export interface ActionCue {

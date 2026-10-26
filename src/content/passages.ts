@@ -1,4 +1,4 @@
-// Levels 7 to 9: questions drawn from the fable pool. Each lesson step has its own
+// Levels 6 to 8: questions drawn from the fable pool. Each lesson step has its own
 // question pool; steps b and c also mix in some questions from the step before,
 // so the new demand never makes up the whole lesson.
 import { pick, shuffle, type Rng } from '../engine/rng';
@@ -7,11 +7,11 @@ import type { Question, Step } from './types';
 import variants from './variants.json';
 
 const PREVIOUS: Partial<Record<PassageStep, PassageStep>> = {
+  '6b': '6a',
+  '6c': '6b',
   '7b': '7a',
   '7c': '7b',
   '8b': '8a',
-  '8c': '8b',
-  '9b': '9a',
 };
 const OWN_SHARE = 0.7;
 

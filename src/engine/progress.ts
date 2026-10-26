@@ -15,7 +15,8 @@ export interface Progress {
   lessons: Record<string, LessonProgress>;
 }
 
-const KEY = 'reading-bridge:progress:v1';
+// v2: the lesson ladder was rebuilt (18 lessons), so v1 ids mean different lessons.
+const KEY = 'reading-bridge:progress:v2';
 
 export function emptyProgress(): Progress {
   return { learnerName: 'Katya', totalXp: 0, lessons: {} };
@@ -24,7 +25,11 @@ export function emptyProgress(): Progress {
 export function loadProgress(): Progress {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? { ...emptyProgress(), ...JSON.parse(raw) } : emptyProgress();
+    if (!raw) return emptyProgress();
+    const saved: Progress = { ...emptyProgress(), ...JSON.parse(raw) };
+    // Forget lessons that no longer exist.
+    const known = new Set(LESSONS.map((l) => l.id));
+    return { ...saved, lessons: Object.fromEntries(Object.entries(saved.lessons).filter(([id]) => known.has(id))) };
   } catch {
     return emptyProgress();
   }

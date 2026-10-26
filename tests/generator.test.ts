@@ -29,96 +29,90 @@ describe.each(LESSONS)('lesson $id', (lesson) => {
   });
 });
 
-describe('difficulty dials', () => {
-  const closeCount = (id: string) =>
-    generateLesson(LESSONS.find((l) => l.id === id)!, 9).map((q) => q.choices.filter((c) => c.lure === 'close').length);
+const lesson = (id: string) => LESSONS.find((l) => l.id === id)!;
+const allQuestions = (prefix: string) =>
+  LESSONS.filter((l) => l.id.startsWith(prefix)).flatMap((l) => SEEDS.flatMap((seed) => generateLesson(l, seed)));
+const closeCounts = (prefix: string) => allQuestions(prefix).map((q) => q.choices.filter((c) => c.lure === 'close').length);
+
+describe('the ladder', () => {
+  it('has 18 lessons with ids that match their level', () => {
+    expect(LESSONS.map((l) => l.id)).toEqual([
+      'L01a', 'L02a', 'L03a', 'L03b', 'L04a', 'L04b', 'L04c', 'L05a', 'L05b', 'L05c',
+      'L06a', 'L06b', 'L06c', 'L07a', 'L07b', 'L07c', 'L08a', 'L08b',
+    ]);
+  });
 
   it('every question has 4 choices, except "said it or figured it out"', () => {
-    for (const lesson of LESSONS) {
-      for (const q of generateLesson(lesson, 9)) {
+    for (const l of LESSONS) {
+      for (const q of generateLesson(l, 9)) {
         const saidOrFigured = q.choices.some((c) => c.text === 'The story said it');
-        expect(q.choices.length, `${lesson.id}: ${q.prompt}`).toBe(saidOrFigured ? 2 : 4);
+        expect(q.choices.length, `${l.id}: ${q.prompt}`).toBe(saidOrFigured ? 2 : 4);
       }
     }
   });
 
-  it('level 1 is one lesson with no close choices', () => {
-    expect(LESSONS.filter((l) => l.level === 1).map((l) => l.id)).toEqual(['L01a']);
-    expect(closeCount('L01a').every((n) => n === 0)).toBe(true);
+  it('levels 1 and 2 mix questions with and without close choices', () => {
+    for (const id of ['L01a', 'L02a']) {
+      const counts = new Set(closeCounts(id));
+      expect(counts.has(0), id).toBe(true);
+      expect([...counts].some((n) => n > 0), id).toBe(true);
+    }
   });
 
-  it('level 9 has a title step and a lesson step', () => {
-    expect(LESSONS.filter((l) => l.level === 9).map((l) => l.id)).toEqual(['L09a', 'L09b']);
-    expect(generateLesson(LESSONS.find((l) => l.id === 'L09a')!, 9).every((q) => q.prompt.includes('title'))).toBe(true);
+  it('level 3 never uses close feelings', () => {
+    expect(closeCounts('L03').every((n) => n === 0)).toBe(true);
   });
 
-  it('level 2 adds one close choice per step', () => {
-    expect(closeCount('L02a').every((n) => n === 1)).toBe(true);
-    expect(closeCount('L02b').every((n) => n === 2)).toBe(true);
-    expect(closeCount('L02c').every((n) => n === 3)).toBe(true);
+  it('level 5 adds close choices only at step b', () => {
+    expect(closeCounts('L05a').every((n) => n === 0)).toBe(true);
+    expect(closeCounts('L05b').every((n) => n === 2)).toBe(true);
   });
 
-  it('level 5 includes "doesn\'t say" answers from step b', () => {
-    const qs = generateLesson(LESSONS.find((l) => l.id === 'L05b')!, 5);
-    expect(qs.some((q) => q.answerKind === 'not-in-text')).toBe(true);
-    const a = generateLesson(LESSONS.find((l) => l.id === 'L05a')!, 5);
-    expect(a.every((q) => q.answerKind === 'stated')).toBe(true);
+  it('level 4 includes "doesn\'t say" answers from step b', () => {
+    expect(generateLesson(lesson('L04b'), 5).some((q) => q.answerKind === 'not-in-text')).toBe(true);
+    expect(generateLesson(lesson('L04a'), 5).every((q) => q.answerKind === 'stated')).toBe(true);
+  });
+
+  it('level 8 has a title step and a lesson step', () => {
+    expect(generateLesson(lesson('L08a'), 9).every((q) => q.prompt.includes('title'))).toBe(true);
+    expect(generateLesson(lesson('L08b'), 9).some((q) => q.prompt.includes('lesson'))).toBe(true);
   });
 });
 
-describe('levels 6 to 9', () => {
-  const lesson = (id: string) => LESSONS.find((l) => l.id === id)!;
-
-  it('level 6 never names the feeling in the story', () => {
-    for (const seed of SEEDS) {
-      for (const q of generateLesson(lesson('L06b'), seed)) {
-        const answer = q.choices[q.answer].text;
-        expect(q.sentences.map((s) => s.text).join(' ')).not.toMatch(new RegExp(`\\b${answer}\\b`, 'i'));
-        expect(q.answerKind).toBe('inferred');
-      }
+describe('feelings from actions (level 5)', () => {
+  it('never names the feeling in the story', () => {
+    for (const q of allQuestions('L05b')) {
+      const answer = q.choices[q.answer].text;
+      expect(q.sentences.map((s) => s.text).join(' ')).not.toMatch(new RegExp(`\\b${answer}\\b`, 'i'));
+      expect(q.answerKind).toBe('inferred');
     }
   });
 
-  it('level 6 never repeats an action story inside a lesson', () => {
-    for (const id of ['L06a', 'L06b']) {
+  it('never repeats an action story inside a lesson', () => {
+    for (const id of ['L05a', 'L05b']) {
       for (const seed of SEEDS) {
         const stories = generateLesson(lesson(id), seed).map((q) => q.sentences[1].text.replace(new RegExp(NAMES.join('|'), 'g'), '_'));
         expect(new Set(stories).size, `${id} seed ${seed}`).toBe(stories.length);
       }
     }
   });
+});
 
+describe('fables (levels 6 to 8)', () => {
   it('said-or-figured questions always list "said it" first', () => {
-    for (const q of generateLesson(lesson('L08a'), 3)) {
+    for (const q of generateLesson(lesson('L07a'), 3)) {
       if (q.choices.length === 2) expect(q.choices[0].text).toBe('The story said it');
     }
   });
 
-  it('every passage lesson has a full set of questions', () => {
-    for (const l of LESSONS.filter((x) => x.level >= 7)) expect(l.questionCount).toBe(10);
-  });
-});
-
-describe('synonym questions', () => {
-  it('never offer a feeling that could also fit the synonym', () => {
-    const pairs: Record<string, string> = { nervous: 'scared', afraid: 'worried', frightened: 'worried', thrilled: 'happy', glad: 'excited', cheerful: 'excited' };
-    for (const step of ['L03a', 'L03b', 'L03c']) {
-      for (const seed of SEEDS) {
-        for (const q of generateLesson(LESSONS.find((l) => l.id === step)!, seed)) {
-          const syn = q.sentences[0].text.split(' was ')[1].replace('.', '');
-          if (pairs[syn]) expect(q.choices.map((c) => c.text)).not.toContain(pairs[syn]);
-        }
-      }
-    }
+  it('every fable lesson has a full set of questions', () => {
+    for (const l of LESSONS.filter((x) => x.level >= 6)) expect(l.questionCount).toBe(10);
   });
 });
 
 describe('teaching quality', () => {
-  const allQuestions = (prefix: string) =>
-    LESSONS.filter((l) => l.id.startsWith(prefix)).flatMap((l) => SEEDS.flatMap((seed) => generateLesson(l, seed)));
-
-  it('level 3 never offers a feeling that also fits the story word', () => {
-    for (const q of allQuestions('L03')) {
+  it('synonym questions never offer a feeling that also fits the story word', () => {
+    for (const q of allQuestions('L02')) {
       const answer = FEELINGS.find((f) => f.word === q.choices[q.answer].text)!;
       for (const c of q.choices) expect(answer.confusable ?? [], q.sentences[0].text).not.toContain(c.text);
     }
@@ -126,7 +120,7 @@ describe('teaching quality', () => {
 
   it('lures that need explaining come with their own hint', () => {
     const needsHint = new Set(['other-character', 'reported', 'not-in-text']);
-    for (const q of [...allQuestions('L04'), ...allQuestions('L05'), ...allQuestions('L06')]) {
+    for (const q of [...allQuestions('L03'), ...allQuestions('L04'), ...allQuestions('L05')]) {
       for (const c of q.choices) if (c.lure && needsHint.has(c.lure)) expect(c.hint, c.text).toBeTruthy();
     }
   });

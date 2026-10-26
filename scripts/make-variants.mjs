@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Makes new versions of the level 7 to 9 fables so retries get fresh stories.
+// Makes new versions of the level 6 to 8 fables so retries get fresh stories.
 //
 //   npm run variants              # 2 variants per fable
 //   npm run variants -- --per 4   # 4 per fable

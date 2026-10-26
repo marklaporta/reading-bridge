@@ -13,7 +13,7 @@ export interface Feeling {
   word: string;
   valence: Valence;
   /**
-   * Words that mean the same thing, used in the passage at level 3+.
+   * Words that mean the same thing, used in the passage at level 2.
    * Only unambiguous ones: "glad" can only mean happy among our choices.
    */
   synonyms: string[];

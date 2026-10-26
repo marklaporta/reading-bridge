@@ -1,6 +1,6 @@
 // Lesson registry and question generator. Levels 1 to 6 are built from templates
 // and word lists, so a retry with a new seed gets new names and feelings that test
-// the same skill. Levels 7 to 9 draw on the fable pool (passages.ts).
+// the same skill. Levels 6 to 8 draw on the fable pool (passages.ts).
 import { makeRng, pick, sample, shuffle, type Rng } from '../engine/rng';
 import { ACTION_CUES } from './actions';
 import { passageQuestion, poolSize } from './passages';
@@ -65,7 +65,7 @@ function quote(sentence: Sentence) {
   return `The story says: "${sentence.text}"`;
 }
 
-// ---------- Level 1 and 2: one sentence, stated feeling ----------
+// ---------- Level 1: one sentence, stated feeling ----------
 
 function statedFeeling(rng: Rng, total: number, close: number): Omit<Question, 'id'> {
   const name = pick(rng, NAMES);
@@ -81,7 +81,7 @@ function statedFeeling(rng: Rng, total: number, close: number): Omit<Question, '
   };
 }
 
-// ---------- Level 3: the passage uses a word that means the same ----------
+// ---------- Level 2: the passage uses a word that means the same ----------
 
 function synonymFeeling(rng: Rng, close: number): Omit<Question, 'id'> {
   const name = pick(rng, NAMES);
@@ -98,14 +98,13 @@ function synonymFeeling(rng: Rng, close: number): Omit<Question, 'id'> {
   };
 }
 
-// ---------- Level 4: two characters ----------
+// ---------- Level 3: two characters ----------
 
 function twoCharacters(rng: Rng, step: Step): Omit<Question, 'id'> {
   const [a, b] = sample(rng, NAMES, 2);
   const fa = pick(rng, FEELINGS);
-  // Step a and b: feelings are clearly different. Step c: they can be close.
-  const pool = step === 'c' ? closeOnes(fa) : opposites(fa);
-  const fb = pick(rng, pool);
+  // The two feelings are always clearly different.
+  const fb = pick(rng, opposites(fa));
   let sentences: Sentence[];
   let evidenceFor: (who: 'a' | 'b') => Sentence;
   if (step === 'a') {
@@ -127,7 +126,7 @@ function twoCharacters(rng: Rng, step: Step): Omit<Question, 'id'> {
     ...buildChoices(rng, {
       correct: f.word,
       total: 4,
-      close: step === 'c' ? 1 : 0,
+      close: 0,
       answerFeeling: f,
       fixed: [
         { text: other.word, lure: 'other-character', hint: `That's how ${who === 'a' ? b : a} felt. The question asks about ${name}.` },
@@ -139,7 +138,7 @@ function twoCharacters(rng: Rng, step: Step): Omit<Question, 'id'> {
   };
 }
 
-// ---------- Level 5: said vs true ----------
+// ---------- Level 4: said vs true ----------
 
 type SaidKind = 'what-said' | 'reported' | 'stated';
 
@@ -209,7 +208,7 @@ function saidVsTrue(rng: Rng, step: Step): Omit<Question, 'id'> {
   };
 }
 
-// ---------- Level 6: feeling from actions ----------
+// ---------- Level 5: feeling from actions ----------
 
 function feelingFromActions(rng: Rng, step: Step): Omit<Question, 'id'> {
   const [a, b] = sample(rng, NAMES, 2);
@@ -223,7 +222,7 @@ function feelingFromActions(rng: Rng, step: Step): Omit<Question, 'id'> {
       ...buildChoices(rng, {
         correct: f.word,
         total: 4,
-        close: step === 'a' ? 0 : 1,
+        close: step === 'a' ? 0 : 2,
         answerFeeling: f,
         closePool: cue.closeLures,
       }),
@@ -276,49 +275,47 @@ interface LevelInfo {
   tips: string[];
 }
 
+/** Levels from here on are fables (passages.ts). */
+export const FIRST_FABLE_LEVEL = 6;
+
 export const LEVELS: LevelInfo[] = [
   {
     level: 1, title: 'Find the feeling', skill: 'Literal recall',
     names: ['Find how a character feels'],
-    tips: ['Read the sentence. It tells you how someone feels. Pick that feeling.'],
+    tips: ['Read the sentence. It tells you how someone feels. Pick the exact feeling word.'],
   },
   {
-    level: 2, title: 'Pick the exact feeling', skill: 'Literal recall',
-    names: ['Pick the exact feeling (1 close choice)', 'Pick the exact feeling (2 close choices)', 'Pick the exact feeling (3 close choices)'],
-    tips: ['Some choices are close, like happy and proud. Pick the exact word the story uses.', 'Now 2 choices are close.', 'Now 3 choices are close.'],
+    level: 2, title: 'Words that mean the same', skill: 'Literal recall',
+    names: ['Match a feeling word to one that means the same'],
+    tips: ['The story uses a different word. "Glad" means happy. Pick the word that means the same.'],
   },
   {
-    level: 3, title: 'Words that mean the same', skill: 'Literal recall',
-    names: ['Match a feeling word to one that means the same', 'Match a feeling word to one that means the same (1 close choice)', 'Match a feeling word to one that means the same (2 close choices)'],
-    tips: ['The story uses a different word. "Glad" means happy. Pick the word that means the same.', 'Now 1 choice is close.', 'Now 2 choices are close.'],
+    level: 3, title: 'Two characters', skill: 'Who is who',
+    names: ["Tell two characters' feelings apart (one sentence)", "Tell two characters' feelings apart (two sentences)"],
+    tips: ['Two people feel different things. Check who the question asks about.', 'Now each person has their own sentence.'],
   },
   {
-    level: 4, title: 'Two characters', skill: 'Who is who',
-    names: ["Tell two characters' feelings apart (one sentence)", "Tell two characters' feelings apart (two sentences)", "Tell two characters' feelings apart (close feelings)"],
-    tips: ['Two people feel different things. Check who the question asks about.', 'Now each person has their own sentence.', 'Now the two feelings can be close.'],
-  },
-  {
-    level: 5, title: 'Said or true?', skill: 'Said vs true',
+    level: 4, title: 'Said or true?', skill: 'Said vs true',
     names: ['Tell what a character says from what is true (what they said)', 'Tell what a character says from what is true (said or true?)', 'Tell what a character says from what is true (three characters)'],
     tips: ['"Jill said Jack was happy" tells us what Jill said. It does not tell us how Jack really felt.', 'Some questions ask how someone REALLY felt. If only another person said it, the story doesn\'t say.', 'Now there is a third person in the story.'],
   },
   {
-    level: 6, title: 'Feelings from actions', skill: 'Inference',
+    level: 5, title: 'Feelings from actions', skill: 'Inference',
     names: ['Figure out a feeling from what someone does', 'Figure out a feeling from what someone does (close choices)', 'Figure out two characters\' feelings from what they do'],
-    tips: ['The story won\'t name the feeling. Look at what the person does. Crying means sad.', 'Now 1 choice is close.', 'Now two people do different things.'],
+    tips: ['The story won\'t name the feeling. Look at what the person does. Crying means sad.', 'Now some choices are close. Think about what the person does.', 'Now two people do different things.'],
   },
   {
-    level: 7, title: 'Short fables', skill: 'Key details',
+    level: 6, title: 'Short fables', skill: 'Key details',
     names: ['Find who and what in a fable', 'Find where, when and how in a fable', 'Find why things happen in a fable'],
     tips: ['Now you will read short stories called fables. Find who and what in the story.', 'Now some questions ask where, when or how.', 'Now some questions ask why. Look for the part that tells the reason.'],
   },
   {
-    level: 8, title: 'Said it or figured it out?', skill: 'Stated or inferred',
+    level: 7, title: 'Said it or figured it out?', skill: 'Stated or inferred',
     names: ['Tell what the story said from what we figured out', 'Tell said from figured out (different words)', 'Figure out what the story doesn\'t say'],
     tips: ['If the story says it, pick "The story said it." If we had to think to know it, pick "We figured it out."', 'Now the story might say it in different words. It still counts as said.', 'Now you will figure out things the story doesn\'t say.'],
   },
   {
-    level: 9, title: 'The big idea', skill: 'Main idea',
+    level: 8, title: 'The big idea', skill: 'Main idea',
     names: ['Pick the best title for a fable', 'Find the lesson in a fable'],
     tips: ['A good title fits the WHOLE story, not just one part.', 'Fables teach a lesson. What did the story teach?'],
   },
@@ -333,8 +330,8 @@ export const LESSONS: LessonSpec[] = LEVELS.flatMap((l) =>
       step,
       name,
       skill: l.skill,
-      expectedXp: l.level >= 7 ? 8 : 5,
-      questionCount: l.level >= 7 ? Math.min(10, poolSize(l.level, step)) : 10,
+      expectedXp: l.level >= FIRST_FABLE_LEVEL ? 8 : 5,
+      questionCount: l.level >= FIRST_FABLE_LEVEL ? Math.min(10, poolSize(l.level, step)) : 10,
       tip: l.tips[i],
     };
   }),
@@ -344,20 +341,19 @@ export function levelInfo(level: number) {
   return LEVELS.find((l) => l.level === level)!;
 }
 
+// Close lures only matter where the answer has to be worked out. Where it is a word
+// match (levels 1 and 2) every question mixes in 0 or more close ones at random.
 function makeOne(rng: Rng, lesson: LessonSpec): Omit<Question, 'id'> {
-  const stepIndex = STEPS.indexOf(lesson.step);
   switch (lesson.level) {
     case 1:
-      return statedFeeling(rng, 4, 0);
+      return statedFeeling(rng, 4, Math.floor(rng() * 4));
     case 2:
-      return statedFeeling(rng, 4, 1 + stepIndex);
+      return synonymFeeling(rng, Math.floor(rng() * 3));
     case 3:
-      return synonymFeeling(rng, stepIndex);
-    case 4:
       return twoCharacters(rng, lesson.step);
-    case 5:
+    case 4:
       return saidVsTrue(rng, lesson.step);
-    case 6:
+    case 5:
       return feelingFromActions(rng, lesson.step);
     default:
       return passageQuestion(rng, lesson.level, lesson.step);
@@ -375,8 +371,8 @@ export function generateLesson(lesson: LessonSpec, seed: number): Question[] {
   while (out.length < lesson.questionCount && guard++ < 2000) {
     const q = makeOne(rng, lesson);
     let key = q.sentences.map((x) => x.text).join(' ') + q.prompt;
-    // Level 6 has few action stories, so a new name alone doesn't make a new question.
-    if (lesson.level === 6) key = key.replace(NAME_PATTERN, '_');
+    // Level 5 has few action stories, so a new name alone doesn't make a new question.
+    if (lesson.level === 5) key = key.replace(NAME_PATTERN, '_');
     if (seen.has(key)) continue; // no repeats inside one lesson
     seen.add(key);
     out.push({ ...q, id: `${lesson.id}-${seed}-${out.length + 1}` });
