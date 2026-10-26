@@ -46,7 +46,14 @@ export function App() {
         />
       )}
       {screen.kind === 'result' && (
-        <ResultView outcome={screen.outcome} onContinue={() => setScreen(screenFor(progress))} />
+        <ResultView
+          outcome={screen.outcome}
+          // After a miss she retries the same lesson (it may not be her current one if a
+          // grown-up jumped to it); after a pass she goes on to her current lesson.
+          onContinue={() =>
+            setScreen(screen.outcome.xp.passed ? screenFor(progress) : screenFor(progress, screen.outcome.run.lesson))
+          }
+        />
       )}
       {screen.kind === 'done' && <AllDone progress={progress} />}
       <DevPanel
