@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { generateLesson, LESSONS } from '../src/content/generator';
-import { FEELINGS } from '../src/content/words';
+import { FEELINGS, NAMES } from '../src/content/words';
 
 const SEEDS = Array.from({ length: 40 }, (_, i) => i * 7919 + 1);
 
@@ -75,6 +75,15 @@ describe('levels 6 to 9', () => {
         const answer = q.choices[q.answer].text;
         expect(q.sentences.map((s) => s.text).join(' ')).not.toMatch(new RegExp(`\\b${answer}\\b`, 'i'));
         expect(q.answerKind).toBe('inferred');
+      }
+    }
+  });
+
+  it('level 6 never repeats an action story inside a lesson', () => {
+    for (const id of ['L06a', 'L06b']) {
+      for (const seed of SEEDS) {
+        const stories = generateLesson(lesson(id), seed).map((q) => q.sentences[1].text.replace(new RegExp(NAMES.join('|'), 'g'), '_'));
+        expect(new Set(stories).size, `${id} seed ${seed}`).toBe(stories.length);
       }
     }
   });

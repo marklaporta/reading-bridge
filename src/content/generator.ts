@@ -364,6 +364,8 @@ function makeOne(rng: Rng, lesson: LessonSpec): Omit<Question, 'id'> {
   }
 }
 
+const NAME_PATTERN = new RegExp(`\\b(${NAMES.join('|')})\\b`, 'g');
+
 /** Build a lesson's questions. Same seed, same questions; new seed, new variants. */
 export function generateLesson(lesson: LessonSpec, seed: number): Question[] {
   const rng = makeRng(seed);
@@ -372,7 +374,9 @@ export function generateLesson(lesson: LessonSpec, seed: number): Question[] {
   let guard = 0;
   while (out.length < lesson.questionCount && guard++ < 2000) {
     const q = makeOne(rng, lesson);
-    const key = q.sentences.map((x) => x.text).join(' ') + q.prompt;
+    let key = q.sentences.map((x) => x.text).join(' ') + q.prompt;
+    // Level 6 has few action stories, so a new name alone doesn't make a new question.
+    if (lesson.level === 6) key = key.replace(NAME_PATTERN, '_');
     if (seen.has(key)) continue; // no repeats inside one lesson
     seen.add(key);
     out.push({ ...q, id: `${lesson.id}-${seed}-${out.length + 1}` });
