@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { generateLesson, LESSONS } from '../src/content/generator';
 import { FEELINGS, NAMES } from '../src/content/words';
+import { FABLES } from '../src/content/fables';
 
 const SEEDS = Array.from({ length: 40 }, (_, i) => i * 7919 + 1);
 
@@ -103,6 +104,14 @@ describe('fables (levels 6 to 8)', () => {
     for (const q of generateLesson(lesson('L07a'), 3)) {
       if (q.choices.length === 2) expect(q.choices[0].text).toBe('The story said it');
     }
+  });
+
+  it('keeps every fable sentence to 16 words or fewer', () => {
+    for (const f of FABLES) for (const sentence of f.sentences) expect(sentence.split(/\s+/).length, sentence).toBeLessThanOrEqual(16);
+  });
+
+  it('points every fable question at sentences that exist', () => {
+    for (const f of FABLES) for (const q of f.questions) for (const i of q.evidence) expect(i, `${f.id}: ${q.prompt}`).toBeLessThan(f.sentences.length);
   });
 
   it('every fable lesson has a full set of questions', () => {

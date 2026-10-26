@@ -19,12 +19,20 @@ export interface LessonRun {
 }
 
 const REVIEW_SHARE = 0.2;
+/**
+ * From this level on, stories stop naming the feeling. Review there only draws on
+ * these levels, so an earlier "Jill was happy" never contradicts the lesson's tip.
+ */
+const INFERENCE_LEVEL = 5;
+
+function reviewable(lesson: LessonSpec, earlier: LessonSpec) {
+  if (earlier.level >= lesson.level) return false;
+  return lesson.level < INFERENCE_LEVEL || earlier.level >= INFERENCE_LEVEL;
+}
 
 export function startRun(lesson: LessonSpec, progress: Progress, seed = newSeed()): LessonRun {
   const fresh = generateLesson(lesson, seed);
-  const earlier = LESSONS.filter(
-    (l) => l.level < lesson.level && lessonProgress(progress, l.id).passed,
-  );
+  const earlier = LESSONS.filter((l) => reviewable(lesson, l) && lessonProgress(progress, l.id).passed);
   let questions: RunQuestion[] = fresh;
   if (earlier.length > 0) {
     const rng = makeRng(seed + 1);

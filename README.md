@@ -44,7 +44,7 @@ npm run typecheck
 - **Tip card:** each lesson opens with one card saying what it asks for or what changed, then "Start".
 - **Slow-down nudge:** an answer faster than the speed bar (80 ms a word of story and question, between 0.8 and 6 seconds) shows "Read the story first, then pick" right away, so she learns about the speed rule before it costs her a lesson.
 - **A new variant on every retry:** levels 1 to 5 are built from templates and word lists ([src/content/generator.ts](src/content/generator.ts)), so a retry tests the same skill with different names and feelings. This means she can't pass by memorising answers.
-- **Review:** after level 1, about 2 of each lesson's 10 questions come from earlier passed levels.
+- **Review:** after level 1, about 2 of each lesson's 10 questions come from earlier passed levels. From level 5 on, where stories stop naming the feeling, review only draws on level 5 and later.
 - **Alpha's rules** ([src/engine/xp.ts](src/engine/xp.ts)):
   - 1 XP per focused minute, capped at 5 per lesson.
   - 0 XP under 80%, and 80% passes the lesson and unlocks the next one.
