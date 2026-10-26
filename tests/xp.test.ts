@@ -1,0 +1,34 @@
+import { describe, expect, it } from 'vitest';
+import { computeXp } from '../src/engine/xp';
+
+const base = {
+  correct: 8,
+  total: 10,
+  focusedSeconds: 240,
+  expectedXp: 5,
+  alreadyPaid: false,
+  firstAttempt: true,
+  rapidGuesses: 0,
+};
+
+describe('computeXp', () => {
+  it('pays focused minutes at 80% or more', () => {
+    expect(computeXp(base)).toMatchObject({ xp: 4, passed: true });
+  });
+  it('pays nothing under 80%', () => {
+    expect(computeXp({ ...base, correct: 7 })).toMatchObject({ xp: 0, passed: false, reason: 'No XP: under 80%' });
+  });
+  it('caps at expected XP', () => {
+    expect(computeXp({ ...base, focusedSeconds: 1200 }).xp).toBe(5);
+  });
+  it('adds a bonus for a perfect first try only', () => {
+    expect(computeXp({ ...base, correct: 10 }).xp).toBe(5);
+    expect(computeXp({ ...base, correct: 10, firstAttempt: false }).xp).toBe(4);
+  });
+  it('pays a lesson only once', () => {
+    expect(computeXp({ ...base, alreadyPaid: true })).toMatchObject({ xp: 0, passed: true });
+  });
+  it('pays nothing for rapid guessing', () => {
+    expect(computeXp({ ...base, correct: 10, rapidGuesses: 3 })).toMatchObject({ xp: 0, passed: false });
+  });
+});

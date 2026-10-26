@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest';
+import { generateLesson, LESSONS } from '../src/content/generator';
+
+const SEEDS = Array.from({ length: 40 }, (_, i) => i * 7919 + 1);
+
+describe.each(LESSONS)('lesson $id', (lesson) => {
+  it('builds valid questions for many seeds', () => {
+    for (const seed of SEEDS) {
+      const qs = generateLesson(lesson, seed);
+      expect(qs).toHaveLength(lesson.questionCount);
+      for (const q of qs) {
+        const texts = q.choices.map((c) => c.text);
+        expect(new Set(texts).size, `duplicate choices in ${q.prompt}`).toBe(texts.length);
+        expect(q.choices.filter((c) => !c.lure)).toHaveLength(1);
+        expect(q.choices[q.answer].lure).toBeUndefined();
+        const ids = q.sentences.map((s) => s.id);
+        for (const e of q.evidence) expect(ids).toContain(e);
+      }
+    }
+  });
+
+  it('same seed gives the same lesson; a new seed gives new stories', () => {
+    const a = generateLesson(lesson, 123);
+    expect(generateLesson(lesson, 123)).toEqual(a);
+    const b = generateLesson(lesson, 456);
+    const textOf = (qs: typeof a) => qs.map((q) => q.sentences.map((s) => s.text).join(' ') + q.prompt).join('|');
+    expect(textOf(b)).not.toEqual(textOf(a));
+  });
+});
+
+describe('difficulty dials', () => {
+  const choiceCount = (id: string) => generateLesson(LESSONS.find((l) => l.id === id)!, 9)[0].choices.length;
+  const closeCount = (id: string) =>
+    generateLesson(LESSONS.find((l) => l.id === id)!, 9).map((q) => q.choices.filter((c) => c.lure === 'close').length);
+
+  it('level 1 adds one choice per step', () => {
+    expect([choiceCount('L01a'), choiceCount('L01b'), choiceCount('L01c')]).toEqual([2, 3, 4]);
+  });
+
+  it('level 2 adds one close choice per step', () => {
+    expect(closeCount('L02a').every((n) => n === 1)).toBe(true);
+    expect(closeCount('L02b').every((n) => n === 2)).toBe(true);
+    expect(closeCount('L02c').every((n) => n === 3)).toBe(true);
+  });
+
+  it('level 5 includes "doesn\'t say" answers from step b', () => {
+    const qs = generateLesson(LESSONS.find((l) => l.id === 'L05b')!, 5);
+    expect(qs.some((q) => q.answerKind === 'not-in-text')).toBe(true);
+    const a = generateLesson(LESSONS.find((l) => l.id === 'L05a')!, 5);
+    expect(a.every((q) => q.answerKind === 'stated')).toBe(true);
+  });
+});
