@@ -77,9 +77,10 @@ The event shapes come from TimeBack's public docs (docs.timeback.com, beta) and 
 ## Fable variants
 
 ```
-npm run variants              # 2 new versions of each fable
-npm run variants -- --per 4   # 4 of each
+npm run variants              # 2 new versions of each fable (the default; plenty)
 ```
+
+A few versions are enough: retries rotate through them in order (the original, then variant 1, then variant 2, then round again), so she never gets the version she just saw when there is another one. A fable with no kept variants just rotates its original. Don't top up dropped variants.
 
 [scripts/make-variants.mjs](scripts/make-variants.mjs) runs `claude -p` on your Claude subscription (no API key). Haiku writes each variant; it is kept only if it passes a structure check, a grade 2 to 3 readability check, and a Sonnet review with a blind answer check. Kept variants go to `src/content/variants.json` and every attempt is logged in `src/content/variants-review.json`.
 

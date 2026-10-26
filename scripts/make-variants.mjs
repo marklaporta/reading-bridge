@@ -160,7 +160,7 @@ for (const fable of FABLES) {
       }
       if (entry.problems.length === 0) {
         entry.passed = true;
-        kept.push({ ...v, source: `${fable.source}; variant of "${fable.title}" written by Claude` });
+        kept.push({ ...v, from: fable.id, source: `${fable.source}; variant of "${fable.title}" written by Claude` });
       }
     } catch (e) {
       entry.problems.push(`error: ${e.message.split('\n')[0]}`);

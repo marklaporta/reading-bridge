@@ -23,8 +23,31 @@ const DRAWS: Record<string, { own: PassageStep[]; before?: PassageStep[] }> = {
 const PER_FABLE = 2;
 
 // Variants made by scripts/make-variants.mjs, already structure-, readability- and
-// review-checked, join the hand-written fables.
-const pool: Fable[] = [...FABLES, ...(variants as Fable[])];
+// review-checked. Each fable has a few versions (the original first, then its
+// variants), and retries rotate through them in order, so she never gets the
+// version she just saw when there is another one.
+const VARIANTS = variants as (Fable & { from?: string })[];
+
+function originalOf(v: Fable & { from?: string }) {
+  return v.from ?? FABLES.find((f) => v.source.includes(`variant of "${f.title}"`))?.id;
+}
+
+const VERSIONS = new Map<string, Fable[]>(
+  FABLES.map((f) => [f.id, [f, ...VARIANTS.filter((v) => originalOf(v) === f.id)]]),
+);
+
+/** The original and its variants, in rotation order. */
+export function versionsOf(fableId: string) {
+  return VERSIONS.get(fableId)!;
+}
+
+/** The version a given attempt at a lesson uses: original, variant 1, variant 2, then round again. */
+function versionFor(fableId: string, attempt: number) {
+  const all = versionsOf(fableId);
+  return all[attempt % all.length];
+}
+
+const pool: Fable[] = [...VERSIONS.values()].flat();
 
 function questionsFor(steps: PassageStep[]) {
   return pool.flatMap((f) => f.questions.filter((q) => steps.includes(q.step)).map((q) => ({ fable: f, q })));
@@ -37,11 +60,12 @@ export function passageQuestion(rng: Rng, level: number, step: Step): Omit<Quest
 }
 
 /** A whole fable lesson: questions come in pairs on the same fable. */
-export function passageLesson(rng: Rng, level: number, step: Step, count: number): Omit<Question, 'id'>[] {
+export function passageLesson(rng: Rng, level: number, step: Step, count: number, attempt = 0): Omit<Question, 'id'>[] {
   const { own, before: earlier = [] } = DRAWS[`${level}${step}`];
   const out: Omit<Question, 'id'>[] = [];
-  for (const fable of shuffle(rng, pool)) {
+  for (const original of shuffle(rng, FABLES)) {
     if (out.length >= count) break;
+    const fable = versionFor(original.id, attempt);
     const mine = fable.questions.filter((q) => own.includes(q.step));
     const before = shuffle(rng, fable.questions.filter((q) => earlier.includes(q.step)));
     const asked = [...mine, ...before].slice(0, Math.max(mine.length, PER_FABLE));

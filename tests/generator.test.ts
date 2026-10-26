@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { generateLesson, LESSONS, stepLabel } from '../src/content/generator';
 import { FEELINGS, NAMES } from '../src/content/words';
 import { FABLES } from '../src/content/fables';
+import { versionsOf } from '../src/content/passages';
 
 const SEEDS = Array.from({ length: 40 }, (_, i) => i * 7919 + 1);
 
@@ -147,6 +148,32 @@ describe('teaching quality', () => {
     const needsHint = new Set(['other-character', 'reported', 'not-in-text']);
     for (const q of [...allQuestions('L03'), ...allQuestions('L04'), ...allQuestions('L05')]) {
       for (const c of q.choices) if (c.lure && needsHint.has(c.lure)) expect(c.hint, c.text).toBeTruthy();
+    }
+  });
+});
+
+describe('fable versions', () => {
+  const versionIndex = (story: string) => {
+    for (const f of FABLES) {
+      const i = versionsOf(f.id).findIndex((v) => v.sentences.join(' ') === story);
+      if (i >= 0) return { id: f.id, i, n: versionsOf(f.id).length };
+    }
+    throw new Error(`unknown story: ${story}`);
+  };
+
+  it('retries rotate through the versions in order: original, variant 1, variant 2, then round again', () => {
+    for (const attempt of [0, 1, 2, 3, 4]) {
+      for (const q of generateLesson(lesson('L06a'), 21, attempt)) {
+        const { i, n } = versionIndex(q.sentences.map((s) => s.text).join(' '));
+        expect(i).toBe(attempt % n);
+      }
+    }
+  });
+
+  it('never repeats the version she just saw when there is another one', () => {
+    for (const f of FABLES) {
+      const n = versionsOf(f.id).length;
+      if (n > 1) for (let a = 0; a < 6; a++) expect(versionsOf(f.id)[a % n]).not.toBe(versionsOf(f.id)[(a + 1) % n]);
     }
   });
 });

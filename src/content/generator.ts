@@ -394,11 +394,15 @@ function makeOne(rng: Rng, lesson: LessonSpec): Omit<Question, 'id'> {
 
 const NAME_PATTERN = new RegExp(`\\b(${NAMES.join('|')})\\b`, 'g');
 
-/** Build a lesson's questions. Same seed, same questions; new seed, new variants. */
-export function generateLesson(lesson: LessonSpec, seed: number): Question[] {
+/**
+ * Build a lesson's questions. Same seed, same questions; new seed, new variants.
+ * For fables, `attempt` (how many times she has tried this lesson) picks the
+ * story versions.
+ */
+export function generateLesson(lesson: LessonSpec, seed: number, attempt = 0): Question[] {
   const rng = makeRng(seed);
   if (lesson.level >= FIRST_FABLE_LEVEL) {
-    return passageLesson(rng, lesson.level, lesson.step, lesson.questionCount).map((q, i) => ({
+    return passageLesson(rng, lesson.level, lesson.step, lesson.questionCount, attempt).map((q, i) => ({
       ...q,
       id: `${lesson.id}-${seed}-${i + 1}`,
     }));

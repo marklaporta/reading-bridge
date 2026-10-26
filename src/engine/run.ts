@@ -48,7 +48,7 @@ export function storyText(q: Question) {
 }
 
 export function startRun(lesson: LessonSpec, progress: Progress, seed = newSeed()): LessonRun {
-  const fresh = generateLesson(lesson, seed);
+  const fresh = generateLesson(lesson, seed, lessonProgress(progress, lesson.id).attempts);
   const earlier = LESSONS.filter((l) => reviewable(lesson, l) && lessonProgress(progress, l.id).passed);
   let questions: RunQuestion[] = fresh;
   if (earlier.length > 0) {
