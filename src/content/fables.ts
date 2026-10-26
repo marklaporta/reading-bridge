@@ -399,8 +399,8 @@ export const FABLES: Fable[] = [
   // ---------- In the 1919 book's own words ----------
   // These passed the grade gate on their original wording (Flesch-Kincaid 4.5 or under,
   // no sentence over 18 words after a light edit, no archaic words) and are shown as
-  // written, apart from the edits listed. They carry fewer question kinds than the
-  // retellings: details, why, title, lesson, story parts, character and prediction.
+  // written, apart from the edits listed. They carry the same question kinds as the
+  // retellings, except where a kind has no clear-cut item for that fable.
   {
     id: 'ant-dove',
     title: 'The Ant and the Dove',
@@ -430,6 +430,11 @@ export const FABLES: Fable[] = [
       { step: 'Sp', prompt: 'What is the Ant’s problem at the start?', answer: 'It cannot get out of the brook.', lures: [['It cannot find food.', 'plausible'], ['A man wants to hurt it.', 'other-character'], ['It is lost in the woods.', 'plausible']], evidence: [0, 1], kind: 'stated', explain: 'The Ant fell into a brook and could not reach the bank.' },
       { step: 'Ch', prompt: 'Which word best describes the Dove?', answer: 'Kind', lures: [['Mean', 'opposite'], ['Lazy', 'plausible'], ['Silly', 'plausible']], evidence: [2], kind: 'inferred', explain: 'The Dove felt pity and dropped the straw to help the Ant.' },
       { step: 'Pr', prompt: 'What will the Ant most likely do?', answer: 'Help the Dove get away', lures: [['Run away and hide', 'plausible'], ['Help the man', 'opposite'], ['Go to sleep', 'plausible']], evidence: [2, 4], kind: 'inferred', explain: 'The Dove saved the Ant. Now the Dove is in danger, so the Ant will try to help.', upTo: 5 },
+      si('7a', 'A Dove saw an Ant fall into a brook.', true, [0], 'These are the exact words of the first sentence.'),
+      si('7a', 'The Ant was thankful to the Dove.', false, [2, 5], 'The story never says "thankful." We figured it out because the Ant helped the Dove back.'),
+      si('7b', 'The Ant floated safely to land.', true, [3], 'The story says the Ant floated safely to shore. Only one word is different.'),
+      si('7b', 'The Ant saved the Dove’s life.', false, [5, 6], 'The story never says this. We figured it out: the sting made the man miss, and the Dove got away.'),
+      { step: '7c', prompt: 'Why did the Ant sting the man?', answer: 'To help the Dove, who had helped it', lures: [['It was hungry.', 'plausible'], ['The man stepped on it.', 'plausible'], ['It wanted the stone.', 'word-match']], evidence: [2, 4, 5], kind: 'inferred', explain: 'The story does not say why. The Dove had saved the Ant, so the Ant saved the Dove.' },
     ],
   },
   {
@@ -450,11 +455,16 @@ export const FABLES: Fable[] = [
       { step: '6a', prompt: 'How did the young Crab walk?', answer: 'Sideways', lures: [['Straight forward', 'opposite'], ['Backward', 'plausible'], ['On his toes', 'word-match']], evidence: [0], kind: 'stated', explain: 'His mother asked why he walked sideways.' },
       { step: '6a', prompt: 'What did the young Crab ask his mother to do?', answer: 'Show him how to walk', lures: [['Turn her toes out', 'word-match'], ['Find him some food', 'plausible'], ['Leave him alone', 'opposite']], evidence: [2], kind: 'stated', explain: 'He said, "Show me how to walk, mother dear."' },
       { step: '6c', prompt: 'Why did the mother fall on her nose?', answer: 'She tried to turn her toes out.', lures: [['Her son pushed her.', 'plausible'], ['She was very sleepy.', 'plausible'], ['The sand was wet.', 'plausible']], evidence: [5], kind: 'stated', explain: 'When she wanted to turn her toes out, she tripped and fell on her nose.' },
-      { step: '8a', prompt: 'Which is the best title for this story?', answer: 'Show, Don’t Just Tell', lures: [['A Crab Falls Down', 'too-narrow'], ['Toes Turned Out', 'too-narrow'], ['The Tortoise and the Hare', 'plausible']], evidence: [0, 1, 2, 3, 4, 5], kind: 'inferred', explain: 'The mother told her son how to walk but could not do it herself. Falling down is only one part.' },
+      { step: '8a', prompt: 'Which is the best title for this story?', answer: 'A Mother Who Couldn’t Do It Either', lures: [['A Crab Falls Down', 'too-narrow'], ['Toes Turned Out', 'too-narrow'], ['The Tortoise and the Hare', 'plausible']], evidence: [0, 1, 2, 3, 4, 5], kind: 'inferred', explain: 'The mother told her son how to walk but could not do it herself. Falling down is only one part.' },
       { step: '8b', prompt: 'What lesson does this story teach?', answer: 'Don’t tell others what to do if you can’t do it yourself.', lures: [['Crabs walk the best.', 'plausible'], ['Always walk straight forward.', 'reported'], ['Never try new things.', 'plausible']], evidence: [1, 4], kind: 'inferred', explain: 'The mother told her son to walk straight, but she could only walk sideways too.' },
       { step: 'Sp', prompt: 'What is the problem in this story?', answer: 'The mother can’t walk the way she tells her son to.', lures: [['The son is lost.', 'plausible'], ['The crabs have no food.', 'plausible'], ['The son won’t listen.', 'opposite']], evidence: [1, 4], kind: 'inferred', explain: 'She said to walk straight forward, but she could walk sideways only.' },
       { step: 'Ch', prompt: 'Which words best describe the young Crab?', answer: 'Willing to learn', lures: [['Rude to his mother', 'opposite'], ['Lazy', 'plausible'], ['Sleepy', 'plausible']], evidence: [2], kind: 'inferred', explain: 'He answered obediently and said, "I want to learn."' },
       { step: 'Pr', prompt: 'What will most likely happen when the mother tries to show him?', answer: 'She will find she can’t walk straight either.', lures: [['She will walk straight with no trouble.', 'opposite'], ['Her son will run away.', 'plausible'], ['She will swim off.', 'plausible']], evidence: [0, 1], kind: 'inferred', explain: 'She is a crab too, and crabs walk sideways, like her son.', upTo: 3 },
+      si('7a', 'The old Crab tried and tried to walk straight forward.', true, [3], 'These are words from the story.'),
+      si('7a', 'The mother could not do what she told her son to do.', false, [1, 4], 'The story never says this. We figured it out: she told him to walk straight, but she could only walk sideways.'),
+      si('7b', 'She could walk only sideways, like her son.', true, [4], 'The story says she could walk sideways only, like her son. Same words in a different order.'),
+      si('7b', 'The mother’s advice did not work.', false, [4, 5], 'The story never says this. We figured it out because when she tried it, she fell on her nose.'),
+      { step: '7c', prompt: 'Why couldn’t the mother walk straight forward?', answer: 'She is a crab, and crabs walk sideways.', lures: [['Her toes hurt.', 'plausible'], ['Her son was in the way.', 'plausible'], ['She was too tired.', 'plausible']], evidence: [4], kind: 'inferred', explain: 'The story does not say why. She walks sideways like her son because they are both crabs.' },
     ],
   },
   {
@@ -481,6 +491,10 @@ export const FABLES: Fable[] = [
       { step: 'Sp', prompt: 'What problem does the Goatherd have after he throws the stone?', answer: 'The Goat’s horn is broken, and the master will see it.', lures: [['The Goat eats all the clover.', 'plausible'], ['The stone is lost.', 'plausible'], ['The master gives him a prize.', 'opposite']], evidence: [3, 6], kind: 'inferred', explain: 'The horn is broken, and as the Goat says, it can speak for itself.' },
       { step: 'Ch', prompt: 'Why did the Goatherd beg the Goat not to tell?', answer: 'He did not want to get in trouble.', lures: [['He wanted the Goat to sing.', 'plausible'], ['He was looking for clover.', 'word-match'], ['He wanted a new horn.', 'plausible']], evidence: [4, 5], kind: 'inferred', explain: 'He was frightened of what the master would do.' },
       { step: 'Pr', prompt: 'What will the Goatherd most likely do next?', answer: 'Try to hide what he did', lures: [['Tell the master right away', 'opposite'], ['Throw another stone', 'plausible'], ['Go to sleep', 'plausible']], evidence: [4], kind: 'inferred', explain: 'He is frightened, so he will most likely try to keep it secret.', upTo: 5 },
+      si('7a', 'The Goatherd was frightened.', true, [4], 'These are the exact words in the story.'),
+      si('7a', 'The master will find out what happened.', false, [6], 'The story never says this. We figured it out because the Goat says the broken horn can speak for itself.'),
+      si('7b', 'The Goat would not listen to him.', true, [2], 'The story says the Goat would not obey him. "Listen to" means the same as "obey."'),
+      { step: '7c', prompt: 'What does the Goat mean by "that broken horn can speak for itself"?', answer: 'Anyone who sees the horn will know what happened.', lures: [['The horn can really talk.', 'literal'], ['The Goat will tell the master.', 'opposite'], ['The horn will grow back.', 'plausible']], evidence: [6], kind: 'inferred', explain: 'A horn can’t talk. The Goat means the master will see the broken horn and know.' },
     ],
   },
   {
@@ -508,6 +522,11 @@ export const FABLES: Fable[] = [
       { step: 'Sp', prompt: 'What happens at the end of the story?', answer: 'The Dog learns that not all round things are eggs.', lures: [['The Dog finds more eggs.', 'plausible'], ['The Dog eats a fish.', 'plausible'], ['The Oyster swims away.', 'plausible']], evidence: [7], kind: 'stated', explain: 'At the end, he says he has learned that all round things are not eggs.' },
       { step: 'Ch', prompt: 'Which word best describes the Dog?', answer: 'Greedy', lures: [['Careful', 'opposite'], ['Shy', 'plausible'], ['Kind', 'plausible']], evidence: [2], kind: 'stated', explain: 'The story says he got so greedy that he swallowed eggs whole.' },
       { step: 'Pr', prompt: 'What will the Dog most likely do?', answer: 'Swallow the oyster whole', lures: [['Leave it alone', 'opposite'], ['Give it to a hen', 'plausible'], ['Bury it in the sand', 'plausible']], evidence: [2, 4], kind: 'inferred', explain: 'He swallows round things whole, so he will most likely swallow the oyster too.', upTo: 5 },
+      si('7a', 'He visited the hen house very often.', true, [1], 'These are the exact words in the story.'),
+      si('7a', 'The Dog thought the Oyster was an egg.', false, [5, 7], 'The story never says this. We figured it out because he swallowed it whole and then said not all round things are eggs.'),
+      si('7b', 'He would gulp the eggs whole.', true, [2], 'The story says he would swallow the eggs whole. "Gulp" means the same as "swallow."'),
+      si('7b', 'The Dog will be more careful next time.', false, [7], 'The story never says this. We figured it out because he says he has learned something.'),
+      { step: '7c', prompt: 'Why did the Dog swallow the Oyster so fast?', answer: 'He was used to gulping eggs without looking.', lures: [['He was scared of it.', 'plausible'], ['Someone told him to.', 'plausible'], ['He wanted to hide it.', 'plausible']], evidence: [2, 5], kind: 'inferred', explain: 'The story does not say why. He always swallowed round eggs whole, so he did the same thing without looking.' },
     ],
   },
   {
@@ -534,6 +553,11 @@ export const FABLES: Fable[] = [
       { step: 'Sp', prompt: 'Where does the story happen?', answer: 'In a meadow', lures: [['In a barn', 'plausible'], ['By the sea', 'plausible'], ['In a forest', 'plausible']], evidence: [0], kind: 'stated', explain: 'The Gnat flew over the meadow.' },
       { step: 'Ch', prompt: 'Which words best describe the Gnat?', answer: 'Thinks he is very important', lures: [['Shy and quiet', 'opposite'], ['Very hungry', 'plausible'], ['Mean to the Bull', 'plausible']], evidence: [0, 4], kind: 'inferred', explain: 'He made a lot of buzzing and thought the Bull would be glad to see him go.' },
       { step: 'Pr', prompt: 'How will the Bull most likely answer?', answer: 'He will say he did not notice the Gnat.', lures: [['He will thank the Gnat for leaving.', 'reported'], ['He will ask the Gnat to stay forever.', 'plausible'], ['He will chase the Gnat away.', 'plausible']], evidence: [0, 1], kind: 'inferred', explain: 'A tiny gnat on the tip of a big bull’s horn is easy not to notice.', upTo: 5 },
+      si('7a', 'He settled on the tip of one of the horns of a Bull.', true, [1], 'These are the exact words in the story.'),
+      si('7a', 'The Gnat thought he was important to the Bull.', false, [4], 'The story never says this. We figured it out because he thought the Bull would be glad to see him go.'),
+      si('7b', 'The Bull did not even know the Gnat was there.', true, [6], 'The Bull says, "I did not even know you were there." Those are the story’s own words.'),
+      si('7b', 'The Bull is much bigger than the Gnat.', false, [0, 1], 'The story never says this. We figured it out because a gnat is so small it could rest on the tip of a horn.'),
+      { step: '7c', prompt: 'Why didn’t the Bull know the Gnat was there?', answer: 'The Gnat was too tiny to notice.', lures: [['The Bull was asleep.', 'plausible'], ['The Gnat was hiding.', 'plausible'], ['The Bull could not hear.', 'plausible']], evidence: [0, 1, 6], kind: 'inferred', explain: 'The story does not say why, but it calls the Gnat "so small a creature." Something that tiny is easy not to notice.' },
     ],
   },
   {
@@ -562,6 +586,11 @@ export const FABLES: Fable[] = [
       { step: '8b', prompt: 'What lesson does this story teach?', answer: 'Don’t let what you hope for fool you.', lures: [['Logs float in the sea.', 'too-narrow'], ['Always look for gold.', 'plausible'], ['Never walk by the sea.', 'plausible']], evidence: [2, 8, 9], kind: 'inferred', explain: 'They hoped for treasure, but it was only a log.' },
       { step: 'Sp', prompt: 'How does the story end?', answer: 'The Travelers find only a log.', lures: [['They find a treasure ship.', 'opposite'], ['They catch some fish.', 'plausible'], ['They go home rich.', 'opposite']], evidence: [9], kind: 'stated', explain: 'In the end, they found nothing but a water-soaked log.' },
       { step: 'Ch', prompt: 'What did the Travelers hope to find?', answer: 'Treasure', lures: [['A friend', 'plausible'], ['Seashells', 'plausible'], ['A log', 'word-match']], evidence: [2, 8], kind: 'inferred', explain: 'They hoped it was a ship with treasure, and then a chest of gold.' },
+      si('7a', 'The waves washed it up on shore.', true, [7], 'These are the exact words in the story.'),
+      si('7a', 'The Travelers were disappointed.', false, [8, 9], 'The story never says "disappointed." We figured it out: they hoped for gold and found only a log.'),
+      si('7b', 'Two Travelers were walking by the seashore.', true, [0], 'The story says along the seashore. Only one word is different.'),
+      si('7b', 'The Travelers wanted to get rich.', false, [2, 8], 'The story never says this. We figured it out because they kept hoping it was treasure or gold.'),
+      { step: '7c', prompt: 'Why did the Travelers keep guessing wrong?', answer: 'The object was too far away to see clearly.', lures: [['They did not like the sea.', 'plausible'], ['A fisherman tricked them.', 'plausible'], ['They were looking the wrong way.', 'plausible']], evidence: [1, 3, 6], kind: 'inferred', explain: 'The story does not say why. The object was far out and only slowly came nearer, so they could not see what it was.' },
     ],
   },
   {
@@ -596,6 +625,11 @@ export const FABLES: Fable[] = [
       { step: 'Sp', prompt: 'What happens at the end?', answer: 'The Crane flies high while the Peacock stays on the ground.', lures: [['The Peacock flies higher.', 'opposite'], ['The birds become friends.', 'plausible'], ['The Crane hides in the barnyard.', 'other-character']], evidence: [7, 8], kind: 'stated', explain: 'The Peacock stood among the barnyard birds, and the Crane soared into the sky.' },
       { step: 'Ch', prompt: 'Which word best describes the Peacock?', answer: 'Proud', lures: [['Shy', 'opposite'], ['Kind', 'plausible'], ['Sleepy', 'plausible']], evidence: [0], kind: 'stated', explain: 'The story says he was puffed up with pride.' },
       { step: 'Pr', prompt: 'What will most likely happen next?', answer: 'The Peacock won’t be able to follow.', lures: [['The Peacock will fly higher.', 'opposite'], ['The Crane will fall down.', 'plausible'], ['They will both sit down.', 'plausible']], evidence: [5, 6], kind: 'inferred', explain: 'The Crane flew up with broad wings. A peacock in the barnyard can’t fly that high.', upTo: 7 },
+      si('7a', 'The Crane spread his broad wings and flew up toward the sun.', true, [5], 'These are the exact words in the story.'),
+      si('7a', 'The Peacock could not fly as high as the Crane.', false, [7, 8], 'The story never says this. We figured it out because the Crane soared into the sky and the Peacock stayed in the barnyard.'),
+      si('7b', 'He spread his pretty tail in the Sun.', true, [1], 'The story says his beautiful tail. "Pretty" means the same as "beautiful."'),
+      si('7b', 'The Crane was not impressed by the tail.', false, [5, 6], 'The story never says this. We figured it out because the Crane just flew off and said, "Follow me if you can."'),
+      { step: '7c', prompt: 'Why did the Crane say "Follow me if you can"?', answer: 'To show that flying high matters more than a pretty tail', lures: [['He wanted a race on the ground.', 'plausible'], ['He liked the Peacock’s tail.', 'opposite'], ['He was lost.', 'plausible']], evidence: [4, 5, 6], kind: 'inferred', explain: 'The story does not say why. The Peacock bragged about his tail, so the Crane showed what his own wings could do.' },
     ],
   },
 ];
