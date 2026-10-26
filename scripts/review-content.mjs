@@ -80,9 +80,11 @@ function readabilityProblems(sentences) {
 // Each unit: some text plus questions with their keyed answers.
 const units = [];
 for (const f of FABLES) {
-  const qs = f.questions.filter((q) => ['Sp', 'Ch', 'Pr'].includes(q.step));
+  // Fables in the 1919 wording are new, so all of their questions are reviewed.
+  const qs = f.edits ? f.questions : f.questions.filter((q) => ['Sp', 'Ch', 'Pr'].includes(q.step));
   units.push({
     id: `fable:${f.id}`,
+    ownWords: !!f.edits,
     text: f.sentences.join(' '),
     questions: qs.map((q) => ({ ...q, shown: q.upTo ? f.sentences.slice(0, q.upTo).join(' ') : undefined })),
   });
@@ -108,6 +110,7 @@ for (const p of PAIRS) {
 for (const t of LONG_TEXTS) {
   units.push({
     id: `long:${t.id}`,
+    ownWords: !!t.edits,
     fact: t.kind === 'fact',
     text: [
       t.kind === 'fact' ? `HEADING: ${t.title}\nPICTURE CAPTION: ${t.caption}` : `TITLE: ${t.title}`,
@@ -149,7 +152,7 @@ const prompt = (u) => {
   }));
   return `You review reading questions for a 7 to 9 year old (grades 2 to 3). Be strict about whether each question has exactly one defensible answer from the text.
 
-Know the design so you don't flag it: some questions are deliberately easy; "most likely" prediction questions ask for the best guess from clues; a "story" given inside a question replaces the main text for that question only. Only list a problem if it would confuse or mislead a child, if a question has more than one defensible answer, or if the keyed facts are wrong.
+${u.ownWords ? 'This text keeps an old author\'s own wording (from 1879 or 1919), with only light edits. Judge gradeFit on that wording: in "archaic", list every word or phrase a 7 to 9 year old today would not know (old-fashioned or rare words), and set gradeFit false if there are so many that the text is hard to follow.\n\n' : ''}Know the design so you don't flag it: some questions are deliberately easy; "most likely" prediction questions ask for the best guess from clues; a "story" given inside a question replaces the main text for that question only. Only list a problem if it would confuse or mislead a child, if a question has more than one defensible answer, or if the keyed facts are wrong.
 
 TEXT:
 ${u.text}
@@ -161,7 +164,7 @@ Reply with only JSON:
 {
   "answers": [ { "n": 1, "choice": "<exact text of the choice you pick>" }, ... ],
   "gradeFit": true or false (vocabulary and sentences suit grades 2 to 3),
-  "appropriate": true or false (no frightening violence, stereotypes or unkind wording),${u.fact ? '\n  "factual": true or false (every fact about the animal is accurate for a children\'s text),' : ''}
+  "appropriate": true or false (no frightening violence, stereotypes or unkind wording),${u.ownWords ? '\n  "archaic": [ "word or phrase", ... ],' : ''}${u.fact ? '\n  "factual": true or false (every fact about the animal is accurate for a children\'s text),' : ''}
   "problems": [ "short note", ... ]
 }`;
 };

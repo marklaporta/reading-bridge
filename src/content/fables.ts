@@ -38,9 +38,16 @@ export interface Fable {
   sourceUrl: string;
   sentences: string[];
   questions: PassageQuestion[];
+  /**
+   * Set on fables in the 1919 book's own words: every change made to that wording.
+   * Absent on retellings, which are new wording by Claude.
+   */
+  edits?: string[];
 }
 
 const SOURCE = 'Retold from The Aesop for Children (1919), public domain';
+const ORIGINAL = 'The Aesop for Children (1919), in its own words with light edits, public domain';
+const NO_MORAL = 'The moral line is not shown, since it answers the lesson question.';
 const SOURCE_URL = 'https://www.gutenberg.org/ebooks/19994';
 
 export const SAID = 'The story said it';
@@ -386,6 +393,209 @@ export const FABLES: Fable[] = [
       { step: 'Ch', prompt: 'Which word best describes the farmer?', answer: 'Greedy', lures: [['Patient', 'opposite'], ['Kind', 'plausible'], ['Lazy', 'plausible']], evidence: [2, 3], kind: 'inferred', explain: 'He was already rich but still wanted more, faster.' },
       { step: 'Ch', prompt: 'What did the farmer want?', answer: 'To get rich faster', lures: [['To have a pet', 'plausible'], ['To plant a garden', 'plausible'], ['To eat the eggs', 'plausible']], evidence: [2], kind: 'stated', explain: 'He wanted to get rich even faster.' },
       { step: 'Pr', prompt: 'What will the farmer most likely do next?', answer: 'Try to get all the gold at once', lures: [['Give the goose away for free', 'plausible'], ['Stop wanting money', 'opposite'], ['Plant a garden', 'plausible']], evidence: [2], kind: 'inferred', explain: 'He wants to get rich faster, so he will try to get all the gold at once.', upTo: 3 },
+    ],
+  },
+
+  // ---------- In the 1919 book's own words ----------
+  // These passed the grade gate on their original wording (Flesch-Kincaid 4.5 or under,
+  // no sentence over 18 words after a light edit, no archaic words) and are shown as
+  // written, apart from the edits listed. They carry fewer question kinds than the
+  // retellings: details, why, title, lesson, story parts, character and prediction.
+  {
+    id: 'ant-dove',
+    title: 'The Ant and the Dove',
+    source: ORIGINAL,
+    sourceUrl: SOURCE_URL,
+    sentences: [
+      'A Dove saw an Ant fall into a brook.',
+      'The Ant struggled in vain to reach the bank.',
+      'In pity, the Dove dropped a blade of straw close beside it.',
+      'Clinging to the straw, the Ant floated safely to shore.',
+      'Soon after, the Ant saw a man getting ready to kill the Dove with a stone.',
+      'But just as he cast the stone, the Ant stung him in the heel.',
+      'The pain made him miss his aim, and the startled Dove flew to safety in a distant wood.',
+    ],
+    edits: [
+      'Split "The Ant struggled in vain to reach the bank, and in pity, the Dove dropped..." into two sentences.',
+      'Cut the aside "like a shipwrecked sailor to a broken spar."',
+      'Split the last sentence at "so that the pain made him miss his aim" ("so that" dropped).',
+      NO_MORAL,
+    ],
+    questions: [
+      { step: '6a', prompt: 'What did the Dove drop for the Ant?', answer: 'A blade of straw', lures: [['A leaf', 'plausible'], ['A stone', 'word-match'], ['A stick', 'plausible']], evidence: [2], kind: 'stated', explain: 'The Dove dropped a blade of straw close beside the Ant.' },
+      { step: '6a', prompt: 'Where did the Ant fall?', answer: 'Into a brook', lures: [['Into a hole', 'plausible'], ['Into a nest', 'plausible'], ['Into the woods', 'word-match']], evidence: [0], kind: 'stated', explain: 'The first sentence says the Ant fell into a brook.' },
+      { step: '6c', prompt: 'Why did the man miss the Dove?', answer: 'The Ant stung his heel.', lures: [['The Dove flew too fast.', 'plausible'], ['The stone was too heavy.', 'plausible'], ['The Ant shouted at him.', 'plausible']], evidence: [5, 6], kind: 'stated', explain: 'The Ant stung him in the heel, and the pain made him miss.' },
+      { step: '8a', prompt: 'Which is the best title for this story?', answer: 'A Kindness Paid Back', lures: [['An Ant Falls in a Brook', 'too-narrow'], ['A Man Throws a Stone', 'too-narrow'], ['The Lion and the Mouse', 'plausible']], evidence: [0, 1, 2, 3, 4, 5, 6], kind: 'inferred', explain: 'The Dove helped the Ant, and then the Ant helped the Dove. The brook and the stone are only parts.' },
+      { step: '8b', prompt: 'What lesson does this story teach?', answer: 'A kindness is never wasted.', lures: [['Ants are better than doves.', 'plausible'], ['Never go near a brook.', 'too-narrow'], ['Stones are dangerous.', 'word-match']], evidence: [2, 5], kind: 'inferred', explain: 'The Dove was kind to the Ant, and later that kindness saved the Dove.' },
+      { step: 'Sp', prompt: 'What is the Ant’s problem at the start?', answer: 'It cannot get out of the brook.', lures: [['It cannot find food.', 'plausible'], ['A man wants to hurt it.', 'other-character'], ['It is lost in the woods.', 'plausible']], evidence: [0, 1], kind: 'stated', explain: 'The Ant fell into a brook and could not reach the bank.' },
+      { step: 'Ch', prompt: 'Which word best describes the Dove?', answer: 'Kind', lures: [['Mean', 'opposite'], ['Lazy', 'plausible'], ['Silly', 'plausible']], evidence: [2], kind: 'inferred', explain: 'The Dove felt pity and dropped the straw to help the Ant.' },
+      { step: 'Pr', prompt: 'What will the Ant most likely do?', answer: 'Help the Dove get away', lures: [['Run away and hide', 'plausible'], ['Help the man', 'opposite'], ['Go to sleep', 'plausible']], evidence: [2, 4], kind: 'inferred', explain: 'The Dove saved the Ant. Now the Dove is in danger, so the Ant will try to help.', upTo: 5 },
+    ],
+  },
+  {
+    id: 'young-crab',
+    title: 'The Young Crab and His Mother',
+    source: ORIGINAL,
+    sourceUrl: SOURCE_URL,
+    sentences: [
+      '"Why in the world do you walk sideways like that?" said a Mother Crab to her son.',
+      '"You should always walk straight forward with your toes turned out."',
+      '"Show me how to walk, mother dear," answered the little Crab obediently, "I want to learn."',
+      'So the old Crab tried and tried to walk straight forward.',
+      'But she could walk sideways only, like her son.',
+      'And when she wanted to turn her toes out she tripped and fell on her nose.',
+    ],
+    edits: ['Italics on the second "tried" not shown.', NO_MORAL],
+    questions: [
+      { step: '6a', prompt: 'How did the young Crab walk?', answer: 'Sideways', lures: [['Straight forward', 'opposite'], ['Backward', 'plausible'], ['On his toes', 'word-match']], evidence: [0], kind: 'stated', explain: 'His mother asked why he walked sideways.' },
+      { step: '6a', prompt: 'What did the young Crab ask his mother to do?', answer: 'Show him how to walk', lures: [['Turn her toes out', 'word-match'], ['Find him some food', 'plausible'], ['Leave him alone', 'opposite']], evidence: [2], kind: 'stated', explain: 'He said, "Show me how to walk, mother dear."' },
+      { step: '6c', prompt: 'Why did the mother fall on her nose?', answer: 'She tried to turn her toes out.', lures: [['Her son pushed her.', 'plausible'], ['She was very sleepy.', 'plausible'], ['The sand was wet.', 'plausible']], evidence: [5], kind: 'stated', explain: 'When she wanted to turn her toes out, she tripped and fell on her nose.' },
+      { step: '8a', prompt: 'Which is the best title for this story?', answer: 'Show, Don’t Just Tell', lures: [['A Crab Falls Down', 'too-narrow'], ['Toes Turned Out', 'too-narrow'], ['The Tortoise and the Hare', 'plausible']], evidence: [0, 1, 2, 3, 4, 5], kind: 'inferred', explain: 'The mother told her son how to walk but could not do it herself. Falling down is only one part.' },
+      { step: '8b', prompt: 'What lesson does this story teach?', answer: 'Don’t tell others what to do if you can’t do it yourself.', lures: [['Crabs walk the best.', 'plausible'], ['Always walk straight forward.', 'reported'], ['Never try new things.', 'plausible']], evidence: [1, 4], kind: 'inferred', explain: 'The mother told her son to walk straight, but she could only walk sideways too.' },
+      { step: 'Sp', prompt: 'What is the problem in this story?', answer: 'The mother can’t walk the way she tells her son to.', lures: [['The son is lost.', 'plausible'], ['The crabs have no food.', 'plausible'], ['The son won’t listen.', 'opposite']], evidence: [1, 4], kind: 'inferred', explain: 'She said to walk straight forward, but she could walk sideways only.' },
+      { step: 'Ch', prompt: 'Which words best describe the young Crab?', answer: 'Willing to learn', lures: [['Rude to his mother', 'opposite'], ['Lazy', 'plausible'], ['Sleepy', 'plausible']], evidence: [2], kind: 'inferred', explain: 'He answered obediently and said, "I want to learn."' },
+      { step: 'Pr', prompt: 'What will most likely happen when the mother tries to show him?', answer: 'She will find she can’t walk straight either.', lures: [['She will walk straight with no trouble.', 'opposite'], ['Her son will run away.', 'plausible'], ['She will swim off.', 'plausible']], evidence: [0, 1], kind: 'inferred', explain: 'She is a crab too, and crabs walk sideways, like her son.', upTo: 3 },
+    ],
+  },
+  {
+    id: 'goatherd-goat',
+    title: 'The Goatherd and the Goat',
+    source: ORIGINAL,
+    sourceUrl: SOURCE_URL,
+    sentences: [
+      'A Goat strayed away from the flock, tempted by a patch of clover.',
+      'The Goatherd tried to call it back, but in vain.',
+      'It would not obey him.',
+      'Then he picked up a stone and threw it, breaking the Goat’s horn.',
+      'The Goatherd was frightened.',
+      '"Do not tell the master," he begged the Goat.',
+      '"No," said the Goat, "that broken horn can speak for itself!"',
+    ],
+    edits: [NO_MORAL],
+    questions: [
+      { step: '6a', prompt: 'What made the Goat wander away?', answer: 'A patch of clover', lures: [['A loud noise', 'plausible'], ['A stone', 'word-match'], ['Another goat', 'plausible']], evidence: [0], kind: 'stated', explain: 'The Goat was tempted by a patch of clover.' },
+      { step: '6a', prompt: 'What did the Goatherd throw?', answer: 'A stone', lures: [['A stick', 'plausible'], ['A ball', 'plausible'], ['Some clover', 'word-match']], evidence: [3], kind: 'stated', explain: 'He picked up a stone and threw it.' },
+      { step: '6c', prompt: 'Why was the Goatherd frightened?', answer: 'He had broken the Goat’s horn.', lures: [['The Goat ran away for good.', 'plausible'], ['A wolf came.', 'plausible'], ['He lost the flock.', 'plausible']], evidence: [3, 4], kind: 'inferred', explain: 'The stone broke the Goat’s horn, and then the Goatherd was frightened.' },
+      { step: '8a', prompt: 'Which is the best title for this story?', answer: 'You Can’t Hide What You Did', lures: [['A Patch of Clover', 'too-narrow'], ['The Goat Who Ran Away', 'too-narrow'], ['The Fox and the Stork', 'plausible']], evidence: [0, 1, 2, 3, 4, 5, 6], kind: 'inferred', explain: 'The Goatherd wanted to hide what he did, but the broken horn showed it.' },
+      { step: '8b', prompt: 'What lesson does this story teach?', answer: 'You can’t hide a bad thing you did.', lures: [['Goats love clover.', 'word-match'], ['Never throw stones at a tree.', 'plausible'], ['Always run away from the flock.', 'plausible']], evidence: [6], kind: 'inferred', explain: 'The Goat says the broken horn can speak for itself. Everyone will see it.' },
+      { step: 'Sp', prompt: 'What problem does the Goatherd have after he throws the stone?', answer: 'The Goat’s horn is broken, and the master will see it.', lures: [['The Goat eats all the clover.', 'plausible'], ['The stone is lost.', 'plausible'], ['The master gives him a prize.', 'opposite']], evidence: [3, 6], kind: 'inferred', explain: 'The horn is broken, and as the Goat says, it can speak for itself.' },
+      { step: 'Ch', prompt: 'Why did the Goatherd beg the Goat not to tell?', answer: 'He did not want to get in trouble.', lures: [['He wanted the Goat to sing.', 'plausible'], ['He was looking for clover.', 'word-match'], ['He wanted a new horn.', 'plausible']], evidence: [4, 5], kind: 'inferred', explain: 'He was frightened of what the master would do.' },
+      { step: 'Pr', prompt: 'What will the Goatherd most likely do next?', answer: 'Try to hide what he did', lures: [['Tell the master right away', 'opposite'], ['Throw another stone', 'plausible'], ['Go to sleep', 'plausible']], evidence: [4], kind: 'inferred', explain: 'He is frightened, so he will most likely try to keep it secret.', upTo: 5 },
+    ],
+  },
+  {
+    id: 'dog-oyster',
+    title: 'The Dog and the Oyster',
+    source: ORIGINAL,
+    sourceUrl: SOURCE_URL,
+    sentences: [
+      'There was once a Dog who was very fond of eggs.',
+      'He visited the hen house very often.',
+      'At last he got so greedy that he would swallow the eggs whole.',
+      'One day the Dog wandered down to the seashore.',
+      'There he spied an Oyster.',
+      'In a twinkling the Oyster was resting in the Dog’s stomach, shell and all.',
+      'It pained the Dog a good deal, as you can guess.',
+      '"I’ve learned that all round things are not eggs," he said groaning.',
+    ],
+    edits: ['Split "He visited the hen house very often and at last got so greedy..." into two sentences ("he" added).', NO_MORAL],
+    questions: [
+      { step: '6a', prompt: 'What food did the Dog love?', answer: 'Eggs', lures: [['Oysters', 'word-match'], ['Bones', 'plausible'], ['Fish', 'plausible']], evidence: [0], kind: 'stated', explain: 'The Dog was very fond of eggs.' },
+      { step: '6a', prompt: 'Where did the Dog find the Oyster?', answer: 'At the seashore', lures: [['In the hen house', 'word-match'], ['In a tree', 'plausible'], ['In his bowl', 'plausible']], evidence: [3, 4], kind: 'stated', explain: 'He wandered down to the seashore, and there he spied an Oyster.' },
+      { step: '6c', prompt: 'Why did the Dog’s stomach hurt?', answer: 'He swallowed an oyster, shell and all.', lures: [['He ate too many eggs.', 'word-match'], ['He ran too fast.', 'plausible'], ['He drank sea water.', 'plausible']], evidence: [5, 6], kind: 'stated', explain: 'The Oyster went into his stomach, shell and all, and it pained him.' },
+      { step: '8a', prompt: 'Which is the best title for this story?', answer: 'Look Before You Gulp', lures: [['A Trip to the Seashore', 'too-narrow'], ['The Hen House', 'too-narrow'], ['The Crow and the Pitcher', 'plausible']], evidence: [0, 1, 2, 3, 4, 5, 6, 7], kind: 'inferred', explain: 'The Dog gulped without looking and got hurt. The seashore and hen house are only parts.' },
+      { step: '8b', prompt: 'What lesson does this story teach?', answer: 'If you rush, you can make a painful mistake.', lures: [['Oysters taste like eggs.', 'plausible'], ['Dogs should eat eggs.', 'word-match'], ['Never go to the seashore.', 'too-narrow']], evidence: [2, 5, 6], kind: 'inferred', explain: 'He swallowed without looking, and it hurt him.' },
+      { step: 'Sp', prompt: 'What happens at the end of the story?', answer: 'The Dog learns that not all round things are eggs.', lures: [['The Dog finds more eggs.', 'plausible'], ['The Dog eats a fish.', 'plausible'], ['The Oyster swims away.', 'plausible']], evidence: [7], kind: 'stated', explain: 'At the end, he says he has learned that all round things are not eggs.' },
+      { step: 'Ch', prompt: 'Which word best describes the Dog?', answer: 'Greedy', lures: [['Careful', 'opposite'], ['Shy', 'plausible'], ['Kind', 'plausible']], evidence: [2], kind: 'stated', explain: 'The story says he got so greedy that he swallowed eggs whole.' },
+      { step: 'Pr', prompt: 'What will the Dog most likely do?', answer: 'Swallow the oyster whole', lures: [['Leave it alone', 'opposite'], ['Give it to a hen', 'plausible'], ['Bury it in the sand', 'plausible']], evidence: [2, 4], kind: 'inferred', explain: 'He swallows round things whole, so he will most likely swallow the oyster too.', upTo: 5 },
+    ],
+  },
+  {
+    id: 'gnat-bull',
+    title: 'The Gnat and the Bull',
+    source: ORIGINAL,
+    sourceUrl: SOURCE_URL,
+    sentences: [
+      'A Gnat flew over the meadow with much buzzing for so small a creature.',
+      'He settled on the tip of one of the horns of a Bull.',
+      'After he had rested a short time, he made ready to fly away.',
+      'But before he left he begged the Bull’s pardon for having used his horn for a resting place.',
+      '"You must be very glad to have me go now," he said.',
+      '"It’s all the same to me," replied the Bull.',
+      '"I did not even know you were there."',
+    ],
+    edits: ['Split the first sentence at "and settled on the tip" ("He" added).', NO_MORAL],
+    questions: [
+      { step: '6a', prompt: 'Where did the Gnat rest?', answer: 'On the Bull’s horn', lures: [['On a flower', 'plausible'], ['On the Bull’s back', 'plausible'], ['In the meadow grass', 'word-match']], evidence: [1], kind: 'stated', explain: 'He settled on the tip of one of the Bull’s horns.' },
+      { step: '6a', prompt: 'What did the Gnat do before he left?', answer: 'He said sorry for using the horn.', lures: [['He bit the Bull.', 'plausible'], ['He sang a song.', 'plausible'], ['He ate some grass.', 'plausible']], evidence: [3], kind: 'stated', explain: 'He begged the Bull’s pardon, which means he said sorry.' },
+      { step: '6c', prompt: 'Why didn’t the Bull care when the Gnat left?', answer: 'He did not even know the Gnat was there.', lures: [['He was glad the Gnat left.', 'reported'], ['He was asleep.', 'plausible'], ['He liked the buzzing.', 'plausible']], evidence: [6], kind: 'stated', explain: 'The Bull said, "I did not even know you were there."' },
+      { step: '8a', prompt: 'Which is the best title for this story?', answer: 'Not as Big as He Thought', lures: [['A Bull in a Meadow', 'too-narrow'], ['A Gnat Takes a Rest', 'too-narrow'], ['The Lion and the Mouse', 'plausible']], evidence: [0, 1, 2, 3, 4, 5, 6], kind: 'inferred', explain: 'The Gnat thought he mattered a lot, but the Bull never noticed him.' },
+      { step: '8b', prompt: 'What lesson does this story teach?', answer: 'We may matter less to others than we think.', lures: [['Bulls are very kind.', 'plausible'], ['Never rest on a horn.', 'too-narrow'], ['Gnats are loud.', 'word-match']], evidence: [4, 6], kind: 'inferred', explain: 'The Gnat thought the Bull would be glad he left, but the Bull had not even noticed him.' },
+      { step: 'Sp', prompt: 'Where does the story happen?', answer: 'In a meadow', lures: [['In a barn', 'plausible'], ['By the sea', 'plausible'], ['In a forest', 'plausible']], evidence: [0], kind: 'stated', explain: 'The Gnat flew over the meadow.' },
+      { step: 'Ch', prompt: 'Which words best describe the Gnat?', answer: 'Thinks he is very important', lures: [['Shy and quiet', 'opposite'], ['Very hungry', 'plausible'], ['Mean to the Bull', 'plausible']], evidence: [0, 4], kind: 'inferred', explain: 'He made a lot of buzzing and thought the Bull would be glad to see him go.' },
+      { step: 'Pr', prompt: 'How will the Bull most likely answer?', answer: 'He will say he did not notice the Gnat.', lures: [['He will thank the Gnat for leaving.', 'reported'], ['He will ask the Gnat to stay forever.', 'plausible'], ['He will chase the Gnat away.', 'plausible']], evidence: [0, 1], kind: 'inferred', explain: 'A tiny gnat on the tip of a big bull’s horn is easy not to notice.', upTo: 5 },
+    ],
+  },
+  {
+    id: 'travelers-sea',
+    title: 'The Travelers and the Sea',
+    source: ORIGINAL,
+    sourceUrl: SOURCE_URL,
+    sentences: [
+      'Two Travelers were walking along the seashore.',
+      'Far out they saw something riding on the waves.',
+      '"Look," said one, "a great ship rides in from distant lands, bearing rich treasures!"',
+      'The object they saw came ever nearer the shore.',
+      '"No," said the other, "that is not a treasure ship.',
+      'That is some fisherman’s boat, with the day’s catch of tasty fish."',
+      'Still nearer came the object.',
+      'The waves washed it up on shore.',
+      '"It is a chest of gold lost from some wreck," they cried.',
+      'Both Travelers rushed to the beach, but there they found nothing but a water-soaked log.',
+    ],
+    edits: ['"skiff" changed to "boat".', '"savoury" changed to "tasty".', NO_MORAL],
+    questions: [
+      { step: '6a', prompt: 'Where were the Travelers walking?', answer: 'Along the seashore', lures: [['Through a forest', 'plausible'], ['On a ship', 'word-match'], ['In a town', 'plausible']], evidence: [0], kind: 'stated', explain: 'The first sentence says they were walking along the seashore.' },
+      { step: '6a', prompt: 'What did they find in the end?', answer: 'A water-soaked log', lures: [['A chest of gold', 'reported'], ['A fishing boat', 'reported'], ['A great ship', 'reported']], evidence: [9], kind: 'stated', explain: 'They found nothing but a water-soaked log. The other things were only guesses.' },
+      { step: '6c', prompt: 'Why did the Travelers rush to the beach?', answer: 'They thought it was a chest of gold.', lures: [['They wanted to swim.', 'plausible'], ['A fisherman called them.', 'plausible'], ['It started to rain.', 'plausible']], evidence: [8, 9], kind: 'stated', explain: 'They cried that it was a chest of gold, and both rushed to the beach.' },
+      { step: '8a', prompt: 'Which is the best title for this story?', answer: 'Hoping Too Much', lures: [['A Walk by the Sea', 'too-narrow'], ['A Fisherman’s Boat', 'word-match'], ['The Ants and the Grasshopper', 'plausible']], evidence: [2, 5, 8, 9], kind: 'inferred', explain: 'Each time, they hoped it was something great, and it was only a log.' },
+      { step: '8b', prompt: 'What lesson does this story teach?', answer: 'Don’t let what you hope for fool you.', lures: [['Logs float in the sea.', 'too-narrow'], ['Always look for gold.', 'plausible'], ['Never walk by the sea.', 'plausible']], evidence: [2, 8, 9], kind: 'inferred', explain: 'They hoped for treasure, but it was only a log.' },
+      { step: 'Sp', prompt: 'How does the story end?', answer: 'The Travelers find only a log.', lures: [['They find a treasure ship.', 'opposite'], ['They catch some fish.', 'plausible'], ['They go home rich.', 'opposite']], evidence: [9], kind: 'stated', explain: 'In the end, they found nothing but a water-soaked log.' },
+      { step: 'Ch', prompt: 'What did the Travelers hope to find?', answer: 'Treasure', lures: [['A friend', 'plausible'], ['Seashells', 'plausible'], ['A log', 'word-match']], evidence: [2, 8], kind: 'inferred', explain: 'They hoped it was a ship with treasure, and then a chest of gold.' },
+    ],
+  },
+  {
+    id: 'peacock-crane',
+    title: 'The Peacock and the Crane',
+    source: ORIGINAL,
+    sourceUrl: SOURCE_URL,
+    sentences: [
+      'A Peacock, puffed up with pride, met a Crane one day.',
+      'To impress him, he spread his beautiful tail in the Sun.',
+      '"Look," he said.',
+      '"What do you have to compare with this?',
+      'I am dressed in all the colors of the rainbow, while your feathers are gray as dust!"',
+      'The Crane spread his broad wings and flew up toward the sun.',
+      '"Follow me if you can," he said.',
+      'But the Peacock stood where he was among the birds of the barnyard.',
+      'The Crane soared far up into the blue sky.',
+    ],
+    edits: [
+      'Split the first sentence at "and to impress him spread his gorgeous tail".',
+      '"vanity" changed to "pride"; "gorgeous" to "beautiful"; "glory" to "colors".',
+      '"What have you to compare with this?" changed to "What do you have to compare with this?"',
+      'Split the last sentence at "while the Crane soared"; "in freedom" cut.',
+      NO_MORAL,
+    ],
+    questions: [
+      { step: '6a', prompt: 'What did the Peacock show the Crane?', answer: 'His beautiful tail', lures: [['His broad wings', 'other-character'], ['His nest', 'plausible'], ['A rainbow', 'word-match']], evidence: [1], kind: 'stated', explain: 'He spread his beautiful tail in the Sun.' },
+      { step: '6a', prompt: 'Where did the Crane fly?', answer: 'Up into the blue sky', lures: [['Into the barnyard', 'word-match'], ['Into a tree', 'plausible'], ['Down to a pond', 'plausible']], evidence: [5, 8], kind: 'stated', explain: 'The Crane soared far up into the blue sky.' },
+      { step: '6c', prompt: 'Why did the Peacock spread his tail?', answer: 'He wanted to impress the Crane.', lures: [['He was cold.', 'plausible'], ['He wanted to fly.', 'plausible'], ['The Crane asked to see it.', 'plausible']], evidence: [1], kind: 'stated', explain: 'The story says he did it to impress the Crane.' },
+      { step: '8a', prompt: 'Which is the best title for this story?', answer: 'Pretty Is Not Everything', lures: [['Gray as Dust', 'too-narrow'], ['A Day in the Barnyard', 'too-narrow'], ['The Dog and His Reflection', 'plausible']], evidence: [4, 7, 8], kind: 'inferred', explain: 'The Peacock had the prettier tail, but the Crane could fly high.' },
+      { step: '8b', prompt: 'What lesson does this story teach?', answer: 'Being able to do something matters more than looking nice.', lures: [['Peacocks are the best birds.', 'reported'], ['Never fly near the sun.', 'plausible'], ['Gray feathers are ugly.', 'reported']], evidence: [4, 7, 8], kind: 'inferred', explain: 'The Peacock showed off his looks, but the plain Crane could fly up into the sky.' },
+      { step: 'Sp', prompt: 'What happens at the end?', answer: 'The Crane flies high while the Peacock stays on the ground.', lures: [['The Peacock flies higher.', 'opposite'], ['The birds become friends.', 'plausible'], ['The Crane hides in the barnyard.', 'other-character']], evidence: [7, 8], kind: 'stated', explain: 'The Peacock stood among the barnyard birds, and the Crane soared into the sky.' },
+      { step: 'Ch', prompt: 'Which word best describes the Peacock?', answer: 'Proud', lures: [['Shy', 'opposite'], ['Kind', 'plausible'], ['Sleepy', 'plausible']], evidence: [0], kind: 'stated', explain: 'The story says he was puffed up with pride.' },
+      { step: 'Pr', prompt: 'What will most likely happen next?', answer: 'The Peacock won’t be able to follow.', lures: [['The Peacock will fly higher.', 'opposite'], ['The Crane will fall down.', 'plausible'], ['They will both sit down.', 'plausible']], evidence: [5, 6], kind: 'inferred', explain: 'The Crane flew up with broad wings. A peacock in the barnyard can’t fly that high.', upTo: 7 },
     ],
   },
 ];

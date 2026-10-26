@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Makes new versions of the fables and fact passages so retries get fresh texts.
 //
-//   npm run variants              # 2 variants per text that has never been tried
+//   npm run variants -- --only canada-geese   # 2 variants of each named text
 //
-// A few versions are enough, because retries rotate through them. A text already in
-// the review log is skipped, so the script never tops up or retries dropped ones.
+// Variants are a fallback: lessons rotate through distinct texts first (real ones in
+// the author's own words, then retellings), so only texts with no alternative need
+// variants. A text already in the review log is skipped, so the script never tops up
+// or retries dropped ones.
 //
 // Runs Claude Code headlessly (`claude -p`) on your own Claude subscription, so
 // there's no API key. Each variant goes through three gates, and only passing
@@ -288,12 +290,15 @@ try {
 
 const kept = [];
 const log = [];
+// --only canada-geese makes variants just for those texts.
+const onlyIndex = process.argv.indexOf('--only');
+const only = onlyIndex > 0 ? new Set(process.argv[onlyIndex + 1].split(',')) : null;
 const tried = new Set((existsSync(REVIEW_OUT) ? JSON.parse(readFileSync(REVIEW_OUT, 'utf8')) : []).map((e) => e.from));
 const texts = [
   ...FABLES.map((t) => ({ t, type: 'fable' })),
   ...FACTS.map((t) => ({ t, type: 'fact' })),
   ...LONG_TEXTS.map((t) => ({ t, type: 'long' })),
-].filter(({ t }) => !tried.has(t.id));
+].filter(({ t }) => !tried.has(t.id) && (!only || only.has(t.id)));
 const KINDS = {
   fable: { write: writePrompt, check: structureProblems, review: reviewPrompt, verdict: reviewProblems },
   fact: { write: factWritePrompt, check: factProblems, review: factReviewPrompt, verdict: factReviewProblems },

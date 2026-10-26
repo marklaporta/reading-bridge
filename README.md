@@ -60,11 +60,12 @@ npm run typecheck
   Passage lessons read each text once and ask 2 or 3 questions about it (the best-title and prediction lessons ask one per text). Lesson ids are stable, so a cut step leaves a gap and nonfiction has its own `N` ids; what she sees is the step's place in the ladder. The standard for each lesson is in `LEVELS` in [src/content/generator.ts](src/content/generator.ts).
 
   Texts (every source, with links to the exact public-domain editions, is in [SOURCES.md](SOURCES.md)):
-  - 10 Aesop fables retold from *The Aesop for Children* (1919, public domain): [src/content/fables.ts](src/content/fables.ts).
+  - 17 Aesop fables from *The Aesop for Children* (1919, public domain): 7 in the book's own words (light edits listed with each) and 10 retold by Claude where the 1919 wording is too hard: [src/content/fables.ts](src/content/fables.ts).
   - 10 fact passages about North American animals, with facts from Thornton W. Burgess, *The Burgess Animal Book for Children* (1920, public domain, Project Gutenberg #2441), in grade 2 to 3 wording. Each has a heading, a picture (an emoji stands in for a photo) with a caption, a bold word and one opinion sentence: [src/content/nonfiction.ts](src/content/nonfiction.ts).
   - 8 pairs to compare (4 fables that teach the same lesson, 4 animal pairs): [src/content/pairs.ts](src/content/pairs.ts).
   - Idioms and point-of-view scenes, built from templates like levels 1 to 5: [src/content/phrases.ts](src/content/phrases.ts).
-  - Longer reading: 3 stories retold from James Baldwin, *Fifty Famous Stories Retold* (1896, public domain, Project Gutenberg #18442), and 3 bird articles with facts from Thornton W. Burgess, *The Burgess Bird Book for Children* (1919, public domain, Project Gutenberg #3074): [src/content/longtexts.ts](src/content/longtexts.ts). The passage pane scrolls, shows paragraph numbers when questions name a paragraph, and scrolls to the highlighted sentence after a miss.
+  - Longer reading: 5 lessons from *McGuffey's Second and Third Eclectic Readers* (1879, public domain) in their own words with light edits, plus 3 stories retold from James Baldwin, *Fifty Famous Stories Retold* (1896) and 3 bird articles with facts from *The Burgess Bird Book for Children* (1919): [src/content/longtexts.ts](src/content/longtexts.ts).
+  - Real texts come first. A text in its author's own words is used only if it passes a grade-level gate on that wording (Flesch-Kincaid 4.5 or under, no sentence over 18 words, no archaic words, and Sonnet's grade-fit check) with no more than light edits. The passage pane scrolls, shows paragraph numbers when questions name a paragraph, and scrolls to the highlighted sentence after a miss.
 
 - **Not covered yet** (grade 3 standards this doesn't reach):
   - Reading stamina beyond one grade 3 passage (RL.3.10, RI.3.10): the longest lesson reads two 5-paragraph passages (about 280 words each). Longer chapter books aren't here.
@@ -109,7 +110,7 @@ The event shapes come from TimeBack's public docs (docs.timeback.com, beta) and 
 npm run variants              # 2 new versions of each text that has never been tried
 ```
 
-A few versions are enough: retries rotate through them in order (the original, then variant 1, then variant 2, then round again), so she never gets the version she just saw when there is another one. A text with no kept variants just rotates its original. The script skips any text already in the review log, so it never tops up dropped variants. Fact-passage variants are about a different real animal with the same shape, and also get a factual-accuracy check. Pairs always use the originals.
+Variants are a fallback. Each lesson walks its texts in a fixed order (the author's own words first, then retellings), and a retry carries on where the last attempt stopped, so most lessons get new texts on a retry without any variants. Variants are kept only where a lesson has too few texts: the short fact passages (12 variants) and the full-length Canada geese article. Within a text, retries rotate through its versions in order (the original, then variant 1, then variant 2). The script skips any text already in the review log, so it never tops up dropped variants, and `--only <id>` limits it to named texts. Fact-passage variants are about a different real animal and also get a factual-accuracy check.
 
 [scripts/make-variants.mjs](scripts/make-variants.mjs) runs `claude -p` on your Claude subscription (no API key). Haiku writes each variant; it is kept only if it passes a structure check, a grade 2 to 3 readability check, and a Sonnet review with a blind answer check. Kept variants go to `src/content/variants.json` and every attempt is logged in `src/content/variants-review.json`.
 

@@ -4,9 +4,11 @@
 // are the kinds she already knows, plus two that need paragraphs: "what is
 // paragraph 2 mostly about?" and questions whose answer is in two paragraphs.
 //
-// Stories are retold from James Baldwin, Fifty Famous Stories Retold (1896, public
-// domain, Project Gutenberg #18442). Bird facts follow Thornton W. Burgess, The
-// Burgess Bird Book for Children (1919, public domain, Project Gutenberg #3074).
+// Retellings: stories from James Baldwin, Fifty Famous Stories Retold (1896, Project
+// Gutenberg #18442) and bird facts from Thornton W. Burgess, The Burgess Bird Book for
+// Children (1919, #3074). Texts in the author's own words, with light edits listed in
+// `edits`: lessons from McGuffey's Second and Third Eclectic Readers (1879, #14668 and
+// #14766). All public domain.
 //
 // Evidence is 'p2.3': paragraph 2, sentence 3 (both counted from 1).
 import type { AnswerKind, LureType } from './types';
@@ -36,12 +38,22 @@ export interface LongText {
   /** Each paragraph is a list of sentences. Bold words are marked **like this**. */
   paragraphs: string[][];
   questions: LongQuestion[];
+  /**
+   * Set on texts in the author's own words: every change made to that wording.
+   * Absent on retellings, which are new wording by Claude.
+   */
+  edits?: string[];
 }
 
 const BALDWIN = 'Retold from James Baldwin, Fifty Famous Stories Retold (1896), public domain';
 const BIRDS = 'Facts from The Burgess Bird Book for Children (1919), public domain';
 const BALDWIN_URL = 'https://www.gutenberg.org/ebooks/18442';
 const BIRDS_URL = 'https://www.gutenberg.org/ebooks/3074';
+const MCGUFFEY2 = "McGuffey's Second Eclectic Reader (1879), in its own words with light edits, public domain";
+const MCGUFFEY2_URL = 'https://www.gutenberg.org/ebooks/14668';
+const MCGUFFEY3 = "McGuffey's Third Eclectic Reader (1879), in its own words with light edits, public domain";
+const MCGUFFEY3_URL = 'https://www.gutenberg.org/ebooks/14766';
+const GROUPED = "McGuffey numbers every line; the lines are grouped into paragraphs here.";
 const P = 'plausible' as const;
 const O = 'opposite' as const;
 const W = 'word-match' as const;
@@ -311,6 +323,239 @@ export const LONG_TEXTS: LongText[] = [
       { step: 'Lc', prompt: 'What does the bold word "migration" mean?', answer: 'A long trip to another place', lures: [['A kind of nest', P], ['Flying in a V', W], ['Eating grass', P]], evidence: ['p2.3', 'p2.4'], kind: 'inferred', explain: 'The sentence before tells about the geese flying far south. That long trip is migration.' },
       { step: 'Lc', prompt: 'What happens after the goslings hatch?', answer: 'They walk, swim and follow their parents.', lures: [['They fly south right away.', O], ['The mother lays more eggs.', P], ['They build a nest.', P]], evidence: ['p5.2', 'p5.3'], kind: 'stated', explain: 'In a day or two they can walk and swim, and they follow their parents everywhere.' },
       { step: 'Lc', prompt: 'When do goslings make their first trip south?', answer: 'In the fall after they hatch', lures: [['Right after they hatch', O], ['In the middle of winter', P], ['When they are twenty years old', W]], evidence: ['p4.1', 'p5.4'], kind: 'inferred', explain: 'Paragraph 4 says the geese nest in the spring. Paragraph 5 says by fall the goslings fly south with their family.' },
+    ],
+  },
+
+  // ---------- In the author's own words (McGuffey) ----------
+  {
+    id: 'the-quarrel',
+    kind: 'story',
+    title: 'The Quarrel',
+    source: MCGUFFEY2,
+    sourceUrl: MCGUFFEY2_URL,
+    paragraphs: [
+      [
+        'Under a great tree in the woods, two boys saw a fine, large nut.',
+        'Both ran to get it.',
+        'James got to it first, and picked it up.',
+        '"It is mine," said John, "for I was the first to see it."',
+        '"No, it is mine," said James, "for I was the first to pick it up."',
+        'Thus, they at once began to quarrel about the nut.',
+        'As they could not agree whose it should be, they called an older boy, and asked him.',
+      ],
+      [
+        'The older boy said, "I will settle this quarrel."',
+        'He took the nut, and broke the shell.',
+        'He then took out the kernel.',
+        'He divided the shell into two parts, as nearly equal as he could.',
+        '"This half of the shell," said he, "belongs to the boy who first saw the nut.',
+        'And this half belongs to the boy who picked it up.',
+        'The kernel of the nut, I shall keep as my pay for settling the quarrel."',
+        '"This is the way," said he, laughing, "in which quarrels are very apt to end."',
+      ],
+    ],
+    edits: [
+      'Lesson XX of the Second Reader. ' + GROUPED,
+      'Split the first sentence at ", and both ran to get it." and "He then took out the kernel, and divided the shell" ("He" added).',
+      'Joined the older boy\'s speech, which McGuffey splits over three numbered lines, into one quotation.',
+    ],
+    questions: [
+      { step: 'La', prompt: 'What did the two boys find?', answer: 'A large nut', lures: [['A bird’s nest', P], ['A big tree', W], ['Some money', P]], evidence: ['p1.1'], kind: 'stated', explain: 'Under a great tree, the boys saw a fine, large nut.' },
+      { step: 'La', prompt: 'Why did John say the nut was his?', answer: 'He saw it first.', lures: [['He picked it up first.', C], ['He was older.', P], ['He found the tree.', P]], evidence: ['p1.4'], kind: 'stated', explain: 'John said, "I was the first to see it." James was the one who picked it up.' },
+      { step: 'La', prompt: 'What did the older boy keep for himself?', answer: 'The kernel, the part of the nut you eat', lures: [['Half of the shell', W], ['The whole shell', P], ['Nothing at all', O]], evidence: ['p2.3', 'p2.7'], kind: 'inferred', explain: 'He gave each boy half of the shell and kept the kernel, the inside of the nut.' },
+      { step: 'La', prompt: 'What happened after the boys asked the older boy for help?', answer: 'He broke the nut and kept the inside for himself.', lures: [['He gave the whole nut to John.', P], ['He threw the nut away.', P], ['He found them another nut.', P]], evidence: ['p2.2', 'p2.3', 'p2.7'], kind: 'stated', explain: 'He broke the shell, gave them the halves of the shell, and kept the kernel.' },
+      { step: 'La', prompt: 'What lesson does this story teach?', answer: 'When people quarrel, they can both lose.', lures: [['Older boys are always fair.', O], ['Nuts are good to eat.', N], ['Always pick things up first.', P]], evidence: ['p2.7', 'p2.8'], kind: 'inferred', explain: 'The boys quarreled, and both got only an empty shell.' },
+    ],
+  },
+  {
+    id: 'sheep-shearing',
+    kind: 'fact',
+    title: 'Sheep-Shearing',
+    source: MCGUFFEY2,
+    sourceUrl: MCGUFFEY2_URL,
+    picture: '🐑',
+    caption: 'Two men cut the wool off a sheep.',
+    paragraphs: [
+      [
+        'Sheep are washed and sheared some time in the month of June.',
+        'This should be done quite early in the month, before the hot days begin.',
+        'It is fine sport for those who look on, but not much fun for the sheep.',
+        'It is best for the sheep to have the wool taken off.',
+        'Otherwise they would suffer in the summer time.',
+      ],
+      [
+        'When the time comes for washing the sheep, they are driven to a pond or a little river.',
+        'Then they are thrown into the water, one at a time.',
+        'The men who are in the water catch them.',
+        'They squeeze the wet wool with their hands to get the dirt all out of it.',
+        'Then the wool is thoroughly dried, and the sheep are taken to the shearer.',
+        'He cuts off the wool with a large pair of **shears**.',
+        'It is then dyed, spun, and woven into cloth.',
+        'In a short time, before the cold winter comes, new wool grows out on the sheep.',
+        'By the coming of spring there is so much, that it must be cut off again.',
+      ],
+    ],
+    edits: [
+      'Lesson XXIV of the Second Reader. ' + GROUPED,
+      'Split three long sentences: at "; otherwise", at ", and squeeze the wet wool" ("They" added), and at "; and he cuts off the wool" ("and" moved).',
+      'Fixed the scan typo "corning" to "coming".',
+      'The picture caption and the bold word are added for this app; the illustration in the book shows two men shearing sheep.',
+    ],
+    questions: [
+      { step: 'La', prompt: 'In what month are sheep sheared?', answer: 'June', lures: [['January', P], ['October', P], ['March', P]], evidence: ['p1.1'], kind: 'stated', explain: 'The first sentence says sheep are sheared in the month of June.' },
+      { step: 'La', prompt: 'Why is it best to take the wool off?', answer: 'So the sheep don’t suffer in the hot summer', lures: [['So the sheep can swim', W], ['So the sheep look nice', P], ['So the sheep can sleep', P]], evidence: ['p1.4', 'p1.5'], kind: 'stated', explain: 'Otherwise they would suffer in the summer time.' },
+      { step: 'La', prompt: 'What happens right after the sheep are thrown into the water?', answer: 'Men squeeze the dirt out of the wool.', lures: [['The wool is cut off.', W], ['The wool is woven into cloth.', W], ['The sheep eat grass.', P]], evidence: ['p2.2', 'p2.3', 'p2.4'], kind: 'stated', explain: 'The men in the water catch the sheep and squeeze the dirt out of the wet wool.' },
+      { step: 'La', prompt: 'What does the bold word "shears" mean?', answer: 'Big scissors for cutting wool', lures: [['Sheep that live on a farm', P], ['A kind of cloth', P], ['Water in a pond', P]], evidence: ['p2.6'], kind: 'inferred', explain: 'The shearer cuts off the wool with a large pair of shears, so shears are a cutting tool.' },
+      { step: 'La', prompt: 'What is this passage mostly about?', answer: 'How sheep are washed and their wool is cut', lures: [['How to weave cloth', N], ['What sheep eat', P], ['Why June is hot', W]], evidence: ['p1.1', 'p2.1'], kind: 'inferred', explain: 'Most of it tells how sheep are washed and sheared.' },
+    ],
+  },
+  {
+    id: 'grandfathers-story',
+    kind: 'story',
+    title: 'Grandfather’s Story',
+    source: MCGUFFEY2,
+    sourceUrl: MCGUFFEY2_URL,
+    paragraphs: [
+      [
+        '"Come and sit by my knee, Jane, and grandfather will tell you a strange story.',
+        'One bright summer day, I was in a garden in a city, with a friend.',
+        'We rested underneath a fig tree.',
+        'The broad leaves were green and fresh.',
+        'We looked up at the ripe, purple figs.',
+        'And what do you think came down through the branches of the fig tree over our heads?"',
+      ],
+      [
+        '"Oh, a bird, grandfather, a bird!" said little Jane, clapping her hands.',
+        '"No, not a bird.',
+        'It was a fish; a trout, my little girl."',
+        '"Not a fish, grandfather!',
+        'A trout come through the branches of a tree in the city!',
+        'I am sure you must be in fun."',
+        '"No, Jane, I tell you the truth.',
+        'My friend and I were very much surprised to see a fish falling from a fig tree."',
+      ],
+      [
+        '"But we ran from under the tree, and saw a fishhawk flying, and an eagle after him.',
+        'The hawk had caught the fish, and was carrying it home to his nest.',
+        'Then the eagle saw it and wanted it.',
+        'They fought for it.',
+        'The fish was dropped, and they both lost it.',
+        'So much for fighting!"',
+      ],
+    ],
+    edits: [
+      'Lesson LIV of the Second Reader. ' + GROUPED + ' Quotation marks that McGuffey repeats at the start of each line of a speech are joined into one quotation per paragraph.',
+      'Split "...carrying it home to his nest, when the eagle saw it and wanted it" at ", when" ("Then" added).',
+      '"Summer" lowercased.',
+    ],
+    questions: [
+      { step: 'Lb', prompt: 'What is paragraph 1 mostly about?', answer: 'Grandfather starts a strange story about a fig tree.', lures: [['Jane guesses it was a bird.', W], ['A hawk and an eagle fight.', W], ['Jane climbs a tree.', P]], evidence: ['p1.1', 'p1.3', 'p1.6'], kind: 'inferred', explain: 'Paragraph 1 is grandfather starting his story about resting under a fig tree.' },
+      { step: 'Lb', prompt: 'Why did a fish fall from the fig tree?', answer: 'A hawk and an eagle fought over it, and it was dropped.', lures: [['Jane threw it.', P], ['It grew on the tree.', P], ['It jumped out of a pond.', P]], evidence: ['p2.8', 'p3.4', 'p3.5'], kind: 'inferred', explain: 'Paragraph 2 says a fish fell from the tree. Paragraph 3 says the hawk and the eagle fought, and the fish was dropped.' },
+      { step: 'Lb', prompt: 'What did Jane guess came down from the tree?', answer: 'A bird', lures: [['A fish', C], ['A fig', W], ['A leaf', P]], evidence: ['p2.1'], kind: 'stated', explain: 'Jane said, "Oh, a bird, grandfather, a bird!"' },
+      { step: 'Lb', prompt: 'Why did Jane think grandfather was in fun?', answer: 'She didn’t believe a fish could fall from a tree.', lures: [['He was laughing.', P], ['He told her a joke first.', P], ['She saw the fish herself.', P]], evidence: ['p2.4', 'p2.5', 'p2.6'], kind: 'inferred', explain: 'She said, "A trout come through the branches of a tree in the city!" She could not believe it.' },
+      { step: 'Lb', prompt: 'What does grandfather’s story teach at the end?', answer: 'When you fight over something, you can both lose it.', lures: [['Eagles are better than hawks.', P], ['Fig trees grow fish.', P], ['Never sit under a tree.', N]], evidence: ['p3.5', 'p3.6'], kind: 'inferred', explain: 'The hawk and the eagle fought, and they both lost the fish. "So much for fighting!"' },
+    ],
+  },
+  {
+    id: 'the-kingbird',
+    kind: 'fact',
+    title: 'The Kingbird',
+    source: MCGUFFEY2,
+    sourceUrl: MCGUFFEY2_URL,
+    picture: '🐦',
+    caption: 'A kingbird sits on a branch.',
+    paragraphs: [
+      [
+        'The kingbird is not bigger than a robin.',
+        'He eats flies, and worms, and bugs, and berries.',
+        'He builds his nest in a tree, near some house.',
+      ],
+      [
+        'When there are young ones in the nest, he sits on the top of a tree near them.',
+        'He watches to see that no bird comes to hurt them or their mother.',
+        'If a hawk, a crow, or even an eagle comes near, he makes a dash at it.',
+        'Though he is so small, he is brave, and he is also very active.',
+        'He never fails to drive off other birds from his nest.',
+      ],
+      [
+        'He flies around and around the eagle, and suddenly strikes him with his sharp bill.',
+        'He strikes at his eye, and then darts away before the eagle can catch him.',
+        'Or he strikes from behind, and is off again before the eagle can turn round.',
+        'In a short time, the great eagle is tired of such hard blows, and flies away.',
+        'He is very glad to get rid of his foe.',
+        'Isn’t the little fellow a brave bird?',
+        'Because he can drive off all other birds, he is called the kingbird.',
+      ],
+    ],
+    edits: [
+      'Lesson XVIII of the Second Reader. ' + GROUPED,
+      '"Is not the little fellow a brave bird?" changed to "Isn\'t".',
+      '"KINGBIRD" in capitals changed to "kingbird".',
+      'The picture caption is added for this app; the illustration in the book shows a bird on a branch.',
+    ],
+    questions: [
+      { step: 'Lb', prompt: 'What is paragraph 3 mostly about?', answer: 'How the kingbird drives off an eagle', lures: [['What the kingbird eats', W], ['Where the kingbird builds its nest', W], ['How big an eagle is', P]], evidence: ['p3.1', 'p3.4'], kind: 'inferred', explain: 'Paragraph 3 tells how the kingbird strikes the eagle until it flies away.' },
+      { step: 'Lb', prompt: 'How did the kingbird get its name?', answer: 'It can drive off all other birds, even an eagle.', lures: [['It is bigger than a robin.', O], ['It builds its nest near a king’s house.', P], ['It sings like a king.', P]], evidence: ['p2.5', 'p3.7'], kind: 'inferred', explain: 'Paragraph 2 says it never fails to drive off other birds. The last sentence says that is why it is called the kingbird.' },
+      { step: 'Lb', prompt: 'Where does the kingbird build its nest?', answer: 'In a tree near a house', lures: [['On the ground', P], ['In a barn', P], ['On a rock', P]], evidence: ['p1.3'], kind: 'stated', explain: 'He builds his nest in a tree, near some house.' },
+      { step: 'Lb', prompt: 'Why does the kingbird sit on top of a tree near its nest?', answer: 'To watch for birds that might hurt its young', lures: [['To find berries', W], ['To sleep', P], ['To sing to its mate', P]], evidence: ['p2.1', 'p2.2'], kind: 'stated', explain: 'He watches to see that no bird comes to hurt the young ones or their mother.' },
+      { step: 'Lb', prompt: 'Which word best describes the kingbird?', answer: 'Brave', lures: [['Lazy', P], ['Scared', O], ['Slow', O]], evidence: ['p2.4'], kind: 'stated', explain: 'Though he is so small, he is brave.' },
+    ],
+  },
+  {
+    id: 'johnnys-snowstorm',
+    kind: 'story',
+    title: 'Johnny’s First Snowstorm',
+    source: MCGUFFEY3,
+    sourceUrl: MCGUFFEY3_URL,
+    paragraphs: [
+      [
+        'Johnny Reed was a little boy who never had seen a snowstorm till he was six years old.',
+        'Before this, he had lived in a warm country.',
+        'There the sun shines down on beautiful orange groves, and fields always sweet with flowers.',
+        'But now he had come to visit his grandmother, who lived where the snow falls in winter.',
+        'Johnny was standing at the window when the snow came down.',
+      ],
+      [
+        '"O mamma!" he cried, joyfully, "do come quick, and see these little white birds flying down from heaven."',
+        '"They are not birds, Johnny," said mamma, smiling.',
+        '"Then maybe the little angels are losing their feathers!',
+        'Oh! do tell me what it is; is it sugar?',
+        'Let me taste it," said Johnny.',
+        'But when he tasted it, he gave a little jump--it was so cold.',
+      ],
+      [
+        '"That is only snow, Johnny," said his mother.',
+        '"What is snow, mother?"',
+        '"The snowflakes, Johnny, fall from the clouds."',
+      ],
+      [
+        'As she said this, she brought out an old black hat from the closet.',
+        '"See, Johnny! I have caught a snowflake on this hat.',
+        'Look quick through this glass, and you will see how beautiful it is."',
+        'Johnny looked through the glass.',
+        'There lay the pure, feathery snowflake like a lovely little star.',
+        '"Twinkle, twinkle, little star!" he cried in delight.',
+        '"Oh! please show me more snowflakes, mother."',
+        'So his mother caught several more, and they were all beautiful.',
+      ],
+      [
+        'The next day Johnny had a fine play in the snow.',
+        'When he came in, he said, "I love snow!',
+        'I think snowballs are a great deal prettier than oranges."',
+      ],
+    ],
+    edits: [
+      'Lesson II of the Third Reader. ' + GROUPED + ' Page headers from the scan ("Eclectic Series", "Third Reader") removed.',
+      'Split "...in a warm country, where the sun shines down..." at ", where" ("There" added).',
+      'Cut "are little drops of water that" and the next sentence ("the air ... freezes them") from the mother\'s answer: that 1879 explanation describes sleet, not how snow forms.',
+      'Split the last sentence at "; and I think" and fixed the scan typo "carne" to "came".',
+    ],
+    questions: [
+      { step: 'Lc', prompt: 'What happened after Johnny’s mother told him what snow is?', answer: 'She caught a snowflake on a hat so he could look at it.', lures: [['He ran outside to play.', W], ['He tasted the snow.', W], ['He went to sleep.', P]], evidence: ['p3.1', 'p4.1', 'p4.2'], kind: 'stated', explain: 'Paragraph 3 is mother telling him what snow is. Paragraph 4 starts with her catching a snowflake on a hat.' },
+      { step: 'Lc', prompt: 'What is paragraph 2 mostly about?', answer: 'Johnny guesses what the snow is.', lures: [['Johnny plays in the snow.', W], ['Mother explains what snow is.', W], ['Johnny lives in a warm country.', W]], evidence: ['p2.1', 'p2.3', 'p2.4'], kind: 'inferred', explain: 'In paragraph 2, Johnny guesses birds, angel feathers and sugar.' },
+      { step: 'Lc', prompt: 'Why had Johnny never seen snow before he was six?', answer: 'He had lived in a warm country.', lures: [['He was too little to go outside.', P], ['His grandmother kept him inside.', P], ['It never snows at his grandmother’s house.', O]], evidence: ['p1.1', 'p1.2'], kind: 'inferred', explain: 'Before this, he had lived in a warm country, where it does not snow.' },
+      { step: 'Lc', prompt: 'What did a snowflake look like through the glass?', answer: 'A lovely little star', lures: [['A little white bird', W], ['A lump of sugar', P], ['An orange', P]], evidence: ['p4.5'], kind: 'stated', explain: 'There lay the snowflake like a lovely little star.' },
+      { step: 'Lc', prompt: 'How did Johnny feel about snow by the end of the story?', answer: 'He loved it.', lures: [['He was scared of it.', O], ['He liked oranges better.', O], ['He thought it tasted like sugar.', P]], evidence: ['p5.2', 'p5.3'], kind: 'stated', explain: 'He said, "I love snow!" and that snowballs are prettier than oranges.' },
     ],
   },
 ];

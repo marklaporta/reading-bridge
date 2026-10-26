@@ -28,11 +28,12 @@ describe.each(LESSONS)('lesson $id', (lesson) => {
     }
   });
 
-  it('same seed gives the same lesson; a new seed gives new stories', () => {
+  it('same seed gives the same lesson; a retry gives new stories', () => {
     const a = generateLesson(lesson, 123);
     expect(generateLesson(lesson, 123)).toEqual(a);
-    const b = generateLesson(lesson, 456);
-    const textOf = (qs: typeof a) => qs.map((q) => q.sentences.map((s) => s.text).join(' ') + q.prompt).join('|');
+    // Template lessons get new stories from a new seed; passage lessons from the next attempt.
+    const b = lesson.kind === 'passage' ? generateLesson(lesson, 123, 1) : generateLesson(lesson, 456);
+    const textOf = (qs: typeof a) => qs.map((q) => q.sentences.map((s) => s.text).join(' ') + q.prompt).sort().join('|');
     expect(textOf(b)).not.toEqual(textOf(a));
   });
 });
@@ -137,8 +138,10 @@ describe('fables (levels 6 to 8)', () => {
     }
   });
 
-  it('keeps every fable sentence to 16 words or fewer', () => {
-    for (const f of FABLES) for (const sentence of f.sentences) expect(sentence.split(/\s+/).length, sentence).toBeLessThanOrEqual(16);
+  it('keeps retold fable sentences to 16 words, and the 1919 wording to 18', () => {
+    for (const f of FABLES) {
+      for (const sentence of f.sentences) expect(sentence.split(/\s+/).length, sentence).toBeLessThanOrEqual(f.edits ? 18 : 16);
+    }
   });
 
   it('points every fable question at sentences that exist', () => {
@@ -265,15 +268,15 @@ describe('words, prediction and point of view', () => {
 describe('longer reading', () => {
   const byStep = (step: string) => LONG_TEXTS.filter((t) => t.questions.every((q) => q.step === step));
   const bands: Record<string, { paragraphs: number[]; words: [number, number] }> = {
-    La: { paragraphs: [2], words: [110, 160] },
+    La: { paragraphs: [2], words: [110, 190] },
     Lb: { paragraphs: [3], words: [170, 230] },
     Lc: { paragraphs: [4, 5], words: [250, 330] },
   };
 
-  it('grows from 2 to 3 to 5 paragraphs, with a story and a fact passage at each length', () => {
+  it('grows from 2 to 3 to 5 paragraphs, with stories and fact passages at each length', () => {
     for (const [step, band] of Object.entries(bands)) {
       const texts = byStep(step);
-      expect(texts.map((t) => t.kind).sort(), step).toEqual(['fact', 'story']);
+      expect(new Set(texts.map((t) => t.kind)), step).toEqual(new Set(['fact', 'story']));
       for (const t of texts) {
         expect(band.paragraphs, t.id).toContain(t.paragraphs.length);
         expect(wordCount(t), t.id).toBeGreaterThanOrEqual(band.words[0]);
@@ -324,5 +327,28 @@ describe('sources', () => {
 
   it('lists every original passage by id in SOURCES.md', () => {
     for (const t of [...FABLES, ...FACTS, ...LONG_TEXTS]) expect(listed, t.id).toContain(`\`${t.id}\``);
+  });
+});
+
+describe('rotation', () => {
+  const storiesOf = (id: string, attempt: number) =>
+    new Set(generateLesson(lesson(id), 5, attempt).map((q) => q.sentences.map((x) => x.text).join(' ')));
+  const ownWords = new Set([
+    ...FABLES.filter((f) => f.edits).map((f) => f.sentences.join(' ')),
+    ...LONG_TEXTS.filter((t) => t.edits).map((t) => t.paragraphs.flat().join(' ')),
+  ]);
+
+  it('starts with texts in the author’s own words', () => {
+    for (const id of ['L06a', 'L08a', 'L14a', 'L14b', 'L14c']) {
+      expect([...storiesOf(id, 0)].some((t) => ownWords.has(t)), id).toBe(true);
+    }
+  });
+
+  it('gives a retry texts she has not just read', () => {
+    for (const l of LESSONS.filter((x) => x.kind === 'passage' && x.id !== 'L13a')) {
+      const first = storiesOf(l.id, 0);
+      const second = storiesOf(l.id, 1);
+      expect([...second].filter((t) => first.has(t)).length, l.id).toBeLessThan(second.size);
+    }
   });
 });

@@ -431,7 +431,7 @@ export const LEVELS: LevelInfo[] = [
     names: ['Find key details in a fable', 'Find why things happen in a fable'],
     tips: ['Now you will read short stories called fables. Find who, what, where, when or how.', 'Now some questions ask why. Look for the part that tells the reason.'],
     standards: ['RL.3.1', 'RL.3.1, RL.3.3'],
-    xp: [6, 8],
+    xp: [8, 9],
   },
   {
     key: 'L07', title: 'Said it or figured it out?', skill: 'Stated or inferred', kind: 'passage',
@@ -452,35 +452,35 @@ export const LEVELS: LevelInfo[] = [
     names: ['Pick the best title for a fable', 'Find the lesson in a fable'],
     tips: ['A good title fits the WHOLE story, not just one part.', 'Fables teach a lesson. What did the story teach?'],
     standards: ['RL.3.2', 'RL.3.2'],
-    xp: [11, 8],
+    xp: [13, 10],
   },
   {
     key: 'L09', title: 'Story parts', skill: 'Story structure', kind: 'passage',
     names: ['Find the setting, the problem and how it ends'],
     tips: ['Every story has parts: where it happens, a problem, and how the problem ends.'],
     standards: ['RL.3.3, RL.3.5'],
-    xp: [8],
+    xp: [9],
   },
   {
     key: 'L10', title: 'Characters', skill: 'Traits and motives', kind: 'passage',
     names: ['Tell what a character is like and what they want'],
     tips: ['Think about what a character does. What kind of person (or animal) are they? What do they want?'],
     standards: ['RL.3.3'],
-    xp: [7],
+    xp: [9],
   },
   {
     key: 'L11', title: 'What words mean', skill: 'Word meaning', kind: ['idiom', 'passage'],
     names: ['Work out what a phrase really means', 'Use bold words, headings and captions'],
     tips: ['Some phrases don\'t mean what the words say. "A piece of cake" can mean very easy. Read the next sentence for help.', 'Fact passages have helpers: a heading on top, a caption under the picture, and bold words. Use the sentence around a bold word to work it out.'],
     standards: ['RL.3.4, L.3.4a, L.3.5a', 'RI.3.4, RI.3.5'],
-    xp: [6, 9],
+    xp: [7, 9],
   },
   {
     key: 'L12', title: 'Think ahead', skill: 'Prediction and point of view', kind: ['passage', 'pov'],
     names: ['Predict what will happen next', 'Tell who is telling the story'],
     tips: ['The story stops early. Use what you read to guess what will happen next.', 'If the story says "I," a person in the story is telling it. If not, someone outside the story is.'],
     standards: ['RL.3.1, RL.3.3', 'RL.3.6'],
-    xp: [9, 7],
+    xp: [10, 7],
   },
   {
     key: 'N03', title: 'The author’s point', skill: 'Fact and opinion', kind: 'passage',
@@ -507,7 +507,7 @@ export const LEVELS: LevelInfo[] = [
       'Now the passages are as long as a grade 3 passage. Read it all once, then look back to find each answer.',
     ],
     standards: ['RL.3.10, RI.3.10', 'RL.3.10, RI.3.8, RI.3.10', 'RL.3.10, RI.3.10'],
-    xp: [9, 11, 13],
+    xp: [10, 11, 13],
   },
 ];
 

@@ -3,7 +3,7 @@
 // questions about each, so she reads each one once. Lessons whose texts have only
 // one question of their own add one from the step before, so the new demand never
 // makes up the whole lesson.
-import { pick, shuffle, type Rng } from '../engine/rng';
+import { makeRng, pick, shuffle, type Rng } from '../engine/rng';
 import { FABLES, FIGURED, SAID, type Fable, type PassageQuestion, type PassageStep } from './fables';
 import { LONG_TEXTS, type LongText } from './longtexts';
 import { FACTS, factQuestions, type FactPassage } from './nonfiction';
@@ -32,8 +32,8 @@ const DRAWS: Record<string, Draw> = {
   N02b: { texts: 'fact', own: ['Nd'], before: ['Nc'] },
   L08a: { texts: 'fable', own: ['8a'] },
   L08b: { texts: 'fable', own: ['8b'], before: ['8a'] },
-  L09a: { texts: 'fable', own: ['Sp'] },
-  L10a: { texts: 'fable', own: ['Ch'] },
+  L09a: { texts: 'fable', own: ['Sp'], before: ['6a', '6b'] },
+  L10a: { texts: 'fable', own: ['Ch'], before: ['Sp'] },
   L11b: { texts: 'fact', own: ['Ne'] },
   L12a: { texts: 'fable', own: ['Pr'] },
   N03a: { texts: 'fact', own: ['Nf'] },
@@ -50,16 +50,19 @@ const PER_TEXT = 2;
 interface Text {
   id: string;
   kind: TextKind;
+  /** In the author's own words (light edits only), rather than a retelling. */
+  ownWords: boolean;
   sentences: string[];
   questions: PassageQuestion[];
   fact?: FactPassage;
   long?: LongText;
 }
 
-const fableText = (f: Fable): Text => ({ id: f.id, kind: 'fable', sentences: f.sentences, questions: f.questions });
+const fableText = (f: Fable): Text => ({ id: f.id, kind: 'fable', ownWords: !!f.edits, sentences: f.sentences, questions: f.questions });
 const factText = (f: FactPassage): Text => ({
   id: f.id,
   kind: 'fact',
+  ownWords: false,
   sentences: f.sentences,
   questions: [...f.questions, ...factQuestions(f, FACTS)],
   fact: f,
@@ -76,6 +79,7 @@ const longText = (t: LongText): Text => {
   return {
     id: t.id,
     kind: 'long',
+    ownWords: !!t.edits,
     sentences: t.paragraphs.flat(),
     questions: t.questions.map((q) => ({ ...q, evidence: q.evidence.map(index) })),
     long: t,
@@ -142,21 +146,62 @@ export function passageQuestion(rng: Rng, lessonId: string): Omit<Question, 'id'
   return toQuestion(rng, text, q);
 }
 
+/**
+ * The texts a lesson walks through, in a fixed order: the author's own words first,
+ * then retellings. Each attempt carries on from where the last one stopped, so a
+ * retry reads texts she hasn't just read, without needing many variants.
+ */
+function rotation(lessonId: string, own: PassageStep[], kind: TextKind) {
+  const rng = makeRng([...lessonId].reduce((h, c) => h * 31 + c.charCodeAt(0), 7));
+  const texts = ORIGINALS.filter((t) => t.kind === kind && t.questions.some((q) => own.includes(q.step)));
+  return [...shuffle(rng, texts.filter((t) => t.ownWords)), ...shuffle(rng, texts.filter((t) => !t.ownWords))];
+}
+
+/** How many questions a lesson asks about one text. */
+function askedOf(text: Text, own: PassageStep[], earlier: PassageStep[]) {
+  const mine = text.questions.filter((q) => own.includes(q.step)).length;
+  const before = text.questions.filter((q) => earlier.includes(q.step)).length;
+  return Math.min(mine + before, Math.max(mine, PER_TEXT));
+}
+
 /** A whole passage lesson: several questions in a row on each text. */
 export function passageLesson(rng: Rng, lessonId: string, count: number, attempt = 0): Omit<Question, 'id'>[] {
   const draw = DRAWS[lessonId];
   const out: Omit<Question, 'id'>[] = [];
   if (draw.texts === 'pair') {
-    for (const pair of shuffle(rng, PAIRS)) {
+    // Pairs rotate too: each attempt starts with the pairs after the last one's.
+    const pairs = shuffle(makeRng(13), PAIRS);
+    const perAttempt = Math.ceil(count / 3);
+    const picked = Array.from({ length: perAttempt }, (_, i) => pairs[(attempt * perAttempt + i) % pairs.length]);
+    for (const pair of shuffle(rng, picked)) {
       for (const q of pair.questions.slice(0, count - out.length)) out.push(pairQuestion(rng, pair, q));
     }
     return out;
   }
   const { own, before: earlier = [] } = draw;
-  for (const original of shuffle(rng, ORIGINALS.filter((t) => t.kind === draw.texts))) {
-    if (out.length >= count) break;
-    const text = versionFor(original.id, attempt, own);
-    if (!text) continue;
+  const order = rotation(lessonId, own, draw.texts);
+  let picked: Text[];
+  if (draw.texts === 'long') {
+    // One story and one article, the next of each on every attempt.
+    const stories = order.filter((t) => t.long!.kind === 'story');
+    const facts = order.filter((t) => t.long!.kind === 'fact');
+    picked = [stories[attempt % stories.length], facts[attempt % facts.length]];
+  } else {
+    // Carry on from where the attempts before this one stopped.
+    let start = 0;
+    const walk = (from: number) => {
+      const texts: Text[] = [];
+      for (let n = 0, i = from; n < count && texts.length < order.length; i++) {
+        texts.push(order[i % order.length]);
+        n += askedOf(order[i % order.length], own, earlier);
+      }
+      return texts;
+    };
+    for (let a = 0; a < attempt; a++) start += walk(start).length;
+    picked = walk(start);
+  }
+  for (const original of shuffle(rng, picked)) {
+    const text = versionFor(original.id, attempt, own) ?? original;
     const mine = text.questions.filter((q) => own.includes(q.step));
     const before = shuffle(rng, text.questions.filter((q) => earlier.includes(q.step)));
     const asked = [...mine, ...before].slice(0, Math.max(mine.length, PER_TEXT));
