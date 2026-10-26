@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { generateLesson, LESSONS } from '../src/content/generator';
+import { FEELINGS } from '../src/content/words';
 
 const SEEDS = Array.from({ length: 40 }, (_, i) => i * 7919 + 1);
 
@@ -48,5 +49,24 @@ describe('difficulty dials', () => {
     expect(qs.some((q) => q.answerKind === 'not-in-text')).toBe(true);
     const a = generateLesson(LESSONS.find((l) => l.id === 'L05a')!, 5);
     expect(a.every((q) => q.answerKind === 'stated')).toBe(true);
+  });
+});
+
+describe('teaching quality', () => {
+  const allQuestions = (prefix: string) =>
+    LESSONS.filter((l) => l.id.startsWith(prefix)).flatMap((l) => SEEDS.flatMap((seed) => generateLesson(l, seed)));
+
+  it('level 3 never offers a feeling that also fits the story word', () => {
+    for (const q of allQuestions('L03')) {
+      const answer = FEELINGS.find((f) => f.word === q.choices[q.answer].text)!;
+      for (const c of q.choices) expect(answer.tooClose ?? [], q.sentences[0].text).not.toContain(c.text);
+    }
+  });
+
+  it('lures that need explaining come with their own hint', () => {
+    const needsHint = new Set(['other-character', 'reported', 'not-in-text']);
+    for (const q of [...allQuestions('L04'), ...allQuestions('L05')]) {
+      for (const c of q.choices) if (c.lure && needsHint.has(c.lure)) expect(c.hint, c.text).toBeTruthy();
+    }
   });
 });

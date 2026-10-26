@@ -28,12 +28,14 @@ npm run typecheck
   | --- | --- | --- |
   | 1 | Find the stated feeling | 2, 3, then 4 choices |
   | 2 | Pick the exact feeling | 1, 2, then 3 close choices |
-  | 3 | A word that means the same ("glad" means happy) | 0, 1, then 2 close choices |
+  | 3 | A word that means the same ("glad" means happy) | 0, 1, then 2 close choices (never one the story word could also mean, like "scared" for "nervous") |
   | 4 | Two characters | one sentence, two sentences, close feelings |
   | 5 | Said vs true ("Jill said Jack was happy") | what they said, said or true?, three characters |
 
 - **Split screen:** the passage is on the left, and one multiple-choice question at a time is on the right.
 - **Feedback that teaches looking back:** a wrong answer highlights the sentence that holds the answer, and she tries again. Only first-try answers count toward accuracy.
+- **Hints that name the mistake:** each wrong choice knows why it is wrong. Picking another character's feeling says "That's how Leo felt. The question asks about Finn." Picking what someone said asks "Does the story say it is true?"
+- **Slow-down nudge:** an answer faster than 1.2 seconds shows "Read the story first, then pick" right away, so she learns about the speed rule before it costs her a lesson.
 - **A new variant on every retry:** levels 1 to 5 are built from templates and word lists ([src/content/generator.ts](src/content/generator.ts)), so a retry tests the same skill with different names and feelings. This means she can't pass by memorising answers.
 - **Review:** after level 1, about 2 of each lesson's 10 questions come from earlier passed levels.
 - **Alpha's rules** ([src/engine/xp.ts](src/engine/xp.ts)):

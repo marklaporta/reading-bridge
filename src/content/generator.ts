@@ -14,6 +14,8 @@ interface ChoicePlan {
   /** How many filler lures share the answer's valence (harder). */
   close: number;
   answerFeeling?: Feeling;
+  /** Words never to offer as lures. */
+  exclude?: string[];
 }
 
 function opposites(f: Feeling) {
@@ -25,7 +27,7 @@ function closeOnes(f: Feeling) {
 }
 
 function buildChoices(rng: Rng, plan: ChoicePlan): { choices: Choice[]; answer: number } {
-  const used = new Set<string>([plan.correct, ...(plan.fixed ?? []).map((c) => c.text)]);
+  const used = new Set<string>([plan.correct, ...(plan.fixed ?? []).map((c) => c.text), ...(plan.exclude ?? [])]);
   const lures: Choice[] = [...(plan.fixed ?? [])];
   const fillerNeeded = plan.total - 1 - lures.length;
   const f = plan.answerFeeling;
@@ -83,7 +85,7 @@ function synonymFeeling(rng: Rng, close: number): Omit<Question, 'id'> {
   return {
     sentences: [sent],
     prompt: `How did ${name} feel?`,
-    ...buildChoices(rng, { correct: f.word, total: 4, close, answerFeeling: f }),
+    ...buildChoices(rng, { correct: f.word, total: 4, close, answerFeeling: f, exclude: f.tooClose }),
     evidence: [sent.id],
     answerKind: 'stated',
     explanation: `${quote(sent)} "${capital(syn)}" means ${f.word}.`,
@@ -122,7 +124,13 @@ function twoCharacters(rng: Rng, step: Step): Omit<Question, 'id'> {
       total,
       close: step === 'c' ? 1 : 0,
       answerFeeling: f,
-      fixed: [{ text: other.word, lure: 'other-character' }],
+      fixed: [
+        {
+          text: other.word,
+          lure: 'other-character',
+          hint: `That's how ${who === 'a' ? b : a} felt. The question asks about ${name}.`,
+        },
+      ],
     }),
     evidence: [ev.id],
     answerKind: 'stated',
@@ -153,7 +161,13 @@ function saidVsTrue(rng: Rng, step: Step): Omit<Question, 'id'> {
         total: 4,
         close: 0,
         fixed: [
-          ...(step === 'c' ? [{ text: `${a} thinks ${b} is ${fc.word}`, lure: 'other-character' as const }] : []),
+          ...(step === 'c'
+            ? [{
+                text: `${a} thinks ${b} is ${fc.word}`,
+                lure: 'other-character' as const,
+                hint: `${capital(fc.word)} is how ${c} felt. What did ${a} say about ${b}?`,
+              }]
+            : []),
           ...sample(rng, opposites(f).filter((x) => x !== fc), step === 'c' ? 2 : 3).map((x) => ({
             text: `${a} thinks ${b} is ${x.word}`,
             lure: 'opposite' as const,
@@ -167,8 +181,12 @@ function saidVsTrue(rng: Rng, step: Step): Omit<Question, 'id'> {
   }
 
   if (kind === 'reported') {
-    const fixed: Choice[] = [{ text: f.word, lure: 'reported' }];
-    if (step === 'c') fixed.push({ text: fc.word, lure: 'other-character' });
+    const fixed: Choice[] = [
+      { text: f.word, lure: 'reported', hint: `That's what ${a} said. Does the story say it is true?` },
+    ];
+    if (step === 'c') {
+      fixed.push({ text: fc.word, lure: 'other-character', hint: `That's how ${c} felt. The question asks about ${b}.` });
+    }
     return {
       sentences: step === 'c' ? [said, extra] : [said],
       prompt: `How did ${b} really feel?`,
@@ -190,7 +208,7 @@ function saidVsTrue(rng: Rng, step: Step): Omit<Question, 'id'> {
       total: 4,
       close: 0,
       answerFeeling: f,
-      fixed: [{ text: DOESNT_SAY, lure: 'not-in-text' }],
+      fixed: [{ text: DOESNT_SAY, lure: 'not-in-text', hint: `Look again. The story does tell us how ${b} felt.` }],
     }),
     evidence: [stated.id],
     answerKind: 'stated',

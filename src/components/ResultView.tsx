@@ -1,6 +1,7 @@
 import type { RunOutcome } from '../App';
 import { LESSONS } from '../content/generator';
 import type { LessonSpec } from '../content/types';
+import { passCount } from '../engine/xp';
 
 interface Props {
   outcome: RunOutcome;
@@ -11,6 +12,11 @@ interface Props {
 export function ResultView({ outcome, onHome, onStart }: Props) {
   const { run, correct, xp } = outcome;
   const total = run.questions.length;
+  const heading = xp.passed
+    ? 'Lesson passed!'
+    : xp.rushed
+      ? 'Slow down and read each story first.'
+      : `Not yet. You need ${passCount(total)} of ${total}.`;
   const nextLesson = LESSONS[LESSONS.findIndex((l) => l.id === run.lesson.id) + 1];
   return (
     <main className="result">
@@ -19,7 +25,7 @@ export function ResultView({ outcome, onHome, onStart }: Props) {
           {correct} of {total}
         </p>
         <p className="result-pct">{Math.round(xp.accuracy * 100)}% right on the first try</p>
-        <h1>{xp.passed ? 'Lesson passed!' : 'Not yet. You need 8 of 10.'}</h1>
+        <h1>{heading}</h1>
         <p className="result-xp">{xp.reason}</p>
         <div className="result-actions">
           {xp.passed && nextLesson && (

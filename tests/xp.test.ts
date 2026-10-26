@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeXp } from '../src/engine/xp';
+import { computeXp, passCount } from '../src/engine/xp';
 
 const base = {
   correct: 8,
@@ -29,6 +29,11 @@ describe('computeXp', () => {
     expect(computeXp({ ...base, alreadyPaid: true })).toMatchObject({ xp: 0, passed: true });
   });
   it('pays nothing for rapid guessing', () => {
-    expect(computeXp({ ...base, correct: 10, rapidGuesses: 3 })).toMatchObject({ xp: 0, passed: false });
+    expect(computeXp({ ...base, correct: 10, rapidGuesses: 3 })).toMatchObject({ xp: 0, passed: false, rushed: true });
+    expect(computeXp({ ...base, correct: 7 }).rushed).toBe(false);
+  });
+  it('needs 8 of 10 to pass', () => {
+    expect(passCount(10)).toBe(8);
+    expect(computeXp({ ...base, correct: passCount(10) }).passed).toBe(true);
   });
 });

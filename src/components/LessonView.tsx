@@ -4,7 +4,15 @@ import { FocusTimer } from '../engine/focus';
 import { lessonProgress, recordRun, type Progress } from '../engine/progress';
 import type { LessonRun } from '../engine/run';
 import { computeXp, RAPID_GUESS_MS } from '../engine/xp';
+import type { Choice } from '../content/types';
 import { timeback } from '../timeback/mock';
+
+// Used when a lure has no hint of its own. Both point her back at the story.
+function hintFor(choice: Choice) {
+  if (choice.hint) return choice.hint;
+  if (choice.lure === 'close') return 'Close! That feeling is a lot like the right one. Look at the highlighted sentence.';
+  return 'Look at the highlighted sentence and try again.';
+}
 
 interface Props {
   run: LessonRun;
@@ -21,6 +29,7 @@ export function LessonView({ run, progress, onExit, onFinish }: Props) {
   const [solved, setSolved] = useState(false);
   const [correct, setCorrect] = useState(0);
   const [rapid, setRapid] = useState(0);
+  const [rushed, setRushed] = useState(false);
   const shownAt = useRef(Date.now());
 
   useEffect(() => {
@@ -39,7 +48,10 @@ export function LessonView({ run, progress, onExit, onFinish }: Props) {
 
   const choose = (i: number) => {
     if (solved || wrongPicks.includes(i)) return;
-    if (!missed && Date.now() - shownAt.current < RAPID_GUESS_MS) setRapid((r) => r + 1);
+    if (!missed && Date.now() - shownAt.current < RAPID_GUESS_MS) {
+      setRapid((r) => r + 1);
+      setRushed(true);
+    }
     if (i === q.answer) {
       if (!missed) setCorrect((c) => c + 1);
       setSolved(true);
@@ -53,6 +65,7 @@ export function LessonView({ run, progress, onExit, onFinish }: Props) {
       setIndex(index + 1);
       setWrongPicks([]);
       setSolved(false);
+      setRushed(false);
       shownAt.current = Date.now();
       return;
     }
@@ -134,12 +147,17 @@ export function LessonView({ run, progress, onExit, onFinish }: Props) {
 
           {missed && !solved && (
             <div className="feedback try" role="status">
-              <strong>Not quite.</strong> Look at the highlighted sentence and try again.
+              <strong>Not quite.</strong> {hintFor(q.choices[wrongPicks[wrongPicks.length - 1]])}
             </div>
           )}
           {solved && (
             <div className={`feedback ${missed ? 'try' : 'good'}`} role="status">
               <strong>{missed ? 'That’s it.' : 'Yes!'}</strong> {q.explanation}
+            </div>
+          )}
+          {rushed && (
+            <div className="feedback slow" role="status">
+              That was very fast! Read the story first, then pick.
             </div>
           )}
           {solved && (

@@ -17,6 +17,8 @@ export interface Choice {
   text: string;
   /** Absent on the correct choice. */
   lure?: LureType;
+  /** What to tell her when she picks this lure. Generic hints are used when absent. */
+  hint?: string;
 }
 
 export interface Question {
