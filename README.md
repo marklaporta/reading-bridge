@@ -2,7 +2,7 @@
 
 A scaffolded reading comprehension app for the jump from AlphaPhonics (end of grade 2) to MobyMax grade 3 reading. It starts with one sentence ("Jill was happy." How did Jill feel?) and adds one difficulty at a time, through both stories and nonfiction, up to the grade 3 reading standards that MobyMax's Reading Skills Literature and Informational modules break into small skills (Common Core RL.3 and RI.3).
 
-This is an example app to share with Alpha School, not a production service. It runs locally, has one learner profile, and reports to a **mock** TimeBack that shows exactly what a real integration would send.
+This is an example app to share with Alpha School, not a production service. Every source text is listed, with links, in [SOURCES.md](SOURCES.md). It runs locally, has one learner profile, and reports to a **mock** TimeBack that shows exactly what a real integration would send.
 
 ## Run it
 
@@ -104,10 +104,11 @@ To see the events, click **TimeBack (mock)** in the bottom-right corner. The sam
 
 The event shapes come from TimeBack's public docs (docs.timeback.com, beta) and a parent's view of the TimeBack pages. Check the field names against the TimeBack SDK before wiring in a real client.
 
-## Fable variants
+## Variants
 
 ```
-npm run variants              # 2 new versions of each text that has never been tried
+npm run variants                          # 2 versions of each text never tried
+npm run variants -- --only canada-geese   # just the named texts
 ```
 
 Variants are a fallback. Each lesson walks its texts in a fixed order (the author's own words first, then retellings), and a retry carries on where the last attempt stopped, so most lessons get new texts on a retry without any variants. Variants are kept only where a lesson has too few texts: the short fact passages (12 variants) and the full-length Canada geese article. Within a text, retries rotate through its versions in order (the original, then variant 1, then variant 2). The script skips any text already in the review log, so it never tops up dropped variants, and `--only <id>` limits it to named texts. Fact-passage variants are about a different real animal and also get a factual-accuracy check.
