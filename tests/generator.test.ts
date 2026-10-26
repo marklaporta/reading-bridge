@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { generateLesson, LESSONS, stepLabel } from '../src/content/generator';
+import { generateLesson, LESSONS, standardsOf, stepLabel } from '../src/content/generator';
 import { FEELINGS, NAMES } from '../src/content/words';
 import { FABLES } from '../src/content/fables';
 import { versionsOf } from '../src/content/passages';
+import { FACTS } from '../src/content/nonfiction';
+import { PAIRS } from '../src/content/pairs';
+import { IDIOMS } from '../src/content/phrases';
 
 const SEEDS = Array.from({ length: 40 }, (_, i) => i * 7919 + 1);
 
@@ -37,15 +40,23 @@ const allQuestions = (prefix: string) =>
 const closeCounts = (prefix: string) => allQuestions(prefix).map((q) => q.choices.filter((c) => c.lure === 'close').length);
 
 describe('the ladder', () => {
-  it('has 15 lessons; surviving lessons keep their ids', () => {
+  it('has 27 lessons; surviving lessons keep their ids', () => {
     expect(LESSONS.map((l) => l.id)).toEqual([
       'L01a', 'L02a', 'L03a', 'L04b', 'L04c', 'L05a', 'L05b', 'L05c',
-      'L06a', 'L06c', 'L07a', 'L07b', 'L07c', 'L08a', 'L08b',
+      'N01a', 'N01b', 'L06a', 'L06c', 'L07a', 'L07b', 'L07c', 'N02a', 'N02b', 'L08a', 'L08b',
+      'L09a', 'L10a', 'L11a', 'L11b', 'L12a', 'L12b', 'N03a', 'L13a',
     ]);
   });
 
-  it('labels steps by their place in the level', () => {
-    expect(LESSONS.map(stepLabel)).toEqual(['1a', '2a', '3a', '4a', '4b', '5a', '5b', '5c', '6a', '6b', '7a', '7b', '7c', '8a', '8b']);
+  it('labels steps by their place in the ladder', () => {
+    expect(LESSONS.map(stepLabel)).toEqual([
+      '1a', '2a', '3a', '4a', '4b', '5a', '5b', '5c', '6a', '6b', '7a', '7b', '8a', '8b', '8c', '9a', '9b',
+      '10a', '10b', '11a', '12a', '13a', '13b', '14a', '14b', '15a', '16a',
+    ]);
+  });
+
+  it('names the grade 3 standards every lesson works on', () => {
+    for (const l of LESSONS) expect(standardsOf(l), l.id).toMatch(/^(RL|RI|L)\.3\.\d/);
   });
 
   it('level 3 mixes one-sentence and two-sentence stories', () => {
@@ -174,6 +185,76 @@ describe('fable versions', () => {
     for (const f of FABLES) {
       const n = versionsOf(f.id).length;
       if (n > 1) for (let a = 0; a < 6; a++) expect(versionsOf(f.id)[a % n]).not.toBe(versionsOf(f.id)[(a + 1) % n]);
+    }
+  });
+});
+
+describe('nonfiction', () => {
+  const plain = (t: string) => t.replace(/\*\*/g, '');
+
+  it('keeps every fact sentence to 16 words or fewer', () => {
+    for (const f of FACTS) for (const t of f.sentences) expect(plain(t).split(/\s+/).length, t).toBeLessThanOrEqual(16);
+  });
+
+  it('marks exactly the passage’s word in bold, and has one opinion sentence', () => {
+    for (const f of FACTS) {
+      const bold = f.sentences.flatMap((t) => [...t.matchAll(/\*\*(.+?)\*\*/g)].map((m) => m[1]));
+      expect(bold, f.id).toEqual([f.word.term]);
+      expect(f.sentences[f.opinion], f.id).toBeDefined();
+    }
+  });
+
+  it('shows a heading, a picture and a caption with every fact question', () => {
+    for (const q of allQuestions('N01')) {
+      expect(q.sentences.map((x) => x.role).filter(Boolean)).toEqual(['heading', 'caption']);
+      expect(q.sections?.[0].picture).toBeTruthy();
+    }
+  });
+
+  it('points every fact question at sentences that exist', () => {
+    for (const f of FACTS) for (const q of f.questions) for (const e of q.evidence) {
+      if (typeof e === 'number') expect(e, `${f.id}: ${q.prompt}`).toBeLessThan(f.sentences.length);
+    }
+  });
+});
+
+describe('compare two texts', () => {
+  it('shows both texts, each with its title', () => {
+    for (const q of allQuestions('L13a')) {
+      expect(q.sections).toHaveLength(2);
+      expect(q.sections!.every((x) => x.title)).toBe(true);
+    }
+  });
+
+  it('points every pair question at sentences that exist', () => {
+    for (const p of PAIRS) {
+      const length = (id: string) => (p.kind === 'fable' ? FABLES.find((f) => f.id === id)! : FACTS.find((f) => f.id === id)!).sentences.length;
+      for (const q of p.questions) for (const e of q.evidence) {
+        expect(Number(e.slice(1)), `${p.id}: ${q.prompt}`).toBeLessThan(length(e[0] === 'a' ? p.a : p.b));
+      }
+    }
+  });
+});
+
+describe('words, prediction and point of view', () => {
+  it('always offers the word-for-word reading of an idiom as a wrong answer', () => {
+    for (const q of allQuestions('L11a')) expect(q.choices.some((c) => c.lure === 'literal')).toBe(true);
+    expect(new Set(allQuestions('L11a').map((q) => q.prompt)).size).toBe(IDIOMS.length);
+  });
+
+  it('stops the story early for a prediction', () => {
+    for (const q of allQuestions('L12a')) {
+      const fable = FABLES.find((f) => f.sentences[0] === q.sentences[0].text)!;
+      expect(q.sentences.length, q.prompt).toBeLessThan(fable.sentences.length);
+    }
+  });
+
+  it('only says a person in the story is telling it when the story says "I"', () => {
+    for (const q of allQuestions('L12b')) {
+      const iStory = q.sentences.some((x) => /\bI\b/.test(x.text));
+      const answer = q.choices[q.answer].text;
+      if (answer === 'Someone who is not in the story') expect(iStory).toBe(false);
+      else expect(iStory).toBe(true);
     }
   });
 });

@@ -12,10 +12,11 @@ import { levelInfo, stepLabel } from '../content/generator';
 const LURE_HINTS: Partial<Record<LureType, string>> = {
   close: 'Close! That feeling is a lot like the right one. Look at the highlighted sentence.',
   'word-match': "That word is in the story, but it doesn't answer the question.",
-  plausible: "That could be true, but the story doesn't say it.",
+  plausible: "Look again. The highlighted part doesn't say that.",
   'too-narrow': "That's only one part. Pick the one that fits the whole story.",
   'thinks-inferred': 'Look again: those words are in the story.',
   'thinks-stated': 'Look for those words. Are they really in the story, or did we figure it out?',
+  literal: "That's what the words say, but not what they mean here. Read the next sentence.",
 };
 
 function hintFor(choice: Choice) {
@@ -28,6 +29,46 @@ function wordsToRead(q: RunQuestion, sameStory: boolean) {
 }
 
 const AUTO_NEXT_MS = 1100;
+
+/** Sentence text with **bold** words. */
+function Rich({ text }: { text: string }) {
+  return <>{text.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}</>;
+}
+
+/** The passage pane: a plain story, a fact passage with heading and picture, or two texts. */
+function Passage({ q, highlight }: { q: RunQuestion; highlight: string[] }) {
+  const mark = (id: string) => (highlight.includes(id) ? 'evidence' : undefined);
+  const sections = q.sections ?? [{ sentenceIds: q.sentences.map((x) => x.id) }];
+  const body = q.sentences.filter((x) => !x.role).length;
+  return (
+    <div className={`passage-body${sections.length > 1 ? ' two' : ''}`}>
+      {sections.map((section, n) => {
+        const parts = section.sentenceIds.map((id) => q.sentences.find((x) => x.id === id)!);
+        const heading = parts.find((x) => x.role === 'heading');
+        const caption = parts.find((x) => x.role === 'caption');
+        return (
+          <div key={n} className="passage-section">
+            {section.title && <p className="text-title">{section.title}</p>}
+            {heading && <h3 className={`passage-heading ${mark(heading.id) ?? ''}`}>{heading.text}</h3>}
+            {section.picture && (
+              <figure className="picture">
+                <span className="picture-art" aria-hidden="true">{section.picture}</span>
+                {caption && <figcaption className={mark(caption.id)}>{caption.text}</figcaption>}
+              </figure>
+            )}
+            <p className={`passage-text${body > 3 || sections.length > 1 ? ' long' : ''}`}>
+              {parts.filter((x) => !x.role).map((x) => (
+                <span key={x.id} className={mark(x.id)}>
+                  <Rich text={x.text} />{' '}
+                </span>
+              ))}
+            </p>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 interface Props {
   run: LessonRun;
@@ -152,13 +193,7 @@ export function LessonView({ run, progress, onFinish }: Props) {
         <div className="split">
           <section className="passage" aria-label="Story">
             <h2 className="pane-label">{sameStory ? 'Same story' : 'Read'}</h2>
-            <p className={`passage-text${q.sentences.length > 3 ? ' long' : ''}`}>
-              {q.sentences.map((s) => (
-                <span key={s.id} className={missed && q.evidence.includes(s.id) ? 'evidence' : undefined}>
-                  {s.text}{' '}
-                </span>
-              ))}
-            </p>
+            <Passage q={q} highlight={missed ? q.evidence : []} />
           </section>
 
           <section className="question" aria-label="Question">

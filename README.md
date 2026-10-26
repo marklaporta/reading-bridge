@@ -1,6 +1,6 @@
 # Reading Bridge
 
-A scaffolded reading comprehension app for the jump from AlphaPhonics (end of grade 2) to MobyMax grade 3 reading. It starts with one sentence ("Jill was happy." How did Jill feel?) and adds one difficulty at a time.
+A scaffolded reading comprehension app for the jump from AlphaPhonics (end of grade 2) to MobyMax grade 3 reading. It starts with one sentence ("Jill was happy." How did Jill feel?) and adds one difficulty at a time, through both stories and nonfiction, up to the grade 3 reading standards that MobyMax's Reading Skills Literature and Informational modules break into small skills (Common Core RL.3 and RI.3).
 
 This is an example app to share with Alpha School, not a production service. It runs locally, has one learner profile, and reports to a **mock** TimeBack that shows exactly what a real integration would send.
 
@@ -22,29 +22,54 @@ npm run typecheck
 
 ## What's in this prototype
 
-- **Levels 1 to 8 (15 lessons).** Every question has 4 choices, except "The story said it / We figured it out", which is the question itself. Each lesson adds one new demand; steps that only repeated the one before were cut. Close wrong answers (like happy and proud) only get their own step where the answer has to be worked out; where it is a word match, they are mixed in at random.
+- **16 levels, 27 lessons.** Every question has 4 choices, except "The story said it / We figured it out", which is the question itself. Each lesson adds one new demand. Close wrong answers (like happy and proud) only get their own step where the answer has to be worked out; where it is a word match, they are mixed in at random. Nonfiction (N) is interleaved with the stories where the difficulty matches.
 
-  | Step | New demand |
-  | --- | --- |
-  | 1a | Find the feeling the sentence states |
-  | 2a | The story uses a synonym ("glad" means happy) |
-  | 3a | Two people, each with their own feeling: check who is asked about |
-  | 4a | Said vs true: "Jill said Jack was happy" doesn't tell us how Jack felt |
-  | 4b | A third person in the story |
-  | 5a | The feeling isn't named: work it out from what someone does |
-  | 5b | Close wrong answers, where it now takes inference |
-  | 5c | Two people doing different things |
-  | 6a | Short fables: key details (who, what, where, when, how) |
-  | 6b | Why things happen |
-  | 7a | Did the story say it, or did we figure it out? |
-  | 7b | The story said it in different words |
-  | 7c | Figure out what the story doesn't say |
-  | 8a | Best title for the whole story |
-  | 8b | The lesson the fable teaches |
+  | Step | Id | New demand | Grade 3 standard |
+  | --- | --- | --- | --- |
+  | 1a | L01a | Find the feeling the sentence states | RL.3.1 |
+  | 2a | L02a | The story uses a synonym ("glad" means happy) | RL.3.1, L.3.5 |
+  | 3a | L03a | Two people, each with their own feeling: check who is asked about | RL.3.3 |
+  | 4a | L04b | Said vs true: "Jill said Jack was happy" doesn't tell us how Jack felt | RL.3.1, RL.3.6 |
+  | 4b | L04c | A third person in the story | RL.3.1, RL.3.6 |
+  | 5a | L05a | The feeling isn't named: work it out from what someone does | RL.3.3 |
+  | 5b | L05b | Close wrong answers, where it now takes inference | RL.3.3 |
+  | 5c | L05c | Two people doing different things | RL.3.3 |
+  | 6a | N01a | Nonfiction: find details in a fact passage | RI.3.1 |
+  | 6b | N01b | What a fact passage is mostly about | RI.3.2 |
+  | 7a | L06a | Short fables: key details (who, what, where, when, how) | RL.3.1 |
+  | 7b | L06c | Why things happen | RL.3.1, RL.3.3 |
+  | 8a | L07a | Did the story say it, or did we figure it out? | RL.3.1 |
+  | 8b | L07b | The story said it in different words | RL.3.1 |
+  | 8c | L07c | Figure out what the story doesn't say | RL.3.1, RL.3.3 |
+  | 9a | N02a | Nonfiction: put the steps in order | RI.3.3, RI.3.8 |
+  | 9b | N02b | What makes something happen (cause and effect) | RI.3.3, RI.3.8 |
+  | 10a | L08a | Best title for the whole story | RL.3.2 |
+  | 10b | L08b | The lesson the fable teaches | RL.3.2 |
+  | 11a | L09a | Story parts: setting, problem, how it ends | RL.3.3, RL.3.5 |
+  | 12a | L10a | Characters: what they are like and what they want | RL.3.3 |
+  | 13a | L11a | A phrase that doesn't mean what it says ("a piece of cake") | RL.3.4, L.3.4a, L.3.5a |
+  | 13b | L11b | Nonfiction: bold words, headings and captions | RI.3.4, RI.3.5 |
+  | 14a | L12a | Predict what happens next (the story stops early) | RL.3.1, RL.3.3 |
+  | 14b | L12b | Who is telling the story: a person in it ("I") or not | RL.3.6 |
+  | 15a | N03a | Nonfiction: facts vs what the author thinks | RI.3.6, RI.3.8 |
+  | 16a | L13a | Compare two fables, or two fact passages, side by side | RL.3.9, RI.3.9 |
 
-  Fable lessons read each fable once and ask 2 or 3 questions about it. Lesson ids are stable, so a cut step leaves a gap (levels 4 and 6 are `L04b`, `L04c`, `L06a`, `L06c`); what she sees is the step's place in its level.
+  Passage lessons read each text once and ask 2 or 3 questions about it (the best-title and prediction lessons ask one per text). Lesson ids are stable, so a cut step leaves a gap and nonfiction has its own `N` ids; what she sees is the step's place in the ladder. The standard for each lesson is in `LEVELS` in [src/content/generator.ts](src/content/generator.ts).
 
-  Levels 6 to 8 use 10 Aesop fables retold from *The Aesop for Children* (1919, public domain), in [src/content/fables.ts](src/content/fables.ts).
+  Texts:
+  - 10 Aesop fables retold from *The Aesop for Children* (1919, public domain): [src/content/fables.ts](src/content/fables.ts).
+  - 10 fact passages about North American animals, with facts from Thornton W. Burgess, *The Burgess Animal Book for Children* (1920, public domain, Project Gutenberg #2441), in grade 2 to 3 wording. Each has a heading, a picture (an emoji stands in for a photo) with a caption, a bold word and one opinion sentence: [src/content/nonfiction.ts](src/content/nonfiction.ts).
+  - 8 pairs to compare (4 fables that teach the same lesson, 4 animal pairs): [src/content/pairs.ts](src/content/pairs.ts).
+  - Idioms and point-of-view scenes, built from templates like levels 1 to 5: [src/content/phrases.ts](src/content/phrases.ts).
+
+- **Not covered yet** (grade 3 standards this doesn't reach):
+  - Longer texts (RL.3.10, RI.3.10). Passages here are 5 to 8 short sentences; grade 3 texts run to several paragraphs, so reading stamina is the biggest gap.
+  - Chapters, scenes and stanzas (RL.3.5), and poems: there are no long stories or poems yet.
+  - Pictures and maps that add meaning (RL.3.7, RI.3.7): the emoji pictures only stand in for photos.
+  - Search tools, sidebars and links (RI.3.5): only headings, captions and bold words.
+  - The reader's own point of view versus the author's or narrator's (RL.3.6, RI.3.6): it asks who tells the story and what the author thinks, not what she thinks.
+  - Prefixes, suffixes, roots and multiple-meaning words (L.3.4b, c).
+  - Written short answers, which MobyMax uses from grade 3: everything here is multiple choice.
 
 - **No lesson menu:** she lands in her next unpassed lesson every time the app opens. After a lesson there is one button: on to the next lesson after a pass, the same lesson with new stories otherwise. Grown-ups can jump to any lesson from the **TimeBack (mock)** panel.
 - **Split screen:** the passage is on the left, and one multiple-choice question at a time is on the right.
@@ -77,16 +102,24 @@ The event shapes come from TimeBack's public docs (docs.timeback.com, beta) and 
 ## Fable variants
 
 ```
-npm run variants              # 2 new versions of each fable (the default; plenty)
+npm run variants              # 2 new versions of each text that has never been tried
 ```
 
-A few versions are enough: retries rotate through them in order (the original, then variant 1, then variant 2, then round again), so she never gets the version she just saw when there is another one. A fable with no kept variants just rotates its original. Don't top up dropped variants.
+A few versions are enough: retries rotate through them in order (the original, then variant 1, then variant 2, then round again), so she never gets the version she just saw when there is another one. A text with no kept variants just rotates its original. The script skips any text already in the review log, so it never tops up dropped variants. Fact-passage variants are about a different real animal with the same shape, and also get a factual-accuracy check. Pairs always use the originals.
 
 [scripts/make-variants.mjs](scripts/make-variants.mjs) runs `claude -p` on your Claude subscription (no API key). Haiku writes each variant; it is kept only if it passes a structure check, a grade 2 to 3 readability check, and a Sonnet review with a blind answer check. Kept variants go to `src/content/variants.json` and every attempt is logged in `src/content/variants-review.json`.
 
+## Checking new content
+
+```
+npm run review      # blind review of the hand-written content
+```
+
+[scripts/review-content.mjs](scripts/review-content.mjs) checks reading level in code, then has Sonnet answer every new question from the text alone (and check the facts in nonfiction). Each must match the key. Results go to `src/content/content-review.json`. `npm run review -- --only fact:beaver` re-runs one unit.
+
 ## Not built yet
 
-- More fable levels (9 and up).
-- The nonfiction track.
+- Longer, multi-paragraph texts (see "Not covered yet" above).
+- Adaptive difficulty instead of fixed lessons: each question already carries its skill and dials, so a picker could choose by what she can do now.
 
 The full design is in the project design doc.

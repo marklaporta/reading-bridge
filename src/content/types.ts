@@ -9,13 +9,26 @@ export type LureType =
   | 'plausible' // sounds right, but the text never supports it
   | 'too-narrow' // one detail offered as the main idea
   | 'thinks-stated' // picked "the story said it" for something we figured out
-  | 'thinks-inferred'; // picked "we figured it out" for something the story said
+  | 'thinks-inferred' // picked "we figured it out" for something the story said
+  | 'literal'; // reads an idiom word for word
 
 export type AnswerKind = 'stated' | 'inferred' | 'not-in-text';
 
 export interface Sentence {
   id: string;
+  /** May mark bold words **like this**. */
   text: string;
+  /** Not body text: a nonfiction passage's heading, or the caption under its picture. */
+  role?: 'heading' | 'caption';
+}
+
+/** One text in the passage pane. Questions comparing two texts have two. */
+export interface Section {
+  /** Shown above the text when there are two. */
+  title?: string;
+  /** Stands in for a photo (nonfiction). */
+  picture?: string;
+  sentenceIds: string[];
 }
 
 export interface Choice {
@@ -36,6 +49,8 @@ export interface Question {
   evidence: string[];
   answerKind: AnswerKind;
   explanation: string;
+  /** Absent for a single plain story. */
+  sections?: Section[];
 }
 
 export type Step = 'a' | 'b' | 'c';
@@ -53,4 +68,16 @@ export interface LessonSpec {
   questionCount: number;
   /** Shown before the first question: what this lesson asks for, or what changed. */
   tip: string;
+  /** Which question builder the lesson uses. */
+  kind: LessonKind;
 }
+
+export type LessonKind =
+  | 'stated' // the sentence names the feeling
+  | 'synonym' // ... in different words
+  | 'two' // two characters
+  | 'said' // said vs true
+  | 'actions' // feeling from actions
+  | 'idiom' // what a phrase means
+  | 'pov' // who is telling the story
+  | 'passage'; // fables, fact passages and pairs (passages.ts)

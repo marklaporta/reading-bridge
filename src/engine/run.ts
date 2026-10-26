@@ -1,7 +1,7 @@
 // A lesson run: one attempt at a lesson, with its own runId and seed.
 // About 1 in 5 questions is review from a lesson she already passed.
 import { generateLesson, LESSONS } from '../content/generator';
-import type { LessonSpec, Question } from '../content/types';
+import type { LessonKind, LessonSpec, Question } from '../content/types';
 import { makeRng, newSeed, pick, shuffle } from './rng';
 import { lessonProgress, type Progress } from './progress';
 
@@ -19,15 +19,14 @@ export interface LessonRun {
 }
 
 const REVIEW_SHARE = 0.2;
-/**
- * From this level on, stories stop naming the feeling. Review there only draws on
- * these levels, so an earlier "Jill was happy" never contradicts the lesson's tip.
- */
-const INFERENCE_LEVEL = 5;
+// These lessons name the feeling in the text. Once stories stop doing that (from
+// feelings-from-actions on), review never draws on them, so an earlier "Jill was
+// happy" doesn't contradict the lesson's tip.
+const NAMES_FEELING: LessonKind[] = ['stated', 'synonym', 'two', 'said'];
 
 function reviewable(lesson: LessonSpec, earlier: LessonSpec) {
-  if (earlier.level >= lesson.level) return false;
-  return lesson.level < INFERENCE_LEVEL || earlier.level >= INFERENCE_LEVEL;
+  if (LESSONS.indexOf(earlier) >= LESSONS.indexOf(lesson)) return false;
+  return NAMES_FEELING.includes(lesson.kind) || !NAMES_FEELING.includes(earlier.kind);
 }
 
 /** Split into runs of consecutive questions that share a story. */

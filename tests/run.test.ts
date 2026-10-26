@@ -18,11 +18,15 @@ describe('review questions', () => {
   });
 
   it('never show a named feeling once stories stop naming it', () => {
+    const namesFeeling = new Set(['stated', 'synonym', 'two', 'said']);
+    const levelOf = (id: string) => LESSONS.find((l) => l.id === id)!.level;
+    const feelingLevels = new Set(LESSONS.filter((l) => namesFeeling.has(l.kind)).map((l) => l.level));
     expect(reviewLevels('L05a')).toEqual([]);
-    const fable = reviewLevels('L06a');
-    expect(fable.length).toBeGreaterThan(0);
-    expect(fable.every((n) => n === 5)).toBe(true);
-    expect(reviewLevels('L08a').every((n) => n >= 5 && n < 8)).toBe(true);
+    for (const l of LESSONS.filter((x) => !namesFeeling.has(x.kind))) {
+      expect(reviewLevels(l.id).some((n) => feelingLevels.has(n)), l.id).toBe(false);
+    }
+    expect(reviewLevels('L06a').length).toBeGreaterThan(0);
+    expect(reviewLevels('L06a').every((n) => n < levelOf('L06a'))).toBe(true);
   });
 });
 
@@ -31,8 +35,10 @@ describe('lesson length', () => {
     for (const l of LESSONS) expect(startRun(l, allPassed, 7).questions, l.id).toHaveLength(l.questionCount);
   });
 
-  it('reads each fable once and asks at least two questions about it', () => {
-    for (const l of LESSONS.filter((x) => x.level >= 6 && x.id !== 'L08a')) {
+  it('reads each text once and asks at least two questions about it', () => {
+    // These ask one question per text by design: the main topic, the best title and the prediction.
+    const onePerText = ['L08a', 'L12a'];
+    for (const l of LESSONS.filter((x) => x.kind === 'passage' && !onePerText.includes(x.id))) {
       const qs = generateLesson(l, 11);
       const runs: number[] = [];
       qs.forEach((q, i) => (i > 0 && storyText(q) === storyText(qs[i - 1]) ? runs[runs.length - 1]++ : runs.push(1)));

@@ -1,11 +1,13 @@
-// Lesson registry and question generator. Levels 1 to 6 are built from templates
-// and word lists, so a retry with a new seed gets new names and feelings that test
-// the same skill. Levels 6 to 8 draw on the fable pool (passages.ts).
+// Lesson registry and question generator. Template lessons (feelings, idioms, point
+// of view) are built from word lists, so a retry with a new seed gets new names and
+// stories that test the same skill. Passage lessons draw on the fables, fact passages
+// and pairs in passages.ts.
 import { makeRng, pick, sample, shuffle, type Rng } from '../engine/rng';
 import { ACTION_CUES } from './actions';
 import { passageLesson, passageQuestion, poolSize } from './passages';
+import { IDIOMS, SCENES } from './phrases';
 import { FEELINGS, FEELINGS_WITH_SYNONYMS, NAMES, type Feeling } from './words';
-import type { Choice, LessonSpec, LureType, Question, Sentence, Step } from './types';
+import type { Choice, LessonKind, LessonSpec, LureType, Question, Sentence, Step } from './types';
 
 const DOESNT_SAY = "The story doesn't say";
 
@@ -258,6 +260,86 @@ function feelingFromActions(rng: Rng, step: Step): Omit<Question, 'id'> {
   };
 }
 
+// ---------- What a phrase means (idioms) ----------
+
+function idiomQuestion(rng: Rng): Omit<Question, 'id'> {
+  const idiom = pick(rng, IDIOMS);
+  const [first, second] = idiom.story(pick(rng, NAMES));
+  const others = shuffle(
+    rng,
+    IDIOMS.filter((x) => x.meaning !== idiom.meaning && (!idiom.group || x.group !== idiom.group)),
+  ).slice(0, 2);
+  const lures: Choice[] = [
+    { text: idiom.literal, lure: 'literal' },
+    ...others.map((x) => ({
+      text: x.meaning,
+      lure: 'plausible' as const,
+      hint: `That doesn't fit. Read the next sentence: it shows what "${idiom.phrase}" means.`,
+    })),
+  ];
+  const choices = shuffle(rng, [{ text: idiom.meaning }, ...lures]);
+  return {
+    sentences: [s(1, first), s(2, second)],
+    prompt: `In this story, what does "${idiom.phrase}" mean?`,
+    choices,
+    answer: choices.findIndex((c) => !c.lure),
+    evidence: ['s2'],
+    answerKind: 'inferred',
+    explanation: `It doesn't really mean ${idiom.literal}. The next sentence shows it means ${idiom.meaning}.`,
+  };
+}
+
+// ---------- Who is telling the story (point of view) ----------
+
+function povQuestion(rng: Rng): Omit<Question, 'id'> {
+  const [name, other] = sample(rng, NAMES, 2);
+  const scene = pick(rng, SCENES);
+  const firstPerson = rng() < 0.5;
+  const sentences = (firstPerson ? scene.first : scene.third)(name, other).map((t, i) => s(i + 1, t));
+  const inStory = (n: string) => `${n}, who is in the story`;
+  const outside = 'Someone who is not in the story';
+  if (firstPerson && rng() < 0.4) {
+    const choices: Choice[] = shuffle(rng, [
+      { text: 'I' },
+      ...['he', 'they', 'she'].map((t) => ({ text: t, lure: 'plausible' as const, hint: `Is "${t}" in the story? Look for the word a person uses about themselves.` })),
+    ]);
+    return {
+      sentences,
+      prompt: 'Which word shows that a person in the story is telling it?',
+      choices,
+      answer: choices.findIndex((c) => !c.lure),
+      evidence: sentences.filter((x) => /\bI\b/.test(x.text)).map((x) => x.id),
+      answerKind: 'stated',
+      explanation: `${name} says "I." That shows ${name} is telling the story.`,
+    };
+  }
+  const correct = firstPerson ? inStory(name) : outside;
+  const reader: Choice = { text: 'The reader', lure: 'plausible', hint: 'The reader is you, and you are not in this story. Who is telling it?' };
+  const lures: Choice[] = firstPerson
+    ? [
+        { text: outside, lure: 'plausible', hint: 'Look for the word "I." Someone in the story is talking.' },
+        { text: inStory(other), lure: 'other-character', hint: `Who says "I"? Look at the first sentence.` },
+        reader,
+      ]
+    : [
+        { text: inStory(name), lure: 'plausible', hint: `Does ${name} ever say "I"? Look again.` },
+        { text: inStory(other), lure: 'other-character', hint: `Does ${other} ever say "I"? Look again.` },
+        reader,
+      ];
+  const choices = shuffle(rng, [{ text: correct }, ...lures]);
+  return {
+    sentences,
+    prompt: 'Who is telling this story?',
+    choices,
+    answer: choices.findIndex((c) => !c.lure),
+    evidence: firstPerson ? sentences.filter((x) => /\bI\b|\bMy\b/.test(x.text)).map((x) => x.id) : [sentences[0].id],
+    answerKind: firstPerson ? 'stated' : 'inferred',
+    explanation: firstPerson
+      ? `${name} says "I" and "my," so ${name} is telling the story.`
+      : `The story says "${name}," not "I." Someone who is not in the story is telling it.`,
+  };
+}
+
 function capital(word: string) {
   return word[0].toUpperCase() + word.slice(1);
 }
@@ -267,9 +349,12 @@ function capital(word: string) {
 const STEPS: Step[] = ['a', 'b', 'c'];
 
 interface LevelInfo {
-  level: number;
+  /** Lesson ids are this plus the step letter. Stable: never changes once published. */
+  key: string;
   title: string;
   skill: string;
+  /** Which builder each step uses. One kind covers every step. */
+  kind: LessonKind | LessonKind[];
   /**
    * Which steps the level has, when not simply a, b, c. Lesson ids keep the step
    * letter they were first published with, so a cut step leaves a gap.
@@ -278,6 +363,8 @@ interface LevelInfo {
   /** One per step. */
   names: string[];
   tips: string[];
+  /** Grade 3 standards each step works on (Common Core RL.3 / RI.3 / L.3). */
+  standards: string[];
   /**
    * Expected XP per step: minutes for a strong reader to pass (80 words a minute
    * plus 5 seconds a question), rounded. It is also the XP cap.
@@ -285,83 +372,156 @@ interface LevelInfo {
   xp: number[];
 }
 
-/** Levels from here on are fables (passages.ts). */
-export const FIRST_FABLE_LEVEL = 6;
-
+// The ladder, in order. A level's number is its place here, so nonfiction can sit
+// between the fable levels without renaming any lesson.
 export const LEVELS: LevelInfo[] = [
   {
-    level: 1, title: 'Find the feeling', skill: 'Literal recall',
+    key: 'L01', title: 'Find the feeling', skill: 'Literal recall', kind: 'stated',
     names: ['Find how a character feels'],
     tips: ['Read the sentence. It tells you how someone feels. Pick the exact feeling word.'],
+    standards: ['RL.3.1'],
     xp: [2],
   },
   {
-    level: 2, title: 'Words that mean the same', skill: 'Literal recall',
+    key: 'L02', title: 'Words that mean the same', skill: 'Literal recall', kind: 'synonym',
     names: ['Match a feeling word to one that means the same'],
     tips: ['The story uses a different word. "Glad" means happy. Pick the word that means the same.'],
+    standards: ['RL.3.1, L.3.5'],
     xp: [2],
   },
   {
-    level: 3, title: 'Two characters', skill: 'Who is who',
+    key: 'L03', title: 'Two characters', skill: 'Who is who', kind: 'two',
     // One step: whether the two feelings share a sentence or not makes no real
     // difference, so questions mix both.
     names: ["Tell two characters' feelings apart"],
     tips: ['Two people feel different things. Check who the question asks about.'],
+    standards: ['RL.3.3'],
     xp: [3],
   },
   {
-    level: 4, title: 'Said or true?', skill: 'Said vs true',
+    key: 'L04', title: 'Said or true?', skill: 'Said vs true', kind: 'said',
     // Step a ("what did Jill say?") was cut: its choices differed only by the
     // feeling word, so it was level 1 again. Step b already asks it.
     steps: ['b', 'c'],
     names: ['Tell what a character says from what is true', 'Tell what a character says from what is true (three characters)'],
     tips: ['"Jill said Jack was happy" tells us what Jill said, not how Jack really felt. If only someone said it, the story doesn\'t say.', 'Now there is a third person in the story.'],
+    standards: ['RL.3.1, RL.3.6', 'RL.3.1, RL.3.6'],
     xp: [3, 4],
   },
   {
-    level: 5, title: 'Feelings from actions', skill: 'Inference',
+    key: 'L05', title: 'Feelings from actions', skill: 'Inference', kind: 'actions',
     names: ['Figure out a feeling from what someone does', 'Figure out a feeling from what someone does (close choices)', 'Figure out two characters\' feelings from what they do'],
     tips: ['The story won\'t name the feeling. Look at what the person does. Crying means sad.', 'Now some choices are close. Think about what the person does.', 'Now two people do different things.'],
-    xp: [4, 4, 5],
+    standards: ['RL.3.3', 'RL.3.3', 'RL.3.3'],
+    xp: [4, 3, 4],
   },
   {
-    level: 6, title: 'Short fables', skill: 'Key details',
+    key: 'N01', title: 'Fact passages', skill: 'Main topic and details', kind: 'passage',
+    // Details first: two questions per passage keep the first nonfiction lesson short.
+    names: ['Find details in a fact passage', 'Find what a fact passage is mostly about'],
+    tips: ['Now you will read facts about real animals. Find the detail that answers the question.', 'Now ask yourself: what is this mostly about? Pick the answer that fits the whole passage.'],
+    standards: ['RI.3.1', 'RI.3.2'],
+    xp: [7, 7],
+  },
+  {
+    key: 'L06', title: 'Short fables', skill: 'Key details', kind: 'passage',
     // Step b (where, when, how) was cut: it asked for details at the same level as
     // step a, so step a now asks both (passages.ts).
     steps: ['a', 'c'],
     names: ['Find key details in a fable', 'Find why things happen in a fable'],
     tips: ['Now you will read short stories called fables. Find who, what, where, when or how.', 'Now some questions ask why. Look for the part that tells the reason.'],
-    xp: [5, 7],
+    standards: ['RL.3.1', 'RL.3.1, RL.3.3'],
+    xp: [6, 8],
   },
   {
-    level: 7, title: 'Said it or figured it out?', skill: 'Stated or inferred',
+    key: 'L07', title: 'Said it or figured it out?', skill: 'Stated or inferred', kind: 'passage',
     names: ['Tell what the story said from what we figured out', 'Tell said from figured out (different words)', 'Figure out what the story doesn\'t say'],
     tips: ['If the story says it, pick "The story said it." If we had to think to know it, pick "We figured it out."', 'Now the story might say it in different words. It still counts as said.', 'Now you will figure out things the story doesn\'t say.'],
+    standards: ['RL.3.1', 'RL.3.1', 'RL.3.1, RL.3.3'],
     xp: [8, 8, 8],
   },
   {
-    level: 8, title: 'The big idea', skill: 'Main idea',
+    key: 'N02', title: 'How and why', skill: 'Sequence and cause', kind: 'passage',
+    names: ['Put the steps in order', 'Find what makes something happen'],
+    tips: ['Some passages tell steps in order. Look for words like first, then and after.', 'Now find why something happens. Look for words like because and so.'],
+    standards: ['RI.3.3, RI.3.8', 'RI.3.3, RI.3.8'],
+    xp: [8, 8],
+  },
+  {
+    key: 'L08', title: 'The big idea', skill: 'Main idea', kind: 'passage',
     names: ['Pick the best title for a fable', 'Find the lesson in a fable'],
     tips: ['A good title fits the WHOLE story, not just one part.', 'Fables teach a lesson. What did the story teach?'],
+    standards: ['RL.3.2', 'RL.3.2'],
     xp: [11, 8],
+  },
+  {
+    key: 'L09', title: 'Story parts', skill: 'Story structure', kind: 'passage',
+    names: ['Find the setting, the problem and how it ends'],
+    tips: ['Every story has parts: where it happens, a problem, and how the problem ends.'],
+    standards: ['RL.3.3, RL.3.5'],
+    xp: [8],
+  },
+  {
+    key: 'L10', title: 'Characters', skill: 'Traits and motives', kind: 'passage',
+    names: ['Tell what a character is like and what they want'],
+    tips: ['Think about what a character does. What kind of person (or animal) are they? What do they want?'],
+    standards: ['RL.3.3'],
+    xp: [7],
+  },
+  {
+    key: 'L11', title: 'What words mean', skill: 'Word meaning', kind: ['idiom', 'passage'],
+    names: ['Work out what a phrase really means', 'Use bold words, headings and captions'],
+    tips: ['Some phrases don\'t mean what the words say. "A piece of cake" can mean very easy. Read the next sentence for help.', 'Fact passages have helpers: a heading on top, a caption under the picture, and bold words. Use the sentence around a bold word to work it out.'],
+    standards: ['RL.3.4, L.3.4a, L.3.5a', 'RI.3.4, RI.3.5'],
+    xp: [6, 9],
+  },
+  {
+    key: 'L12', title: 'Think ahead', skill: 'Prediction and point of view', kind: ['passage', 'pov'],
+    names: ['Predict what will happen next', 'Tell who is telling the story'],
+    tips: ['The story stops early. Use what you read to guess what will happen next.', 'If the story says "I," a person in the story is telling it. If not, someone outside the story is.'],
+    standards: ['RL.3.1, RL.3.3', 'RL.3.6'],
+    xp: [9, 7],
+  },
+  {
+    key: 'N03', title: 'The author’s point', skill: 'Fact and opinion', kind: 'passage',
+    names: ['Tell facts from what the author thinks'],
+    tips: ['A fact can be checked. An opinion tells what someone thinks, like "the best" or "the cutest."'],
+    standards: ['RI.3.6, RI.3.8'],
+    xp: [9],
+  },
+  {
+    key: 'L13', title: 'Compare two texts', skill: 'Compare and contrast', kind: 'passage',
+    names: ['Compare two stories or two fact passages'],
+    tips: ['Now there are two texts. Look for how they are alike and how they are different.'],
+    standards: ['RL.3.9, RI.3.9'],
+    xp: [10],
   },
 ];
 
-export const LESSONS: LessonSpec[] = LEVELS.flatMap((l) =>
+export const LESSONS: LessonSpec[] = LEVELS.flatMap((l, n) =>
   l.names.map((name, i) => {
     const step = (l.steps ?? STEPS)[i];
+    const id = `${l.key}${step}`;
+    const kind = Array.isArray(l.kind) ? l.kind[i] : l.kind;
     return {
-      id: `L${String(l.level).padStart(2, '0')}${step}`,
-      level: l.level,
+      id,
+      level: n + 1,
       step,
       name,
       skill: l.skill,
       expectedXp: l.xp[i],
-      questionCount: l.level >= FIRST_FABLE_LEVEL ? Math.min(10, poolSize(l.level, step)) : 10,
+      questionCount: kind === 'passage' ? Math.min(10, poolSize(id)) : 10,
       tip: l.tips[i],
+      kind,
     };
   }),
 );
+
+/** Which grade 3 standards a lesson works on. */
+export function standardsOf(lesson: LessonSpec) {
+  const l = levelInfo(lesson.level);
+  return l.standards[LESSONS.filter((x) => x.level === lesson.level).indexOf(lesson)];
+}
 
 /** What she sees, e.g. "4a": the step's place in its level, which can differ from its id. */
 export function stepLabel(lesson: LessonSpec) {
@@ -370,25 +530,29 @@ export function stepLabel(lesson: LessonSpec) {
 }
 
 export function levelInfo(level: number) {
-  return LEVELS.find((l) => l.level === level)!;
+  return LEVELS[level - 1];
 }
 
 // Close lures only matter where the answer has to be worked out. Where it is a word
 // match (levels 1 and 2) every question mixes in 0 or more close ones at random.
 function makeOne(rng: Rng, lesson: LessonSpec): Omit<Question, 'id'> {
-  switch (lesson.level) {
-    case 1:
+  switch (lesson.kind) {
+    case 'stated':
       return statedFeeling(rng, 4, Math.floor(rng() * 4));
-    case 2:
+    case 'synonym':
       return synonymFeeling(rng, Math.floor(rng() * 3));
-    case 3:
+    case 'two':
       return twoCharacters(rng, rng() < 0.5 ? 'a' : 'b');
-    case 4:
+    case 'said':
       return saidVsTrue(rng, lesson.step);
-    case 5:
+    case 'actions':
       return feelingFromActions(rng, lesson.step);
-    default:
-      return passageQuestion(rng, lesson.level, lesson.step);
+    case 'idiom':
+      return idiomQuestion(rng);
+    case 'pov':
+      return povQuestion(rng);
+    case 'passage':
+      return passageQuestion(rng, lesson.id);
   }
 }
 
@@ -401,8 +565,8 @@ const NAME_PATTERN = new RegExp(`\\b(${NAMES.join('|')})\\b`, 'g');
  */
 export function generateLesson(lesson: LessonSpec, seed: number, attempt = 0): Question[] {
   const rng = makeRng(seed);
-  if (lesson.level >= FIRST_FABLE_LEVEL) {
-    return passageLesson(rng, lesson.level, lesson.step, lesson.questionCount, attempt).map((q, i) => ({
+  if (lesson.kind === 'passage') {
+    return passageLesson(rng, lesson.id, lesson.questionCount, attempt).map((q, i) => ({
       ...q,
       id: `${lesson.id}-${seed}-${i + 1}`,
     }));
@@ -413,8 +577,9 @@ export function generateLesson(lesson: LessonSpec, seed: number, attempt = 0): Q
   while (out.length < lesson.questionCount && guard++ < 2000) {
     const q = makeOne(rng, lesson);
     let key = q.sentences.map((x) => x.text).join(' ') + q.prompt;
-    // Level 5 has few action stories, so a new name alone doesn't make a new question.
-    if (lesson.level === 5) key = key.replace(NAME_PATTERN, '_');
+    // There are only a few action stories, idioms and scenes, so a new name alone
+    // doesn't make a new question.
+    if (lesson.kind === 'actions' || lesson.kind === 'idiom' || lesson.kind === 'pov') key = key.replace(NAME_PATTERN, '_');
     if (seen.has(key)) continue; // no repeats inside one lesson
     seen.add(key);
     out.push({ ...q, id: `${lesson.id}-${seed}-${out.length + 1}` });

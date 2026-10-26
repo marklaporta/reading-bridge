@@ -1,28 +1,34 @@
 #!/usr/bin/env node
-// Makes new versions of the level 6 to 8 fables so retries get fresh stories.
+// Makes new versions of the fables and fact passages so retries get fresh texts.
 //
-//   npm run variants              # 2 variants per fable
-//   npm run variants -- --per 4   # 4 per fable
+//   npm run variants              # 2 variants per text that has never been tried
+//
+// A few versions are enough, because retries rotate through them. A text already in
+// the review log is skipped, so the script never tops up or retries dropped ones.
 //
 // Runs Claude Code headlessly (`claude -p`) on your own Claude subscription, so
 // there's no API key. Each variant goes through three gates, and only passing
 // ones are written to src/content/variants.json (which the app loads):
 //   1. Structure check in code: same sentence count, same questions, evidence in range.
 //   2. Readability check in code: short sentences and short words, grade 2 to 3.
-//   3. Review by a stronger model: grade-level fit, appropriateness, and a blind
-//      answer check (it answers every question without the key and must agree).
+//   3. Review by a stronger model: grade-level fit, appropriateness, a blind answer
+//      check (it answers every question without the key and must agree) and, for
+//      fact passages, factual accuracy.
 // Review results for every attempt go to src/content/variants-review.json.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { FABLES } from '../src/content/fables.ts';
+import { FACTS, factQuestions } from '../src/content/nonfiction.ts';
+
+/** Compare answers ignoring curly vs straight quotes, which a model may retype. */
+const same = (t) => (t ?? '').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').trim();
 
 const WRITER = 'haiku';
 const REVIEWER = 'sonnet';
 const OUT = new URL('../src/content/variants.json', import.meta.url);
 const REVIEW_OUT = new URL('../src/content/variants-review.json', import.meta.url);
 
-const perIndex = process.argv.indexOf('--per');
-const PER = perIndex > 0 ? Number(process.argv[perIndex + 1]) : 2;
+const PER = 2;
 
 function claude(model, prompt) {
   let raw;
@@ -40,9 +46,24 @@ function claude(model, prompt) {
     } catch {}
     throw new Error(`claude -p failed: ${reason}`);
   }
-  const text = JSON.parse(raw).result ?? '';
-  const json = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1);
-  return JSON.parse(json);
+  return firstJson(JSON.parse(raw).result ?? '');
+}
+
+/** The first complete {...} object in a reply, even if the model wrote more after it. */
+function firstJson(text) {
+  const start = text.indexOf('{');
+  let depth = 0;
+  let inString = false;
+  for (let i = start; i < text.length; i++) {
+    const c = text[i];
+    if (inString) {
+      if (c === '\\') i++;
+      else if (c === '"') inString = false;
+    } else if (c === '"') inString = true;
+    else if (c === '{') depth++;
+    else if (c === '}' && --depth === 0) return JSON.parse(text.slice(start, i + 1));
+  }
+  throw new Error('no JSON object in the reply');
 }
 
 // ---------- 1. structure ----------
@@ -127,7 +148,67 @@ function reviewProblems(v, review) {
   if (!review.natural) p.push('reviewer: does not read naturally');
   v.questions.forEach((q, i) => {
     const got = review.answers?.find((a) => a.n === i + 1)?.choice;
-    if (got !== q.answer) p.push(`blind answer disagreed on question ${i + 1}: picked "${got}", key "${q.answer}"`);
+    if (same(got) !== same(q.answer)) p.push(`blind answer disagreed on question ${i + 1}: picked "${got}", key "${q.answer}"`);
+  });
+  return p;
+}
+
+// ---------- fact passages ----------
+const plain = (t) => t.replace(/\*\*/g, '');
+
+function factProblems(orig, v) {
+  const p = structureProblems(orig, v);
+  if (!v.heading || !v.caption || !v.picture) p.push('heading, caption or picture missing');
+  const bold = (v.sentences ?? []).flatMap((t) => [...t.matchAll(/\*\*(.+?)\*\*/g)].map((m) => m[1]));
+  if (bold.length !== 1 || bold[0] !== v.word?.term) p.push('the bold word is missing or does not match');
+  if (v.opinion !== orig.opinion) p.push('the opinion sentence moved');
+  return p;
+}
+
+const factWritePrompt = (fact, n) => `You write reading practice for a 7 to 9 year old who is moving from grade 2 to grade 3.
+
+Below is a short fact passage about a North American animal, as JSON. Write variant number ${n}: a NEW passage about a DIFFERENT real North American animal, with the same shape. Every fact must be true and suitable for a children's science text. Keep every sentence doing the same job (the same sentence must hold the answer to each question), keep the last sentence as the author's opinion, and keep exactly one word in bold (marked **like this**) whose meaning a child can work out from its sentence. Short sentences, common words, grade 2 to 3.
+
+Rewrite the heading, picture (one emoji), caption, word (term, meaning, three wrong meanings), every question, answer, lure and explanation to fit the new passage. Keep the same number of sentences, the same questions in the same order, and the same "step", "kind", "evidence" and lure types, and keep "opinion" the same. A lure must be clearly wrong from the passage, and the answer must be the only defensible choice.
+
+Reply with only the JSON object, with fields: id (a new kebab-case id), heading, picture, caption, sentences, source (keep as is), word, opinion, questions.
+
+${JSON.stringify(fact, null, 2)}`;
+
+const factReviewPrompt = (v) => {
+  const questions = [...v.questions, ...factQuestions(v, FACTS)];
+  const blind = questions.map((q, i) => ({ n: i + 1, prompt: q.prompt, choices: [q.answer, ...q.lures.map((l) => l[0])].sort() }));
+  return `You review short science passages for a 7 to 9 year old (grades 2 to 3). Be strict about facts and about whether each question has exactly one defensible answer.
+
+Some questions are deliberately easy. The last sentence is meant to be the author's opinion. A caption question's wrong choices are captions from other passages. Only list a problem if it would confuse or mislead a child, if a question has more than one defensible answer, or if a fact is wrong.
+
+PASSAGE:
+HEADING: ${v.heading}
+PICTURE CAPTION: ${v.caption}
+${v.sentences.map(plain).join(' ')}
+(The word "${v.word.term}" is in bold.)
+
+QUESTIONS (answer each yourself from the passage alone):
+${JSON.stringify(blind, null, 2)}
+
+Reply with only JSON:
+{
+  "answers": [ { "n": 1, "choice": "<exact text of the choice you pick>" }, ... ],
+  "gradeFit": true or false,
+  "appropriate": true or false,
+  "factual": true or false (every fact about the animal is accurate),
+  "problems": [ "short note", ... ]
+}`;
+};
+
+function factReviewProblems(v, review) {
+  const p = [...(review.problems ?? [])];
+  if (!review.gradeFit) p.push('reviewer: not grade 2 to 3');
+  if (!review.appropriate) p.push('reviewer: not appropriate');
+  if (!review.factual) p.push('reviewer: a fact is wrong');
+  [...v.questions, ...factQuestions(v, FACTS)].forEach((q, i) => {
+    const got = review.answers?.find((a) => a.n === i + 1)?.choice;
+    if (same(got) !== same(q.answer)) p.push(`blind answer disagreed on question ${i + 1}: picked "${got}", key "${q.answer}"`);
   });
   return p;
 }
@@ -143,30 +224,36 @@ try {
 
 const kept = [];
 const log = [];
-for (const fable of FABLES) {
+const tried = new Set((existsSync(REVIEW_OUT) ? JSON.parse(readFileSync(REVIEW_OUT, 'utf8')) : []).map((e) => e.from));
+const texts = [
+  ...FABLES.map((t) => ({ t, fact: false })),
+  ...FACTS.map((t) => ({ t, fact: true })),
+].filter(({ t }) => !tried.has(t.id));
+for (const { t: orig, fact } of texts) {
   for (let n = 1; n <= PER; n++) {
-    const entry = { from: fable.id, n, passed: false, problems: [] };
+    const entry = { from: orig.id, n, passed: false, problems: [] };
     try {
-      const v = claude(WRITER, writePrompt(fable, n));
+      const v = claude(WRITER, fact ? factWritePrompt(orig, n) : writePrompt(orig, n));
       entry.id = v.id;
-      entry.problems.push(...structureProblems(fable, v));
-      const { r, p } = readabilityProblems(v);
+      entry.problems.push(...(fact ? factProblems(orig, v) : structureProblems(orig, v)));
+      const { r, p } = readabilityProblems({ ...v, sentences: (v.sentences ?? []).map((x) => x.replace(/\*\*/g, '')) });
       entry.readability = r;
       entry.problems.push(...p);
       if (entry.problems.length === 0) {
-        const review = claude(REVIEWER, reviewPrompt(v));
+        const review = claude(REVIEWER, fact ? factReviewPrompt(v) : reviewPrompt(v));
         entry.review = review;
-        entry.problems.push(...reviewProblems(v, review));
+        entry.problems.push(...(fact ? factReviewProblems(v, review) : reviewProblems(v, review)));
       }
       if (entry.problems.length === 0) {
         entry.passed = true;
-        kept.push({ ...v, from: fable.id, source: `${fable.source}; variant of "${fable.title}" written by Claude` });
+        const title = fact ? orig.heading : orig.title;
+        kept.push({ ...v, from: orig.id, source: `${orig.source}; variant of "${title}" written by Claude` });
       }
     } catch (e) {
       entry.problems.push(`error: ${e.message.split('\n')[0]}`);
     }
     log.push(entry);
-    console.log(`${entry.passed ? 'kept ' : 'dropped'} ${fable.id} #${n}${entry.problems.length ? ' — ' + entry.problems.join('; ') : ''}`);
+    console.log(`${entry.passed ? 'kept ' : 'dropped'} ${orig.id} #${n}${entry.problems.length ? ' — ' + entry.problems.join('; ') : ''}`);
   }
 }
 
@@ -174,5 +261,6 @@ const existing = JSON.parse(readFileSync(OUT, 'utf8'));
 const ids = new Set(existing.map((f) => f.id));
 const merged = [...existing, ...kept.filter((f) => !ids.has(f.id))];
 writeFileSync(OUT, JSON.stringify(merged, null, 2) + '\n');
-writeFileSync(REVIEW_OUT, JSON.stringify(log, null, 2) + '\n');
+const earlier = existsSync(REVIEW_OUT) ? JSON.parse(readFileSync(REVIEW_OUT, 'utf8')) : [];
+writeFileSync(REVIEW_OUT, JSON.stringify([...earlier, ...log], null, 2) + '\n');
 console.log(`\n${kept.length} of ${log.length} variants passed. ${merged.length} variants in src/content/variants.json.`);
