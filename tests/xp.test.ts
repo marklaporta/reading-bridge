@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeXp, passCount } from '../src/engine/xp';
+import { computeXp, passCount, rapidGuessMs } from '../src/engine/xp';
 
 const base = {
   correct: 8,
@@ -35,5 +35,10 @@ describe('computeXp', () => {
   it('needs 8 of 10 to pass', () => {
     expect(passCount(10)).toBe(8);
     expect(computeXp({ ...base, correct: passCount(10) }).passed).toBe(true);
+  });
+  it('scales the rapid-guess bar with how much there is to read', () => {
+    expect(rapidGuessMs(6)).toBe(800);
+    expect(rapidGuessMs(30)).toBe(2400);
+    expect(rapidGuessMs(200)).toBe(6000);
   });
 });

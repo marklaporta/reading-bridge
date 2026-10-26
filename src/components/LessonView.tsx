@@ -3,15 +3,27 @@ import type { RunOutcome } from '../App';
 import { FocusTimer } from '../engine/focus';
 import { lessonProgress, recordRun, type Progress } from '../engine/progress';
 import type { LessonRun } from '../engine/run';
-import { computeXp, RAPID_GUESS_MS } from '../engine/xp';
-import type { Choice } from '../content/types';
+import { computeXp, rapidGuessMs } from '../engine/xp';
+import type { Choice, LureType } from '../content/types';
 import { timeback } from '../timeback/mock';
+import { levelInfo } from '../content/generator';
 
-// Used when a lure has no hint of its own. Both point her back at the story.
+// Used when a lure has no hint of its own. All of them point her back at the story.
+const LURE_HINTS: Partial<Record<LureType, string>> = {
+  close: 'Close! That feeling is a lot like the right one. Look at the highlighted sentence.',
+  'word-match': "That word is in the story, but it doesn't answer the question.",
+  plausible: "That could be true, but the story doesn't say it.",
+  'too-narrow': "That's only one part. Pick the one that fits the whole story.",
+  'thinks-inferred': 'Look again: those words are in the story.',
+  'thinks-stated': 'Look for those words. Are they really in the story, or did we figure it out?',
+};
+
 function hintFor(choice: Choice) {
-  if (choice.hint) return choice.hint;
-  if (choice.lure === 'close') return 'Close! That feeling is a lot like the right one. Look at the highlighted sentence.';
-  return 'Look at the highlighted sentence and try again.';
+  return choice.hint ?? (choice.lure && LURE_HINTS[choice.lure]) ?? 'Look at the highlighted sentence and try again.';
+}
+
+function wordsToRead(q: { sentences: { text: string }[]; prompt: string }) {
+  return [...q.sentences.map((x) => x.text), q.prompt].join(' ').split(/\s+/).length;
 }
 
 interface Props {
@@ -29,6 +41,7 @@ export function LessonView({ run, progress, onFinish }: Props) {
   const [correct, setCorrect] = useState(0);
   const [rapid, setRapid] = useState(0);
   const [rushed, setRushed] = useState(false);
+  const [started, setStarted] = useState(false);
   const shownAt = useRef(Date.now());
 
   useEffect(() => {
@@ -47,7 +60,7 @@ export function LessonView({ run, progress, onFinish }: Props) {
 
   const choose = (i: number) => {
     if (solved || wrongPicks.includes(i)) return;
-    if (!missed && Date.now() - shownAt.current < RAPID_GUESS_MS) {
+    if (!missed && Date.now() - shownAt.current < rapidGuessMs(wordsToRead(q))) {
       setRapid((r) => r + 1);
       setRushed(true);
     }
@@ -110,62 +123,81 @@ export function LessonView({ run, progress, onFinish }: Props) {
         </div>
       </header>
 
-      <div className="split">
-        <section className="passage" aria-label="Story">
-          <h2 className="pane-label">Read</h2>
-          <p className="passage-text">
-            {q.sentences.map((s) => (
-              <span key={s.id} className={missed && q.evidence.includes(s.id) ? 'evidence' : undefined}>
-                {s.text}{' '}
-              </span>
-            ))}
-          </p>
-        </section>
-
-        <section className="question" aria-label="Question">
-          <h2 className="pane-label">
-            Question {index + 1} of {run.questions.length}
-            {q.reviewOf && <span className="badge">Review</span>}
-          </h2>
-          <p className="prompt">{q.prompt}</p>
-          <div className="choices">
-            {q.choices.map((c, i) => {
-              const state = solved && i === q.answer ? 'right' : wrongPicks.includes(i) ? 'wrong' : '';
-              return (
-                <button
-                  key={c.text}
-                  className={`choice ${state}`}
-                  onClick={() => choose(i)}
-                  disabled={solved || wrongPicks.includes(i)}
-                >
-                  {c.text}
-                </button>
-              );
-            })}
-          </div>
-
-          {missed && !solved && (
-            <div className="feedback try" role="status">
-              <strong>Not quite.</strong> {hintFor(q.choices[wrongPicks[wrongPicks.length - 1]])}
-            </div>
-          )}
-          {solved && (
-            <div className={`feedback ${missed ? 'try' : 'good'}`} role="status">
-              <strong>{missed ? 'That’s it.' : 'Yes!'}</strong> {q.explanation}
-            </div>
-          )}
-          {rushed && (
-            <div className="feedback slow" role="status">
-              That was very fast! Read the story first, then pick.
-            </div>
-          )}
-          {solved && (
-            <button className="primary" onClick={next} autoFocus>
-              {index + 1 < run.questions.length ? 'Next' : 'Finish'}
+      {!started ? (
+        <div className="tip">
+          <div className="tip-card">
+            <p className="pane-label">Level {run.lesson.level} · {levelInfo(run.lesson.level).title}</p>
+            <p className="tip-text">{run.lesson.tip}</p>
+            <button
+              className="primary"
+              autoFocus
+              onClick={() => {
+                setStarted(true);
+                shownAt.current = Date.now();
+              }}
+            >
+              Start
             </button>
-          )}
-        </section>
-      </div>
+          </div>
+        </div>
+      ) : (
+        <div className="split">
+          <section className="passage" aria-label="Story">
+            <h2 className="pane-label">Read</h2>
+            <p className={`passage-text${q.sentences.length > 3 ? ' long' : ''}`}>
+              {q.sentences.map((s) => (
+                <span key={s.id} className={missed && q.evidence.includes(s.id) ? 'evidence' : undefined}>
+                  {s.text}{' '}
+                </span>
+              ))}
+            </p>
+          </section>
+
+          <section className="question" aria-label="Question">
+            <h2 className="pane-label">
+              Question {index + 1} of {run.questions.length}
+              {q.reviewOf && <span className="badge">Review</span>}
+            </h2>
+            <p className="prompt">{q.prompt}</p>
+            <div className="choices">
+              {q.choices.map((c, i) => {
+                const state = solved && i === q.answer ? 'right' : wrongPicks.includes(i) ? 'wrong' : '';
+                return (
+                  <button
+                    key={c.text}
+                    className={`choice ${state}`}
+                    onClick={() => choose(i)}
+                    disabled={solved || wrongPicks.includes(i)}
+                  >
+                    {c.text}
+                  </button>
+                );
+              })}
+            </div>
+
+            {missed && !solved && (
+              <div className="feedback try" role="status">
+                <strong>Not quite.</strong> {hintFor(q.choices[wrongPicks[wrongPicks.length - 1]])}
+              </div>
+            )}
+            {solved && (
+              <div className={`feedback ${missed ? 'try' : 'good'}`} role="status">
+                <strong>{missed ? 'That’s it.' : 'Yes!'}</strong> {q.explanation}
+              </div>
+            )}
+            {rushed && (
+              <div className="feedback slow" role="status">
+                That was very fast! Read the story first, then pick.
+              </div>
+            )}
+            {solved && (
+              <button className="primary" onClick={next} autoFocus>
+                {index + 1 < run.questions.length ? 'Next' : 'Finish'}
+              </button>
+            )}
+          </section>
+        </div>
+      )}
     </main>
   );
 }

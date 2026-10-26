@@ -17,23 +17,20 @@ export interface Feeling {
    * Only unambiguous ones: "glad" can only mean happy among our choices.
    */
   synonyms: string[];
-  /**
-   * Other feelings that a child could fairly read into this one's synonyms
-   * ("nervous" could be scared too). Never offered as wrong answers at level 3.
-   */
-  tooClose?: string[];
+  /** Feelings never offered as wrong choices when the passage uses a synonym. */
+  confusable?: string[];
 }
 
 export const FEELINGS: Feeling[] = [
-  { word: 'happy', valence: 'good', synonyms: ['glad', 'cheerful'] },
+  { word: 'happy', valence: 'good', synonyms: ['glad', 'cheerful'], confusable: ['excited'] },
   { word: 'proud', valence: 'good', synonyms: [] },
-  { word: 'excited', valence: 'good', synonyms: ['thrilled'], tooClose: ['happy'] },
+  { word: 'excited', valence: 'good', synonyms: ['thrilled'], confusable: ['happy'] },
   { word: 'calm', valence: 'good', synonyms: ['relaxed', 'peaceful'] },
   { word: 'sad', valence: 'bad', synonyms: ['unhappy'] },
   { word: 'angry', valence: 'bad', synonyms: ['mad'] },
-  { word: 'scared', valence: 'bad', synonyms: ['afraid', 'frightened'], tooClose: ['worried'] },
+  { word: 'scared', valence: 'bad', synonyms: ['afraid', 'frightened'], confusable: ['worried'] },
   { word: 'embarrassed', valence: 'bad', synonyms: [] },
-  { word: 'worried', valence: 'bad', synonyms: ['nervous'], tooClose: ['scared'] },
+  { word: 'worried', valence: 'bad', synonyms: ['nervous'], confusable: ['scared'] },
   { word: 'tired', valence: 'bad', synonyms: ['sleepy'] },
 ];
 

@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+// Makes new versions of the level 7 to 9 fables so retries get fresh stories.
+//
+//   npm run variants              # 2 variants per fable
+//   npm run variants -- --per 4   # 4 per fable
+//
+// Runs Claude Code headlessly (`claude -p`) on your own Claude subscription, so
+// there's no API key. Each variant goes through three gates, and only passing
+// ones are written to src/content/variants.json (which the app loads):
+//   1. Structure check in code: same sentence count, same questions, evidence in range.
+//   2. Readability check in code: short sentences and short words, grade 2 to 3.
+//   3. Review by a stronger model: grade-level fit, appropriateness, and a blind
+//      answer check (it answers every question without the key and must agree).
+// Review results for every attempt go to src/content/variants-review.json.
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { FABLES } from '../src/content/fables.ts';
+
+const WRITER = 'haiku';
+const REVIEWER = 'sonnet';
+const OUT = new URL('../src/content/variants.json', import.meta.url);
+const REVIEW_OUT = new URL('../src/content/variants-review.json', import.meta.url);
+
+const perIndex = process.argv.indexOf('--per');
+const PER = perIndex > 0 ? Number(process.argv[perIndex + 1]) : 2;
+
+function claude(model, prompt) {
+  const raw = execFileSync('claude', ['-p', '--model', model, '--output-format', 'json'], {
+    input: prompt,
+    encoding: 'utf8',
+    maxBuffer: 20 * 1024 * 1024,
+  });
+  const text = JSON.parse(raw).result ?? '';
+  const json = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1);
+  return JSON.parse(json);
+}
+
+// ---------- 1. structure ----------
+function structureProblems(orig, v) {
+  const p = [];
+  if (!Array.isArray(v.sentences) || v.sentences.length !== orig.sentences.length) p.push('sentence count changed');
+  if (!Array.isArray(v.questions) || v.questions.length !== orig.questions.length) return [...p, 'question count changed'];
+  v.questions.forEach((q, i) => {
+    const o = orig.questions[i];
+    if (q.step !== o.step || q.kind !== o.kind) p.push(`question ${i + 1}: step or kind changed`);
+    if (JSON.stringify(q.evidence) !== JSON.stringify(o.evidence)) p.push(`question ${i + 1}: evidence changed`);
+    if (q.lures?.length !== o.lures.length) p.push(`question ${i + 1}: lure count changed`);
+    const texts = [q.answer, ...(q.lures ?? []).map((l) => l[0])];
+    if (new Set(texts).size !== texts.length) p.push(`question ${i + 1}: duplicate choices`);
+  });
+  return p;
+}
+
+// ---------- 2. readability ----------
+function syllables(word) {
+  const w = word.toLowerCase().replace(/[^a-z]/g, '');
+  if (w.length <= 3) return 1;
+  const groups = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '').match(/[aeiouy]{1,2}/g);
+  return Math.max(1, groups ? groups.length : 1);
+}
+export function readability(sentences) {
+  const words = sentences.join(' ').split(/\s+/).filter(Boolean);
+  const syl = words.reduce((n, w) => n + syllables(w), 0);
+  const wps = words.length / sentences.length;
+  const spw = syl / words.length;
+  return { wordsPerSentence: wps, syllablesPerWord: spw, fkGrade: 0.39 * wps + 11.8 * spw - 15.59 };
+}
+function readabilityProblems(v) {
+  const r = readability(v.sentences);
+  const p = [];
+  if (r.wordsPerSentence > 18) p.push(`sentences too long (${r.wordsPerSentence.toFixed(1)} words)`);
+  if (r.fkGrade > 4.5) p.push(`reading grade too high (${r.fkGrade.toFixed(1)})`);
+  return { r, p };
+}
+
+// ---------- prompts ----------
+const writePrompt = (fable, n) => `You write reading practice for a 7 to 9 year old who is moving from grade 2 to grade 3.
+
+Below is a fable as JSON. Write variant number ${n}: a NEW story that keeps the same plot shape and lesson, but swaps the characters (other animals or people), objects, places and details. Keep every sentence doing the same job (the same sentence must hold the answer to each question). Keep the wording at a grade 2 to 3 level: short sentences, common words, nothing scary or unkind.
+
+Rewrite every question, answer, lure and explanation to fit the new story. For "Did the story say this" items marked "The story said it", the statement must use the story's own words, with at most one word swapped for a simple synonym. Keep exactly the same number of sentences, the same questions in the same order, and the same "step", "kind", "evidence" and lure types. A lure must be clearly wrong from the story, and the answer must be the only defensible choice. For "Did the story say this, or did we figure it out?" questions, keep the answer ("The story said it" or "We figured it out") the same.
+
+Reply with only the JSON object, with fields: id (a new kebab-case id), title, source (keep as is), sentences, questions.
+
+${JSON.stringify(fable, null, 2)}`;
+
+const reviewPrompt = (v) => {
+  const blind = v.questions.map((q, i) => ({
+    n: i + 1,
+    prompt: q.prompt,
+    choices: [q.answer, ...q.lures.map((l) => l[0])].sort(),
+  }));
+  return `You review reading passages for a 7 to 9 year old (grades 2 to 3). Be strict about the story and about whether each question has exactly one defensible answer.
+
+Know the design so you don't flag it: questions belong to a difficulty ladder, so some are deliberately easy (an obviously wrong choice is fine on easy items); two title questions may repeat with 3 and 4 choices; "Did the story say this?" items count a statement as "said" when it uses the story's words, even with one word swapped. Mild peril that ends well is normal for fables. Only list a problem if it would confuse or mislead a child, or if a question has more than one defensible answer.
+
+STORY:
+${v.sentences.join(' ')}
+
+QUESTIONS (answer each yourself from the story alone):
+${JSON.stringify(blind, null, 2)}
+
+Reply with only JSON:
+{
+  "answers": [ { "n": 1, "choice": "<exact text of the choice you pick>" }, ... ],
+  "gradeFit": true or false (vocabulary and sentences suit grades 2 to 3),
+  "appropriate": true or false (no frightening violence, stereotypes or unkind wording),
+  "natural": true or false (reads like a real, sensible story),
+  "problems": [ "short note", ... ]
+}`;
+};
+
+function reviewProblems(v, review) {
+  const p = [...(review.problems ?? [])];
+  if (!review.gradeFit) p.push('reviewer: not grade 2 to 3');
+  if (!review.appropriate) p.push('reviewer: not appropriate');
+  if (!review.natural) p.push('reviewer: does not read naturally');
+  v.questions.forEach((q, i) => {
+    const got = review.answers?.find((a) => a.n === i + 1)?.choice;
+    if (got !== q.answer) p.push(`blind answer disagreed on question ${i + 1}: picked "${got}", key "${q.answer}"`);
+  });
+  return p;
+}
+
+// ---------- run ----------
+const kept = [];
+const log = [];
+for (const fable of FABLES) {
+  for (let n = 1; n <= PER; n++) {
+    const entry = { from: fable.id, n, passed: false, problems: [] };
+    try {
+      const v = claude(WRITER, writePrompt(fable, n));
+      entry.id = v.id;
+      entry.problems.push(...structureProblems(fable, v));
+      const { r, p } = readabilityProblems(v);
+      entry.readability = r;
+      entry.problems.push(...p);
+      if (entry.problems.length === 0) {
+        const review = claude(REVIEWER, reviewPrompt(v));
+        entry.review = review;
+        entry.problems.push(...reviewProblems(v, review));
+      }
+      if (entry.problems.length === 0) {
+        entry.passed = true;
+        kept.push({ ...v, source: `${fable.source}; variant of "${fable.title}" written by Claude` });
+      }
+    } catch (e) {
+      entry.problems.push(`error: ${e.message.split('\n')[0]}`);
+    }
+    log.push(entry);
+    console.log(`${entry.passed ? 'kept ' : 'dropped'} ${fable.id} #${n}${entry.problems.length ? ' — ' + entry.problems.join('; ') : ''}`);
+  }
+}
+
+const existing = JSON.parse(readFileSync(OUT, 'utf8'));
+const ids = new Set(existing.map((f) => f.id));
+const merged = [...existing, ...kept.filter((f) => !ids.has(f.id))];
+writeFileSync(OUT, JSON.stringify(merged, null, 2) + '\n');
+writeFileSync(REVIEW_OUT, JSON.stringify(log, null, 2) + '\n');
+console.log(`\n${kept.length} of ${log.length} variants passed. ${merged.length} variants in src/content/variants.json.`);

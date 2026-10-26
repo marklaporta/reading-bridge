@@ -52,6 +52,44 @@ describe('difficulty dials', () => {
   });
 });
 
+describe('levels 6 to 9', () => {
+  const lesson = (id: string) => LESSONS.find((l) => l.id === id)!;
+
+  it('level 6 never names the feeling in the story', () => {
+    for (const seed of SEEDS) {
+      for (const q of generateLesson(lesson('L06b'), seed)) {
+        const answer = q.choices[q.answer].text;
+        expect(q.sentences.map((s) => s.text).join(' ')).not.toMatch(new RegExp(`\\b${answer}\\b`, 'i'));
+        expect(q.answerKind).toBe('inferred');
+      }
+    }
+  });
+
+  it('said-or-figured questions always list "said it" first', () => {
+    for (const q of generateLesson(lesson('L08a'), 3)) {
+      if (q.choices.length === 2) expect(q.choices[0].text).toBe('The story said it');
+    }
+  });
+
+  it('every passage lesson has a full set of questions', () => {
+    for (const l of LESSONS.filter((x) => x.level >= 7)) expect(l.questionCount).toBe(10);
+  });
+});
+
+describe('synonym questions', () => {
+  it('never offer a feeling that could also fit the synonym', () => {
+    const pairs: Record<string, string> = { nervous: 'scared', afraid: 'worried', frightened: 'worried', thrilled: 'happy', glad: 'excited', cheerful: 'excited' };
+    for (const step of ['L03a', 'L03b', 'L03c']) {
+      for (const seed of SEEDS) {
+        for (const q of generateLesson(LESSONS.find((l) => l.id === step)!, seed)) {
+          const syn = q.sentences[0].text.split(' was ')[1].replace('.', '');
+          if (pairs[syn]) expect(q.choices.map((c) => c.text)).not.toContain(pairs[syn]);
+        }
+      }
+    }
+  });
+});
+
 describe('teaching quality', () => {
   const allQuestions = (prefix: string) =>
     LESSONS.filter((l) => l.id.startsWith(prefix)).flatMap((l) => SEEDS.flatMap((seed) => generateLesson(l, seed)));
@@ -59,13 +97,13 @@ describe('teaching quality', () => {
   it('level 3 never offers a feeling that also fits the story word', () => {
     for (const q of allQuestions('L03')) {
       const answer = FEELINGS.find((f) => f.word === q.choices[q.answer].text)!;
-      for (const c of q.choices) expect(answer.tooClose ?? [], q.sentences[0].text).not.toContain(c.text);
+      for (const c of q.choices) expect(answer.confusable ?? [], q.sentences[0].text).not.toContain(c.text);
     }
   });
 
   it('lures that need explaining come with their own hint', () => {
     const needsHint = new Set(['other-character', 'reported', 'not-in-text']);
-    for (const q of [...allQuestions('L04'), ...allQuestions('L05')]) {
+    for (const q of [...allQuestions('L04'), ...allQuestions('L05'), ...allQuestions('L06')]) {
       for (const c of q.choices) if (c.lure && needsHint.has(c.lure)) expect(c.hint, c.text).toBeTruthy();
     }
   });

@@ -3,9 +3,21 @@
 // nothing for a lesson already paid out, nothing when the run looks like guessing.
 
 export const PASS_MARK = 0.8;
-/** A first answer faster than this is too quick to have read the question: a rapid guess. */
-export const RAPID_GUESS_MS = 1200;
 export const RAPID_GUESS_LIMIT = 3;
+
+/**
+ * A first answer faster than this is too quick to have read the question: a rapid guess.
+ * Scales with how much there is to read (about 80 ms a word, far faster than any
+ * child reads), so a three-word sentence isn't held to the same bar as a fable.
+ */
+export function rapidGuessMs(wordsToRead: number) {
+  return Math.min(6000, Math.max(800, wordsToRead * 80));
+}
+
+/** First-try answers needed to pass a lesson of this length. */
+export function passCount(total: number) {
+  return Math.ceil(total * PASS_MARK);
+}
 
 export interface XpInput {
   correct: number;
@@ -21,15 +33,10 @@ export interface XpResult {
   xp: number;
   passed: boolean;
   accuracy: number;
-  /** True when the run was thrown out for rapid guessing, whatever the score. */
+  /** True when the run failed only because answers came too fast. */
   rushed: boolean;
   /** Parent-readable reason, mirrors the wording on TimeBack's activity feed. */
   reason: string;
-}
-
-/** First-try answers needed to pass a lesson of this length. */
-export function passCount(total: number) {
-  return Math.ceil(total * PASS_MARK);
 }
 
 export function computeXp(input: XpInput): XpResult {

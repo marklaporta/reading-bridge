@@ -22,7 +22,7 @@ npm run typecheck
 
 ## What's in this prototype
 
-- **Levels 1 to 5, three steps each (15 lessons).** Each step turns one dial by one notch:
+- **Levels 1 to 9, three steps each (27 lessons).** Each step turns one dial by one notch:
 
   | Level | Skill | Steps a, b, c |
   | --- | --- | --- |
@@ -31,12 +31,19 @@ npm run typecheck
   | 3 | A word that means the same ("glad" means happy) | 0, 1, then 2 close choices (never one the story word could also mean, like "scared" for "nervous") |
   | 4 | Two characters | one sentence, two sentences, close feelings |
   | 5 | Said vs true ("Jill said Jack was happy") | what they said, said or true?, three characters |
+  | 6 | Feeling from actions ("Sam started to cry") | 3 choices, 1 close choice, two characters |
+  | 7 | Key details in a fable | who and what, where/when/how, why |
+  | 8 | Said it or figured it out? | same words, different words, figure out what isn't said |
+  | 9 | The big idea | best title (3 choices), best title (4 choices), the lesson |
+
+  Levels 7 to 9 use 10 Aesop fables retold from *The Aesop for Children* (1919, public domain), in [src/content/fables.ts](src/content/fables.ts).
 
 - **No lesson menu:** she lands in her next unpassed lesson every time the app opens. After a lesson there is one button: on to the next lesson after a pass, the same lesson with new stories otherwise. Grown-ups can jump to any lesson from the **TimeBack (mock)** panel.
 - **Split screen:** the passage is on the left, and one multiple-choice question at a time is on the right.
 - **Feedback that teaches looking back:** a wrong answer highlights the sentence that holds the answer, and she tries again. Only first-try answers count toward accuracy.
 - **Hints that name the mistake:** each wrong choice knows why it is wrong. Picking another character's feeling says "That's how Leo felt. The question asks about Finn." Picking what someone said asks "Does the story say it is true?"
-- **Slow-down nudge:** an answer faster than 1.2 seconds shows "Read the story first, then pick" right away, so she learns about the speed rule before it costs her a lesson.
+- **Tip card:** each lesson opens with one card saying what it asks for or what changed, then "Start".
+- **Slow-down nudge:** an answer faster than the speed bar (80 ms a word of story and question, between 0.8 and 6 seconds) shows "Read the story first, then pick" right away, so she learns about the speed rule before it costs her a lesson.
 - **A new variant on every retry:** levels 1 to 5 are built from templates and word lists ([src/content/generator.ts](src/content/generator.ts)), so a retry tests the same skill with different names and feelings. This means she can't pass by memorising answers.
 - **Review:** after level 1, about 2 of each lesson's 10 questions come from earlier passed levels.
 - **Alpha's rules** ([src/engine/xp.ts](src/engine/xp.ts)):
@@ -44,7 +51,7 @@ npm run typecheck
   - 0 XP under 80%, and 80% passes the lesson and unlocks the next one.
   - A lesson pays XP only once.
   - +1 bonus XP for a perfect first try.
-  - 0 XP if 3 or more answers come too fast to have been read.
+  - 0 XP if 3 or more answers come too fast to have been read. The bar scales with reading length, so a three-word sentence isn't held to the same bar as a fable.
 
 ## Mock TimeBack
 
@@ -59,9 +66,18 @@ To see the events, click **TimeBack (mock)** in the bottom-right corner. The sam
 
 The event shapes come from TimeBack's public docs (docs.timeback.com, beta) and a parent's view of the TimeBack pages. Check the field names against the TimeBack SDK before wiring in a real client.
 
+## Fable variants
+
+```
+npm run variants              # 2 new versions of each fable
+npm run variants -- --per 4   # 4 of each
+```
+
+[scripts/make-variants.mjs](scripts/make-variants.mjs) runs `claude -p` on your Claude subscription (no API key). Haiku writes each variant; it is kept only if it passes a structure check, a grade 2 to 3 readability check, and a Sonnet review with a blind answer check. Kept variants go to `src/content/variants.json` and every attempt is logged in `src/content/variants-review.json`.
+
 ## Not built yet
 
-- Levels 6 to 12: real public-domain passages, with AI-made variants and automated grade-level review.
+- Levels 10 to 12.
 - The nonfiction track.
 
 The full design is in the project design doc.
