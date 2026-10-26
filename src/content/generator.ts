@@ -120,14 +120,13 @@ function twoCharacters(rng: Rng, step: Step): Omit<Question, 'id'> {
   }
   const who = rng() < 0.5 ? 'a' : 'b';
   const [name, f, other] = who === 'a' ? [a, fa, fb] : [b, fb, fa];
-  const total = step === 'a' ? 3 : 4;
   const ev = evidenceFor(who);
   return {
     sentences,
     prompt: `How did ${name} feel?`,
     ...buildChoices(rng, {
       correct: f.word,
-      total,
+      total: 4,
       close: step === 'c' ? 1 : 0,
       answerFeeling: f,
       fixed: [
@@ -223,7 +222,7 @@ function feelingFromActions(rng: Rng, step: Step): Omit<Question, 'id'> {
       prompt: `How did ${a} feel?`,
       ...buildChoices(rng, {
         correct: f.word,
-        total: step === 'a' ? 3 : 4,
+        total: 4,
         close: step === 'a' ? 0 : 1,
         answerFeeling: f,
         closePool: cue.closeLures,
@@ -272,15 +271,16 @@ interface LevelInfo {
   level: number;
   title: string;
   skill: string;
-  names: [string, string, string];
-  tips: [string, string, string];
+  /** One per step, a then b then c. Most levels have three steps. */
+  names: string[];
+  tips: string[];
 }
 
 export const LEVELS: LevelInfo[] = [
   {
     level: 1, title: 'Find the feeling', skill: 'Literal recall',
-    names: ['Find how a character feels (2 choices)', 'Find how a character feels (3 choices)', 'Find how a character feels (4 choices)'],
-    tips: ['Read the sentence. It tells you how someone feels. Pick that feeling.', 'Now there are 3 choices.', 'Now there are 4 choices.'],
+    names: ['Find how a character feels'],
+    tips: ['Read the sentence. It tells you how someone feels. Pick that feeling.'],
   },
   {
     level: 2, title: 'Pick the exact feeling', skill: 'Literal recall',
@@ -319,22 +319,25 @@ export const LEVELS: LevelInfo[] = [
   },
   {
     level: 9, title: 'The big idea', skill: 'Main idea',
-    names: ['Pick the best title for a fable', 'Pick the best title for a fable (4 choices)', 'Find the lesson in a fable'],
-    tips: ['A good title fits the WHOLE story, not just one part.', 'Now there are 4 choices. Watch out for titles about just one part.', 'Fables teach a lesson. What did the story teach?'],
+    names: ['Pick the best title for a fable', 'Find the lesson in a fable'],
+    tips: ['A good title fits the WHOLE story, not just one part.', 'Fables teach a lesson. What did the story teach?'],
   },
 ];
 
 export const LESSONS: LessonSpec[] = LEVELS.flatMap((l) =>
-  STEPS.map((step, i) => ({
-    id: `L${String(l.level).padStart(2, '0')}${step}`,
-    level: l.level,
-    step,
-    name: l.names[i],
-    skill: l.skill,
-    expectedXp: l.level >= 7 ? 8 : 5,
-    questionCount: l.level >= 7 ? Math.min(10, poolSize(l.level, step)) : 10,
-    tip: l.tips[i],
-  })),
+  l.names.map((name, i) => {
+    const step = STEPS[i];
+    return {
+      id: `L${String(l.level).padStart(2, '0')}${step}`,
+      level: l.level,
+      step,
+      name,
+      skill: l.skill,
+      expectedXp: l.level >= 7 ? 8 : 5,
+      questionCount: l.level >= 7 ? Math.min(10, poolSize(l.level, step)) : 10,
+      tip: l.tips[i],
+    };
+  }),
 );
 
 export function levelInfo(level: number) {
@@ -345,7 +348,7 @@ function makeOne(rng: Rng, lesson: LessonSpec): Omit<Question, 'id'> {
   const stepIndex = STEPS.indexOf(lesson.step);
   switch (lesson.level) {
     case 1:
-      return statedFeeling(rng, 2 + stepIndex, 0);
+      return statedFeeling(rng, 4, 0);
     case 2:
       return statedFeeling(rng, 4, 1 + stepIndex);
     case 3:

@@ -102,7 +102,7 @@ const reviewPrompt = (v) => {
   }));
   return `You review reading passages for a 7 to 9 year old (grades 2 to 3). Be strict about the story and about whether each question has exactly one defensible answer.
 
-Know the design so you don't flag it: questions belong to a difficulty ladder, so some are deliberately easy (an obviously wrong choice is fine on easy items); two title questions may repeat with 3 and 4 choices; "Did the story say this?" items count a statement as "said" when it uses the story's words, even with one word swapped. Mild peril that ends well is normal for fables. Only list a problem if it would confuse or mislead a child, or if a question has more than one defensible answer.
+Know the design so you don't flag it: questions belong to a difficulty ladder, so some are deliberately easy (an obviously wrong choice is fine on easy items); "Did the story say this?" items count a statement as "said" when it uses the story's words, even with one word swapped. Mild peril that ends well is normal for fables. Only list a problem if it would confuse or mislead a child, or if a question has more than one defensible answer.
 
 STORY:
 ${v.sentences.join(' ')}

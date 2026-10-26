@@ -30,12 +30,26 @@ describe.each(LESSONS)('lesson $id', (lesson) => {
 });
 
 describe('difficulty dials', () => {
-  const choiceCount = (id: string) => generateLesson(LESSONS.find((l) => l.id === id)!, 9)[0].choices.length;
   const closeCount = (id: string) =>
     generateLesson(LESSONS.find((l) => l.id === id)!, 9).map((q) => q.choices.filter((c) => c.lure === 'close').length);
 
-  it('level 1 adds one choice per step', () => {
-    expect([choiceCount('L01a'), choiceCount('L01b'), choiceCount('L01c')]).toEqual([2, 3, 4]);
+  it('every question has 4 choices, except "said it or figured it out"', () => {
+    for (const lesson of LESSONS) {
+      for (const q of generateLesson(lesson, 9)) {
+        const saidOrFigured = q.choices.some((c) => c.text === 'The story said it');
+        expect(q.choices.length, `${lesson.id}: ${q.prompt}`).toBe(saidOrFigured ? 2 : 4);
+      }
+    }
+  });
+
+  it('level 1 is one lesson with no close choices', () => {
+    expect(LESSONS.filter((l) => l.level === 1).map((l) => l.id)).toEqual(['L01a']);
+    expect(closeCount('L01a').every((n) => n === 0)).toBe(true);
+  });
+
+  it('level 9 has a title step and a lesson step', () => {
+    expect(LESSONS.filter((l) => l.level === 9).map((l) => l.id)).toEqual(['L09a', 'L09b']);
+    expect(generateLesson(LESSONS.find((l) => l.id === 'L09a')!, 9).every((q) => q.prompt.includes('title'))).toBe(true);
   });
 
   it('level 2 adds one close choice per step', () => {

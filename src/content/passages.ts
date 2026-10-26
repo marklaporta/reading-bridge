@@ -12,7 +12,6 @@ const PREVIOUS: Partial<Record<PassageStep, PassageStep>> = {
   '8b': '8a',
   '8c': '8b',
   '9b': '9a',
-  '9c': '9b',
 };
 const OWN_SHARE = 0.7;
 

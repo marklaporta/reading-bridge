@@ -22,19 +22,19 @@ npm run typecheck
 
 ## What's in this prototype
 
-- **Levels 1 to 9, three steps each (27 lessons).** Each step turns one dial by one notch:
+- **Levels 1 to 9 (24 lessons).** Every question has 4 choices, except "The story said it / We figured it out", which is the question itself. Each step turns one dial by one notch:
 
-  | Level | Skill | Steps a, b, c |
+  | Level | Skill | Steps |
   | --- | --- | --- |
-  | 1 | Find the stated feeling | 2, 3, then 4 choices |
+  | 1 | Find the stated feeling | one step |
   | 2 | Pick the exact feeling | 1, 2, then 3 close choices |
   | 3 | A word that means the same ("glad" means happy) | 0, 1, then 2 close choices (never one the story word could also mean, like "scared" for "nervous") |
   | 4 | Two characters | one sentence, two sentences, close feelings |
   | 5 | Said vs true ("Jill said Jack was happy") | what they said, said or true?, three characters |
-  | 6 | Feeling from actions ("Sam started to cry") | 3 choices, 1 close choice, two characters |
+  | 6 | Feeling from actions ("Sam started to cry") | no close choice, 1 close choice, two characters |
   | 7 | Key details in a fable | who and what, where/when/how, why |
   | 8 | Said it or figured it out? | same words, different words, figure out what isn't said |
-  | 9 | The big idea | best title (3 choices), best title (4 choices), the lesson |
+  | 9 | The big idea | best title, the lesson |
 
   Levels 7 to 9 use 10 Aesop fables retold from *The Aesop for Children* (1919, public domain), in [src/content/fables.ts](src/content/fables.ts).
 
