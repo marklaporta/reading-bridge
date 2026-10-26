@@ -25,11 +25,21 @@ const perIndex = process.argv.indexOf('--per');
 const PER = perIndex > 0 ? Number(process.argv[perIndex + 1]) : 2;
 
 function claude(model, prompt) {
-  const raw = execFileSync('claude', ['-p', '--model', model, '--output-format', 'json'], {
-    input: prompt,
-    encoding: 'utf8',
-    maxBuffer: 20 * 1024 * 1024,
-  });
+  let raw;
+  try {
+    raw = execFileSync('claude', ['-p', '--model', model, '--output-format', 'json'], {
+      input: prompt,
+      encoding: 'utf8',
+      maxBuffer: 20 * 1024 * 1024,
+    });
+  } catch (e) {
+    // claude -p exits non-zero with its reason (e.g. "Not logged in") in the JSON result.
+    let reason = e.message.split('\n')[0];
+    try {
+      reason = JSON.parse(e.stdout).result || reason;
+    } catch {}
+    throw new Error(`claude -p failed: ${reason}`);
+  }
   const text = JSON.parse(raw).result ?? '';
   const json = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1);
   return JSON.parse(json);
@@ -123,6 +133,14 @@ function reviewProblems(v, review) {
 }
 
 // ---------- run ----------
+// Stop early, before 40 identical failures, if claude -p can't run at all.
+try {
+  claude(WRITER, 'Reply with only this JSON: {"ok": true}');
+} catch (e) {
+  console.error(`${e.message}\nFix that (for "Not logged in", run \`claude\` once and sign in), then try again.`);
+  process.exit(1);
+}
+
 const kept = [];
 const log = [];
 for (const fable of FABLES) {
