@@ -32,6 +32,7 @@ npm run typecheck
   | 4 | Two characters | one sentence, two sentences, close feelings |
   | 5 | Said vs true ("Jill said Jack was happy") | what they said, said or true?, three characters |
 
+- **No lesson menu:** she lands in her next unpassed lesson every time the app opens. After a lesson there is one button: on to the next lesson after a pass, the same lesson with new stories otherwise. Grown-ups can jump to any lesson from the **TimeBack (mock)** panel.
 - **Split screen:** the passage is on the left, and one multiple-choice question at a time is on the right.
 - **Feedback that teaches looking back:** a wrong answer highlights the sentence that holds the answer, and she tries again. Only first-try answers count toward accuracy.
 - **Hints that name the mistake:** each wrong choice knows why it is wrong. Picking another character's feeling says "That's how Leo felt. The question asks about Finn." Picking what someone said asks "Does the story say it is true?"
@@ -54,7 +55,7 @@ npm run typecheck
 
 Lessons have stable ids (`L05b`) and the readable names parents would see in TimeBack's activity feed. A retry gets a fresh `runId` instead of "Attempt N" in its name.
 
-To see the events, click **TimeBack (mock)** in the bottom-right corner. While `npm run dev` runs, they are also appended to `logs/timeback-events.jsonl`.
+To see the events, click **TimeBack (mock)** in the bottom-right corner. The same panel has the lesson picker and Reset progress. While `npm run dev` runs, they are also appended to `logs/timeback-events.jsonl`.
 
 The event shapes come from TimeBack's public docs (docs.timeback.com, beta) and a parent's view of the TimeBack pages. Check the field names against the TimeBack SDK before wiring in a real client.
 

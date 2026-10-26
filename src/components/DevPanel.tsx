@@ -1,10 +1,20 @@
 import { useEffect, useState } from 'react';
+import { LESSONS } from '../content/generator';
+import type { LessonSpec } from '../content/types';
+import { isUnlocked, lessonProgress, type Progress } from '../engine/progress';
 import type { TimebackEvent } from '../timeback/adapter';
 import { timeback } from '../timeback/mock';
 
-// Developer view of what would be sent to TimeBack. Hidden behind a small button
+// Developer view of what would be sent to TimeBack, plus a lesson picker for
+// grown-ups (the student never picks lessons). Hidden behind a small button
 // so the student never sees it.
-export function DevPanel({ onReset }: { onReset: () => void }) {
+interface Props {
+  progress: Progress;
+  onJump: (lesson: LessonSpec) => void;
+  onReset: () => void;
+}
+
+export function DevPanel({ progress, onJump, onReset }: Props) {
   const [open, setOpen] = useState(false);
   const [events, setEvents] = useState<TimebackEvent[]>([]);
   useEffect(() => timeback.subscribe(setEvents), []);
@@ -28,6 +38,30 @@ export function DevPanel({ onReset }: { onReset: () => void }) {
           <div className="dev-head">
             <strong>Events a real TimeBack integration would send</strong>
             <span className="muted">Also appended to logs/timeback-events.jsonl while `npm run dev` runs.</span>
+            <div className="dev-actions">
+              <select
+                aria-label="Jump to lesson"
+                value=""
+                onChange={(e) => {
+                  const lesson = LESSONS.find((l) => l.id === e.target.value);
+                  if (lesson) {
+                    onJump(lesson);
+                    setOpen(false);
+                  }
+                }}
+              >
+                <option value="">Jump to lesson…</option>
+                {LESSONS.map((l) => {
+                  const lp = lessonProgress(progress, l.id);
+                  const status = lp.passed ? 'passed' : isUnlocked(progress, l.id) ? 'current' : 'locked';
+                  return (
+                    <option key={l.id} value={l.id}>
+                      {l.level}{l.step} · {l.name} ({status})
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
             <div className="dev-actions">
               <button onClick={download} disabled={!events.length}>Download JSON</button>
               <button onClick={() => timeback.clear()}>Clear</button>

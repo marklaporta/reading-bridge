@@ -17,11 +17,10 @@ function hintFor(choice: Choice) {
 interface Props {
   run: LessonRun;
   progress: Progress;
-  onExit: () => void;
   onFinish: (outcome: RunOutcome, next: Progress) => void;
 }
 
-export function LessonView({ run, progress, onExit, onFinish }: Props) {
+export function LessonView({ run, progress, onFinish }: Props) {
   const activity = { id: run.lesson.id, name: run.lesson.name, runId: run.runId };
   const timer = useRef<FocusTimer | null>(null);
   const [index, setIndex] = useState(0);
@@ -94,9 +93,6 @@ export function LessonView({ run, progress, onExit, onFinish }: Props) {
   return (
     <main className="lesson">
       <header className="lesson-head">
-        <button className="link" onClick={onExit}>
-          ← Lessons
-        </button>
         <div className="lesson-title">
           <span className="step-id">
             {run.lesson.level}
@@ -109,6 +105,9 @@ export function LessonView({ run, progress, onExit, onFinish }: Props) {
             <li key={x.id} className={i < index ? 'done' : i === index ? 'now' : ''} />
           ))}
         </ol>
+        <div className="xp-total" aria-label="Total XP">
+          <span className="xp-number">{progress.totalXp}</span> XP
+        </div>
       </header>
 
       <div className="split">

@@ -68,3 +68,8 @@ export function recordRun(
     },
   };
 }
+
+/** The lesson she should be doing now: the first one not yet passed. Undefined once all are passed. */
+export function currentLesson(p: Progress) {
+  return LESSONS.find((l) => !lessonProgress(p, l.id).passed);
+}
