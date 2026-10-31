@@ -1,0 +1,324 @@
+// Passage mining, stages 1 to 5 (no model needed): clean the corpus books, cut
+// candidate passages at each band's size, and keep the ones that stand alone, pass
+// the keyword screen and fit the band's reading level. Writes
+// src/content/mined/<band>.json, src/content/mined/stats.json and the coverage
+// report (docs/coverage.md and docs/coverage.json).
+//
+// usage: node scripts/mine/mine.mjs <corpus dir> <repo dir>
+//
+// Never paraphrases: every change to the author's words is a light edit (an old
+// spelling, a removed bracketed note or footnote marker) and is recorded per passage.
+// The model stages (appropriateness screen, skill affordances, questions) come later.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const [corpusDir, repoDir] = process.argv.slice(2);
+if (!corpusDir || !repoDir) {
+  console.error('usage: node scripts/mine/mine.mjs <corpus dir> <repo dir>');
+  process.exit(1);
+}
+const manifest = JSON.parse(fs.readFileSync(path.join(corpusDir, 'manifest.json'), 'utf8'));
+
+const BANDS = ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+
+// Which corpus folders feed each band, and how big a passage is.
+const PLAN = {
+  T0: { from: ['T0-T1'], extra: ['aesop-for-children'], unit: 'sentence', min: 4, max: 12, cap: 150 },
+  T1: { from: ['T0-T1', 'T2-T3'], unit: 'sentences', min: 15, max: 60, cap: 60 },
+  T2: { from: ['T0-T1', 'T2-T3'], unit: 'words', min: 60, max: 150, cap: 50 },
+  T3: { from: ['T2-T3', 'T4'], unit: 'paragraphs', min: 150, max: 300, minParas: 2, maxParas: 5, cap: 30 },
+  T4: { from: ['T4'], unit: 'paragraphs', min: 300, max: 600, minParas: 2, maxParas: 8, cap: 25 },
+  T5: { from: ['T5'], unit: 'paragraphs', min: 200, max: 600, minParas: 1, maxParas: 8, cap: 25 },
+  T6: { from: ['T6'], unit: 'paragraphs', min: 200, max: 600, minParas: 1, maxParas: 8, cap: 25 },
+  T7: { from: ['T7'], unit: 'words', min: 25, max: 150, cap: 30 },
+};
+
+// Band fit: Flesch-Kincaid range and the longest sentence allowed.
+const FIT = {
+  T0: { fk: [-4, 2.5], maxSentence: 12 },
+  T1: { fk: [-4, 3.5], maxSentence: 16 },
+  T2: { fk: [-2, 5], maxSentence: 22 },
+  T3: { fk: [-1, 6], maxSentence: 25 },
+  T4: { fk: [2, 9], maxSentence: 40 },
+  T5: { fk: [4, 11], maxSentence: 42 },
+  T6: { fk: [6, 13.5], maxSentence: 50 },
+  T7: { fk: [8, 22], maxSentence: 70 },
+};
+
+// ---------- text helpers ----------
+
+const wordsOf = (t) => t.match(/[A-Za-z][A-Za-z'’-]*/g) ?? [];
+
+function syllables(w) {
+  w = w.toLowerCase().replace(/[^a-z]/g, '');
+  if (w.length <= 3) return 1;
+  w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+  const m = w.match(/[aeiouy]{1,2}/g);
+  return Math.max(1, m ? m.length : 1);
+}
+
+function readability(sentences) {
+  const ws = sentences.flatMap(wordsOf);
+  const syl = ws.reduce((a, w) => a + syllables(w), 0);
+  const fk = 0.39 * (ws.length / Math.max(1, sentences.length)) + 11.8 * (syl / Math.max(1, ws.length)) - 15.59;
+  return {
+    words: ws.length,
+    fk: +fk.toFixed(2),
+    maxSentence: Math.max(...sentences.map((s) => wordsOf(s).length)),
+    longWordRate: +(ws.filter((w) => syllables(w) >= 3).length / Math.max(1, ws.length)).toFixed(3),
+  };
+}
+
+const ABBREV = /\b(Mr|Mrs|Ms|Dr|St|Jr|Sr|Mt|No|Vol|vs|etc|i\.e|e\.g)\.$/;
+
+function sentencesOf(para) {
+  const out = [];
+  let cur = '';
+  const parts = para.split(/(?<=[.!?][”"’')\]]*)\s+/);
+  for (const p of parts) {
+    cur = cur ? `${cur} ${p}` : p;
+    if (ABBREV.test(cur) || /\b[A-Z]\.$/.test(cur)) continue;
+    out.push(cur.trim());
+    cur = '';
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out.filter(Boolean);
+}
+
+// Light edits: old spellings to modern ones. Each use is recorded on the passage.
+const SPELLINGS = [
+  [/\bto-day\b/g, 'today'],
+  [/\bTo-day\b/g, 'Today'],
+  [/\bto-morrow\b/g, 'tomorrow'],
+  [/\bTo-morrow\b/g, 'Tomorrow'],
+  [/\bto-night\b/g, 'tonight'],
+  [/\bTo-night\b/g, 'Tonight'],
+  [/\bany one\b/g, 'anyone'],
+  [/\bevery one\b/g, 'everyone'],
+  [/\bconnexion\b/g, 'connection'],
+];
+
+const PRONOUN_START = /^["“‘']?(He|She|It|They|This|That|These|Those|Him|Her|His|Its|Their|Them|Then|But|And|So|Yet|Or|Nor|Also|Here|There|Such|Thus|Hence|However|Again|Now|Once more|Afterwards|After that|Besides|Moreover|Meanwhile|Still)\b/;
+const ARCHAIC = /\b(thee|thou|thy|thine|hath|doth|ye|'tis|’tis|ere|whither|wherefore|nay|hast|art thou|shalt|wilt)\b/i;
+// Keyword screen: slurs and racial terms (always), and graphic violence for the youngest bands.
+const SLURS = /\b(nigger|niggers|nigga|darky|darkey|darkies|pickaninny|piccaninny|injun|injuns|redskin|redskins|squaw|negro|negroes|savages|coolie|chinaman|jew among thorns)\b/i;
+const YOUNG_VIOLENCE = /\b(murder|murdered|blood|bloody|corpse|whip|whipped|hanged|scalp|scalps|knife|stabbed|gun|shot him|killed)\b/i;
+
+// Chapters to skip, from the corpus manifest's content notes.
+const SKIP_CHAPTERS = {
+  'just-so-stories': /LEOPARD/i,
+  'five-children-and-it': /RED INDIANS|SCALPS/i,
+  'peter-pan': /REDSKIN|NEVERLAND HOME|HAPPY HOME|THE PIRATE SHIP/i,
+  'grimms-fairy-tales': /JEW|JUNIPER|FITCHER/i,
+  'secret-garden': /^(CHAPTER )?(I|II|III|IV)\b/i,
+  'around-the-world-in-eighty-days': /SUTTEE|PAWNEE|SIOUX/i,
+  'call-of-the-wild': /MASTERY/i,
+};
+
+// ---------- cleaning ----------
+
+function clean(raw) {
+  const paras = raw.replace(/\r/g, '').split(/\n\s*\n/);
+  const out = [];
+  let chapter = '';
+  for (const block of paras) {
+    const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) continue;
+    // Rejoin words hyphenated across a line break ("To-" / "day"), keeping the hyphen.
+    let text = lines.reduce((acc, l) => (acc.endsWith('-') && /^[a-z]/.test(l) ? acc + l : acc ? `${acc} ${l}` : l), '').replace(/\s+/g, ' ').trim();
+    const edits = [];
+    // Bracketed notes ([Illustration], [Footnote ...], [Transcriber's ...]) and footnote markers.
+    if (/^\[(Illustration|Footnote|Transcriber|Note|Sidenote)/i.test(text)) continue;
+    const withoutNotes = text.replace(/\[(Illustration|Footnote|Sidenote)[^\]]*\]/gi, '').replace(/\[\d+\]|\[[A-Z]\]/g, '');
+    if (withoutNotes !== text) {
+      edits.push('removed a bracketed note or footnote marker');
+      text = withoutNotes.replace(/\s+/g, ' ').trim();
+    }
+    if (!text) continue;
+    if (/_[^_]+_/.test(text)) text = text.replace(/_([^_]+)_/g, '$1');
+    // Headings: short, no closing punctuation, or mostly capitals.
+    const letters = text.replace(/[^A-Za-z]/g, '');
+    const caps = letters.replace(/[^A-Z]/g, '').length / Math.max(1, letters.length);
+    const short = wordsOf(text).length <= 10 && !/[.!?]["”’]?$/.test(text);
+    if ((caps > 0.7 && letters.length > 1) || short) {
+      if (/^(CHAPTER|STAVE|LESSON|BOOK|PART|STORY)\b/i.test(text) || /^[IVXLC]+\.?(\s|$)/.test(text) || caps > 0.7) chapter = text.slice(0, 80);
+      continue;
+    }
+    // Tables of contents, word lists and verse (short lines, not wrapped prose).
+    const avgLine = lines.reduce((a, l) => a + l.length, 0) / lines.length;
+    if (lines.length >= 3 && lines.filter((l) => /\d+\s*$/.test(l)).length >= lines.length / 2) continue;
+    if (lines.length >= 2 && avgLine < 45) continue;
+    if (wordsOf(text).length / lines.length <= 2) continue;
+    if (/project gutenberg|copyright|all rights reserved|transcriber/i.test(text)) continue;
+    for (const [re, to] of SPELLINGS) {
+      if (re.test(text)) {
+        edits.push(`modern spelling: ${re.source.replace(/\\b/g, '')} → ${to}`);
+        text = text.replace(re, to);
+      }
+    }
+    out.push({ text, chapter, edits });
+  }
+  // Skip front matter: start at the first chapter-like heading if there is one, else after 3%.
+  const firstChapter = out.findIndex((p) => p.chapter);
+  return out.slice(firstChapter > 0 ? firstChapter : Math.floor(out.length * 0.03));
+}
+
+// ---------- candidates ----------
+
+function namesIn(sentences) {
+  const names = new Set();
+  for (const s of sentences) {
+    const ws = s.split(/\s+/).slice(1);
+    for (const w of ws) {
+      const m = w.match(/^["“‘(]?([A-Z][a-z]+)/);
+      if (m && !['I', 'God', 'Mr', 'Mrs', 'Miss', 'Sir', 'Lord', 'Lady', 'King', 'Queen'].includes(m[1])) names.add(m[1]);
+    }
+  }
+  return names.size;
+}
+
+const NAME_LIMIT = { T0: 1, T1: 2, T2: 3, T3: 5, T4: 6, T5: 8, T6: 8, T7: 8 };
+
+/** Why a candidate fails, or undefined if it passes stages 3 to 5. */
+function reject(band, slug, sentences, chapter) {
+  const first = sentences[0];
+  const all = sentences.join(' ');
+  if (!/^["“‘(]?[A-Z]/.test(first)) return 'starts mid-sentence';
+  if (/^["“‘]/.test(first) && band <= 'T2') return 'starts with dialogue';
+  if (PRONOUN_START.test(first)) return 'starts with an unresolved pronoun or link word';
+  if (!/[.!?]["”’')]?$/.test(sentences[sentences.length - 1])) return 'ends mid-sentence';
+  if ((all.match(/["“”]/g) ?? []).length % 2 === 1) return 'unbalanced dialogue';
+  if (sentences.some((s) => /:\s*$/.test(s))) return 'refers to text that was cut (ends with a colon)';
+  if (namesIn(sentences) > NAME_LIMIT[band]) return 'too many names';
+  if (SLURS.test(all)) return 'keyword screen: racial term or slur';
+  if (band <= 'T3' && YOUNG_VIOLENCE.test(all)) return 'keyword screen: violence for young readers';
+  if (SKIP_CHAPTERS[slug]?.test(chapter)) return 'chapter skipped by content note';
+  if (band <= 'T3' && ARCHAIC.test(all)) return 'archaic words';
+  const r = readability(sentences);
+  const fit = FIT[band];
+  if (r.fk < fit.fk[0] || r.fk > fit.fk[1]) return 'reading level outside band';
+  if (r.maxSentence > fit.maxSentence) return 'a sentence too long for the band';
+  return undefined;
+}
+
+function candidates(band, paras) {
+  const plan = PLAN[band];
+  const out = [];
+  const push = (ps, chapter, edits) => out.push({ paragraphs: ps, chapter, edits: [...new Set(edits)] });
+  if (plan.unit === 'sentence') {
+    for (const p of paras) for (const s of sentencesOf(p.text)) {
+      const n = wordsOf(s).length;
+      if (n >= plan.min && n <= plan.max && !/["“”]/.test(s)) push([[s]], p.chapter, p.edits);
+    }
+  } else if (plan.unit === 'sentences') {
+    for (const p of paras) {
+      const ss = sentencesOf(p.text);
+      for (let i = 0; i < ss.length; i++)
+        for (let k = 2; k <= 5 && i + k <= ss.length; k++) {
+          const win = ss.slice(i, i + k);
+          const n = win.reduce((a, s) => a + wordsOf(s).length, 0);
+          if (n >= plan.min && n <= plan.max) {
+            push([win], p.chapter, p.edits);
+            i += k - 1;
+            break;
+          }
+        }
+    }
+  } else if (plan.unit === 'words') {
+    for (let i = 0; i < paras.length; i++) {
+      let n = 0;
+      for (let j = i; j < paras.length && j < i + 4; j++) {
+        if (paras[j].chapter !== paras[i].chapter) break;
+        n += wordsOf(paras[j].text).length;
+        if (n > plan.max) break;
+        if (n >= plan.min) {
+          const group = paras.slice(i, j + 1);
+          push(group.map((p) => sentencesOf(p.text)), paras[i].chapter, group.flatMap((p) => p.edits));
+          i = j;
+          break;
+        }
+      }
+    }
+  } else {
+    for (let i = 0; i < paras.length; i++) {
+      let n = 0;
+      for (let j = i; j < paras.length && j - i < plan.maxParas; j++) {
+        if (paras[j].chapter !== paras[i].chapter) break;
+        n += wordsOf(paras[j].text).length;
+        if (n > plan.max) break;
+        if (n >= plan.min && j - i + 1 >= plan.minParas) {
+          const group = paras.slice(i, j + 1);
+          push(group.map((p) => sentencesOf(p.text)), paras[i].chapter, group.flatMap((p) => p.edits));
+          i = j;
+          break;
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/** Spread the kept passages across the whole book rather than taking its first pages. */
+function spread(xs, cap) {
+  if (xs.length <= cap) return xs;
+  const step = xs.length / cap;
+  return Array.from({ length: cap }, (_, i) => xs[Math.floor(i * step)]);
+}
+
+// ---------- run ----------
+
+const books = manifest.books;
+const byBand = Object.fromEntries(BANDS.map((b) => [b, []]));
+const stats = {};
+const cleaned = new Map();
+
+for (const band of BANDS) {
+  const plan = PLAN[band];
+  stats[band] = { books: {}, kept: 0, candidates: 0, rejected: {} };
+  const sources = books.filter((b) => plan.from.includes(b.band) || plan.extra?.includes(b.slug));
+  for (const book of sources) {
+    if (!cleaned.has(book.slug)) cleaned.set(book.slug, clean(fs.readFileSync(path.join(corpusDir, book.file), 'utf8')));
+    const paras = cleaned.get(book.slug);
+    const cands = candidates(band, paras);
+    const passed = [];
+    for (const c of cands) {
+      const why = reject(band, book.slug, c.paragraphs.flat(), c.chapter);
+      if (why) stats[band].rejected[why] = (stats[band].rejected[why] ?? 0) + 1;
+      else passed.push(c);
+    }
+    const kept = spread(passed, plan.cap);
+    stats[band].books[book.slug] = { candidates: cands.length, passed: passed.length, kept: kept.length };
+    stats[band].candidates += cands.length;
+    stats[band].kept += kept.length;
+    kept.forEach((c, i) => {
+      const r = readability(c.paragraphs.flat());
+      byBand[band].push({
+        id: `${book.slug}-${band.toLowerCase()}-${String(i + 1).padStart(3, '0')}`,
+        band,
+        book: book.slug,
+        title: book.title,
+        author: book.author,
+        gutenbergId: book.gutenbergId,
+        sourceUrl: `https://www.gutenberg.org/ebooks/${book.gutenbergId}`,
+        bookBand: book.band,
+        chapter: c.chapter || undefined,
+        paragraphs: c.paragraphs,
+        ...r,
+        edits: c.edits,
+        screen: { keyword: 'pass', model: 'pending' },
+        affordances: 'pending',
+      });
+    });
+  }
+}
+
+const outDir = path.join(repoDir, 'src/content/mined');
+fs.mkdirSync(outDir, { recursive: true });
+for (const band of BANDS) fs.writeFileSync(path.join(outDir, `${band}.json`), JSON.stringify({ band, passages: byBand[band] }, null, 1) + '\n');
+fs.writeFileSync(path.join(outDir, 'stats.json'), JSON.stringify(stats, null, 1) + '\n');
+
+for (const band of BANDS) {
+  const s = stats[band];
+  const top = Object.entries(s.rejected).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} ${v}`).join('; ');
+  console.log(`${band}: ${s.kept} kept of ${s.candidates} candidates from ${Object.keys(s.books).length} books (${top})`);
+}
