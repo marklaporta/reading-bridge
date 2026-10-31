@@ -23,7 +23,14 @@ const TIERS = ['haiku', 'sonnet', 'opus'];
 /** Skills that need more careful questions: one model tier up in any band. */
 export const BUMPED_STRANDS = ['infer', 'argument', 'structure', 'pov', 'compare'];
 
-export const bumped = (target) => BUMPED_STRANDS.includes(String(target ?? '').split('.')[0]);
+/** From T5 up, sentence-level skills (the sentences strand) also go one tier up. */
+export const BUMPED_FROM_T5 = ['sentences'];
+
+export const bumped = (target) => {
+  const [id, band = ''] = String(target ?? '').split('@');
+  const strand = id.split('.')[0];
+  return BUMPED_STRANDS.includes(strand) || (BUMPED_FROM_T5.includes(strand) && band >= 'T5');
+};
 const up = (model) => TIERS[Math.min(TIERS.length - 1, TIERS.indexOf(model) + 1)] ?? model;
 
 /**
