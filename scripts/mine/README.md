@@ -62,3 +62,21 @@ node scripts/mine/llm.mjs . --retag --only-unmapped   # only those not retagged 
 ```
 
 A retag is one cheap call per question (haiku at low effort, sonnet for inference, argument, structure, purpose and two-text skills); it never changes the question. items.json keeps `rawTarget` and `graphVersion` next to the mapped `target`.
+
+## 5. Fixing failed questions, and pairs
+
+Gates (in items.json, per question): `screen`, `code` (skill at the band, evidence ids, lure types, wording level), `choices` (exactly 4, or 2 for said-or-figured; other counts are marked for redo, never repaired), `giveaway` (answer more than a quarter longer than every wrong choice, or the only choice reusing the passage's words unless a wrong choice is a word-match), `blind`, `oneAnswer`, `level`, `skill`, `evidence`, `lures` (reviewer: a wrong choice obviously wrong without reading), `needsPassage`. `--collect` recomputes every gate from the stored model outputs, so code-gate fixes (like adding a missing `@T5` to a skill id) rescue old items without reruns.
+
+```
+node scripts/mine/llm.mjs . --redo-failed --bands T4,T5 [--gates blind,choices,giveaway]
+```
+
+reruns writer, reviewer and no-passage check only for passages with a question that failed those gates (any gate if `--gates` is left out). The old run is kept under `previous` in the work file, and its passed questions stay in items.json (ids `<passage>-r1-q2`).
+
+Pairs for cross-text questions go in `scripts/mine/pairs.json`:
+
+```
+[{ "id": "sentiments-independence", "a": "declaration-of-sentiments-t7-001", "b": "declaration-of-independence-t7-002", "node": "compare.across-genres@T7", "note": "why they pair", "cap": 150 }]
+```
+
+`node scripts/mine/llm.mjs . --pairs` checks both ids exist and sit at the node's band or one below, trims each side to whole sentences (default 150 words at T7, 200 at T6, or `cap`), and writes `work/<band>/pair-<id>.json`. The no-passage check sees neither text. In bank.json a pair passage has `texts` (two titled sections).

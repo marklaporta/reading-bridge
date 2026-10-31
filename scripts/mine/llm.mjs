@@ -28,6 +28,8 @@
 //   node scripts/mine/llm.mjs <repo> --bands T0,T1 --limit 50
 //   node scripts/mine/llm.mjs <repo> --collect                # write items.json (applies scripts/mine/node-map.json)
 //   node scripts/mine/llm.mjs <repo> --retag [--only-unmapped] # re-choose targets hit by a split or removal
+//   node scripts/mine/llm.mjs <repo> --redo-failed --bands T4,T5 [--gates blind,choices] # rerun failed passages
+//   node scripts/mine/llm.mjs <repo> --pairs                  # cross-text pairs from scripts/mine/pairs.json
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -61,6 +63,7 @@ if (!repo) {
 }
 
 const { NODES, BAND_INFO, BANDS, GRAPH_VERSION } = await import(pathToFileURL(path.join(repo, 'src/graph/graph.ts')).href);
+const { normSkill, choiceProblems, giveawayProblems, trimTo, SAID, FIGURED } = await import(pathToFileURL(path.join(repo, 'scripts/mine/checks.mjs')).href);
 const { mapTarget, needsRetag, validateMap } = await import(pathToFileURL(path.join(repo, 'scripts/mine/nodemap.mjs')).href);
 const MAP_FILE = path.join(repo, 'scripts/mine/node-map.json');
 const NODE_MAP = fs.existsSync(MAP_FILE) ? JSON.parse(fs.readFileSync(MAP_FILE, 'utf8')) : {};
@@ -84,8 +87,6 @@ for (const k of Object.keys(OVERRIDES)) if (OVERRIDES[k] === undefined) delete O
 const stage = (name, band, targets) => pick(name, band, targets, OVERRIDES);
 // Passages in flight; the call limiter below decides how many model calls run at once.
 const CONCURRENCY = Number(opt('--concurrency', 12));
-const SAID = 'The story said it';
-const FIGURED = 'We figured it out';
 const LURES = {
   opposite: 'the reverse of the right answer',
   close: 'close in meaning to the right answer, but not what the text supports',
@@ -96,6 +97,8 @@ const LURES = {
   plausible: 'sounds right, but the text never supports it',
   'too-narrow': 'one detail offered as the main idea',
   literal: 'reads a figure of speech word for word',
+  'thinks-stated': '(said-or-figured only) "the story said it" for something we worked out',
+  'thinks-inferred': '(said-or-figured only) "we figured it out" for something the story said',
 };
 
 // ---------- calling the model ----------
@@ -200,18 +203,89 @@ async function claude({ model, effort }, prompt) {
 
 const ALL = Object.fromEntries(BANDS.map((b) => [b, JSON.parse(fs.readFileSync(path.join(MINED, `${b}.json`), 'utf8')).passages]));
 
-/** Flat sentence ids s1..sN, grouped in paragraphs. */
+const BY_ID = new Map(BANDS.flatMap((b) => ALL[b].map((p) => [p.id, p])));
+
+/** Flat sentence ids s1..sN, grouped in paragraphs (a- and b- prefixes for a pair's two texts). */
 function numbered(p) {
+  if (p.pair) return [...numberedText(p.pair.a, 'a-'), ...numberedText(p.pair.b, 'b-')];
+  return numberedText(p, '');
+}
+function numberedText(p, prefix) {
   let n = 0;
-  return p.paragraphs.map((para) => para.map((text) => ({ id: `s${++n}`, text })));
+  return p.paragraphs.map((para) => para.map((text) => ({ id: `${prefix}s${++n}`, text })));
 }
 
-const textOf = (p) => numbered(p).map((para) => para.map((s) => `[${s.id}] ${s.text}`).join(' ')).join('\n\n');
-const plain = (p) => p.paragraphs.map((x) => x.join(' ')).join('\n\n');
+const paraText = (p, prefix) => numberedText(p, prefix).map((para) => para.map((s) => `[${s.id}] ${s.text}`).join(' ')).join('\n\n');
+const textOf = (p) =>
+  p.pair
+    ? `TEXT A (${p.pair.a.title}, ${p.pair.a.author}):\n${paraText(p.pair.a, 'a-')}\n\nTEXT B (${p.pair.b.title}, ${p.pair.b.author}):\n${paraText(p.pair.b, 'b-')}`
+    : paraText(p, '');
+
+/** Words per side of a pair, by band (none below T6). Override per pair with "cap". */
+const DEFAULT_PAIR_CAP = { T6: 200, T7: 150 };
+
+/** Pairs of passages for cross-text (compare.*) questions, from scripts/mine/pairs.json. */
+function loadPairs() {
+  const file = path.join(repo, 'scripts/mine/pairs.json');
+  if (!fs.existsSync(file)) return [];
+  const problems = [];
+  const out = [];
+  for (const x of JSON.parse(fs.readFileSync(file, 'utf8'))) {
+    const node = NODES.find((n) => n.id === x.node);
+    const a = BY_ID.get(x.a);
+    const b = BY_ID.get(x.b);
+    if (!node || !x.node.startsWith('compare.')) problems.push(`${x.id}: node ${x.node} is not a compare.* node`);
+    if (!a || !b) problems.push(`${x.id}: passage ${!a ? x.a : x.b} not found in the mined passages`);
+    // Band fit: each side at the node's band or one below (a T6 passage can pair with a T7 one).
+    const fits = (q) => node && BANDS.indexOf(q.band) <= BANDS.indexOf(node.band) && BANDS.indexOf(q.band) >= BANDS.indexOf(node.band) - 1;
+    if (a && b && node && (!fits(a) || !fits(b))) problems.push(`${x.id}: passages must be at ${node.band} or one band below (got ${a.band}, ${b.band})`);
+    if (node && a && b && fits(a) && fits(b)) {
+      const cap = x.cap ?? DEFAULT_PAIR_CAP[node.band];
+      out.push({ id: `pair-${x.id}`, band: node.band, node: x.node, note: x.note, title: `${a.title} / ${b.title}`, author: `${a.author} / ${b.author}`, pair: { a: trimTo(a, cap), b: trimTo(b, cap) } });
+    }
+  }
+  if (problems.length) {
+    console.error(`scripts/mine/pairs.json:\n  ${problems.join('\n  ')}`);
+    process.exit(1);
+  }
+  return out;
+}
 
 const AGE = { T0: '6 to 7', T1: '6 to 8', T2: '7 to 8', T3: '8 to 9', T4: '9 to 11', T5: '11 to 14', T6: '14 to 16', T7: '16 to 18' };
 
+/** Two short good/bad examples per band group, so the writer sees what a fair wrong choice looks like. */
+const EXAMPLES = {
+  young: `Text: "[s1] The dog ran to the gate. [s2] Kate was glad to see him."
+GOOD: "How did Kate feel?" answer "glad"; wrong: "sad" (opposite), "scared" (plausible), "tired" (plausible). All one word, all feelings a child could have, only the text tells which.
+BAD: "How did Kate feel?" answer "She was glad to see the dog at the gate"; wrong: "purple", "a car", "sad". The answer is the only long one, and "purple" and "a car" are not even feelings.`,
+  middle: `Text: a fox can't reach some grapes, walks away and says they must be sour.
+GOOD: "Why did the fox say the grapes were sour?" answer "He could not reach them"; wrong: "He had eaten too many" (plausible), "The crow told him so" (other-character), "They were still green" (word-match). Same length and shape; each sounds possible until you read.
+BAD: answer "Because he could not jump high enough to reach the grapes on the vine"; wrong: "He liked them", "Dogs", "The moon". The answer is long and specific; the wrong ones are short, silly or off-topic.`,
+  upper: `Text: a boy runs from home after his father's ship is lost; later he finds work on a farm.
+GOOD: "Why does Tom leave home?" answer "His family can no longer support him"; wrong: "He wants to join his father at sea" (plausible), "His mother sends him to school" (other-character), "He is looking for the farm he read about" (word-match). Similar length and detail; two need the passage to rule out.
+BAD: wrong choices like "He was tied up with real chains" or "Aliens took him": absurd, so a reader can rule them out without reading.`,
+  sat: `Text: an essay paragraph arguing that self-reliance matters more than custom.
+GOOD: "The main purpose of the paragraph is to" answer "argue that people should trust their own judgment"; wrong: "describe the customs of a particular town" (plausible), "praise the wisdom of older generations" (opposite), "explain how habits are formed" (too-narrow). Parallel verb-led phrases of similar length.
+BAD: answer "argue, using the example of genius, that each person should trust the voice within over society"; wrong: "talk about food", "list dates", "describe a war". The answer is twice as long and the only one that sounds like the text.`,
+};
+const exampleFor = (band) => (band <= 'T1' ? EXAMPLES.young : band <= 'T3' ? EXAMPLES.middle : band <= 'T5' ? EXAMPLES.upper : EXAMPLES.sat);
+
+const QUESTION_RULES = (band) => `QUESTION RULES:
+- Use the FULL skill id exactly as listed, including the band, e.g. "${NODES.find((n) => n.band === band)?.id ?? 'details.key-details@T2'}".
+- Exactly 4 choices: 1 answer and exactly 3 wrong choices (never more, never fewer). Only exception: infer.said-or-figured has exactly 2 choices: "${SAID}" and "${FIGURED}" (the wrong one typed "plausible"), with the prompt "\\"<statement>\\" Did the story say this, or did we figure it out?".
+- Every wrong choice is labelled with one of these types: ${Object.entries(LURES).map(([k, v]) => `${k} (${v})`).join('; ')}.
+- Wrong choices must be fair: on-topic and plausible to someone who has NOT read the passage; at least 2 of the 3 can only be ruled out by reading the passage; no jokes, absurd or off-topic options.
+- All 4 choices match in length (within about a quarter in words), grammar and specificity. The answer must not be the longest or the most detailed, and must not be the only choice that reuses the passage's words: wrong choices may reuse passage words too.
+- For questions about evidence or quotes (details.cite-evidence and similar), all 4 choices are exact quotes from the passage of similar length.
+- Exactly one answer is defensible from the passage alone; no outside knowledge needed.
+- Words and sentences in the question and choices are no harder than the passage's level (${BAND_INFO[band].gradeLabel}).
+- "kind" is "stated" if the text says it, "inferred" if the reader has to work it out. "explain" is one short sentence pointing to the evidence.
+
+EXAMPLES:
+${exampleFor(band)}`;
+
 function writerPrompt(p) {
+  if (p.pair) return pairWriterPrompt(p);
   const skills = NODES.filter((n) => n.band === p.band).map((n) => `- ${n.id}: ${n.name}. ${n.description}`).join('\n');
   return `Real text (public domain, ${p.title} by ${p.author}) for readers aged ${AGE[p.band]} (${BAND_INFO[p.band].gradeLabel}). Sentence ids are in brackets.
 
@@ -223,16 +297,26 @@ ${textOf(p)}
 2. SKILLS: from the list below, pick up to 3 skills this passage clearly supports as the TARGET of one good question, each with the sentence ids that hold the evidence. Only pick a skill if a natural, fair question exists. For example: a feeling stated outright; a feeling shown only by actions; a character's claim that differs from what is true; a clear main idea; cause and effect; an idiom or phrase that doesn't mean what it says; a first-person narrator; a fact versus an opinion; an argument with evidence.
 ${skills}
 
-3. QUESTIONS: one per skill. Rules:
-- 4 choices: the answer and 3 wrong choices, each wrong choice labelled with a type: ${Object.entries(LURES).map(([k, v]) => `${k} (${v})`).join('; ')}.
-- Exception: for infer.said-or-figured, the prompt is "\\"<statement>\\" Did the story say this, or did we figure it out?", the answer is "${SAID}" or "${FIGURED}", and the one wrong choice is the other (type "plausible").
-- Exactly one answer is defensible from the text alone; no outside knowledge needed; wrong choices are clearly wrong once you read the evidence.
-- The question and choices use words and sentences no harder than the passage's level (${BAND_INFO[p.band].gradeLabel}); choices are short.
-- "kind" is "stated" if the text says it, "inferred" if the reader has to work it out.
-- "explain" is one short sentence a child would understand, pointing to the evidence.
+3. QUESTIONS: one per skill.
+${QUESTION_RULES(p.band)}
 
 Reply with JSON only:
-{"screen":{"ok":true,"issues":[]},"skills":[{"skill":"<id>","evidence":["s1"],"why":"..."}],"questions":[{"skill":"<id>","prompt":"...","answer":"...","lures":[["text","type"],["text","type"],["text","type"]],"evidence":["s1"],"kind":"stated","explain":"..."}]}`;
+{"screen":{"ok":true,"issues":[]},"skills":[{"skill":"<full id>","evidence":["s1"],"why":"..."}],"questions":[{"skill":"<full id>","prompt":"...","answer":"...","lures":[["text","type"],["text","type"],["text","type"]],"evidence":["s1"],"kind":"stated","explain":"..."}]}`;
+}
+
+function pairWriterPrompt(p) {
+  const node = NODES.find((n) => n.id === p.node);
+  return `Two real texts (public domain) for readers aged ${AGE[p.band]} (${BAND_INFO[p.band].gradeLabel}), paired for cross-text questions like the SAT's Cross-Text Connections. Why they pair: ${p.note ?? 'same topic'}. Sentence ids are in brackets (a- for Text A, b- for Text B).
+
+${textOf(p)}
+
+1. SCREEN: are both texts appropriate for readers aged ${AGE[p.band]}?
+
+2. QUESTIONS: up to 3 questions on the skill ${node.id} (${node.name}: ${node.description}). Each needs both texts: how they agree or differ, how the author of one would respond to the other, or how each treats the same idea. Evidence ids come from both texts.
+${QUESTION_RULES(p.band)}
+
+Reply with JSON only:
+{"screen":{"ok":true,"issues":[]},"questions":[{"skill":"${node.id}","prompt":"...","answer":"...","lures":[["text","type"],["text","type"],["text","type"]],"evidence":["a-s1","b-s2"],"kind":"inferred","explain":"..."}]}`;
 }
 
 const shuffleKey = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -248,10 +332,10 @@ ${textOf(p)}
 QUESTIONS (answer each yourself from the text alone; the key is not shown):
 ${JSON.stringify(blind, null, 1)}
 
-For each question give: the exact text of the choice you pick; the sentence ids that prove it; whether exactly one choice is defensible; whether the question and choices suit this age's reading level; whether it really tests the named skill.
+For each question give: the exact text of the choice you pick; the sentence ids that prove it; whether exactly one choice is defensible; whether the question and choices suit this age's reading level; whether it really tests the named skill; and for every choice you did NOT pick, whether it is obviously wrong to someone who has not read the text (absurd, off-topic, a joke, or clearly a different kind of answer).
 
 Reply with JSON only:
-{"appropriate":true,"appropriateNote":"","questions":[{"n":1,"choice":"<exact choice>","evidence":["s1"],"oneAnswer":true,"levelOk":true,"skillOk":true,"note":""}]}`;
+{"appropriate":true,"appropriateNote":"","questions":[{"n":1,"choice":"<exact choice>","evidence":["s1"],"oneAnswer":true,"levelOk":true,"skillOk":true,"lures":[{"choice":"<exact text>","obviousWithoutReading":false}],"note":""}]}`;
 }
 
 function noPassagePrompt(batch) {
@@ -265,7 +349,7 @@ Reply with JSON only: {"answers":[{"id":"...","choice":"<exact choice>","confide
 // ---------- code checks ----------
 
 const same = (t) => (t ?? '').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
-const wordsOf = (t) => t.match(/[A-Za-z][A-Za-z'’-]*/g) ?? [];
+const { wordsOf } = await import(pathToFileURL(path.join(repo, 'scripts/mine/checks.mjs')).href);
 function syllables(w) {
   w = w.toLowerCase().replace(/[^a-z]/g, '');
   if (w.length <= 3) return 1;
@@ -287,10 +371,10 @@ function codeProblems(p, q) {
   const out = [];
   const node = NODES.find((n) => n.id === q.skill);
   if (!node || node.band !== p.band) out.push('skill not at this band');
-  const two = q.skill?.startsWith('infer.said-or-figured');
+  if (p.pair && node && node.id !== p.node) out.push(`pair question on ${node.id}, not ${p.node}`);
   const choices = [q.answer, ...(q.lures ?? []).map((l) => l[0])];
-  if (two ? choices.length !== 2 || !choices.includes(SAID) || !choices.includes(FIGURED) : choices.length !== 4) out.push('wrong number of choices');
   if (new Set(choices.map(same)).size !== choices.length) out.push('duplicate choices');
+  const two = q.skill?.startsWith('infer.said-or-figured');
   if (!two && (q.lures ?? []).some((l) => !LURES[l[1]])) out.push('unknown wrong-choice type');
   if (!q.evidence?.length || q.evidence.some((e) => !ids.has(e))) out.push('evidence ids missing or unknown');
   if (!['stated', 'inferred', 'not-in-text'].includes(q.kind)) out.push('bad kind');
@@ -313,7 +397,7 @@ async function processPassage(p) {
     w.models = { ...w.models, writer: m };
     save();
   }
-  const qs = (w.writer.questions ?? []).slice(0, 3);
+  const qs = (w.writer.questions ?? []).slice(0, 3).map((q) => ({ ...q, skill: normSkill(q.skill, p.band) }));
   if (!w.writer.screen?.ok || !qs.length) {
     w.done = true;
     save();
@@ -335,7 +419,7 @@ async function noPassageChecks(works) {
   const pending = [];
   for (const w of works) {
     if (!w.review || w.noPassage) continue;
-    (w.writer.questions ?? []).slice(0, 3).forEach((q, i) => pending.push({ w, id: `${w.id}#${i}`, q }));
+    (w.writer.questions ?? []).slice(0, 3).forEach((q, i) => pending.push({ w, id: `${w.id}#${i}`, q: { ...q, skill: normSkill(q.skill, w.band) } }));
   }
   // Batch questions that share a model and effort.
   const groups = new Map();
@@ -367,7 +451,7 @@ async function noPassageChecks(works) {
 
 /** Every gate for every question of a passage. */
 function verdicts(p, w) {
-  const qs = (w.writer?.questions ?? []).slice(0, 3);
+  const qs = (w.writer?.questions ?? []).slice(0, 3).map((q) => ({ ...q, skill: normSkill(q.skill, p.band) }));
   return qs.map((q, i) => {
     const gates = {};
     const problems = [];
@@ -376,6 +460,12 @@ function verdicts(p, w) {
     const code = codeProblems(p, q);
     gates.code = code.length === 0;
     problems.push(...code);
+    const choice = choiceProblems(q);
+    gates.choices = choice.length === 0;
+    problems.push(...choice);
+    const give = giveawayProblems(numbered(p).flat().map((x) => x.text).join(' '), q);
+    gates.giveaway = give.length === 0;
+    problems.push(...give);
     const r = (w.review?.questions ?? []).find((x) => x.n === i + 1);
     gates.blind = !!r && same(r.choice) === same(q.answer);
     if (!gates.blind) problems.push(`blind answer: picked "${r?.choice}", key "${q.answer}"`);
@@ -387,6 +477,10 @@ function verdicts(p, w) {
     if (!gates.level) problems.push('reviewer: wording too hard for the age');
     if (!gates.skill) problems.push('reviewer: does not test the named skill');
     if (!gates.evidence) problems.push('evidence does not match the reviewer\'s');
+    // Reviews from before the lure check have no lure verdicts; they pass this gate.
+    const obvious = (r?.lures ?? []).filter((l) => l.obviousWithoutReading);
+    gates.lures = obvious.length === 0;
+    if (!gates.lures) problems.push(`wrong choices obvious without reading: ${obvious.map((l) => `"${l.choice}"`).join(', ')}`);
     const np = (w.noPassage ?? []).find((x) => x.id === `${w.id}#${i}`);
     gates.needsPassage = !np || !(same(np.choice) === same(q.answer) && np.confidence >= 0.6);
     if (!gates.needsPassage) problems.push('answerable without the passage');
@@ -405,15 +499,18 @@ function collect() {
   const gateCounts = {};
   let screened = 0;
   let passages = 0;
-  for (const band of BANDS)
-    for (const p of ALL[band]) {
+  const pairs = loadPairs();
+  for (const p of [...BANDS.flatMap((b) => ALL[b]), ...pairs]) {
       const file = workFile(p.id, p.band);
       if (!fs.existsSync(file)) continue;
-      const w = JSON.parse(fs.readFileSync(file, 'utf8'));
-      if (!w.done) continue;
+      const cur = JSON.parse(fs.readFileSync(file, 'utf8'));
+      if (!cur.done) continue;
       passages++;
-      if (!w.writer?.screen?.ok) screened++;
-      verdicts(p, w).forEach((v, i) => {
+      if (!cur.writer?.screen?.ok) screened++;
+      // Earlier runs (before a --redo-failed) keep the items that passed them.
+      const runs = [...(cur.previous ?? []).map((r, k) => ({ ...r, id: cur.id, band: cur.band, run: k + 1, onlyPassed: true })), { ...cur, run: 0 }];
+      for (const w of runs) verdicts(p, w).forEach((v, i) => {
+        if (w.onlyPassed && !v.passed) return;
         // Map the raw tag onto the current graph (renames, splits, removals).
         const mapped = mapTarget(v.q.skill, NODE_MAP, validNode, w.retag?.[i]?.target);
         if (!['same', 'renamed', 'retagged'].includes(mapped.status)) {
@@ -427,7 +524,7 @@ function collect() {
           if (ok) gateCounts[k].pass++;
         }
         items.push({
-          id: `${p.id}-q${i + 1}`,
+          id: w.run ? `${p.id}-r${w.run}-q${i + 1}` : `${p.id}-q${i + 1}`,
           passageId: p.id,
           band: p.band,
           target: v.q.skill,
@@ -444,14 +541,17 @@ function collect() {
           problems: v.problems,
         });
       });
-    }
+  }
   fs.writeFileSync(path.join(MINED, 'items.json'), JSON.stringify({ generatedAt: new Date().toISOString(), items }, null, 1) + '\n');
   const passed = items.filter((i) => i.passed);
   // What the app loads: passed items and only the passages they use.
   const used = new Set(passed.map((i) => i.passageId));
-  const bankPassages = BANDS.flatMap((b) => ALL[b].filter((p) => used.has(p.id))).map((p) => ({
-    id: p.id, band: p.band, book: p.book, title: p.title, author: p.author, chapter: p.chapter, sourceUrl: p.sourceUrl, paragraphs: p.paragraphs, words: p.words, fk: p.fk, edits: p.edits,
-  }));
+  const entry = (p) => ({ id: p.id, band: p.band, book: p.book, title: p.title, author: p.author, chapter: p.chapter, sourceUrl: p.sourceUrl, paragraphs: p.paragraphs, words: p.words, fk: p.fk, edits: p.edits });
+  const bankPassages = [
+    ...BANDS.flatMap((b) => ALL[b].filter((p) => used.has(p.id))).map(entry),
+    // A pair: two titled texts, each trimmed to whole sentences.
+    ...pairs.filter((p) => used.has(p.id)).map((p) => ({ id: p.id, band: p.band, title: p.title, author: p.author, words: p.pair.a.words + p.pair.b.words, texts: [entry(p.pair.a), entry(p.pair.b)] })),
+  ];
   const strip = ({ gates, problems, passed: _, rawTarget, graphVersion, ...rest }) => rest;
   writeSources(bankPassages);
   fs.writeFileSync(path.join(MINED, 'bank.json'), JSON.stringify({ passages: bankPassages, items: passed.map(strip) }) + '\n');
@@ -468,7 +568,7 @@ function writeSources(passages) {
   const file = path.join(repo, 'SOURCES.md');
   const start = '<!-- mined passages: generated by scripts/mine/llm.mjs -->';
   const end = '<!-- end mined passages -->';
-  const rows = passages.map((p) => `| \`${p.id}\` | ${p.band} | *${p.title}*, ${p.author} | ${(p.chapter ?? '').replace(/\|/g, '/')} | [Project Gutenberg](${p.sourceUrl}) | ${p.edits?.length ? p.edits.join('; ') : 'none'} |`);
+  const rows = passages.flatMap((p) => p.texts ?? [p]).map((p) => `| \`${p.id}\` | ${p.band} | *${p.title}*, ${p.author} | ${(p.chapter ?? '').replace(/\|/g, '/')} | [Project Gutenberg](${p.sourceUrl}) | ${p.edits?.length ? p.edits.join('; ') : 'none'} |`);
   const section = [start, '', '## Real-text passages (mined)', '', 'Passages in the author\'s own words, cut from the books in `corpus/` by `scripts/mine/mine.mjs`. Questions on them are generated and reviewed (see docs/coverage.md); the passages are not changed except for the light edits listed. All public domain in the USA.', '', '| Passage | Band | Book | Chapter | Edition | Light edits |', '| --- | --- | --- | --- | --- | --- |', ...rows, '', end].join('\n');
   let text = fs.readFileSync(file, 'utf8');
   text = text.includes(start) ? text.slice(0, text.indexOf(start)) + section + text.slice(text.indexOf(end) + end.length) : `${text.trimEnd()}\n\n${section}\n`;
@@ -533,6 +633,7 @@ function spread(xs, n) {
 }
 
 function selection() {
+  if (flag('--pairs')) return loadPairs();
   if (flag('--pilot')) {
     const per = { T0: 8, T1: 8, T2: 8, T3: 8 };
     return Object.entries(per).flatMap(([b, n]) => spread(ALL[b], n));
@@ -544,10 +645,30 @@ function selection() {
 
 if (flag('--collect')) {
   collect();
+} else if (flag('--redo-failed')) {
+  // Rerun writer, reviewer and no-passage check for passages with a failed item
+  // (on the named gates, or any gate). Items that passed in the old run are kept.
+  const gates = opt('--gates', '').split(',').filter(Boolean);
+  const pool = selection();
+  let n = 0;
+  for (const p of pool) {
+    const file = workFile(p.id, p.band);
+    if (!fs.existsSync(file)) continue;
+    const w = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!w.done || !w.writer?.screen?.ok) continue;
+    const failed = verdicts(p, w).some((v) => !v.passed && Object.entries(v.gates).some(([g, ok]) => !ok && (!gates.length || gates.includes(g))));
+    if (!failed) continue;
+    const { writer, review, noPassage, models, graphVersion, retag: _r, previous = [] } = w;
+    fs.writeFileSync(file, JSON.stringify({ id: w.id, band: w.band, previous: [...previous, { writer, review, noPassage, models, graphVersion }] }, null, 1));
+    n++;
+  }
+  console.log(`${n} passages to redo`);
+  args.push('--run');
 } else if (flag('--retag')) {
   await retag(flag('--only-unmapped'));
   collect();
-} else {
+}
+if (!flag('--collect') && !flag('--retag')) {
   const todo = selection().filter((p) => {
     const f = workFile(p.id, p.band);
     return !(fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8')).done);
