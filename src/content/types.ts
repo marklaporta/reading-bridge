@@ -22,6 +22,21 @@ export interface Sentence {
   role?: 'heading' | 'caption';
 }
 
+/** A real data table (US federal data) shown with a passage. */
+export interface DataTable {
+  id: string;
+  title: string;
+  agency: string;
+  sourceUrl: string;
+  dataUrl?: string;
+  retrieved?: string;
+  note?: string;
+  columns: { key: string; label: string; unit?: string }[];
+  rows: { id: string; cells: (string | number)[] }[];
+  /** Also draw it as a simple chart. */
+  display?: { kind: 'bar' | 'line'; x: string; y: string[] };
+}
+
 /** One text in the passage pane. Questions comparing two texts have two. */
 export interface Section {
   /** Shown above the text when there are two. */
@@ -33,6 +48,8 @@ export interface Section {
   paragraphs?: string[][];
   /** Show paragraph numbers, for questions that refer to them. */
   numbered?: boolean;
+  /** A data table under the text. Evidence ids 't:<rowId>' (a row) and 't:<rowId>:<colKey>' (a cell). */
+  table?: DataTable;
 }
 
 export interface Choice {

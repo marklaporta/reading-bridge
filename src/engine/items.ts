@@ -5,11 +5,12 @@
 // corpus (src/content/mined/), registered with registerSource().
 import { BAND_INFO, BANDS, bandIndex, markAvailable, NODE, NODES, nodeId, type Band, type Strand } from '../graph/graph';
 import mined from '../content/mined/bank.json';
+import data from '../content/data/bank.json';
 import { generateLesson, LESSONS } from '../content/generator';
 import { allPassageItems, type PassageItem } from '../content/passages';
 import { ACTION_CUES } from '../content/actions';
 import { FEELINGS, NAMES } from '../content/words';
-import type { Choice, LureType, Question } from '../content/types';
+import type { Choice, DataTable, LureType, Question } from '../content/types';
 import { makeRng, pick, shuffle } from './rng';
 
 export interface SkillTag {
@@ -21,7 +22,7 @@ export interface SkillTag {
   b: number;
 }
 
-export type Origin = 'template' | 'retold' | 'own-words' | 'mined';
+export type Origin = 'template' | 'retold' | 'own-words' | 'mined' | 'data';
 
 /** A text in the passage pane, shared by the questions asked about it. */
 export interface PassageRecord {
@@ -81,6 +82,13 @@ interface Features {
   literalLure: boolean;
   boldWord: boolean;
   twoTexts: boolean;
+  /** Cells in a data table shown with the passage (0 if none). */
+  tableCells: number;
+}
+
+/** Number of cells in the data tables shown with a question. */
+export function tableCells(q: Pick<Question, 'sections'>) {
+  return (q.sections ?? []).reduce((n, s) => n + (s.table ? s.table.rows.length * s.table.columns.length : 0), 0);
 }
 
 function featuresOf(q: Omit<Question, 'id'>, words: number, evidenceParagraphs?: number[]): Features {
@@ -98,6 +106,7 @@ function featuresOf(q: Omit<Question, 'id'>, words: number, evidenceParagraphs?:
     literalLure: lures.includes('literal'),
     boldWord: /bold word/i.test(q.prompt),
     twoTexts: (q.sections?.length ?? 0) > 1,
+    tableCells: tableCells(q),
   };
 }
 
@@ -112,6 +121,8 @@ function difficulty(target: string, band: Band, f: Features) {
   const typical = TYPICAL_WORDS[band];
   b += Math.max(-0.3, Math.min(0.3, ((f.words - typical) / typical) * 0.3));
   if (f.twoChoice) b -= 0.3;
+  // Reading a table is its own demand, a little more for a bigger table.
+  if (f.tableCells) b += 0.2 + Math.min(0.3, f.tableCells * 0.005);
   return +b.toFixed(3);
 }
 
@@ -167,6 +178,8 @@ export interface RawItem {
   target: string;
   question: Omit<Question, 'id'>;
   evidenceParagraphs?: number[];
+  /** Skill tags given by the source (data items), used instead of the inferred ones. Target first. */
+  skills?: { node: string; weight: number }[];
 }
 
 const hash = (s: string) => {
@@ -181,8 +194,10 @@ const wordCount = (t: string) => t.split(/\s+/).filter(Boolean).length;
 function toItem(raw: RawItem): Item {
   const q = raw.question;
   const f = featuresOf(q, raw.passage.words, raw.evidenceParagraphs);
-  const skills = tagItem(raw.target, raw.passage.band, f);
   const b = difficulty(raw.target, raw.passage.band, f);
+  const skills: SkillTag[] = raw.skills
+    ? raw.skills.filter((t) => NODE[t.node]).map((t, i) => ({ node: t.node, weight: i === 0 ? 1 : t.weight, role: i === 0 ? 'target' : 'component', b: i === 0 ? b : +(nodeBaseB(t.node) - 0.3).toFixed(3) }))
+    : tagItem(raw.target, raw.passage.band, f);
   skills[0].b = b;
   const id = `${raw.target.split('@')[0].split('.')[1]}-${hash(raw.target + passageText(q) + q.prompt + q.choices.map((c) => c.text).sort().join('|'))}`;
   return {
@@ -401,13 +416,66 @@ function minedItems(): RawItem[] {
   });
 }
 
+// ---------- data-table items (scripts/data) ----------
+
+interface DataPassage {
+  id: string;
+  band: Band;
+  title: string;
+  author: string;
+  sourceUrl: string;
+  retrieved?: string;
+  tableId: string;
+  paragraphs: string[][];
+  words: number;
+}
+
+const DATA = data as unknown as { tables: DataTable[]; passages: DataPassage[]; items: (MinedItem & { skills: { node: string; weight: number }[] })[] };
+{
+  const counts = new Map<string, number>();
+  for (const i of DATA.items) counts.set(i.target, (counts.get(i.target) ?? 0) + 1);
+  markAvailable([...counts].filter(([, n]) => n >= MIN_ITEMS_TO_OPEN).map(([id]) => id));
+}
+
+function dataItems(): RawItem[] {
+  const passages = new Map(DATA.passages.map((p) => [p.id, p]));
+  const tables = new Map(DATA.tables.map((t) => [t.id, t]));
+  return DATA.items.flatMap((m) => {
+    const p = passages.get(m.passageId);
+    const table = p && tables.get(p.tableId);
+    if (!p || !table || !NODE[m.target]?.available) return [];
+    let n = 0;
+    const paragraphs = p.paragraphs.map((para) => para.map((text) => ({ id: `s${++n}`, text })));
+    const sentences = paragraphs.flat();
+    const rng = makeRng([...m.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7));
+    const choices: Choice[] = shuffle(rng, [{ text: m.answer }, ...m.lures.map(([text, lure]) => ({ text, lure }))]);
+    return [
+      {
+        passage: { id: p.id, originalId: p.id, band: p.band, words: p.words, origin: 'data' as const, sourceUrl: p.sourceUrl },
+        target: m.target,
+        skills: m.skills,
+        question: {
+          sentences,
+          sections: [{ title: p.title, sentenceIds: sentences.map((s) => s.id), paragraphs: paragraphs.map((para) => para.map((s) => s.id)), table }],
+          prompt: m.prompt,
+          choices,
+          answer: choices.findIndex((c) => !c.lure),
+          evidence: m.evidence,
+          answerKind: m.kind,
+          explanation: m.explain,
+        },
+      },
+    ];
+  });
+}
+
 /** With this many real-text items, a skill stops using retold passages and templates. */
 export const RETIRE_AT = 20;
 
 /** Skills whose retold and template items are retired, because real text covers them. */
 export function retiredTargets(raw: RawItem[]) {
   const counts = new Map<string, number>();
-  for (const r of raw) if (r.passage.origin === 'mined') counts.set(r.target, (counts.get(r.target) ?? 0) + 1);
+  for (const r of raw) if (r.passage.origin === 'mined' || r.passage.origin === 'data') counts.set(r.target, (counts.get(r.target) ?? 0) + 1);
   return new Set([...counts].filter(([, n]) => n >= RETIRE_AT).map(([id]) => id));
 }
 
@@ -461,7 +529,7 @@ let cached: Bank | undefined;
 /** The app's item bank, built once. */
 export function bank(): Bank {
   if (!cached) {
-    const real = minedItems();
+    const real = [...minedItems(), ...dataItems()];
     const retired = retiredTargets(real);
     const other = [...templateItems(), ...passageItems()].filter((r) => !retired.has(r.target));
     cached = buildBank([...real, ...other, ...extraSources.flatMap((s) => s())]);

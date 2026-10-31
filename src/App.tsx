@@ -20,6 +20,9 @@ import { Summary } from './components/Summary';
 import { SkillMap } from './components/SkillMap';
 import { DevPanel } from './components/DevPanel';
 import { ProfileChip, WhoIsReading } from './components/Profiles';
+import { ItemPreview } from './components/ItemPreview';
+
+const PREVIEW = import.meta.env.DEV ? new URLSearchParams(location.search).get('preview') : null;
 
 type Screen = { kind: 'home' } | { kind: 'session' } | { kind: 'summary'; summary: SummaryData } | { kind: 'map'; highlight?: string[]; from: 'home' | 'summary'; summary?: SummaryData };
 
@@ -62,6 +65,10 @@ function boot() {
 }
 
 export function App() {
+  return PREVIEW ? <ItemPreview id={PREVIEW} /> : <ReadingApp />;
+}
+
+function ReadingApp() {
   const [initial] = useState(boot);
   const [index, setIndex] = useState<ProfileIndex>(initial.index);
   const [readerId, setReaderId] = useState<string | undefined>(initial.id);

@@ -35,7 +35,7 @@ describe('item skill tags', () => {
   it('tags follow the item, not the lesson: features add components', () => {
     const across = b.items.filter((i) => i.band === 'T3' && i.skills.some((t) => t.node === 'details.across-paragraphs@T3' && t.role === 'component'));
     expect(across.length).toBeGreaterThan(0);
-    const reported = b.items.find((i) => i.question.choices.some((c) => c.lure === 'reported') && i.target.startsWith('pov') === false);
+    const reported = b.items.find((i) => i.origin !== 'data' && i.question.choices.some((c) => c.lure === 'reported') && i.target.startsWith('pov') === false);
     if (reported) expect(reported.skills.some((t) => t.node.startsWith('pov.said-vs-true'))).toBe(true);
     // A plain one-sentence item has nothing but its target.
     const plain = b.byTarget.get('details.find-stated@T0')![0];

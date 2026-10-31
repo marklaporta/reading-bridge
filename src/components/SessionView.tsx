@@ -167,7 +167,7 @@ export function SessionView({ app, onChange, onEnd }: Props) {
             </div>
             {missed && !block.solved && (
               <div className="feedback try" role="status">
-                <strong>Not quite.</strong> {hintFor(q.choices[block.wrongPicks[block.wrongPicks.length - 1]])}
+                <strong>Not quite.</strong> {hintFor(q.choices[block.wrongPicks[block.wrongPicks.length - 1]], q)}
               </div>
             )}
             {block.solved && (

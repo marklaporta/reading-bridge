@@ -2,7 +2,10 @@
 // reading at the question's grade level, would take. XP is paid from this, not
 // from the clock, so a focused, accurate reader earns more XP per minute.
 import { BAND_INFO, NODE, type Band } from '../graph/graph';
-import type { Item, PassageRecord } from './items';
+import { tableCells, type Item, type PassageRecord } from './items';
+
+/** A table cell takes about as long to read as two words. */
+export const WORDS_PER_CELL = 2;
 
 /**
  * Silent reading rate with comprehension, 50th percentile, words per minute.
@@ -56,7 +59,7 @@ export function gradeFor(band: Band, passage?: PassageRecord) {
 export function expectedSeconds(item: Item, passageAlreadyRead: boolean, passage?: PassageRecord) {
   const wpm = wpmAt(gradeFor(item.band, passage));
   const q = item.question;
-  const passageWords = words(q.sentences.map((s) => s.text).join(' '));
+  const passageWords = words(q.sentences.map((s) => s.text).join(' ')) + tableCells(q) * WORDS_PER_CELL;
   const reading = (passageWords / wpm) * 60;
   const questionWords = words(q.prompt) + q.choices.reduce((a, c) => a + words(c.text), 0);
   let decision = DECISION.perChoice * q.choices.length;
@@ -76,7 +79,7 @@ export const FLOOR_MIN_S = 1.5;
 
 export function rapidFloorSeconds(item: Item, passageAlreadyRead: boolean) {
   const q = item.question;
-  const passageWords = passageAlreadyRead ? 0 : words(q.sentences.map((s) => s.text).join(' '));
+  const passageWords = passageAlreadyRead ? 0 : words(q.sentences.map((s) => s.text).join(' ')) + tableCells(q) * WORDS_PER_CELL;
   const questionWords = words(q.prompt) + q.choices.reduce((a, c) => a + words(c.text), 0);
   return Math.max(FLOOR_MIN_S, ((passageWords + questionWords) / FLOOR_WPM) * 60 + FLOOR_EXTRA_S);
 }
