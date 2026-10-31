@@ -13,7 +13,7 @@
 //   week after.
 // Low-weight components give implicit review credit; a node that learns slowly
 // (speed < 1) only accepts reviews where it is the target.
-import { BANDS, bandIndex, NODE, NODES } from '../graph/graph';
+import { BANDS, bandIndex, gates, NODE, NODES } from '../graph/graph';
 import type { Bank, Item } from './items';
 import { standardP, type Estimates } from './model';
 
@@ -176,7 +176,7 @@ export function satisfied(id: string, progress: ProgressMap, estimates: Estimate
   if (!n || depth > 10) return true;
   const p = progress[id];
   if (p && (p.status === 'reviewing' || p.status === 'confirmed')) return true;
-  if (!n.available) return n.prereqs.every((q) => satisfied(q.id, progress, estimates, bank, now, depth + 1));
+  if (!n.available) return gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now, depth + 1));
   return !!p && p.correct >= 1 && standardP(estimates, id, bank.standardB.get(id)!, now) >= TESTED_OUT_P;
 }
 
@@ -200,7 +200,7 @@ export function statuses(progress: ProgressMap, estimates: Estimates, bank: Bank
       out[n.id] = p.status;
       continue;
     }
-    const open = n.available && bandIndex(n.band) <= reach + 1 && n.prereqs.every((q) => satisfied(q.id, progress, estimates, bank, now));
+    const open = n.available && bandIndex(n.band) <= reach + 1 && gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now));
     out[n.id] = open ? 'frontier' : 'locked';
   }
   return out;

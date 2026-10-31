@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BANDS, DEPENDENTS, NODE, NODES, STRANDS } from '../src/graph/graph';
+import { BANDS, bandIndex, DEPENDENTS, gates, levelNode, NODE, NODES, SAT_TYPES, STRANDS } from '../src/graph/graph';
 
 describe('skill graph', () => {
   it('has about 120 nodes up to T7, with stable unique ids', () => {
@@ -25,7 +25,7 @@ describe('skill graph', () => {
 
   it('the same skill one band lower is a full-weight prerequisite', () => {
     const n = NODE['central.main-idea@T3'];
-    expect(n.prereqs).toContainEqual({ id: 'central.main-idea@T2', weight: 1, kind: 'band' });
+    expect(n.prereqs).toContainEqual({ id: 'central.main-idea@T2', weight: 1, kind: 'band', gate: true });
     expect(NODE['central.main-idea@T2'].prereqs.some((p) => p.id.startsWith('details.key-details') && p.weight < 1)).toBe(true);
     expect(DEPENDENTS['central.main-idea@T2']).toContain('central.main-idea@T3');
   });
@@ -34,5 +34,32 @@ describe('skill graph', () => {
     const available = NODES.filter((n) => n.available);
     expect(available.length).toBeGreaterThanOrEqual(30);
     for (const n of available) expect(BANDS.indexOf(n.band)).toBeLessThanOrEqual(3);
+  });
+
+  it('every prerequisite is at the same band or one below, so backing up is one step at a time', () => {
+    for (const n of NODES)
+      for (const p of n.prereqs) {
+        const gap = bandIndex(n.band) - bandIndex(NODE[p.id].band);
+        expect(gap, `${n.id} <- ${p.id}`).toBeGreaterThanOrEqual(0);
+        expect(gap, `${n.id} <- ${p.id}`).toBeLessThanOrEqual(1);
+      }
+  });
+
+  it('every node leans on literal understanding at its band, and has a way back to an easier text or a simpler skill', () => {
+    for (const n of NODES) {
+      if (n.id === 'details.find-stated@T0') continue;
+      expect(n.prereqs.length, n.id).toBeGreaterThan(0);
+      const level = levelNode(n.band);
+      if (n.step !== 'find-stated' && n.step !== 'key-details') expect(n.prereqs.some((p) => p.id === level), n.id).toBe(true);
+    }
+  });
+
+  it('gates are the band edge and strong needs only', () => {
+    for (const n of NODES) for (const p of gates(n)) expect(p.kind === 'band' || p.weight >= 0.4, `${n.id} <- ${p.id}`).toBe(true);
+  });
+
+  it('ends in every SAT Reading and Writing question type except Standard English Conventions', () => {
+    const at7 = new Set(NODES.filter((n) => n.band === 'T7' && n.sat).map((n) => n.sat));
+    for (const t of SAT_TYPES) expect(at7.has(t), t).toBe(true);
   });
 });

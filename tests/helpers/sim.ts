@@ -20,8 +20,15 @@ export interface Learner {
 export function makeLearner(level: number, seed: number, overrides: Record<string, number> = {}, learnRate = 0.005): Learner {
   const rng = makeRng(seed);
   const truth: Record<string, number> = {};
-  for (const n of NODES) truth[n.id] = BAND_B.T0 + level + (rng() - 0.5) * 0.6;
+  // Noise per node from the seed and the node's id, so adding nodes to the graph doesn't reshuffle every learner.
+  for (const n of NODES) truth[n.id] = BAND_B.T0 + level + (makeRng(seed ^ idHash(n.id))() - 0.5) * 0.6;
   return { truth: { ...truth, ...overrides }, learnRate, rng };
+}
+
+function idHash(id: string) {
+  let h = 2166136261;
+  for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619);
+  return h >>> 0;
 }
 
 export function trueP(l: Learner, item: Item) {
