@@ -50,6 +50,8 @@ const MAX_PER_PASSAGE = 3;
 /** Frontier nodes on harder texts get a little priority, so a strong reader climbs fast. */
 const CLIMB = 0.25;
 const PLACEMENT_DROP = 0.12;
+/** Within one skill, how strongly real-text items are preferred over retellings and templates. */
+const REAL_TEXT_BONUS = 0.3;
 export const PROBE_P = 0.7;
 const STRUGGLING = 0.04;
 const PROBE_PRIORITY = 2.5;
@@ -148,6 +150,10 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
 
   let best: { item: Item; cand: Candidate; score: number; p: number } | undefined;
   for (const c of cands) {
+    // Which skill to practise is chosen by learning value alone; preferring real
+    // texts only decides between items of the same skill (it must not pull her
+    // back to an easier skill just because it has a real text).
+    let nodeBest: { item: Item; score: number; rank: number; p: number } | undefined;
     // While a skill is still uncertain, a slightly harder item tells us more, so a
     // strong reader places quickly; the target settles at 0.80 as the estimate firms up.
     const placing = c.mode === 'new' ? PLACEMENT_DROP * Math.max(0, Math.min(1, (estimate(state.estimates, c.node, now).variance - 0.8) / 2)) : 0;
@@ -164,11 +170,12 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       // Repetition compression: other due reviews this item also covers.
       score += 0.5 * item.skills.filter((t) => t.role === 'component' && t.weight >= STRONG_WEIGHT && due.has(t.node)).length;
       if (sameStrandRun(item.strand)) score -= 2;
-      // Real texts in the author's own words come before retellings and templates.
-      if (item.origin === 'mined') score += 0.3;
       if (c.mode === 'review' && passageSeen(item.passageId)) score -= 0.3;
-      if (!best || score > best.score) best = { item, cand: c, score, p };
+      // Real texts in the author's own words come before retellings and templates.
+      const rank = score + (item.origin === 'mined' || item.origin === 'data' ? REAL_TEXT_BONUS : 0);
+      if (!nodeBest || rank > nodeBest.rank) nodeBest = { item, score, rank, p };
     }
+    if (nodeBest && (!best || nodeBest.score > best.score)) best = { item: nodeBest.item, cand: c, score: nodeBest.score, p: nodeBest.p };
   }
   if (!best) return undefined;
 

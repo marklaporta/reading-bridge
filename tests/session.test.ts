@@ -82,12 +82,25 @@ describe('expected time and XP', () => {
   });
 
   it('a fluent reader answering one-sentence items in 5 to 9 seconds is not flagged and earns XP', () => {
-    const item = b.byTarget.get('details.find-stated@T0')![0];
+    // A one-sentence item with one-word choices ("Jill was happy." How did Jill feel?).
+    // Real-text T0 items can have longer questions and choices, and their floor rises
+    // with the words, as it should; the next test covers those.
+    const item = b.byTarget.get('details.find-stated@T0')!.find((i) => i.origin === 'template')!;
     const floor = rapidFloorSeconds(item, false);
     expect(floor).toBeLessThan(5);
     const answers = [5, 6, 7, 8, 9, 5, 6, 7, 8, 9].map((secs) => at(true, secs, expectedSeconds(item, false), floor));
     expect(answers.some((a) => a.rapid)).toBe(false);
     expect(sessionXp(answers, 75).xp).toBeGreaterThan(0);
+  });
+
+  it('every T0 and T1 item can be answered by a fluent reader (250 words a minute) without being flagged', () => {
+    const words = (t: string) => t.replace(/\*\*/g, '').split(/\s+/).filter(Boolean).length;
+    for (const item of b.items.filter((i) => i.band === 'T0' || i.band === 'T1')) {
+      const q = item.question;
+      const n = words(q.sentences.map((s) => s.text).join(' ')) + words(q.prompt) + q.choices.reduce((a, c) => a + words(c.text), 0);
+      const fluentSecs = (n / 250) * 60 + 1.5;
+      expect(isRapid(fluentSecs * 1000, rapidFloorSeconds(item, false)), item.id).toBe(false);
+    }
   });
 
   it('the floor is the words to read at 400 wpm plus a second, at least 1.5 s', () => {
