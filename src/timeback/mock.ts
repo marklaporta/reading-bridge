@@ -20,6 +20,11 @@ export class MockTimeback implements TimebackAdapter {
 
   constructor(private learner: Learner) {}
 
+  /** Events from now on carry this reader as the actor. */
+  setLearner(learner: Learner) {
+    this.learner = learner;
+  }
+
   timeSpent(activity: ActivityRef, window: TimeWindow) {
     this.emit({
       type: 'TimeSpentEvent',

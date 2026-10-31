@@ -32,7 +32,16 @@ npm run typecheck
 - **Summary:** confetti for finishing the time she chose (a smaller burst for stopping early), XP with how it was earned, accuracy against the 80% line, the skills she started, learned, confirmed and went back to strengthen, her reading level before and after, and how many skills are due for a check tomorrow.
 - **My skill map:** every skill from one sentence to SAT texts as a tech tree. It only shows; it never lets her pick what to practise.
 - **Nothing is lost.** Everything is saved after every answer. If she comes back to the tab within 30 minutes, the session carries on at the same question; otherwise it is finished for her and reported, and the home screen says "Last time you read N minutes and earned X XP".
+- **Several readers on one computer** ([src/engine/profiles.ts](src/engine/profiles.ts)), for home use: a "Who's reading?" picker with big name-and-picture cards, and a chip in the top-right corner to switch reader, add one (with an optional grade as a starting hint, which seeds the model one level below that grade), rename, or delete one behind a typed confirmation. No passwords. Each reader's progress, session and XP are stored under their own key, and TimeBack events carry the reader as the actor. Switching mid-session ends that session like "I'm done for now". This is kept in one module so a TimeBack sign-in could replace it.
 - **Old progress carries over:** lessons she passed in the old ladder become skills she has learned, due for a first check, so she doesn't start again from one sentence.
+
+### Screens
+
+| | |
+| --- | --- |
+| ![Home](docs/adaptive-home.jpg) | ![A question](docs/adaptive-question.jpg) |
+| ![Summary](docs/adaptive-summary.jpg) | ![Skill map](docs/adaptive-skill-map.jpg) |
+| ![Skill map, one skill open](docs/adaptive-skill-map-node.jpg) | ![Who's reading?](docs/profiles-whos-reading.jpg) |
 
 ### XP ([src/engine/xp.ts](src/engine/xp.ts), [src/engine/expected-time.ts](src/engine/expected-time.ts))
 

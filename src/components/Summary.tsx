@@ -45,7 +45,7 @@ export function Summary({ summary: s, onDone, onMap }: Props) {
       <div className="summary-card">
         <div className="summary-top">
           <Ring value={s.completedTime ? 1 : s.focusedMinutes / s.minutes} size={96} stroke={10} label={`${minutesRead} minutes read`} />
-          <h1>{s.completedTime ? `${s.minutes} minutes of reading done!` : `You read ${minutesRead} ${minutesRead === 1 ? 'minute' : 'minutes'} today!`}</h1>
+          <h1>{s.completedTime ? `${s.minutes} ${s.minutes === 1 ? 'minute' : 'minutes'} of reading done!` : `You read ${minutesRead} ${minutesRead === 1 ? 'minute' : 'minutes'} today!`}</h1>
         </div>
 
         <section className="xp-box" aria-label="XP">

@@ -1,55 +1,102 @@
 import { useState } from 'react';
 import { emptyApp, finishSession, onOpen, startSession, type AppState, type Summary as SummaryData } from './engine/session';
-import { loadState, saveState } from './engine/store';
+import {
+  addProfile,
+  deleteProfile,
+  initialReader,
+  learnerOf,
+  loadIndex,
+  loadProfileState,
+  saveIndex,
+  saveProfileState,
+  switchReader,
+  updateProfile,
+  type ProfileIndex,
+} from './engine/profiles';
 import { timeback } from './timeback/mock';
 import { Home } from './components/Home';
 import { SessionView } from './components/SessionView';
 import { Summary } from './components/Summary';
 import { SkillMap } from './components/SkillMap';
 import { DevPanel } from './components/DevPanel';
+import { ProfileChip, WhoIsReading } from './components/Profiles';
 
 type Screen = { kind: 'home' } | { kind: 'session' } | { kind: 'summary'; summary: SummaryData } | { kind: 'map'; highlight?: string[]; from: 'home' | 'summary'; summary?: SummaryData };
 
 // sessionStorage outlives a reload but not a closed tab: it tells "came back to
-// this tab" from "opened the app again".
-const TAB_KEY = 'reading-bridge:tab-run';
-const tabRun = () => {
+// this tab" from "opened the app again", for both the session and the reader.
+const TAB_RUN = 'reading-bridge:tab-run';
+const TAB_READER = 'reading-bridge:tab-reader';
+const tabGet = (k: string) => {
   try {
-    return sessionStorage.getItem(TAB_KEY);
+    return sessionStorage.getItem(k);
   } catch {
     return null;
   }
 };
-const setTabRun = (runId: string) => {
+const tabSet = (k: string, v: string | null) => {
   try {
-    sessionStorage.setItem(TAB_KEY, runId);
+    if (v === null) sessionStorage.removeItem(k);
+    else sessionStorage.setItem(k, v);
   } catch {
-    // No session storage: a reload finishes the session instead of resuming it.
+    // No session storage: a reload asks who is reading and finishes the session.
   }
 };
 
-function boot(): { app: AppState; screen: Screen } {
-  const saved = loadState();
-  const sameTab = !!saved.session && tabRun() === saved.session.runId;
+/** Open a reader: carry on their session if it was left in this tab recently, or finish it for them. */
+function openReader(index: ProfileIndex, id: string): { app: AppState; screen: Screen } {
+  const p = index.profiles.find((x) => x.id === id)!;
+  timeback.setLearner(learnerOf(p));
+  const saved = loadProfileState(id);
+  const sameTab = !!saved.session && tabGet(TAB_RUN) === saved.session.runId;
   const { app, resumed } = onOpen(saved, Date.now(), sameTab, timeback);
-  saveState(app);
+  saveProfileState(id, app);
+  tabSet(TAB_READER, id);
   return { app, screen: resumed ? { kind: 'session' } : { kind: 'home' } };
+}
+
+function boot() {
+  const index = loadIndex();
+  const id = initialReader(index, tabGet(TAB_READER));
+  return { index, id, ...(id ? openReader(index, id) : { app: emptyApp(), screen: { kind: 'home' } as Screen }) };
 }
 
 export function App() {
   const [initial] = useState(boot);
+  const [index, setIndex] = useState<ProfileIndex>(initial.index);
+  const [readerId, setReaderId] = useState<string | undefined>(initial.id);
   const [app, setApp] = useState<AppState>(initial.app);
   const [screen, setScreen] = useState<Screen>(initial.screen);
+  const [pendingSwitch, setPendingSwitch] = useState<string | undefined>();
+
+  const reader = index.profiles.find((p) => p.id === readerId);
 
   // Every change is saved straight away (after every answer, and with every heartbeat).
   const update = (next: AppState) => {
     setApp(next);
-    saveState(next);
+    if (readerId) saveProfileState(readerId, next);
+  };
+
+  const enter = (ix: ProfileIndex, id: string) => {
+    const r = openReader(ix, id);
+    const next = { ...ix, last: id };
+    saveIndex(next);
+    setIndex(next);
+    setReaderId(id);
+    setApp(r.app);
+    setScreen(r.screen);
+  };
+
+  const doSwitch = (to: string) => {
+    const r = switchReader(index, readerId ? { id: readerId, app } : undefined, to, timeback);
+    setPendingSwitch(undefined);
+    tabSet(TAB_RUN, null);
+    enter(r.index, to);
   };
 
   const start = (minutes: number) => {
     const next = startSession(app, minutes, Date.now());
-    setTabRun(next.session!.runId);
+    tabSet(TAB_RUN, next.session!.runId);
     update(next);
     setScreen({ kind: 'session' });
   };
@@ -60,8 +107,48 @@ export function App() {
     setScreen(r.summary && reason !== 'auto' ? { kind: 'summary', summary: r.summary } : { kind: 'home' });
   };
 
+  if (!reader) {
+    return (
+      <WhoIsReading
+        profiles={index.profiles}
+        onPick={(id) => enter(index, id)}
+        onAdd={(v) => {
+          const r = addProfile(index, v);
+          enter(r.index, r.profile.id);
+        }}
+      />
+    );
+  }
+
   return (
     <>
+      <ProfileChip
+        current={reader}
+        profiles={index.profiles}
+        onSwitch={(id) => (app.session ? setPendingSwitch(id) : doSwitch(id))}
+        onAdd={(v) => {
+          const r = addProfile(index, v);
+          setIndex(r.index);
+          if (app.session) setPendingSwitch(r.profile.id);
+          else doSwitchTo(r.index, r.profile.id);
+        }}
+        onEdit={(v) => {
+          const next = updateProfile(index, reader.id, v);
+          setIndex(next);
+          setApp({ ...app, learnerName: v.name });
+          timeback.setLearner(learnerOf(next.profiles.find((p) => p.id === reader.id)!));
+        }}
+        onDelete={(id) => {
+          if (app.session) finishSession(app, Date.now(), 'early', timeback);
+          const next = deleteProfile(index, id);
+          tabSet(TAB_READER, null);
+          tabSet(TAB_RUN, null);
+          setIndex(next);
+          setReaderId(undefined);
+          setApp(emptyApp());
+          setScreen({ kind: 'home' });
+        }}
+      />
       {screen.kind === 'home' && <Home app={app} onStart={start} onMap={() => setScreen({ kind: 'map', from: 'home' })} />}
       {screen.kind === 'session' && app.session && <SessionView key={app.session.runId} app={app} onChange={update} onEnd={end} />}
       {screen.kind === 'summary' && (
@@ -78,6 +165,22 @@ export function App() {
           onClose={() => setScreen(screen.from === 'summary' && screen.summary ? { kind: 'summary', summary: screen.summary } : { kind: 'home' })}
         />
       )}
+      {pendingSwitch && (
+        <div className="dialog-backdrop" role="presentation">
+          <div className="dialog" role="alertdialog" aria-modal="true" aria-labelledby="switch-title">
+            <h2 id="switch-title">Stop reading and switch to {index.profiles.find((p) => p.id === pendingSwitch)?.name}?</h2>
+            <p className="muted">{reader.name}’s reading so far is saved.</p>
+            <div className="dialog-actions">
+              <button className="secondary" onClick={() => doSwitch(pendingSwitch)}>
+                Yes, switch
+              </button>
+              <button className="primary" autoFocus onClick={() => setPendingSwitch(undefined)}>
+                Keep reading
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       <DevPanel
         app={app}
         onShortSession={() => start(1)}
@@ -88,4 +191,10 @@ export function App() {
       />
     </>
   );
+
+  function doSwitchTo(ix: ProfileIndex, to: string) {
+    const r = switchReader(ix, readerId ? { id: readerId, app } : undefined, to, timeback);
+    tabSet(TAB_RUN, null);
+    enter(r.index, to);
+  }
 }

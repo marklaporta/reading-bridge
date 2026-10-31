@@ -11,6 +11,8 @@ export const COURSE = { id: 'reading-bridge-g2-g3', name: 'Reading Bridge: Grade
 export interface Learner {
   id: string;
   email: string;
+  /** Display name of the local reader profile (home use; SSO would supply this). */
+  name?: string;
 }
 
 export interface TimeWindow {

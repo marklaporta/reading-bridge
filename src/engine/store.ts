@@ -9,12 +9,11 @@ import type { NodeProgress } from './srs';
 import { DAY } from './srs';
 
 export const STATE_KEY = 'reading-bridge:state:v3';
-const TMP_KEY = `${STATE_KEY}:tmp`;
-const OLD_KEY = 'reading-bridge:progress:v2';
+export const OLD_KEY = 'reading-bridge:progress:v2';
 
-type KV = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+export type KV = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
-const defaultStorage = (): KV | undefined => {
+export const defaultStorage = (): KV | undefined => {
   try {
     return typeof localStorage === 'undefined' ? undefined : localStorage;
   } catch {
@@ -22,13 +21,13 @@ const defaultStorage = (): KV | undefined => {
   }
 };
 
-export function saveState(app: AppState, storage = defaultStorage()) {
+export function saveState(app: AppState, storage = defaultStorage(), key = STATE_KEY) {
   if (!storage) return;
   try {
     const json = JSON.stringify(app);
-    storage.setItem(TMP_KEY, json);
-    storage.setItem(STATE_KEY, json);
-    storage.removeItem(TMP_KEY);
+    storage.setItem(`${key}:tmp`, json);
+    storage.setItem(key, json);
+    storage.removeItem(`${key}:tmp`);
   } catch {
     // Storage full or blocked: the state lasts for this tab only.
   }
@@ -61,15 +60,20 @@ function parse(raw: string | null): AppState | undefined {
   }
 }
 
-export function loadState(storage = defaultStorage(), now = Date.now(), b?: Bank): AppState {
+/**
+ * Load the state saved under `key`. With `migrateOld`, fall back to the old
+ * single-user lesson progress when there is no saved state.
+ */
+export function loadState(storage = defaultStorage(), now = Date.now(), b?: Bank, key = STATE_KEY, migrateOld = true): AppState {
   if (!storage) return emptyApp();
   let saved: AppState | undefined;
   try {
-    saved = parse(storage.getItem(STATE_KEY)) ?? parse(storage.getItem(TMP_KEY));
+    saved = parse(storage.getItem(key)) ?? parse(storage.getItem(`${key}:tmp`));
   } catch {
     saved = undefined;
   }
   if (saved) return saved;
+  if (!migrateOld) return emptyApp();
   let old: Progress | undefined;
   try {
     const raw = storage.getItem(OLD_KEY);
