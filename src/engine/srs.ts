@@ -8,17 +8,19 @@
 //   the target or a component with weight >= 0.5.
 // - reviews at about 1 day, then the interval grows about 2.3x, scaled by the node's
 //   learning speed and by how early or late the review came. A miss halves the
-//   interval; two misses in a row send the node back to developing.
+//   interval; two misses in a row send the node back to developing, and bring the
+//   developed skills gated on it up for review sooner.
 // - confirmed: passed a review about a day after the last one and another about a
-//   week after.
+//   week after, with no missed review since.
 // - a review counts as passed only when it is due (or nearly: within the last quarter
 //   of its interval); a right answer before then is practice, not a pass. A miss counts
 //   against a component's review only when it takes most of the blame.
 // - a placement probe (see scheduler.ts) passed on a band's level node satisfies it at
 //   once, which opens the band.
-// Low-weight components give implicit review credit; a node that learns slowly
+// An item's encompassed nodes (the same skill on an easier text) take a right answer as
+// a review when due. Low-weight components give implicit review credit; a node that learns slowly
 // (speed < 1) only accepts reviews where it is the target.
-import { BANDS, bandIndex, gates, NODE, NODES } from '../graph/graph';
+import { BANDS, bandIndex, DEPENDENTS, gates, NODE, NODES } from '../graph/graph';
 import type { Bank, Item } from './items';
 import { standardP, type Estimates } from './model';
 
@@ -178,6 +180,8 @@ export function applyAnswer(
         p.consecutiveMisses++;
         p.speed = Math.max(0.5, p.speed * 0.85);
         p.intervalDays = Math.max(1, p.intervalDays * 0.5);
+        // Retention is shown again from here: gaps passed before a miss don't count toward confirmed.
+        p.passedGaps = [];
         p.due = now + p.intervalDays * DAY;
         if (p.consecutiveMisses >= 2) {
           p.status = 'developing';
@@ -197,6 +201,30 @@ export function applyAnswer(
       } else if (correct) p.consecutiveMisses = 0;
     }
     out[t.node] = p;
+  }
+  // Penalties flow up: when a skill lapses, the developed skills locked behind it come
+  // up for review sooner (their interval cut by half the link's weight), one step only.
+  for (const id of events.lapsed) {
+    for (const d of DEPENDENTS[id] ?? []) {
+      const link = NODE[d].prereqs.find((q) => q.id === id && q.gate);
+      const prev = out[d];
+      if (!link || !prev || (prev.status !== 'reviewing' && prev.status !== 'confirmed') || item.skills.some((t) => t.node === d)) continue;
+      const intervalDays = Math.max(1, prev.intervalDays * (1 - 0.5 * link.weight));
+      out[d] = { ...prev, intervalDays, due: Math.min(prev.due, prev.lastReviewAt + intervalDays * DAY) };
+    }
+  }
+  // The same skill on an easier text: a right answer is its review when due (full
+  // credit, as Math Academy's encompassings); a miss isn't held against it. Slow
+  // learners (speed < 1) get explicit reviews instead.
+  if (correct) {
+    for (const id of item.encompasses ?? []) {
+      const prev = out[id];
+      if (!prev || (prev.status !== 'reviewing' && prev.status !== 'confirmed') || prev.speed < 1) continue;
+      if ((now - prev.lastReviewAt) / DAY < 0.5 || !reviewDue(prev, now)) continue;
+      const p = { ...prev, passages: [...prev.passages], passedGaps: [...prev.passedGaps] };
+      passReview(p, id, now, events);
+      out[id] = p;
+    }
   }
   return { progress: out, events };
 }

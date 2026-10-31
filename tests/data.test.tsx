@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { bank } from '../src/engine/items';
 import { expectedSeconds } from '../src/engine/expected-time';
 import { Passage } from '../src/components/Passage';
+import { NODE } from '../src/graph/graph';
 import data from '../src/content/data/bank.json';
 
 const b = bank();
@@ -21,9 +22,11 @@ describe('data-table items', () => {
   it('use their own skill tags, target first', () => {
     for (const m of raw.items) {
       const item = dataItems.find((i) => i.question.prompt === m.prompt && i.target === m.target)!;
-      expect(item.skills.map((t) => t.node)).toEqual(m.skills.map((t) => t.node));
+      // Given tags, minus components the app has no questions for (the model can't track them).
+      const kept = m.skills.filter((t, k) => k === 0 || NODE[t.node]?.available).slice(0, 4);
+      expect(item.skills.map((t) => t.node)).toEqual(kept.map((t) => t.node));
       expect(item.skills[0]).toMatchObject({ role: 'target', weight: 1 });
-      expect(item.skills.slice(1).map((t) => t.weight)).toEqual(m.skills.slice(1).map((t) => t.weight));
+      expect(item.skills.slice(1).map((t) => t.weight)).toEqual(kept.slice(1).map((t) => t.weight));
     }
   });
 

@@ -168,7 +168,7 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       if (c.mode === 'remediation' && !relaxed && p < 0.55) continue;
       let score = c.priority - 8 * Math.abs(p - pT);
       // Repetition compression: other due reviews this item also covers.
-      score += 0.5 * item.skills.filter((t) => t.role === 'component' && t.weight >= STRONG_WEIGHT && due.has(t.node)).length;
+      score += 0.5 * (item.skills.filter((t) => t.role === 'component' && t.weight >= STRONG_WEIGHT && due.has(t.node)).length + item.encompasses.filter((id) => due.has(id)).length);
       if (sameStrandRun(item.strand)) score -= 2;
       if (c.mode === 'review' && passageSeen(item.passageId)) score -= 0.3;
       // Real texts in the author's own words come before retellings and templates.

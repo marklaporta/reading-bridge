@@ -3,7 +3,7 @@
 // each. Questions come from a passage store: today the template builders, the
 // fables, fact passages, longer texts and pairs; later, passages mined from the
 // corpus (src/content/mined/), registered with registerSource().
-import { BAND_INFO, BANDS, bandIndex, markAvailable, NODE, NODES, nodeId, type Band, type Strand } from '../graph/graph';
+import { BAND_INFO, BANDS, bandIndex, GATE_WEIGHT, markAvailable, NODE, NODES, nodeId, type Band, type Strand } from '../graph/graph';
 import mined from '../content/mined/bank.json';
 import data from '../content/data/bank.json';
 import { generateLesson, LESSONS } from '../content/generator';
@@ -35,6 +35,8 @@ export interface PassageRecord {
   sourceUrl?: string;
   /** Measured reading grade, when known (overrides the band's grade for timing). */
   grade?: number;
+  /** Flesch-Kincaid grade of the text, when measured (mined passages): ramps difficulty within the band. */
+  fk?: number;
 }
 
 export interface Item {
@@ -50,6 +52,12 @@ export interface Item {
   origin: Origin;
   /** Two texts side by side. */
   twoTexts: boolean;
+  /**
+   * Skills this item practises in full without needing them to be right (the same
+   * skill on an easier text): a right answer counts as their review when due, but
+   * they are not in the prediction and a miss isn't held against them.
+   */
+  encompasses: string[];
 }
 
 /** Guessing rate: one in four, or one in two for the said-it / figured-it-out items. */
@@ -84,6 +92,12 @@ interface Features {
   twoTexts: boolean;
   /** Cells in a data table shown with the passage (0 if none). */
   tableCells: number;
+  /** The evidence turns on a linking word (because, although, however ...). */
+  linkingWord: boolean;
+  /** The evidence spans sentences joined by a pronoun (a later one starts he, she, it, they ...). */
+  pronounLink: boolean;
+  /** An evidence sentence runs over 25 words. */
+  longSentence: boolean;
 }
 
 /** Number of cells in the data tables shown with a question. */
@@ -91,8 +105,12 @@ export function tableCells(q: Pick<Question, 'sections'>) {
   return (q.sections ?? []).reduce((n, s) => n + (s.table ? s.table.rows.length * s.table.columns.length : 0), 0);
 }
 
+const LINKING = /\b(because|although|though|however|therefore|unless|whereas|instead|as a result|since)\b|,\s*(so|but|yet)\b|^(but|so|yet)\b/i;
+const PRONOUN_START = /^["“]?(he|she|it|they|his|her|its|their|this|these|those)\b/i;
+
 function featuresOf(q: Omit<Question, 'id'>, words: number, evidenceParagraphs?: number[]): Features {
   const lures = q.choices.map((c) => c.lure).filter(Boolean) as LureType[];
+  const evidence = q.evidence.map((id) => q.sentences.find((s) => s.id === id)?.text ?? '').filter(Boolean);
   return {
     inferred: q.answerKind === 'inferred',
     closeLures: lures.filter((l) => CLOSE_LURES.includes(l)).length,
@@ -107,12 +125,39 @@ function featuresOf(q: Omit<Question, 'id'>, words: number, evidenceParagraphs?:
     boldWord: /bold word/i.test(q.prompt),
     twoTexts: (q.sections?.length ?? 0) > 1,
     tableCells: tableCells(q),
+    linkingWord: evidence.some((t) => LINKING.test(t)),
+    pronounLink: evidence.length > 1 && evidence.slice(1).some((t) => PRONOUN_START.test(t.trim())),
+    longSentence: evidence.some((t) => wordCount(t) > 25),
   };
 }
 
 /** Item difficulty on its target, from its features. */
-function difficulty(target: string, band: Band, f: Features) {
-  let b = nodeBaseB(target);
+/**
+ * Median Flesch-Kincaid grade of the mined passages in each band (scripts/mine output,
+ * 31 Oct 2026), and logits per grade there: one band is one logit, and the bands from
+ * T4 up are about 2.5 grades wide, so a grade moves difficulty less there. Halved for
+ * the noise in a readability formula; T0 and T1 texts are too short to measure.
+ */
+const BAND_FK: Partial<Record<Band, { median: number; perGrade: number }>> = {
+  T2: { median: 3.4, perGrade: 0.67 },
+  T3: { median: 3.8, perGrade: 0.5 },
+  T4: { median: 5.8, perGrade: 0.25 },
+  T5: { median: 6.8, perGrade: 0.2 },
+  T6: { median: 8.5, perGrade: 0.22 },
+  T7: { median: 12.8, perGrade: 0.25 },
+};
+/** At most this far from the band's typical difficulty, so bands keep their order. */
+const MAX_TEXT_SHIFT = 0.4;
+
+/** How much harder (or easier) this text is than the band's typical text, in logits. */
+export function textShift(passage: Pick<PassageRecord, 'band' | 'fk' | 'words'>) {
+  const ref = BAND_FK[passage.band];
+  if (!ref || passage.fk === undefined || passage.words < 60) return 0;
+  return Math.max(-MAX_TEXT_SHIFT, Math.min(MAX_TEXT_SHIFT, (passage.fk - ref.median) * ref.perGrade));
+}
+
+function difficulty(target: string, band: Band, f: Features, shift = 0) {
+  let b = nodeBaseB(target) + shift;
   if (f.inferred) b += 0.35;
   if (f.notInText) b += 0.3;
   b += 0.12 * f.closeLures;
@@ -138,8 +183,13 @@ function nearest(strand: Strand, step: string, band: Band): string | undefined {
 }
 
 /**
- * Tags for one item: start from the target's prerequisites (graph defaults), keep
- * the ones this item exercises, and add the skills its features call for.
+ * Tags for one item: the skills its own features call for (where the evidence sits,
+ * an inferred answer, a linking word or pronoun the answer turns on, the lures), plus
+ * the one skill the target is most built from, not every prerequisite in the graph (a
+ * prerequisite isn't something every question practises, and the same skill on an
+ * easier text goes in `encompasses`, outside the prediction). Every non-detail item
+ * also reads its text, so the band's literal skill rides along at 0.3. At most 3
+ * components.
  */
 export function tagItem(target: string, band: Band, f: Features): SkillTag[] {
   const node = NODE[target];
@@ -148,27 +198,29 @@ export function tagItem(target: string, band: Band, f: Features): SkillTag[] {
     if (!id || id === target || !NODE[id]?.available) return;
     comps.set(id, Math.max(comps.get(id) ?? 0, w));
   };
-  for (const p of node.prereqs) {
-    // The same skill on an easier text: always exercised.
-    if (p.kind === 'band') add(p.id, 0.5);
-    // The previous strand step and key prerequisites: kept as graph defaults, at their weight.
-    else add(p.id, p.kind === 'step' ? 0.3 : p.weight);
-  }
-  // Feature-driven components, at this item's band.
   if (f.evidenceParagraphs > 1) add(nearest('details', 'across-paragraphs', band), 0.6);
   else if (f.evidenceSentences > 1 && bandIndex(band) >= 2) add(nearest('details', 'key-details', band), 0.3);
-  if (f.inferred && node.strand !== 'infer') add(nearest('infer', 'figure-out', band) ?? nearest('infer', 'feelings-from-actions', band), 0.5);
+  if (f.inferred && node.strand !== 'infer') add((bandIndex(band) >= 5 ? nearest('infer', 'strongest-inference', band) : undefined) ?? nearest('infer', 'figure-out', band) ?? nearest('infer', 'feelings-from-actions', band), 0.5);
   if (f.reportedLure || f.notInText) add(nearest('pov', 'said-vs-true', band), 0.6);
   if (f.otherCharacterLure) add(nearest('characters', 'who-feels', band), 0.4);
   if (f.literalLure) add(nearest('words', 'non-literal', band), 0.4);
   if (f.boldWord) add(nearest('structure', 'text-features', band), 0.5);
+  if (f.linkingWord && node.strand !== 'sentences') add(nearest('sentences', 'linking-words', band), 0.4);
+  if (f.pronounLink && node.strand !== 'sentences') add(nearest('sentences', 'who-or-what', band), 0.4);
+  if (f.longSentence && bandIndex(band) >= 2 && node.strand !== 'sentences') add(nearest('sentences', 'sentence-meaning', band), 0.3);
+  // The one skill the target is most built from (a gating need), which every question on it uses.
+  const need = node.prereqs.filter((p) => p.kind === 'step' || p.kind === 'key').sort((a, b) => b.weight - a.weight)[0];
+  if (need && need.weight >= GATE_WEIGHT) add(need.id, need.weight);
   // Reading the text itself: the band's plain detail-finding skill.
   if (node.strand !== 'details') add(nearest('details', bandIndex(band) >= 2 ? 'key-details' : 'find-stated', band), 0.3);
-  const top = [...comps.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
+  const top = [...comps.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
   const tags: SkillTag[] = [{ node: target, weight: 1, role: 'target', b: 0 }];
   for (const [id, w] of top) tags.push({ node: id, weight: w, role: 'component', b: +(nodeBaseB(id) - 0.3).toFixed(3) });
   return tags;
 }
+
+/** The same skill on an easier text, which the item practises in full (see Item.encompasses). */
+export const encompassed = (target: string) => NODE[target].prereqs.filter((p) => p.kind === 'band' && NODE[p.id].available).map((p) => p.id);
 
 // ---------- sources ----------
 
@@ -194,9 +246,12 @@ const wordCount = (t: string) => t.split(/\s+/).filter(Boolean).length;
 function toItem(raw: RawItem): Item {
   const q = raw.question;
   const f = featuresOf(q, raw.passage.words, raw.evidenceParagraphs);
-  const b = difficulty(raw.target, raw.passage.band, f);
+  const b = difficulty(raw.target, raw.passage.band, f, textShift(raw.passage));
+  // Data items carry their own tags (target first); everything else is tagged from its
+  // features. As with inferred tags, a component the app has no questions for is left
+  // out (the model can't track it), and at most 3 are kept.
   const skills: SkillTag[] = raw.skills
-    ? raw.skills.filter((t) => NODE[t.node]).map((t, i) => ({ node: t.node, weight: i === 0 ? 1 : t.weight, role: i === 0 ? 'target' : 'component', b: i === 0 ? b : +(nodeBaseB(t.node) - 0.3).toFixed(3) }))
+    ? raw.skills.filter((t, i) => NODE[t.node] && (i === 0 || NODE[t.node].available)).slice(0, 4).map((t, i) => ({ node: t.node, weight: i === 0 ? 1 : t.weight, role: i === 0 ? 'target' : 'component', b: i === 0 ? b : +(nodeBaseB(t.node) - 0.3).toFixed(3) }))
     : tagItem(raw.target, raw.passage.band, f);
   skills[0].b = b;
   const id = `${raw.target.split('@')[0].split('.')[1]}-${hash(raw.target + passageText(q) + q.prompt + q.choices.map((c) => c.text).sort().join('|'))}`;
@@ -211,6 +266,7 @@ function toItem(raw: RawItem): Item {
     question: { ...q, id },
     origin: raw.passage.origin,
     twoTexts: f.twoTexts,
+    encompasses: encompassed(raw.target),
   };
 }
 
@@ -350,6 +406,7 @@ interface MinedPassage {
   sourceUrl: string;
   paragraphs: string[][];
   words: number;
+  fk?: number;
 }
 
 interface MinedItem {
@@ -391,7 +448,7 @@ function minedItems(): RawItem[] {
     const evidenceParagraphs = m.evidence.map((e) => paragraphs.findIndex((para) => para.some((s) => s.id === e)) + 1);
     return [
       {
-        passage: { id: p.id, originalId: p.id, band: p.band, words: p.words, origin: 'mined' as const, sourceUrl: p.sourceUrl },
+        passage: { id: p.id, originalId: p.id, band: p.band, words: p.words, origin: 'mined' as const, sourceUrl: p.sourceUrl, fk: p.fk },
         target: m.target,
         evidenceParagraphs,
         question: {
