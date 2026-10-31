@@ -16,91 +16,74 @@ npm run dev
 The app opens at http://localhost:5173.
 
 ```
-npm test          # content generator and XP rules
+npm test          # content, engine, simulations and XP rules
 npm run typecheck
 ```
 
 ## What's in this prototype
 
-- **17 levels, 30 lessons.** Every question has 4 choices, except "The story said it / We figured it out", which is the question itself. Each lesson adds one new demand. Close wrong answers (like happy and proud) only get their own step where the answer has to be worked out; where it is a word match, they are mixed in at random. Nonfiction (N) is interleaved with the stories where the difficulty matches.
+- **No lessons and no menu.** She picks how long to read (5, 10, 15, 20 or 25 minutes; 15 the first time, then her last choice) and presses Start. The engine picks every passage and question.
+- **An adaptive engine** over a skill graph: what she reads next depends on what she can do now (see [How questions are chosen](#how-questions-are-chosen)).
+- **Split screen:** the passage on the left, one question at a time on the right, a ring that fills with focused time, and a running XP counter that ticks up after each right answer.
+- **Always 4 choices**, except "The story said it / We figured it out", which is the question itself.
+- **Feedback that teaches looking back:** a wrong answer highlights the sentence that holds the answer, with a hint that names the mistake, and she tries again. Only the first answer counts.
+- **A tip card** the first time she meets a skill (and again if she is struggling with it).
+- **"I'm done for now"** in the top corner: one question ("Stop reading for today?") and she goes to the summary for the time she read. Skill progress is always kept.
+- **Summary:** confetti for finishing the time she chose (a smaller burst for stopping early), XP with how it was earned, accuracy against the 80% line, the skills she started, learned, confirmed and went back to strengthen, her reading level before and after, and how many skills are due for a check tomorrow.
+- **My skill map:** every skill from one sentence to SAT texts as a tech tree. It only shows; it never lets her pick what to practise.
+- **Nothing is lost.** Everything is saved after every answer. If she comes back to the tab within 30 minutes, the session carries on at the same question; otherwise it is finished for her and reported, and the home screen says "Last time you read N minutes and earned X XP".
+- **Old progress carries over:** lessons she passed in the old ladder become skills she has learned, due for a first check, so she doesn't start again from one sentence.
 
-  | Step | Id | New demand | Grade 3 standard |
-  | --- | --- | --- | --- |
-  | 1a | L01a | Find the feeling the sentence states | RL.3.1 |
-  | 2a | L02a | The story uses a synonym ("glad" means happy) | RL.3.1, L.3.5 |
-  | 3a | L03a | Two people, each with their own feeling: check who is asked about | RL.3.3 |
-  | 4a | L04b | Said vs true: "Jill said Jack was happy" doesn't tell us how Jack felt | RL.3.1, RL.3.6 |
-  | 4b | L04c | A third person in the story | RL.3.1, RL.3.6 |
-  | 5a | L05a | The feeling isn't named: work it out from what someone does | RL.3.3 |
-  | 5b | L05b | Close wrong answers, where it now takes inference | RL.3.3 |
-  | 5c | L05c | Two people doing different things | RL.3.3 |
-  | 6a | N01a | Nonfiction: find details in a fact passage | RI.3.1 |
-  | 6b | N01b | What a fact passage is mostly about | RI.3.2 |
-  | 7a | L06a | Short fables: key details (who, what, where, when, how) | RL.3.1 |
-  | 7b | L06c | Why things happen | RL.3.1, RL.3.3 |
-  | 8a | L07a | Did the story say it, or did we figure it out? | RL.3.1 |
-  | 8b | L07b | The story said it in different words | RL.3.1 |
-  | 8c | L07c | Figure out what the story doesn't say | RL.3.1, RL.3.3 |
-  | 9a | N02a | Nonfiction: put the steps in order | RI.3.3, RI.3.8 |
-  | 9b | N02b | What makes something happen (cause and effect) | RI.3.3, RI.3.8 |
-  | 10a | L08a | Best title for the whole story | RL.3.2 |
-  | 10b | L08b | The lesson the fable teaches | RL.3.2 |
-  | 11a | L09a | Story parts: setting, problem, how it ends | RL.3.3, RL.3.5 |
-  | 12a | L10a | Characters: what they are like and what they want | RL.3.3 |
-  | 13a | L11a | A phrase that doesn't mean what it says ("a piece of cake") | RL.3.4, L.3.4a, L.3.5a |
-  | 13b | L11b | Nonfiction: bold words, headings and captions | RI.3.4, RI.3.5 |
-  | 14a | L12a | Predict what happens next (the story stops early) | RL.3.1, RL.3.3 |
-  | 14b | L12b | Who is telling the story: a person in it ("I") or not | RL.3.6 |
-  | 15a | N03a | Nonfiction: facts vs what the author thinks | RI.3.6, RI.3.8 |
-  | 16a | L13a | Compare two fables, or two fact passages, side by side | RL.3.9, RI.3.9 |
-  | 17a | L14a | Longer reading: a 2-paragraph story and article (about 130 words each) | RL.3.10, RI.3.10 |
-  | 17b | L14b | 3 paragraphs (about 195 words): what a paragraph is about, and answers that join two paragraphs | RL.3.10, RI.3.8, RI.3.10 |
-  | 17c | L14c | A full grade 3 length story and article: 5 paragraphs (about 280 words) | RL.3.10, RI.3.10 |
+### XP ([src/engine/xp.ts](src/engine/xp.ts), [src/engine/expected-time.ts](src/engine/expected-time.ts))
 
-  Passage lessons read each text once and ask 2 or 3 questions about it (the best-title and prediction lessons ask one per text). Lesson ids are stable, so a cut step leaves a gap and nonfiction has its own `N` ids; what she sees is the step's place in the ladder. The standard for each lesson is in `LEVELS` in [src/content/generator.ts](src/content/generator.ts).
+XP is paid per question from the time an average student at the question's grade would take: reading the passage (counted once per passage; later questions on it get 15% for looking back), reading the question and choices, and deciding (2.5 seconds a choice, more for inferred answers, two texts and high-school analysis). Reading rates are 50th-percentile silent reading rates by grade (sources in the code). XP for a question is its expected minutes, for a right first answer only, so a focused, accurate reader earns more than one XP a minute.
 
-  Texts (every source, with links to the exact public-domain editions, is in [SOURCES.md](SOURCES.md)):
-  - 17 Aesop fables from *The Aesop for Children* (1919, public domain): 7 in the book's own words (light edits listed with each) and 10 retold by Claude where the 1919 wording is too hard: [src/content/fables.ts](src/content/fables.ts).
-  - 10 fact passages about North American animals, with facts from Thornton W. Burgess, *The Burgess Animal Book for Children* (1920, public domain, Project Gutenberg #2441), in grade 2 to 3 wording. Each has a heading, a picture (an emoji stands in for a photo) with a caption, a bold word and one opinion sentence: [src/content/nonfiction.ts](src/content/nonfiction.ts).
-  - 8 pairs to compare (4 fables that teach the same lesson, 4 animal pairs): [src/content/pairs.ts](src/content/pairs.ts).
-  - Idioms and point-of-view scenes, built from templates like levels 1 to 5: [src/content/phrases.ts](src/content/phrases.ts).
-  - Longer reading: 5 lessons from *McGuffey's Second and Third Eclectic Readers* (1879, public domain) in their own words with light edits, plus 3 stories retold from James Baldwin, *Fifty Famous Stories Retold* (1896) and 3 bird articles with facts from *The Burgess Bird Book for Children* (1919): [src/content/longtexts.ts](src/content/longtexts.ts).
-  - Real texts come first. A text in its author's own words is used only if it passes a grade-level gate on that wording (Flesch-Kincaid 4.5 or under, no sentence over 18 words, no archaic words, and Sonnet's grade-fit check) with no more than light edits. The passage pane scrolls, shows paragraph numbers when questions name a paragraph, and scrolls to the highlighted sentence after a miss.
+- An answer faster than a quarter of the expected time is a rapid guess: no XP, and 3 of them zero the session.
+- The whole session pays nothing under 80% right the first time.
+- A session with no misses gets a 10% bonus (at least 1).
+- An average-pace reader at 85% earns about 13 XP in 15 minutes; one working three times as fast, about 40.
 
-- **Not covered yet** (grade 3 standards this doesn't reach):
-  - Reading stamina beyond one grade 3 passage (RL.3.10, RI.3.10): the longest lesson reads two 5-paragraph passages (about 280 words each). Longer chapter books aren't here.
-  - Chapters, scenes and stanzas (RL.3.5), and poems: there are no long stories or poems yet.
-  - Pictures and maps that add meaning (RL.3.7, RI.3.7): the emoji pictures only stand in for photos.
-  - Search tools, sidebars and links (RI.3.5): only headings, captions and bold words.
-  - The reader's own point of view versus the author's or narrator's (RL.3.6, RI.3.6): it asks who tells the story and what the author thinks, not what she thinks.
-  - Prefixes, suffixes, roots and multiple-meaning words (L.3.4b, c).
-  - Written short answers, which MobyMax uses from grade 3: everything here is multiple choice.
+### Texts
 
-- **No lesson menu:** she lands in her next unpassed lesson every time the app opens. After a lesson there is one button: on to the next lesson after a pass, the same lesson with new stories otherwise. Grown-ups can jump to any lesson from the **TimeBack (mock)** panel.
-- **Split screen:** the passage is on the left, and one multiple-choice question at a time is on the right.
-- **Feedback that teaches looking back:** a wrong answer highlights the sentence that holds the answer, and she tries again. Only first-try answers count toward accuracy.
-- **Hints that name the mistake:** each wrong choice knows why it is wrong. Picking another character's feeling says "That's how Leo felt. The question asks about Finn." Picking what someone said asks "Does the story say it is true?"
-- **Tip card:** each lesson opens with one card saying what it asks for or what changed, then "Start".
-- **Slow-down nudge:** an answer faster than the speed bar (80 ms a word of story and question, between 0.8 and 6 seconds; only the question when the story is the same as the last one) shows "Read the story first, then pick" right away, so she learns about the speed rule before it costs her a lesson.
-- **A new variant on every retry:** levels 1 to 5 are built from templates and word lists ([src/content/generator.ts](src/content/generator.ts)), so a retry tests the same skill with different names and feelings. This means she can't pass by memorising answers.
-- **Review:** after level 1, about 2 of each lesson's 10 questions come from earlier passed levels. From level 5 on, where stories stop naming the feeling, review only draws on level 5 and later.
-- **Alpha's rules** ([src/engine/xp.ts](src/engine/xp.ts)):
-  - 1 XP per focused minute, capped at 5 per lesson.
-  - 0 XP under 80%, and 80% passes the lesson and unlocks the next one.
-  - A lesson pays XP only once.
-  - +1 bonus XP for a perfect first try.
-  - 0 XP if 3 or more answers come too fast to have been read. The bar scales with reading length, so a three-word sentence isn't held to the same bar as a fable.
+Every source, with links to the exact public-domain editions, is in [SOURCES.md](SOURCES.md).
+
+- 17 Aesop fables from *The Aesop for Children* (1919, public domain): 7 in the book's own words (light edits listed with each) and 10 retold by Claude where the 1919 wording is too hard: [src/content/fables.ts](src/content/fables.ts).
+- 10 fact passages about North American animals, with facts from Thornton W. Burgess, *The Burgess Animal Book for Children* (1920, public domain, Project Gutenberg #2441), in grade 2 to 3 wording. Each has a heading, a picture (an emoji stands in for a photo) with a caption, a bold word and one opinion sentence: [src/content/nonfiction.ts](src/content/nonfiction.ts).
+- 8 pairs to compare (4 fables that teach the same lesson, 4 animal pairs): [src/content/pairs.ts](src/content/pairs.ts).
+- Idioms and point-of-view scenes, built from templates like levels 1 to 5: [src/content/phrases.ts](src/content/phrases.ts).
+- Longer reading: 5 lessons from *McGuffey's Second and Third Eclectic Readers* (1879, public domain) in their own words with light edits, plus 3 stories retold from James Baldwin, *Fifty Famous Stories Retold* (1896) and 3 bird articles with facts from *The Burgess Bird Book for Children* (1919): [src/content/longtexts.ts](src/content/longtexts.ts).
+- Real texts come first. A text in its author's own words is used only if it passes a grade-level gate on that wording (Flesch-Kincaid 4.5 or under, no sentence over 18 words, no archaic words, and Sonnet's grade-fit check) with no more than light edits. The passage pane scrolls, shows paragraph numbers when questions name a paragraph, and scrolls to the highlighted sentence after a miss.
+
+## How questions are chosen
+
+**Skill graph** ([src/graph/graph.ts](src/graph/graph.ts)). 114 skills: 10 strands (the Common Core reading anchors: details, figuring things out, the big idea, people and events, word meanings, how texts are built, who is telling, pictures and charts, reasons and evidence, comparing texts) at 8 text levels (T0 one sentence, T1 two to five sentences, T2 short fables and fact passages, T3 a few paragraphs, then grades 4 to 5, 6 to 8, 9 to 10 and SAT). Each strand's steps follow the grade progression (for example: retell, then the lesson of a story, then main idea, summary and theme). Each skill lists what it needs first; the same skill on an easier text always counts in full. 34 skills (T0 to T3) have questions today; the rest are on the map as "coming later" and are never scheduled.
+
+**Every question is tagged with all the skills it uses** ([src/engine/items.ts](src/engine/items.ts)): one target, plus components with a weight between 0 and 1. Tags come from the item itself: evidence across paragraphs adds "details across paragraphs", an answer that has to be worked out adds "figure it out", a choice that is only what someone said adds "said or true", and so on. Each question also gets a difficulty from its features (text level, close wrong answers, how far apart the evidence is, stated or inferred, length).
+
+**Learner model** ([src/engine/model.ts](src/engine/model.ts)). For each skill, an ability estimate and how sure we are of it. The skills in a question build on each other, so the chance of a right answer is
+
+`P = g + (1 - g) * product over tagged skills of sigma(ability - difficulty) ^ weight`
+
+with g = 1/4 (1/2 for two-choice questions). After each answer every tagged skill is updated, more when we know little about it, so a strong reader climbs fast (in simulation, a strong reader reaches grade 3 texts in about 12 questions). On a miss, blame is split by weight times the chance that skill was the cause, so the weakest tagged skill takes most of it. Rapid guesses count for nothing; very slow right answers count a bit less. A skill never practised starts from the skills it builds on.
+
+**Reviews** ([src/engine/srs.ts](src/engine/srs.ts)). A skill is learned when she is predicted to get 90% on a typical question and has 3 right answers on 2 passages (counting questions where it is the target or a component weighing at least 0.5). Checks come after about a day, then about 2.3 times further apart each time, adjusted for how fast she learns that skill and for early or late checks. Passing a check about a day later and another about a week later confirms the skill. A miss brings the next check closer; two in a row send the skill back to learning. Lighter components count a little toward a check, except for skills she learns slowly.
+
+**Going back to strengthen** ([src/engine/remediation.ts](src/engine/remediation.ts)). If she misses 3 of her last 5 on a skill (or 2 in a row that she was expected to get), the engine adds up which tagged skills took the blame. A component with 40% or more of it is practised on its own, on easier questions, until it is learned again; then the original skill comes back a few questions later. If nothing stands out, she gets easier questions on the skill itself and its tip again. This goes up to 3 levels deep without going round in circles. If a skill keeps failing after its components were fixed, its questions are logged as possibly mis-tagged.
+
+**Choosing the next passage** ([src/engine/scheduler.ts](src/engine/scheduler.ts)). Candidates are skills to strengthen, overdue checks, skills she is learning and skills she is ready to start. New work aims for a predicted 80% (a little lower while a skill is still uncertain, so placement is quick), checks for 90%. When a session's accuracy heads under 84%, questions get easier, so sessions land around 83 to 88% (in simulation: 85% on average). A passage carries 2 or 3 questions on different skills when it can, items that cover several due checks at once are preferred, the same strand doesn't run three times in a row, new work never moves more than one text level at a time, and no question repeats within 30 days. Choice is by learning value only: long passages earn more XP but are not favoured for it.
+
+**Sessions** ([src/engine/session.ts](src/engine/session.ts), [src/engine/store.ts](src/engine/store.ts)). The whole state is one versioned localStorage key, written atomically (temp copy, then the key), so a crash mid-write can't corrupt it.
 
 ## Mock TimeBack
 
-[src/timeback/adapter.ts](src/timeback/adapter.ts) is the interface that the lesson engine talks to, and [src/timeback/mock.ts](src/timeback/mock.ts) is the mock behind it. The mock produces:
+[src/timeback/adapter.ts](src/timeback/adapter.ts) is the interface the app talks to, and [src/timeback/mock.ts](src/timeback/mock.ts) is the mock behind it. The mock produces:
 
 - **`TimeSpentEvent`** every 15 seconds, with active and inactive seconds. Time counts as inactive after 60 seconds without input, or while the tab is hidden.
-- **`ActivityEvent` (Completed)** once per finished lesson, with `xpEarned`, `totalQuestions`, `correctQuestions`, `masteredUnits` (1 only on the first pass) and a `runId` per attempt.
+- **`ActivityEvent` (Completed)** once per session, with `xpEarned`, `totalQuestions`, `correctQuestions`, `masteredUnits` (skills newly confirmed this session), `expectedXp` (expected minutes of the questions served) and a fresh `runId`.
 
-Lessons have stable ids (`L05b`) and the readable names parents would see in TimeBack's activity feed. A retry gets a fresh `runId` instead of "Attempt N" in its name.
+Every session is the same activity, `reading-practice`, with a readable name like "Reading practice, 15 min: key details, main idea". A session is reported once (by `runId`), and never with no answers. [INTEGRATION.md](INTEGRATION.md) says when each event is sent.
 
-To see the events, click **TimeBack (mock)** in the bottom-right corner. The same panel has the lesson picker and Reset progress. While `npm run dev` runs, they are also appended to `logs/timeback-events.jsonl`.
+To see the events, click **TimeBack (mock)** in the bottom-right corner. The same panel shows what the engine plans (the current passage's questions, their skill tags and predicted chances), every skill's state, ability and next check, remediation episodes with their blame tables and any suspected mis-tagging, and tools: a 1-minute session, Copy graph as Mermaid, and Reset progress. While `npm run dev` runs, events are also appended to `logs/timeback-events.jsonl`.
 
 The event shapes come from TimeBack's public docs (docs.timeback.com, beta) and a parent's view of the TimeBack pages. Check the field names against the TimeBack SDK before wiring in a real client.
 
@@ -125,8 +108,9 @@ npm run review      # blind review of the hand-written content
 
 ## Not built yet
 
-- More long passages, so retries of the longer-reading lessons rotate through more than a story and an article per length.
-- Adaptive difficulty instead of fixed lessons: each question already carries its skill and dials, so a picker could choose by what she can do now.
+- Questions above grade 3 (T4 to T7): the skills are on the map, and real texts for them are collected in `corpus/` (see [corpus/README.md](corpus/README.md)), but no questions are written yet.
+- Few T3 passages: some grade 3 skills have only 2 to 4 questions, so checks on them run out of fresh questions quickly.
+- Real TimeBack: the mock logs what a real adapter would send, including the `sendBeacon` path on page hide.
 
 The full design is in the project design doc.
 

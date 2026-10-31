@@ -18,7 +18,11 @@ export class FocusTimer {
   constructor(
     private activity: ActivityRef,
     private reporter: TimebackAdapter,
-  ) {}
+    /** Seconds already focused (a resumed session), and a callback every second. */
+    private opts: { initialSeconds?: number; onSecond?: (focused: number, active: boolean) => void } = {},
+  ) {
+    this.activeTotal = opts.initialSeconds ?? 0;
+  }
 
   start() {
     for (const ev of ['pointerdown', 'keydown', 'pointermove'] as const) {
@@ -50,6 +54,12 @@ export class FocusTimer {
       this.window.inactiveSeconds++;
     }
     if (this.window.activeSeconds + this.window.inactiveSeconds >= HEARTBEAT_SECONDS) this.flush();
+    this.opts.onSecond?.(this.activeTotal, active);
+  }
+
+  /** Flush the current window now (the page is going away). */
+  flushNow() {
+    this.flush();
   }
 
   private flush() {

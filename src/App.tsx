@@ -1,68 +1,89 @@
 import { useState } from 'react';
-import type { LessonSpec } from './content/types';
-import { currentLesson, emptyProgress, loadProgress, saveProgress, type Progress } from './engine/progress';
-import { startRun, type LessonRun } from './engine/run';
-import type { XpResult } from './engine/xp';
-import { LessonView } from './components/LessonView';
-import { ResultView } from './components/ResultView';
-import { AllDone } from './components/AllDone';
+import { emptyApp, finishSession, onOpen, startSession, type AppState, type Summary as SummaryData } from './engine/session';
+import { loadState, saveState } from './engine/store';
+import { timeback } from './timeback/mock';
+import { Home } from './components/Home';
+import { SessionView } from './components/SessionView';
+import { Summary } from './components/Summary';
+import { SkillMap } from './components/SkillMap';
 import { DevPanel } from './components/DevPanel';
 
-export interface RunOutcome {
-  run: LessonRun;
-  correct: number;
-  xp: XpResult;
-  masteredUnits: number;
-  focusedSeconds: number;
-}
+type Screen = { kind: 'home' } | { kind: 'session' } | { kind: 'summary'; summary: SummaryData } | { kind: 'map'; highlight?: string[]; from: 'home' | 'summary'; summary?: SummaryData };
 
-type Screen = { kind: 'lesson'; run: LessonRun } | { kind: 'result'; outcome: RunOutcome } | { kind: 'done' };
+// sessionStorage outlives a reload but not a closed tab: it tells "came back to
+// this tab" from "opened the app again".
+const TAB_KEY = 'reading-bridge:tab-run';
+const tabRun = () => {
+  try {
+    return sessionStorage.getItem(TAB_KEY);
+  } catch {
+    return null;
+  }
+};
+const setTabRun = (runId: string) => {
+  try {
+    sessionStorage.setItem(TAB_KEY, runId);
+  } catch {
+    // No session storage: a reload finishes the session instead of resuming it.
+  }
+};
 
-// There is no lesson menu: she always lands in the lesson she should be doing.
-function screenFor(progress: Progress, lesson = currentLesson(progress)): Screen {
-  return lesson ? { kind: 'lesson', run: startRun(lesson, progress) } : { kind: 'done' };
+function boot(): { app: AppState; screen: Screen } {
+  const saved = loadState();
+  const sameTab = !!saved.session && tabRun() === saved.session.runId;
+  const { app, resumed } = onOpen(saved, Date.now(), sameTab, timeback);
+  saveState(app);
+  return { app, screen: resumed ? { kind: 'session' } : { kind: 'home' } };
 }
 
 export function App() {
-  const [progress, setProgress] = useState<Progress>(loadProgress);
-  const [screen, setScreen] = useState<Screen>(() => screenFor(progress));
+  const [initial] = useState(boot);
+  const [app, setApp] = useState<AppState>(initial.app);
+  const [screen, setScreen] = useState<Screen>(initial.screen);
 
-  const update = (p: Progress) => {
-    setProgress(p);
-    saveProgress(p);
+  // Every change is saved straight away (after every answer, and with every heartbeat).
+  const update = (next: AppState) => {
+    setApp(next);
+    saveState(next);
+  };
+
+  const start = (minutes: number) => {
+    const next = startSession(app, minutes, Date.now());
+    setTabRun(next.session!.runId);
+    update(next);
+    setScreen({ kind: 'session' });
+  };
+
+  const end = (current: AppState, reason: 'time' | 'early' | 'auto') => {
+    const r = finishSession(current, Date.now(), reason, timeback);
+    update(r.app);
+    setScreen(r.summary && reason !== 'auto' ? { kind: 'summary', summary: r.summary } : { kind: 'home' });
   };
 
   return (
     <>
-      {screen.kind === 'lesson' && (
-        <LessonView
-          key={screen.run.runId}
-          run={screen.run}
-          progress={progress}
-          onFinish={(outcome, next) => {
-            update(next);
-            setScreen({ kind: 'result', outcome });
-          }}
+      {screen.kind === 'home' && <Home app={app} onStart={start} onMap={() => setScreen({ kind: 'map', from: 'home' })} />}
+      {screen.kind === 'session' && app.session && <SessionView key={app.session.runId} app={app} onChange={update} onEnd={end} />}
+      {screen.kind === 'summary' && (
+        <Summary
+          summary={screen.summary}
+          onDone={() => setScreen({ kind: 'home' })}
+          onMap={() => setScreen({ kind: 'map', from: 'summary', highlight: screen.summary.changed, summary: screen.summary })}
         />
       )}
-      {screen.kind === 'result' && (
-        <ResultView
-          outcome={screen.outcome}
-          // After a miss she retries the same lesson (it may not be her current one if a
-          // grown-up jumped to it); after a pass she goes on to her current lesson.
-          onContinue={() =>
-            setScreen(screen.outcome.xp.passed ? screenFor(progress) : screenFor(progress, screen.outcome.run.lesson))
-          }
+      {screen.kind === 'map' && (
+        <SkillMap
+          app={app}
+          highlight={screen.highlight}
+          onClose={() => setScreen(screen.from === 'summary' && screen.summary ? { kind: 'summary', summary: screen.summary } : { kind: 'home' })}
         />
       )}
-      {screen.kind === 'done' && <AllDone progress={progress} />}
       <DevPanel
-        progress={progress}
-        onJump={(lesson: LessonSpec) => setScreen(screenFor(progress, lesson))}
+        app={app}
+        onShortSession={() => start(1)}
         onReset={() => {
-          const fresh = { ...emptyProgress(), learnerName: progress.learnerName };
-          update(fresh);
-          setScreen(screenFor(fresh));
+          update(emptyApp(app.learnerName));
+          setScreen({ kind: 'home' });
         }}
       />
     </>
