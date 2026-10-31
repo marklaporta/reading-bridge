@@ -1,0 +1,38 @@
+// Which model and effort each model stage uses, by band. One table, so the
+// defaults are easy to see and change; any of it can be overridden per run
+// (--writer-model, --reviewer-model, --blind-model, --effort, --writer-effort,
+// --reviewer-effort, --blind-effort). Effort is passed to `claude -p --effort`
+// (low, medium, high, xhigh, max).
+
+export const DEFAULTS = {
+  T0: { writer: ['haiku', 'low'], reviewer: ['sonnet', 'low'], blind: ['haiku', 'low'] },
+  T1: { writer: ['haiku', 'low'], reviewer: ['sonnet', 'low'], blind: ['haiku', 'low'] },
+  T2: { writer: ['haiku', 'low'], reviewer: ['sonnet', 'low'], blind: ['haiku', 'low'] },
+  T3: { writer: ['haiku', 'low'], reviewer: ['sonnet', 'low'], blind: ['haiku', 'low'] },
+  T4: { writer: ['sonnet', 'medium'], reviewer: ['sonnet', 'medium'], blind: ['haiku', 'low'] },
+  T5: { writer: ['sonnet', 'medium'], reviewer: ['sonnet', 'medium'], blind: ['haiku', 'low'] },
+  // A stronger model is better at answering from background knowledge, so the
+  // no-passage check is stricter with it.
+  T6: { writer: ['opus', 'high'], reviewer: ['opus', 'high'], blind: ['sonnet', 'medium'] },
+  T7: { writer: ['opus', 'high'], reviewer: ['opus', 'high'], blind: ['sonnet', 'medium'] },
+};
+/** SAT-style paired passages use the T7 settings. */
+export const PAIRED = DEFAULTS.T7;
+
+const TIERS = ['haiku', 'sonnet', 'opus'];
+/** Skills that need more careful questions: one model tier up in any band. */
+export const BUMPED_STRANDS = ['infer', 'argument', 'structure', 'pov', 'compare'];
+
+export const bumped = (target) => BUMPED_STRANDS.includes(String(target ?? '').split('.')[0]);
+const up = (model) => TIERS[Math.min(TIERS.length - 1, TIERS.indexOf(model) + 1)] ?? model;
+
+/**
+ * The model and effort for a stage. `targets` are the skills the stage is about
+ * (unknown for the writer, which picks them). Overrides come from the command line.
+ */
+export function pick(stage, band, targets = [], overrides = {}, paired = false) {
+  const [model0, effort0] = (paired ? PAIRED : DEFAULTS[band])[stage];
+  const model = overrides[`${stage}Model`] ?? (targets.some(bumped) ? up(model0) : model0);
+  const effort = overrides[`${stage}Effort`] ?? overrides.effort ?? effort0;
+  return { model, effort };
+}

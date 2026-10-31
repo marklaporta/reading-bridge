@@ -20,7 +20,11 @@ node scripts/mine/llm.mjs . --collect                  # rebuild items.json, ban
 
 Per passage: a writer call (Haiku: appropriateness screen, up to 3 skills it supports with evidence, one question each), a reviewer call (Sonnet: blind answer, evidence, one defensible answer, wording level, skill fit, appropriateness), and a batched no-passage check (Haiku: is it answerable without the text). Code checks choice count, lure types, evidence ids and question wording level. An item passes only if every gate passes.
 
+Models and effort: per-band defaults are in `scripts/mine/models.mjs` (T0-T3: writer haiku/low, reviewer sonnet/low, no-passage check haiku/low; T4-T5: sonnet/medium for writer and reviewer, haiku check; T6-T7 and SAT pairs: opus/high for writer and reviewer, sonnet check). The reviewer and the no-passage check go one tier up (haiku, sonnet, opus) for questions targeting inference, argument, structure or purpose (pov), and two-text skills; the writer picks its own skills, so it always runs on the band default. Effort goes to `claude -p --effort`. Each work file records the model and effort each stage used (`models`, and per question in `noPassage`).
+
 Flags:
+- `--writer-model`, `--reviewer-model`, `--blind-model` (haiku, sonnet, opus) override the table for this run.
+- `--effort` sets every stage's effort; `--writer-effort`, `--reviewer-effort`, `--blind-effort` set one stage (low, medium, high, xhigh, max).
 - `--bands T0,T1` which bands; `--limit N` passages per band, spread across the books.
 - `--calls 4` concurrent model calls to start with, `--max-calls 4` the ceiling (steps up after 15 clean calls, halves on a rate or usage limit). Keep the total across sessions sharing a subscription small.
 - `--concurrency 12` passages in flight.

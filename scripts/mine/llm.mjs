@@ -22,6 +22,9 @@
 // usage:
 //   node scripts/mine/llm.mjs <repo> --pilot                 # 32 passages, T0-T3
 //   options: --calls 4 (starting concurrent model calls) --max-calls 4 --concurrency 12 (passages in flight)
+//   models: per-band defaults in scripts/mine/models.mjs; override with --writer-model, --reviewer-model,
+//           --blind-model (haiku, sonnet, opus) and --effort or --writer-effort, --reviewer-effort,
+//           --blind-effort (low, medium, high, xhigh, max)
 //   node scripts/mine/llm.mjs <repo> --bands T0,T1 --limit 50
 //   node scripts/mine/llm.mjs <repo> --collect                # write items.json
 import { spawn } from 'node:child_process';
@@ -62,8 +65,18 @@ const WORK = path.join(MINED, 'work');
 for (const b of ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']) fs.mkdirSync(path.join(WORK, b), { recursive: true });
 /** One result file per passage, in its band's folder, so concurrent workers never collide. */
 const workFile = (id, band) => path.join(WORK, band, `${id}.json`);
-const WRITER = 'haiku';
-const REVIEWER = 'sonnet';
+const { pick } = await import(pathToFileURL(path.join(repo, 'scripts/mine/models.mjs')).href);
+const OVERRIDES = {
+  writerModel: opt('--writer-model'),
+  reviewerModel: opt('--reviewer-model'),
+  blindModel: opt('--blind-model'),
+  effort: opt('--effort'),
+  writerEffort: opt('--writer-effort'),
+  reviewerEffort: opt('--reviewer-effort'),
+  blindEffort: opt('--blind-effort'),
+};
+for (const k of Object.keys(OVERRIDES)) if (OVERRIDES[k] === undefined) delete OVERRIDES[k];
+const stage = (name, band, targets) => pick(name, band, targets, OVERRIDES);
 // Passages in flight; the call limiter below decides how many model calls run at once.
 const CONCURRENCY = Number(opt('--concurrency', 12));
 const SAID = 'The story said it';
@@ -130,7 +143,7 @@ function firstJson(text) {
 
 const LIMITED = /rate.?limit|usage limit|overloaded|429|529|too many requests|limit reached|try again later/i;
 
-async function claude(model, prompt) {
+async function claude({ model, effort }, prompt) {
   for (let attempt = 0; ; attempt++) {
     const t = Date.now();
     await limiter.acquire();
@@ -138,7 +151,7 @@ async function claude(model, prompt) {
     try {
       const { stdout } = await run(
         'claude',
-        ['-p', '--model', model, '--output-format', 'json', '--system-prompt', 'You write and review reading-comprehension questions for children. Reply with one JSON object only.', '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence'],
+        ['-p', '--model', model, ...(effort ? ['--effort', effort] : []), '--output-format', 'json', '--system-prompt', 'You write and review reading-comprehension questions for children. Reply with one JSON object only.', '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence'],
         { input: prompt, timeout: 300_000 },
       ).catch((e) => {
         let reason = e.message;
@@ -287,7 +300,10 @@ async function processPassage(p) {
   let w = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { id: p.id, band: p.band };
   const save = () => fs.writeFileSync(file, JSON.stringify(w, null, 1));
   if (!w.writer) {
-    w.writer = await claude(WRITER, writerPrompt(p));
+    // The writer picks the skills, so it runs on the band's default.
+    const m = stage('writer', p.band, []);
+    w.writer = await claude(m, writerPrompt(p));
+    w.models = { ...w.models, writer: m };
     save();
   }
   const qs = (w.writer.questions ?? []).slice(0, 3);
@@ -297,7 +313,10 @@ async function processPassage(p) {
     return w;
   }
   if (!w.review) {
-    w.review = await claude(REVIEWER, reviewerPrompt(p, qs));
+    // One tier up when any question targets inference, argument, structure or purpose, or two texts.
+    const m = stage('reviewer', p.band, qs.map((q) => q.skill));
+    w.review = await claude(m, reviewerPrompt(p, qs));
+    w.models = { ...w.models, reviewer: m };
     save();
   }
   w.done = true;
@@ -311,12 +330,19 @@ async function noPassageChecks(works) {
     if (!w.review || w.noPassage) continue;
     (w.writer.questions ?? []).slice(0, 3).forEach((q, i) => pending.push({ w, id: `${w.id}#${i}`, q }));
   }
+  // Batch questions that share a model and effort.
+  const groups = new Map();
+  for (const b of pending) {
+    const m = stage('blind', b.w.band, [b.q.skill]);
+    const key = `${m.model}/${m.effort}`;
+    groups.set(key, [...(groups.get(key) ?? []), { ...b, m }]);
+  }
   const batches = [];
-  for (let i = 0; i < pending.length; i += 12) batches.push(pending.slice(i, i + 12));
+  for (const g of groups.values()) for (let i = 0; i < g.length; i += 12) batches.push(g.slice(i, i + 12));
   await Promise.all(batches.map(async (batch) => {
     let r;
     try {
-      r = await claude(WRITER, noPassagePrompt(batch));
+      r = await claude(batch[0].m, noPassagePrompt(batch));
     } catch (e) {
       console.log(`  no-passage batch: ${String(e.message).slice(0, 100)}`);
       return;
@@ -324,7 +350,7 @@ async function noPassageChecks(works) {
     for (const b of batch) {
       const a = (r.answers ?? []).find((x) => x.id === b.id);
       b.w.noPassage ??= [];
-      b.w.noPassage.push({ id: b.id, choice: a?.choice, confidence: a?.confidence ?? 0 });
+      b.w.noPassage.push({ id: b.id, choice: a?.choice, confidence: a?.confidence ?? 0, model: b.m });
     }
     for (const w of new Set(batch.map((b) => b.w))) fs.writeFileSync(workFile(w.id, w.band), JSON.stringify(w, null, 1));
   }));
