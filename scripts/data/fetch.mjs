@@ -286,6 +286,105 @@ const sources = {
       display: { kind: 'bar', x: 'year', y: ['count'] },
     });
   },
+
+  // Less familiar series for the SAT-level items: local and small-area data a
+  // reader can't know in advance.
+  async 'usgs-red-river-flow'() {
+    const dataUrl = 'https://waterservices.usgs.gov/nwis/stat/?format=rdb&sites=05054000&statReportType=annual&statTypeCd=mean&parameterCd=00060&startDT=2010&endDT=2024';
+    const lines = (await get(dataUrl)).split('\n').filter((l) => l.startsWith('USGS\t'));
+    return table({
+      id: 'usgs-red-river-flow',
+      title: 'Average Flow of the Red River of the North at Fargo, North Dakota',
+      agency: 'US Geological Survey (USGS), National Water Information System, streamgage 05054000',
+      sourceUrl: 'https://waterdata.usgs.gov/monitoring-location/05054000/',
+      dataUrl,
+      note: 'Yearly average flow in cubic feet per second (how much water passes the gage each second).',
+      columns: [{ key: 'year', label: 'Year' }, { key: 'flow', label: 'Average flow', unit: 'cubic feet per second' }],
+      rows: lines.map((l) => {
+        const c = l.split('\t');
+        return { id: `y${c[5]}`, cells: [+c[5], Math.round(+c[6])] };
+      }),
+      display: { kind: 'bar', x: 'year', y: ['flow'] },
+    });
+  },
+
+  async 'noaa-fargo-normals'() {
+    const dataUrl = 'https://www.ncei.noaa.gov/access/services/data/v1?dataset=normals-monthly-1991-2020&stations=USW00014914&format=json';
+    const rows = JSON.parse(await get(dataUrl));
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    return table({
+      id: 'noaa-fargo-normals',
+      title: 'Climate Normals for Fargo, North Dakota, 1991 to 2020',
+      agency: 'National Oceanic and Atmospheric Administration (NOAA), National Centers for Environmental Information',
+      sourceUrl: 'https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals',
+      dataUrl,
+      note: 'Averages for 1991 to 2020 at Hector International Airport, Fargo. Precipitation includes rain and the water in melted snow.',
+      columns: [
+        { key: 'month', label: 'Month' },
+        { key: 'high', label: 'Average high', unit: '°F' },
+        { key: 'low', label: 'Average low', unit: '°F' },
+        { key: 'precip', label: 'Precipitation', unit: 'inches' },
+        { key: 'snow', label: 'Snowfall', unit: 'inches' },
+      ],
+      rows: rows
+        .sort((a, b) => +a.DATE - +b.DATE)
+        .map((m) => ({ id: MONTHS[+m.DATE - 1].slice(0, 3).toLowerCase(), cells: [MONTHS[+m.DATE - 1], +m['MLY-TMAX-NORMAL'], +m['MLY-TMIN-NORMAL'], +m['MLY-PRCP-NORMAL'], +m['MLY-SNOW-NORMAL']] })),
+      display: { kind: 'bar', x: 'month', y: ['precip'] },
+    });
+  },
+
+  async 'census-nd-counties'() {
+    const dataUrl = 'https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/totals/co-est2024-alldata.csv';
+    const [h, ...rows] = csvRows(await get(dataUrl));
+    const col = (r, k) => r[h.indexOf(k)];
+    const counties = ['Cass', 'Burleigh', 'Grand Forks', 'Ward', 'Williams', 'Morton', 'Stark', 'McKenzie'];
+    return table({
+      id: 'census-nd-counties',
+      title: 'Population Change in Eight North Dakota Counties',
+      agency: 'US Census Bureau, Population Estimates Program (Vintage 2024)',
+      sourceUrl: 'https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html',
+      dataUrl,
+      note: 'Changes are for July 1, 2023, to July 1, 2024. Natural change is births minus deaths. Domestic migration is people moving in from elsewhere in the US minus people moving out.',
+      columns: [
+        { key: 'county', label: 'County' },
+        { key: 'pop2020', label: 'Population, April 2020', unit: 'people' },
+        { key: 'pop2024', label: 'Population, July 2024', unit: 'people' },
+        { key: 'natural', label: 'Natural change, 2024', unit: 'people' },
+        { key: 'intl', label: 'International migration, 2024', unit: 'people' },
+        { key: 'domestic', label: 'Domestic migration, 2024', unit: 'people' },
+      ],
+      rows: counties.map((c) => {
+        const r = rows.find((x) => col(x, 'STNAME') === 'North Dakota' && col(x, 'CTYNAME') === `${c} County`);
+        return { id: c.toLowerCase().replace(/\s/g, '-'), cells: [`${c} County`, +col(r, 'ESTIMATESBASE2020'), +col(r, 'POPESTIMATE2024'), +col(r, 'NATURALCHG2024'), +col(r, 'INTERNATIONALMIG2024'), +col(r, 'DOMESTICMIG2024')] };
+      }),
+    });
+  },
+
+  async 'census-small-states'() {
+    const dataUrl = 'https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv';
+    const [h, ...rows] = csvRows(await get(dataUrl));
+    const by = new Map(rows.map((r) => [r[h.indexOf('NAME')], Object.fromEntries(h.map((k, i) => [k, r[i]]))]));
+    const states = ['Delaware', 'Maine', 'Montana', 'New Mexico', 'South Dakota', 'Vermont', 'West Virginia', 'Wyoming'];
+    return table({
+      id: 'census-small-states',
+      title: 'Births, Deaths and Migration in Eight Smaller States, 2024',
+      agency: 'US Census Bureau, Population Estimates Program (Vintage 2024)',
+      sourceUrl: 'https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html',
+      dataUrl,
+      note: 'July 1, 2023, to July 1, 2024. Domestic migration is people moving in from other states minus people moving out to other states.',
+      columns: [
+        { key: 'state', label: 'State' },
+        { key: 'births', label: 'Births', unit: 'people' },
+        { key: 'deaths', label: 'Deaths', unit: 'people' },
+        { key: 'intl', label: 'International migration', unit: 'people' },
+        { key: 'domestic', label: 'Domestic migration', unit: 'people' },
+      ],
+      rows: states.map((name) => {
+        const r = by.get(name);
+        return { id: name.toLowerCase().replace(/\s/g, '-'), cells: [name, +r.BIRTHS2024, +r.DEATHS2024, +r.INTERNATIONALMIG2024, +r.DOMESTICMIG2024] };
+      }),
+    });
+  },
 };
 
 const tables = [];
