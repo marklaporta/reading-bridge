@@ -1,0 +1,41 @@
+# Passage mining
+
+Real public-domain passages from `corpus/` (see corpus/README.md), with generated and reviewed questions. Run from the repo root; `corpus/raw/` must exist (it is gitignored: rebuild it with `corpus/scripts/fetch.mjs` and `build.mjs`).
+
+## 1. Mine passages (no model; about 2 seconds)
+
+```
+node scripts/mine/mine.mjs corpus .
+```
+
+Cleans every book (front matter, `[Illustration]` and footnote markers, old spellings, all recorded as light edits), cuts candidate passages at each band's size, and keeps those that stand alone (no opening pronoun or mid-dialogue start, few unexplained names), pass the keyword screen (slurs and racial terms; graphic violence for T0 to T3; chapters named in the manifest's content notes) and fit the band's reading level. Writes `src/content/mined/<band>.json` (T0 to T7) and `stats.json`. Deterministic: rerunning gives the same passage ids.
+
+## 2. Model stages (`claude -p` on the Claude subscription, no API key)
+
+```
+node scripts/mine/llm.mjs . --pilot                    # 8 passages each of T0-T3
+node scripts/mine/llm.mjs . --bands T0,T1,T2,T3 [--limit N]
+node scripts/mine/llm.mjs . --collect                  # rebuild items.json, bank.json and SOURCES.md only
+```
+
+Per passage: a writer call (Haiku: appropriateness screen, up to 3 skills it supports with evidence, one question each), a reviewer call (Sonnet: blind answer, evidence, one defensible answer, wording level, skill fit, appropriateness), and a batched no-passage check (Haiku: is it answerable without the text). Code checks choice count, lure types, evidence ids and question wording level. An item passes only if every gate passes.
+
+Flags:
+- `--bands T0,T1` which bands; `--limit N` passages per band, spread across the books.
+- `--calls 4` concurrent model calls to start with, `--max-calls 4` the ceiling (steps up after 15 clean calls, halves on a rate or usage limit). Keep the total across sessions sharing a subscription small.
+- `--concurrency 12` passages in flight.
+
+Resume: each passage's results go to `src/content/mined/work/<band>/<passage id>.json` as soon as each call returns. A rerun skips finished passages and continues partial ones. A usage or rate-limit error waits 1, 2, 4 ... up to 30 minutes and retries, rather than failing.
+
+Outputs:
+- `src/content/mined/items.json`: every question with its gates and problems.
+- `src/content/mined/bank.json`: passed items and their passages; the app loads this. A skill opens in the app at 8 passed real-text items, and at 20 its retold and template items are retired.
+- SOURCES.md: a generated table of every passage in use, with book, chapter, Gutenberg link and edits.
+
+## 3. Coverage report
+
+```
+node scripts/mine/coverage.mjs .
+```
+
+Writes docs/coverage.md and docs/coverage.json: passages and passed items per band and node, and where real text falls short.

@@ -3,7 +3,8 @@
 // each. Questions come from a passage store: today the template builders, the
 // fables, fact passages, longer texts and pairs; later, passages mined from the
 // corpus (src/content/mined/), registered with registerSource().
-import { BAND_INFO, BANDS, bandIndex, NODE, NODES, nodeId, type Band, type Strand } from '../graph/graph';
+import { BAND_INFO, BANDS, bandIndex, markAvailable, NODE, NODES, nodeId, type Band, type Strand } from '../graph/graph';
+import mined from '../content/mined/bank.json';
 import { generateLesson, LESSONS } from '../content/generator';
 import { allPassageItems, type PassageItem } from '../content/passages';
 import { ACTION_CUES } from '../content/actions';
@@ -323,6 +324,93 @@ function passageItems(): RawItem[] {
   });
 }
 
+// ---------- mined real-text items (scripts/mine) ----------
+
+interface MinedPassage {
+  id: string;
+  band: Band;
+  title: string;
+  author: string;
+  chapter?: string;
+  sourceUrl: string;
+  paragraphs: string[][];
+  words: number;
+}
+
+interface MinedItem {
+  id: string;
+  passageId: string;
+  target: string;
+  prompt: string;
+  answer: string;
+  lures: [string, LureType][];
+  evidence: string[];
+  kind: Question['answerKind'];
+  explain: string;
+}
+
+const MINED = mined as unknown as { passages: MinedPassage[]; items: MinedItem[] };
+// Real-text items make a skill available (including ones above T3) once there are
+// enough of them to practise and check it; fewer would make the skill a bottleneck.
+export const MIN_ITEMS_TO_OPEN = 8;
+{
+  const counts = new Map<string, number>();
+  for (const i of MINED.items) counts.set(i.target, (counts.get(i.target) ?? 0) + 1);
+  markAvailable([...counts].filter(([, n]) => n >= MIN_ITEMS_TO_OPEN).map(([id]) => id));
+}
+
+const SAID = 'The story said it';
+const FIGURED = 'We figured it out';
+
+function minedItems(): RawItem[] {
+  const passages = new Map(MINED.passages.map((p) => [p.id, p]));
+  return MINED.items.flatMap((m) => {
+    const p = passages.get(m.passageId);
+    if (!p || !NODE[m.target]?.available) return [];
+    let n = 0;
+    const paragraphs = p.paragraphs.map((para) => para.map((text) => ({ id: `s${++n}`, text })));
+    const sentences = paragraphs.flat();
+    const rng = makeRng([...m.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7));
+    const all: Choice[] = [{ text: m.answer }, ...m.lures.map(([text, lure]) => ({ text, lure }))];
+    const choices = m.answer === SAID || m.answer === FIGURED ? [all.find((c) => c.text === SAID)!, all.find((c) => c.text === FIGURED)!] : shuffle(rng, all);
+    const evidenceParagraphs = m.evidence.map((e) => paragraphs.findIndex((para) => para.some((s) => s.id === e)) + 1);
+    return [
+      {
+        passage: { id: p.id, originalId: p.id, band: p.band, words: p.words, origin: 'mined' as const, sourceUrl: p.sourceUrl },
+        target: m.target,
+        evidenceParagraphs,
+        question: {
+          sentences,
+          sections: [
+            {
+              title: `${p.title}, ${p.author}`,
+              sentenceIds: sentences.map((s) => s.id),
+              paragraphs: paragraphs.map((para) => para.map((s) => s.id)),
+              numbered: /paragraph/i.test(m.prompt),
+            },
+          ],
+          prompt: m.prompt,
+          choices,
+          answer: choices.findIndex((c) => !c.lure),
+          evidence: m.evidence,
+          answerKind: m.kind,
+          explanation: m.explain,
+        },
+      },
+    ];
+  });
+}
+
+/** With this many real-text items, a skill stops using retold passages and templates. */
+export const RETIRE_AT = 20;
+
+/** Skills whose retold and template items are retired, because real text covers them. */
+export function retiredTargets(raw: RawItem[]) {
+  const counts = new Map<string, number>();
+  for (const r of raw) if (r.passage.origin === 'mined') counts.set(r.target, (counts.get(r.target) ?? 0) + 1);
+  return new Set([...counts].filter(([, n]) => n >= RETIRE_AT).map(([id]) => id));
+}
+
 // ---------- the bank ----------
 
 export interface Bank {
@@ -372,7 +460,12 @@ let cached: Bank | undefined;
 
 /** The app's item bank, built once. */
 export function bank(): Bank {
-  cached ??= buildBank([...templateItems(), ...passageItems(), ...extraSources.flatMap((s) => s())]);
+  if (!cached) {
+    const real = minedItems();
+    const retired = retiredTargets(real);
+    const other = [...templateItems(), ...passageItems()].filter((r) => !retired.has(r.target));
+    cached = buildBank([...real, ...other, ...extraSources.flatMap((s) => s())]);
+  }
   return cached;
 }
 

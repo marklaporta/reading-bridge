@@ -122,13 +122,15 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
     const pT = Math.min(0.95, c.pTarget + shift - placing);
     for (const item of bank.byTarget.get(c.node) ?? []) {
       if (!fresh(item, state, ctx, now)) continue;
-      if (c.mode !== 'review' && !relaxed && ctx.lastNewBand !== undefined && Math.abs(bandIndex(item.band) - ctx.lastNewBand) > 1) continue;
+      if (c.mode !== 'review' && ctx.lastNewBand !== undefined && Math.abs(bandIndex(item.band) - ctx.lastNewBand) > 1) continue;
       const p = predict(state.estimates, item, now);
       if (c.mode === 'new' && p < (relaxed ? 0.35 : 0.55)) continue;
       let score = c.priority - 8 * Math.abs(p - pT);
       // Repetition compression: other due reviews this item also covers.
       score += 0.5 * item.skills.filter((t) => t.role === 'component' && t.weight >= STRONG_WEIGHT && due.has(t.node)).length;
       if (sameStrandRun(item.strand)) score -= 2;
+      // Real texts in the author's own words come before retellings and templates.
+      if (item.origin === 'mined') score += 0.3;
       if (c.mode === 'review' && passageSeen(item.passageId)) score -= 0.3;
       if (!best || score > best.score) best = { item, cand: c, score, p };
     }

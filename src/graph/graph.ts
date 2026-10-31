@@ -212,6 +212,14 @@ export const AVAILABLE = new Set<string>([
 ]);
 
 export const NODES: SkillNode[] = buildNodes(AVAILABLE);
+
+/** Mark nodes as having items (called once by the item bank for mined real-text items). */
+export function markAvailable(ids: Iterable<string>) {
+  for (const id of ids) {
+    const n = NODES.find((x) => x.id === id);
+    if (n) n.available = true;
+  }
+}
 export const NODE: Record<string, SkillNode> = Object.fromEntries(NODES.map((n) => [n.id, n]));
 
 /** Nodes that list this one as a prerequisite. */
