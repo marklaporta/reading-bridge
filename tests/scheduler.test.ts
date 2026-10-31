@@ -19,17 +19,24 @@ describe('scheduler', () => {
 
   it('asks 2 to 3 questions on different skills when a passage allows it', () => {
     const l = makeLearner(4.5, 7);
-    const { state } = runDays(l, 3, 30);
+    let { state } = runDays(l, 3, 30);
     const c = ctx();
+    const now = T0 + 3 * DAY;
     let multi = 0;
+    // Ten passages of a session, answered (right) as she goes, so a due review is asked once, not ten times.
     for (let i = 0; i < 10; i++) {
-      const block = nextBlock(state, b, c, T0 + 3 * DAY)!;
+      const block = nextBlock(state, b, c, now + i * 60_000)!;
       if (!block) break;
       const targets = block.items.map((p) => b.byId.get(p.itemId)!.target);
       expect(new Set(targets).size).toBe(targets.length);
       expect(new Set(block.items.map((p) => b.byId.get(p.itemId)!.passageId)).size).toBe(1);
       if (block.items.length > 1) multi++;
-      block.items.forEach((p) => c.served.add(p.itemId));
+      for (const p of block.items) {
+        const item = b.byId.get(p.itemId)!;
+        state = recordAnswer(state, item, { correct: true, rapid: false, slow: false, now: now + i * 60_000, probe: p.probe }, b).state;
+        c.served.add(p.itemId);
+        c.strands.push(item.strand);
+      }
     }
     expect(multi).toBeGreaterThan(0);
   });

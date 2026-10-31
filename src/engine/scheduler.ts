@@ -4,12 +4,18 @@
 // reviews for 0.90; when the session's accuracy heads under 84% the targets move up
 // so sessions land around 83 to 88% (Alpha pays no XP under 80%). Choice is purely
 // by learning value: long passages get no XP preference.
-import { bandIndex, NODE } from '../graph/graph';
+//
+// Placement probe: when she would likely get a key-details question at the band above
+// the highest one she has reached (predicted 0.7 or more), offer one. A pass satisfies
+// that band's level node at once, which opens the band, so a strong reader climbs a
+// band in a question or two instead of working through the breadth below it first. A
+// missed probe waits a day before that band is probed again.
+import { BANDS, bandIndex, levelNode, NODE, stepsBack } from '../graph/graph';
 import type { Bank, Item } from './items';
 import type { LearnerState } from './learner';
 import { estimate, predict } from './model';
 import { pausedNodes, remediationTargets } from './remediation';
-import { DAY, dueReviews, STRONG_WEIGHT, statuses, type Status } from './srs';
+import { DAY, dueReviews, reachedBand, satisfied, STRONG_WEIGHT, statuses, type Status } from './srs';
 
 export type Mode = 'new' | 'review' | 'remediation';
 
@@ -17,6 +23,8 @@ export interface Planned {
   itemId: string;
   mode: Mode;
   predicted: number;
+  /** A placement probe: a pass opens the next band. */
+  probe?: boolean;
 }
 
 export interface Block {
@@ -42,12 +50,16 @@ const MAX_PER_PASSAGE = 3;
 /** Frontier nodes on harder texts get a little priority, so a strong reader climbs fast. */
 const CLIMB = 0.25;
 const PLACEMENT_DROP = 0.12;
+export const PROBE_P = 0.7;
+const STRUGGLING = 0.04;
+const PROBE_PRIORITY = 2.5;
 
 interface Candidate {
   node: string;
   mode: Mode;
   pTarget: number;
   priority: number;
+  probe?: boolean;
 }
 
 /** Shift targets up when the session is going badly, a little down when it is easy. */
@@ -66,7 +78,11 @@ export function candidates(state: LearnerState, bank: Bank, now: number, status 
     if (!prev || prev.priority < c.priority) out.set(c.node, c);
   };
   const paused = pausedNodes(state.remediation);
-  for (const r of remediationTargets(state.remediation)) add({ node: r.node, mode: 'remediation', pTarget: r.pTarget, priority: 3 });
+  for (const r of remediationTargets(state.remediation)) {
+    add({ node: r.node, mode: 'remediation', pTarget: r.pTarget, priority: 3 });
+    // When its own questions are all too hard, back up a step: what it is gated on (an easier text, a simpler skill).
+    for (const id of stepsBack(r.node)) add({ node: id, mode: 'remediation', pTarget: r.pTarget, priority: 2.9 });
+  }
   for (const id of dueReviews(state.progress, now)) {
     if (paused.has(id)) continue;
     const overdue = (now - state.progress[id].due) / DAY;
@@ -77,7 +93,21 @@ export function candidates(state: LearnerState, bank: Bank, now: number, status 
     if (s === 'developing') add({ node: id, mode: 'new', pTarget: NEW_P, priority: 0.6 + 0.1 * bandIndex(NODE[id].band) });
     if (s === 'frontier') add({ node: id, mode: 'new', pTarget: NEW_P, priority: 0.4 + CLIMB * bandIndex(NODE[id].band) });
   }
-  return [...out.values()];
+  // Beside, not instead of, the node's own candidate: a probe the node isn't ready for mustn't hide it.
+  const probe = probeNode(state, bank, now);
+  const probes: Candidate[] = probe && !paused.has(probe) ? [{ node: probe, mode: 'new', pTarget: 0.85, priority: PROBE_PRIORITY, probe: true }] : [];
+  return [...out.values(), ...probes];
+}
+
+/** The level node to probe now: at the band above the highest she has reached, if not yet open and not probed today. */
+export function probeNode(state: LearnerState, bank: Bank, now: number): string | undefined {
+  const next = reachedBand(state.progress, state.estimates, bank, now) + 1;
+  if (next >= BANDS.length) return undefined;
+  const id = levelNode(BANDS[next]);
+  const p = state.progress[id];
+  if (!NODE[id]?.available || (p?.probedAt !== undefined && now - p.probedAt < DAY)) return undefined;
+  if (satisfied(id, state.progress, state.estimates, bank, now)) return undefined;
+  return id;
 }
 
 function fresh(item: Item, state: LearnerState, ctx: SessionContext, now: number) {
@@ -99,13 +129,15 @@ export function nextBlock(state: LearnerState, bank: Bank, ctx: SessionContext, 
 function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number, relaxed: boolean): Block | undefined {
   const status = statuses(state.progress, state.estimates, bank, now);
   const cands = candidates(state, bank, now, status);
-  if (relaxed) {
+  const shift = easing(ctx);
+  // Relaxed, or a session heading under target: skills she has developed are on offer as
+  // extra practice too (not a review pass unless due), so raised targets can actually be met.
+  if (relaxed || shift >= STRUGGLING) {
     for (const [id, s] of Object.entries(status)) {
-      if ((s === 'reviewing' || s === 'confirmed') && !cands.some((c) => c.node === id)) cands.push({ node: id, mode: 'review', pTarget: REVIEW_P, priority: 0 });
+      if ((s === 'reviewing' || s === 'confirmed') && !cands.some((c) => c.node === id)) cands.push({ node: id, mode: 'review', pTarget: REVIEW_P, priority: relaxed ? 0 : 0.5 });
     }
   }
   if (!cands.length) return undefined;
-  const shift = easing(ctx);
   const due = new Set(dueReviews(state.progress, now));
   const recent = ctx.strands.slice(-2);
   const sameStrandRun = (strand: string) => recent.length === 2 && recent.every((s) => s === strand);
@@ -125,6 +157,9 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       if (c.mode !== 'review' && ctx.lastNewBand !== undefined && Math.abs(bandIndex(item.band) - ctx.lastNewBand) > 1) continue;
       const p = predict(state.estimates, item, now);
       if (c.mode === 'new' && p < (relaxed ? 0.35 : 0.55)) continue;
+      if (c.probe && p < PROBE_P) continue;
+      // Remediation is meant to be easy: never below the new-work floor in the strict pass.
+      if (c.mode === 'remediation' && !relaxed && p < 0.55) continue;
       let score = c.priority - 8 * Math.abs(p - pT);
       // Repetition compression: other due reviews this item also covers.
       score += 0.5 * item.skills.filter((t) => t.role === 'component' && t.weight >= STRONG_WEIGHT && due.has(t.node)).length;
@@ -138,9 +173,11 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
   if (!best) return undefined;
 
   // Fill the passage with up to two more questions on other skills she can work on.
-  const planned: Planned[] = [{ itemId: best.item.id, mode: best.cand.mode, predicted: best.p }];
+  const planned: Planned[] = [{ itemId: best.item.id, mode: best.cand.mode, predicted: best.p, ...(best.cand.probe ? { probe: true } : {}) }];
   const used = new Set([best.item.target]);
-  const candByNode = new Map(cands.map((c) => [c.node, c]));
+  // New work after this block is measured from this passage's band when the first question is new work.
+  const newBand = best.cand.mode !== 'review' ? bandIndex(best.item.band) : ctx.lastNewBand;
+  const candByNode = new Map(cands.filter((c) => !c.probe).map((c) => [c.node, c]));
   const companions = (bank.byPassage.get(best.item.passageId) ?? [])
     .filter((i) => !used.has(i.target) && fresh(i, state, ctx, now))
     .map((i) => {
@@ -148,7 +185,9 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       const s: Status | undefined = status[i.target];
       const p = predict(state.estimates, i, now);
       const pT = Math.min(0.95, (c?.pTarget ?? NEW_P) + shift);
-      const ok = c ? p >= 0.6 : (s === 'reviewing' || s === 'confirmed') && p >= 0.75;
+      // Companions are new work or review like any other question: new work keeps the one-band rule.
+      const jump = !!c && c.mode !== 'review' && newBand !== undefined && Math.abs(bandIndex(i.band) - newBand) > 1;
+      const ok = !jump && (c ? p >= 0.6 : (s === 'reviewing' || s === 'confirmed') && p >= 0.75);
       return { i, c, p, ok, score: (c?.priority ?? 0) - 8 * Math.abs(p - pT) };
     })
     .filter((x) => x.ok)

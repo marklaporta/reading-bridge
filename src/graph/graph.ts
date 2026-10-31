@@ -293,6 +293,16 @@ export const NODE: Record<string, SkillNode> = Object.fromEntries(NODES.map((n) 
 /** The prerequisites that keep a node locked until they are satisfied. */
 export const gates = (n: SkillNode) => n.prereqs.filter((p) => p.gate);
 
+/** The nearest skills with questions that a node is gated on: one step back (an easier text, a simpler skill). */
+export function stepsBack(id: string, depth = 0): string[] {
+  const out: string[] = [];
+  for (const p of NODE[id] ? gates(NODE[id]) : []) {
+    if (NODE[p.id].available) out.push(p.id);
+    else if (depth < 2) out.push(...stepsBack(p.id, depth + 1));
+  }
+  return [...new Set(out)];
+}
+
 /** Nodes that list this one as a prerequisite. */
 export const DEPENDENTS: Record<string, string[]> = Object.fromEntries(NODES.map((n) => [n.id, [] as string[]]));
 for (const n of NODES) for (const p of n.prereqs) DEPENDENTS[p.id].push(n.id);

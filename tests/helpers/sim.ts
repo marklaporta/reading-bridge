@@ -41,6 +41,8 @@ export function trueP(l: Learner, item: Item) {
 export interface Served {
   item: Item;
   mode: string;
+  /** A placement probe (scheduler.ts). */
+  probe?: boolean;
   predicted: number;
   correct: boolean;
   blame: Record<string, number>;
@@ -60,9 +62,9 @@ export function runSession(l: Learner, state: LearnerState, n: number, now: numb
       if (served.length >= n) break;
       const item = b.byId.get(planned.itemId)!;
       const correct = l.rng() < trueP(l, item);
-      const r = recordAnswer(state, item, { correct, rapid: false, slow: false, now: t }, b);
+      const r = recordAnswer(state, item, { correct, rapid: false, slow: false, now: t, probe: planned.probe }, b);
       state = r.state;
-      served.push({ item, mode: planned.mode, predicted: r.effect.predicted, correct, blame: r.effect.blame, at: t });
+      served.push({ item, mode: planned.mode, probe: planned.probe, predicted: r.effect.predicted, correct, blame: r.effect.blame, at: t });
       ctx.answered++;
       if (correct) ctx.correct++;
       ctx.strands.push(item.strand);

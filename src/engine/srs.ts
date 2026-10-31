@@ -11,6 +11,11 @@
 //   interval; two misses in a row send the node back to developing.
 // - confirmed: passed a review about a day after the last one and another about a
 //   week after.
+// - a review counts as passed only when it is due (or nearly: within the last quarter
+//   of its interval); a right answer before then is practice, not a pass. A miss counts
+//   against a component's review only when it takes most of the blame.
+// - a placement probe (see scheduler.ts) passed on a band's level node satisfies it at
+//   once, which opens the band.
 // Low-weight components give implicit review credit; a node that learns slowly
 // (speed < 1) only accepts reviews where it is the target.
 import { BANDS, bandIndex, gates, NODE, NODES } from '../graph/graph';
@@ -43,6 +48,9 @@ export interface NodeProgress {
   speed: number;
   developedAt?: number;
   confirmedAt?: number;
+  /** When a placement probe last asked this node, and whether one was passed. */
+  probedAt?: number;
+  probePassed?: boolean;
 }
 
 export const DAY = 86_400_000;
@@ -50,6 +58,13 @@ export const DEVELOPED_P = 0.9;
 export const TESTED_OUT_P = 0.85;
 export const STRONG_WEIGHT = 0.5;
 const GROWTH = 2.3;
+/** How early in its interval a review may come and still count as passed. */
+const EARLY = 0.25;
+/** A component takes a miss against its review only with at least this share of the blame. */
+const MISS_SHARE = 0.5;
+
+/** Whether a review of this node is due now, or nearly. */
+const reviewDue = (p: NodeProgress, now: number) => now >= p.due - EARLY * p.intervalDays * DAY;
 
 export type ProgressMap = Record<string, NodeProgress>;
 
@@ -105,7 +120,17 @@ function passReview(p: NodeProgress, id: string, now: number, events: SrsEvents)
  * Apply one answer to the review schedule of every skill the item tags. `estimates`
  * are the ones after the model update.
  */
-export function applyAnswer(progress: ProgressMap, item: Item, correct: boolean, now: number, estimates: Estimates, bank: Bank): { progress: ProgressMap; events: SrsEvents } {
+export function applyAnswer(
+  progress: ProgressMap,
+  item: Item,
+  correct: boolean,
+  now: number,
+  estimates: Estimates,
+  bank: Bank,
+  probe = false,
+  /** Each tag's share of the blame for a miss (model.ts); without it every strong tag takes the miss. */
+  blame?: Record<string, number>,
+): { progress: ProgressMap; events: SrsEvents } {
   const out = { ...progress };
   const events = noEvents();
   for (const t of item.skills) {
@@ -114,6 +139,10 @@ export function applyAnswer(progress: ProgressMap, item: Item, correct: boolean,
     const prev = out[t.node];
     if (!prev && !strong) continue;
     const p: NodeProgress = prev ? { ...prev, passages: [...prev.passages], passedGaps: [...prev.passedGaps] } : fresh(now);
+    if (isTarget && probe) {
+      p.probedAt = now;
+      if (correct) p.probePassed = true;
+    }
     if (isTarget) {
       p.seenTarget++;
       if (p.status === 'seen') {
@@ -144,7 +173,8 @@ export function applyAnswer(progress: ProgressMap, item: Item, correct: boolean,
       // Reviewing or confirmed.
       const gapDays = (now - p.lastReviewAt) / DAY;
       const counts = strong && (isTarget || p.speed >= 1);
-      if (!correct && strong) {
+      // A miss counts against a review when this node is the target, or most likely the cause.
+      if (!correct && strong && (isTarget || !blame || (blame[t.node] ?? 0) >= MISS_SHARE)) {
         p.consecutiveMisses++;
         p.speed = Math.max(0.5, p.speed * 0.85);
         p.intervalDays = Math.max(1, p.intervalDays * 0.5);
@@ -155,13 +185,14 @@ export function applyAnswer(progress: ProgressMap, item: Item, correct: boolean,
           p.passages = [];
           p.attemptsTarget = 0;
           p.consecutiveMisses = 0;
+          p.probePassed = false;
           events.lapsed.push(t.node);
         }
-      } else if (correct && gapDays >= 0.5) {
+      } else if (correct && gapDays >= 0.5 && reviewDue(p, now)) {
         if (counts) passReview(p, t.node, now, events);
         else if (!strong && p.speed >= 1) {
           p.implicitCredit += t.weight;
-          if (p.implicitCredit >= 1 && now >= p.due - 0.25 * p.intervalDays * DAY) passReview(p, t.node, now, events);
+          if (p.implicitCredit >= 1) passReview(p, t.node, now, events);
         }
       } else if (correct) p.consecutiveMisses = 0;
     }
@@ -175,7 +206,7 @@ export function satisfied(id: string, progress: ProgressMap, estimates: Estimate
   const n = NODE[id];
   if (!n || depth > 10) return true;
   const p = progress[id];
-  if (p && (p.status === 'reviewing' || p.status === 'confirmed')) return true;
+  if (p && (p.status === 'reviewing' || p.status === 'confirmed' || p.probePassed)) return true;
   if (!n.available) return gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now, depth + 1));
   return !!p && p.correct >= 1 && standardP(estimates, id, bank.standardB.get(id)!, now) >= TESTED_OUT_P;
 }
