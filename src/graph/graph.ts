@@ -4,6 +4,9 @@
 // node is (the same skill one band lower has weight 1.0). Ids are stable, like the
 // old lesson ids: never rename one once published.
 
+/** Bump when node ids change; mined work files record the version they were tagged against. */
+export const GRAPH_VERSION = 1;
+
 export const BANDS = ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] as const;
 export type Band = (typeof BANDS)[number];
 

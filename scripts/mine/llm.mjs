@@ -26,7 +26,8 @@
 //           --blind-model (haiku, sonnet, opus) and --effort or --writer-effort, --reviewer-effort,
 //           --blind-effort (low, medium, high, xhigh, max)
 //   node scripts/mine/llm.mjs <repo> --bands T0,T1 --limit 50
-//   node scripts/mine/llm.mjs <repo> --collect                # write items.json
+//   node scripts/mine/llm.mjs <repo> --collect                # write items.json (applies scripts/mine/node-map.json)
+//   node scripts/mine/llm.mjs <repo> --retag [--only-unmapped] # re-choose targets hit by a split or removal
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -59,7 +60,11 @@ if (!repo) {
   process.exit(1);
 }
 
-const { NODES, BAND_INFO, BANDS } = await import(pathToFileURL(path.join(repo, 'src/graph/graph.ts')).href);
+const { NODES, BAND_INFO, BANDS, GRAPH_VERSION } = await import(pathToFileURL(path.join(repo, 'src/graph/graph.ts')).href);
+const { mapTarget, needsRetag, validateMap } = await import(pathToFileURL(path.join(repo, 'scripts/mine/nodemap.mjs')).href);
+const MAP_FILE = path.join(repo, 'scripts/mine/node-map.json');
+const NODE_MAP = fs.existsSync(MAP_FILE) ? JSON.parse(fs.readFileSync(MAP_FILE, 'utf8')) : {};
+const validNode = (id) => NODES.some((n) => n.id === id);
 const MINED = path.join(repo, 'src/content/mined');
 const WORK = path.join(MINED, 'work');
 for (const b of ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']) fs.mkdirSync(path.join(WORK, b), { recursive: true });
@@ -302,7 +307,9 @@ async function processPassage(p) {
   if (!w.writer) {
     // The writer picks the skills, so it runs on the band's default.
     const m = stage('writer', p.band, []);
+    // Kept exactly as generated (raw skill tags too), with the graph version they refer to.
     w.writer = await claude(m, writerPrompt(p));
+    w.graphVersion = GRAPH_VERSION;
     w.models = { ...w.models, writer: m };
     save();
   }
@@ -389,6 +396,11 @@ function verdicts(p, w) {
 }
 
 function collect() {
+  const mapProblems = validateMap(NODE_MAP, validNode);
+  if (mapProblems.length) {
+    console.error(`scripts/mine/node-map.json doesn't match the graph:\n  ${mapProblems.join('\n  ')}`);
+    process.exit(1);
+  }
   const items = [];
   const gateCounts = {};
   let screened = 0;
@@ -402,6 +414,13 @@ function collect() {
       passages++;
       if (!w.writer?.screen?.ok) screened++;
       verdicts(p, w).forEach((v, i) => {
+        // Map the raw tag onto the current graph (renames, splits, removals).
+        const mapped = mapTarget(v.q.skill, NODE_MAP, validNode, w.retag?.[i]?.target);
+        if (!['same', 'renamed', 'retagged'].includes(mapped.status)) {
+          v.passed = false;
+          v.problems.push(mapped.problem);
+        }
+        v.q = { ...v.q, rawSkill: v.q.skill, skill: mapped.target };
         for (const [k, ok] of Object.entries(v.gates)) {
           gateCounts[k] ??= { pass: 0, total: 0 };
           gateCounts[k].total++;
@@ -412,6 +431,8 @@ function collect() {
           passageId: p.id,
           band: p.band,
           target: v.q.skill,
+          rawTarget: v.q.rawSkill,
+          graphVersion: w.graphVersion ?? 1,
           prompt: v.q.prompt,
           answer: v.q.answer,
           lures: v.q.lures,
@@ -431,7 +452,7 @@ function collect() {
   const bankPassages = BANDS.flatMap((b) => ALL[b].filter((p) => used.has(p.id))).map((p) => ({
     id: p.id, band: p.band, book: p.book, title: p.title, author: p.author, chapter: p.chapter, sourceUrl: p.sourceUrl, paragraphs: p.paragraphs, words: p.words, fk: p.fk, edits: p.edits,
   }));
-  const strip = ({ gates, problems, passed: _, ...rest }) => rest;
+  const strip = ({ gates, problems, passed: _, rawTarget, graphVersion, ...rest }) => rest;
   writeSources(bankPassages);
   fs.writeFileSync(path.join(MINED, 'bank.json'), JSON.stringify({ passages: bankPassages, items: passed.map(strip) }) + '\n');
   console.log(`${passages} passages done (${screened} screened out), ${items.length} questions, ${passed.length} passed`);
@@ -454,6 +475,55 @@ function writeSources(passages) {
   fs.writeFileSync(file, text);
 }
 
+// ---------- retagging after a graph change ----------
+
+function retagPrompt(p, q, choices) {
+  const nodes = NODES.filter((n) => choices.includes(n.id)).map((n) => `- ${n.id}: ${n.name}. ${n.description}`).join('\n');
+  return `A reading question on a real text needs its main skill chosen from a revised list. Don't change the question.
+
+TEXT:
+${textOf(p)}
+
+QUESTION: ${q.prompt}
+ANSWER: ${q.answer}
+
+Which ONE of these skills does the question mainly test? If none fits, reply with null.
+${nodes}
+
+Reply with JSON only: {"skill":"<id or null>"}`;
+}
+
+async function retag(onlyUnmapped) {
+  const jobs = [];
+  for (const band of BANDS)
+    for (const p of ALL[band]) {
+      const file = workFile(p.id, p.band);
+      if (!fs.existsSync(file)) continue;
+      const w = JSON.parse(fs.readFileSync(file, 'utf8'));
+      (w.writer?.questions ?? []).slice(0, 3).forEach((q, i) => {
+        if (!needsRetag(q.skill, NODE_MAP, w.retag?.[i], onlyUnmapped)) return;
+        const to = NODE_MAP[q.skill];
+        const choices = Array.isArray(to) ? to : NODES.filter((n) => n.band === p.band).map((n) => n.id);
+        jobs.push({ p, file, i, q, choices });
+      });
+    }
+  console.log(`${jobs.length} questions to retag`);
+  await Promise.all(
+    jobs.map(async (j) => {
+      // Cheap call: haiku at low effort, sonnet for the harder strands.
+      const m = pick('blind', 'T0', j.choices.slice(0, 1), OVERRIDES);
+      try {
+        const r = await claude(m, retagPrompt(j.p, j.q, j.choices));
+        const w = JSON.parse(fs.readFileSync(j.file, 'utf8'));
+        w.retag = { ...w.retag, [j.i]: { from: j.q.skill, target: r.skill && j.choices.includes(r.skill) ? r.skill : null, model: m, graphVersion: GRAPH_VERSION } };
+        fs.writeFileSync(j.file, JSON.stringify(w, null, 1));
+      } catch (e) {
+        console.log(`  ${j.p.id} q${j.i + 1}: ${String(e.message).slice(0, 100)}`);
+      }
+    }),
+  );
+}
+
 // ---------- selection and main ----------
 
 function spread(xs, n) {
@@ -473,6 +543,9 @@ function selection() {
 }
 
 if (flag('--collect')) {
+  collect();
+} else if (flag('--retag')) {
+  await retag(flag('--only-unmapped'));
   collect();
 } else {
   const todo = selection().filter((p) => {

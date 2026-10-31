@@ -43,3 +43,22 @@ node scripts/mine/coverage.mjs .
 ```
 
 Writes docs/coverage.md and docs/coverage.json: passages and passed items per band and node, and where real text falls short.
+
+## 4. When the skill graph changes
+
+Work files keep the writer's raw skill tags exactly as generated, with the graph version (`GRAPH_VERSION` in src/graph/graph.ts) they were made against. To move to a new graph without regenerating questions, fill `scripts/mine/node-map.json`:
+
+```
+{ "old.id@T2": "new.id@T2",              (renamed)
+  "old.id@T3": ["a.id@T3", "b.id@T3"],   (split: a retag chooses)
+  "old.id@T4": null }                    (removed: a retag chooses, or the item is dropped)
+```
+
+`--collect` applies the map when it builds items.json and bank.json, and stops if any new id isn't in the current graph; items still on a split or removed node are held out until retagged. Then:
+
+```
+node scripts/mine/llm.mjs . --retag                   # re-choose the target of every item on a split or removed node
+node scripts/mine/llm.mjs . --retag --only-unmapped   # only those not retagged yet
+```
+
+A retag is one cheap call per question (haiku at low effort, sonnet for inference, argument, structure, purpose and two-text skills); it never changes the question. items.json keeps `rawTarget` and `graphVersion` next to the mapped `target`.
