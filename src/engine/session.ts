@@ -174,7 +174,7 @@ export function pick(app: AppState, choice: number, msSinceShown: number, now: n
     const expected = currentExpected(s, b);
     const rapid = isRapid(msSinceShown, currentFloor(s, b));
     const slow = msSinceShown > expected * 4000;
-    const r = recordAnswer(app.learner, item, { correct: right, rapid, slow, now }, b);
+    const r = recordAnswer(app.learner, item, { correct: right, rapid, slow, now, probe: planned.probe }, b);
     const ev = r.effect.events;
     const remediated = r.state.remediation.episodes.flatMap((e) => e.weak.length ? e.weak : [e.node]);
     const record: AnswerRecord = { itemId: item.id, target: item.target, band: item.band, mode: planned.mode, correct: right, rapid, ms: msSinceShown, expectedSeconds: expected, predicted: r.effect.predicted, at: now };

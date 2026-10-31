@@ -24,6 +24,8 @@ export interface AnswerInput {
   /** Took far longer than expected (more than 4x): counts a bit less. */
   slow: boolean;
   now: number;
+  /** A placement probe (scheduler.ts): a pass opens the next band. */
+  probe?: boolean;
 }
 
 export interface AnswerEffect {
@@ -44,7 +46,7 @@ export function recordAnswer(state: LearnerState, item: Item, input: AnswerInput
   }
   const evidence = input.slow && input.correct ? 0.7 : 1;
   const { estimates, predicted, blame } = update(state.estimates, item, input.correct, input.now, evidence);
-  const { progress, events } = applyAnswer(state.progress, item, input.correct, input.now, estimates, bank);
+  const { progress, events } = applyAnswer(state.progress, item, input.correct, input.now, estimates, bank, input.probe, blame);
   const log = logAnswer(state.remediation.log, { itemId: item.id, correct: input.correct, predicted, blame, at: input.now }, item.skills);
   const remediation = afterAnswer({ ...state.remediation, log }, { target: item.target, correct: input.correct }, estimates, progress, bank, input.now, newId);
   return { state: { ...state, estimates, progress, history, remediation }, effect: { predicted, blame, events } };

@@ -1,11 +1,19 @@
-// The skill graph: nodes are a strand step (a CCSS anchor skill, in the order the
-// grade progression introduces it) at a text band. Each node lists its
-// prerequisites; a prerequisite with an encompassing weight is practised whenever the
-// node is (the same skill one band lower has weight 1.0). Ids are stable, like the
-// old lesson ids: never rename one once published.
+// The skill graph: nodes are a strand step (one reading demand, assessable by one
+// question) at a text band. A node is one skill on one level of text, so every node
+// has up to three kinds of prerequisite, and remediation can back up along any of them:
+// - band: the same skill one band lower (an easier text). Weight 1: practising the
+//   node fully practises it.
+// - step / key: the skills it is built from, in its own strand (step) or another
+//   (key), at the same band where they exist there, else at the band where the node
+//   starts. Partial weights.
+// - level: understanding what a text at this band literally says (details.find-stated
+//   at T0 and T1, details.key-details from T2), the shared text-level factor that every
+//   skill at a band leans on.
+// Ids are stable, like the old lesson ids: never rename one once published. A change
+// to ids bumps GRAPH_VERSION and goes in scripts/mine/node-map.json.
 
 /** Bump when node ids change; mined work files record the version they were tagged against. */
-export const GRAPH_VERSION = 1;
+export const GRAPH_VERSION = 2;
 
 export const BANDS = ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] as const;
 export type Band = (typeof BANDS)[number];
@@ -23,7 +31,7 @@ export const BAND_INFO: Record<Band, { label: string; grade: number; gradeLabel:
 
 export const bandIndex = (b: Band) => BANDS.indexOf(b);
 
-export const STRANDS = ['details', 'infer', 'central', 'characters', 'words', 'structure', 'pov', 'visuals', 'argument', 'compare'] as const;
+export const STRANDS = ['details', 'infer', 'central', 'characters', 'words', 'sentences', 'structure', 'pov', 'visuals', 'argument', 'compare'] as const;
 export type Strand = (typeof STRANDS)[number];
 
 export const STRAND_INFO: Record<Strand, { name: string; anchor: string }> = {
@@ -31,85 +39,124 @@ export const STRAND_INFO: Record<Strand, { name: string; anchor: string }> = {
   infer: { name: 'Figuring things out', anchor: 'R1' },
   central: { name: 'The big idea', anchor: 'R2' },
   characters: { name: 'People and events', anchor: 'R3' },
-  words: { name: 'Word meanings', anchor: 'R4' },
+  words: { name: 'Word meanings', anchor: 'R4, L4, L5' },
+  sentences: { name: 'How sentences work', anchor: 'L1, L3, RI.3.8' },
   structure: { name: 'How texts are built', anchor: 'R5' },
-  pov: { name: 'Who is telling', anchor: 'R6' },
+  pov: { name: 'Who is telling and why', anchor: 'R6' },
   visuals: { name: 'Pictures and charts', anchor: 'R7' },
   argument: { name: 'Reasons and evidence', anchor: 'R8' },
-  compare: { name: 'Comparing texts', anchor: 'R9' },
+  compare: { name: 'Putting texts together', anchor: 'R9' },
 };
+
+/** The digital SAT Reading and Writing question types the graph ends in (all but Standard English Conventions). */
+export const SAT_TYPES = [
+  'Central Ideas and Details',
+  'Command of Evidence: Textual',
+  'Command of Evidence: Quantitative',
+  'Inferences',
+  'Words in Context',
+  'Text Structure and Purpose',
+  'Cross-Text Connections',
+  'Rhetorical Synthesis',
+  'Transitions',
+] as const;
+export type SatType = (typeof SAT_TYPES)[number];
+
+type StepRef = `${Strand}.${string}`;
 
 interface StepDef {
   key: string;
   name: string;
+  /** What a question on this skill asks. The question writer and retagger read this, so it names the question's form. */
   description: string;
   tip: string;
   from: Band;
   to: Band;
+  /** Difficulty tier within a band, 0 (easiest) to 4: a node's typical item is BAND_B + 0.25 x tier. */
+  tier: number;
+  /** The skills this one is built from (see the header), with how much it practises them. */
+  needs?: [StepRef, number][];
+  /** The SAT question type this step is at T7. */
+  sat?: SatType;
 }
 
-// Strand steps in grade-progression order. A step runs across a range of bands; a
-// later step starts once texts are long enough for it.
+// Strand steps. A step runs across a range of bands; its prerequisites are explicit,
+// never implied by the order steps are listed in.
 const STEPS: Record<Strand, StepDef[]> = {
   details: [
-    { key: 'find-stated', name: 'Find what the text says', description: 'Find an answer the text states in words.', tip: 'The answer is in the text. Find the words that tell you.', from: 'T0', to: 'T2' },
-    { key: 'key-details', name: 'Key details', description: 'Find who, what, where, when and how.', tip: 'Find the part of the text that answers who, what, where, when or how.', from: 'T2', to: 'T4' },
-    { key: 'across-paragraphs', name: 'Details across paragraphs', description: 'Join details from two parts of a longer text.', tip: 'Some answers are in two places. Look in more than one paragraph.', from: 'T3', to: 'T5' },
-    { key: 'cite-evidence', name: 'Pick the best evidence', description: 'Choose the quote that best supports an answer.', tip: 'Pick the quote that proves the answer, not just one that mentions it.', from: 'T5', to: 'T7' },
+    { key: 'find-stated', name: 'Find what the text says', description: 'Find an answer the text states in words.', tip: 'The answer is in the text. Find the words that tell you.', from: 'T0', to: 'T2', tier: 0 },
+    { key: 'key-details', name: 'Key details', description: 'Answer who, what, where, when or how from what the text says ("According to the text, ...").', tip: 'Find the part of the text that answers who, what, where, when or how.', from: 'T2', to: 'T7', tier: 1, needs: [['details.find-stated', 0.5]], sat: 'Central Ideas and Details' },
+    { key: 'across-paragraphs', name: 'Details across paragraphs', description: 'Join details from two parts of a longer text to answer one question.', tip: 'Some answers are in two places. Look in more than one paragraph.', from: 'T3', to: 'T5', tier: 2, needs: [['details.key-details', 0.5], ['sentences.who-or-what', 0.3]] },
+    { key: 'cite-evidence', name: 'Pick the best evidence', description: 'Choose the quotation from the text that best shows a claim about it is true.', tip: 'Pick the quote that proves the answer, not just one that mentions it.', from: 'T5', to: 'T7', tier: 3, needs: [['details.across-paragraphs', 0.5], ['infer.figure-out', 0.3]], sat: 'Command of Evidence: Textual' },
   ],
   infer: [
-    { key: 'feelings-from-actions', name: 'Feelings from actions', description: 'Work out a feeling from what someone does.', tip: 'The text won’t name the feeling. Look at what the person does.', from: 'T1', to: 'T2' },
-    { key: 'said-or-figured', name: 'Said it or figured it out?', description: 'Tell what the text says from what we work out.', tip: 'If the text says it, pick “The story said it.” If we had to think, pick “We figured it out.”', from: 'T2', to: 'T3' },
-    { key: 'figure-out', name: 'Figure it out', description: 'Work out something the text does not say.', tip: 'Use clues in the text to work out what it doesn’t say.', from: 'T2', to: 'T5' },
-    { key: 'predict', name: 'Predict what happens', description: 'Use what you read to guess what comes next.', tip: 'The text stops early. Use what you read to guess what happens next.', from: 'T2', to: 'T4' },
-    { key: 'strongest-inference', name: 'Best supported idea', description: 'Choose the conclusion the text supports most strongly.', tip: 'Several answers might be true. Pick the one the text supports best.', from: 'T5', to: 'T7' },
+    { key: 'feelings-from-actions', name: 'Feelings from actions', description: 'Work out a feeling from what someone does.', tip: 'The text won’t name the feeling. Look at what the person does.', from: 'T1', to: 'T2', tier: 0, needs: [['details.find-stated', 0.4], ['characters.who-feels', 0.3]] },
+    { key: 'said-or-figured', name: 'Said it or figured it out?', description: 'Tell what the text says from what we work out.', tip: 'If the text says it, pick “The story said it.” If we had to think, pick “We figured it out.”', from: 'T2', to: 'T3', tier: 1, needs: [['infer.feelings-from-actions', 0.5], ['pov.said-vs-true', 0.3]] },
+    { key: 'figure-out', name: 'Figure it out', description: 'Work out something the text does not say, from clues it gives.', tip: 'Use clues in the text to work out what it doesn’t say.', from: 'T2', to: 'T5', tier: 2, needs: [['infer.feelings-from-actions', 0.5], ['infer.said-or-figured', 0.3], ['details.key-details', 0.4]] },
+    { key: 'predict', name: 'Predict what happens', description: 'Use what you read to choose what most likely happens next.', tip: 'The text stops early. Use what you read to guess what happens next.', from: 'T2', to: 'T4', tier: 3, needs: [['infer.figure-out', 0.5], ['characters.sequence-cause', 0.3]] },
+    { key: 'strongest-inference', name: 'Best supported idea', description: 'Choose the conclusion the text supports most strongly, or the choice that most logically completes it.', tip: 'Several answers might be true. Pick the one the text supports best.', from: 'T5', to: 'T7', tier: 4, needs: [['infer.figure-out', 0.5], ['sentences.linking-words', 0.3]], sat: 'Inferences' },
   ],
   central: [
-    { key: 'retell', name: 'Retell', description: 'Tell the main things that happen, in order.', tip: 'Think: what happened first, next and last?', from: 'T1', to: 'T2' },
-    { key: 'central-message', name: 'The lesson of the story', description: 'Find the lesson or message a story teaches.', tip: 'Fables teach a lesson. What did the story teach?', from: 'T2', to: 'T3' },
-    { key: 'main-idea', name: 'Main idea', description: 'Find what a text is mostly about.', tip: 'Pick the answer that fits the WHOLE text, not just one part.', from: 'T2', to: 'T5' },
-    { key: 'summary', name: 'Summarize', description: 'Pick the summary that covers the whole text.', tip: 'A good summary tells the important parts and leaves out small details.', from: 'T4', to: 'T6' },
-    { key: 'theme', name: 'Theme', description: 'Find the big idea about life a text explores.', tip: 'A theme is a big idea about life, not just what happened.', from: 'T5', to: 'T7' },
+    { key: 'retell', name: 'Retell', description: 'Choose the retelling that tells the main events in order.', tip: 'Think: what happened first, next and last?', from: 'T1', to: 'T2', tier: 0, needs: [['characters.sequence', 0.5]] },
+    { key: 'central-message', name: 'The lesson of the story', description: 'Find the lesson or message a story teaches.', tip: 'Fables teach a lesson. What did the story teach?', from: 'T2', to: 'T3', tier: 1, needs: [['central.retell', 0.5], ['details.key-details', 0.4]] },
+    { key: 'main-idea', name: 'Main idea', description: 'Find what a text, or one part of it, is mostly about (its main or central idea).', tip: 'Pick the answer that fits the WHOLE text, not just one part.', from: 'T2', to: 'T7', tier: 2, needs: [['details.key-details', 0.5]], sat: 'Central Ideas and Details' },
+    { key: 'summary', name: 'Summarize', description: 'Pick the summary that covers the whole text without small details or opinions.', tip: 'A good summary tells the important parts and leaves out small details.', from: 'T4', to: 'T6', tier: 3, needs: [['central.main-idea', 0.5], ['details.across-paragraphs', 0.4]] },
+    { key: 'theme', name: 'Theme', description: 'Find the big idea about life a story or poem explores.', tip: 'A theme is a big idea about life, not just what happened.', from: 'T4', to: 'T7', tier: 4, needs: [['central.central-message', 0.5], ['characters.traits-motives', 0.3]] },
   ],
   characters: [
-    { key: 'who-feels', name: 'Who feels what', description: 'Keep two people’s feelings apart.', tip: 'Two people feel different things. Check who the question asks about.', from: 'T0', to: 'T1' },
-    { key: 'sequence-cause', name: 'What happens and why', description: 'Put events in order and find why they happen.', tip: 'Look for words like first, then, because and so.', from: 'T2', to: 'T4' },
-    { key: 'traits-motives', name: 'What characters are like', description: 'Tell what a character is like and what they want.', tip: 'What a character does shows what they are like and what they want.', from: 'T2', to: 'T4' },
-    { key: 'interactions', name: 'How people and ideas change', description: 'Explain how characters, events and ideas affect each other.', tip: 'Ask how one person or event changes another.', from: 'T5', to: 'T7' },
+    { key: 'who-feels', name: 'Who feels what', description: 'Keep two people’s feelings apart.', tip: 'Two people feel different things. Check who the question asks about.', from: 'T0', to: 'T1', tier: 0 },
+    { key: 'sequence', name: 'What happened when', description: 'Put events in order: what happened first, before or after something else.', tip: 'Look for words like first, then, after and at last.', from: 'T1', to: 'T4', tier: 1 },
+    // The id says sequence-cause for history; since v2 it is cause and effect only (order is `sequence`).
+    { key: 'sequence-cause', name: 'Why things happen', description: 'Find what caused something to happen, or what it led to.', tip: 'Look for words like because, so and that is why.', from: 'T2', to: 'T5', tier: 1, needs: [['characters.sequence', 0.4], ['sentences.linking-words', 0.4], ['infer.figure-out', 0.3]] },
+    { key: 'traits-motives', name: 'What characters are like', description: 'Tell what a character is like and what they want.', tip: 'What a character does shows what they are like and what they want.', from: 'T2', to: 'T4', tier: 2, needs: [['infer.figure-out', 0.4], ['infer.feelings-from-actions', 0.4]] },
+    { key: 'interactions', name: 'How people and ideas change', description: 'Explain how characters, events and ideas affect each other.', tip: 'Ask how one person or event changes another.', from: 'T5', to: 'T7', tier: 3, needs: [['characters.traits-motives', 0.5], ['characters.sequence-cause', 0.4]] },
   ],
   words: [
-    { key: 'same-meaning', name: 'Words that mean the same', description: 'Match a word to one that means the same.', tip: '“Glad” means happy. Pick the word that means the same.', from: 'T0', to: 'T1' },
-    { key: 'non-literal', name: 'Phrases that don’t mean what they say', description: 'Work out what an idiom really means.', tip: 'Some phrases don’t mean what the words say. Read the next sentence for help.', from: 'T1', to: 'T4' },
-    { key: 'context-clues', name: 'Clues to new words', description: 'Use the sentences around a word to work out its meaning.', tip: 'Read the sentences around a new word. They tell you what it means.', from: 'T2', to: 'T5' },
-    { key: 'word-choice', name: 'Word choice and tone', description: 'Tell how an author’s words shape meaning and tone.', tip: 'Why did the author pick this word and not another?', from: 'T5', to: 'T7' },
+    { key: 'same-meaning', name: 'Words that mean the same', description: 'Match a word to one that means the same.', tip: '“Glad” means happy. Pick the word that means the same.', from: 'T0', to: 'T1', tier: 0 },
+    { key: 'word-parts', name: 'Word parts', description: 'Use a prefix, suffix or root (un-, re-, -ful, -less) to work out what a word means.', tip: 'Un- means not. -ful means full of. Break the word into parts.', from: 'T1', to: 'T4', tier: 1, needs: [['words.same-meaning', 0.4]] },
+    { key: 'non-literal', name: 'Phrases that don’t mean what they say', description: 'Work out what an idiom, simile or metaphor really means.', tip: 'Some phrases don’t mean what the words say. Read the next sentence for help.', from: 'T1', to: 'T6', tier: 1, needs: [['words.same-meaning', 0.4], ['words.context-clues', 0.3]] },
+    { key: 'context-clues', name: 'Clues to new words', description: 'Use the sentences around a new word to work out its meaning.', tip: 'Read the sentences around a new word. They tell you what it means.', from: 'T2', to: 'T5', tier: 2, needs: [['words.same-meaning', 0.4]] },
+    { key: 'multiple-meaning', name: 'Which meaning fits', description: 'Choose what a word with several meanings means as it is used in the text ("most nearly means").', tip: 'Many words have more than one meaning. Try each choice in the sentence.', from: 'T3', to: 'T7', tier: 2, needs: [['words.context-clues', 0.5]], sat: 'Words in Context' },
+    { key: 'precise-word', name: 'The most precise word', description: 'Choose the word or phrase that completes a sentence most logically and precisely.', tip: 'Read the whole text first. Which word fits exactly what it is saying?', from: 'T5', to: 'T7', tier: 3, needs: [['words.multiple-meaning', 0.4], ['words.context-clues', 0.3], ['sentences.sentence-meaning', 0.3]], sat: 'Words in Context' },
+    { key: 'word-choice', name: 'Word choice and tone', description: 'Tell how an author’s words shape meaning and tone.', tip: 'Why did the author pick this word and not another?', from: 'T5', to: 'T7', tier: 3, needs: [['words.context-clues', 0.5], ['words.non-literal', 0.3]] },
+  ],
+  sentences: [
+    { key: 'who-or-what', name: 'Who or what is it?', description: 'Tell who or what a word like he, it, they or "the animal" refers to.', tip: 'Words like he, she and it point back to someone named before. Find who.', from: 'T1', to: 'T4', tier: 0 },
+    { key: 'linking-words', name: 'Linking words', description: 'Tell what a word like because, but, so, although or however shows about two ideas.', tip: 'Because gives a reason. But shows a change. So shows what happened next.', from: 'T1', to: 'T5', tier: 1 },
+    { key: 'sentence-meaning', name: 'Long sentences', description: 'Choose the choice that says what a long or tricky sentence means.', tip: 'Find who did what. Then add the other parts back one at a time.', from: 'T2', to: 'T7', tier: 2, needs: [['sentences.who-or-what', 0.4], ['sentences.linking-words', 0.4]] },
+    { key: 'transitions', name: 'Choose the link', description: 'Choose the transition word or phrase that best links two sentences.', tip: 'Work out how the two sentences relate first: a reason, a contrast, an example or a result.', from: 'T5', to: 'T7', tier: 3, needs: [['sentences.linking-words', 0.5], ['sentences.sentence-meaning', 0.3]], sat: 'Transitions' },
   ],
   structure: [
-    { key: 'text-features', name: 'Headings, captions and bold words', description: 'Use the helpers in a fact text.', tip: 'Fact texts have helpers: headings, captions and bold words.', from: 'T2', to: 'T4' },
-    { key: 'story-parts', name: 'Story parts', description: 'Find the setting, the problem and how it ends.', tip: 'Every story has a place, a problem and an ending.', from: 'T2', to: 'T4' },
-    { key: 'paragraph-roles', name: 'What each paragraph does', description: 'Tell what one paragraph is about and how it fits.', tip: 'Each paragraph has its own job. What is this one about?', from: 'T3', to: 'T5' },
-    { key: 'text-structure', name: 'How the parts fit together', description: 'Explain how sentences and sections build the whole.', tip: 'How does this part help the whole text?', from: 'T5', to: 'T7' },
+    { key: 'text-features', name: 'Headings and bold words', description: 'Use headings, bold words, a table of contents or a glossary in a fact text.', tip: 'Fact texts have helpers: headings, bold words and a glossary.', from: 'T2', to: 'T4', tier: 0 },
+    { key: 'story-parts', name: 'Story parts', description: 'Find the setting, the problem and how it ends.', tip: 'Every story has a place, a problem and an ending.', from: 'T2', to: 'T4', tier: 1, needs: [['characters.sequence', 0.4]] },
+    { key: 'paragraph-roles', name: 'What each paragraph does', description: 'Tell what one paragraph is about and how it fits.', tip: 'Each paragraph has its own job. What is this one about?', from: 'T3', to: 'T5', tier: 2, needs: [['central.main-idea', 0.4]] },
+    { key: 'org-patterns', name: 'How a text is organized', description: 'Tell whether a text is organized by time order, comparison, cause and effect, or problem and solution.', tip: 'Look at how the parts connect: in order, alike and different, why, or a problem fixed.', from: 'T3', to: 'T6', tier: 2, needs: [['structure.paragraph-roles', 0.4], ['characters.sequence-cause', 0.3], ['sentences.linking-words', 0.3]] },
+    { key: 'text-structure', name: 'What a part does', description: 'Tell what a sentence or section does in the text as a whole ("the function of the underlined sentence").', tip: 'How does this part help the whole text?', from: 'T5', to: 'T7', tier: 3, needs: [['structure.paragraph-roles', 0.5], ['structure.org-patterns', 0.4]], sat: 'Text Structure and Purpose' },
   ],
   pov: [
-    { key: 'said-vs-true', name: 'Said or true?', description: 'Tell what someone says from what is true.', tip: '“Jill said Jack was happy” tells us what Jill said, not how Jack felt.', from: 'T0', to: 'T1' },
-    { key: 'who-is-telling', name: 'Who is telling the story', description: 'Tell whether a person in the story is telling it.', tip: 'If the story says “I,” a person in it is telling it.', from: 'T1', to: 'T3' },
-    { key: 'fact-opinion', name: 'Facts and opinions', description: 'Tell a fact from what the author thinks.', tip: 'A fact can be checked. An opinion tells what someone thinks.', from: 'T2', to: 'T4' },
-    { key: 'author-vs-others', name: 'Author and other views', description: 'Tell the author’s view from other people’s.', tip: 'Whose view is this: the author’s, or someone the author describes?', from: 'T4', to: 'T6' },
-    { key: 'stated-vs-meant', name: 'Said versus meant', description: 'Spot irony, sarcasm and what is meant but not said.', tip: 'Sometimes a writer means more than, or the opposite of, what the words say.', from: 'T5', to: 'T7' },
+    { key: 'said-vs-true', name: 'Said or true?', description: 'Tell what someone says from what is true.', tip: '“Jill said Jack was happy” tells us what Jill said, not how Jack felt.', from: 'T0', to: 'T1', tier: 0 },
+    { key: 'who-is-telling', name: 'Who is telling the story', description: 'Tell whether a person in the story is telling it.', tip: 'If the story says “I,” a person in it is telling it.', from: 'T1', to: 'T3', tier: 1, needs: [['pov.said-vs-true', 0.5]] },
+    { key: 'fact-opinion', name: 'Facts and opinions', description: 'Tell a fact from what the author thinks.', tip: 'A fact can be checked. An opinion tells what someone thinks.', from: 'T2', to: 'T4', tier: 2, needs: [['details.key-details', 0.3], ['pov.said-vs-true', 0.3]] },
+    { key: 'author-purpose', name: 'Why the author wrote it', description: 'Tell the main purpose of a text: what the author wants to tell, explain, show or persuade us of.', tip: 'Ask: why did the author write this? To tell a story, teach facts, or change your mind?', from: 'T2', to: 'T7', tier: 2, needs: [['central.main-idea', 0.4]], sat: 'Text Structure and Purpose' },
+    { key: 'author-vs-others', name: 'Author and other views', description: 'Tell the author’s view from other people’s, or a firsthand account from a secondhand one.', tip: 'Whose view is this: the author’s, or someone the author describes?', from: 'T4', to: 'T6', tier: 3, needs: [['pov.fact-opinion', 0.5], ['pov.who-is-telling', 0.3]] },
+    { key: 'stated-vs-meant', name: 'Said versus meant', description: 'Spot irony, sarcasm and what is meant but not said.', tip: 'Sometimes a writer means more than, or the opposite of, what the words say.', from: 'T5', to: 'T7', tier: 4, needs: [['pov.author-vs-others', 0.4], ['words.non-literal', 0.4], ['infer.figure-out', 0.3]] },
   ],
   visuals: [
-    { key: 'pictures', name: 'Pictures and captions', description: 'Use a picture and caption to understand a text.', tip: 'Pictures and captions add facts the words may not say.', from: 'T2', to: 'T4' },
-    { key: 'charts-maps', name: 'Charts and maps', description: 'Read a chart, table or map that goes with a text.', tip: 'Read the title and labels first.', from: 'T4', to: 'T6' },
-    { key: 'quantitative', name: 'Data and text together', description: 'Combine numbers in a table or graph with a passage.', tip: 'Check what the numbers measure before you decide.', from: 'T6', to: 'T7' },
+    { key: 'pictures', name: 'Pictures and captions', description: 'Use a picture and its caption to understand a text.', tip: 'Pictures and captions add facts the words may not say.', from: 'T2', to: 'T4', tier: 0, needs: [['structure.text-features', 0.4]] },
+    { key: 'charts-maps', name: 'Charts and maps', description: 'Read a table, bar graph, chart or map that goes with a text.', tip: 'Read the title and labels first.', from: 'T3', to: 'T6', tier: 1, needs: [['visuals.pictures', 0.5]] },
+    { key: 'quantitative', name: 'Data and text together', description: 'Choose the choice that uses data from a table or graph to complete or support a claim in a text.', tip: 'Check what the numbers measure before you decide.', from: 'T5', to: 'T7', tier: 2, needs: [['visuals.charts-maps', 0.5], ['argument.claims-evidence', 0.3]], sat: 'Command of Evidence: Quantitative' },
   ],
   argument: [
-    { key: 'reasons', name: 'Reasons that support a point', description: 'Find the reasons an author gives.', tip: 'Look for why the author thinks so.', from: 'T3', to: 'T5' },
-    { key: 'claims-evidence', name: 'Claims and evidence', description: 'Match a claim to the evidence for it.', tip: 'A claim needs evidence. Find what backs it up.', from: 'T5', to: 'T7' },
-    { key: 'evaluate', name: 'Judge an argument', description: 'Decide whether the reasoning and evidence are strong.', tip: 'Is the evidence enough? Does the reasoning hold?', from: 'T6', to: 'T7' },
+    { key: 'reasons', name: 'Reasons that support a point', description: 'Find a reason the author gives for a point.', tip: 'Look for why the author thinks so.', from: 'T2', to: 'T5', tier: 0, needs: [['details.key-details', 0.4], ['details.across-paragraphs', 0.3]] },
+    { key: 'claims-evidence', name: 'Claims and evidence', description: 'Find an author’s claim, and tell which statements are evidence for it.', tip: 'A claim needs evidence. Find what backs it up.', from: 'T5', to: 'T7', tier: 1, needs: [['argument.reasons', 0.5], ['pov.fact-opinion', 0.3]] },
+    { key: 'evaluate', name: 'Support or weaken', description: 'Choose the finding that would most directly support or weaken a claim or hypothesis.', tip: 'Ask: if this were true, would the claim be more likely, or less?', from: 'T6', to: 'T7', tier: 2, needs: [['argument.claims-evidence', 0.5], ['infer.strongest-inference', 0.4]], sat: 'Command of Evidence: Textual' },
   ],
   compare: [
-    { key: 'two-texts', name: 'Compare two texts', description: 'Tell how two texts are alike and different.', tip: 'Look for how the two texts are alike and how they differ.', from: 'T2', to: 'T4' },
-    { key: 'same-theme', name: 'Same idea, different texts', description: 'Compare how two texts treat the same theme or topic.', tip: 'Both texts share an idea. How does each one show it?', from: 'T4', to: 'T5' },
-    { key: 'across-genres', name: 'Across kinds of texts', description: 'Compare a story, a speech and an article on one topic.', tip: 'Different kinds of texts can make the same point in different ways.', from: 'T5', to: 'T7' },
+    { key: 'two-texts', name: 'Compare two texts', description: 'Tell how two texts on one topic are alike and different.', tip: 'Look for how the two texts are alike and how they differ.', from: 'T2', to: 'T4', tier: 0, needs: [['central.main-idea', 0.5]] },
+    { key: 'same-theme', name: 'Same idea, different texts', description: 'Compare how two texts treat the same theme or topic.', tip: 'Both texts share an idea. How does each one show it?', from: 'T4', to: 'T5', tier: 1, needs: [['compare.two-texts', 0.5], ['central.theme', 0.5]] },
+    { key: 'across-genres', name: 'Two kinds of text', description: 'Compare how two different kinds of text, such as a story and an article, treat one topic.', tip: 'Different kinds of texts can make the same point in different ways.', from: 'T5', to: 'T7', tier: 2, needs: [['compare.same-theme', 0.5], ['pov.author-purpose', 0.3]] },
+    { key: 'cross-text', name: 'One author answers another', description: 'Choose how the author of one text would most likely respond to a claim in another.', tip: 'Find each author’s main claim first. Then ask: would the second agree, disagree, or add a condition?', from: 'T6', to: 'T7', tier: 3, needs: [['compare.across-genres', 0.4], ['argument.claims-evidence', 0.4], ['pov.author-vs-others', 0.4]], sat: 'Cross-Text Connections' },
+    { key: 'synthesis', name: 'Use notes for a goal', description: 'From a list of notes, choose the sentence that uses them to do what a writer wants, such as stress a difference or introduce a study.', tip: 'Read the goal first. Then pick the sentence that does exactly that, with facts from the notes.', from: 'T6', to: 'T7', tier: 3, needs: [['pov.author-purpose', 0.4], ['central.main-idea', 0.3]], sat: 'Rhetorical Synthesis' },
   ],
 };
 
@@ -117,49 +164,50 @@ export interface Prereq {
   id: string;
   /** How much practising this node also practises the prerequisite (0 = none). */
   weight: number;
-  kind: 'band' | 'step' | 'key';
+  kind: 'band' | 'step' | 'key' | 'level';
+  /**
+   * Whether the node stays locked until this prerequisite is satisfied: the band edge
+   * needs of weight GATE_WEIGHT or more, and the level edge while LEVEL_GATES is on.
+   * Weaker links only feed the prior, the item tags and remediation.
+   */
+  gate: boolean;
 }
 
 export interface SkillNode {
   id: string;
   strand: Strand;
   step: string;
+  /** Difficulty tier within the band (0 easiest); src/engine/items.ts adds 0.25 per tier to the band's difficulty. */
   stepIndex: number;
   band: Band;
   name: string;
   description: string;
   tip: string;
   prereqs: Prereq[];
+  /** The SAT question type this node is (T7 only). */
+  sat?: SatType;
   /** False when no items exist yet: shown on the map as "coming later", never scheduled. */
   available: boolean;
 }
 
 export const nodeId = (strand: Strand, step: string, band: Band) => `${strand}.${step}@${band}`;
 
-// A few cross-strand key prerequisites (partial weights): the skill named on the
-// right leans on the one in the value.
-const KEY_PREREQS: [from: [Strand, string], to: [Strand, string], weight: number][] = [
-  [['central', 'main-idea'], ['details', 'key-details'], 0.4],
-  [['central', 'central-message'], ['details', 'key-details'], 0.4],
-  [['central', 'summary'], ['details', 'across-paragraphs'], 0.4],
-  [['compare', 'two-texts'], ['central', 'main-idea'], 0.5],
-  [['compare', 'same-theme'], ['central', 'theme'], 0.5],
-  [['argument', 'claims-evidence'], ['infer', 'strongest-inference'], 0.4],
-  [['argument', 'reasons'], ['details', 'across-paragraphs'], 0.3],
-  [['infer', 'feelings-from-actions'], ['details', 'find-stated'], 0.4],
-  [['infer', 'said-or-figured'], ['pov', 'said-vs-true'], 0.3],
-  [['infer', 'figure-out'], ['details', 'key-details'], 0.4],
-  [['characters', 'traits-motives'], ['infer', 'figure-out'], 0.4],
-  [['characters', 'sequence-cause'], ['details', 'key-details'], 0.4],
-  [['structure', 'paragraph-roles'], ['central', 'main-idea'], 0.4],
-  [['pov', 'fact-opinion'], ['details', 'key-details'], 0.3],
-  [['words', 'context-clues'], ['details', 'find-stated'], 0.3],
-  [['visuals', 'pictures'], ['structure', 'text-features'], 0.4],
-  [['details', 'cite-evidence'], ['infer', 'figure-out'], 0.3],
-];
+const LEVEL_WEIGHT = 0.3;
+export const GATE_WEIGHT = 0.4;
+/**
+ * Whether literal understanding at a band gates every skill there. On, a strong reader
+ * climbs as fast as in v1 (it keeps the frontier narrow), but one early miss on the
+ * band's level node can strand it below the scheduler's 0.55 floor and lock the band;
+ * off, nothing locks but the frontier is wider and a strong reader climbs about half
+ * as fast. See docs/skill-graph-v2.md.
+ */
+export const LEVEL_GATES = false;
 
-function stepAt(strand: Strand, key: string) {
-  return STEPS[strand].find((s) => s.key === key)!;
+function step(ref: StepRef) {
+  const [strand, key] = ref.split('.') as [Strand, string];
+  const s = STEPS[strand]?.find((x) => x.key === key);
+  if (!s) throw new Error(`graph: unknown step ${ref}`);
+  return { strand, s };
 }
 
 function inRange(s: StepDef, b: Band) {
@@ -172,32 +220,49 @@ function nearestBandAtOrBelow(s: StepDef, b: Band): Band | undefined {
   return undefined;
 }
 
+/** The literal-comprehension node at a band: what every other skill at that band leans on. */
+export const levelNode = (band: Band) => (bandIndex(band) <= 1 ? nodeId('details', 'find-stated', band) : nodeId('details', 'key-details', band));
+
 function buildNodes(available: Set<string>): SkillNode[] {
   const out: SkillNode[] = [];
   for (const strand of STRANDS) {
-    STEPS[strand].forEach((s, stepIndex) => {
+    for (const s of STEPS[strand]) {
       for (const band of BANDS) {
         if (!inRange(s, band)) continue;
         const id = nodeId(strand, s.key, band);
-        const prereqs: Prereq[] = [];
         const bi = bandIndex(band);
-        if (bi > bandIndex(s.from)) prereqs.push({ id: nodeId(strand, s.key, BANDS[bi - 1]), weight: 1, kind: 'band' });
-        if (stepIndex > 0 && bi === bandIndex(s.from)) {
-          // The step before, at this band or the nearest one below.
-          const prev = STEPS[strand][stepIndex - 1];
-          const pb = nearestBandAtOrBelow(prev, band);
-          if (pb) prereqs.push({ id: nodeId(strand, prev.key, pb), weight: 0.5, kind: 'step' });
+        const prereqs: Prereq[] = [];
+        const add = (p: Prereq) => {
+          const prev = prereqs.find((q) => q.id === p.id);
+          if (!prev) prereqs.push(p);
+          else if (p.weight > prev.weight) Object.assign(prev, p);
+        };
+        if (bi > bandIndex(s.from)) add({ id: nodeId(strand, s.key, BANDS[bi - 1]), weight: 1, kind: 'band', gate: true });
+        for (const [ref, weight] of s.needs ?? []) {
+          // At this band where the needed skill exists here; where this node starts, at the nearest band below.
+          const need = step(ref);
+          const at = inRange(need.s, band) ? band : bi === bandIndex(s.from) ? nearestBandAtOrBelow(need.s, band) : undefined;
+          if (at) add({ id: nodeId(need.strand, need.s.key, at), weight, kind: need.strand === strand ? 'step' : 'key', gate: weight >= GATE_WEIGHT });
         }
-        for (const [[fs, fk], [ts, tk], w] of KEY_PREREQS) {
-          if (fs !== strand || fk !== s.key) continue;
-          // Only where this node starts its step: higher bands inherit it through the band chain.
-          if (bi !== bandIndex(s.from) && !(bi > bandIndex(s.from) && inRange(stepAt(ts, tk), band) && !inRange(stepAt(ts, tk), BANDS[bi - 1]))) continue;
-          const tb = nearestBandAtOrBelow(stepAt(ts, tk), band);
-          if (tb) prereqs.push({ id: nodeId(ts, tk, tb), weight: w, kind: 'key' });
+        const level = levelNode(band);
+        if (strand !== 'details' || (s.key !== 'find-stated' && s.key !== 'key-details')) {
+          if (!prereqs.some((p) => p.id === level)) add({ id: level, weight: LEVEL_WEIGHT, kind: 'level', gate: LEVEL_GATES });
         }
-        out.push({ id, strand, step: s.key, stepIndex, band, name: s.name, description: s.description, tip: s.tip, prereqs, available: available.has(id) });
+        out.push({
+          id,
+          strand,
+          step: s.key,
+          stepIndex: s.tier,
+          band,
+          name: s.name,
+          description: s.description,
+          tip: s.tip,
+          prereqs,
+          sat: band === 'T7' ? s.sat : undefined,
+          available: available.has(id),
+        });
       }
-    });
+    }
   }
   return out;
 }
@@ -224,6 +289,19 @@ export function markAvailable(ids: Iterable<string>) {
   }
 }
 export const NODE: Record<string, SkillNode> = Object.fromEntries(NODES.map((n) => [n.id, n]));
+
+/** The prerequisites that keep a node locked until they are satisfied. */
+export const gates = (n: SkillNode) => n.prereqs.filter((p) => p.gate);
+
+/** The nearest skills with questions that a node is gated on: one step back (an easier text, a simpler skill). */
+export function stepsBack(id: string, depth = 0): string[] {
+  const out: string[] = [];
+  for (const p of NODE[id] ? gates(NODE[id]) : []) {
+    if (NODE[p.id].available) out.push(p.id);
+    else if (depth < 2) out.push(...stepsBack(p.id, depth + 1));
+  }
+  return [...new Set(out)];
+}
 
 /** Nodes that list this one as a prerequisite. */
 export const DEPENDENTS: Record<string, string[]> = Object.fromEntries(NODES.map((n) => [n.id, [] as string[]]));

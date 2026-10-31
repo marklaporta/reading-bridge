@@ -7,8 +7,11 @@
 // developed, then the flagged node comes back a few questions later. If no
 // component stands out, the flagged node itself gets easier items and its tip
 // again. A weak node that trips the trigger in turn is diagnosed one level further
-// down, up to depth 3, never revisiting a node within one episode.
-import { NODE } from '../graph/graph';
+// down, up to depth 3, never revisiting a node within one episode. When a node's own
+// questions are all too hard, the scheduler backs up one step (stepsBack in graph.ts);
+// 3 right in a row there count as that node shored up (or, for easier items, as the
+// streak), so the episode moves on and the node is tried again rather than looping.
+import { NODE, stepsBack } from '../graph/graph';
 import type { Bank } from './items';
 import { standardP, type Estimates } from './model';
 import { DEVELOPED_P, type ProgressMap } from './srs';
@@ -47,6 +50,8 @@ export interface Episode {
   returnedAt?: number;
   /** For an easier-items episode: right answers in a row since it started. */
   streak: number;
+  /** Right answers in a row one step back from a node being shored up, by that node. */
+  backStreak?: Record<string, number>;
 }
 
 export interface Suspect {
@@ -71,6 +76,7 @@ const LOG_SIZE = 10;
 const WEAK_SHARE = 0.4;
 const MAX_DEPTH = 3;
 const RETURN_AFTER = 3;
+const BACK_STREAK = 3;
 
 /** Record an answer in the miss log of every strongly tagged node. Rapid guesses are ignored by the caller. */
 export function logAnswer(log: MissLog, entry: Omit<LogEntry, 'asTarget'>, tags: { node: string; weight: number; role: string }[]): MissLog {
@@ -121,7 +127,7 @@ export function afterAnswer(
   now: number,
   newId: () => string,
 ): RemediationState {
-  let episodes = state.episodes.map((e) => ({ ...e, done: [...e.done] }));
+  let episodes: Episode[] = state.episodes.map((e) => ({ ...e, done: [...e.done], backStreak: { ...e.backStreak } }));
   let { fixed, suspects } = state;
   const isDeveloped = (id: string) => {
     const p = progress[id];
@@ -131,14 +137,18 @@ export function afterAnswer(
   // Advance open episodes.
   for (const e of episodes) {
     if (e.stage === 'shoring') {
-      for (const w of e.weak) if (!e.done.includes(w) && isDeveloped(w)) e.done.push(w);
+      for (const w of e.weak) {
+        if (e.done.includes(w) || !stepsBack(w).includes(answered.target)) continue;
+        e.backStreak = { ...e.backStreak, [w]: answered.correct ? (e.backStreak?.[w] ?? 0) + 1 : 0 };
+      }
+      for (const w of e.weak) if (!e.done.includes(w) && (isDeveloped(w) || (e.backStreak?.[w] ?? 0) >= BACK_STREAK)) e.done.push(w);
       if (e.done.length === e.weak.length) {
         e.stage = 'returning';
         e.returnAfter = RETURN_AFTER;
       }
     } else if (e.stage === 'returning' && answered.target !== e.node) {
       e.returnAfter = Math.max(0, e.returnAfter - 1);
-    } else if (e.stage === 'easier' && answered.target === e.node) {
+    } else if (e.stage === 'easier' && (answered.target === e.node || stepsBack(e.node).includes(answered.target))) {
       e.streak = answered.correct ? e.streak + 1 : 0;
     }
   }
