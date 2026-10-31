@@ -54,3 +54,28 @@ describe('data-table items', () => {
     expect(renderToStaticMarkup(<Passage q={i.question} highlight={[rowEv]} />)).toContain('<tr class="evidence">');
   });
 });
+
+describe('given tags and skill availability', () => {
+  it('filters components against the graph at load, leaving stored tags alone, so they come back once the skill opens', async () => {
+    const { buildBank } = await import('../src/engine/items');
+    const { markAvailable } = await import('../src/graph/graph');
+    const stored = JSON.stringify(data);
+    const item = dataItems[0];
+    const later = 'argument.evaluate@T7';
+    expect(NODE[later].available).toBe(false);
+    const raw = {
+      passage: b.passages.get(item.passageId)!,
+      target: item.target,
+      question: item.question,
+      skills: [{ node: item.target, weight: 1 }, { node: later, weight: 0.4 }],
+    };
+    expect(buildBank([raw]).items[0].skills.map((t) => t.node)).toEqual([item.target]);
+    markAvailable([later]);
+    try {
+      expect(buildBank([raw]).items[0].skills.map((t) => t.node)).toEqual([item.target, later]);
+    } finally {
+      NODE[later].available = false;
+    }
+    expect(JSON.stringify(data)).toBe(stored);
+  });
+});
