@@ -24,7 +24,7 @@ There are no lessons any more, so ids like `L05b` are no longer sent.
 
 ## XP
 
-XP is earned per question from the expected time for an average reader at the question's grade (src/engine/expected-time.ts): expected seconds / 60, for a right first answer only. The session pays 0 under 80% right the first time, or with 3 or more rapid guesses (an answer under a quarter of the expected time). No misses adds 10% (at least 1). `xpEarned` is the rounded session total; `expectedXp` lets TimeBack compare it with the average pace.
+XP is earned per question from the expected time for an average reader at the question's grade (src/engine/expected-time.ts): expected seconds / 60, for a right first answer only. The session pays 0 under 80% right the first time, or with 3 or more rapid guesses (an answer faster than the words on screen can be read at 400 words a minute, plus a second, at least 1.5 seconds). It pays at most 4 XP per focused minute. No misses adds 10% (at least 1). `xpEarned` is the rounded session total; `expectedXp` lets TimeBack compare it with the average pace.
 
 ## Never lost, never twice
 

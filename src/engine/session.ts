@@ -4,7 +4,7 @@
 // closes. Pure functions over AppState; the UI saves after each one.
 import { BAND_INFO, BANDS, bandIndex, friendlyName, NODE, type Band } from '../graph/graph';
 import { PRACTICE_ACTIVITY_ID, type ActivityRef, type CompletionMetrics, type TimebackAdapter } from '../timeback/adapter';
-import { expectedSeconds, isRapid } from './expected-time';
+import { expectedSeconds, isRapid, rapidFloorSeconds } from './expected-time';
 import { bank, type Bank, type Item } from './items';
 import { emptyLearner, recordAnswer, type LearnerState } from './learner';
 import { nextBlock, type Mode, type Planned, type SessionContext } from './scheduler';
@@ -132,6 +132,11 @@ export function currentPlanned(s: SessionRecord | undefined): Planned | undefine
   return s?.block?.items[s.block.index];
 }
 
+/** The fastest a real reading of the current question could be (rapid-guess floor). */
+export function currentFloor(s: SessionRecord, b = bank()) {
+  return rapidFloorSeconds(currentItem(s, b)!, (s.block?.index ?? 0) > 0);
+}
+
 /** Expected seconds for the current question (passage reading time counted once per passage). */
 export function currentExpected(s: SessionRecord, b = bank()) {
   const item = currentItem(s, b)!;
@@ -167,7 +172,7 @@ export function pick(app: AppState, choice: number, msSinceShown: number, now: n
   let xp = 0;
   if (first) {
     const expected = currentExpected(s, b);
-    const rapid = isRapid(msSinceShown, expected);
+    const rapid = isRapid(msSinceShown, currentFloor(s, b));
     const slow = msSinceShown > expected * 4000;
     const r = recordAnswer(app.learner, item, { correct: right, rapid, slow, now }, b);
     const ev = r.effect.events;
@@ -262,7 +267,7 @@ export function activityRef(s: SessionRecord): ActivityRef {
 }
 
 export function summarize(app: AppState, s: SessionRecord, now: number, reason: 'time' | 'early' | 'auto', b = bank()): Summary {
-  const xp = sessionXp(s.answers);
+  const xp = sessionXp(s.answers, s.focusedSeconds);
   const after = statuses(app.learner.progress, app.learner.estimates, b, now);
   const changed = Object.keys(after).filter((id) => after[id] !== s.before.statuses[id]);
   const bandAfter = highestBandWorked(app.learner.progress);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bank } from '../src/engine/items';
-import { expectedSeconds, isRapid, wpmAt } from '../src/engine/expected-time';
+import { expectedSeconds, isRapid, rapidFloorSeconds, wpmAt } from '../src/engine/expected-time';
 import { advance, currentExpected, currentItem, dismissTip, emptyApp, finishSession, onOpen, pick, RESUME_WINDOW_MS, startSession, tick, type AppState } from '../src/engine/session';
 import { loadState, migrate, saveState, STATE_KEY } from '../src/engine/store';
 import { sessionXp, type SessionAnswer } from '../src/engine/xp';
@@ -56,7 +56,7 @@ describe('expected time and XP', () => {
     expect(first - later).toBeGreaterThan(20);
   });
 
-  const at = (correct: boolean, secs: number, expected: number): SessionAnswer => ({ correct, rapid: isRapid(secs * 1000, expected), ms: secs * 1000, expectedSeconds: expected });
+  const at = (correct: boolean, secs: number, expected: number, floor = 2): SessionAnswer => ({ correct, rapid: isRapid(secs * 1000, floor), ms: secs * 1000, expectedSeconds: expected });
 
   it('an average-pace reader at 85% earns about 13 XP in 15 minutes', () => {
     const answers: SessionAnswer[] = [];
@@ -81,12 +81,39 @@ describe('expected time and XP', () => {
     expect(xp.speed).toBeCloseTo(3, 5);
   });
 
-  it('answers under 25% of the expected time earn nothing and trip the rapid-guess limit', () => {
-    const answers = Array.from({ length: 10 }, () => at(true, 5, 30));
+  it('a fluent reader answering one-sentence items in 5 to 9 seconds is not flagged and earns XP', () => {
+    const item = b.byTarget.get('details.find-stated@T0')![0];
+    const floor = rapidFloorSeconds(item, false);
+    expect(floor).toBeLessThan(5);
+    const answers = [5, 6, 7, 8, 9, 5, 6, 7, 8, 9].map((secs) => at(true, secs, expectedSeconds(item, false), floor));
+    expect(answers.some((a) => a.rapid)).toBe(false);
+    expect(sessionXp(answers, 75).xp).toBeGreaterThan(0);
+  });
+
+  it('the floor is the words to read at 400 wpm plus a second, at least 1.5 s', () => {
+    const t0 = b.byTarget.get('details.find-stated@T0')![0];
+    expect(rapidFloorSeconds(t0, true)).toBeGreaterThanOrEqual(1.5);
+    const long = b.items.find((i) => i.band === 'T3')!;
+    const words = (t: string) => t.replace(/\*\*/g, '').split(/\s+/).filter(Boolean).length;
+    const n = words(long.question.sentences.map((s) => s.text).join(' ')) + words(long.question.prompt) + long.question.choices.reduce((a, c) => a + words(c.text), 0);
+    expect(rapidFloorSeconds(long, false)).toBeCloseTo((n / 400) * 60 + 1, 5);
+    expect(rapidFloorSeconds(long, true)).toBeLessThan(rapidFloorSeconds(long, false));
+  });
+
+  it('answers below the floor are flagged, earn nothing and trip the rapid-guess limit', () => {
+    const answers = Array.from({ length: 10 }, () => at(true, 1, 30, 2));
     expect(answers.every((a) => a.rapid)).toBe(true);
     const xp = sessionXp(answers);
     expect(xp.xp).toBe(0);
     expect(xp.reason).toMatch(/too fast/);
+  });
+
+  it('a session pays at most 4 XP per focused minute', () => {
+    const answers = Array.from({ length: 30 }, () => at(true, 10, 60));
+    expect(sessionXp(answers).xp).toBe(33);
+    const capped = sessionXp(answers, 5 * 60);
+    expect(capped.xp).toBe(20);
+    expect(capped.capped).toBe(true);
   });
 
   it('a session under 80% earns nothing; no misses earns a 10% bonus', () => {

@@ -66,6 +66,19 @@ export function expectedSeconds(item: Item, passageAlreadyRead: boolean, passage
   return (passageAlreadyRead ? reading * DECISION.recheck : reading) + (questionWords / wpm) * 60 + decision;
 }
 
-/** An answer faster than this share of the expected time is a rapid guess. */
-export const RAPID_SHARE = 0.25;
-export const isRapid = (answerMs: number, expected: number) => answerMs < expected * 1000 * RAPID_SHARE;
+// Rapid guesses are judged against a physical reading floor, not the XP time: the
+// words she had to read for this answer (the passage too on its first question)
+// at 400 words a minute, faster than any child reads with comprehension, plus a
+// second to click, and never under 1.5 seconds.
+export const FLOOR_WPM = 400;
+export const FLOOR_EXTRA_S = 1;
+export const FLOOR_MIN_S = 1.5;
+
+export function rapidFloorSeconds(item: Item, passageAlreadyRead: boolean) {
+  const q = item.question;
+  const passageWords = passageAlreadyRead ? 0 : words(q.sentences.map((s) => s.text).join(' '));
+  const questionWords = words(q.prompt) + q.choices.reduce((a, c) => a + words(c.text), 0);
+  return Math.max(FLOOR_MIN_S, ((passageWords + questionWords) / FLOOR_WPM) * 60 + FLOOR_EXTRA_S);
+}
+
+export const isRapid = (answerMs: number, floorSeconds: number) => answerMs < floorSeconds * 1000;

@@ -64,6 +64,7 @@ export function computeXp(input: XpInput): XpResult {
 // question's grade (expected-time.ts): expected seconds / 60, for a right first
 // answer only. Nothing for a rapid guess. The whole session pays nothing under 80%
 // or with too many rapid guesses; a session with no misses earns a 10% bonus.
+// The session pays at most 4 XP per focused minute.
 
 export interface SessionAnswer {
   correct: boolean;
@@ -87,11 +88,16 @@ export interface SessionXp {
   expectedXp: number;
   /** Plain reason when the session pays nothing. */
   reason?: string;
+  /** True when the 4-XP-a-minute cap cut the total. */
+  capped: boolean;
 }
+
+export const MAX_XP_PER_MINUTE = 4;
 
 export const questionXp = (a: SessionAnswer) => (a.correct && !a.rapid ? a.expectedSeconds / 60 : 0);
 
-export function sessionXp(answers: SessionAnswer[]): SessionXp {
+/** `focusedSeconds`, when given, caps the session at 4 XP per focused minute. */
+export function sessionXp(answers: SessionAnswer[], focusedSeconds?: number): SessionXp {
   const answered = answers.length;
   const right = answers.filter((a) => a.correct).length;
   const accuracy = answered ? right / answered : 0;
@@ -101,10 +107,12 @@ export function sessionXp(answers: SessionAnswer[]): SessionXp {
   const actual = rightOnes.reduce((s, a) => s + a.ms / 1000, 0);
   const speed = actual > 0 ? rightOnes.reduce((s, a) => s + a.expectedSeconds, 0) / actual : 0;
   const expectedXp = answers.reduce((s, a) => s + a.expectedSeconds / 60, 0);
-  const base = { fromQuestions, right, answered, accuracy, rapidGuesses, speed, expectedXp };
+  const base = { fromQuestions, right, answered, accuracy, rapidGuesses, speed, expectedXp, capped: false };
   if (answered === 0) return { ...base, xp: 0, bonus: 0, reason: 'No questions answered yet' };
   if (rapidGuesses >= RAPID_GUESS_LIMIT) return { ...base, xp: 0, bonus: 0, reason: 'No XP today: some answers were too fast to have been read' };
   if (accuracy < PASS_MARK) return { ...base, xp: 0, bonus: 0, reason: 'No XP today: fewer than 8 in 10 were right the first time' };
   const bonus = right === answered ? Math.max(1, fromQuestions * 0.1) : 0;
-  return { ...base, xp: Math.round(fromQuestions + bonus), bonus };
+  const cap = focusedSeconds === undefined ? Infinity : (MAX_XP_PER_MINUTE * focusedSeconds) / 60;
+  const total = Math.min(fromQuestions + bonus, cap);
+  return { ...base, xp: Math.round(total), bonus, capped: fromQuestions + bonus > cap };
 }

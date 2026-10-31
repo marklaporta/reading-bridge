@@ -47,7 +47,8 @@ npm run typecheck
 
 XP is paid per question from the time an average student at the question's grade would take: reading the passage (counted once per passage; later questions on it get 15% for looking back), reading the question and choices, and deciding (2.5 seconds a choice, more for inferred answers, two texts and high-school analysis). Reading rates are 50th-percentile silent reading rates by grade (sources in the code). XP for a question is its expected minutes, for a right first answer only, so a focused, accurate reader earns more than one XP a minute.
 
-- An answer faster than a quarter of the expected time is a rapid guess: no XP, and 3 of them zero the session.
+- A rapid guess is an answer faster than anyone could read what it needed: the words on screen (the passage too, on its first question) at 400 words a minute, plus a second, and never under 1.5 seconds. It earns no XP, and 3 of them zero the session.
+- A session pays at most 4 XP per focused minute.
 - The whole session pays nothing under 80% right the first time.
 - A session with no misses gets a 10% bonus (at least 1).
 - An average-pace reader at 85% earns about 13 XP in 15 minutes; one working three times as fast, about 40.

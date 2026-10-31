@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FocusTimer } from '../engine/focus';
 import { bank } from '../engine/items';
-import { advance, activityRef, currentExpected, currentItem, dismissTip, pick, RESUME_WINDOW_MS, tick, type AppState } from '../engine/session';
+import { advance, activityRef, currentExpected, currentFloor, currentItem, dismissTip, pick, RESUME_WINDOW_MS, tick, type AppState } from '../engine/session';
 import { friendlyName, NODE } from '../graph/graph';
 import { timeback } from '../timeback/mock';
 import { hintFor, Passage, Ring } from './Passage';
@@ -101,7 +101,7 @@ export function SessionView({ app, onChange, onEnd }: Props) {
     const ms = now - shownAt.current;
     const withTime = tick(latest.current, timer.current?.focusedSeconds ?? focused, now);
     const firstPick = !missed && !s.answers.some((a) => a.itemId === item.id);
-    if (firstPick && ms < currentExpected(s, b) * 250) setRushed(true);
+    if (firstPick && ms < currentFloor(s, b) * 1000) setRushed(true);
     const r = pick(withTime, i, ms, now, b);
     if (r.xp > 0) setGain({ xp: r.xp, key: now });
     onChange(r.app);

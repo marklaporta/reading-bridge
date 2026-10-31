@@ -65,6 +65,7 @@ export function Summary({ summary: s, onDone, onMap }: Props) {
                 </li>
               )}
               {x.bonus > 0 && <li>Bonus for no misses: +{x.bonus.toFixed(1)}</li>}
+              {x.capped && <li>Capped at 4 XP a minute of reading</li>}
             </ul>
           )}
         </section>
