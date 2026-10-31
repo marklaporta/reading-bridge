@@ -27,8 +27,10 @@ export interface CompletionMetrics {
   xpEarned: number;
   totalQuestions: number;
   correctQuestions: number;
-  /** Newly mastered in this run (0 or 1), never a running total. */
+  /** Newly mastered in this run, never a running total (sessions: skills newly confirmed). */
   masteredUnits: number;
+  /** Expected XP of the work served (sum of expected minutes), for comparison with xpEarned. */
+  expectedXp?: number;
 }
 
 export interface ActivityRef {
@@ -64,4 +66,14 @@ export type TimebackEvent =
 export interface TimebackAdapter {
   timeSpent(activity: ActivityRef, window: TimeWindow): void;
   completed(activity: ActivityRef, metrics: CompletionMetrics): void;
+  /**
+   * The page is going away (pagehide). A real adapter sends whatever is queued with
+   * navigator.sendBeacon, which survives the page closing; the completion itself is
+   * sent when the app next opens (or by the server once the session times out),
+   * deduplicated by runId.
+   */
+  flushOnExit?(activity: ActivityRef): void;
 }
+
+/** Stable activity id for every adaptive session. */
+export const PRACTICE_ACTIVITY_ID = 'reading-practice';

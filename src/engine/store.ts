@@ -1,0 +1,150 @@
+// Saving the whole app state: one versioned key, written atomically (write a temp
+// copy, then the real key, then drop the temp), so a crash mid-write leaves either
+// the old state or the new one, never half of each. Loading falls back to the temp
+// copy, then to migrating the old lesson progress, then to a fresh start.
+import { emptyProgress, type Progress } from './progress';
+import { bank, type Bank } from './items';
+import { emptyApp, type AppState } from './session';
+import type { NodeProgress } from './srs';
+import { DAY } from './srs';
+
+export const STATE_KEY = 'reading-bridge:state:v3';
+const TMP_KEY = `${STATE_KEY}:tmp`;
+const OLD_KEY = 'reading-bridge:progress:v2';
+
+type KV = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+const defaultStorage = (): KV | undefined => {
+  try {
+    return typeof localStorage === 'undefined' ? undefined : localStorage;
+  } catch {
+    return undefined;
+  }
+};
+
+export function saveState(app: AppState, storage = defaultStorage()) {
+  if (!storage) return;
+  try {
+    const json = JSON.stringify(app);
+    storage.setItem(TMP_KEY, json);
+    storage.setItem(STATE_KEY, json);
+    storage.removeItem(TMP_KEY);
+  } catch {
+    // Storage full or blocked: the state lasts for this tab only.
+  }
+}
+
+function valid(x: unknown): x is AppState {
+  const a = x as AppState;
+  return (
+    !!a &&
+    a.version === 3 &&
+    typeof a.totalXp === 'number' &&
+    !!a.learner &&
+    typeof a.learner.estimates === 'object' &&
+    typeof a.learner.progress === 'object' &&
+    typeof a.learner.history === 'object' &&
+    !!a.learner.remediation &&
+    Array.isArray(a.learner.remediation.episodes) &&
+    Array.isArray(a.reported) &&
+    (a.session === undefined || (typeof a.session.runId === 'string' && Array.isArray(a.session.answers)))
+  );
+}
+
+function parse(raw: string | null): AppState | undefined {
+  if (!raw) return undefined;
+  try {
+    const x = JSON.parse(raw);
+    return valid(x) ? x : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export function loadState(storage = defaultStorage(), now = Date.now(), b?: Bank): AppState {
+  if (!storage) return emptyApp();
+  let saved: AppState | undefined;
+  try {
+    saved = parse(storage.getItem(STATE_KEY)) ?? parse(storage.getItem(TMP_KEY));
+  } catch {
+    saved = undefined;
+  }
+  if (saved) return saved;
+  let old: Progress | undefined;
+  try {
+    const raw = storage.getItem(OLD_KEY);
+    old = raw ? { ...emptyProgress(), ...JSON.parse(raw) } : undefined;
+  } catch {
+    old = undefined;
+  }
+  return old ? migrate(old, now, b ?? bank()) : emptyApp();
+}
+
+/** Which nodes each old lesson worked on. */
+export const LESSON_NODES: Record<string, string[]> = {
+  L01a: ['details.find-stated@T0'],
+  L02a: ['words.same-meaning@T0'],
+  L03a: ['characters.who-feels@T0', 'characters.who-feels@T1'],
+  L04b: ['pov.said-vs-true@T0'],
+  L04c: ['pov.said-vs-true@T1'],
+  L05a: ['infer.feelings-from-actions@T1'],
+  L05b: ['infer.feelings-from-actions@T1'],
+  L05c: ['infer.feelings-from-actions@T1'],
+  N01a: ['details.key-details@T2'],
+  N01b: ['central.main-idea@T2'],
+  L06a: ['details.key-details@T2'],
+  L06c: ['characters.sequence-cause@T2'],
+  L07a: ['infer.said-or-figured@T2'],
+  L07b: ['infer.said-or-figured@T2'],
+  L07c: ['infer.figure-out@T2'],
+  N02a: ['characters.sequence-cause@T2'],
+  N02b: ['characters.sequence-cause@T2'],
+  L08a: ['central.main-idea@T2'],
+  L08b: ['central.central-message@T2'],
+  L09a: ['structure.story-parts@T2'],
+  L10a: ['characters.traits-motives@T2'],
+  L11a: ['words.non-literal@T1'],
+  L11b: ['structure.text-features@T2', 'words.context-clues@T2'],
+  L12a: ['infer.predict@T2'],
+  L12b: ['pov.who-is-telling@T1'],
+  N03a: ['pov.fact-opinion@T2'],
+  L13a: ['compare.two-texts@T2'],
+  L14a: ['details.key-details@T3', 'central.main-idea@T3'],
+  L14b: ['structure.paragraph-roles@T3', 'details.across-paragraphs@T3'],
+  L14c: ['characters.sequence-cause@T3'],
+};
+
+/** Moderate confidence for a migrated node: predicted about 0.9 on its standard item. */
+const MIGRATED_MARGIN = 2;
+
+/** Old lesson progress -> a learner model where passed lessons' nodes are developed, due for a first review. */
+export function migrate(old: Progress, now: number, b: Bank): AppState {
+  const app = emptyApp(old.learnerName);
+  const estimates = { ...app.learner.estimates };
+  const progress: Record<string, NodeProgress> = {};
+  for (const [lesson, lp] of Object.entries(old.lessons)) {
+    if (!lp.passed) continue;
+    for (const id of LESSON_NODES[lesson] ?? []) {
+      estimates[id] = { theta: (b.standardB.get(id) ?? 0) + MIGRATED_MARGIN, variance: 0.8, updatedAt: now };
+      progress[id] = {
+        status: 'reviewing',
+        firstSeenAt: now,
+        lastPracticed: now,
+        correct: 3,
+        passages: ['migrated-1', 'migrated-2'],
+        attemptsTarget: 4,
+        seenTarget: 4,
+        seenComponent: 0,
+        intervalDays: 1,
+        due: now + DAY,
+        lastReviewAt: now,
+        passedGaps: [],
+        consecutiveMisses: 0,
+        implicitCredit: 0,
+        speed: 1,
+        developedAt: now,
+      };
+    }
+  }
+  return { ...app, totalXp: old.totalXp, learner: { ...app.learner, estimates, progress } };
+}

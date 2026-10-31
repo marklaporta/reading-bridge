@@ -1,0 +1,225 @@
+// Spaced repetition over graph nodes. A node goes locked -> frontier -> developing
+// -> reviewing -> confirmed:
+// - frontier: every prerequisite is satisfied (developed, or tested out: predicted
+//   success on its standard item is high and she has got one right), and the node's
+//   band is at most one above the highest band she has reached.
+// - developed (reviewing): predicted success on the node's standard item >= 0.9 and
+//   at least 3 right answers on at least 2 passages, counting items where the node is
+//   the target or a component with weight >= 0.5.
+// - reviews at about 1 day, then the interval grows about 2.3x, scaled by the node's
+//   learning speed and by how early or late the review came. A miss halves the
+//   interval; two misses in a row send the node back to developing.
+// - confirmed: passed a review about a day after the last one and another about a
+//   week after.
+// Low-weight components give implicit review credit; a node that learns slowly
+// (speed < 1) only accepts reviews where it is the target.
+import { BANDS, bandIndex, NODE, NODES } from '../graph/graph';
+import type { Bank, Item } from './items';
+import { standardP, type Estimates } from './model';
+
+export type Status = 'locked' | 'frontier' | 'developing' | 'reviewing' | 'confirmed';
+/** Stored status: 'seen' means only met as a component so far. */
+export type StoredStatus = 'seen' | 'developing' | 'reviewing' | 'confirmed';
+
+export interface NodeProgress {
+  status: StoredStatus;
+  firstSeenAt: number;
+  lastPracticed: number;
+  /** Right answers counted toward developed, and the passages they came from. */
+  correct: number;
+  passages: string[];
+  attemptsTarget: number;
+  seenTarget: number;
+  seenComponent: number;
+  /** Review schedule (reviewing and confirmed). */
+  intervalDays: number;
+  due: number;
+  lastReviewAt: number;
+  /** Days between reviews that were passed. */
+  passedGaps: number[];
+  consecutiveMisses: number;
+  implicitCredit: number;
+  /** Learning speed: above 1 learns and remembers faster than typical. */
+  speed: number;
+  developedAt?: number;
+  confirmedAt?: number;
+}
+
+export const DAY = 86_400_000;
+export const DEVELOPED_P = 0.9;
+export const TESTED_OUT_P = 0.85;
+export const STRONG_WEIGHT = 0.5;
+const GROWTH = 2.3;
+
+export type ProgressMap = Record<string, NodeProgress>;
+
+function fresh(now: number): NodeProgress {
+  return {
+    status: 'seen',
+    firstSeenAt: now,
+    lastPracticed: now,
+    correct: 0,
+    passages: [],
+    attemptsTarget: 0,
+    seenTarget: 0,
+    seenComponent: 0,
+    intervalDays: 0,
+    due: 0,
+    lastReviewAt: 0,
+    passedGaps: [],
+    consecutiveMisses: 0,
+    implicitCredit: 0,
+    speed: 1,
+  };
+}
+
+const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
+
+export interface SrsEvents {
+  started: string[];
+  developed: string[];
+  confirmed: string[];
+  lapsed: string[];
+}
+
+export const noEvents = (): SrsEvents => ({ started: [], developed: [], confirmed: [], lapsed: [] });
+
+function passReview(p: NodeProgress, id: string, now: number, events: SrsEvents) {
+  const gap = (now - p.lastReviewAt) / DAY;
+  const timing = clamp(gap / Math.max(1, p.intervalDays), 0.5, 1.5);
+  p.passedGaps = [...p.passedGaps, +gap.toFixed(2)];
+  p.intervalDays = Math.max(1, p.intervalDays * GROWTH * p.speed * timing);
+  p.lastReviewAt = now;
+  p.due = now + p.intervalDays * DAY;
+  p.consecutiveMisses = 0;
+  p.implicitCredit = 0;
+  p.speed = Math.min(2, p.speed * 1.05);
+  if (p.status === 'reviewing' && p.passedGaps.some((g) => g >= 0.8) && p.passedGaps.some((g) => g >= 6)) {
+    p.status = 'confirmed';
+    p.confirmedAt = now;
+    events.confirmed.push(id);
+  }
+}
+
+/**
+ * Apply one answer to the review schedule of every skill the item tags. `estimates`
+ * are the ones after the model update.
+ */
+export function applyAnswer(progress: ProgressMap, item: Item, correct: boolean, now: number, estimates: Estimates, bank: Bank): { progress: ProgressMap; events: SrsEvents } {
+  const out = { ...progress };
+  const events = noEvents();
+  for (const t of item.skills) {
+    const isTarget = t.role === 'target';
+    const strong = isTarget || t.weight >= STRONG_WEIGHT;
+    const prev = out[t.node];
+    if (!prev && !strong) continue;
+    const p: NodeProgress = prev ? { ...prev, passages: [...prev.passages], passedGaps: [...prev.passedGaps] } : fresh(now);
+    if (isTarget) {
+      p.seenTarget++;
+      if (p.status === 'seen') {
+        p.status = 'developing';
+        events.started.push(t.node);
+      }
+    } else p.seenComponent++;
+    p.lastPracticed = now;
+
+    if (p.status === 'seen' || p.status === 'developing') {
+      if (isTarget) p.attemptsTarget++;
+      if (correct && strong) {
+        p.correct++;
+        if (!p.passages.includes(item.passageId)) p.passages.push(item.passageId);
+      }
+      const sp = standardP(estimates, t.node, bank.standardB.get(t.node) ?? t.b, now);
+      if (sp >= DEVELOPED_P && p.correct >= 3 && p.passages.length >= 2) {
+        if (p.status === 'seen') events.started.push(t.node);
+        p.status = 'reviewing';
+        p.developedAt = now;
+        p.speed = clamp(4.5 / Math.max(1, p.attemptsTarget), 0.5, 1.5);
+        p.intervalDays = 1;
+        p.lastReviewAt = now;
+        p.due = now + DAY;
+        events.developed.push(t.node);
+      }
+    } else {
+      // Reviewing or confirmed.
+      const gapDays = (now - p.lastReviewAt) / DAY;
+      const counts = strong && (isTarget || p.speed >= 1);
+      if (!correct && strong) {
+        p.consecutiveMisses++;
+        p.speed = Math.max(0.5, p.speed * 0.85);
+        p.intervalDays = Math.max(1, p.intervalDays * 0.5);
+        p.due = now + p.intervalDays * DAY;
+        if (p.consecutiveMisses >= 2) {
+          p.status = 'developing';
+          p.correct = 0;
+          p.passages = [];
+          p.attemptsTarget = 0;
+          p.consecutiveMisses = 0;
+          events.lapsed.push(t.node);
+        }
+      } else if (correct && gapDays >= 0.5) {
+        if (counts) passReview(p, t.node, now, events);
+        else if (!strong && p.speed >= 1) {
+          p.implicitCredit += t.weight;
+          if (p.implicitCredit >= 1 && now >= p.due - 0.25 * p.intervalDays * DAY) passReview(p, t.node, now, events);
+        }
+      } else if (correct) p.consecutiveMisses = 0;
+    }
+    out[t.node] = p;
+  }
+  return { progress: out, events };
+}
+
+/** Whether a prerequisite no longer holds a node back. */
+export function satisfied(id: string, progress: ProgressMap, estimates: Estimates, bank: Bank, now: number, depth = 0): boolean {
+  const n = NODE[id];
+  if (!n || depth > 10) return true;
+  const p = progress[id];
+  if (p && (p.status === 'reviewing' || p.status === 'confirmed')) return true;
+  if (!n.available) return n.prereqs.every((q) => satisfied(q.id, progress, estimates, bank, now, depth + 1));
+  return !!p && p.correct >= 1 && standardP(estimates, id, bank.standardB.get(id)!, now) >= TESTED_OUT_P;
+}
+
+/** Highest band index among satisfied nodes with items (-1 if none). */
+export function reachedBand(progress: ProgressMap, estimates: Estimates, bank: Bank, now: number) {
+  let best = -1;
+  for (const id of Object.keys(progress)) {
+    const n = NODE[id];
+    if (n?.available && bandIndex(n.band) > best && satisfied(id, progress, estimates, bank, now)) best = bandIndex(n.band);
+  }
+  return best;
+}
+
+/** Status of every node, for scheduling and the skill map. */
+export function statuses(progress: ProgressMap, estimates: Estimates, bank: Bank, now: number): Record<string, Status> {
+  const reach = reachedBand(progress, estimates, bank, now);
+  const out: Record<string, Status> = {};
+  for (const n of NODES) {
+    const p = progress[n.id];
+    if (p && p.status !== 'seen') {
+      out[n.id] = p.status;
+      continue;
+    }
+    const open = n.available && bandIndex(n.band) <= reach + 1 && n.prereqs.every((q) => satisfied(q.id, progress, estimates, bank, now));
+    out[n.id] = open ? 'frontier' : 'locked';
+  }
+  return out;
+}
+
+export function dueReviews(progress: ProgressMap, now: number) {
+  return Object.entries(progress)
+    .filter(([, p]) => (p.status === 'reviewing' || p.status === 'confirmed') && p.due <= now)
+    .map(([id]) => id);
+}
+
+export function dueBy(progress: ProgressMap, time: number) {
+  return dueReviews(progress, time).length;
+}
+
+/** Highest band she has worked on as a target (index), for the reading level bar. */
+export function highestBandWorked(progress: ProgressMap) {
+  let best = 0;
+  for (const [id, p] of Object.entries(progress)) if (p.seenTarget > 0 && NODE[id]) best = Math.max(best, bandIndex(NODE[id].band));
+  return BANDS[best];
+}
+

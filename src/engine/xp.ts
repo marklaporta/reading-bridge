@@ -58,3 +58,53 @@ export function computeXp(input: XpInput): XpResult {
     reason: bonus ? `+${base} XP, +1 bonus for a perfect first try` : `+${base} XP`,
   };
 }
+
+// ---------- Adaptive sessions ----------
+// XP is paid per question from its expected time for an average reader at the
+// question's grade (expected-time.ts): expected seconds / 60, for a right first
+// answer only. Nothing for a rapid guess. The whole session pays nothing under 80%
+// or with too many rapid guesses; a session with no misses earns a 10% bonus.
+
+export interface SessionAnswer {
+  correct: boolean;
+  rapid: boolean;
+  /** How long she took to answer, ms. */
+  ms: number;
+  expectedSeconds: number;
+}
+
+export interface SessionXp {
+  xp: number;
+  fromQuestions: number;
+  bonus: number;
+  right: number;
+  answered: number;
+  accuracy: number;
+  rapidGuesses: number;
+  /** Expected time over her actual time, on right answers (2 = twice as fast as average). */
+  speed: number;
+  /** Expected XP of everything served: the sum of expected minutes. */
+  expectedXp: number;
+  /** Plain reason when the session pays nothing. */
+  reason?: string;
+}
+
+export const questionXp = (a: SessionAnswer) => (a.correct && !a.rapid ? a.expectedSeconds / 60 : 0);
+
+export function sessionXp(answers: SessionAnswer[]): SessionXp {
+  const answered = answers.length;
+  const right = answers.filter((a) => a.correct).length;
+  const accuracy = answered ? right / answered : 0;
+  const rapidGuesses = answers.filter((a) => a.rapid).length;
+  const fromQuestions = answers.reduce((s, a) => s + questionXp(a), 0);
+  const rightOnes = answers.filter((a) => a.correct && !a.rapid);
+  const actual = rightOnes.reduce((s, a) => s + a.ms / 1000, 0);
+  const speed = actual > 0 ? rightOnes.reduce((s, a) => s + a.expectedSeconds, 0) / actual : 0;
+  const expectedXp = answers.reduce((s, a) => s + a.expectedSeconds / 60, 0);
+  const base = { fromQuestions, right, answered, accuracy, rapidGuesses, speed, expectedXp };
+  if (answered === 0) return { ...base, xp: 0, bonus: 0, reason: 'No questions answered yet' };
+  if (rapidGuesses >= RAPID_GUESS_LIMIT) return { ...base, xp: 0, bonus: 0, reason: 'No XP today: some answers were too fast to have been read' };
+  if (accuracy < PASS_MARK) return { ...base, xp: 0, bonus: 0, reason: 'No XP today: fewer than 8 in 10 were right the first time' };
+  const bonus = right === answered ? Math.max(1, fromQuestions * 0.1) : 0;
+  return { ...base, xp: Math.round(fromQuestions + bonus), bonus };
+}

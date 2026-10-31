@@ -48,6 +48,11 @@ export class MockTimeback implements TimebackAdapter {
     });
   }
 
+  flushOnExit(activity: ActivityRef) {
+    // Mock: nothing is queued; a real adapter would sendBeacon here.
+    console.info(`[TimeBack mock] page hidden: would beacon queued events for run ${activity.runId}`);
+  }
+
   all() {
     return this.events;
   }

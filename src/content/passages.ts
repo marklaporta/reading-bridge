@@ -288,3 +288,59 @@ function longPassage(t: LongText): Pick<Question, 'sentences' | 'sections'> {
     ],
   };
 }
+
+/** One passage question with what the adaptive engine needs to tag it. */
+export interface PassageItem {
+  /** The text version (original or variant) the question is about. */
+  textId: string;
+  /** The original the version belongs to, so reviews can prefer a new text. */
+  originalId: string;
+  textKind: TextKind | 'pair';
+  ownWords: boolean;
+  step: PassageStep | 'pair';
+  sourceUrl?: string;
+  question: Omit<Question, 'id'>;
+  /** Paragraph of each evidence sentence (long texts), for evidence distance. */
+  evidenceParagraphs?: number[];
+}
+
+/** Every passage question, each with its choices shuffled by a seed fixed per question. */
+export function allPassageItems(): PassageItem[] {
+  const out: PassageItem[] = [];
+  const seedOf = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  for (const [originalId, versions] of VERSIONS) {
+    for (const text of versions) {
+      text.questions.forEach((q, i) => {
+        const rng = makeRng(seedOf(`${text.id}:${i}`));
+        const paraOf = text.long
+          ? (n: number | 'heading' | 'caption') => {
+              if (typeof n !== 'number') return 0;
+              let left = n;
+              for (let p = 0; p < text.long!.paragraphs.length; p++) {
+                if (left < text.long!.paragraphs[p].length) return p + 1;
+                left -= text.long!.paragraphs[p].length;
+              }
+              return 0;
+            }
+          : undefined;
+        out.push({
+          textId: text.id,
+          originalId,
+          textKind: text.kind,
+          ownWords: text.ownWords,
+          step: q.step,
+          sourceUrl: text.long?.sourceUrl ?? text.fact?.sourceUrl ?? FABLES.find((f) => f.id === originalId)?.sourceUrl,
+          question: toQuestion(rng, text, q),
+          evidenceParagraphs: paraOf ? q.evidence.map(paraOf) : undefined,
+        });
+      });
+    }
+  }
+  for (const pair of PAIRS) {
+    pair.questions.forEach((q, i) => {
+      const rng = makeRng(seedOf(`${pair.id}:${i}`));
+      out.push({ textId: pair.id, originalId: pair.id, textKind: 'pair', ownWords: false, step: 'pair', question: pairQuestion(rng, pair, q) });
+    });
+  }
+  return out;
+}

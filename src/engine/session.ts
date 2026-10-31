@@ -1,0 +1,342 @@
+// A timed reading session: she picks 5 to 25 minutes, then the scheduler hands her
+// one passage at a time. Every answer is applied to the learner model at once and
+// the whole app state is saved, so nothing is lost if she walks away or the tab
+// closes. Pure functions over AppState; the UI saves after each one.
+import { BAND_INFO, BANDS, bandIndex, friendlyName, NODE, type Band } from '../graph/graph';
+import { PRACTICE_ACTIVITY_ID, type ActivityRef, type CompletionMetrics, type TimebackAdapter } from '../timeback/adapter';
+import { expectedSeconds, isRapid } from './expected-time';
+import { bank, type Bank, type Item } from './items';
+import { emptyLearner, recordAnswer, type LearnerState } from './learner';
+import { nextBlock, type Mode, type Planned, type SessionContext } from './scheduler';
+import { DAY, dueBy, highestBandWorked, statuses, type Status } from './srs';
+import { sessionXp, type SessionXp } from './xp';
+
+export const MINUTE_CHOICES = [5, 10, 15, 20, 25] as const;
+export const DEFAULT_MINUTES = 15;
+/** Come back within this long (same tab) and the session carries on. */
+export const RESUME_WINDOW_MS = 30 * 60_000;
+
+export interface AnswerRecord {
+  itemId: string;
+  target: string;
+  band: Band;
+  mode: Mode;
+  correct: boolean;
+  rapid: boolean;
+  ms: number;
+  expectedSeconds: number;
+  predicted: number;
+  at: number;
+}
+
+export interface BlockState {
+  passageId: string;
+  items: Planned[];
+  index: number;
+  /** Wrong picks on the current question (after the first one is recorded). */
+  wrongPicks: number[];
+  solved: boolean;
+}
+
+export interface SessionRecord {
+  runId: string;
+  minutes: number;
+  startedAt: number;
+  lastActiveAt: number;
+  focusedSeconds: number;
+  answers: AnswerRecord[];
+  block?: BlockState;
+  /** Skill statuses and level when the session started, for the summary. */
+  before: { statuses: Record<string, Status>; band: Band };
+  started: string[];
+  developed: string[];
+  confirmed: string[];
+  strengthened: string[];
+  strands: string[];
+  lastNewBand?: number;
+  /** Node whose tip is showing before the current question, if any. */
+  tip?: string;
+}
+
+export interface AppState {
+  version: 3;
+  learnerName: string;
+  learner: LearnerState;
+  totalXp: number;
+  /** Last session length she chose. */
+  minutes?: number;
+  session?: SessionRecord;
+  /** Run ids already reported to TimeBack (never report one twice). */
+  reported: string[];
+  /** Shown on the home screen after a session was finished for her. */
+  lastAuto?: { minutes: number; xp: number; at: number };
+  /** The most recent summary, for the map's "changed this session" highlight. */
+  lastSummary?: Summary;
+}
+
+export const emptyApp = (learnerName = 'Katya'): AppState => ({ version: 3, learnerName, learner: emptyLearner(), totalXp: 0, reported: [] });
+
+export function contextOf(s: SessionRecord): SessionContext {
+  return {
+    answered: s.answers.length,
+    correct: s.answers.filter((a) => a.correct).length,
+    strands: s.strands,
+    lastNewBand: s.lastNewBand,
+    served: new Set(s.answers.map((a) => a.itemId).concat(s.block ? s.block.items.map((p) => p.itemId) : [])),
+  };
+}
+
+function newRunId() {
+  return typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `run-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+}
+
+/** Plan the next passage; shows the tip for a node met for the first time. */
+function plan(app: AppState, s: SessionRecord, now: number, b: Bank): SessionRecord {
+  const block = nextBlock(app.learner, b, contextOf(s), now);
+  if (!block) return { ...s, block: undefined };
+  return withTip(app, { ...s, block: { passageId: block.passageId, items: block.items, index: 0, wrongPicks: [], solved: false } }, b);
+}
+
+function withTip(app: AppState, s: SessionRecord, b: Bank): SessionRecord {
+  const item = currentItem(s, b);
+  const target = item?.target;
+  const fresh = target && !app.learner.tipsShown.includes(target) && !s.started.includes(target) && !app.learner.progress[target];
+  const remediationEasier = target && app.learner.remediation.episodes.some((e) => e.node === target && e.stage === 'easier' && e.streak === 0);
+  return { ...s, tip: fresh || remediationEasier ? target : undefined };
+}
+
+export function startSession(app: AppState, minutes: number, now: number, b = bank()): AppState {
+  const s: SessionRecord = {
+    runId: newRunId(),
+    minutes,
+    startedAt: now,
+    lastActiveAt: now,
+    focusedSeconds: 0,
+    answers: [],
+    before: { statuses: statuses(app.learner.progress, app.learner.estimates, b, now), band: highestBandWorked(app.learner.progress) },
+    started: [],
+    developed: [],
+    confirmed: [],
+    strengthened: [],
+    strands: [],
+  };
+  return { ...app, minutes, lastAuto: undefined, session: plan(app, s, now, b) };
+}
+
+export function currentItem(s: SessionRecord | undefined, b = bank()): Item | undefined {
+  const planned = s?.block?.items[s.block.index];
+  return planned && b.byId.get(planned.itemId);
+}
+
+export function currentPlanned(s: SessionRecord | undefined): Planned | undefined {
+  return s?.block?.items[s.block.index];
+}
+
+/** Expected seconds for the current question (passage reading time counted once per passage). */
+export function currentExpected(s: SessionRecord, b = bank()) {
+  const item = currentItem(s, b)!;
+  return expectedSeconds(item, (s.block?.index ?? 0) > 0, b.passages.get(item.passageId));
+}
+
+export function dismissTip(app: AppState): AppState {
+  const s = app.session;
+  if (!s?.tip) return app;
+  return { ...app, learner: { ...app.learner, tipsShown: [...new Set([...app.learner.tipsShown, s.tip])] }, session: { ...s, tip: undefined } };
+}
+
+export interface PickResult {
+  app: AppState;
+  right: boolean;
+  /** XP this pick earned (first right answer only). */
+  xp: number;
+}
+
+/**
+ * She picked a choice. The first pick on a question is her answer: it updates the
+ * model and is saved straight away. Later picks only finish the question.
+ */
+export function pick(app: AppState, choice: number, msSinceShown: number, now: number, b = bank()): PickResult {
+  const s = app.session!;
+  const block = s.block!;
+  const item = currentItem(s, b)!;
+  const planned = block.items[block.index];
+  const right = choice === item.question.answer;
+  if (block.solved || block.wrongPicks.includes(choice)) return { app, right: false, xp: 0 };
+  const first = block.wrongPicks.length === 0 && !s.answers.some((a) => a.itemId === item.id);
+  let next: AppState = app;
+  let xp = 0;
+  if (first) {
+    const expected = currentExpected(s, b);
+    const rapid = isRapid(msSinceShown, expected);
+    const slow = msSinceShown > expected * 4000;
+    const r = recordAnswer(app.learner, item, { correct: right, rapid, slow, now }, b);
+    const ev = r.effect.events;
+    const remediated = r.state.remediation.episodes.flatMap((e) => e.weak.length ? e.weak : [e.node]);
+    const record: AnswerRecord = { itemId: item.id, target: item.target, band: item.band, mode: planned.mode, correct: right, rapid, ms: msSinceShown, expectedSeconds: expected, predicted: r.effect.predicted, at: now };
+    xp = right && !rapid ? expected / 60 : 0;
+    const ix = bandIndex(item.band);
+    next = {
+      ...app,
+      learner: r.state,
+      session: {
+        ...s,
+        lastActiveAt: now,
+        answers: [...s.answers, record],
+        strands: [...s.strands, item.strand],
+        lastNewBand: planned.mode === 'new' ? ix : s.lastNewBand,
+        started: uniq([...s.started, ...ev.started]),
+        developed: uniq([...s.developed, ...ev.developed]),
+        confirmed: uniq([...s.confirmed, ...ev.confirmed]),
+        strengthened: uniq([...s.strengthened, ...remediated]),
+      },
+    };
+  }
+  const ns = next.session!;
+  return {
+    app: { ...next, session: { ...ns, lastActiveAt: now, block: { ...ns.block!, solved: right, wrongPicks: right ? ns.block!.wrongPicks : [...ns.block!.wrongPicks, choice] } } },
+    right,
+    xp,
+  };
+}
+
+const uniq = (xs: string[]) => [...new Set(xs)];
+
+export function timeUp(s: SessionRecord) {
+  return s.focusedSeconds >= s.minutes * 60;
+}
+
+/**
+ * Go on after a solved question: the next question on this passage, or a new
+ * passage. Returns done when the time is up (she finishes the question she is on,
+ * then no new passage starts) or nothing is left to ask.
+ */
+export function advance(app: AppState, now: number, b = bank()): { app: AppState; done: boolean } {
+  const s = app.session!;
+  if (timeUp(s)) return { app, done: true };
+  const block = s.block;
+  if (block && block.index + 1 < block.items.length) {
+    const ns = withTip(app, { ...s, lastActiveAt: now, block: { ...block, index: block.index + 1, wrongPicks: [], solved: false } }, b);
+    return { app: { ...app, session: ns }, done: false };
+  }
+  const ns = plan(app, { ...s, lastActiveAt: now }, now, b);
+  return { app: { ...app, session: ns }, done: !ns.block };
+}
+
+/** Focused time from the timer, saved with every heartbeat. */
+export function tick(app: AppState, focusedSeconds: number, now: number): AppState {
+  if (!app.session) return app;
+  return { ...app, session: { ...app.session, focusedSeconds, lastActiveAt: now } };
+}
+
+export interface Summary {
+  runId: string;
+  minutes: number;
+  focusedMinutes: number;
+  early: boolean;
+  completedTime: boolean;
+  xp: SessionXp;
+  /** Grade of the average reader the speed is compared with. */
+  speedGrade: string;
+  started: string[];
+  developed: string[];
+  confirmed: string[];
+  strengthened: string[];
+  bandBefore: Band;
+  bandAfter: Band;
+  dueTomorrow: number;
+  /** Every node whose state changed this session (pulses on the map). */
+  changed: string[];
+  activityName: string;
+  at: number;
+}
+
+export function activityName(s: SessionRecord) {
+  const counts = new Map<string, number>();
+  for (const a of s.answers) counts.set(NODE[a.target]?.name ?? a.target, (counts.get(NODE[a.target]?.name ?? a.target) ?? 0) + 1);
+  const top = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([n]) => n.toLowerCase());
+  return `Reading practice, ${s.minutes} min${top.length ? `: ${top.join(', ')}` : ''}`;
+}
+
+export function activityRef(s: SessionRecord): ActivityRef {
+  return { id: PRACTICE_ACTIVITY_ID, name: activityName(s), runId: s.runId };
+}
+
+export function summarize(app: AppState, s: SessionRecord, now: number, reason: 'time' | 'early' | 'auto', b = bank()): Summary {
+  const xp = sessionXp(s.answers);
+  const after = statuses(app.learner.progress, app.learner.estimates, b, now);
+  const changed = Object.keys(after).filter((id) => after[id] !== s.before.statuses[id]);
+  const bandAfter = highestBandWorked(app.learner.progress);
+  const worked = s.answers.map((a) => a.band);
+  const speedBand = worked.length ? worked.sort((x, y) => bandIndex(y) - bandIndex(x))[Math.floor(worked.length / 2)] : bandAfter;
+  return {
+    runId: s.runId,
+    minutes: s.minutes,
+    focusedMinutes: Math.floor(s.focusedSeconds / 60),
+    early: reason === 'early',
+    completedTime: timeUp(s),
+    xp,
+    speedGrade: BAND_INFO[speedBand].gradeLabel,
+    started: s.started,
+    developed: s.developed,
+    confirmed: s.confirmed,
+    strengthened: s.strengthened,
+    bandBefore: s.before.band,
+    bandAfter,
+    dueTomorrow: dueBy(app.learner.progress, now + DAY),
+    changed: uniq([...changed, ...s.started, ...s.developed, ...s.confirmed]),
+    activityName: activityName(s),
+    at: now,
+  };
+}
+
+/**
+ * End the session: report it to TimeBack once (by runId, and never with no
+ * answers), add its XP and clear it. Safe to call twice.
+ */
+export function finishSession(app: AppState, now: number, reason: 'time' | 'early' | 'auto', adapter: TimebackAdapter, b = bank()): { app: AppState; summary?: Summary } {
+  const s = app.session;
+  if (!s) return { app };
+  const summary = summarize(app, s, now, reason, b);
+  const already = app.reported.includes(s.runId);
+  if (s.answers.length === 0 || already) {
+    return { app: { ...app, session: undefined }, summary: s.answers.length ? summary : undefined };
+  }
+  const metrics: CompletionMetrics = {
+    xpEarned: summary.xp.xp,
+    totalQuestions: summary.xp.answered,
+    correctQuestions: summary.xp.right,
+    masteredUnits: s.confirmed.length,
+    expectedXp: +summary.xp.expectedXp.toFixed(2),
+  };
+  adapter.completed(activityRef(s), metrics);
+  return {
+    app: {
+      ...app,
+      session: undefined,
+      totalXp: app.totalXp + summary.xp.xp,
+      reported: [...app.reported, s.runId].slice(-200),
+      lastSummary: summary,
+      lastAuto: reason === 'auto' ? { minutes: summary.focusedMinutes, xp: summary.xp.xp, at: now } : app.lastAuto,
+    },
+    summary,
+  };
+}
+
+/**
+ * On opening the app: carry on a session left in this tab less than 30 minutes ago;
+ * otherwise finish it for her (reporting what it had) and show a short card.
+ */
+export function onOpen(app: AppState, now: number, sameTab: boolean, adapter: TimebackAdapter, b = bank()): { app: AppState; resumed: boolean } {
+  const s = app.session;
+  if (!s) return { app, resumed: false };
+  if (sameTab && now - s.lastActiveAt <= RESUME_WINDOW_MS && !timeUp(s)) {
+    // Items can disappear between versions; re-plan if the saved one is gone.
+    if (s.block && !currentItem(s, b)) return { app: { ...app, session: plan(app, s, now, b) }, resumed: true };
+    return { app, resumed: true };
+  }
+  return { app: finishSession(app, now, 'auto', adapter, b).app, resumed: false };
+}
+
+export const gradeLabel = (band: Band) => BAND_INFO[band].gradeLabel;
+export const bandGrade = (band: Band) => BAND_INFO[band].grade;
+export { BANDS, friendlyName };
