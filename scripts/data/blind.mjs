@@ -22,7 +22,7 @@ const tables = new Map(bank.tables.map((t) => [t.id, t]));
 
 function run(prompt) {
   return new Promise((ok, no) => {
-    const child = spawn('claude', ['-p', '--model', model, '--effort', effort, '--output-format', 'json', '--system-prompt', 'You answer multiple-choice reading questions. Reply with one JSON object only.', '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence'], { stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn('claude', ['-p', '--model', model, '--effort', effort, '--output-format', 'json', '--system-prompt', 'You answer multiple-choice reading questions. Your reply ends with one JSON object.', '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence'], { stdio: ['pipe', 'pipe', 'pipe'] });
     let out = '';
     let err = '';
     child.stdout.on('data', (d) => (out += d));
@@ -31,7 +31,7 @@ function run(prompt) {
       try {
         const r = JSON.parse(out);
         if (r.is_error) throw new Error(r.result);
-        ok(JSON.parse(r.result.slice(r.result.indexOf('{'), r.result.lastIndexOf('}') + 1)));
+        ok(JSON.parse(r.result.slice(r.result.lastIndexOf('{"answers"'), r.result.lastIndexOf('}') + 1)));
       } catch (e) {
         no(new Error(`claude exited ${code}: ${e.message} ${err.slice(0, 300)}`));
       }
@@ -58,7 +58,8 @@ function prompt(passage, items, withData) {
     return `Q${i + 1}. ${it.prompt}\n${order.map((c, j) => `${'ABCD'[j]}) ${c}`).join('\n')}`;
   });
   const material = withData ? `${passage.paragraphs.map((p) => p.join(' ')).join('\n\n')}\n\n${tableText(tables.get(passage.tableId))}\n\n` : 'You are NOT given the text or the table these questions refer to. Answer each with your best guess from the question and choices alone.\n\n';
-  return `${material}${qs.join('\n\n')}\n\nReply with JSON: {"answers": ["A", ...]} with one letter per question, in order.`;
+  const reply = withData ? 'Check each choice against the table briefly, then end with JSON' : 'Reply with JSON only';
+  return `${material}${qs.join('\n\n')}\n\n${reply}: {"answers": ["A", ...]} with one letter per question, in order.`;
 }
 
 const jobs = [];

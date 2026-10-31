@@ -231,6 +231,61 @@ const sources = {
       display: { kind: 'bar', x: 'year', y: ['all'] },
     });
   },
+
+  // Simpler one-column tables for grades 4 to 8.
+  async 'usgs-big-earthquakes'() {
+    const rows = [];
+    for (let y = 2015; y <= 2024; y++) {
+      const n = +(await get(`https://earthquake.usgs.gov/fdsnws/event/1/count?starttime=${y}-01-01&endtime=${y + 1}-01-01&minmagnitude=7`)).trim();
+      rows.push({ id: `y${y}`, cells: [y, n] });
+    }
+    return table({
+      id: 'usgs-big-earthquakes',
+      title: 'Big Earthquakes Around the World Each Year',
+      agency: 'US Geological Survey (USGS), Earthquake Hazards Program',
+      sourceUrl: 'https://earthquake.usgs.gov/earthquakes/search/',
+      dataUrl: 'https://earthquake.usgs.gov/fdsnws/event/1/count?starttime=YYYY-01-01&endtime=YYYY+1-01-01&minmagnitude=7',
+      note: 'Earthquakes of magnitude 7 or greater.',
+      columns: [{ key: 'year', label: 'Year' }, { key: 'count', label: 'Big earthquakes' }],
+      rows,
+      display: { kind: 'bar', x: 'year', y: ['count'] },
+    });
+  },
+
+  async 'cdc-life-expectancy-simple'() {
+    const dataUrl = 'https://data.cdc.gov/resource/w9j2-ggv5.json?race=All%20Races&sex=Both%20Sexes&$limit=1000';
+    const rows = JSON.parse(await get(dataUrl));
+    const years = [1900, 1920, 1940, 1960, 1980, 2000, 2018];
+    return table({
+      id: 'cdc-life-expectancy-simple',
+      title: 'How Long Americans Could Expect to Live',
+      agency: 'Centers for Disease Control and Prevention (CDC), National Center for Health Statistics',
+      sourceUrl: 'https://data.cdc.gov/NCHS/NCHS-Death-rates-and-life-expectancy-at-birth/w9j2-ggv5',
+      dataUrl,
+      note: 'Life expectancy at birth: about how many years a baby born that year would live.',
+      columns: [{ key: 'year', label: 'Year born' }, { key: 'years', label: 'Life expectancy', unit: 'years' }],
+      rows: years.map((y) => ({ id: `y${y}`, cells: [y, +rows.find((r) => r.year === String(y)).average_life_expectancy] })),
+      display: { kind: 'line', x: 'year', y: ['years'] },
+    });
+  },
+
+  async 'noaa-disaster-count'() {
+    const dataUrl = 'https://www.ncei.noaa.gov/access/billions/time-series-US-1980-2024.csv';
+    const [h, ...rows] = csvRows(await get(dataUrl));
+    const out = [];
+    for (let y = 2015; y <= 2024; y++) out.push({ id: `y${y}`, cells: [y, +rows.find((x) => +x[1] === y)[h.indexOf('All Disasters Count')]] });
+    return table({
+      id: 'noaa-disaster-count',
+      title: 'US Weather Disasters That Cost $1 Billion or More',
+      agency: 'National Oceanic and Atmospheric Administration (NOAA), National Centers for Environmental Information',
+      sourceUrl: 'https://www.ncei.noaa.gov/access/billions/',
+      dataUrl,
+      note: 'Number of weather and climate disasters each year with at least $1 billion in damage, after adjusting for inflation.',
+      columns: [{ key: 'year', label: 'Year' }, { key: 'count', label: 'Disasters' }],
+      rows: out,
+      display: { kind: 'bar', x: 'year', y: ['count'] },
+    });
+  },
 };
 
 const tables = [];
