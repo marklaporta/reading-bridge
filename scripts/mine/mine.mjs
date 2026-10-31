@@ -33,6 +33,23 @@ const PLAN = {
   T7: { from: ['T7'], unit: 'words', min: 25, max: 150, cap: 30 },
 };
 
+/** Documents shorter than this are speeches, declarations and the like. */
+const SHORT_DOC_WORDS = 5000;
+
+// Founding documents written in very long sentences, which the T7 limits would
+// otherwise reject entirely: longer excerpts and sentences allowed. (Only books that
+// yielded no passages are listed, so other books' passage ids don't change.)
+const SEMINAL = {
+  'declaration-of-independence': { max: 320, maxParas: 10, maxSentence: 115, fk: [8, 40], skipStart: /^For /, names: 99 },
+};
+
+// Passages taken whole by a pattern, for short openings the front-matter skip
+// would drop (the Constitution's preamble comes before its first heading). They
+// get a named id so numbered ids don't shift.
+const EXTRA = {
+  'us-constitution': { name: 'preamble', band: 'T7', start: /^We the people of the United States/ },
+};
+
 // Band fit: Flesch-Kincaid range and the longest sentence allowed.
 const FIT = {
   T0: { fk: [-4, 2.5], maxSentence: 12 },
@@ -117,7 +134,7 @@ const SKIP_CHAPTERS = {
 
 // ---------- cleaning ----------
 
-function clean(raw) {
+function clean(raw, shortDoc = false) {
   const paras = raw.replace(/\r/g, '').split(/\n\s*\n/);
   const out = [];
   let chapter = '';
@@ -139,7 +156,9 @@ function clean(raw) {
     // Headings: short, no closing punctuation, or mostly capitals.
     const letters = text.replace(/[^A-Za-z]/g, '');
     const caps = letters.replace(/[^A-Z]/g, '').length / Math.max(1, letters.length);
-    const short = wordsOf(text).length <= 10 && !/[.!?]["”’]?$/.test(text);
+    // In short documents (speeches, declarations), a title or dateline line with no
+    // sentence ending at all is a header too ("Lincoln's Gettysburg Address, given ...").
+    const short = (wordsOf(text).length <= 10 || (shortDoc && wordsOf(text).length <= 30 && !/[.!?]/.test(text))) && !/[.!?]["”’]?$/.test(text);
     if ((caps > 0.7 && letters.length > 1) || short) {
       if (/^(CHAPTER|STAVE|LESSON|BOOK|PART|STORY)\b/i.test(text) || /^[IVXLC]+\.?(\s|$)/.test(text) || caps > 0.7) chapter = text.slice(0, 80);
       continue;
@@ -181,6 +200,8 @@ const NAME_LIMIT = { T0: 1, T1: 2, T2: 3, T3: 5, T4: 6, T5: 8, T6: 8, T7: 8 };
 
 /** Why a candidate fails, or undefined if it passes stages 3 to 5. */
 function reject(band, slug, sentences, chapter) {
+  const seminal = band === 'T7' ? SEMINAL[slug] : undefined;
+  if (seminal?.skipStart?.test(sentences[0])) return 'starts mid-list (seminal document)';
   const first = sentences[0];
   const all = sentences.join(' ');
   if (!/^["“‘(]?[A-Z]/.test(first)) return 'starts mid-sentence';
@@ -189,20 +210,21 @@ function reject(band, slug, sentences, chapter) {
   if (!/[.!?]["”’')]?$/.test(sentences[sentences.length - 1])) return 'ends mid-sentence';
   if ((all.match(/["“”]/g) ?? []).length % 2 === 1) return 'unbalanced dialogue';
   if (sentences.some((s) => /:\s*$/.test(s))) return 'refers to text that was cut (ends with a colon)';
-  if (namesIn(sentences) > NAME_LIMIT[band]) return 'too many names';
+  // Capitalised common nouns ("Liberty", "Government") count as names in old documents.
+  if (namesIn(sentences) > (seminal?.names ?? NAME_LIMIT[band])) return 'too many names';
   if (SLURS.test(all)) return 'keyword screen: racial term or slur';
   if (band <= 'T3' && YOUNG_VIOLENCE.test(all)) return 'keyword screen: violence for young readers';
   if (SKIP_CHAPTERS[slug]?.test(chapter)) return 'chapter skipped by content note';
   if (band <= 'T3' && ARCHAIC.test(all)) return 'archaic words';
   const r = readability(sentences);
-  const fit = FIT[band];
+  const fit = seminal ? { ...FIT[band], ...seminal } : FIT[band];
   if (r.fk < fit.fk[0] || r.fk > fit.fk[1]) return 'reading level outside band';
   if (r.maxSentence > fit.maxSentence) return 'a sentence too long for the band';
   return undefined;
 }
 
-function candidates(band, paras) {
-  const plan = PLAN[band];
+function candidates(band, paras, slug) {
+  const plan = band === 'T7' && SEMINAL[slug] ? { ...PLAN[band], ...SEMINAL[slug] } : PLAN[band];
   const out = [];
   const push = (ps, chapter, edits) => out.push({ paragraphs: ps, chapter, edits: [...new Set(edits)] });
   if (plan.unit === 'sentence') {
@@ -227,7 +249,7 @@ function candidates(band, paras) {
   } else if (plan.unit === 'words') {
     for (let i = 0; i < paras.length; i++) {
       let n = 0;
-      for (let j = i; j < paras.length && j < i + 4; j++) {
+      for (let j = i; j < paras.length && j < i + (plan.maxParas ?? 4); j++) {
         if (paras[j].chapter !== paras[i].chapter) break;
         n += wordsOf(paras[j].text).length;
         if (n > plan.max) break;
@@ -277,9 +299,9 @@ for (const band of BANDS) {
   stats[band] = { books: {}, kept: 0, candidates: 0, rejected: {} };
   const sources = books.filter((b) => plan.from.includes(b.band) || plan.extra?.includes(b.slug));
   for (const book of sources) {
-    if (!cleaned.has(book.slug)) cleaned.set(book.slug, clean(fs.readFileSync(path.join(corpusDir, book.file), 'utf8')));
+    if (!cleaned.has(book.slug)) cleaned.set(book.slug, clean(fs.readFileSync(path.join(corpusDir, book.file), 'utf8'), book.wordCount < SHORT_DOC_WORDS));
     const paras = cleaned.get(book.slug);
-    const cands = candidates(band, paras);
+    const cands = candidates(band, paras, book.slug);
     const passed = [];
     for (const c of cands) {
       const why = reject(band, book.slug, c.paragraphs.flat(), c.chapter);
@@ -310,6 +332,49 @@ for (const band of BANDS) {
       });
     });
   }
+}
+
+for (const [slug, x] of Object.entries(EXTRA)) {
+  const book = books.find((b) => b.slug === slug);
+  const raw = fs.readFileSync(path.join(corpusDir, book.file), 'utf8').replace(/\r/g, '').split(/\n\s*\n/).map((b) => b.split('\n').map((l) => l.trim()).join(' ').replace(/\s+/g, ' ').trim());
+  const text = raw.find((t) => x.start.test(t));
+  if (!text) continue;
+  const sentences = sentencesOf(text);
+  byBand[x.band].push({
+    id: `${slug}-${x.band.toLowerCase()}-${x.name}`, band: x.band, book: slug, title: book.title, author: book.author, gutenbergId: book.gutenbergId,
+    sourceUrl: `https://www.gutenberg.org/ebooks/${book.gutenbergId}`, bookBand: book.band, chapter: x.name, paragraphs: [sentences], ...readability(sentences), edits: [],
+    screen: { keyword: 'pass', model: 'pending' }, affordances: 'pending',
+  });
+  stats[x.band].kept++;
+}
+
+// Dedupe across books: a book can contain another (Walden, #205, includes Civil
+// Disobedience). A passage is dropped when any of its paragraphs also appears in a
+// smaller book, so the copy from the more specific source is kept. Dropping happens
+// after numbering, so no other passage id changes.
+const norm = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const owner = new Map();
+for (const [slug, paras] of cleaned) {
+  const size = books.find((b) => b.slug === slug).wordCount;
+  for (const p of paras) {
+    const k = norm(p.text);
+    if (k.split(' ').length < 12) continue;
+    const prev = owner.get(k);
+    if (!prev || size < prev.size) owner.set(k, { slug, size });
+  }
+}
+for (const band of BANDS) {
+  const dropped = [];
+  byBand[band] = byBand[band].filter((p) => {
+    const dup = p.paragraphs.some((para) => {
+      const o = owner.get(norm(para.join(' ')));
+      return o && o.slug !== p.book;
+    });
+    if (dup) dropped.push(p.id);
+    return !dup;
+  });
+  stats[band].duplicatesDropped = dropped;
+  stats[band].kept -= dropped.length;
 }
 
 const outDir = path.join(repoDir, 'src/content/mined');
