@@ -1,10 +1,12 @@
 # Sources
 
+> **Licensing.** The app's code is MIT licensed ([LICENSE](LICENSE)); the texts are not covered by it. Each source keeps its own status, listed in the License column below. Public-domain texts are free to use; any CC BY or CC BY-SA text added later must keep its attribution (and share-alike for CC BY-SA).
+
 Every passage in Reading Bridge that comes from an outside text comes from one of
 these six books. All six are in the public domain in the United States, and each
 link goes to the exact edition on Project Gutenberg.
 
-| Book | Author or editor | Year | Status | Edition |
+| Book | Author or editor | Year | License | Edition |
 | --- | --- | --- | --- | --- |
 | *The Aesop for Children* (pictures by Milo Winter) | Aesop | 1919 | Public domain in the USA | [Project Gutenberg #19994](https://www.gutenberg.org/ebooks/19994) |
 | *The Burgess Animal Book for Children* | Thornton W. Burgess | 1920 | Public domain in the USA | [Project Gutenberg #2441](https://www.gutenberg.org/ebooks/2441) |

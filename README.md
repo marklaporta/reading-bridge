@@ -129,3 +129,7 @@ npm run review      # blind review of the hand-written content
 - Adaptive difficulty instead of fixed lessons: each question already carries its skill and dials, so a picker could choose by what she can do now.
 
 The full design is in the project design doc.
+
+## License
+
+The code is MIT licensed: see [LICENSE](LICENSE). The reading texts keep their own status: public domain, or the license listed for each source in [SOURCES.md](SOURCES.md). The MIT license does not cover them, and any CC BY or CC BY-SA text must keep its attribution (and, for CC BY-SA, its share-alike terms).
