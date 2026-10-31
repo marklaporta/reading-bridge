@@ -39,3 +39,17 @@ describe('mining checks', () => {
     expect(trimTo(p, 100).paragraphs).toEqual(p.paragraphs);
   });
 });
+
+describe('question length for young readers', () => {
+  // @ts-expect-error: plain JS module
+  const load = () => import('../scripts/mine/checks.mjs');
+  it('caps question plus choices by band, and T0 choices at 4 words', async () => {
+    const { lengthProblems } = await load();
+    const short = { prompt: 'How did Kate feel?', answer: 'glad', lures: [['sad', 'opposite'], ['scared', 'plausible'], ['tired', 'plausible']] };
+    expect(lengthProblems('T0', short)).toEqual([]);
+    const long = { prompt: 'What animals does the text tell you about in this story?', answer: 'A cat and a rat', lures: [['A cat and a dog', 'close'], ['A cat', 'too-narrow'], ['A cat, a rat, and a dog', 'plausible']] };
+    expect(lengthProblems('T0', long).join(' ')).toMatch(/at most 20|longer than 4 words/);
+    expect(lengthProblems('T1', long)).toEqual([]);
+    expect(lengthProblems('T5', { ...long, prompt: 'x '.repeat(80) })).toEqual([]);
+  });
+});

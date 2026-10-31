@@ -58,3 +58,18 @@ export function trimTo(p, cap, from = 0) {
   return { ...p, paragraphs: paragraphs.map((x) => x.sentences), words: n, trimmed: kept.length < flat.length };
 }
 
+
+/** Most words a question plus all its choices may have, by band; choices at T0 are 1 to 4 words. None above T3. */
+export const LENGTH_CAP = { T0: 20, T1: 30, T2: 45, T3: 60 };
+
+/** A beginning reader shouldn't read more in the question than in the passage. */
+export function lengthProblems(band, q) {
+  const cap = LENGTH_CAP[band];
+  if (!cap) return [];
+  const choices = [q.answer, ...(q.lures ?? []).map((l) => l[0])];
+  const n = wordsOf(q.prompt).length + choices.reduce((a, c) => a + wordsOf(c).length, 0);
+  const out = [];
+  if (n > cap) out.push(`question and choices are ${n} words; at most ${cap} at ${band}`);
+  if (band === 'T0' && choices.some((c) => wordsOf(c).length > 4)) out.push('a choice longer than 4 words at T0');
+  return out;
+}

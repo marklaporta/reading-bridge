@@ -63,7 +63,7 @@ if (!repo) {
 }
 
 const { NODES, BAND_INFO, BANDS, GRAPH_VERSION } = await import(pathToFileURL(path.join(repo, 'src/graph/graph.ts')).href);
-const { normSkill, choiceProblems, giveawayProblems, trimTo, SAID, FIGURED } = await import(pathToFileURL(path.join(repo, 'scripts/mine/checks.mjs')).href);
+const { normSkill, choiceProblems, giveawayProblems, lengthProblems, LENGTH_CAP, trimTo, SAID, FIGURED } = await import(pathToFileURL(path.join(repo, 'scripts/mine/checks.mjs')).href);
 const { mapTarget, needsRetag, validateMap } = await import(pathToFileURL(path.join(repo, 'scripts/mine/nodemap.mjs')).href);
 const MAP_FILE = path.join(repo, 'scripts/mine/node-map.json');
 const NODE_MAP = fs.existsSync(MAP_FILE) ? JSON.parse(fs.readFileSync(MAP_FILE, 'utf8')) : {};
@@ -278,7 +278,7 @@ const QUESTION_RULES = (band) => `QUESTION RULES:
 - All 4 choices match in length (within about a quarter in words), grammar and specificity. The answer must not be the longest or the most detailed, and must not be the only choice that reuses the passage's words: wrong choices may reuse passage words too.
 - For questions about evidence or quotes (details.cite-evidence and similar), all 4 choices are exact quotes from the passage of similar length.
 - Exactly one answer is defensible from the passage alone; no outside knowledge needed.
-- Words and sentences in the question and choices are no harder than the passage's level (${BAND_INFO[band].gradeLabel}).
+- Words and sentences in the question and choices are no harder than the passage's level (${BAND_INFO[band].gradeLabel}): use the band's simple, everyday words.${LENGTH_CAP[band] ? `\n- Keep it short for a young reader: the question plus all 4 choices together are at most ${LENGTH_CAP[band]} words${band === 'T0' ? ', and each choice is 1 to 4 words' : ''}.` : ''}
 - "kind" is "stated" if the text says it, "inferred" if the reader has to work it out. "explain" is one short sentence pointing to the evidence.
 
 EXAMPLES:
@@ -466,6 +466,9 @@ function verdicts(p, w) {
     const give = giveawayProblems(numbered(p).flat().map((x) => x.text).join(' '), q);
     gates.giveaway = give.length === 0;
     problems.push(...give);
+    const len = lengthProblems(p.band, q);
+    gates.length = len.length === 0;
+    problems.push(...len);
     const r = (w.review?.questions ?? []).find((x) => x.n === i + 1);
     gates.blind = !!r && same(r.choice) === same(q.answer);
     if (!gates.blind) problems.push(`blind answer: picked "${r?.choice}", key "${q.answer}"`);
