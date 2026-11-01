@@ -66,6 +66,7 @@ if (!repo) {
 const { NODES, BAND_INFO, BANDS, GRAPH_VERSION } = await import(pathToFileURL(path.join(repo, 'src/graph/graph.ts')).href);
 const { normSkill, choiceProblems, giveawayProblems, lengthProblems, LENGTH_CAP, trimTo, SAID, FIGURED } = await import(pathToFileURL(path.join(repo, 'scripts/mine/checks.mjs')).href);
 const { mapTarget, needsRetag, validateMap } = await import(pathToFileURL(path.join(repo, 'scripts/mine/nodemap.mjs')).href);
+const { applyOverrides } = await import(pathToFileURL(path.join(repo, 'scripts/mine/overrides.mjs')).href);
 const MAP_FILE = path.join(repo, 'scripts/mine/node-map.json');
 const NODE_MAP = fs.existsSync(MAP_FILE) ? JSON.parse(fs.readFileSync(MAP_FILE, 'utf8')) : {};
 const validNode = (id) => NODES.some((n) => n.id === id);
@@ -638,6 +639,19 @@ function collect() {
           problems: v.problems,
         });
       });
+  }
+  // Hand-checked fixes last (scripts/mine/overrides.mjs); patched questions go through the code gates again.
+  const overridesFile = path.join(MINED, 'overrides.json');
+  if (fs.existsSync(overridesFile)) {
+    const pairById = new Map(pairs.map((x) => [x.id, x]));
+    const counts = applyOverrides(items, JSON.parse(fs.readFileSync(overridesFile, 'utf8')), (item) => {
+      const p = BY_ID.get(item.passageId) ?? pairById.get(item.passageId);
+      const q = { skill: item.target, prompt: item.prompt, answer: item.answer, lures: item.lures, evidence: item.evidence, kind: item.kind };
+      if (!p) return ['passage not found'];
+      if (!validNode(item.target)) return [`unknown skill ${item.target}`];
+      return [...codeProblems(p, q), ...choiceProblems(q), ...giveawayProblems(numbered(p).flat().map((x) => x.text).join(' '), q), ...lengthProblems(p.band, q)];
+    });
+    console.log(`  overrides: ${counts.applied} applied (${counts.failedRecheck} failed the gates after), ${counts.dropped} dropped, ${counts.stale} stale, ${counts.missing} not found`);
   }
   fs.writeFileSync(path.join(MINED, 'items.json'), JSON.stringify({ generatedAt: new Date().toISOString(), items }, null, 1) + '\n');
   const passed = items.filter((i) => i.passed);
