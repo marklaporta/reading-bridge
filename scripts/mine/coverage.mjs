@@ -1,6 +1,7 @@
-// Coverage report for mined real-text passages: for every graph node, how many
-// mined passages sit at its band and how many questions on them have passed the
-// gates. Writes docs/coverage.md and docs/coverage.json.
+// Coverage report for real text: for every graph node, how many mined passages sit
+// at its band and how many real items the app has for it (mined questions that
+// passed the gates, after the node map, plus data-table items). Writes
+// docs/coverage.md and docs/coverage.json.
 //
 // usage: node scripts/mine/coverage.mjs <repo dir>
 import fs from 'node:fs';
@@ -17,6 +18,11 @@ const mined = Object.fromEntries(BANDS.map((b) => [b, JSON.parse(fs.readFileSync
 const stats = JSON.parse(fs.readFileSync(path.join(repo, 'src/content/mined/stats.json'), 'utf8'));
 const itemsFile = path.join(repo, 'src/content/mined/items.json');
 const items = fs.existsSync(itemsFile) ? JSON.parse(fs.readFileSync(itemsFile, 'utf8')).items : [];
+// What the app loads: passed mined items after the node map, and data-table items.
+const minedBank = JSON.parse(fs.readFileSync(path.join(repo, 'src/content/mined/bank.json'), 'utf8')).items;
+const dataBank = JSON.parse(fs.readFileSync(path.join(repo, 'src/content/data/bank.json'), 'utf8')).items;
+/** A skill with fewer real items than this still leans on retellings and templates. */
+const THIN = 8;
 
 // Skills where real text is expected to fall short, and the least synthetic fallback.
 const GAPS = [
@@ -47,14 +53,25 @@ const GAPS = [
   },
 ];
 
+const count = (list) => list.reduce((m, i) => m.set(i.target, (m.get(i.target) ?? 0) + 1), new Map());
+const minedBy = count(minedBank);
+const dataBy = count(dataBank);
 const rows = NODES.map((n) => {
-  const nodeItems = items.filter((i) => i.target === n.id && i.passed);
-  return { id: n.id, name: n.name, band: n.band, available: n.available, minedPassagesAtBand: mined[n.band].length, passedItems: nodeItems.length };
+  const minedItems = minedBy.get(n.id) ?? 0;
+  const dataItems = dataBy.get(n.id) ?? 0;
+  // The app opens a skill with templates (graph AVAILABLE) or at least THIN items from one real source (items.ts).
+  const available = n.available || minedItems >= THIN || dataItems >= THIN;
+  return { id: n.id, name: n.name, band: n.band, available, minedPassagesAtBand: mined[n.band].length, minedItems, dataItems, realItems: minedItems + dataItems };
 });
+const written = items.length;
+const passed = items.filter((i) => i.passed).length;
 
 const report = {
   generatedAt: new Date().toISOString(),
-  stage: items.length ? 'questions generated' : 'passages mined; skill tagging and questions not run yet (model stages)',
+  stage: items.length ? 'questions generated and reviewed' : 'passages mined; questions not generated yet',
+  questionsWritten: written,
+  questionsPassed: passed,
+  realItemsInApp: minedBank.length + dataBank.length,
   passagesPerBand: Object.fromEntries(BANDS.map((b) => [b, mined[b].length])),
   booksPerBand: Object.fromEntries(BANDS.map((b) => [b, new Set(mined[b].map((p) => p.book)).size])),
   wordsPerBand: Object.fromEntries(BANDS.map((b) => [b, mined[b].reduce((a, p) => a + p.words, 0)])),
@@ -74,14 +91,23 @@ for (const b of BANDS) {
   md.push(`| ${b} | ${BAND_INFO[b].gradeLabel} | ${report.passagesPerBand[b]} | ${report.booksPerBand[b]} | ${report.wordsPerBand[b].toLocaleString('en-US')} | ${top} |`);
 }
 md.push('', 'Each passage keeps the author\'s words; any light edit (a modern spelling, a removed footnote marker or bracketed note) is listed with it. All passed a keyword screen (slurs and racial terms always; graphic violence for T0 to T3) and skip chapters named in the corpus content notes. The model screen for appropriateness is still pending.', '');
-md.push('## Nodes', '');
-md.push('Real-text questions per node come from the model stages (skill affordances, then question generation and review), which have not run yet, so every node shows 0 passed items for now.', '');
-md.push('| Node | Skill | Has questions in the app today | Mined passages at its band | Passed real-text items |', '| --- | --- | --- | --- | --- |');
-for (const r of rows) md.push(`| \`${r.id}\` | ${r.name} | ${r.available ? 'yes' : 'no (coming later)'} | ${r.minedPassagesAtBand} | ${r.passedItems} |`);
+md.push(`Questions written: ${written.toLocaleString('en-US')}; passed every gate: ${passed.toLocaleString('en-US')}. Real items in the app: ${minedBank.length.toLocaleString('en-US')} mined + ${dataBank.length} data-table = ${report.realItemsInApp.toLocaleString('en-US')} (after the node map).`, '');
+const thin = rows.filter((r) => r.realItems > 0 && r.realItems < THIN);
+const none = rows.filter((r) => r.realItems === 0);
+md.push(`## Gaps: skills with real items but fewer than ${THIN} (${thin.length})`, '');
+for (const r of [...thin].sort((a, b) => a.realItems - b.realItems || a.id.localeCompare(b.id))) md.push(`- \`${r.id}\` (${r.name}): ${r.realItems}${r.available ? '' : ' (no questions in the app yet)'}`);
+md.push('', `## Gaps: skills with no real items (${none.length})`, '');
+for (const b of BANDS) {
+  const at = none.filter((r) => r.band === b);
+  if (at.length) md.push(`- **${b}** (${at.length}): ${at.map((r) => `\`${r.id.split('@')[0]}\`${r.available ? ' (templates only)' : ''}`).join(', ')}`);
+}
+md.push('', '## Nodes', '');
+md.push('| Node | Skill | Has questions in the app today | Mined passages at its band | Passed mined items | Data-table items | Real items |', '| --- | --- | --- | --- | --- | --- | --- |');
+for (const r of rows) md.push(`| \`${r.id}\` | ${r.name} | ${r.available ? 'yes' : 'no (coming later)'} | ${r.minedPassagesAtBand} | ${r.minedItems} | ${r.dataItems} | ${r.realItems} |`);
 md.push('', '## Where real text is likely to fall short', '');
 for (const g of GAPS) {
   md.push(`- **${g.nodes.map((n) => `\`${n}\``).join(', ')}**: ${g.why}`, `  - Least synthetic fallback: ${g.fallback}`);
 }
 md.push('', 'No synthetic passages are generated for these without asking first.', '');
 fs.writeFileSync(path.join(repo, 'docs/coverage.md'), md.join('\n'));
-console.log(report.passagesPerBand, 'words', report.wordsPerBand);
+console.log(report.passagesPerBand, `written ${written} passed ${passed} real in app ${report.realItemsInApp}; thin ${thin.length} none ${none.length}`);
