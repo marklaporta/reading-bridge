@@ -1,6 +1,11 @@
 {
  "id": "us-constitution-t7-004",
  "band": "T7",
+ "force": [
+  "structure.text-structure@T7",
+  "sentences.transitions@T7",
+  "pov.author-purpose@T7"
+ ],
  "previous": [
   {
    "writer": {
@@ -227,231 +232,232 @@
     }
    },
    "graphVersion": 2
-  }
- ],
- "writer": {
-  "screen": {
-   "ok": true,
-   "issues": []
-  },
-  "skills": [
-   {
-    "skill": "details.key-details@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The sentence states exactly when Congress must meet, which supports a 'when' question."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The single long sentence has a main rule and an 'unless' exception that readers must combine correctly."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "'Appoint' usually means naming a person to a job, but here it means setting a day."
-   }
-  ],
-  "questions": [
-   {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, when must Congress meet if no law names a different day?",
-    "answer": "On the first Monday in December",
-    "lures": [
-     [
-      "On the first Monday in January",
-      "plausible"
-     ],
-     [
-      "On a day the President chooses",
-      "plausible"
-     ],
-     [
-      "At least once in every year",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "The sentence says the meeting 'shall be on the first Monday in December' unless a law appoints a different day."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the meaning of the sentence?",
-    "answer": "Congress must meet every year, on a December date that a law may change.",
-    "lures": [
-     [
-      "Congress may meet only once a year, and always on the first Monday in December.",
-      "close"
-     ],
-     [
-      "Congress must meet every December unless the President chooses another day for it.",
-      "plausible"
-     ],
-     [
-      "Congress may skip its yearly meeting if it passes a law naming another day.",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "The sentence requires a meeting 'at least once in every Year' on the first Monday in December 'unless they shall by law appoint a different Day.'"
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the text, \"appoint\" most nearly means",
-    "answer": "set",
-    "lures": [
-     [
-      "hire",
-      "plausible"
-     ],
-     [
-      "equip",
-      "plausible"
-     ],
-     [
-      "suggest",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "Congress may 'by law appoint a different Day,' so 'appoint' means to set or fix a date."
-   }
-  ]
- },
- "graphVersion": 2,
- "models": {
-  "writer": {
-   "model": "opus",
-   "effort": "high"
-  },
-  "reviewer": {
-   "model": "opus",
-   "effort": "high"
-  }
- },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
-   {
-    "n": 1,
-    "choice": "On the first Monday in December",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "At least once in every year",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "On the first Monday in January",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "On a day the President chooses",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "'At least once in every year' is true in the text, but it says how often Congress meets, not when. The prompt asks for the specific day set as the default, so only the December choice answers it. This is a fair trap for careless readers."
-   },
-   {
-    "n": 2,
-    "choice": "Congress must meet every year, on a December date that a law may change.",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Congress may skip its yearly meeting if it passes a law naming another day.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Congress must meet every December unless the President chooses another day for it.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Congress may meet only once a year, and always on the first Monday in December.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The key wording is a little loose. A law could move the meeting outside December, so 'a December date that a law may change' slightly suggests the new day stays in December. Even so, it is clearly the best choice. The other choices each break the text: one lets Congress skip a meeting, one gives the choice to the President, and one says 'only once' and 'always' where the text says 'at least once' and allows a change. Possible fix: 'Congress must meet at least once a year, on the first Monday in December unless a law sets another day.'"
-   },
-   {
-    "n": 3,
-    "choice": "set",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "hire",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "equip",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "suggest",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Good multiple-meaning item. 'Hire' is the common sense of 'appoint a person,' and 'equip' is the old sense seen in 'well-appointed,' so both are believable wrong answers. In context, a law 'appoints a different Day,' which means it sets or fixes the day. 'Suggest' is too weak, because a law fixes the day rather than proposing one."
-   }
-  ]
- },
- "done": true,
- "noPassage": [
-  {
-   "id": "us-constitution-t7-004#0",
-   "choice": "On the first Monday in December",
-   "confidence": 0.85,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
   },
   {
-   "id": "us-constitution-t7-004#1",
-   "choice": "Congress must meet every year, on a December date that a law may change.",
-   "confidence": 0.85,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "us-constitution-t7-004#2",
-   "choice": "set",
-   "confidence": 0.6,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence states exactly when Congress must meet, which supports a 'when' question."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The single long sentence has a main rule and an 'unless' exception that readers must combine correctly."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Appoint' usually means naming a person to a job, but here it means setting a day."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, when must Congress meet if no law names a different day?",
+      "answer": "On the first Monday in December",
+      "lures": [
+       [
+        "On the first Monday in January",
+        "plausible"
+       ],
+       [
+        "On a day the President chooses",
+        "plausible"
+       ],
+       [
+        "At least once in every year",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says the meeting 'shall be on the first Monday in December' unless a law appoints a different day."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the meaning of the sentence?",
+      "answer": "Congress must meet every year, on a December date that a law may change.",
+      "lures": [
+       [
+        "Congress may meet only once a year, and always on the first Monday in December.",
+        "close"
+       ],
+       [
+        "Congress must meet every December unless the President chooses another day for it.",
+        "plausible"
+       ],
+       [
+        "Congress may skip its yearly meeting if it passes a law naming another day.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence requires a meeting 'at least once in every Year' on the first Monday in December 'unless they shall by law appoint a different Day.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the text, \"appoint\" most nearly means",
+      "answer": "set",
+      "lures": [
+       [
+        "hire",
+        "plausible"
+       ],
+       [
+        "equip",
+        "plausible"
+       ],
+       [
+        "suggest",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "Congress may 'by law appoint a different Day,' so 'appoint' means to set or fix a date."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "On the first Monday in December",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "At least once in every year",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "On the first Monday in January",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "On a day the President chooses",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'At least once in every year' is true in the text, but it says how often Congress meets, not when. The prompt asks for the specific day set as the default, so only the December choice answers it. This is a fair trap for careless readers."
+     },
+     {
+      "n": 2,
+      "choice": "Congress must meet every year, on a December date that a law may change.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Congress may skip its yearly meeting if it passes a law naming another day.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Congress must meet every December unless the President chooses another day for it.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Congress may meet only once a year, and always on the first Monday in December.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key wording is a little loose. A law could move the meeting outside December, so 'a December date that a law may change' slightly suggests the new day stays in December. Even so, it is clearly the best choice. The other choices each break the text: one lets Congress skip a meeting, one gives the choice to the President, and one says 'only once' and 'always' where the text says 'at least once' and allows a change. Possible fix: 'Congress must meet at least once a year, on the first Monday in December unless a law sets another day.'"
+     },
+     {
+      "n": 3,
+      "choice": "set",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "hire",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "equip",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "suggest",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Good multiple-meaning item. 'Hire' is the common sense of 'appoint a person,' and 'equip' is the old sense seen in 'well-appointed,' so both are believable wrong answers. In context, a law 'appoints a different Day,' which means it sets or fixes the day. 'Suggest' is too weak, because a law fixes the day rather than proposing one."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "us-constitution-t7-004#0",
+     "choice": "On the first Monday in December",
+     "confidence": 0.85,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "us-constitution-t7-004#1",
+     "choice": "Congress must meet every year, on a December date that a law may change.",
+     "confidence": 0.85,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "us-constitution-t7-004#2",
+     "choice": "set",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "graphVersion": 2
   }
  ]
 }

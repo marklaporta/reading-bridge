@@ -379,7 +379,7 @@ Reply with JSON only:
 /** What each compare.* node asks of a pair. */
 const PAIR_HINTS = {
   'compare.across-genres': 'How the two kinds of text treat the same topic differently: what each includes, stresses or leaves out, and how its form (memoir, speech, essay, legal text, journal, novel) shapes that.',
-  'compare.cross-text': 'SAT Cross-Text Connections: quote or closely paraphrase a specific claim in one text and ask how the author of the other text would most likely respond to it, based only on what that other excerpt says.',
+  'compare.cross-text': 'SAT Cross-Text Connections: point to a claim in one text by where it is ("the claim in the last sentence of Text A", "Text B\'s main claim") without quoting or restating it, and ask how the author of the other text would most likely respond, based only on what that other excerpt says.',
   'compare.synthesis': 'SAT Rhetorical Synthesis: "A student wants to <goal: stress a difference / show a similarity / introduce Text B to a reader of Text A>, using both texts. Which choice most effectively does this?" Choices are single sentences a student might write; only one accurately uses both excerpts to meet the goal.',
 };
 
@@ -391,7 +391,7 @@ ${textOf(p)}
 
 1. SCREEN: are both texts appropriate for readers aged ${AGE[p.band]}?
 
-2. QUESTIONS: up to 3 questions on the skill ${node.id} (${node.name}: ${node.description}). ${PAIR_HINTS[node.id.split('@')[0]] ?? ''} Each needs both texts, and evidence ids come from both. Refer to the texts only as "Text A" and "Text B" (or "the author of Text A"): never name the authors or titles in the question or choices. Ask about the specific wording, details and reasoning of these two excerpts, not about the authors' well-known views or the documents' reputations: a reader who knows both authors well but has not read these excerpts must not be able to pick the answer.
+2. QUESTIONS: up to 3 questions on the skill ${node.id} (${node.name}: ${node.description}). ${PAIR_HINTS[node.id.split('@')[0]] ?? ''} Each needs both texts, and evidence ids come from both. Refer to the texts only as "Text A" and "Text B" (or "the author of Text A"): never name the authors or titles in the question or choices. Never quote either text in the question, and don't restate what a text says there: the reader must get it from the excerpts. No wrong choice may be the answer with Text A and Text B swapped. Ask about the specific wording, details and reasoning of these two excerpts, not about the authors' well-known views or the documents' reputations: a reader who knows both authors well but has not read these excerpts must not be able to pick the answer.
 ${QUESTION_RULES(p.band)}
 
 Reply with JSON only:
@@ -458,12 +458,20 @@ function wordingFk(q) {
   return 0.39 * (ws.length / parts.length) + 11.8 * (syl / Math.max(1, ws.length)) - 15.59;
 }
 
+/** A quotation of 4 or more words in the question that comes from the texts. */
+function stemQuotes(p, prompt) {
+  const text = same(numbered(p).flat().map((x) => x.text).join(' '));
+  return [...(prompt ?? '').matchAll(/["“‘']([^"”’']{12,})["”’']/g)].some((m) => wordsOf(m[1]).length >= 4 && text.includes(same(m[1])));
+}
+
 function codeProblems(p, q) {
   const ids = new Set(numbered(p).flat().map((s) => s.id));
   const out = [];
   const node = NODES.find((n) => n.id === q.skill);
   if (!node || node.band !== p.band) out.push('skill not at this band');
   if (p.pair && node && node.id !== p.node) out.push(`pair question on ${node.id}, not ${p.node}`);
+  if (p.pair && (q.lures ?? []).some((l) => same(l[0]) !== same(q.answer) && same(l[0]) === same(swapAB(q.answer)))) out.push('a wrong choice is the answer with Text A and Text B swapped');
+  if (p.pair && stemQuotes(p, q.prompt)) out.push('the question quotes the texts');
   const choices = [q.answer, ...(q.lures ?? []).map((l) => l[0])];
   if (new Set(choices.map(same)).size !== choices.length) out.push('duplicate choices');
   const two = q.skill?.startsWith('infer.said-or-figured');
@@ -502,15 +510,29 @@ async function processPassage(p) {
     w.models = { ...w.models, reviewer: m };
     save();
   }
+  if (p.pair && !w.swap) {
+    // A/B-swap check: the same questions on the excerpts swapped and relabelled. A fair
+    // cross-text key depends on which text says what, so it should stop being the pick.
+    const m = stage('reviewer', p.band, qs.map((q) => q.skill));
+    w.swap = await claude(m, reviewerPrompt(swapped(p), qs));
+    w.models = { ...w.models, swap: m };
+    save();
+  }
   w.done = true;
   save();
   return w;
 }
 
+/** A pair with its two excerpts swapped: what was Text B is shown as Text A. */
+const swapped = (p) => ({ ...p, pair: { a: p.pair.b, b: p.pair.a } });
+/** A choice with "Text A" and "Text B" exchanged. */
+const swapAB = (t) => (t ?? '').replace(/Text ([AB])/g, (_, x) => `Text ${x === 'A' ? 'B' : 'A'}`);
+
 async function noPassageChecks(works) {
   const pending = [];
   for (const w of works) {
-    if (!w.review || w.noPassage) continue;
+    // Pairs get the A/B-swap check instead.
+    if (!w.review || w.noPassage || w.id.startsWith('pair-')) continue;
     (w.writer.questions ?? []).slice(0, 3).forEach((q, i) => pending.push({ w, id: `${w.id}#${i}`, q: { ...q, skill: normSkill(q.skill, w.band) } }));
   }
   // Batch questions that share a model and effort.
@@ -578,9 +600,16 @@ function verdicts(p, w) {
     const obvious = (r?.lures ?? []).filter((l) => l?.obviousWithoutReading);
     gates.lures = obvious.length === 0;
     if (!gates.lures) problems.push(`wrong choices obvious without reading: ${obvious.map((l) => `"${l.choice}"`).join(', ')}`);
-    const np = (w.noPassage ?? []).find((x) => x.id === `${w.id}#${i}`);
-    gates.needsPassage = !np || !(same(np.choice) === same(q.answer) && np.confidence >= 0.6);
-    if (!gates.needsPassage) problems.push('answerable without the passage');
+    if (p.pair) {
+      // Pairs: the key must stop being the pick once the excerpts swap places.
+      const s = (w.swap?.questions ?? []).find((x) => x.n === i + 1);
+      gates.swap = !!s && same(s.choice) !== same(q.answer);
+      if (!gates.swap) problems.push(s ? 'key still picked with Text A and Text B swapped' : 'no A/B-swap check yet');
+    } else {
+      const np = (w.noPassage ?? []).find((x) => x.id === `${w.id}#${i}`);
+      gates.needsPassage = !np || !(same(np.choice) === same(q.answer) && np.confidence >= 0.6);
+      if (!gates.needsPassage) problems.push('answerable without the passage');
+    }
     if (r?.note) problems.push(`note: ${r.note}`);
     return { q, gates, passed: Object.values(gates).every(Boolean), problems };
   });
@@ -813,7 +842,9 @@ if (flag('--collect')) {
 if (!flag('--collect') && !flag('--retag')) {
   const todo = selection().filter((p) => {
     const f = workFile(p.id, p.band);
-    return !(fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8')).done);
+    if (!fs.existsSync(f)) return true;
+    const w = JSON.parse(fs.readFileSync(f, 'utf8'));
+    return !w.done || (p.pair && w.review && !w.swap);
   });
   console.log(`${todo.length} passages to process`);
   const t0 = Date.now();

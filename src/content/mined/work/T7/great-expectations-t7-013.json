@@ -227,6 +227,178 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence 2 directly describes the old man's condition and appearance, which supports a fair 'according to the text' question."
+     },
+     {
+      "skill": "details.cite-evidence@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The phrase 'well cared for' is clear evidence that others look after the old man, and the passage offers other quotes of similar length as fair alternatives."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, how is the old man described?",
+      "answer": "cheerful and well cared for, but very deaf",
+      "lures": [
+       [
+        "cheerful and well dressed, but very lonely",
+        "plausible"
+       ],
+       [
+        "gloomy and neglected, but very clever",
+        "opposite"
+       ],
+       [
+        "clean and comfortable, but nearly blind",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 says the old man is 'cheerful, comfortable, and well cared for, but intensely deaf.'"
+     },
+     {
+      "skill": "details.cite-evidence@T7",
+      "prompt": "Which quotation from the text best supports the claim that someone looks after the old man?",
+      "answer": "\"clean, cheerful, comfortable, and well cared for\"",
+      "lures": [
+       [
+        "\"a very old man in a flannel coat\"",
+        "word-match"
+       ],
+       [
+        "\"There we found, sitting by a fire\"",
+        "plausible"
+       ],
+       [
+        "\"I expressed the readiness I felt\"",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Being 'well cared for' shows directly that someone takes care of the old man, while the other quotes only give his age, his place, or the narrator's mood."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Short public-domain excerpt (Dickens, Great Expectations) with no sensitive content. The old-fashioned wording is clear enough for readers aged 16 to 18.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "cheerful and well cared for, but very deaf",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "gloomy and neglected, but very clever",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "clean and comfortable, but nearly blind",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "cheerful and well dressed, but very lonely",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only the key matches s2 in both halves ('intensely deaf' = 'very deaf'). The lures 'clean and comfortable, but nearly blind' and 'cheerful and well dressed, but very lonely' are good half-right distractors because the first half fits the text and the second half does not. 'gloomy and neglected' contradicts the text and differs in structure from the other choices, but it is not absurd if you have not read the passage. The question is easy for SAT level but acceptable for a key-details item."
+     },
+     {
+      "n": 2,
+      "choice": "\"clean, cheerful, comfortable, and well cared for\"",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "\"I expressed the readiness I felt\"",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "\"a very old man in a flannel coat\"",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "\"There we found, sitting by a fire\"",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Exactly one defensible answer. Weakness: the key contains 'well cared for,' which almost restates the claim 'someone looks after the old man.' A test-taker can pick it by word-matching without reading or weighing evidence, so the item does not discriminate at SAT level. 'I expressed the readiness I felt' does not mention the old man or care at all and can be ruled out without reading. 'sitting by a fire' (suggests warmth or comfort) and 'flannel coat' (suggests decent clothing) are reasonable weak-support distractors. To fix: rephrase the claim so it doesn't echo the key's wording, e.g. 'the old man is not neglected' or 'the old man's needs are attended to'."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-013#0",
+     "choice": "cheerful and well cared for, but very deaf",
+     "confidence": 0.7,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-013#1",
+     "choice": "\"clean, cheerful, comfortable, and well cared for\"",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "graphVersion": 2,
+   "retag": {
+    "1": {
+     "from": "details.cite-evidence@T7",
+     "target": "details.cite-evidence@T7",
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
@@ -238,34 +410,91 @@
    {
     "skill": "details.key-details@T7",
     "evidence": [
+     "s1",
      "s2"
     ],
-    "why": "Sentence 2 directly describes the old man's condition and appearance, which supports a fair 'according to the text' question."
+    "why": "The text says where the old man was found: sitting by a fire inside the castle."
    },
    {
-    "skill": "details.cite-evidence@T7",
+    "skill": "sentences.linking-words@T7",
     "evidence": [
      "s2"
     ],
-    "why": "The phrase 'well cared for' is clear evidence that others look after the old man, and the passage offers other quotes of similar length as fair alternatives."
+    "why": "In s2, 'but' sets the man's deafness against a list of good qualities."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "evidence": [
+     "s2"
+    ],
+    "why": "s2 is a long sentence with a list and a contrast, so it is fair to ask what it says overall."
    }
   ],
   "questions": [
    {
     "skill": "details.key-details@T7",
-    "prompt": "According to the text, how is the old man described?",
-    "answer": "cheerful and well cared for, but very deaf",
+    "prompt": "According to the text, where did the narrator and his companion find the old man?",
+    "answer": "Sitting by a fire inside the castle",
     "lures": [
      [
-      "cheerful and well dressed, but very lonely",
+      "Standing at the front gate of the castle",
       "plausible"
      ],
      [
-      "gloomy and neglected, but very clever",
+      "Sitting by a window outside the castle",
       "opposite"
      ],
      [
-      "clean and comfortable, but nearly blind",
+      "Working in a small garden near the castle",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "s1 says they went into the castle, and s2 says the man was found sitting by a fire."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In sentence 2, the word \"but\" mainly shows that",
+    "answer": "the man's deafness contrasts with his good condition",
+    "lures": [
+     [
+      "the man's deafness was caused by his great age",
+      "plausible"
+     ],
+     [
+      "the man's deafness adds to his good condition",
+      "opposite"
+     ],
+     [
+      "the man's cheerful mood is explained by his deafness",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "'But' turns from the good words 'clean, cheerful, comfortable, and well cared for' to the drawback 'intensely deaf.'"
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what sentence 2 says about the old man?",
+    "answer": "He was content and well looked after, though very hard of hearing.",
+    "lures": [
+     [
+      "He was clean and cheerful, but he was lonely and ignored.",
+      "opposite"
+     ],
+     [
+      "He was weak and sickly, though kept warm beside a fire.",
+      "word-match"
+     ],
+     [
+      "He was very deaf and could no longer care for himself.",
       "close"
      ]
     ],
@@ -273,31 +502,7 @@
      "s2"
     ],
     "kind": "stated",
-    "explain": "Sentence 2 says the old man is 'cheerful, comfortable, and well cared for, but intensely deaf.'"
-   },
-   {
-    "skill": "details.cite-evidence@T7",
-    "prompt": "Which quotation from the text best supports the claim that someone looks after the old man?",
-    "answer": "\"clean, cheerful, comfortable, and well cared for\"",
-    "lures": [
-     [
-      "\"a very old man in a flannel coat\"",
-      "word-match"
-     ],
-     [
-      "\"There we found, sitting by a fire\"",
-      "plausible"
-     ],
-     [
-      "\"I expressed the readiness I felt\"",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "inferred",
-    "explain": "Being 'well cared for' shows directly that someone takes care of the old man, while the other quotes only give his age, his place, or the narrator's mood."
+    "explain": "s2 calls him 'cheerful, comfortable, and well cared for, but intensely deaf.'"
    }
   ]
  },
@@ -314,12 +519,13 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Short public-domain excerpt (Dickens, Great Expectations) with no sensitive content. The old-fashioned wording is clear enough for readers aged 16 to 18.",
+  "appropriateNote": "Public-domain passage (Dickens, Great Expectations) with mild, age-appropriate content. 'Intensely deaf' is slightly old-fashioned but clear for readers aged 16 to 18.",
   "questions": [
    {
     "n": 1,
-    "choice": "cheerful and well cared for, but very deaf",
+    "choice": "Sitting by a fire inside the castle",
     "evidence": [
+     "s1",
      "s2"
     ],
     "oneAnswer": true,
@@ -327,23 +533,23 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "gloomy and neglected, but very clever",
+      "choice": "Sitting by a window outside the castle",
       "obviousWithoutReading": false
      },
      {
-      "choice": "clean and comfortable, but nearly blind",
+      "choice": "Standing at the front gate of the castle",
       "obviousWithoutReading": false
      },
      {
-      "choice": "cheerful and well dressed, but very lonely",
+      "choice": "Working in a small garden near the castle",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Only the key matches s2 in both halves ('intensely deaf' = 'very deaf'). The lures 'clean and comfortable, but nearly blind' and 'cheerful and well dressed, but very lonely' are good half-right distractors because the first half fits the text and the second half does not. 'gloomy and neglected' contradicts the text and differs in structure from the other choices, but it is not absurd if you have not read the passage. The question is easy for SAT level but acceptable for a key-details item."
+    "note": "s1 says they went into the castle and s2 says they found him sitting by a fire, so only one answer is defensible. This is a very literal recall item and easy for SAT-age readers, but it is acceptable. 'By a window outside the castle' reads a little oddly, though it is not absurd."
    },
    {
     "n": 2,
-    "choice": "\"clean, cheerful, comfortable, and well cared for\"",
+    "choice": "the man's deafness contrasts with his good condition",
     "evidence": [
      "s2"
     ],
@@ -352,52 +558,75 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "\"I expressed the readiness I felt\"",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "\"a very old man in a flannel coat\"",
+      "choice": "the man's deafness was caused by his great age",
       "obviousWithoutReading": false
      },
      {
-      "choice": "\"There we found, sitting by a fire\"",
+      "choice": "the man's cheerful mood is explained by his deafness",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "the man's deafness adds to his good condition",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Exactly one defensible answer. Weakness: the key contains 'well cared for,' which almost restates the claim 'someone looks after the old man.' A test-taker can pick it by word-matching without reading or weighing evidence, so the item does not discriminate at SAT level. 'I expressed the readiness I felt' does not mention the old man or care at all and can be ruled out without reading. 'sitting by a fire' (suggests warmth or comfort) and 'flannel coat' (suggests decent clothing) are reasonable weak-support distractors. To fix: rephrase the claim so it doesn't echo the key's wording, e.g. 'the old man is not neglected' or 'the old man's needs are attended to'."
+    "note": "'But' sets 'clean, cheerful, comfortable, and well cared for' against 'intensely deaf', which is a contrast. The cause lure is plausible from real-world knowledge, but the text does not state a cause, and the item asks about the function of 'but'. The 'adds to' lure is ruled out by knowing what 'but' does, which is the skill being tested, so it is a fair lure."
+   },
+   {
+    "n": 3,
+    "choice": "He was content and well looked after, though very hard of hearing.",
+    "evidence": [
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "He was clean and cheerful, but he was lonely and ignored.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He was weak and sickly, though kept warm beside a fire.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He was very deaf and could no longer care for himself.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The key accurately paraphrases s2: 'cheerful, comfortable' becomes content, 'well cared for' becomes well looked after, and 'intensely deaf' becomes very hard of hearing. Each lure contradicts or adds to the text. One minor issue: the key is the only choice that keeps the full positive-then-'though' structure of s2, which may slightly cue test-wise readers. 'Could no longer care for himself' is an unsupported inference and is correctly wrong."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "great-expectations-t7-013#0",
-   "choice": "cheerful and well cared for, but very deaf",
-   "confidence": 0.7,
+   "id": "great-expectations-t7-013#2",
+   "choice": "He was content and well looked after, though very hard of hearing.",
+   "confidence": 0.85,
    "model": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "medium"
    }
   },
   {
    "id": "great-expectations-t7-013#1",
-   "choice": "\"clean, cheerful, comfortable, and well cared for\"",
-   "confidence": 0.9,
+   "choice": "the man's deafness contrasts with his good condition",
+   "confidence": 0.8,
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-013#0",
+   "choice": "Sitting by a fire inside the castle",
+   "confidence": 0.5,
    "model": {
     "model": "sonnet",
     "effort": "medium"
    }
   }
- ],
- "retag": {
-  "1": {
-   "from": "details.cite-evidence@T7",
-   "target": "details.cite-evidence@T7",
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  }
- }
+ ]
 }

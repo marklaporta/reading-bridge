@@ -248,6 +248,237 @@
     }
    },
    "graphVersion": 1
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T6",
+      "evidence": [
+       "s14"
+      ],
+      "why": "Watson states exactly where the gloves were worn through."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "evidence": [
+       "s6",
+       "s7",
+       "s8"
+      ],
+      "why": "Holmes argues that overlooked small things carry importance."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "evidence": [
+       "s8"
+      ],
+      "why": "'great issues that may hang from a boot-lace' is figurative."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T6",
+      "prompt": "According to the text, where were the woman's gloves worn through?",
+      "answer": "At the right forefinger",
+      "lures": [
+       [
+        "At the left forefinger",
+        "close"
+       ],
+       [
+        "At the right thumb",
+        "plausible"
+       ],
+       [
+        "At the neck and sleeves",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s14"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 14 says the gloves 'were worn through at the right forefinger.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "The passage most strongly suggests that Holmes believes that",
+      "answer": "small details can reveal important things",
+      "lures": [
+       [
+        "clues are usually invisible to everyone",
+        "opposite"
+       ],
+       [
+        "Watson can never learn to observe",
+        "close"
+       ],
+       [
+        "the woman's problem was quite difficult",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s6",
+       "s7",
+       "s8"
+      ],
+      "kind": "inferred",
+      "explain": "Holmes says things are 'not invisible but unnoticed' and stresses sleeves, thumb-nails and boot-laces as meaningful."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "prompt": "What does Holmes mean by \"the great issues that may hang from a boot-lace\"?",
+      "answer": "Big conclusions can come from tiny details",
+      "lures": [
+       [
+        "A boot-lace can hold up heavy weights",
+        "literal"
+       ],
+       [
+        "Boot-laces are often the real problem",
+        "plausible"
+       ],
+       [
+        "Loose laces can trip careless people",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s8"
+      ],
+      "kind": "inferred",
+      "explain": "The phrase figuratively claims that important findings may rest on the smallest clues."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "At the right forefinger",
+      "evidence": [
+       "s14"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "At the right thumb",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "At the left forefinger",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "At the neck and sleeves",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Clear literal detail from s14."
+     },
+     {
+      "n": 2,
+      "choice": "small details can reveal important things",
+      "evidence": [
+       "s7",
+       "s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "clues are usually invisible to everyone",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the woman's problem was quite difficult",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Watson can never learn to observe",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Supported by Holmes stressing sleeves, thumb-nails, boot-laces; others contradicted by text (trite problem s2, 'not invisible' s6)."
+     },
+     {
+      "n": 3,
+      "choice": "Big conclusions can come from tiny details",
+      "evidence": [
+       "s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Loose laces can trip careless people",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A boot-lace can hold up heavy weights",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Boot-laces are often the real problem",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Tests figurative meaning; distractors are literal readings."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "adventures-of-sherlock-holmes-t6-006#0",
+     "choice": "At the right forefinger",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "adventures-of-sherlock-holmes-t6-006#2",
+     "choice": "Big conclusions can come from tiny details",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "adventures-of-sherlock-holmes-t6-006#1",
+     "choice": "small details can reveal important things",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -261,41 +492,41 @@
     "evidence": [
      "s14"
     ],
-    "why": "Watson states exactly where the gloves were worn through."
+    "why": "Watson states plainly what was wrong with the woman's gloves, which supports a fair 'according to the text' question."
    },
    {
-    "skill": "infer.strongest-inference@T6",
+    "skill": "words.same-meaning@T6",
     "evidence": [
-     "s6",
-     "s7",
-     "s8"
+     "s2",
+     "s3",
+     "s4"
     ],
-    "why": "Holmes argues that overlooked small things carry importance."
+    "why": "The meaning of 'trite' can be worked out from nearby clues: there are parallel cases and the idea is old."
    },
    {
-    "skill": "words.non-literal@T6",
+    "skill": "sentences.linking-words@T6",
     "evidence": [
-     "s8"
+     "s4"
     ],
-    "why": "'great issues that may hang from a boot-lace' is figurative."
+    "why": "'However' in s4 sets the new details against the old idea of the case."
    }
   ],
   "questions": [
    {
     "skill": "details.key-details@T6",
-    "prompt": "According to the text, where were the woman's gloves worn through?",
-    "answer": "At the right forefinger",
+    "prompt": "According to Watson's description, what was wrong with the woman's gloves?",
+    "answer": "They were worn through at the right forefinger.",
     "lures": [
      [
-      "At the left forefinger",
+      "They were worn through at the left thumb.",
       "close"
      ],
      [
-      "At the right thumb",
-      "plausible"
+      "They were trimmed with a little purple plush.",
+      "word-match"
      ],
      [
-      "At the neck and sleeves",
+      "They were sewn with a few black beads.",
       "word-match"
      ]
     ],
@@ -303,57 +534,57 @@
      "s14"
     ],
     "kind": "stated",
-    "explain": "Sentence 14 says the gloves 'were worn through at the right forefinger.'"
+    "explain": "Sentence 14 says her gloves were greyish and worn through at the right forefinger."
    },
    {
-    "skill": "infer.strongest-inference@T6",
-    "prompt": "The passage most strongly suggests that Holmes believes that",
-    "answer": "small details can reveal important things",
+    "skill": "words.same-meaning@T6",
+    "prompt": "In sentence 2, Holmes calls the woman's problem \"rather a trite one.\" Which word means the same as \"trite\" as it is used here?",
+    "answer": "commonplace",
     "lures": [
      [
-      "clues are usually invisible to everyone",
+      "original",
       "opposite"
      ],
      [
-      "Watson can never learn to observe",
+      "minor",
       "close"
      ],
      [
-      "the woman's problem was quite difficult",
-      "opposite"
+      "tragic",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s6",
-     "s7",
-     "s8"
+     "s2",
+     "s3",
+     "s4"
     ],
     "kind": "inferred",
-    "explain": "Holmes says things are 'not invisible but unnoticed' and stresses sleeves, thumb-nails and boot-laces as meaningful."
+    "explain": "Holmes says there are parallel cases elsewhere and calls the idea old, so 'trite' means common and often seen before."
    },
    {
-    "skill": "words.non-literal@T6",
-    "prompt": "What does Holmes mean by \"the great issues that may hang from a boot-lace\"?",
-    "answer": "Big conclusions can come from tiny details",
+    "skill": "sentences.linking-words@T6",
+    "prompt": "In sentence 4, what does the word \"however\" show?",
+    "answer": "some details were new even though the idea was old",
     "lures": [
      [
-      "A boot-lace can hold up heavy weights",
-      "literal"
+      "every part of the problem was new to Holmes",
+      "opposite"
      ],
      [
-      "Boot-laces are often the real problem",
-      "plausible"
+      "the woman interested Holmes more than her problem",
+      "word-match"
      ],
      [
-      "Loose laces can trip careless people",
+      "the problem had already been solved at The Hague",
       "plausible"
      ]
     ],
     "evidence": [
-     "s8"
+     "s4"
     ],
     "kind": "inferred",
-    "explain": "The phrase figuratively claims that important findings may rest on the smallest clues."
+    "explain": "In sentence 4, 'however' contrasts the old idea of the case with the one or two details that were new to Holmes."
    }
   ]
  },
@@ -370,11 +601,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The excerpt from 'A Case of Identity' suits this age. There is a gap between s5 and s6: Holmes's line 'Not invisible but unnoticed, Watson' answers a remark by Watson that the excerpt leaves out. Readers may be briefly puzzled, but none of the questions depend on it. Old-fashioned words like 'vulgar' and 'well-to-do' are manageable at grade 9–10.",
   "questions": [
    {
     "n": 1,
-    "choice": "At the right forefinger",
+    "choice": "They were worn through at the right forefinger.",
     "evidence": [
      "s14"
     ],
@@ -383,70 +614,71 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "At the right thumb",
+      "choice": "They were sewn with a few black beads.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "At the left forefinger",
+      "choice": "They were trimmed with a little purple plush.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "At the neck and sleeves",
+      "choice": "They were worn through at the left thumb.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Clear literal detail from s14."
+    "note": "Good lures. The beads belong to the jacket (s12), the plush to the dress (s13), and 'left thumb' is a near-miss of the real detail. Only s14 matches."
    },
    {
     "n": 2,
-    "choice": "small details can reveal important things",
+    "choice": "commonplace",
     "evidence": [
-     "s7",
-     "s8"
+     "s2",
+     "s3",
+     "s4"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "clues are usually invisible to everyone",
+      "choice": "minor",
       "obviousWithoutReading": false
      },
      {
-      "choice": "the woman's problem was quite difficult",
+      "choice": "tragic",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Watson can never learn to observe",
+      "choice": "original",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Supported by Holmes stressing sleeves, thumb-nails, boot-laces; others contradicted by text (trite problem s2, 'not invisible' s6)."
+    "note": "Context supports 'commonplace': s3 lists earlier cases like it, and s4 says 'Old as is the idea'. 'Minor' is the strongest lure, but 'trite' means overused or unoriginal, not small, so it is not defensible. 'Original' is the opposite and is ruled out by s3–s4."
    },
    {
     "n": 3,
-    "choice": "Big conclusions can come from tiny details",
+    "choice": "some details were new even though the idea was old",
     "evidence": [
-     "s8"
+     "s4"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Loose laces can trip careless people",
+      "choice": "every part of the problem was new to Holmes",
       "obviousWithoutReading": false
      },
      {
-      "choice": "A boot-lace can hold up heavy weights",
+      "choice": "the woman interested Holmes more than her problem",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Boot-laces are often the real problem",
+      "choice": "the problem had already been solved at The Hague",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Tests figurative meaning; distractors are literal readings."
+    "note": "'However' sets the old idea against the new details. The lure 'the woman interested Holmes more than her problem' is true elsewhere in the text (s2, s5), but it is not what 'however' in s4 signals. Because the prompt points to s4, only one answer is defensible. 'Every part … was new' contradicts s4, and the text never says the Hague case was solved."
    }
   ]
  },
@@ -454,17 +686,8 @@
  "noPassage": [
   {
    "id": "adventures-of-sherlock-holmes-t6-006#0",
-   "choice": "At the right forefinger",
-   "confidence": 0.3,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "adventures-of-sherlock-holmes-t6-006#2",
-   "choice": "Big conclusions can come from tiny details",
-   "confidence": 0.9,
+   "choice": "They were worn through at the right forefinger.",
+   "confidence": 0.4,
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -472,7 +695,16 @@
   },
   {
    "id": "adventures-of-sherlock-holmes-t6-006#1",
-   "choice": "small details can reveal important things",
+   "choice": "commonplace",
+   "confidence": 0.9,
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "adventures-of-sherlock-holmes-t6-006#2",
+   "choice": "some details were new even though the idea was old",
    "confidence": 0.85,
    "model": {
     "model": "opus",
