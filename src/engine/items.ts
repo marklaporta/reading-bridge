@@ -3,8 +3,9 @@
 // each. Questions come from a passage store: today the template builders, the
 // fables, fact passages, longer texts and pairs; later, passages mined from the
 // corpus (src/content/mined/), registered with registerSource().
-import { BAND_INFO, BANDS, bandIndex, GATE_WEIGHT, markAvailable, NODE, NODES, nodeId, type Band, type Strand } from '../graph/graph';
+import { BAND_INFO, BANDS, bandIndex, GATE_WEIGHT, markAvailable, markUnavailable, NODE, NODES, nodeId, type Band, type Strand } from '../graph/graph';
 import mined from '../content/mined/bank.json';
+import excluded from '../content/mined/excluded.json';
 import data from '../content/data/bank.json';
 import { generateLesson, LESSONS } from '../content/generator';
 import { allPassageItems, type PassageItem } from '../content/passages';
@@ -423,7 +424,10 @@ interface MinedItem {
   explain: string;
 }
 
-const MINED = mined as unknown as { passages: MinedPassage[]; items: MinedItem[] };
+/** Passages the content screen keeps out (unsuitable for a young reader); applied before anything else. */
+export const EXCLUDED = new Set(Object.keys((excluded as { passages: Record<string, unknown> }).passages));
+const MINED_ALL = mined as unknown as { passages: MinedPassage[]; items: MinedItem[] };
+const MINED = { passages: MINED_ALL.passages.filter((p) => !EXCLUDED.has(p.id)), items: MINED_ALL.items.filter((i) => !EXCLUDED.has(i.passageId)) };
 // Real-text items make a skill available (including ones above T3) once there are
 // enough of them to practise and check it; fewer would make the skill a bottleneck.
 export const MIN_ITEMS_TO_OPEN = 8;
@@ -433,8 +437,6 @@ export const MIN_ITEMS_TO_OPEN = 8;
   markAvailable([...counts].filter(([, n]) => n >= MIN_ITEMS_TO_OPEN).map(([id]) => id));
 }
 
-const SAID = 'The story said it';
-const FIGURED = 'We figured it out';
 
 function minedItems(): RawItem[] {
   const passages = new Map(MINED.passages.map((p) => [p.id, p]));
@@ -446,7 +448,7 @@ function minedItems(): RawItem[] {
     const sentences = paragraphs.flat();
     const rng = makeRng([...m.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7));
     const all: Choice[] = [{ text: m.answer }, ...m.lures.map(([text, lure]) => ({ text, lure }))];
-    const choices = m.answer === SAID || m.answer === FIGURED ? [all.find((c) => c.text === SAID)!, all.find((c) => c.text === FIGURED)!] : shuffle(rng, all);
+    const choices = shuffle(rng, all);
     const evidenceParagraphs = m.evidence.map((e) => paragraphs.findIndex((para) => para.some((s) => s.id === e)) + 1);
     return [
       {
@@ -564,7 +566,8 @@ export function buildBank(raw: RawItem[]): Bank {
   const passages = new Map<string, PassageRecord>();
   for (const r of raw) {
     const item = toItem(r);
-    if (byId.has(item.id)) continue;
+    // Every question has exactly 4 choices (a 2-choice question halves the work of guessing).
+    if (byId.has(item.id) || item.question.choices.length !== 4) continue;
     items.push(item);
     byId.set(item.id, item);
     passages.set(r.passage.id, r.passage);
@@ -591,6 +594,8 @@ export function bank(): Bank {
     const real = [...minedItems(), ...dataItems()];
     const retired = retiredTargets(real);
     cached = buildBank([...real, ...templateItems(), ...passageItems(), ...extraSources.flatMap((s) => s())]);
+    // A skill left with nothing it can serve (every item screened out or invalid) has no content.
+    markUnavailable(NODES.filter((n) => n.available && !cached!.byTarget.get(n.id)?.length).map((n) => n.id));
     // Retired, not removed: a reader who has used up a skill's real-text items
     // (30 days without repeats) falls back on them instead of being pushed onto harder work.
     for (const item of cached.items) if (item.origin !== 'mined' && item.origin !== 'data' && retired.has(item.target)) item.retired = true;

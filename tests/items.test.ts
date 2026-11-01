@@ -26,7 +26,7 @@ describe('item skill tags', () => {
     for (const n of NODES.filter((x) => x.available)) expect(b.byTarget.get(n.id)?.length ?? 0, n.id).toBeGreaterThan(0);
     for (const item of b.items) {
       const q = item.question;
-      expect(q.choices.length === 4 || (q.choices.length === 2 && item.target.startsWith('infer.said-or-figured')), item.id).toBe(true);
+      expect(q.choices.length, item.id).toBe(4);
       expect(q.choices[q.answer].lure).toBeUndefined();
       expect(b.passages.has(item.passageId)).toBe(true);
     }

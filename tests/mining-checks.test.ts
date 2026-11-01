@@ -10,10 +10,10 @@ describe('mining checks', () => {
     expect(normSkill('words.context-clues@T5', 'T5')).toBe('words.context-clues@T5');
   });
 
-  it('needs exactly 4 choices, or 2 for said-or-figured', () => {
+  it('needs exactly 4 choices, said-or-figured included', () => {
     expect(choiceProblems(q('a', ['b', 'c', 'd']))).toEqual([]);
     expect(choiceProblems(q('a', ['b', 'c', 'd', 'e']))[0]).toMatch(/5 choices instead of 4: redo/);
-    expect(choiceProblems({ skill: 'infer.said-or-figured@T2', answer: 'The story said it', lures: [['We figured it out', 'plausible']] })).toEqual([]);
+    expect(choiceProblems({ skill: 'infer.said-or-figured@T2', answer: 'The story said it', lures: [['We figured it out', 'plausible']] })[0]).toMatch(/2 choices instead of 4/);
   });
 
   it('flags an answer that is uniquely longest by more than a quarter', () => {

@@ -9,10 +9,10 @@ const same = (t) => (t ?? '').replace(/[’‘]/g, "'").replace(/[“”]/g, '"'
 /** The writer sometimes drops the band from a skill id ("words.context-clues"): add the passage's band. */
 export const normSkill = (skill, band) => (skill && !skill.includes('@') ? `${skill}@${band}` : skill);
 
+/** Every question has exactly 4 choices, said-or-figured included (no 2-choice form). */
 export function choiceProblems(q) {
-  const two = q.skill?.startsWith('infer.said-or-figured');
   const choices = [q.answer, ...(q.lures ?? []).map((l) => l[0])];
-  if (two ? choices.length !== 2 || !choices.includes(SAID) || !choices.includes(FIGURED) : choices.length !== 4) return [`${choices.length} choices instead of ${two ? 2 : 4}: redo, don't repair`];
+  if (choices.length !== 4) return [`${choices.length} choices instead of 4: redo, don't repair`];
   return [];
 }
 
@@ -22,7 +22,6 @@ const distinctive = (t) => new Set(wordsOf(t.toLowerCase()).filter((w) => w.leng
 /** Giveaways a reader could spot without the text: a uniquely long answer, or the only choice using the passage's words. */
 export function giveawayProblems(passageText, q) {
   const out = [];
-  if (q.skill?.startsWith('infer.said-or-figured')) return out;
   const n = (t) => wordsOf(t).length;
   const lures = (q.lures ?? []).map((l) => l[0]);
   const longestLure = Math.max(0, ...lures.map(n));

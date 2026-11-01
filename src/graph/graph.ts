@@ -327,6 +327,13 @@ export function markAvailable(ids: Iterable<string>) {
     if (n) n.available = true;
   }
 }
+/** Mark nodes as having no items after all (the bank found none it can serve). */
+export function markUnavailable(ids: Iterable<string>) {
+  for (const id of ids) {
+    const n = NODES.find((x) => x.id === id);
+    if (n) n.available = false;
+  }
+}
 export const NODE: Record<string, SkillNode> = Object.fromEntries(NODES.map((n) => [n.id, n]));
 
 /** The prerequisites that keep a node locked until they are satisfied. */

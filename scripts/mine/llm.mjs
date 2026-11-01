@@ -12,7 +12,7 @@
 //      passage; an item it gets right with confidence is answerable from general
 //      knowledge and is dropped.
 //   D. In code: evidence ids exist and overlap the reviewer's, question wording
-//      reads at or below the band, 4 distinct choices (2 for said-or-figured).
+//      reads at or below the band, exactly 4 distinct choices.
 //
 // Runs on the Claude subscription through `claude -p` (no API key), with a short
 // system prompt and no tools so each call stays small. Resumable: each passage's
@@ -69,6 +69,8 @@ const { mapTarget, needsRetag, validateMap } = await import(pathToFileURL(path.j
 const MAP_FILE = path.join(repo, 'scripts/mine/node-map.json');
 const NODE_MAP = fs.existsSync(MAP_FILE) ? JSON.parse(fs.readFileSync(MAP_FILE, 'utf8')) : {};
 const validNode = (id) => NODES.some((n) => n.id === id);
+const EXCLUDED_FILE = path.join(repo, 'src/content/mined/excluded.json');
+const SCREENED_OUT = fs.existsSync(EXCLUDED_FILE) ? JSON.parse(fs.readFileSync(EXCLUDED_FILE, 'utf8')).passages : {};
 const MINED = path.join(repo, 'src/content/mined');
 const WORK = path.join(MINED, 'work');
 for (const b of ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']) fs.mkdirSync(path.join(WORK, b), { recursive: true });
@@ -223,15 +225,15 @@ const textOf = (p) =>
     : paraText(p, '');
 
 /** Words per side of a pair, by band (none below T6). Override per pair with "cap". */
-const DEFAULT_PAIR_CAP = { T6: 200, T7: 150 };
+const DEFAULT_PAIR_CAP = { T2: 110, T6: 200, T7: 150 };
 
 /** Pairs of passages for cross-text (compare.*) questions, from scripts/mine/pairs.json. */
 function loadPairs() {
-  const file = path.join(repo, 'scripts/mine/pairs.json');
-  if (!fs.existsSync(file)) return [];
+  // pairs-young.json: short same-topic pairs for the younger bands (scripts/mine/force.mjs).
+  const files = ['pairs.json', 'pairs-young.json'].map((f) => path.join(repo, 'scripts/mine', f)).filter((f) => fs.existsSync(f));
   const problems = [];
   const out = [];
-  for (const x of JSON.parse(fs.readFileSync(file, 'utf8'))) {
+  for (const x of files.flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')))) {
     const node = NODES.find((n) => n.id === x.node);
     const a = BY_ID.get(x.a);
     const b = BY_ID.get(x.b);
@@ -287,7 +289,7 @@ const ANCHOR = (band) =>
 
 const QUESTION_RULES = (band) => `QUESTION RULES:
 - Use the FULL skill id exactly as listed, including the band, e.g. "${NODES.find((n) => n.band === band)?.id ?? 'details.key-details@T2'}".
-- Exactly 4 choices: 1 answer and exactly 3 wrong choices (never more, never fewer). Only exception: infer.said-or-figured has exactly 2 choices: "${SAID}" and "${FIGURED}" (the wrong one typed "plausible"), with the prompt "\\"<statement>\\" Did the story say this, or did we figure it out?".
+- Exactly 4 choices: 1 answer and exactly 3 wrong choices (never more, never fewer), for every skill. For infer.said-or-figured, ask "Which of these did the story NOT say, so we had to figure it out?": the answer is one statement the text implies but never says; the 3 wrong choices are statements the text says outright (typed "thinks-inferred").
 - Every wrong choice is labelled with one of these types: ${Object.entries(LURES).map(([k, v]) => `${k} (${v})`).join('; ')}.
 - Wrong choices must be fair: on-topic and plausible to someone who has NOT read the passage; at least 2 of the 3 can only be ruled out by reading the passage; no jokes, absurd or off-topic options.
 - All 4 choices match in length (within about a quarter in words), grammar and specificity. The answer must not be the longest or the most detailed, and must not be the only choice that reuses the passage's words: wrong choices may reuse passage words too.
@@ -312,6 +314,23 @@ const FORCE_HINTS = {
   'central.summary': 'Choices are one-sentence summaries of similar length; the right one covers the whole excerpt, wrong ones are too narrow, add opinions, or misstate it.',
   'central.theme': 'Ask what big idea about life the excerpt explores, shown through what happens in it; choices are parallel general statements.',
   'words.word-choice': 'Quote a word or phrase from the text and ask what it suggests or how it shapes the tone; or ask what the overall tone is.',
+  // Younger bands (T0 to T4).
+  'characters.who-feels': 'Ask how a named character feels, where a feeling word is stated or the feeling is plainly shown; choices are single feeling words.',
+  'words.same-meaning': 'Quote one less common word from the text and ask which word means the same here; choices are simple single words.',
+  'pov.said-vs-true': 'Use a line where a character says or thinks something; ask what the character said (or whether it was true), with the wrong choices being what really happened or what someone else said.',
+  'words.non-literal': 'Quote a phrase that does not mean what its words say (an idiom, a simile, a figure of speech) and ask what it really means here; one wrong choice reads it word for word.',
+  'words.context-clues': 'Quote a hard word and ask what it means, where the sentences around it give the clue; choices are short plain meanings.',
+  'structure.story-parts': 'Ask about the beginning, the problem, or how it ends (or works out) in this part of the story.',
+  'pov.fact-opinion': 'Quote or restate one statement and ask whether it is a fact (can be checked) or an opinion (what someone thinks or feels), or ask which choice is an opinion.',
+  'compare.two-texts': 'Ask what both texts say about the shared topic, or how they differ; the answer needs both texts.',
+  'central.central-message': 'Ask what lesson the story teaches; choices are short parallel lessons, only one shown by what happens.',
+  'central.main-idea': 'Ask what the passage (or one named paragraph) is mostly about; wrong choices are one detail, too broad, or not in it.',
+  'details.across-paragraphs': 'Ask a question whose answer needs details from two different paragraphs put together.',
+  'structure.paragraph-roles': 'Name a paragraph by its opening words and ask what it does in the passage (begins the story, gives an example, tells what happened next, explains why).',
+  'central.retell': 'Ask which choice tells what happens in the passage in the right order, in short.',
+  'characters.sequence': 'Ask what happened first, next or last, or what happened just before or after a named event.',
+  'infer.predict': 'Ask what will most likely happen next, where clues in the text point to one answer.',
+  'sentences.who-or-what': 'Quote a sentence with he, she, it or they and ask who or what that word means.',
 };
 const hintFor = (id) => FORCE_HINTS[id.split('@')[0]];
 
@@ -527,7 +546,9 @@ function verdicts(p, w) {
   return qs.map((q, i) => {
     const gates = {};
     const problems = [];
-    gates.screen = !!w.writer.screen?.ok && w.review?.appropriate !== false;
+    // The content screen (scripts/mine/screen.mjs) overrides the writer's and reviewer's verdicts.
+    gates.screen = !!w.writer.screen?.ok && w.review?.appropriate !== false && !SCREENED_OUT[p.id];
+    if (SCREENED_OUT[p.id]) problems.push(`content screen: ${SCREENED_OUT[p.id].reason}`);
     if (!gates.screen) problems.push(`screen: ${[...(w.writer.screen?.issues ?? []), w.review?.appropriateNote].filter(Boolean).join('; ') || 'not appropriate'}`);
     const code = codeProblems(p, q);
     gates.code = code.length === 0;

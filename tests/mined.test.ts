@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { bank, retiredTargets, RETIRE_AT, type RawItem } from '../src/engine/items';
+import { bank, EXCLUDED, retiredTargets, RETIRE_AT, type RawItem } from '../src/engine/items';
 import { NODE } from '../src/graph/graph';
 import mined from '../src/content/mined/bank.json';
 
@@ -19,7 +19,7 @@ describe('mined real-text items', () => {
   it('every passed mined item is in the bank, valid, with its passage and source', () => {
     const b = bank();
     const items = (mined as { items: { id: string; target: string }[] }).items;
-    for (const m of items.filter((x) => NODE[x.target]?.available)) {
+    for (const m of items.filter((x) => NODE[x.target]?.available && !EXCLUDED.has((x as { passageId?: string }).passageId ?? ''))) {
       expect(b.items.some((i) => i.origin === 'mined' && i.target === m.target), m.id).toBe(true);
     }
     for (const item of b.items.filter((i) => i.origin === 'mined')) {
