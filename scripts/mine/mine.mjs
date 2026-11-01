@@ -25,7 +25,7 @@ const BANDS = ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
 const PLAN = {
   T0: { from: ['T0-T1'], extra: ['aesop-for-children'], unit: 'sentence', min: 4, max: 12, cap: 150 },
   T1: { from: ['T0-T1', 'T2-T3'], unit: 'sentences', min: 15, max: 60, cap: 60 },
-  T2: { from: ['T0-T1', 'T2-T3'], unit: 'words', min: 60, max: 150, cap: 50 },
+  T2: { from: ['T0-T1', 'T2-T3'], unit: 'words', min: 60, max: 150, cap: Number(process.env.MINE_T2_CAP ?? 50) },
   T3: { from: ['T2-T3', 'T4'], unit: 'paragraphs', min: 150, max: 300, minParas: 2, maxParas: 5, cap: 30 },
   T4: { from: ['T4'], unit: 'paragraphs', min: 300, max: 600, minParas: 2, maxParas: 8, cap: 25 },
   T5: { from: ['T5'], unit: 'paragraphs', min: 200, max: 600, minParas: 1, maxParas: 8, cap: 25 },
