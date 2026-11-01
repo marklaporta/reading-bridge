@@ -11,6 +11,7 @@ import {
   saveProfileState,
   switchReader,
   updateProfile,
+  startOver,
   type ProfileIndex,
 } from './engine/profiles';
 import { timeback } from './timeback/mock';
@@ -24,6 +25,8 @@ import { ItemPreview } from './components/ItemPreview';
 
 const DEV_PARAMS = import.meta.env.DEV ? new URLSearchParams(location.search) : new URLSearchParams();
 const PREVIEW = DEV_PARAMS.get('preview');
+/** Dev only: ?startOver=<name> opens that reader's start-over confirmation, filled in; it still needs a click. */
+const START_OVER = DEV_PARAMS.get('startOver');
 /** Dev only: ?map[&path][&node=<id>] shows the skill map for a new reader (for screenshots). */
 const MAP_PREVIEW = DEV_PARAMS.has('map');
 
@@ -63,7 +66,8 @@ function openReader(index: ProfileIndex, id: string): { app: AppState; screen: S
 
 function boot() {
   const index = loadIndex();
-  const id = initialReader(index, tabGet(TAB_READER));
+  const asked = START_OVER ? index.profiles.find((p) => p.name.toLowerCase() === START_OVER.toLowerCase())?.id : undefined;
+  const id = asked ?? initialReader(index, tabGet(TAB_READER));
   return { index, id, ...(id ? openReader(index, id) : { app: emptyApp(), screen: { kind: 'home' } as Screen }) };
 }
 
@@ -149,6 +153,16 @@ function ReadingApp() {
           setIndex(next);
           setApp({ ...app, learnerName: v.name });
           timeback.setLearner(learnerOf(next.profiles.find((p) => p.id === reader.id)!));
+        }}
+        askStartOver={!!START_OVER && START_OVER.toLowerCase() === reader.name.toLowerCase()}
+        onStartOver={(id) => {
+          // Drop any session in progress without reporting it, then start fresh.
+          const r = startOver(index, id);
+          tabSet(TAB_RUN, null);
+          setIndex(r.index);
+          setApp(r.app);
+          setScreen({ kind: 'home' });
+          if (START_OVER) history.replaceState(null, '', location.pathname);
         }}
         onDelete={(id) => {
           if (app.session) finishSession(app, Date.now(), 'early', timeback);

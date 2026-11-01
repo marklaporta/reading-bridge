@@ -100,13 +100,32 @@ export function WhoIsReading({ profiles, onPick, onAdd }: { profiles: Profile[];
   );
 }
 
-type Mode = 'menu' | 'add' | 'edit' | 'delete';
+type Mode = 'menu' | 'add' | 'edit' | 'delete' | 'startOver';
 
 /** Top-right chip: who is reading, with a menu to switch, add, edit or delete readers. */
-export function ProfileChip({ current, profiles, onSwitch, onAdd, onEdit, onDelete }: { current: Profile; profiles: Profile[]; onSwitch: (id: string) => void; onAdd: (v: { name: string; avatar: string; color: string; grade?: number }) => void; onEdit: (v: { name: string; avatar: string; color: string }) => void; onDelete: (id: string) => void }) {
-  const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState<Mode>('menu');
-  const [typed, setTyped] = useState('');
+export function ProfileChip({
+  current,
+  profiles,
+  onSwitch,
+  onAdd,
+  onEdit,
+  onDelete,
+  onStartOver,
+  askStartOver = false,
+}: {
+  current: Profile;
+  profiles: Profile[];
+  onSwitch: (id: string) => void;
+  onAdd: (v: { name: string; avatar: string; color: string; grade?: number }) => void;
+  onEdit: (v: { name: string; avatar: string; color: string }) => void;
+  onDelete: (id: string) => void;
+  onStartOver: (id: string) => void;
+  /** Open straight at the start-over confirmation, name filled in (dev ?startOver=). It still needs a click. */
+  askStartOver?: boolean;
+}) {
+  const [open, setOpen] = useState(askStartOver);
+  const [mode, setMode] = useState<Mode>(askStartOver ? 'startOver' : 'menu');
+  const [typed, setTyped] = useState(askStartOver ? current.name : '');
   const close = () => {
     setOpen(false);
     setMode('menu');
@@ -136,6 +155,9 @@ export function ProfileChip({ current, profiles, onSwitch, onAdd, onEdit, onDele
               <button role="menuitem" className="menu-item" onClick={() => setMode('edit')}>
                 Change name or picture
               </button>
+              <button role="menuitem" className="menu-item danger" onClick={() => setMode('startOver')}>
+                Start {current.name} over…
+              </button>
               <button role="menuitem" className="menu-item danger" onClick={() => setMode('delete')}>
                 Delete a reader…
               </button>
@@ -143,6 +165,22 @@ export function ProfileChip({ current, profiles, onSwitch, onAdd, onEdit, onDele
           )}
           {mode === 'add' && <ReaderForm withGrade submitLabel="Add reader" onSubmit={(v) => (close(), onAdd(v))} onCancel={() => setMode('menu')} />}
           {mode === 'edit' && <ReaderForm initial={current} submitLabel="Save" onSubmit={(v) => (close(), onEdit(v))} onCancel={() => setMode('menu')} />}
+          {mode === 'startOver' && (
+            <div className="delete-reader">
+              <p>
+                This starts <strong>{current.name}</strong> over from the beginning, as if they had never read here: every skill, review, question seen, XP and any reading in progress is cleared. Their name, picture and session length stay, and their old lesson progress is not brought back. Other readers are not touched. Type <strong>{current.name}</strong> to confirm.
+              </p>
+              <input value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="Type the reader's name to confirm" autoFocus />
+              <div className="dialog-actions">
+                <button className="secondary" onClick={close}>
+                  Cancel
+                </button>
+                <button className="primary danger" disabled={typed.trim() !== current.name} onClick={() => (close(), onStartOver(current.id))}>
+                  Start {current.name} over
+                </button>
+              </div>
+            </div>
+          )}
           {mode === 'delete' && (
             <div className="delete-reader">
               <p>

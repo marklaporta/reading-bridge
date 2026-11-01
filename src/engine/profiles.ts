@@ -25,6 +25,8 @@ export interface ProfileIndex {
   profiles: Profile[];
   /** The reader who used the app last. */
   last?: string;
+  /** Single-user progress has been moved into a profile (or set aside): never import it again. */
+  migrated?: boolean;
 }
 
 export const INDEX_KEY = 'reading-bridge:profiles:v1';
@@ -84,6 +86,7 @@ export function loadIndex(storage = defaultStorage(), now = Date.now(), b?: Bank
   if (found) return found;
   const hadSingleUser = storage.getItem(STATE_KEY) !== null || storage.getItem(OLD_KEY) !== null;
   const index: ProfileIndex = { version: 1, profiles: [] };
+  index.migrated = true;
   if (hadSingleUser) {
     const app = loadState(storage, now, b ?? bank());
     const first = makeProfile(app.learnerName || 'Katya', AVATARS[0], COLORS[0], undefined, now);
@@ -187,4 +190,26 @@ export function initialReader(index: ProfileIndex, rememberedInTab: string | nul
   if (rememberedInTab && index.profiles.some((p) => p.id === rememberedInTab)) return rememberedInTab;
   if (index.profiles.length === 1 && index.last === index.profiles[0].id) return index.profiles[0].id;
   return undefined;
+}
+
+/**
+ * Start a reader over, as if they had never used the app. Clears their learner
+ * model, skill states, review schedule, question history, remediation, XP and any
+ * session in progress (dropped, not reported). Keeps their name, picture and
+ * session-length choice. Also sets aside the old single-user keys, so their old
+ * lesson progress is never imported again. Other readers are not touched.
+ */
+export function startOver(index: ProfileIndex, id: string, storage = defaultStorage(), now = Date.now()): { index: ProfileIndex; app: AppState } {
+  const p = index.profiles.find((x) => x.id === id)!;
+  const before = loadProfileState(id, storage, now);
+  const app: AppState = { ...emptyApp(p.name), minutes: before.minutes };
+  saveProfileState(id, app, storage);
+  try {
+    for (const key of [OLD_KEY, STATE_KEY, `${STATE_KEY}:tmp`]) storage?.removeItem(key);
+  } catch {
+    // Nothing to remove.
+  }
+  const next: ProfileIndex = { ...index, migrated: true };
+  saveIndex(next, storage);
+  return { index: next, app };
 }

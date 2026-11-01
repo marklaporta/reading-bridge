@@ -135,3 +135,42 @@ describe('reader profiles', () => {
     expect(est['details.key-details@T3']).toBeUndefined();
   });
 });
+
+describe('start over', () => {
+  it('clears one reader to a fresh start, keeps name, picture and session length, leaves others alone, never re-imports old progress', async () => {
+    const { startOver } = await import('../src/engine/profiles');
+    const { statuses } = await import('../src/engine/srs');
+    const s = new Mem();
+    // Old single-user lesson progress, imported into Katya on first run.
+    s.setItem('reading-bridge:progress:v2', JSON.stringify(recordRun(recordRun(emptyProgress(), 'L01a', { passed: true, accuracy: 1, xp: 3 }), 'L06a', { passed: true, accuracy: 1, xp: 5 })));
+    let ix = loadIndex(s, T0, b);
+    const katya = ix.profiles[0];
+    const leo = addProfile(ix, { name: 'Leo' }, s, T0);
+    ix = leo.index;
+    let ka = answerSome(startSession(loadProfileState(katya.id, s), 20, T0, b), 3, T0);
+    saveProfileState(katya.id, ka, s);
+    saveProfileState(leo.profile.id, answerSome(startSession(loadProfileState(leo.profile.id, s), 10, T0, b), 2, T0), s);
+    const tb = new Adapter();
+    const r = startOver(ix, katya.id, s, T0 + 1000);
+    expect(tb.completions).toHaveLength(0);
+    ka = loadProfileState(katya.id, s, T0 + 2000);
+    expect(ka).toMatchObject({ learnerName: 'Katya', totalXp: 0, minutes: 20, reported: [] });
+    expect(ka.session).toBeUndefined();
+    expect(ka.learner.progress).toEqual({});
+    expect(ka.learner.estimates).toEqual({});
+    expect(ka.learner.history).toEqual({});
+    expect(ka.learner.remediation.episodes).toEqual([]);
+    expect(r.index.profiles.find((p) => p.id === katya.id)).toEqual(katya);
+    // Leo untouched.
+    expect(loadProfileState(leo.profile.id, s).session!.answers).toHaveLength(2);
+    // Reload: nothing re-migrated, legacy keys gone.
+    expect(s.getItem('reading-bridge:progress:v2')).toBeNull();
+    const again = loadIndex(s, T0 + 3000, b);
+    expect(again.profiles.map((p) => p.name)).toEqual(['Katya', 'Leo']);
+    expect(loadProfileState(katya.id, s).learner.progress).toEqual({});
+    // Starts at T0 with nothing developed.
+    const st = statuses(ka.learner.progress, ka.learner.estimates, b, T0);
+    expect(Object.values(st).filter((x) => x === 'reviewing' || x === 'confirmed')).toHaveLength(0);
+    expect(currentItem(startSession(ka, 15, T0, b).session, b)!.band).toBe('T0');
+  });
+});
