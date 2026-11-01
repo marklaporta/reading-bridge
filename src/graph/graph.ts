@@ -32,7 +32,7 @@ export const BAND_INFO: Record<Band, { label: string; grade: number; gradeLabel:
 
 export const bandIndex = (b: Band) => BANDS.indexOf(b);
 
-export const STRANDS = ['details', 'infer', 'central', 'characters', 'words', 'sentences', 'structure', 'pov', 'visuals', 'argument', 'compare'] as const;
+export const STRANDS = ['details', 'infer', 'central', 'characters', 'words', 'sentences', 'conventions', 'structure', 'pov', 'visuals', 'argument', 'compare', 'strategy'] as const;
 export type Strand = (typeof STRANDS)[number];
 
 export const STRAND_INFO: Record<Strand, { name: string; anchor: string }> = {
@@ -42,14 +42,19 @@ export const STRAND_INFO: Record<Strand, { name: string; anchor: string }> = {
   characters: { name: 'People and events', anchor: 'R3' },
   words: { name: 'Word meanings', anchor: 'R4, L4, L5' },
   sentences: { name: 'How sentences work', anchor: 'L1, L3, RI.3.8' },
+  conventions: { name: 'Grammar and punctuation', anchor: 'L1, L2' },
   structure: { name: 'How texts are built', anchor: 'R5' },
   pov: { name: 'Who is telling and why', anchor: 'R6' },
   visuals: { name: 'Pictures and charts', anchor: 'R7' },
   argument: { name: 'Reasons and evidence', anchor: 'R8' },
   compare: { name: 'Putting texts together', anchor: 'R9' },
+  strategy: { name: 'How to answer', anchor: 'test strategy' },
 };
 
-/** The digital SAT Reading and Writing question types the graph ends in (all but Standard English Conventions). */
+/**
+ * The digital SAT Reading and Writing question types the graph ends in: all of them.
+ * "SAT ready" means a perfect score, for every reader.
+ */
 export const SAT_TYPES = [
   'Central Ideas and Details',
   'Command of Evidence: Textual',
@@ -60,6 +65,8 @@ export const SAT_TYPES = [
   'Cross-Text Connections',
   'Rhetorical Synthesis',
   'Transitions',
+  'Boundaries',
+  'Form, Structure, and Sense',
 ] as const;
 export type SatType = (typeof SAT_TYPES)[number];
 
@@ -127,6 +134,18 @@ const STEPS: Record<Strand, StepDef[]> = {
     { key: 'sentence-meaning', name: 'Long sentences', description: 'Choose the choice that says what a long or tricky sentence means.', tip: 'Find who did what. Then add the other parts back one at a time.', from: 'T2', to: 'T7', tier: 2, needs: [['sentences.who-or-what', 0.4], ['sentences.linking-words', 0.4], ['words.same-meaning', 0.3]] },
     { key: 'transitions', name: 'Choose the link', description: 'Choose the transition word or phrase that best links two sentences.', tip: 'Work out how the two sentences relate first: a reason, a contrast, an example or a result.', from: 'T5', to: 'T7', tier: 3, needs: [['sentences.linking-words', 0.5], ['sentences.sentence-meaning', 0.3]], sat: 'Transitions' },
   ],
+  // Standard English Conventions, about a quarter of the SAT Reading and Writing
+  // section: "Which choice completes the text so that it conforms to the conventions
+  // of Standard English?" One sentence or two, so no level edge (see NO_LEVEL).
+  conventions: [
+    { key: 'complete-sentences', name: 'Whole sentences', description: 'Choose the choice that makes a whole sentence, not a fragment or two sentences run together.', tip: 'A sentence needs someone or something and what they do. Two whole sentences need a period between them.', from: 'T2', to: 'T7', tier: 0, needs: [['sentences.sentence-meaning', 0.4]], sat: 'Boundaries' },
+    { key: 'agreement', name: 'Words that agree', description: 'Choose the verb or pronoun that agrees with what it goes with (one or many, he or they).', tip: 'Find who or what the verb or pronoun goes with. One takes is and it; many take are and they.', from: 'T2', to: 'T7', tier: 1, needs: [['sentences.who-or-what', 0.4], ['sentences.sentence-meaning', 0.3]], sat: 'Form, Structure, and Sense' },
+    { key: 'verb-forms', name: 'Verb forms and tense', description: 'Choose the verb form and tense that fit the sentence and the text around it.', tip: 'Is it happening now, before or later? Match the other verbs.', from: 'T2', to: 'T7', tier: 1, needs: [['conventions.agreement', 0.4], ['sentences.sentence-meaning', 0.3]], sat: 'Form, Structure, and Sense' },
+    { key: 'possessives', name: 'Plurals and possessives', description: 'Choose between forms like dogs, dog\'s and dogs\', or its and it\'s.', tip: 'An apostrophe shows something belongs to someone. Many dogs, one dog\'s bone.', from: 'T2', to: 'T7', tier: 1, needs: [['conventions.agreement', 0.3], ['words.word-parts', 0.3]], sat: 'Form, Structure, and Sense' },
+    { key: 'commas', name: 'Commas', description: 'Choose where commas go: in a list, after an opening phrase, around extra information, and never between a subject and its verb.', tip: 'Read the sentence without the part between commas. It should still make sense.', from: 'T2', to: 'T7', tier: 2, needs: [['conventions.complete-sentences', 0.4], ['sentences.linking-words', 0.3]], sat: 'Boundaries' },
+    { key: 'joining-clauses', name: 'Joining sentences', description: 'Choose how to join two parts: a period, semicolon, colon, dash, or comma with and, but or so.', tip: 'A semicolon joins two whole sentences. A colon introduces what comes next.', from: 'T4', to: 'T7', tier: 3, needs: [['conventions.complete-sentences', 0.5], ['conventions.commas', 0.4], ['sentences.linking-words', 0.4]], sat: 'Boundaries' },
+    { key: 'modifiers', name: 'Describing words in place', description: 'Choose the order that puts a describing phrase next to what it describes.', tip: 'Who is doing the describing phrase? Put that person or thing right after it.', from: 'T5', to: 'T7', tier: 3, needs: [['sentences.sentence-meaning', 0.4], ['conventions.agreement', 0.3]], sat: 'Form, Structure, and Sense' },
+  ],
   structure: [
     { key: 'text-features', name: 'Headings and bold words', description: 'Use headings, bold words, labels, a table of contents or a glossary in a fact text.', tip: 'Fact texts have helpers: headings, bold words, labels and a glossary.', from: 'T2', to: 'T6', tier: 0, needs: [['words.context-clues', 0.3], ['central.main-idea', 0.3]] },
     { key: 'story-parts', name: 'Story parts', description: 'Find the setting, the problem and how it ends.', tip: 'Every story has a place, a problem and an ending.', from: 'T2', to: 'T4', tier: 1, needs: [['characters.sequence', 0.4]] },
@@ -158,6 +177,18 @@ const STEPS: Record<Strand, StepDef[]> = {
     { key: 'across-genres', name: 'Two kinds of text', description: 'Compare how two different kinds of text, such as a story and an article, treat one topic.', tip: 'Different kinds of texts can make the same point in different ways.', from: 'T5', to: 'T7', tier: 2, needs: [['compare.same-theme', 0.5], ['pov.author-purpose', 0.3]] },
     { key: 'cross-text', name: 'One author answers another', description: 'Choose how the author of one text would most likely respond to a claim in another.', tip: 'Find each author’s main claim first. Then ask: would the second agree, disagree, or add a condition?', from: 'T6', to: 'T7', tier: 3, needs: [['compare.across-genres', 0.4], ['argument.claims-evidence', 0.4], ['pov.author-vs-others', 0.4]], sat: 'Cross-Text Connections' },
     { key: 'synthesis', name: 'Use notes for a goal', description: 'From a list of notes, choose the sentence that uses them to do what a writer wants, such as stress a difference or introduce a study.', tip: 'Read the goal first. Then pick the sentence that does exactly that, with facts from the notes.', from: 'T6', to: 'T7', tier: 3, needs: [['pov.author-purpose', 0.4], ['central.main-idea', 0.3]], sat: 'Rhetorical Synthesis' },
+  ],
+  // How a perfect scorer works a question: find the part of the text that holds the
+  // answer fast, know what the question asks, name what is wrong with a wrong choice,
+  // choose between the last two, and keep it all up on the clock (about 70 seconds a
+  // question on the SAT).
+  strategy: [
+    { key: 'find-the-part', name: 'Find the right part', description: 'Choose the paragraph or sentence that holds the answer to a question, quickly, without rereading the whole text.', tip: 'Pick out the key words in the question, then skim for them. Read closely only there.', from: 'T3', to: 'T7', tier: 1, needs: [['details.across-paragraphs', 0.4], ['details.key-details', 0.4], ['structure.paragraph-roles', 0.3], ['structure.text-structure', 0.3]] },
+    { key: 'question-task', name: 'What the question asks', description: 'Choose what a question wants: a detail the text states, the main idea, a word\'s meaning, evidence for a claim, or what most logically follows.', tip: 'Before the choices, say what kind of answer you need.', from: 'T4', to: 'T7', tier: 1, needs: [['sentences.sentence-meaning', 0.4], ['central.main-idea', 0.3], ['pov.author-purpose', 0.3]] },
+    { key: 'why-wrong', name: 'Why it\'s wrong', description: 'Given a wrong choice, name what is wrong with it: not in the text, too broad, too narrow, only half right, the opposite, or about another part.', tip: 'A wrong choice often uses words from the text. Check that the text says the whole thing.', from: 'T3', to: 'T7', tier: 2, needs: [['infer.said-or-figured', 0.4], ['details.key-details', 0.4], ['central.main-idea', 0.3], ['infer.strongest-inference', 0.3]] },
+    { key: 'close-calls', name: 'The last two choices', description: 'Two choices both look right; choose the one the text fully supports.', tip: 'Find the word that makes one choice go too far. The right one can be proved with the text.', from: 'T5', to: 'T7', tier: 3, needs: [['strategy.why-wrong', 0.5], ['infer.strongest-inference', 0.4], ['details.cite-evidence', 0.3]] },
+    { key: 'on-the-clock', name: 'On the clock', description: 'Answer SAT-style questions right in about 70 seconds each.', tip: 'Find the part, say what you need, cross out what is wrong, choose. Don\'t reread everything.', from: 'T6', to: 'T7', tier: 4, needs: [['strategy.close-calls', 0.4], ['strategy.find-the-part', 0.4], ['strategy.question-task', 0.3]] },
+
   ],
 };
 
@@ -197,7 +228,8 @@ const LEVEL_WEIGHT = 0.3;
 /**
  * The skills literal understanding is built from, and literal understanding itself:
  * they get no level edge (literal understanding at a band rests on them, not the other
- * way round).
+ * way round). Grammar and punctuation (conventions) work on a sentence or two, so they
+ * take no level edge either.
  */
 const FOUNDATIONS = new Set(['details.find-stated', 'details.key-details', 'words.same-meaning', 'sentences.who-or-what', 'sentences.linking-words', 'sentences.sentence-meaning']);
 export const GATE_WEIGHT = 0.4;
@@ -252,7 +284,7 @@ function buildNodes(available: Set<string>): SkillNode[] {
           if (at) add({ id: nodeId(need.strand, need.s.key, at), weight, kind: need.strand === strand ? 'step' : 'key', gate: weight >= GATE_WEIGHT });
         }
         const level = levelNode(band);
-        if (!FOUNDATIONS.has(`${strand}.${s.key}`)) {
+        if (!FOUNDATIONS.has(`${strand}.${s.key}`) && strand !== 'conventions') {
           if (!prereqs.some((p) => p.id === level)) add({ id: level, weight: LEVEL_WEIGHT, kind: 'level', gate: LEVEL_GATES });
         }
         out.push({

@@ -50,7 +50,8 @@ describe('skill graph', () => {
     for (const n of NODES) {
       if (n.id === 'words.same-meaning@T0') continue;
       expect(n.prereqs.length, n.id).toBeGreaterThan(0);
-      if (!foundations.includes(`${n.strand}.${n.step}`)) expect(n.prereqs.some((p) => p.id === levelNode(n.band)), n.id).toBe(true);
+      // Grammar and punctuation work on a sentence or two, not a passage.
+      if (!foundations.includes(`${n.strand}.${n.step}`) && n.strand !== 'conventions') expect(n.prereqs.some((p) => p.id === levelNode(n.band)), n.id).toBe(true);
     }
   });
 
@@ -65,8 +66,17 @@ describe('skill graph', () => {
     for (const n of NODES) for (const p of gates(n)) expect(p.kind === 'band' || p.weight >= 0.4, `${n.id} <- ${p.id}`).toBe(true);
   });
 
-  it('ends in every SAT Reading and Writing question type except Standard English Conventions', () => {
+  it('ends in every SAT Reading and Writing question type, conventions included (SAT ready means a perfect score)', () => {
     const at7 = new Set(NODES.filter((n) => n.band === 'T7' && n.sat).map((n) => n.sat));
     for (const t of SAT_TYPES) expect(at7.has(t), t).toBe(true);
+  });
+});
+
+describe('perfect-score skills', () => {
+  it('has grammar and punctuation and answering strategy, built on reading skills', () => {
+    for (const id of ['conventions.joining-clauses@T7', 'conventions.modifiers@T7', 'strategy.close-calls@T7', 'strategy.on-the-clock@T7', 'strategy.find-the-part@T3', 'strategy.why-wrong@T3'])
+      expect(NODE[id], id).toBeDefined();
+    expect(NODE['strategy.close-calls@T5'].prereqs.some((p) => p.id === 'strategy.why-wrong@T5' && p.gate)).toBe(true);
+    expect(NODE['conventions.agreement@T2'].prereqs.some((p) => p.id === 'sentences.who-or-what@T2')).toBe(true);
   });
 });
