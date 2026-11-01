@@ -1,0 +1,130 @@
+/* ---------- Skill map ---------- */
+.map { height: 100vh; display: flex; flex-direction: column; }
+.map-head { display: flex; align-items: center; gap: 12px 24px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface); flex-wrap: wrap; }
+.map-title h1 { font-size: 1.3rem; }
+.map-title p { color: var(--muted); font-size: 0.9rem; }
+.map-head .next-toggle { padding: 6px 14px; border-width: 1.5px; border-radius: 999px; }
+.secondary.on { background: var(--accent-soft); }
+
+.legend { flex: 1 1 400px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 14px; margin: 0; padding: 0; list-style: none; font-size: 0.8rem; color: var(--muted); }
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-swatch { display: inline-grid; place-items: center; width: 22px; height: 18px; border-radius: 5px; border: 1.5px solid var(--line); background: var(--surface); font-size: 0.65rem; color: var(--ink); }
+.legend-item.look-frontier .legend-swatch { border: 2px solid var(--accent); color: var(--accent); }
+.legend-item.look-developing .legend-swatch { border-color: var(--accent); background: linear-gradient(90deg, var(--accent-soft) 55%, var(--surface) 55%); }
+.legend-item.look-reviewing .legend-swatch { border-color: var(--good); background: var(--good-soft); color: var(--good); }
+.legend-item.look-confirmed .legend-swatch { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+.legend-item.look-locked .legend-swatch { border-color: var(--locked); background: var(--bg); }
+.legend-item.look-later .legend-swatch { border-style: dashed; border-color: var(--locked); background: transparent; color: var(--muted); }
+.legend-swatch.plain { border: none; background: none; }
+.legend-swatch.needs { background: var(--needs); border-color: var(--needs); color: #fff; font-weight: 800; border-radius: 50%; width: 18px; }
+
+.map-body { flex: 1; display: flex; min-height: 0; }
+.map-stage { flex: 1; position: relative; min-width: 0; }
+.map-scroll { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; background: var(--bg); cursor: grab; touch-action: pan-x pan-y; outline: none; }
+.map-scroll.dragging { cursor: grabbing; user-select: none; }
+.map-scroll.dragging .chip { cursor: grabbing; }
+.map-world { position: relative; }
+
+/* Column headers stick to the top, strand names to the left. */
+.map-cols { position: sticky; top: 0; z-index: 4; display: flex; background: var(--bg); border-bottom: 1px solid var(--line); }
+.map-corner { position: sticky; left: 0; z-index: 1; flex: none; background: var(--bg); }
+.map-col { flex: none; display: grid; align-content: center; justify-items: center; gap: 5px; }
+.map-col-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+.map-col-bar { width: 70%; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.map-col-bar span { display: block; height: 100%; background: var(--good); border-radius: 3px; }
+.map-col-later { font-size: 11px; color: var(--muted); font-style: italic; }
+
+.map-rows { position: relative; }
+.map-row { display: flex; border-bottom: 1px solid var(--line); }
+.map-row.odd { background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.map-row-label { position: sticky; left: 0; z-index: 3; flex: none; box-sizing: border-box; padding: 12px 12px 12px 16px; display: grid; align-content: start; gap: 3px; background: var(--bg); border-right: 1px solid var(--line); }
+.map-row.odd .map-row-label { background: color-mix(in srgb, var(--surface) 55%, var(--bg)); }
+.map-row-name { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+.map-row-count { font-size: 11.5px; color: var(--muted); }
+
+.map-tracks { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; }
+.track { stroke: var(--line); stroke-width: 2; }
+.track.lit { stroke: var(--accent); stroke-width: 3; }
+
+/* ---------- Chips ---------- */
+.chip {
+  position: absolute; z-index: 2; box-sizing: border-box; display: flex; align-items: center; gap: 7px; padding: 0 8px 0 6px;
+  border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 12.5px; line-height: 1.2; text-align: left; cursor: pointer;
+  scroll-margin: 70px 24px 24px 190px; transition: opacity 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.chip:hover { box-shadow: 0 2px 8px rgb(0 0 0 / 0.12); transform: translateY(-1px); }
+.chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chip-icon { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 11px; background: var(--bg); }
+.chip-name { flex: 1; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.chip-meter { position: absolute; left: 6px; right: 6px; bottom: 2px; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.chip-meter span { display: block; height: 100%; background: var(--accent); }
+.chip-due { position: absolute; right: -6px; bottom: -7px; font-size: 13px; }
+.chip-needs { position: absolute; right: -7px; top: -7px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--needs); color: #fff; font-weight: 800; font-size: 12px; }
+.chip-tag { position: absolute; left: 10px; top: -9px; padding: 0 6px; border-radius: 999px; font-size: 10px; font-weight: 700; background: var(--accent); color: var(--surface); }
+.rel-unlocks .chip-tag { background: var(--surface); color: var(--accent); border: 1px dashed var(--accent); }
+
+.chip.look-frontier { border: 2px solid var(--accent); }
+.chip.look-frontier .chip-icon { background: var(--accent); color: var(--surface); }
+.chip.look-developing { border-color: var(--accent); background: linear-gradient(var(--surface), var(--surface)); }
+.chip.look-developing .chip-icon { background: var(--accent-soft); color: var(--accent); }
+.chip.look-reviewing { border-color: var(--good); background: var(--good-soft); }
+.chip.look-reviewing .chip-icon { background: var(--good); color: var(--surface); }
+.chip.look-confirmed { border-color: var(--gold); background: var(--gold-soft); }
+.chip.look-confirmed .chip-icon { background: var(--gold); color: var(--surface); }
+.chip.look-locked { background: var(--bg); color: var(--muted); border-color: var(--locked); }
+.chip.look-locked .chip-icon { background: transparent; opacity: 0.7; }
+.chip.look-later { background: transparent; color: var(--muted); border: 1.5px dashed var(--line); font-style: italic; }
+.chip.look-later .chip-icon { background: transparent; }
+
+/* A selected skill: its prerequisites and what it unlocks stand out, the rest fade. */
+.has-focus .chip { opacity: 0.3; }
+.has-focus .chip.is-selected, .has-focus .chip.rel-needs, .has-focus .chip.rel-unlocks { opacity: 1; }
+.chip.is-selected { box-shadow: 0 0 0 3px var(--ink); }
+.chip.rel-needs { box-shadow: 0 0 0 3px var(--accent); }
+.chip.rel-unlocks { outline: 2.5px dashed var(--accent); outline-offset: 2px; }
+.show-next:not(.has-focus) .chip:not(.is-next) { opacity: 0.3; }
+.show-next .chip.is-next { box-shadow: 0 0 0 3px var(--accent-soft), 0 2px 10px rgb(0 0 0 / 0.12); }
+
+.chip.pulse { animation: chip-pulse 1.2s ease-in-out 4; }
+@keyframes chip-pulse { 50% { box-shadow: 0 0 0 6px var(--gold); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .chip, .chip:hover { transition: none; transform: none; }
+  .chip.pulse { animation: none; box-shadow: 0 0 0 4px var(--gold); }
+}
+
+/* ---------- Zoom buttons ---------- */
+.zoom-tools { position: absolute; right: 16px; bottom: 16px; z-index: 6; display: flex; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 16px rgb(0 0 0 / 0.12); overflow: hidden; }
+.zoom-tools button { border: none; background: none; color: var(--ink); font: inherit; font-size: 1.1rem; min-width: 38px; height: 36px; padding: 0 8px; cursor: pointer; }
+.zoom-tools button:hover:not(:disabled) { background: var(--accent-soft); }
+.zoom-tools button:disabled { color: var(--locked); cursor: default; }
+.zoom-tools .zoom-pct { font-size: 0.8rem; color: var(--muted); min-width: 52px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+.zoom-tools .zoom-fit { font-size: 0.85rem; border-left: 1px solid var(--line); }
+
+/* ---------- Details panel ---------- */
+.node-panel { width: 340px; flex: none; border-left: 1px solid var(--line); background: var(--surface); padding: 18px; overflow-y: auto; position: relative; display: grid; gap: 10px; align-content: start; }
+.node-panel h2 { font-size: 1.2rem; padding-right: 24px; }
+.node-panel h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 6px 0 0; }
+.node-panel .close { position: absolute; right: 10px; top: 10px; }
+.node-panel ul { margin: 0; padding-left: 18px; }
+.node-panel .links .link { padding: 2px 0; text-align: left; }
+.map-hint { font-size: 0.8rem; color: var(--muted); }
+.state-pill { display: inline-block; justify-self: start; padding: 3px 10px; border-radius: 999px; border: 2px solid var(--line); font-size: 0.9rem; }
+.state-pill.look-reviewing { border-color: var(--good); background: var(--good-soft); }
+.state-pill.look-confirmed { border-color: var(--gold); background: var(--gold-soft); }
+.state-pill.look-developing, .state-pill.look-frontier { border-color: var(--accent); }
+.state-pill.look-later { border-style: dashed; }
+.why { background: var(--try-soft); border-radius: 10px; padding: 8px 10px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0; font-size: 0.9rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.example { background: var(--bg); border-radius: 10px; padding: 10px; font-size: 0.9rem; }
+.example-text { color: var(--muted); }
+.example-prompt { font-weight: 700; margin: 6px 0; }
+
+@media (max-width: 760px) {
+  .legend { display: none; }
+  .node-panel { position: absolute; right: 0; top: 0; bottom: 0; width: min(340px, 100vw); z-index: 7; }
+  .map-body { position: relative; }
+}

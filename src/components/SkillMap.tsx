@@ -1,54 +1,32 @@
 // The skill map: a read-only tech tree of every skill, from one sentence to SAT
 // texts. It shows where she is; it never lets her pick what to practise (the
-// scheduler decides).
-import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent, type WheelEvent as RWheelEvent } from 'react';
+// scheduler decides). Strands are rows and text bands are columns, inside a
+// native scroll area: scroll or drag pans, pinch or ctrl+scroll zooms.
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { bank } from '../engine/items';
 import { standardP } from '../engine/model';
 import type { AppState } from '../engine/session';
 import { DAY, statuses } from '../engine/srs';
 import { BAND_INFO, BANDS, DEPENDENTS, friendlyName, NODE, NODES } from '../graph/graph';
-import { CARD_H, CARD_W, HEADER_H, layout, pathToSat } from '../graph/layout';
 import { LOOKS, nodeView, type Look } from '../graph/view';
+import { CHIP_H, CHIP_W, colX, COL_W, grid, HEAD_H, LABEL_W } from './mapGrid';
+import './SkillMap.css';
 
 interface Props {
   app: AppState;
   /** Nodes changed in the session just finished: they pulse. */
   highlight?: string[];
   onClose: () => void;
-  /** Open with the path toward SAT shown, or a node's panel open (dev screenshots). */
+  /** Open with "what's next" shown, or a node's panel open (dev screenshots). */
   initialPath?: boolean;
   initialSelected?: string;
 }
 
-const LAYOUT = layout();
-
-function wrap(text: string, max = 21): string[] {
-  const words = text.split(' ');
-  const lines: string[] = [''];
-  for (const w of words) {
-    const cur = lines[lines.length - 1];
-    if ((cur + ' ' + w).trim().length > max && cur) lines.push(w);
-    else lines[lines.length - 1] = (cur + ' ' + w).trim();
-  }
-  if (lines.length > 2) return [lines[0], lines.slice(1).join(' ').slice(0, max - 1) + '…'];
-  return lines;
-}
-
-function edgePath(fromId: string, toId: string) {
-  const a = LAYOUT.nodes[fromId];
-  const b = LAYOUT.nodes[toId];
-  const x1 = a.x + CARD_W;
-  const y1 = a.y + CARD_H / 2;
-  const x2 = b.x;
-  const y2 = b.y + CARD_H / 2;
-  if (x2 <= x1) {
-    // Same column (a step prerequisite at the same band): loop round the left side.
-    const xl = Math.min(a.x, b.x) - 14;
-    return `M ${a.x} ${y1} C ${xl} ${y1}, ${xl} ${y2}, ${b.x} ${y2}`;
-  }
-  const dx = (x2 - x1) / 2;
-  return `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
-}
+const GRID = grid();
+const MIN_Z = 0.45;
+const MAX_Z = 1.8;
+const clampZ = (z: number) => Math.min(MAX_Z, Math.max(MIN_Z, z));
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 const when = (t: number, now: number) => {
   if (!t) return 'never';
@@ -59,60 +37,189 @@ const when = (t: number, now: number) => {
   return days > 0 ? `in ${days} days` : `${-days} days ago`;
 };
 
+const learnedLook = (l: Look) => l === 'reviewing' || l === 'confirmed';
+
 export function SkillMap({ app, highlight = [], onClose, initialPath = false, initialSelected }: Props) {
   const b = bank();
   const now = Date.now();
   const { progress, estimates, remediation } = app.learner;
   const status = useMemo(() => statuses(progress, estimates, b, now), [app]);
   const [selected, setSelected] = useState<string | undefined>(initialSelected);
-  const [hover, setHover] = useState<string | undefined>();
-  const [showPath, setShowPath] = useState(initialPath);
-  const [view, setView] = useState({ x: 0, y: 0, k: 1 });
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ x: number; y: number; vx: number; vy: number } | null>(null);
+  const [showNext, setShowNext] = useState(initialPath);
+  const [z, setZ] = useState(1);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  // World point to keep under a viewport point while the zoom changes.
+  const anchor = useRef<{ wx: number; wy: number; cx: number; cy: number } | null>(null);
+  const zRef = useRef(z);
+  zRef.current = z;
+  const drag = useRef<{ x: number; y: number; sl: number; st: number; moved: boolean; id: number } | null>(null);
+  const justDragged = useRef(false);
 
   const flagged = new Map(remediation.episodes.map((e) => [e.node, e]));
-  const shoring = new Map(remediation.episodes.flatMap((e) => e.weak.filter((w) => !e.done.includes(w)).map((w) => [w, e] as const)));
-  const reached = new Set(Object.entries(status).filter(([, s]) => s !== 'locked').map(([id]) => id));
-  const satPath = useMemo(() => pathToSat(reached), [status]);
-  const focus = hover ?? selected;
-  const focusEdges = new Set<string>();
-  if (focus) {
-    for (const p of NODE[focus].prereqs) focusEdges.add(`${p.id}>${focus}`);
-    for (const d of DEPENDENTS[focus]) focusEdges.add(`${focus}>${d}`);
-  }
-  const pathEdges = new Set(showPath ? satPath.slice(1).map((id, i) => `${satPath[i]}>${id}`) : []);
-
-  const fit = () => {
-    const el = wrapRef.current;
-    if (!el) return;
-    const k = Math.min(el.clientWidth / LAYOUT.width, el.clientHeight / LAYOUT.height, 1);
-    setView({ x: (el.clientWidth - LAYOUT.width * k) / 2, y: 8, k });
-  };
-  useEffect(fit, []);
-
-  const onWheel = (e: RWheelEvent) => {
-    const rect = wrapRef.current!.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
-    const k = Math.max(0.25, Math.min(2.5, view.k * (e.deltaY < 0 ? 1.12 : 1 / 1.12)));
-    setView({ k, x: mx - ((mx - view.x) * k) / view.k, y: my - ((my - view.y) * k) / view.k });
-  };
-  const onDown = (e: RPointerEvent) => {
-    if ((e.target as Element).closest('.map-node')) return;
-    drag.current = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
-    (e.currentTarget as Element).setPointerCapture(e.pointerId);
-  };
-  const onMove = (e: RPointerEvent) => {
-    if (!drag.current) return;
-    setView({ ...view, x: drag.current.vx + e.clientX - drag.current.x, y: drag.current.vy + e.clientY - drag.current.y });
-  };
-
   const views = Object.fromEntries(
     NODES.map((n) => [n.id, nodeView(n.available, status[n.id], progress[n.id], now, flagged.has(n.id), standardP(estimates, n.id, b.standardB.get(n.id)!, now))]),
   );
   const confirmed = NODES.filter((n) => status[n.id] === 'confirmed').length;
-  const learned = NODES.filter((n) => status[n.id] === 'reviewing' || status[n.id] === 'confirmed').length;
+  const learned = NODES.filter((n) => learnedLook(views[n.id].look)).length;
+  const ready = NODES.filter((n) => n.available).length;
+  const needs = new Set(selected ? NODE[selected].prereqs.map((p) => p.id) : []);
+  const unlocks = new Set(selected ? DEPENDENTS[selected] : []);
+
+  /** Zoom to z2 keeping the world point under viewport point (cx, cy) still. */
+  const zoomTo = (z2: number, cx?: number, cy?: number) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const k = clampZ(z2);
+    const x = cx ?? el.clientWidth / 2;
+    const y = cy ?? el.clientHeight / 2;
+    anchor.current = { wx: (el.scrollLeft + x) / zRef.current, wy: (el.scrollTop + y) / zRef.current, cx: x, cy: y };
+    setZ(k);
+  };
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    const a = anchor.current;
+    if (!el || !a) return;
+    el.scrollLeft = a.wx * z - a.cx;
+    el.scrollTop = a.wy * z - a.cy;
+    anchor.current = null;
+  }, [z]);
+
+  const fitZ = () => {
+    const el = scrollRef.current;
+    return el ? clampZ(Math.min(1.15, el.clientWidth / GRID.width)) : 1;
+  };
+  const fit = () => {
+    anchor.current = { wx: 0, wy: 0, cx: 0, cy: 0 };
+    setZ(fitZ());
+  };
+
+  // Open fitted to the width, scrolled so the columns she is working in are in view.
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    // Never open smaller than 80%: below that the names get hard to read, and it scrolls instead.
+    const k = Math.max(0.8, fitZ());
+    let band = 0;
+    NODES.forEach((n) => {
+      const l = views[n.id].look;
+      if (l === 'frontier' || l === 'developing' || learnedLook(l)) band = Math.max(band, BANDS.indexOf(n.band));
+    });
+    const target = initialSelected ? GRID.pos[initialSelected] : undefined;
+    anchor.current = target
+      ? { wx: target.x, wy: target.y, cx: el.clientWidth / 2, cy: el.clientHeight / 2 }
+      : { wx: colX(Math.max(0, band - 2)) - LABEL_W, wy: 0, cx: 0, cy: 0 };
+    setZ(k);
+    if (k === zRef.current) {
+      // No zoom change, so the layout effect will not run: scroll now.
+      const a = anchor.current;
+      el.scrollLeft = a.wx * k - a.cx;
+      el.scrollTop = a.wy * k - a.cy;
+      anchor.current = null;
+    }
+  }, []);
+
+  // Pinch and ctrl/cmd+wheel zoom; plain wheel and two-finger swipes scroll natively.
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const local = (x: number, y: number) => {
+      const r = el.getBoundingClientRect();
+      return [x - r.left, y - r.top] as const;
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const [cx, cy] = local(e.clientX, e.clientY);
+      // Trackpad pinches arrive as small ctrl+wheel deltas; mouse wheels as big ones.
+      const step = Math.max(-0.25, Math.min(0.25, -e.deltaY * (e.deltaMode ? 0.05 : 0.01)));
+      zoomTo(zRef.current * Math.exp(step), cx, cy);
+    };
+    // Safari on a Mac sends pinches as gesture events.
+    let gz = 1;
+    const onGestureStart = (e: Event) => {
+      e.preventDefault();
+      gz = zRef.current;
+    };
+    const onGestureChange = (e: Event) => {
+      e.preventDefault();
+      const g = e as Event & { scale: number; clientX: number; clientY: number };
+      const [cx, cy] = local(g.clientX, g.clientY);
+      zoomTo(gz * g.scale, cx, cy);
+    };
+    // Touch screens: two-finger pinch.
+    let pinch: { d: number; z: number } | null = null;
+    const dist = (t: TouchList) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 2) pinch = { d: dist(e.touches), z: zRef.current };
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (!pinch || e.touches.length !== 2) return;
+      e.preventDefault();
+      const [cx, cy] = local((e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2);
+      zoomTo((pinch.z * dist(e.touches)) / pinch.d, cx, cy);
+    };
+    const onTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length < 2) pinch = null;
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    el.addEventListener('gesturestart', onGestureStart);
+    el.addEventListener('gesturechange', onGestureChange);
+    el.addEventListener('touchstart', onTouchStart, { passive: true });
+    el.addEventListener('touchmove', onTouchMove, { passive: false });
+    el.addEventListener('touchend', onTouchEnd);
+    return () => {
+      el.removeEventListener('wheel', onWheel);
+      el.removeEventListener('gesturestart', onGestureStart);
+      el.removeEventListener('gesturechange', onGestureChange);
+      el.removeEventListener('touchstart', onTouchStart);
+      el.removeEventListener('touchmove', onTouchMove);
+      el.removeEventListener('touchend', onTouchEnd);
+    };
+  }, []);
+
+  // Mouse drag pans. Capture starts only once the pointer moves, so a plain click still reaches the chip.
+  const onDown = (e: RPointerEvent) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    const el = scrollRef.current!;
+    drag.current = { x: e.clientX, y: e.clientY, sl: el.scrollLeft, st: el.scrollTop, moved: false, id: e.pointerId };
+  };
+  const onMove = (e: RPointerEvent) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    if (!d.moved && Math.hypot(dx, dy) < 5) return;
+    if (!d.moved) {
+      d.moved = true;
+      scrollRef.current!.setPointerCapture(d.id);
+      scrollRef.current!.classList.add('dragging');
+    }
+    scrollRef.current!.scrollLeft = d.sl - dx;
+    scrollRef.current!.scrollTop = d.st - dy;
+  };
+  const onUp = () => {
+    if (drag.current?.moved) {
+      justDragged.current = true;
+      setTimeout(() => (justDragged.current = false), 0);
+    }
+    drag.current = null;
+    scrollRef.current?.classList.remove('dragging');
+  };
+
+  const select = (id: string) => {
+    if (justDragged.current) return;
+    setSelected(id);
+    // Bring it into view when picked from the panel's links.
+    requestAnimationFrame(() => document.getElementById(`chip-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' }));
+  };
+
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === '+' || e.key === '=') zoomTo(z * 1.2);
+    else if (e.key === '-') zoomTo(z / 1.2);
+    else if (e.key === 'Escape') setSelected(undefined);
+  };
+
+  const bodyH = GRID.height - HEAD_H;
 
   return (
     <main className="map">
@@ -123,170 +230,174 @@ export function SkillMap({ app, highlight = [], onClose, initialPath = false, in
         <div className="map-title">
           <h1>My skill map</h1>
           <p>
-            {confirmed} of {NODES.length} skills confirmed · {learned} learned
+            {learned} skills learned · {confirmed} confirmed{ready < NODES.length ? ` · ${NODES.length - ready} coming later` : ''}
           </p>
         </div>
-        <div className="band-bars" aria-label="Progress by text level">
-          {BANDS.map((band) => {
-            const ns = NODES.filter((n) => n.band === band);
-            const done = ns.filter((n) => status[n.id] === 'reviewing' || status[n.id] === 'confirmed').length;
-            return (
-              <div key={band} className="band-bar" title={`${BAND_INFO[band].gradeLabel}: ${done} of ${ns.length}`}>
-                <span className="band-bar-fill" style={{ height: `${(done / ns.length) * 100}%` }} />
-                <span className="band-bar-label">{band}</span>
-              </div>
-            );
-          })}
-        </div>
-        <div className="map-tools">
-          <button className={`secondary small ${showPath ? 'on' : ''}`} aria-pressed={showPath} onClick={() => setShowPath(!showPath)}>
-            Next steps toward SAT
-          </button>
-          <button className="secondary small" onClick={fit}>
-            Fit to screen
-          </button>
-        </div>
+        <button className={`secondary small next-toggle ${showNext ? 'on' : ''}`} aria-pressed={showNext} onClick={() => setShowNext(!showNext)}>
+          ▶ What's next
+        </button>
+        <Legend due={NODES.some((n) => views[n.id].due)} needsWork={NODES.some((n) => views[n.id].needsWork)} />
       </header>
-      {showPath && satPath.length > 0 && (
-        <p className="sat-path">
-          {satPath.map((id, i) => (
-            <span key={id}>
-              {i > 0 && ' → '}
-              <button className="link" onClick={() => setSelected(id)}>
-                {friendlyName(id)}
-              </button>
-            </span>
-          ))}
-        </p>
-      )}
 
-      <Legend />
       <div className="map-body">
-        <div ref={wrapRef} className="map-canvas" onWheel={onWheel} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={() => (drag.current = null)}>
-          <svg width="100%" height="100%" role="img" aria-label="Skill map">
-            <defs>
-              <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="6" className="hatch-line" strokeWidth="2" />
-              </pattern>
-              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" className="arrow-head" />
-              </marker>
-            </defs>
-            <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
-              {LAYOUT.columns.map((c, i) => (
-                <text key={c.label} x={c.x + CARD_W / 2} y={HEADER_H - 16} className="map-col" textAnchor="middle">
-                  {BAND_INFO[BANDS[i]].gradeLabel}
-                </text>
-              ))}
-              <text x={LAYOUT.goal.x + CARD_W / 2} y={HEADER_H - 16} className="map-col" textAnchor="middle">
-                Goal
-              </text>
-              <rect x={LAYOUT.goal.x} y={LAYOUT.goal.y} width={CARD_W} height={LAYOUT.goal.height} rx="16" className="goal" />
-              <text x={LAYOUT.goal.x + CARD_W / 2} y={LAYOUT.goal.y + LAYOUT.goal.height / 2} textAnchor="middle" className="goal-text">
-                🎯 SAT-ready
-              </text>
-              {LAYOUT.strands.map((s, i) => (
-                <g key={s.strand}>
-                  {i % 2 === 0 && <rect x={0} y={s.y - 8} width={LAYOUT.goal.x - 10} height={s.height + 16} className="strand-band" rx="10" />}
-                  <text x={10} y={s.y + 22} className="strand-label">
-                    {s.name}
-                  </text>
-                </g>
-              ))}
-              {NODES.flatMap((n) =>
-                n.prereqs.map((p) => {
-                  const key = `${p.id}>${n.id}`;
-                  const sameStrand = NODE[p.id].strand === n.strand;
-                  const on = focusEdges.has(key) || pathEdges.has(key);
-                  if (!on && !sameStrand) return null;
-                  return <path key={key} d={edgePath(p.id, n.id)} className={`edge ${on ? 'on' : ''} ${pathEdges.has(key) ? 'sat' : ''} ${p.kind}`} />;
-                }),
-              )}
-              {[...shoring.entries()].map(([weak, e]) => (
-                <path key={`rem-${weak}`} d={edgePath(weak, e.node)} className="edge remediation" markerStart="url(#arrow)" />
-              ))}
-              {NODES.map((n) => {
-                const pos = LAYOUT.nodes[n.id];
-                const v = views[n.id];
-                const lines = wrap(n.name);
-                const pulse = highlight.includes(n.id);
-                const onPath = showPath && satPath.includes(n.id);
-                return (
-                  <g
-                    key={n.id}
-                    className={`map-node look-${v.look} ${selected === n.id ? 'selected' : ''} ${pulse ? 'pulse' : ''} ${onPath ? 'on-path' : ''}`}
-                    transform={`translate(${pos.x} ${pos.y})`}
-                    onClick={() => setSelected(n.id)}
-                    onMouseEnter={() => setHover(n.id)}
-                    onMouseLeave={() => setHover(undefined)}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`${friendlyName(n.id)}: ${v.label}`}
-                    onKeyDown={(e) => e.key === 'Enter' && setSelected(n.id)}
-                  >
-                    <rect width={CARD_W} height={CARD_H} rx="10" className="card" />
-                    {v.look === 'developing' && <rect width={CARD_W * v.fill} height={CARD_H} rx="10" className="card-fill" />}
-                    {v.look === 'locked' && <rect width={CARD_W} height={CARD_H} rx="10" fill="url(#hatch)" opacity="0.35" />}
-                    <text x={10} y={lines.length > 1 ? 21 : 30} className="card-text">
-                      {lines.map((l, i) => (
-                        <tspan key={i} x={10} dy={i ? 15 : 0}>
-                          {l}
-                        </tspan>
-                      ))}
-                    </text>
-                    <text x={CARD_W - 10} y={18} textAnchor="end" className="card-icon" aria-hidden="true">
-                      {v.icon}
-                    </text>
-                    {v.due && (
-                      <text x={CARD_W - 10} y={CARD_H - 8} textAnchor="end" className="card-icon" aria-hidden="true">
-                        ⏰
-                      </text>
-                    )}
-                    {v.needsWork && (
-                      <g transform={`translate(${CARD_W - 4} -6)`}>
-                        <circle r="9" className="needs-work" />
-                        <text textAnchor="middle" y="4" className="needs-work-text">
+        <div className="map-stage">
+          <div
+            ref={scrollRef}
+            className="map-scroll"
+            tabIndex={0}
+            aria-label="Skill map. Scroll or drag to move, pinch or Ctrl and scroll to zoom."
+            onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerUp={onUp}
+            onPointerCancel={onUp}
+            onKeyDown={onKey}
+            onClick={(e) => {
+              // A click on empty map (not a drag) closes the details.
+              if (!justDragged.current && !(e.target as Element).closest('.chip')) setSelected(undefined);
+            }}
+          >
+            <div className={`map-world ${selected ? 'has-focus' : ''} ${showNext ? 'show-next' : ''}`} style={{ zoom: z, width: GRID.width, height: GRID.height }}>
+              <div className="map-cols" style={{ height: HEAD_H, width: GRID.width }}>
+                <div className="map-corner" style={{ width: LABEL_W }} />
+                {BANDS.map((band) => {
+                  const ns = NODES.filter((n) => n.band === band && n.available);
+                  const done = ns.filter((n) => learnedLook(views[n.id].look)).length;
+                  return (
+                    <div key={band} className="map-col" style={{ width: COL_W }} title={BAND_INFO[band].label}>
+                      <span className="map-col-name">{band === 'T7' ? 'SAT 🎯' : cap(BAND_INFO[band].gradeLabel)}</span>
+                      {ns.length > 0 ? (
+                        <span className="map-col-bar" aria-label={`${done} of ${ns.length} learned`}>
+                          <span style={{ width: `${(done / ns.length) * 100}%` }} />
+                        </span>
+                      ) : (
+                        <span className="map-col-later">coming later</span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="map-rows" style={{ height: bodyH }}>
+                {GRID.rows.map((r, i) => {
+                  const ns = NODES.filter((n) => n.strand === r.strand && n.available);
+                  const done = ns.filter((n) => learnedLook(views[n.id].look)).length;
+                  return (
+                    <div key={r.strand} className={`map-row ${i % 2 ? 'odd' : ''}`} style={{ height: r.height }}>
+                      <div className="map-row-label" style={{ width: LABEL_W }}>
+                        <span className="map-row-name">{r.name}</span>
+                        {ns.length > 0 && (
+                          <span className="map-row-count">
+                            {done} of {ns.length} learned
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+                <svg className="map-tracks" width={GRID.width} height={bodyH} aria-hidden="true">
+                  {NODES.flatMap((n) =>
+                    n.prereqs.map((p) => {
+                      const a = GRID.pos[p.id];
+                      const c = GRID.pos[n.id];
+                      // Only a step's own line from band to band: everything else lives in the details panel.
+                      if (NODE[p.id].strand !== n.strand || a.y !== c.y || c.x <= a.x) return null;
+                      const lit = selected === n.id || selected === p.id;
+                      return <line key={`${p.id}>${n.id}`} x1={a.x + CHIP_W} y1={a.y - HEAD_H + CHIP_H / 2} x2={c.x} y2={c.y - HEAD_H + CHIP_H / 2} className={`track ${lit ? 'lit' : ''}`} />;
+                    }),
+                  )}
+                </svg>
+                {NODES.map((n) => {
+                  const v = views[n.id];
+                  const p = GRID.pos[n.id];
+                  const rel = selected === n.id ? 'is-selected' : needs.has(n.id) ? 'rel-needs' : unlocks.has(n.id) ? 'rel-unlocks' : '';
+                  const next = v.look === 'frontier' || v.look === 'developing';
+                  return (
+                    <button
+                      key={n.id}
+                      id={`chip-${n.id}`}
+                      className={`chip look-${v.look} ${rel} ${next ? 'is-next' : ''} ${highlight.includes(n.id) ? 'pulse' : ''}`}
+                      style={{ left: p.x, top: p.y - HEAD_H, width: CHIP_W, height: CHIP_H }}
+                      onClick={() => select(n.id)}
+                      aria-label={`${friendlyName(n.id)}: ${v.label}`}
+                      aria-pressed={selected === n.id}
+                      title={n.name}
+                    >
+                      <span className="chip-icon" aria-hidden="true">
+                        {v.icon}
+                      </span>
+                      <span className="chip-name">{n.name}</span>
+                      {v.look === 'developing' && (
+                        <span className="chip-meter" aria-hidden="true">
+                          <span style={{ width: `${Math.max(8, v.fill * 100)}%` }} />
+                        </span>
+                      )}
+                      {v.due && (
+                        <span className="chip-due" aria-hidden="true">
+                          ⏰
+                        </span>
+                      )}
+                      {v.needsWork && (
+                        <span className="chip-needs" aria-hidden="true">
                           !
-                        </text>
-                      </g>
-                    )}
-                  </g>
-                );
-              })}
-            </g>
-          </svg>
+                        </span>
+                      )}
+                      {rel === 'rel-needs' && <span className="chip-tag">needs first</span>}
+                      {rel === 'rel-unlocks' && <span className="chip-tag">unlocks</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+          <div className="zoom-tools" role="group" aria-label="Zoom">
+            <button onClick={() => zoomTo(z / 1.25)} aria-label="Zoom out" disabled={z <= MIN_Z + 0.001}>
+              −
+            </button>
+            <button className="zoom-pct" onClick={() => zoomTo(1)} title="Actual size">
+              {Math.round(z * 100)}%
+            </button>
+            <button onClick={() => zoomTo(z * 1.25)} aria-label="Zoom in" disabled={z >= MAX_Z - 0.001}>
+              +
+            </button>
+            <button className="zoom-fit" onClick={fit}>
+              Fit
+            </button>
+          </div>
         </div>
-        {selected && <NodePanel id={selected} app={app} status={status[selected]} look={views[selected].look} onSelect={setSelected} onClose={() => setSelected(undefined)} />}
+        {selected && <NodePanel id={selected} app={app} status={status[selected]} look={views[selected].look} onSelect={select} onClose={() => setSelected(undefined)} />}
       </div>
     </main>
   );
 }
 
-function Legend() {
-  const order: Look[] = ['locked', 'frontier', 'developing', 'reviewing', 'confirmed', 'later'];
+function Legend({ due, needsWork }: { due: boolean; needsWork: boolean }) {
+  const order: Look[] = ['frontier', 'developing', 'reviewing', 'confirmed', 'locked', 'later'];
   return (
-    <aside className="legend" aria-label="Legend">
+    <ul className="legend" aria-label="Legend">
       {order.map((l) => (
-        <span key={l} className={`legend-item look-${l}`}>
+        <li key={l} className={`legend-item look-${l}`}>
           <span className="legend-swatch" aria-hidden="true">
             {LOOKS[l].icon}
           </span>
-          {LOOKS[l].label}
-        </span>
+          {l === 'reviewing' ? 'Learned' : LOOKS[l].label}
+        </li>
       ))}
-      <span className="legend-item">
-        <span className="legend-swatch" aria-hidden="true">
-          ⏰
-        </span>
-        Check due
-      </span>
-      <span className="legend-item">
-        <span className="legend-swatch needs" aria-hidden="true">
-          !
-        </span>
-        Needs work
-      </span>
-    </aside>
+      {due && (
+        <li className="legend-item">
+          <span className="legend-swatch plain" aria-hidden="true">
+            ⏰
+          </span>
+          Check due
+        </li>
+      )}
+      {needsWork && (
+        <li className="legend-item">
+          <span className="legend-swatch needs" aria-hidden="true">
+            !
+          </span>
+          Needs work
+        </li>
+      )}
+    </ul>
   );
 }
 
@@ -353,6 +464,7 @@ function NodePanel({ id, app, status, look, onSelect, onClose }: { id: string; a
           </ul>
         </div>
       )}
+      <p className="map-hint">On the map, solid outlines need to come first and dashed ones are what this unlocks.</p>
       <h3>Needs first</h3>
       <ul className="links">
         {n.prereqs.length ? (

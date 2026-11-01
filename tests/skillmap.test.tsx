@@ -4,6 +4,7 @@ import { SkillMap } from '../src/components/SkillMap';
 import { NODE, NODES } from '../src/graph/graph';
 import { layout, overlaps, pathToSat, toMermaid } from '../src/graph/layout';
 import { nodeView } from '../src/graph/view';
+import { CHIP_H, CHIP_W, grid } from '../src/components/mapGrid';
 import { emptyApp, startSession } from '../src/engine/session';
 import type { NodeProgress } from '../src/engine/srs';
 
@@ -20,12 +21,28 @@ describe('skill map layout', () => {
     expect(l.goal.x).toBeGreaterThan(Math.max(...Object.values(l.nodes).map((n) => n.x)));
   });
 
+  it('map grid: one row per strand, no overlapping chips, each chip inside its row', () => {
+    const g = grid();
+    const ps = Object.entries(g.pos);
+    expect(ps).toHaveLength(NODES.length);
+    for (let i = 0; i < ps.length; i++)
+      for (let j = i + 1; j < ps.length; j++) {
+        const [a, b] = [ps[i][1], ps[j][1]];
+        expect(Math.abs(a.x - b.x) < CHIP_W && Math.abs(a.y - b.y) < CHIP_H, `${ps[i][0]} overlaps ${ps[j][0]}`).toBe(false);
+      }
+    for (const [id, p] of ps) {
+      const row = g.rows.find((r) => r.strand === NODE[id].strand)!;
+      expect(p.y).toBeGreaterThanOrEqual(row.y);
+      expect(p.y + CHIP_H).toBeLessThanOrEqual(row.y + row.height);
+    }
+  });
+
   it('every node renders, including the ones coming later', () => {
     const html = renderToStaticMarkup(<SkillMap app={startSession(emptyApp(), 15, Date.now())} onClose={() => {}} />);
-    expect(html.match(/class="map-node /g)).toHaveLength(NODES.length);
+    expect(html.match(/class="chip /g)).toHaveLength(NODES.length);
     expect(html).toContain('look-later');
     expect(html).toContain('look-frontier');
-    expect(html).toContain('SAT-ready');
+    expect(html).toContain('SAT 🎯');
     expect(html).not.toMatch(/practi[cs]e this/i);
   });
 
