@@ -1,0 +1,180 @@
+{
+ "id": "old-granny-fox-t2-e001",
+ "band": "T2",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "skills": [
+   {
+    "skill": "infer.feelings-from-actions@T2",
+    "evidence": [
+     "s9",
+     "s10",
+     "s11",
+     "s12",
+     "s13",
+     "s14"
+    ],
+    "why": "Granny's playful actions show how she feels about Quacker, but the text never says it outright."
+   },
+   {
+    "skill": "characters.sequence@T2",
+    "evidence": [
+     "s4",
+     "s5",
+     "s6"
+    ],
+    "why": "The text tells what Granny does right after Reddy reaches his hiding-place, so readers can put the events in order."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "infer.feelings-from-actions@T2",
+    "prompt": "What do Granny's playful actions show about how she feels toward Quacker?",
+    "answer": "She does not care about Quacker the Duck.",
+    "lures": [
+     [
+      "She is afraid of Quacker the Duck.",
+      "opposite"
+     ],
+     [
+      "She is hungry for Quacker the Duck.",
+      "plausible"
+     ],
+     [
+      "Reddy feels dizzy from all the watching.",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s9",
+     "s10",
+     "s11",
+     "s12",
+     "s13",
+     "s14"
+    ],
+    "kind": "inferred",
+    "explain": "Granny rolls, chases her tail, jumps and plays with a stick, and the text says she doesn't pay Quacker the least attention."
+   },
+   {
+    "skill": "characters.sequence@T2",
+    "prompt": "What did Granny do right after Reddy reached his hiding-place?",
+    "answer": "She walked out on the little beach.",
+    "lures": [
+     [
+      "She rolled over and over on the grass.",
+      "plausible"
+     ],
+     [
+      "She chased her tail round and round.",
+      "plausible"
+     ],
+     [
+      "She ran away into the deep woods.",
+      "not-in-text"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s5",
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "The text says Granny watched Reddy reach his hiding-place, and then she walked out on the little beach."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "low"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "She does not care about Quacker the Duck.",
+    "evidence": [
+     "s14"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "She is afraid of Quacker the Duck.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Reddy feels dizzy from all the watching.",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "She is hungry for Quacker the Duck.",
+      "obviousWithoutReading": false
+     }
+    ],
+    " note": "",
+    "note": "s14 states the key directly ('didn't pay the least attention'), so this is literal recall, not inference from actions. The premise is also misleading. s8 calls it a 'queer performance', and Granny is a fox pretending in order to lure the duck. So 'how she feels' is not what the actions really show. A reader who knows the story could defend 'hungry for Quacker'. Consider rewording to 'How does Granny act toward Quacker?' The Reddy lure is about the wrong character and is easy to rule out."
+   },
+   {
+    "n": 2,
+    "choice": "She walked out on the little beach.",
+    "evidence": [
+     "s4",
+     "s6"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "She ran away into the deep woods.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "She chased her tail round and round.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "She rolled over and over on the grass.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "This is a good sequence question. 'Then' in s5 and s6 clearly places the beach walk right after s4. The tail-chasing and rolling lures are later events, which makes them good order distractors."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "old-granny-fox-t2-e001#0",
+   "choice": "She is hungry for Quacker the Duck.",
+   "confidence": 0.7,
+   "model": {
+    "model": "sonnet",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "old-granny-fox-t2-e001#1",
+   "choice": "She walked out on the little beach.",
+   "confidence": 0.3,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
+}

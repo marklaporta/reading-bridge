@@ -29,6 +29,7 @@
 //   node scripts/mine/llm.mjs <repo> --collect                # write items.json (applies scripts/mine/node-map.json)
 //   node scripts/mine/llm.mjs <repo> --retag [--only-unmapped] # re-choose targets hit by a split or removal
 //   node scripts/mine/llm.mjs <repo> --redo-failed --bands T4,T5 [--gates blind,choices] # rerun failed passages
+//   node scripts/mine/llm.mjs <repo> --easy-t2 | --ids a,b   # easy-end T2 passages, or named ones
 //   node scripts/mine/llm.mjs <repo> --pairs                  # cross-text pairs from scripts/mine/pairs.json
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -643,6 +644,10 @@ function spread(xs, n) {
 
 function selection() {
   if (flag('--pairs')) return loadPairs();
+  // --ids a,b,c: exactly these passages. --easy-t2: the easy-end T2 passages (easy extras,
+  // and mined T2 passages at or below the retold fables' median reading level).
+  if (opt('--ids')) return opt('--ids').split(',').map((id) => BY_ID.get(id)).filter(Boolean);
+  if (flag('--easy-t2')) return ALL.T2.filter((p) => p.easyExtra || p.fk <= 2.77);
   if (flag('--pilot')) {
     const per = { T0: 8, T1: 8, T2: 8, T3: 8 };
     return Object.entries(per).flatMap(([b, n]) => spread(ALL[b], n));

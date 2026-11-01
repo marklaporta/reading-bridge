@@ -1,0 +1,179 @@
+{
+ "id": "fifty-famous-people-t2-e009",
+ "band": "T2",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "skills": [
+   {
+    "skill": "characters.sequence-cause@T2",
+    "evidence": [
+     "s8",
+     "s9"
+    ],
+    "why": "The market man gives a clear reason he cannot deliver the turkey, so a question about why it can't happen has one supported answer."
+   },
+   {
+    "skill": "characters.traits-motives@T2",
+    "evidence": [
+     "s2",
+     "s6"
+    ],
+    "why": "The young man says what he wants: a turkey, sent to his house at once."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "characters.sequence-cause@T2",
+    "prompt": "Why could the market man not send the turkey to the house?",
+    "answer": "His errand boy was sick that day.",
+    "lures": [
+     [
+      "He had sold every turkey already.",
+      "plausible"
+     ],
+     [
+      "The young man had not paid yet.",
+      "opposite"
+     ],
+     [
+      "The street was too far to walk.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "The market man says his errand boy is sick and no one else is there to send."
+   },
+   {
+    "skill": "characters.traits-motives@T2",
+    "prompt": "What did the young man want from the market man?",
+    "answer": "A turkey sent right to his house.",
+    "lures": [
+     [
+      "A small cane to carry home.",
+      "word-match"
+     ],
+     [
+      "To buy every turkey in the market.",
+      "close"
+     ],
+     [
+      "A better price for the turkey.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "He says he will take a turkey and asks for it to be sent to his house at once."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "His errand boy was sick that day.",
+    "evidence": [
+     "s8"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "He had sold every turkey already.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "The young man had not paid yet.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "The street was too far to walk.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "S8 gives the cause directly: the errand boy is sick and no one else can go. S9 adds that delivering is not their custom, which is a second reason. The question asks why he could not send it and the choices only offer the sick boy, so one answer still holds. Cause-effect fits the skill."
+   },
+   {
+    "n": 2,
+    "choice": "A turkey sent right to his house.",
+    "evidence": [
+     "s2",
+     "s6"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "A small cane to carry home.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "To buy every turkey in the market.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "A better price for the turkey.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The young man asks for one turkey and wants it sent to his house at once (s6). The question wording 'want from the market man' is a bit loose, since he also wanted to buy a turkey, but only the delivery choice fits. The skill label is motives, and this is a reasonable fit as it asks what he wanted. The cane lure is plausible because it appears in s3."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "fifty-famous-people-t2-e009#0",
+   "choice": "His errand boy was sick that day.",
+   "confidence": 0.25,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "fifty-famous-people-t2-e009#1",
+   "choice": "A turkey sent right to his house.",
+   "confidence": 0.8,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ],
+ "retag": {
+  "0": {
+   "from": "characters.sequence-cause@T2",
+   "target": "characters.sequence-cause@T2",
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   },
+   "graphVersion": 2
+  }
+ }
+}

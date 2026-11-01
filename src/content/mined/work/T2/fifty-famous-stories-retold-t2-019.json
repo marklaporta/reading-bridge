@@ -1,0 +1,224 @@
+{
+ "id": "fifty-famous-stories-retold-t2-019",
+ "band": "T2",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "skills": [
+   {
+    "skill": "details.key-details@T2",
+    "evidence": [
+     "s5"
+    ],
+    "why": "The text states where the king had once seen a spring of clear water."
+   },
+   {
+    "skill": "characters.sequence-cause@T2",
+    "evidence": [
+     "s7"
+    ],
+    "why": "The text states what caused the mountain brooks to dry up."
+   },
+   {
+    "skill": "infer.said-or-figured@T2",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The text states outright that the king was very thirsty."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.key-details@T2",
+    "prompt": "According to the text, where had the king once seen a spring of clear water?",
+    "answer": "Near the pathway",
+    "lures": [
+     [
+      "Inside the king's castle",
+      "plausible"
+     ],
+     [
+      "Beside the mountain brooks",
+      "word-match"
+     ],
+     [
+      "Far from any path",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s5"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s5 says he had once seen a spring of clear water near this path-way."
+   },
+   {
+    "skill": "characters.sequence-cause@T2",
+    "prompt": "Why were the mountain brooks dry?",
+    "answer": "The hot days of summer dried them up.",
+    "lures": [
+     [
+      "The king drank every drop of water.",
+      "plausible"
+     ],
+     [
+      "His pet hawk flew over them and away.",
+      "word-match"
+     ],
+     [
+      "The cold nights of winter froze them.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s7"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s7 says the hot days of summer had dried up all the mountain brooks."
+   },
+   {
+    "skill": "infer.said-or-figured@T2",
+    "prompt": "\"The king was very thirsty.\" Did the story say this, or did we figure it out?",
+    "answer": "The story said it",
+    "lures": [
+     [
+      "We figured it out",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s1 says the king was very thirsty, so the story said it."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "low"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Near the pathway",
+    "evidence": [
+     "s5"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Far from any path",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Beside the mountain brooks",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Inside the king's castle",
+      "obviousWithoutReading": true
+     }
+    ],
+    "note": "The text spells it 'path-way' while the choice says 'pathway'. That is fine. 'Inside the king's castle' is an unlikely place for a spring, so a reader could rule it out without the text."
+   },
+   {
+    "n": 2,
+    "choice": "The hot days of summer dried them up.",
+    "evidence": [
+     "s7"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "The king drank every drop of water.",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "The cold nights of winter froze them.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "His pet hawk flew over them and away.",
+      "obviousWithoutReading": true
+     }
+    ],
+    "note": "The correct choice copies s7 almost word for word. The king-drank-everything choice is absurd, and the hawk choice does not answer 'why dry'. Consider replacing these two with plausible causes, such as 'No rain had fallen for a long time.' That lure would need care, because the text gives summer heat as the cause."
+   },
+   {
+    "n": 3,
+    "choice": "The story said it",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "We figured it out",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "s1 states this directly: 'the king was very thirsty.'"
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "fifty-famous-stories-retold-t2-019#0",
+   "choice": "Beside the mountain brooks",
+   "confidence": 0.4,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "fifty-famous-stories-retold-t2-019#1",
+   "choice": "The hot days of summer dried them up.",
+   "confidence": 0.8,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "fifty-famous-stories-retold-t2-019#2",
+   "choice": "The story said it",
+   "confidence": 0.5,
+   "model": {
+    "model": "sonnet",
+    "effort": "low"
+   }
+  }
+ ],
+ "retag": {
+  "1": {
+   "from": "characters.sequence-cause@T2",
+   "target": "characters.sequence-cause@T2",
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   },
+   "graphVersion": 2
+  }
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "id": "fifty-famous-people-t2-e011",
+ "band": "T2",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "skills": [
+   {
+    "skill": "details.find-stated@T2",
+    "evidence": [
+     "s3"
+    ],
+    "why": "The text directly states where the sick man was lying."
+   },
+   {
+    "skill": "details.key-details@T2",
+    "evidence": [
+     "s2"
+    ],
+    "why": "The text directly states where the travelers went after leaving."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.find-stated@T2",
+    "prompt": "Where was the sick man lying?",
+    "answer": "On a couch",
+    "lures": [
+     [
+      "On a bench",
+      "plausible"
+     ],
+     [
+      "The text doesn't say",
+      "not-in-text"
+     ],
+     [
+      "By the castle door",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 3 says a sick man was lying upon a couch by the door of a cottage."
+   },
+   {
+    "skill": "details.key-details@T2",
+    "prompt": "According to the text, what did they pass out into?",
+    "answer": "The open country",
+    "lures": [
+     [
+      "A dark forest",
+      "plausible"
+     ],
+     [
+      "The cottages of the poor",
+      "word-match"
+     ],
+     [
+      "The palace garden",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 2 says they passed out into the open country."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The passage is short and clear. Its wording is old-fashioned but readable for grade 2.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "On a couch",
+    "evidence": [
+     "s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "The text doesn't say",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "On a bench",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "By the castle door",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "s3 states that he lay upon a couch. The door in s3 belongs to a poor person's cottage, not a castle, so 'By the castle door' is wrong."
+   },
+   {
+    "n": 2,
+    "choice": "The open country",
+    "evidence": [
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "A dark forest",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "The palace garden",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "The cottages of the poor",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "s2 says they passed out into the open country and saw the cottages. The cottages are what they saw, not where they went, so only one answer fits. A young reader might be briefly drawn to the cottages choice."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "fifty-famous-people-t2-e011#0",
+   "choice": "The text doesn't say",
+   "confidence": 0.5,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "fifty-famous-people-t2-e011#1",
+   "choice": "The open country",
+   "confidence": 0.4,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
+}

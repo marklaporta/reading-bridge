@@ -369,12 +369,14 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `burgess-bird-book-t2-009` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-010` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-011` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t2-012` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-013` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-014` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-015` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-016` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-017` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-018` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t2-019` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-020` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-021` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-022` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
@@ -387,6 +389,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `burgess-bird-book-t2-030` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-031` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `fifty-famous-people-t2-001` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | ANOTHER BIRD STORY | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-people-t2-002` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | SPEAKING A PIECE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-004` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | WRITING A COMPOSITION | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-005` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | WRITING A COMPOSITION | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-006` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE WHISTLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
@@ -403,6 +406,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fifty-famous-people-t2-019` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | OUR FIRST GREAT PAINTER | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-020` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | OUR FIRST GREAT PAINTER | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-021` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-people-t2-022` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | removed a bracketed note or footnote marker |
 | `fifty-famous-people-t2-023` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | removed a bracketed note or footnote marker |
 | `fifty-famous-people-t2-024` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | III | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-025` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE BOY AND THE ROBBERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
@@ -439,6 +443,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fifty-famous-stories-retold-t2-015` | T2 | *Fifty Famous Stories Retold*, James Baldwin | THE STORY OF REGULUS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | modern spelling: To-morrow → Tomorrow |
 | `fifty-famous-stories-retold-t2-016` | T2 | *Fifty Famous Stories Retold*, James Baldwin | HORATIUS AT THE BRIDGE. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t2-017` | T2 | *Fifty Famous Stories Retold*, James Baldwin | JULIUS CÆSAR. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
+| `fifty-famous-stories-retold-t2-019` | T2 | *Fifty Famous Stories Retold*, James Baldwin | THE KING AND HIS HAWK. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t2-020` | T2 | *Fifty Famous Stories Retold*, James Baldwin | THE KING AND HIS HAWK. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t2-021` | T2 | *Fifty Famous Stories Retold*, James Baldwin | DOCTOR GOLDSMITH. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t2-024` | T2 | *Fifty Famous Stories Retold*, James Baldwin | THE BARMECIDE FEAST. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
@@ -458,6 +463,19 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `old-granny-fox-t2-005` | T2 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XVI Reddy Is Made Truly Happy | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t2-006` | T2 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XVII Granny Fox Promises Reddy Bowser’s Dinner | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `winnie-the-pooh-t2-001` | T2 | *Winnie-the-Pooh*, A. A. Milne | IN WHICH EEYORE HAS A BIRTHDAY AND GETS TWO PRESENTS | [Project Gutenberg](https://www.gutenberg.org/ebooks/67098) | none |
+| `mcguffey-first-reader-t2-e001` | T2 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XVI. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t2-e002` | T2 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `blacky-the-crow-t2-e001` | T2 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER V: Blacky Calls His Friends | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
+| `burgess-animal-book-t2-e001` | T2 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER II Peter and Jumper go to School | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
+| `burgess-animal-book-t2-e002` | T2 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XII A Lumberman and Engineer | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
+| `burgess-bird-book-t2-e001` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `fifty-famous-people-t2-e002` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | WRITING A COMPOSITION | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-people-t2-e003` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE WHISTLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-people-t2-e006` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-people-t2-e009` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | WHY HE CARRIED THE TURKEY | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | modern spelling: to-day → today |
+| `fifty-famous-people-t2-e011` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE LOVER OF MEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-stories-retold-t2-e002` | T2 | *Fifty Famous Stories Retold*, James Baldwin | THE INCHCAPE ROCK. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
+| `old-granny-fox-t2-e001` | T2 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER III Reddy Is Sure Granny Has Lost Her Senses | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `adventures-of-johnny-chuck-t3-001` | T3 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | IX. ANOTHER STRANGE CHUCK | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-johnny-chuck-t3-002` | T3 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | XII. JOHNNY CHUCK PROVES HIS LOVE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-johnny-chuck-t3-003` | T3 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | XII. JOHNNY CHUCK PROVES HIS LOVE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |

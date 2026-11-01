@@ -1,0 +1,245 @@
+{
+ "id": "fifty-famous-people-t2-e010",
+ "band": "T2",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "skills": [
+   {
+    "skill": "details.find-stated@T2",
+    "evidence": [
+     "s5"
+    ],
+    "why": "The text states outright what the eagle flew away with."
+   },
+   {
+    "skill": "characters.sequence-cause@T2",
+    "evidence": [
+     "s1",
+     "s5"
+    ],
+    "why": "The text shows the merchant was sad, and s5 gives the cause: the eagle flew away with his money."
+   },
+   {
+    "skill": "characters.traits-motives@T2",
+    "evidence": [
+     "s6",
+     "s8"
+    ],
+    "why": "Al Mansour asks why the merchant did not come sooner and says they might help, which shows what he wants to do."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.find-stated@T2",
+    "prompt": "What did the eagle fly away with?",
+    "answer": "The merchant's money",
+    "lures": [
+     [
+      "The merchant's hat",
+      "plausible"
+     ],
+     [
+      "Al Mansour's money",
+      "other-character"
+     ],
+     [
+      "The merchant had been sick",
+      "reported"
+     ]
+    ],
+    "evidence": [
+     "s5"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 5 says the eagle flew away with the merchant's money."
+   },
+   {
+    "skill": "characters.sequence-cause@T2",
+    "prompt": "Why was the merchant so sad?",
+    "answer": "An eagle flew away with his money",
+    "lures": [
+     [
+      "He found his money",
+      "opposite"
+     ],
+     [
+      "He had been sick for days",
+      "plausible"
+     ],
+     [
+      "He lost his way home",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s5"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 1 says he was sad, and sentence 5 says the eagle flew away with his money."
+   },
+   {
+    "skill": "characters.traits-motives@T2",
+    "prompt": "What does Al Mansour want to do for the merchant?",
+    "answer": "To help him",
+    "lures": [
+     [
+      "To take his money",
+      "opposite"
+     ],
+     [
+      "To sell him a new eagle",
+      "plausible"
+     ],
+     [
+      "To send him home alone",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s8"
+    ],
+    "kind": "inferred",
+    "explain": "Al Mansour says they might have done something to help the merchant."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Short, clear passage suitable for grade 2. Q1 has a flawed distractor (a sentence fragment that doesn't fit the question).",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "The merchant's money",
+    "evidence": [
+     "s5"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Al Mansour's money",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "The merchant had been sick",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "The merchant's hat",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Stated directly in s5: the eagle flew away with his money (the merchant's). The choice 'The merchant had been sick' is ungrammatical as an answer to 'fly away with what?' and is obviously wrong, weakening that lure. 'Hat' is plausible only as a generic guess."
+   },
+   {
+    "n": 2,
+    "choice": "An eagle flew away with his money",
+    "evidence": [
+     "s1",
+     "s5"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "He had been sick for days",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He lost his way home",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He found his money",
+      "obviousWithoutReading": true
+     }
+    ],
+    "note": "Cause (s5) linked to sadness (s1). Al Mansour asks if he was sick (s4) but the merchant's answer shows otherwise. 'Found his money' contradicts sadness and is obviously wrong. Skill label is cause, which fits though it is more a cause-effect than a sequence item."
+   },
+   {
+    "n": 3,
+    "choice": "To help him",
+    "evidence": [
+     "s8"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "To sell him a new eagle",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "To send him home alone",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "To take his money",
+      "obviousWithoutReading": true
+     }
+    ],
+    "note": "s8 says 'We might have done something to help you' and s9 asks where the eagle went, showing a wish to help. Grammar of the stem ('want to do... To help him') is slightly awkward but fine. Motive inference is supported by the text."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "fifty-famous-people-t2-e010#0",
+   "choice": "The merchant's money",
+   "confidence": 0.4,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "fifty-famous-people-t2-e010#1",
+   "choice": "An eagle flew away with his money",
+   "confidence": 0.7,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "fifty-famous-people-t2-e010#2",
+   "choice": "To help him",
+   "confidence": 0.4,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ],
+ "retag": {
+  "1": {
+   "from": "characters.sequence-cause@T2",
+   "target": "characters.sequence-cause@T2",
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   },
+   "graphVersion": 2
+  }
+ }
+}

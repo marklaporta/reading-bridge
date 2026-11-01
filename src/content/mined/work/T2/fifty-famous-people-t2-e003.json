@@ -1,0 +1,168 @@
+{
+ "id": "fifty-famous-people-t2-e003",
+ "band": "T2",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "skills": [
+   {
+    "skill": "details.find-stated@T2",
+    "evidence": [
+     "s6"
+    ],
+    "why": "The text states outright what Benjamin holds in his hand."
+   },
+   {
+    "skill": "infer.feelings-from-actions@T2",
+    "evidence": [
+     "s3",
+     "s4"
+    ],
+    "why": "The boy's wish for the whistle, after a life without toys, shows how much he wants it."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.find-stated@T2",
+    "prompt": "What did Benjamin hold in his hand?",
+    "answer": "Some pennies",
+    "lures": [
+     [
+      "A whistle",
+      "word-match"
+     ],
+     [
+      "Some apples",
+      "plausible"
+     ],
+     [
+      "His old hat",
+      "not-in-text"
+     ]
+    ],
+    "evidence": [
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "The text says, \"He held them in his hand,\" and \"them\" are the pennies Benjamin mentioned in the line before."
+   },
+   {
+    "skill": "infer.feelings-from-actions@T2",
+    "prompt": "How did the boy feel about the whistle?",
+    "answer": "He wanted it very much.",
+    "lures": [
+     [
+      "He did not care about it.",
+      "opposite"
+     ],
+     [
+      "He liked it a little bit.",
+      "close"
+     ],
+     [
+      "He was scared of it.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "He had never owned a toy and said, \"I wish I had that whistle,\" so he clearly wants it."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "low"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Some pennies",
+    "evidence": [
+     "s5",
+     "s6"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "His old hat",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "A whistle",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Some apples",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Directly stated across s5–s6. 'A whistle' is a good text-based lure."
+   },
+   {
+    "n": 2,
+    "choice": "He wanted it very much.",
+    "evidence": [
+     "s3",
+     "s4"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "He was scared of it.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He liked it a little bit.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He did not care about it.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The answer comes from the boy's spoken wish in s4, which nearly states the feeling, not from his actions. s3 (never owned a toy) supports 'very much' over 'a little bit'. 'Liked it a little bit' is a weak but acceptable lure; the 'very much' degree rests on inference from s3. Consider relabeling to infer.feelings-from-words, or citing s8 ('All of them?')."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "fifty-famous-people-t2-e003#0",
+   "choice": "Some pennies",
+   "confidence": 0.25,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "fifty-famous-people-t2-e003#1",
+   "choice": "He wanted it very much.",
+   "confidence": 0.85,
+   "model": {
+    "model": "sonnet",
+    "effort": "low"
+   }
+  }
+ ]
+}

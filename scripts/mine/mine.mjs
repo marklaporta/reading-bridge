@@ -199,7 +199,7 @@ function namesIn(sentences) {
 const NAME_LIMIT = { T0: 1, T1: 2, T2: 3, T3: 5, T4: 6, T5: 8, T6: 8, T7: 8 };
 
 /** Why a candidate fails, or undefined if it passes stages 3 to 5. */
-function reject(band, slug, sentences, chapter) {
+function reject(band, slug, sentences, chapter, relaxed = false) {
   const seminal = band === 'T7' ? SEMINAL[slug] : undefined;
   if (seminal?.skipStart?.test(sentences[0])) return 'starts mid-list (seminal document)';
   const first = sentences[0];
@@ -211,7 +211,7 @@ function reject(band, slug, sentences, chapter) {
   if ((all.match(/["“”]/g) ?? []).length % 2 === 1) return 'unbalanced dialogue';
   if (sentences.some((s) => /:\s*$/.test(s))) return 'refers to text that was cut (ends with a colon)';
   // Capitalised common nouns ("Liberty", "Government") count as names in old documents.
-  if (namesIn(sentences) > (seminal?.names ?? NAME_LIMIT[band])) return 'too many names';
+  if (namesIn(sentences) > (seminal?.names ?? NAME_LIMIT[band]) + (relaxed ? 1 : 0)) return 'too many names';
   if (SLURS.test(all)) return 'keyword screen: racial term or slur';
   if (band <= 'T3' && YOUNG_VIOLENCE.test(all)) return 'keyword screen: violence for young readers';
   if (SKIP_CHAPTERS[slug]?.test(chapter)) return 'chapter skipped by content note';
@@ -293,6 +293,9 @@ const books = manifest.books;
 const byBand = Object.fromEntries(BANDS.map((b) => [b, []]));
 const stats = {};
 const cleaned = new Map();
+/** The retold fables' median Flesch-Kincaid grade: the easy end of T2. */
+const EASY_T2_FK = 2.77;
+const extrasT2 = [];
 
 for (const band of BANDS) {
   const plan = PLAN[band];
@@ -309,6 +312,16 @@ for (const band of BANDS) {
       else passed.push(c);
     }
     const kept = spread(passed, plan.cap);
+    // Easy extras at T2 (Mark: more easy real text rather than retellings): passages as
+    // easy as the retold fables (FK at or below their median) that the per-book cap
+    // left out, or that only failed on one name too many. They get
+    // their own ids (-t2-eNNN), so no numbered id changes.
+    if (band === 'T2') {
+      const inKept = new Set(kept);
+      const easy = cands.filter((c) => !inKept.has(c) && readability(c.paragraphs.flat()).fk <= EASY_T2_FK && !reject(band, book.slug, c.paragraphs.flat(), c.chapter, true));
+      easy.forEach((c, i) => extrasT2.push({ c, book, id: `${book.slug}-t2-e${String(i + 1).padStart(3, '0')}` }));
+      stats[band].easyExtras = (stats[band].easyExtras ?? 0) + easy.length;
+    }
     stats[band].books[book.slug] = { candidates: cands.length, passed: passed.length, kept: kept.length };
     stats[band].candidates += cands.length;
     stats[band].kept += kept.length;
@@ -332,6 +345,15 @@ for (const band of BANDS) {
       });
     });
   }
+}
+
+for (const { c, book, id } of extrasT2) {
+  byBand.T2.push({
+    id, band: 'T2', book: book.slug, title: book.title, author: book.author, gutenbergId: book.gutenbergId,
+    sourceUrl: `https://www.gutenberg.org/ebooks/${book.gutenbergId}`, bookBand: book.band, chapter: c.chapter || undefined, paragraphs: c.paragraphs,
+    ...readability(c.paragraphs.flat()), edits: c.edits, screen: { keyword: 'pass', model: 'pending' }, affordances: 'pending', easyExtra: true,
+  });
+  stats.T2.kept++;
 }
 
 for (const [slug, x] of Object.entries(EXTRA)) {
