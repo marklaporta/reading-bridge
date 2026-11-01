@@ -52,3 +52,15 @@ describe('the slow-down hint', () => {
     expect(r.answers.filter((a) => a.rapid).length).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe('reading time across a passage', () => {
+  it('a quick answer to a later question is not a guess when the passage has been up a while', () => {
+    const app = dismissTip(startSession(emptyApp(), 15, T0, b));
+    const item = currentItem(app.session, b)!;
+    // Wrong in 0.6 s on its own, but the passage has been on screen for a minute.
+    const r = pick(app, (item.question.answer + 1) % item.question.choices.length, 600, T0 + 60_000, b, 60_000);
+    expect(r.app.session!.answers.at(-1)!.rapid).toBe(false);
+    const q = pick(app, (item.question.answer + 1) % item.question.choices.length, 600, T0 + 600, b);
+    expect(q.app.session!.answers.at(-1)!.rapid).toBe(true);
+  });
+});

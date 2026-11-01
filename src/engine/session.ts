@@ -168,8 +168,10 @@ export interface PickResult {
 /**
  * She picked a choice. The first pick on a question is her answer: it updates the
  * model and is saved straight away. Later picks only finish the question.
+ * `msReading` is the time since the passage first appeared (defaults to `msSinceShown`):
+ * it decides a rapid guess, so time spent on earlier questions counts as reading.
  */
-export function pick(app: AppState, choice: number, msSinceShown: number, now: number, b = bank()): PickResult {
+export function pick(app: AppState, choice: number, msSinceShown: number, now: number, b = bank(), msReading = msSinceShown): PickResult {
   const s = app.session!;
   const block = s.block!;
   const item = currentItem(s, b)!;
@@ -181,7 +183,7 @@ export function pick(app: AppState, choice: number, msSinceShown: number, now: n
   let xp = 0;
   if (first) {
     const expected = currentExpected(s, b);
-    const rapid = isRapid(msSinceShown, currentFloor(s, b), right);
+    const rapid = isRapid(Math.max(msReading, msSinceShown), currentFloor(s, b), right);
     const slow = msSinceShown > expected * 4000;
     const r = recordAnswer(app.learner, item, { correct: right, rapid, slow, now, probe: planned.probe }, b);
     const ev = r.effect.events;

@@ -27,6 +27,8 @@ export function SessionView({ app, onChange, onEnd }: Props) {
   const [gain, setGain] = useState<{ xp: number; key: number } | null>(null);
   const [rushed, setRushed] = useState(false);
   const shownAt = useRef(Date.now());
+  // Reading time for the rapid-guess check counts from when the passage first appeared.
+  const passageAt = useRef(Date.now());
   const timer = useRef<FocusTimer | null>(null);
   const sessionXp = s.answers.reduce((t, a) => t + (a.correct && !a.rapid ? a.expectedSeconds / 60 : 0), 0);
 
@@ -67,6 +69,10 @@ export function SessionView({ app, onChange, onEnd }: Props) {
   }, [block?.passageId]);
 
   useEffect(() => {
+    passageAt.current = Date.now();
+  }, [block?.passageId, s.tip]);
+
+  useEffect(() => {
     shownAt.current = Date.now();
     setRushed(false);
   }, [block?.passageId, block?.index, s.tip]);
@@ -101,7 +107,7 @@ export function SessionView({ app, onChange, onEnd }: Props) {
     const ms = now - shownAt.current;
     const withTime = tick(latest.current, timer.current?.focusedSeconds ?? focused, now);
     const firstPick = !missed && !s.answers.some((a) => a.itemId === item.id);
-    const r = pick(withTime, i, ms, now, b);
+    const r = pick(withTime, i, ms, now, b, now - passageAt.current);
     if (firstPick && nudgeNow(r.app.session)) setRushed(true);
     if (r.xp > 0) setGain({ xp: r.xp, key: now });
     onChange(r.app);
