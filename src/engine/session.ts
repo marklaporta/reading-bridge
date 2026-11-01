@@ -4,7 +4,7 @@
 // closes. Pure functions over AppState; the UI saves after each one.
 import { BAND_INFO, BANDS, bandIndex, friendlyName, NODE, type Band } from '../graph/graph';
 import { PRACTICE_ACTIVITY_ID, type ActivityRef, type CompletionMetrics, type TimebackAdapter } from '../timeback/adapter';
-import { expectedSeconds, isRapid, rapidFloorSeconds } from './expected-time';
+import { expectedSeconds, isRapid, rapidFloorSeconds, shouldNudge } from './expected-time';
 import { bank, type Bank, type Item } from './items';
 import { emptyLearner, recordAnswer, type LearnerState } from './learner';
 import { nextBlock, type Mode, type Planned, type SessionContext } from './scheduler';
@@ -141,6 +141,11 @@ export function currentFloor(s: SessionRecord, b = bank()) {
   return rapidFloorSeconds(currentItem(s, b)!, (s.block?.index ?? 0) > 0);
 }
 
+/** Whether to show the gentle slow-down hint now (see expected-time.shouldNudge). */
+export function nudgeNow(s: SessionRecord | undefined) {
+  return !!s && shouldNudge(s.answers);
+}
+
 /** Expected seconds for the current question (passage reading time counted once per passage). */
 export function currentExpected(s: SessionRecord, b = bank()) {
   const item = currentItem(s, b)!;
@@ -176,7 +181,7 @@ export function pick(app: AppState, choice: number, msSinceShown: number, now: n
   let xp = 0;
   if (first) {
     const expected = currentExpected(s, b);
-    const rapid = isRapid(msSinceShown, currentFloor(s, b));
+    const rapid = isRapid(msSinceShown, currentFloor(s, b), right);
     const slow = msSinceShown > expected * 4000;
     const r = recordAnswer(app.learner, item, { correct: right, rapid, slow, now, probe: planned.probe }, b);
     const ev = r.effect.events;

@@ -69,19 +69,37 @@ export function expectedSeconds(item: Item, passageAlreadyRead: boolean, passage
   return (passageAlreadyRead ? reading * DECISION.recheck : reading) + (questionWords / wpm) * 60 + decision;
 }
 
-// Rapid guesses are judged against a physical reading floor, not the XP time: the
-// words she had to read for this answer (the passage too on its first question)
-// at 400 words a minute, faster than any child reads with comprehension, plus a
-// second to click, and never under 1.5 seconds.
+// Rapid guesses are judged against a floor that only catches truly impossible speeds
+// (an attentive six-year-old must never trip it): half of the words she had to read
+// at 400 words a minute plus a second. The passage counts only on its first question,
+// and not at all for a short one (T0/T1: one to a few sentences she takes in at a
+// glance), where the floor is the question and choices alone. Never under 0.75 s.
 export const FLOOR_WPM = 400;
 export const FLOOR_EXTRA_S = 1;
-export const FLOOR_MIN_S = 1.5;
+export const FLOOR_SHARE = 0.5;
+export const FLOOR_MIN_S = 0.75;
+/** A right answer counts as a guess only faster than this: physically impossible. */
+export const IMPOSSIBLE_S = 1;
 
 export function rapidFloorSeconds(item: Item, passageAlreadyRead: boolean) {
   const q = item.question;
-  const passageWords = passageAlreadyRead ? 0 : words(q.sentences.map((s) => s.text).join(' ')) + tableCells(q) * WORDS_PER_CELL;
+  const short = item.band === 'T0' || item.band === 'T1';
+  const passageWords = passageAlreadyRead || short ? 0 : words(q.sentences.map((s) => s.text).join(' ')) + tableCells(q) * WORDS_PER_CELL;
   const questionWords = words(q.prompt) + q.choices.reduce((a, c) => a + words(c.text), 0);
-  return Math.max(FLOOR_MIN_S, ((passageWords + questionWords) / FLOOR_WPM) * 60 + FLOOR_EXTRA_S);
+  return Math.max(FLOOR_MIN_S, FLOOR_SHARE * (((passageWords + questionWords) / FLOOR_WPM) * 60 + FLOOR_EXTRA_S));
 }
 
-export const isRapid = (answerMs: number, floorSeconds: number) => answerMs < floorSeconds * 1000;
+/**
+ * Whether an answer is a rapid guess (no XP, and no evidence for the model): a wrong
+ * answer under the floor, or a right one under a second. A fast right answer is fine.
+ */
+export const isRapid = (answerMs: number, floorSeconds: number, correct = false) =>
+  correct ? answerMs < IMPOSSIBLE_S * 1000 : answerMs < floorSeconds * 1000;
+
+/**
+ * Show the gentle slow-down hint only on a pattern: at least 2 of her last 3 first
+ * answers were wrong and under the floor. Never for one quick answer, never for a right one.
+ */
+export function shouldNudge(recent: { correct: boolean; rapid: boolean }[]) {
+  return recent.slice(-3).filter((a) => !a.correct && a.rapid).length >= 2;
+}

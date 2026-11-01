@@ -56,7 +56,7 @@ describe('expected time and XP', () => {
     expect(first - later).toBeGreaterThan(20);
   });
 
-  const at = (correct: boolean, secs: number, expected: number, floor = 2): SessionAnswer => ({ correct, rapid: isRapid(secs * 1000, floor), ms: secs * 1000, expectedSeconds: expected });
+  const at = (correct: boolean, secs: number, expected: number, floor = 2): SessionAnswer => ({ correct, rapid: isRapid(secs * 1000, floor, correct), ms: secs * 1000, expectedSeconds: expected });
 
   it('an average-pace reader at 85% earns about 13 XP in 15 minutes', () => {
     const answers: SessionAnswer[] = [];
@@ -105,18 +105,25 @@ describe('expected time and XP', () => {
     }
   });
 
-  it('the floor is the words to read at 400 wpm plus a second, at least 1.5 s', () => {
-    const t0 = b.byTarget.get('details.find-stated@T0')![0];
-    expect(rapidFloorSeconds(t0, true)).toBeGreaterThanOrEqual(1.5);
-    const long = b.items.find((i) => i.band === 'T3')!;
+  it('the floor is half of the words at 400 wpm plus a second, at least 0.75 s; short texts count only the question', () => {
     const words = (t: string) => t.replace(/\*\*/g, '').split(/\s+/).filter(Boolean).length;
-    const n = words(long.question.sentences.map((s) => s.text).join(' ')) + words(long.question.prompt) + long.question.choices.reduce((a, c) => a + words(c.text), 0);
-    expect(rapidFloorSeconds(long, false)).toBeCloseTo((n / 400) * 60 + 1, 5);
+    const qw = (i: (typeof b.items)[number]) => words(i.question.prompt) + i.question.choices.reduce((a, c) => a + words(c.text), 0);
+    const t0 = b.byTarget.get('details.find-stated@T0')![0];
+    expect(rapidFloorSeconds(t0, false)).toBeCloseTo(Math.max(0.75, 0.5 * ((qw(t0) / 400) * 60 + 1)), 5);
+    const long = b.items.find((i) => i.band === 'T3')!;
+    const n = words(long.question.sentences.map((s) => s.text).join(' ')) + qw(long);
+    expect(rapidFloorSeconds(long, false)).toBeCloseTo(0.5 * ((n / 400) * 60 + 1), 5);
     expect(rapidFloorSeconds(long, true)).toBeLessThan(rapidFloorSeconds(long, false));
   });
 
-  it('answers below the floor are flagged, earn nothing and trip the rapid-guess limit', () => {
-    const answers = Array.from({ length: 10 }, () => at(true, 1, 30, 2));
+  it('a fast right answer is never a guess unless it is impossible (under a second)', () => {
+    expect(isRapid(1200, 5, true)).toBe(false);
+    expect(isRapid(600, 5, true)).toBe(true);
+    expect(isRapid(1200, 5, false)).toBe(true);
+  });
+
+  it('impossible answers earn nothing and trip the rapid-guess limit', () => {
+    const answers = Array.from({ length: 10 }, () => at(true, 0.5, 30, 2));
     expect(answers.every((a) => a.rapid)).toBe(true);
     const xp = sessionXp(answers);
     expect(xp.xp).toBe(0);
