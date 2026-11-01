@@ -88,6 +88,7 @@ export function SkillMap({ app, highlight = [], onClose, initialPath = false, in
   );
   const confirmed = NODES.filter((n) => status[n.id] === 'confirmed').length;
   const learned = NODES.filter((n) => learnedLook(views[n.id].look)).length;
+  const skipped = NODES.filter((n) => views[n.id].look === 'skipped').length;
   const ready = NODES.filter((n) => n.available).length;
   const needs = new Set(selected ? NODE[selected].prereqs.map((p) => p.id) : []);
   const unlocks = new Set(selected ? DEPENDENTS[selected] : []);
@@ -262,7 +263,8 @@ export function SkillMap({ app, highlight = [], onClose, initialPath = false, in
         <div className="map-title">
           <h1>My skill map</h1>
           <p>
-            {learned} skills learned · {confirmed} confirmed{ready < NODES.length ? ` · ${NODES.length - ready} coming later` : ''}
+            {learned} skills learned · {confirmed} confirmed{skipped ? ` · ${skipped} skipped (no questions yet)` : ''}
+            {ready + skipped < NODES.length ? ` · ${NODES.length - ready - skipped} coming later` : ''}
           </p>
         </div>
         <button className={`secondary small next-toggle ${showNext ? 'on' : ''}`} aria-pressed={showNext} onClick={() => setShowNext(!showNext)}>
@@ -420,7 +422,7 @@ export function SkillMap({ app, highlight = [], onClose, initialPath = false, in
 }
 
 function Legend({ due, needsWork }: { due: boolean; needsWork: boolean }) {
-  const order: Look[] = ['frontier', 'developing', 'reviewing', 'confirmed', 'locked', 'later'];
+  const order: Look[] = ['frontier', 'developing', 'reviewing', 'confirmed', 'locked', 'skipped', 'later'];
   return (
     <ul className="legend" aria-label="Legend">
       {order.map((l) => (
@@ -506,7 +508,11 @@ function NodePanel({ id, app, status, look, onSelect, onClose }: { id: string; a
           )}
         </dl>
       ) : (
-        <p className="muted">Questions for this skill are coming later.</p>
+        <p className="muted">
+          {status === 'skipped'
+            ? 'Skipped: no questions for this skill yet. It doesn’t hold anything back, and it isn’t counted as learned.'
+            : 'Questions for this skill are coming later.'}
+        </p>
       )}
       {example && (
         <div className="example">

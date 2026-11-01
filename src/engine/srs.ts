@@ -26,7 +26,9 @@ import { BANDS, bandIndex, DEPENDENTS, gates, levelNode, NODE, NODES } from '../
 import type { Bank, Item } from './items';
 import { standardP, standardPLow, type Estimates } from './model';
 
-export type Status = 'locked' | 'frontier' | 'developing' | 'reviewing' | 'confirmed';
+/** 'skipped': a skill with no questions yet whose prerequisites are met. It never blocks
+ *  what comes after it, but it is never developed or confirmed and earns nothing. */
+export type Status = 'locked' | 'frontier' | 'developing' | 'reviewing' | 'confirmed' | 'skipped';
 /** Stored status: 'seen' means only met as a component so far. */
 export type StoredStatus = 'seen' | 'developing' | 'reviewing' | 'confirmed';
 
@@ -325,9 +327,16 @@ export function statuses(progress: ProgressMap, estimates: Estimates, bank: Bank
     const bi = bandIndex(n.band);
     const below = bi > 0 ? levelNode(BANDS[bi - 1]) : undefined;
     const open = n.available && gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now)) && (!below || satisfied(below, progress, estimates, bank, now));
-    out[n.id] = open ? 'frontier' : 'locked';
+    out[n.id] = open ? 'frontier' : !n.available && gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now)) ? 'skipped' : 'locked';
   }
   return out;
+}
+
+/** Skills passed over because they have no questions yet (see 'skipped'): the bypass list. */
+export function bypassedSkills(progress: ProgressMap, estimates: Estimates, bank: Bank, now: number) {
+  return Object.entries(statuses(progress, estimates, bank, now))
+    .filter(([, s]) => s === 'skipped')
+    .map(([id]) => id);
 }
 
 export function dueReviews(progress: ProgressMap, now: number) {

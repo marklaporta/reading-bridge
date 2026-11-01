@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { bank, type Item } from '../src/engine/items';
 import type { Estimates } from '../src/engine/model';
-import { applyAnswer, DAY, dueReviews, EVIDENCE, satisfied, statuses, type ProgressMap } from '../src/engine/srs';
+import { applyAnswer, bypassedSkills, DAY, dueReviews, EVIDENCE, satisfied, statuses, type ProgressMap } from '../src/engine/srs';
+import { nodeView } from '../src/graph/view';
 import { gates, NODES } from '../src/graph/graph';
 
 const b = bank();
@@ -114,10 +115,27 @@ describe('skills with no items yet ("coming later")', () => {
   const bk = bank();
   it('are never open themselves and never hold anything back', () => {
     const st = statuses({}, {}, bk, 0);
-    for (const n of NODES) if (!n.available) expect(st[n.id], n.id).toBe('locked');
+    for (const n of NODES) if (!n.available) expect(['locked', 'skipped'], n.id).toContain(st[n.id]);
     // An unavailable skill counts as satisfied as soon as its own gates are.
     for (const n of NODES.filter((x) => !x.available && gates(x).length === 0)) expect(satisfied(n.id, {}, {}, bk, 0), n.id).toBe(true);
     // Grammar and strategy have no items yet, and no skill that has items waits on them.
     for (const n of NODES.filter((x) => x.available)) expect(gates(n).some((g) => /^(conventions|strategy)\./.test(g.id)), n.id).toBe(false);
+  });
+});
+
+describe('the bypass list', () => {
+  const bk = bank();
+  it('a skill with no questions whose prerequisites are met is skipped, listed, and never developed', () => {
+    const st = statuses({}, {}, bk, 0);
+    const skipped = bypassedSkills({}, {}, bk, 0);
+    expect(skipped.length).toBeGreaterThan(0);
+    for (const id of skipped) {
+      expect(st[id]).toBe('skipped');
+      expect(NODES.find((n) => n.id === id)!.available).toBe(false);
+    }
+    // No item can target or credit a skill without questions.
+    for (const item of bk.items) for (const t of item.skills) expect(NODES.find((n) => n.id === t.node)!.available, t.node).toBe(true);
+    // Its view says so.
+    expect(nodeView(false, 'skipped', undefined, 0).label).toBe('Skipped: no questions yet');
   });
 });

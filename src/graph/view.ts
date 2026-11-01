@@ -1,8 +1,8 @@
 // How a node looks on the skill map, from its state. Colour is never the only cue:
 // each state has its own icon and pattern too.
-import type { NodeProgress, Status } from '../engine/srs';
+import { EVIDENCE, type NodeProgress, type Status } from '../engine/srs';
 
-export type Look = 'locked' | 'frontier' | 'developing' | 'reviewing' | 'confirmed' | 'later';
+export type Look = 'locked' | 'frontier' | 'developing' | 'reviewing' | 'confirmed' | 'later' | 'skipped';
 
 export interface NodeView {
   look: Look;
@@ -21,12 +21,13 @@ export const LOOKS: Record<Look, { icon: string; label: string }> = {
   reviewing: { icon: '✓', label: 'Learned, checking it sticks' },
   confirmed: { icon: '★', label: 'Confirmed' },
   later: { icon: '…', label: 'Coming later' },
+  skipped: { icon: '↷', label: 'Skipped: no questions yet' },
 };
 
 export function nodeView(available: boolean, status: Status, p: NodeProgress | undefined, now: number, needsWork = false, predicted = 0): NodeView {
-  const look: Look = !available ? 'later' : status;
-  // Developing: right answers toward the 3 needed, and predicted success toward 0.9.
-  const fill = look === 'developing' && p ? Math.min(1, 0.5 * Math.min(1, p.correct / 3) + 0.5 * Math.min(1, predicted / 0.9)) : look === 'reviewing' || look === 'confirmed' ? 1 : 0;
+  const look: Look = !available ? (status === 'skipped' ? 'skipped' : 'later') : status === 'skipped' ? 'later' : status;
+  // Developing: right answers toward the EVIDENCE.correct needed, and predicted success toward 0.9.
+  const fill = look === 'developing' && p ? Math.min(1, 0.5 * Math.min(1, p.correct / EVIDENCE.correct) + 0.5 * Math.min(1, predicted / 0.9)) : look === 'reviewing' || look === 'confirmed' ? 1 : 0;
   const due = (look === 'reviewing' || look === 'confirmed') && !!p && p.due <= now;
   return { look, icon: LOOKS[look].icon, label: LOOKS[look].label, fill, due, needsWork };
 }
