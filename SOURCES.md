@@ -262,7 +262,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `burgess-animal-book-t1-015` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XII A Lumberman and Engineer | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-animal-book-t1-023` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XV Two Unlike Little Cousins | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-animal-book-t1-025` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XVI Danny's Northern Cousins and Nimbleheels | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | modern spelling: to-day → today |
-| `burgess-animal-book-t1-026` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XVII Three Little Redcoats and Some Others | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-animal-book-t1-027` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XVII Three Little Redcoats and Some Others | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-animal-book-t1-037` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XXV Two Famous Swimmers | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-animal-book-t1-041` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XXVII Reddy Fox Joins the School | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
@@ -393,7 +392,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fifty-famous-people-t2-005` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | WRITING A COMPOSITION | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-006` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE WHISTLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-007` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE WHISTLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
-| `fifty-famous-people-t2-009` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | "BECOS! BECOS! BECOS!" | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-012` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE BOY AND THE WOLF | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-013` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | II | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-014` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | modern spelling: To-day → Today |
@@ -538,7 +536,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `heidi-t3-003` | T3 | *Heidi*, Johanna Spyri | CHAPTER XV. PREPARATIONS FOR A JOURNEY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
 | `just-so-stories-t3-001` | T3 | *Just so stories*, Rudyard Kipling | THE BEGINNING OF THE ARMADILLOS | [Project Gutenberg](https://www.gutenberg.org/ebooks/2781) | none |
 | `just-so-stories-t3-002` | T3 | *Just so stories*, Rudyard Kipling | HOW THE ALPHABET WAS MADE | [Project Gutenberg](https://www.gutenberg.org/ebooks/2781) | none |
-| `mcguffey-fourth-reader-t3-001` | T3 | *McGuffey's Fourth Eclectic Reader*, William Holmes McGuffey | SUBVOCALS COMBINED. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14880) | none |
 | `mcguffey-fourth-reader-t3-002` | T3 | *McGuffey's Fourth Eclectic Reader*, William Holmes McGuffey | INFLECTION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14880) | none |
 | `pinocchio-t3-002` | T3 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 19 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t3-004` | T3 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 29 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
@@ -566,7 +563,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `black-beauty-t4-005` | T4 | *Black Beauty*, Anna Sewell | Part II | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
 | `black-beauty-t4-006` | T4 | *Black Beauty*, Anna Sewell | Part II | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
 | `black-beauty-t4-008` | T4 | *Black Beauty*, Anna Sewell | Part III | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
-| `black-beauty-t4-010` | T4 | *Black Beauty*, Anna Sewell | Part III | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
 | `black-beauty-t4-011` | T4 | *Black Beauty*, Anna Sewell | Part IV | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
 | `blue-fairy-book-t4-001` | T4 | *The Blue Fairy Book*, Andrew Lang | ALADDIN AND THE WONDERFUL LAMP | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
 | `blue-fairy-book-t4-002` | T4 | *The Blue Fairy Book*, Andrew Lang | ALADDIN AND THE WONDERFUL LAMP | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
@@ -575,7 +571,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `blue-fairy-book-t4-006` | T4 | *The Blue Fairy Book*, Andrew Lang | THE HISTORY OF WHITTINGTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
 | `blue-fairy-book-t4-007` | T4 | *The Blue Fairy Book*, Andrew Lang | SNOW-WHITE AND ROSE-RED | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
 | `blue-fairy-book-t4-009` | T4 | *The Blue Fairy Book*, Andrew Lang | TRUSTY JOHN | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
-| `blue-fairy-book-t4-011` | T4 | *The Blue Fairy Book*, Andrew Lang | THE HISTORY OF JACK THE GIANT-KILLER | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
 | `five-children-and-it-t4-001` | T4 | *Five Children and It*, E. Nesbit | CHAPTER 1 BEAUTIFUL AS THE DAY | [Project Gutenberg](https://www.gutenberg.org/ebooks/778) | none |
 | `five-children-and-it-t4-002` | T4 | *Five Children and It*, E. Nesbit | MY DEAR MOTHER DEAR, | [Project Gutenberg](https://www.gutenberg.org/ebooks/778) | none |
 | `five-children-and-it-t4-003` | T4 | *Five Children and It*, E. Nesbit | DEAR REVEREND CLERGYMAN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/778) | none |
@@ -584,7 +579,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `grimms-fairy-tales-t4-002` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | THE STRAW, THE COAL, AND THE BEAN | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
 | `grimms-fairy-tales-t4-003` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | THE VALIANT LITTLE TAILOR | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
 | `grimms-fairy-tales-t4-006` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | THE RAVEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
-| `grimms-fairy-tales-t4-009` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | THE STORY OF THE YOUTH WHO WENT FORTH TO LEARN WHAT FEAR WAS | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
 | `grimms-fairy-tales-t4-010` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | IRON HANS | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
 | `grimms-fairy-tales-t4-011` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | IRON HANS | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
 | `grimms-fairy-tales-t4-012` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | SNOW-WHITE AND ROSE-RED | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
@@ -611,7 +605,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `wind-in-the-willows-t4-001` | T4 | *The Wind in the Willows*, Kenneth Grahame | “DUCKS’ DITTY.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `wind-in-the-willows-t4-002` | T4 | *The Wind in the Willows*, Kenneth Grahame | “DUCKS’ DITTY.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `wind-in-the-willows-t4-003` | T4 | *The Wind in the Willows*, Kenneth Grahame | “DUCKS’ DITTY.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: to-day → today; modern spelling: to-morrow → tomorrow |
-| `wind-in-the-willows-t4-007` | T4 | *The Wind in the Willows*, Kenneth Grahame | X. THE FURTHER ADVENTURES OF TOAD | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: any one → anyone |
 | `wind-in-the-willows-t4-009` | T4 | *The Wind in the Willows*, Kenneth Grahame | XI. “LIKE SUMMER TEMPESTS CAME HIS TEARS” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `wind-in-the-willows-t4-010` | T4 | *The Wind in the Willows*, Kenneth Grahame | XI. “LIKE SUMMER TEMPESTS CAME HIS TEARS” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: every one → everyone |
 | `wind-in-the-willows-t4-011` | T4 | *The Wind in the Willows*, Kenneth Grahame | XI. “LIKE SUMMER TEMPESTS CAME HIS TEARS” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: to-night → tonight |
@@ -629,14 +622,11 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `a-little-princess-t5-009` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
 | `a-little-princess-t5-011` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
 | `a-little-princess-t5-012` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
-| `a-little-princess-t5-013` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
 | `a-little-princess-t5-016` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
 | `a-little-princess-t5-019` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
-| `a-little-princess-t5-023` | T5 | *A Little Princess*, Frances Hodgson Burnett | THE LITTLE GIRL IN THE ATTIC. | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
 | `a-little-princess-t5-024` | T5 | *A Little Princess*, Frances Hodgson Burnett | THE LITTLE GIRL IN THE ATTIC. | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
 | `a-little-princess-t5-025` | T5 | *A Little Princess*, Frances Hodgson Burnett | THE LITTLE GIRL IN THE ATTIC. | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
 | `anne-of-green-gables-t5-002` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER III. Marilla Cuthbert Is Surprised | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
-| `anne-of-green-gables-t5-005` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER VII. Anne Says Her Prayers | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-007` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER IX. Mrs. Rachel Lynde Is Properly Horrified | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-009` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER X. Anne’s Apology | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-010` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XII. A Solemn Vow and Promise | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
@@ -647,7 +637,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `anne-of-green-gables-t5-015` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XIX. A Concert, a Catastrophe, and a Confession | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-018` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXII. Anne Is Invited Out to Tea | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-019` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXVI. The Story Club Is Formed | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
-| `anne-of-green-gables-t5-020` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXVII. Vanity and Vexation of Spirit | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-021` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXIX. An Epoch in Anne’s Life | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-022` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXXIII. The Hotel Concert | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-023` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXXIII. The Hotel Concert | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
@@ -676,7 +665,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fabre-insect-adventures-t5-002` | T5 | *Insect Adventures*, Jean-Henri Fabre | MY FIRST POND | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
 | `fabre-insect-adventures-t5-003` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE PIRATES’ ATTACK | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
 | `fabre-insect-adventures-t5-004` | T5 | *Insect Adventures*, Jean-Henri Fabre | AN ENEMY OF THE MASON-BEE | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
-| `fabre-insect-adventures-t5-005` | T5 | *Insect Adventures*, Jean-Henri Fabre | MY CATS | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
 | `fabre-insect-adventures-t5-006` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE GNAT AND THE GIANTESS | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
 | `fabre-insect-adventures-t5-007` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE DOORKEEPERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
 | `fabre-insect-adventures-t5-008` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE COTTON-BEES AND RESIN-BEES | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
@@ -705,7 +693,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fabre-life-of-the-spider-t5-007` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER III: THE NARBONNE LYCOSA | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-008` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER IV: THE NARBONNE LYCOSA: THE BURROW | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-009` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER IV: THE NARBONNE LYCOSA: THE BURROW | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
-| `fabre-life-of-the-spider-t5-010` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER V: THE NARBONNE LYCOSA: THE FAMILY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-011` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER VI: THE NARBONNE LYCOSA: THE CLIMBING-INSTINCT | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-012` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER VII: THE SPIDERS' EXODUS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-015` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER IX: THE GARDEN SPIDERS: BUILDING THE WEB | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
@@ -722,7 +709,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `jungle-book-t5-006` | T5 | *The Jungle Book*, Rudyard Kipling | THAT HE SANG AT THE COUNCIL ROCK WHEN HE DANCED ON SHERE KHAN’S HIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
 | `jungle-book-t5-007` | T5 | *The Jungle Book*, Rudyard Kipling | THAT HE SANG AT THE COUNCIL ROCK WHEN HE DANCED ON SHERE KHAN’S HIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
 | `jungle-book-t5-008` | T5 | *The Jungle Book*, Rudyard Kipling | THAT HE SANG AT THE COUNCIL ROCK WHEN HE DANCED ON SHERE KHAN’S HIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
-| `jungle-book-t5-011` | T5 | *The Jungle Book*, Rudyard Kipling | THAT HE SANG AT THE COUNCIL ROCK WHEN HE DANCED ON SHERE KHAN’S HIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
 | `jungle-book-t5-012` | T5 | *The Jungle Book*, Rudyard Kipling | THAT HE SANG AT THE COUNCIL ROCK WHEN HE DANCED ON SHERE KHAN’S HIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
 | `jungle-book-t5-013` | T5 | *The Jungle Book*, Rudyard Kipling | THAT HE SANG AT THE COUNCIL ROCK WHEN HE DANCED ON SHERE KHAN’S HIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
 | `jungle-book-t5-014` | T5 | *The Jungle Book*, Rudyard Kipling | THAT HE SANG AT THE COUNCIL ROCK WHEN HE DANCED ON SHERE KHAN’S HIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
@@ -871,7 +857,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `treasure-island-t5-015` | T5 | *Treasure Island*, Robert Louis Stevenson | XXI The Attack | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-016` | T5 | *Treasure Island*, Robert Louis Stevenson | XXI The Attack | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-017` | T5 | *Treasure Island*, Robert Louis Stevenson | XXIV The Cruise of the Coracle | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
-| `treasure-island-t5-018` | T5 | *Treasure Island*, Robert Louis Stevenson | XXV I Strike the Jolly Roger | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-019` | T5 | *Treasure Island*, Robert Louis Stevenson | XXVI Israel Hands | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-020` | T5 | *Treasure Island*, Robert Louis Stevenson | XXVII “Pieces of Eight” | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-021` | T5 | *Treasure Island*, Robert Louis Stevenson | XXVII “Pieces of Eight” | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
@@ -923,9 +908,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `call-of-the-wild-t6-011` | T6 | *The call of the wild*, Jack London | Chapter V. The Toil of Trace and Trail | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-012` | T6 | *The call of the wild*, Jack London | Chapter V. The Toil of Trace and Trail | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-013` | T6 | *The call of the wild*, Jack London | Chapter V. The Toil of Trace and Trail | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
-| `call-of-the-wild-t6-014` | T6 | *The call of the wild*, Jack London | Chapter VI. For the Love of a Man | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-015` | T6 | *The call of the wild*, Jack London | Chapter VI. For the Love of a Man | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
-| `call-of-the-wild-t6-016` | T6 | *The call of the wild*, Jack London | Chapter VI. For the Love of a Man | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-017` | T6 | *The call of the wild*, Jack London | Chapter VI. For the Love of a Man | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-018` | T6 | *The call of the wild*, Jack London | “Now, MUSH!” | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-019` | T6 | *The call of the wild*, Jack London | Chapter VII. The Sounding of the Call | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
@@ -934,7 +917,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `call-of-the-wild-t6-022` | T6 | *The call of the wild*, Jack London | Chapter VII. The Sounding of the Call | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-023` | T6 | *The call of the wild*, Jack London | Chapter VII. The Sounding of the Call | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-024` | T6 | *The call of the wild*, Jack London | Chapter VII. The Sounding of the Call | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
-| `call-of-the-wild-t6-025` | T6 | *The call of the wild*, Jack London | Chapter VII. The Sounding of the Call | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `chemical-history-of-a-candle-t6-001` | T6 | *The Chemical History of a Candle*, Michael Faraday | A CANDLE: BRIGHTNESS OF THE FLAME—AIR NECESSARY FOR COMBUSTION—PRODUCTION OF WAT | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | none |
 | `chemical-history-of-a-candle-t6-002` | T6 | *The Chemical History of a Candle*, Michael Faraday | PRODUCTS: WATER FROM THE COMBUSTION—NATURE OF WATER—A COMPOUND—HYDROGEN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | removed a bracketed note or footnote marker |
 | `chemical-history-of-a-candle-t6-003` | T6 | *The Chemical History of a Candle*, Michael Faraday | PRODUCTS: WATER FROM THE COMBUSTION—NATURE OF WATER—A COMPOUND—HYDROGEN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | none |
@@ -1151,7 +1133,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `age-of-innocence-t7-029` | T7 | *The Age of Innocence*, Edith Wharton | XXXIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/541) | none |
 | `age-of-innocence-t7-030` | T7 | *The Age of Innocence*, Edith Wharton | XXXIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/541) | none |
 | `civil-disobedience-t7-001` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
-| `civil-disobedience-t7-002` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
 | `civil-disobedience-t7-003` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
 | `civil-disobedience-t7-004` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
 | `civil-disobedience-t7-005` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
@@ -1179,7 +1160,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `emerson-essays-first-series-t7-004` | T7 | *Essays — First Series*, Ralph Waldo Emerson | HISTORY | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
 | `emerson-essays-first-series-t7-005` | T7 | *Essays — First Series*, Ralph Waldo Emerson | HISTORY | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
 | `emerson-essays-first-series-t7-006` | T7 | *Essays — First Series*, Ralph Waldo Emerson | HISTORY | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | modern spelling: to-day → today |
-| `emerson-essays-first-series-t7-007` | T7 | *Essays — First Series*, Ralph Waldo Emerson | HISTORY | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
 | `emerson-essays-first-series-t7-008` | T7 | *Essays — First Series*, Ralph Waldo Emerson | SELF-RELIANCE | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
 | `emerson-essays-first-series-t7-009` | T7 | *Essays — First Series*, Ralph Waldo Emerson | SELF-RELIANCE | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
 | `emerson-essays-first-series-t7-010` | T7 | *Essays — First Series*, Ralph Waldo Emerson | COMPENSATION | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
@@ -1456,7 +1436,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `pride-and-prejudice-t7-030` | T7 | *Pride and Prejudice*, Jane Austen | CHAPTER LIX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1342) | none |
 | `scarlet-letter-t7-001` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | INTRODUCTORY TO “THE SCARLET LETTER.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-002` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | INTRODUCTORY TO “THE SCARLET LETTER.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
-| `scarlet-letter-t7-003` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE RECOGNITION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-004` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE RECOGNITION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-005` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE INTERVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-006` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE INTERVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
@@ -1491,7 +1470,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `walden-t7-002` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `walden-t7-003` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `walden-t7-004` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
-| `walden-t7-006` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `walden-t7-007` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `walden-t7-008` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `walden-t7-009` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
@@ -1510,8 +1488,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `walden-t7-022` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `walden-t7-025` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `walden-t7-026` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
-| `declaration-of-sentiments-t7-001` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
-| `declaration-of-independence-t7-002` | T7 | *The Declaration of Independence of the United States of America*, Thomas Jefferson | IN CONGRESS, July 4, 1776 | [Project Gutenberg](https://www.gutenberg.org/ebooks/1) | none |
 | `voyage-of-the-beagle-t6-020` | T6 | *The Voyage of the Beagle*, Charles Darwin | GALAPAGOS ARCHIPELAGO | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
 | `origin-of-species-t7-009` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER V. LAWS OF VARIATION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `aesop-for-children-t2-004` | T2 | *The Aesop for Children*, Aesop | THE WOLF AND THE CRANE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
