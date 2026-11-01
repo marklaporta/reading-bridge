@@ -410,6 +410,8 @@ interface MinedPassage {
   paragraphs: string[][];
   words: number;
   fk?: number;
+  /** A pair for cross-text questions: two titled texts instead of paragraphs (sentence ids a-sN, b-sN). */
+  texts?: { title: string; author: string; sourceUrl: string; paragraphs: string[][] }[];
 }
 
 interface MinedItem {
@@ -443,8 +445,14 @@ function minedItems(): RawItem[] {
   return MINED.items.flatMap((m) => {
     const p = passages.get(m.passageId);
     if (!p || !NODE[m.target]?.available) return [];
-    let n = 0;
-    const paragraphs = p.paragraphs.map((para) => para.map((text) => ({ id: `s${++n}`, text })));
+    // One text, or a pair's two texts, each in its own section.
+    const texts = p.texts ?? [p];
+    const parts = texts.map((t, k) => {
+      const prefix = p.texts ? `${'ab'[k]}-` : '';
+      let n = 0;
+      return { t, paragraphs: t.paragraphs.map((para) => para.map((text) => ({ id: `${prefix}s${++n}`, text }))) };
+    });
+    const paragraphs = parts.flatMap((x) => x.paragraphs);
     const sentences = paragraphs.flat();
     const rng = makeRng([...m.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7));
     const all: Choice[] = [{ text: m.answer }, ...m.lures.map(([text, lure]) => ({ text, lure }))];
@@ -452,19 +460,17 @@ function minedItems(): RawItem[] {
     const evidenceParagraphs = m.evidence.map((e) => paragraphs.findIndex((para) => para.some((s) => s.id === e)) + 1);
     return [
       {
-        passage: { id: p.id, originalId: p.id, band: p.band, words: p.words, origin: 'mined' as const, sourceUrl: p.sourceUrl, fk: p.fk },
+        passage: { id: p.id, originalId: p.id, band: p.band, words: p.words, origin: 'mined' as const, sourceUrl: p.sourceUrl ?? texts[0].sourceUrl, fk: p.fk },
         target: m.target,
         evidenceParagraphs,
         question: {
           sentences,
-          sections: [
-            {
-              title: `${p.title}, ${p.author}`,
-              sentenceIds: sentences.map((s) => s.id),
-              paragraphs: paragraphs.map((para) => para.map((s) => s.id)),
-              numbered: /paragraph/i.test(m.prompt),
-            },
-          ],
+          sections: parts.map((x) => ({
+            title: `${x.t.title}, ${x.t.author}`,
+            sentenceIds: x.paragraphs.flat().map((s) => s.id),
+            paragraphs: x.paragraphs.map((para) => para.map((s) => s.id)),
+            numbered: /paragraph/i.test(m.prompt),
+          })),
           prompt: m.prompt,
           choices,
           answer: choices.findIndex((c) => !c.lure),

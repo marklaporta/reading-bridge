@@ -1,0 +1,156 @@
+{
+ "id": "pair-young-nest-9",
+ "band": "T2",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "How are the nests in Text A and Text B alike?",
+    "answer": "Each nest is a home for eggs or babies.",
+    "lures": [
+     [
+      "Each nest is made of soft fern-cotton.",
+      "word-match"
+     ],
+     [
+      "Each nest was built by Farmer Brown's boy.",
+      "other-character"
+     ],
+     [
+      "Each nest is high up in a tree.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s4",
+     "b-s4"
+    ],
+    "kind": "inferred",
+    "explain": "Text A has eggs in the nest, and Text B says there are babies in a cozy home."
+   },
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "How do the speakers in Text A and Text B feel about their nests?",
+    "answer": "Both feel good about the nests.",
+    "lures": [
+     [
+      "Both feel scared of the nests.",
+      "opposite"
+     ],
+     [
+      "Both feel tired from the long climb.",
+      "plausible"
+     ],
+     [
+      "Both feel only a little interested.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "a-s5",
+     "a-s6",
+     "b-s2",
+     "b-s3"
+    ],
+    "kind": "inferred",
+    "explain": "The boy in Text A is glad, and Sunshine in Text B is proud of their nest."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "low"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Both texts suit grade 2. The phrase 'take 'em' is informal but clear in context. 'Mounted guard' and 'fern-cotton' may need support, but the questions do not depend on them.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Each nest is a home for eggs or babies.",
+    "evidence": [
+     "a-s4",
+     "b-s4"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Each nest is made of soft fern-cotton.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Each nest was built by Farmer Brown's boy.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Each nest is high up in a tree.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "This works well. The tree lure is true only for Text A (a-s2), and Text B never says where the nest is. The fern-cotton lure is true only for Text B (b-s8). Both are good same-in-one-text distractors."
+   },
+   {
+    "n": 2,
+    "choice": "Both feel good about the nests.",
+    "evidence": [
+     "a-s5",
+     "a-s6",
+     "b-s2",
+     "b-s3"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "Both feel only a little interested.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Both feel scared of the nests.",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "Both feel tired from the long climb.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The premise is flawed. 'Their nests' does not fit Text A: the nest belongs to the owls, not Farmer Brown's boy. The boy is glad he did not take the eggs (a-s5, a-s6), which is not the same as feeling good about a nest. Only Sunshine clearly feels proud of his own nest (b-s2, b-s3). So the keyed answer is a stretch for Text A. A careful reader could reject every choice. The 'tired from the long climb' lure fits the boy (a-s2) but not Sunshine. Suggested rewrite: 'How do Farmer Brown's boy and Sunshine both feel at the end?' with the answer 'Both feel glad or happy.' Or ask about each speaker separately."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "pair-young-nest-9#1",
+   "choice": "Both feel good about the nests.",
+   "confidence": 0.55,
+   "model": {
+    "model": "sonnet",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "pair-young-nest-9#0",
+   "choice": "Each nest is a home for eggs or babies.",
+   "confidence": 0.6,
+   "model": {
+    "model": "sonnet",
+    "effort": "low"
+   }
+  }
+ ]
+}

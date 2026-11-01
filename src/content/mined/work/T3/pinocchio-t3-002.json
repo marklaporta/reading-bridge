@@ -1,6 +1,10 @@
 {
  "id": "pinocchio-t3-002",
  "band": "T3",
+ "force": [
+  "words.context-clues@T3",
+  "sentences.who-or-what@T3"
+ ],
  "previous": [
   {
    "writer": {
@@ -234,6 +238,247 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "characters.traits-motives@T3",
+      "evidence": [
+       "s11",
+       "s12",
+       "s13"
+      ],
+      "why": "These sentences describe the Judge's character through his patience, kindness, and emotional response to Pinocchio's story."
+     },
+     {
+      "skill": "characters.sequence-cause@T3",
+      "evidence": [
+       "s3",
+       "s4",
+       "s5"
+      ],
+      "why": "Sentences s3-s4 show the money was gone, and s5 shows that Pinocchio ran to the city in desperation to report the theft."
+     },
+     {
+      "skill": "infer.figure-out@T3",
+      "evidence": [
+       "s11",
+       "s12",
+       "s13"
+      ],
+      "why": "These sentences show the Judge's behaviors and feelings that allow us to infer why he was moved, though the text doesn't state this directly."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.traits-motives@T3",
+      "prompt": "What kind of character was the Judge?",
+      "answer": "Kind and patient with Pinocchio.",
+      "lures": [
+       [
+        "Mean and impatient with Pinocchio.",
+        "opposite"
+       ],
+       [
+        "Interested but not very moved.",
+        "close"
+       ],
+       [
+        "Too old to be helpful.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s11",
+       "s12",
+       "s13"
+      ],
+      "kind": "stated",
+      "explain": "The text says the Judge had a 'kind look' and 'listened with great patience.'"
+     },
+     {
+      "skill": "characters.sequence-cause@T3",
+      "prompt": "Why did Pinocchio run to the city?",
+      "answer": "To report the robbery.",
+      "lures": [
+       [
+        "The Parrot told him to.",
+        "other-character"
+       ],
+       [
+        "To find and catch the robbers.",
+        "close"
+       ],
+       [
+        "He was angry at everyone.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s4",
+       "s5"
+      ],
+      "kind": "stated",
+      "explain": "The text says the money was gone, and then 'In desperation, he ran to the city...to report the robbery.'"
+     },
+     {
+      "skill": "infer.figure-out@T3",
+      "prompt": "What can we figure out about why the Judge was so moved?",
+      "answer": "He felt deep sympathy for Pinocchio's suffering.",
+      "lures": [
+       [
+        "He had been robbed himself once.",
+        "not-in-text"
+       ],
+       [
+        "He did not really care about Pinocchio.",
+        "opposite"
+       ],
+       [
+        "He was afraid the robbers might return.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s11",
+       "s12",
+       "s13"
+      ],
+      "kind": "inferred",
+      "explain": "The Judge's patience, interest, and emotion suggest he cared about justice and had compassion, but the text doesn't say this directly."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Kind and patient with Pinocchio.",
+      "evidence": [
+       "s11",
+       "s12",
+       "s13"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Interested but not very moved.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Too old to be helpful.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Mean and impatient with Pinocchio.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "To report the robbery.",
+      "evidence": [
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The Parrot told him to.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "To find and catch the robbers.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He was angry at everyone.",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 3,
+      "choice": "He felt deep sympathy for Pinocchio's suffering.",
+      "evidence": [
+       "s12",
+       "s13"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He had been robbed himself once.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He did not really care about Pinocchio.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He was afraid the robbers might return.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pinocchio-t3-002#0",
+     "choice": "Interested but not very moved.",
+     "confidence": 0.2,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "pinocchio-t3-002#1",
+     "choice": "To report the robbery.",
+     "confidence": 0.45,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "pinocchio-t3-002#2",
+     "choice": "He felt deep sympathy for Pinocchio's suffering.",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -243,111 +488,72 @@
   },
   "skills": [
    {
-    "skill": "characters.traits-motives@T3",
+    "skill": "words.context-clues@T3",
     "evidence": [
-     "s11",
-     "s12",
+     "s9",
      "s13"
     ],
-    "why": "These sentences describe the Judge's character through his patience, kindness, and emotional response to Pinocchio's story."
+    "why": "\"Pitiful\" is explained by the Judge being moved and almost weeping at Pinocchio's sad story."
    },
    {
-    "skill": "characters.sequence-cause@T3",
-    "evidence": [
-     "s3",
-     "s4",
-     "s5"
-    ],
-    "why": "Sentences s3-s4 show the money was gone, and s5 shows that Pinocchio ran to the city in desperation to report the theft."
-   },
-   {
-    "skill": "infer.figure-out@T3",
+    "skill": "sentences.who-or-what@T3",
     "evidence": [
      "s11",
-     "s12",
      "s13"
     ],
-    "why": "These sentences show the Judge's behaviors and feelings that allow us to infer why he was moved, though the text doesn't state this directly."
+    "why": "\"He\" in s13 refers to the Judge, who was introduced in s11 as the one listening to Pinocchio."
    }
   ],
   "questions": [
    {
-    "skill": "characters.traits-motives@T3",
-    "prompt": "What kind of character was the Judge?",
-    "answer": "Kind and patient with Pinocchio.",
+    "skill": "words.context-clues@T3",
+    "prompt": "In the story, Pinocchio told his \"pitiful\" tale. What does \"pitiful\" mean here?",
+    "answer": "making people feel sorry",
     "lures": [
      [
-      "Mean and impatient with Pinocchio.",
+      "being rude and unkind",
       "opposite"
      ],
      [
-      "Interested but not very moved.",
-      "close"
-     ],
-     [
-      "Too old to be helpful.",
+      "long and very confusing",
       "plausible"
-     ]
-    ],
-    "evidence": [
-     "s11",
-     "s12",
-     "s13"
-    ],
-    "kind": "stated",
-    "explain": "The text says the Judge had a 'kind look' and 'listened with great patience.'"
-   },
-   {
-    "skill": "characters.sequence-cause@T3",
-    "prompt": "Why did Pinocchio run to the city?",
-    "answer": "To report the robbery.",
-    "lures": [
-     [
-      "The Parrot told him to.",
-      "other-character"
      ],
      [
-      "To find and catch the robbers.",
-      "close"
-     ],
-     [
-      "He was angry at everyone.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s3",
-     "s4",
-     "s5"
-    ],
-    "kind": "stated",
-    "explain": "The text says the money was gone, and then 'In desperation, he ran to the city...to report the robbery.'"
-   },
-   {
-    "skill": "infer.figure-out@T3",
-    "prompt": "What can we figure out about why the Judge was so moved?",
-    "answer": "He felt deep sympathy for Pinocchio's suffering.",
-    "lures": [
-     [
-      "He had been robbed himself once.",
-      "not-in-text"
-     ],
-     [
-      "He did not really care about Pinocchio.",
+      "happy and very funny",
       "opposite"
-     ],
-     [
-      "He was afraid the robbers might return.",
-      "plausible"
      ]
     ],
     "evidence": [
-     "s11",
-     "s12",
+     "s9",
      "s13"
     ],
     "kind": "inferred",
-    "explain": "The Judge's patience, interest, and emotion suggest he cared about justice and had compassion, but the text doesn't say this directly."
+    "explain": "In s13 the Judge felt moved and almost wept, which shows the tale was sad and made him feel sorry."
+   },
+   {
+    "skill": "sentences.who-or-what@T3",
+    "prompt": "In s13, who does \"He\" mean in \"He became very much interested in the story\"?",
+    "answer": "The Judge",
+    "lures": [
+     [
+      "The Parrot",
+      "other-character"
+     ],
+     [
+      "The Robber",
+      "other-character"
+     ],
+     [
+      "The Clerk",
+      "not-in-text"
+     ]
+    ],
+    "evidence": [
+     "s11",
+     "s13"
+    ],
+    "kind": "inferred",
+    "explain": "Section s11 says the Judge listened to Pinocchio, so the Judge is the one who became interested in s13."
    }
   ]
  },
@@ -358,17 +564,44 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Both questions fit grade 3. The passage is clear and the questions are short.",
   "questions": [
    {
     "n": 1,
-    "choice": "Kind and patient with Pinocchio.",
+    "choice": "making people feel sorry",
+    "evidence": [
+     "s9",
+     "s11",
+     "s13"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "being rude and unkind",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "long and very confusing",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "happy and very funny",
+      "obviousWithoutReading": true
+     }
+    ],
+    "note": "The Judge listens patiently, feels moved and almost weeps (s11-s13). That shows the tale made him feel sorry, so only one choice fits. The context is clear enough to infer the meaning."
+   },
+   {
+    "n": 2,
+    "choice": "The Judge",
     "evidence": [
      "s11",
      "s12",
@@ -379,70 +612,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Interested but not very moved.",
+      "choice": "The Parrot",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Too old to be helpful.",
+      "choice": "The Robber",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Mean and impatient with Pinocchio.",
+      "choice": "The Clerk",
       "obviousWithoutReading": false
      }
     ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "To report the robbery.",
-    "evidence": [
-     "s5"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "The Parrot told him to.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "To find and catch the robbers.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He was angry at everyone.",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 3,
-    "choice": "He felt deep sympathy for Pinocchio's suffering.",
-    "evidence": [
-     "s12",
-     "s13"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He had been robbed himself once.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He did not really care about Pinocchio.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He was afraid the robbers might return.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
+    "note": "In s13 'He' refers to the Judge, who is the subject of s11 and s12. The Parrot and the robbers are mentioned elsewhere in the passage, and no Clerk appears in it. The question tests pronoun reference properly."
    }
   ]
  },
@@ -450,8 +632,8 @@
  "noPassage": [
   {
    "id": "pinocchio-t3-002#0",
-   "choice": "Interested but not very moved.",
-   "confidence": 0.2,
+   "choice": "making people feel sorry",
+   "confidence": 0.85,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -459,27 +641,18 @@
   },
   {
    "id": "pinocchio-t3-002#1",
-   "choice": "To report the robbery.",
-   "confidence": 0.45,
+   "choice": "The Judge",
+   "confidence": 0.5,
    "model": {
     "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "pinocchio-t3-002#2",
-   "choice": "He felt deep sympathy for Pinocchio's suffering.",
-   "confidence": 0.4,
-   "model": {
-    "model": "sonnet",
     "effort": "low"
    }
   }
  ],
  "retag": {
-  "1": {
-   "from": "characters.sequence-cause@T3",
-   "target": "characters.sequence-cause@T3",
+  "0": {
+   "from": "words.context-clues@T3",
+   "target": "words.context-clues@T3",
    "model": {
     "model": "haiku",
     "effort": "low"

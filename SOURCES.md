@@ -195,13 +195,17 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `mcguffey-second-reader-t0-042` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | MAMMA'S PRESENT. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-043` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | MARY'S STORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-047` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | RALPH WICK. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
+| `mcguffey-second-reader-t0-080` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | THE BROKEN WINDOW. (CONCLUDED.) | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-085` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | POOR DAVY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-089` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | BESSIE. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `tailor-of-gloucester-t0-004` | T0 | *The Tailor of Gloucester*, Beatrix Potter | THE TAILOR OF GLOUCESTER | [Project Gutenberg](https://www.gutenberg.org/ebooks/14868) | none |
 | `tale-of-tom-kitten-t0-001` | T0 | *The Tale of Tom Kitten*, Beatrix Potter | DEDICATED TO ALL PICKLES, --ESPECIALLY TO THOSE THAT GET UPON MY GARDEN WALL | [Project Gutenberg](https://www.gutenberg.org/ebooks/14837) | none |
+| `tale-of-tom-kitten-t0-005` | T0 | *The Tale of Tom Kitten*, Beatrix Potter | DEDICATED TO ALL PICKLES, --ESPECIALLY TO THOSE THAT GET UPON MY GARDEN WALL | [Project Gutenberg](https://www.gutenberg.org/ebooks/14837) | none |
+| `velveteen-rabbit-t0-001` | T0 | *The Velveteen Rabbit*, Margery Williams Bianco | OR HOW TOYS BECOME REAL | [Project Gutenberg](https://www.gutenberg.org/ebooks/11757) | none |
 | `aesop-for-children-t0-024` | T0 | *The Aesop for Children*, Aesop | THE ANTS AND THE GRASSHOPPER | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t0-056` | T0 | *The Aesop for Children*, Aesop | THE FARMER AND THE CRANES | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t0-087` | T0 | *The Aesop for Children*, Aesop | TWO TRAVELERS AND A BEAR | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `aesop-for-children-t0-089` | T0 | *The Aesop for Children*, Aesop | THE FOX AND THE MONKEY | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t0-090` | T0 | *The Aesop for Children*, Aesop | THE MOTHER AND THE WOLF | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t0-104` | T0 | *The Aesop for Children*, Aesop | THE CAT AND THE OLD RAT | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t0-111` | T0 | *The Aesop for Children*, Aesop | THE LION, THE ASS, AND THE FOX | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
@@ -210,35 +214,40 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `mcguffey-eclectic-primer-t1-001` | T1 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t1-004` | T1 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXXI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t1-008` | T1 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XLV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
-| `mcguffey-eclectic-primer-t1-011` | T1 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XLVII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-first-reader-t1-004` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-008` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XVI. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-011` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t1-014` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-015` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXVI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-022` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXXIX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-030` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XLVII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-033` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
-| `mcguffey-first-reader-t1-037` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LIX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `adventures-of-johnny-chuck-t1-001` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | IV. JOHNNY CHUCK FINDS OUT WHO THE SWEET SINGERS ARE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-johnny-chuck-t1-005` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | VII. JOHNNY'S FIRST ADVENTURE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-johnny-chuck-t1-008` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | IX. ANOTHER STRANGE CHUCK | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | modern spelling: any one → anyone |
 | `adventures-of-johnny-chuck-t1-015` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | XII. JOHNNY CHUCK PROVES HIS LOVE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-johnny-chuck-t1-016` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | XIII. POLLY AND JOHNNY CHUCK GO HOUSE HUNTING | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
+| `adventures-of-johnny-chuck-t1-018` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | XVI. SAMMY JAY PLANS MISCHIEF | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-johnny-chuck-t1-019` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | XVIII. FARMER BROWN'S BOY MAKES A DISCOVERY | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-peter-cottontail-t1-001` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | III. THERE'S NOTHING LIKE THE OLD NAME AFTER ALL | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
+| `adventures-of-peter-cottontail-t1-006` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | IX. REDDY FOX GETS A SCARE | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-peter-cottontail-t1-008` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XII. THE PLOT OF TWO SCAMPS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-peter-cottontail-t1-012` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XVIII. JOHNNY CHUCK PREPARES FOR WINTER | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
+| `adventures-of-peter-cottontail-t1-014` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XXII. UNC' BILLY POSSUM EXPLAINS THINGS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-peter-cottontail-t1-016` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XXII. UNC' BILLY POSSUM EXPLAINS THINGS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-reddy-fox-t1-001` | T1 | *The Adventures of Reddy Fox*, Thornton W. Burgess | II. Granny Shows Reddy a Trick | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
 | `adventures-of-reddy-fox-t1-005` | T1 | *The Adventures of Reddy Fox*, Thornton W. Burgess | XV. Reddy Fox Has a Visitor | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
 | `adventures-of-reddy-fox-t1-008` | T1 | *The Adventures of Reddy Fox*, Thornton W. Burgess | XX. Old Granny Fox Makes a Mistake | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
+| `adventures-of-reddy-fox-t1-009` | T1 | *The Adventures of Reddy Fox*, Thornton W. Burgess | XXI. Reddy Fox Disobeys | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
 | `adventures-of-reddy-fox-t1-012` | T1 | *The Adventures of Reddy Fox*, Thornton W. Burgess | XXIV. Granny and Reddy Have To Move | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
 | `adventures-of-reddy-fox-t1-016` | T1 | *The Adventures of Reddy Fox*, Thornton W. Burgess | XXVI. Farmer Brown's Boy Works for Nothing | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
+| `aesop-for-children-t1-002` | T1 | *The Aesop for Children*, Aesop | THE DOG, THE COCK, AND THE FOX | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-007` | T1 | *The Aesop for Children*, Aesop | THE TWO GOATS | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-011` | T1 | *The Aesop for Children*, Aesop | THE MONKEY AND THE CAT | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-014` | T1 | *The Aesop for Children*, Aesop | THE FARMER AND THE CRANES | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-018` | T1 | *The Aesop for Children*, Aesop | THE CAT AND THE BIRDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-022` | T1 | *The Aesop for Children*, Aesop | THE GOATHERD AND THE GOAT | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `aesop-for-children-t1-025` | T1 | *The Aesop for Children*, Aesop | THE EAGLE AND THE KITE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-027` | T1 | *The Aesop for Children*, Aesop | JUPITER AND THE MONKEY | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-029` | T1 | *The Aesop for Children*, Aesop | THE NORTH WIND AND THE SUN | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `blacky-the-crow-t1-003` | T1 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER III: Blacky Finds Out Who Owns The Eggs | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
@@ -252,12 +261,14 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `burgess-animal-book-t1-012` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER VIII Whistler and Yap Yap | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-animal-book-t1-015` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XII A Lumberman and Engineer | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-animal-book-t1-023` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XV Two Unlike Little Cousins | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
+| `burgess-animal-book-t1-025` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XVI Danny's Northern Cousins and Nimbleheels | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | modern spelling: to-day → today |
 | `burgess-animal-book-t1-026` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XVII Three Little Redcoats and Some Others | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-animal-book-t1-027` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XVII Three Little Redcoats and Some Others | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-animal-book-t1-037` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XXV Two Famous Swimmers | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-animal-book-t1-041` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XXVII Reddy Fox Joins the School | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-animal-book-t1-045` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XXIX Yowler and His Cousin Tufty | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | modern spelling: any one → anyone |
 | `burgess-animal-book-t1-048` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XXX Some Big and Little Cat Cousins | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
+| `burgess-animal-book-t1-050` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XXXI Bobby Coon Arrives | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-animal-book-t1-052` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XXXII Buster Bear Nearly Breaks Up School | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-animal-book-t1-059` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XL The Mammals of the Sea | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-bird-book-t1-006` | T1 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
@@ -277,30 +288,23 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fifty-famous-people-t1-008` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE WHISTLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-012` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-016` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE MIDNIGHT RIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
-| `fifty-famous-people-t1-019` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE BOY AND THE WOLF | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-023` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | II | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-026` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | A LESSON IN MANNERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-030` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | OUR FIRST GREAT PAINTER | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-034` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE WHISPERERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-037` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | II | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-041` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE GENERAL AND THE FOX | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
-| `fifty-famous-people-t1-044` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | A STORY OF OLD ROME | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-045` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | A CLEVER SLAVE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | removed a bracketed note or footnote marker |
 | `fifty-famous-people-t1-048` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE DARK DAY | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
-| `fifty-famous-people-t1-052` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | "TRY, TRY AGAIN!" | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-056` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE CALIPH AND THE GARDENER | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-059` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE CHARCOAL MAN AND THE KING | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-stories-retold-t1-003` | T1 | *Fifty Famous Stories Retold*, James Baldwin | THE WHITE SHIP. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t1-007` | T1 | *Fifty Famous Stories Retold*, James Baldwin | A STORY OF ROBIN HOOD. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t1-014` | T1 | *Fifty Famous Stories Retold*, James Baldwin | THE STORY OF WILLIAM TELL. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t1-017` | T1 | *Fifty Famous Stories Retold*, James Baldwin | ARNOLD WINKELRIED. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t1-021` | T1 | *Fifty Famous Stories Retold*, James Baldwin | THE STORY OF CINCINNATUS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t1-028` | T1 | *Fifty Famous Stories Retold*, James Baldwin | JULIUS CÆSAR. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t1-032` | T1 | *Fifty Famous Stories Retold*, James Baldwin | THE BRAVE THREE HUNDRED. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t1-036` | T1 | *Fifty Famous Stories Retold*, James Baldwin | THE KING AND HIS HAWK. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t1-047` | T1 | *Fifty Famous Stories Retold*, James Baldwin | THE INCHCAPE ROCK. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t1-050` | T1 | *Fifty Famous Stories Retold*, James Baldwin | THE INCHCAPE ROCK. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t1-052` | T1 | *Fifty Famous Stories Retold*, James Baldwin | CASABIANCA. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t1-057` | T1 | *Fifty Famous Stories Retold*, James Baldwin | PICCIOLA. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `mcguffey-third-reader-t1-005` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | LET IT RAIN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | none |
 | `mcguffey-third-reader-t1-012` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | THE YOUNG TEACHER. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | none |
@@ -320,14 +324,13 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `old-granny-fox-t1-014` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER VIII What Farmer Brown’s Boy Did | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-017` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER IX Reddy Fox Hears About Granny Fox | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-024` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XIII Granny Fox Admits Growing Old | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | modern spelling: every one → everyone |
+| `old-granny-fox-t1-031` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XVI Reddy Is Made Truly Happy | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-032` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XVII Granny Fox Promises Reddy Bowser’s Dinner | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-035` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XX A Twice Stolen Dinner | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-043` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XXV A Dinner For Two | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-mother-west-wind-t1-002` | T1 | *Old Mother West Wind*, Thornton W. Burgess | CHAPTER III HOW REDDY FOX WAS SURPRISED | [Project Gutenberg](https://www.gutenberg.org/ebooks/2557) | none |
-| `mcguffey-eclectic-primer-t2-001` | T2 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t2-002` | T2 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXXV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t2-003` | T2 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XLV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
-| `mcguffey-eclectic-primer-t2-004` | T2 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XLVII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-first-reader-t2-001` | T2 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXVI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t2-002` | T2 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXXIII. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-second-reader-t2-001` | T2 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | THE NEW SCALES. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
@@ -335,18 +338,14 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `adventures-of-peter-cottontail-t2-001` | T2 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XV. JOHNNY CHUCK HELPS PETER | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-peter-cottontail-t2-002` | T2 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XVIII. JOHNNY CHUCK PREPARES FOR WINTER | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-reddy-fox-t2-001` | T2 | *The Adventures of Reddy Fox*, Thornton W. Burgess | III. Bowser the Hound Isn't Fooled | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
+| `adventures-of-reddy-fox-t2-002` | T2 | *The Adventures of Reddy Fox*, Thornton W. Burgess | VI. Drummer the Woodpecker Drums in Vain | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
 | `adventures-of-reddy-fox-t2-003` | T2 | *The Adventures of Reddy Fox*, Thornton W. Burgess | XXI. Reddy Fox Disobeys | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
-| `aesop-for-children-t2-001` | T2 | *The Aesop for Children*, Aesop | THE FROGS AND THE OX | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
-| `aesop-for-children-t2-002` | T2 | *The Aesop for Children*, Aesop | THE EAGLE AND THE JACKDAW | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t2-003` | T2 | *The Aesop for Children*, Aesop | THE FOX AND THE GRAPES | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
-| `aesop-for-children-t2-005` | T2 | *The Aesop for Children*, Aesop | THE LION AND THE MOUSE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t2-007` | T2 | *The Aesop for Children*, Aesop | THE TRAVELERS AND THE PURSE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t2-008` | T2 | *The Aesop for Children*, Aesop | THE TRAVELERS AND THE PURSE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | modern spelling: any one → anyone |
-| `aesop-for-children-t2-009` | T2 | *The Aesop for Children*, Aesop | THE ASS, THE FOX, AND THE LION | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t2-010` | T2 | *The Aesop for Children*, Aesop | THE TRAVELERS AND THE SEA | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t2-011` | T2 | *The Aesop for Children*, Aesop | THE WOLF AND THE ASS | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t2-012` | T2 | *The Aesop for Children*, Aesop | THE RABBIT, THE WEASEL, AND THE CAT | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
-| `aesop-for-children-t2-014` | T2 | *The Aesop for Children*, Aesop | THE PEACOCK AND THE CRANE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t2-015` | T2 | *The Aesop for Children*, Aesop | THE FARMER AND THE CRANES | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t2-016` | T2 | *The Aesop for Children*, Aesop | THE FARMER AND HIS SONS | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t2-017` | T2 | *The Aesop for Children*, Aesop | THE MOUSE AND THE WEASEL | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
@@ -356,8 +355,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `aesop-for-children-t2-025` | T2 | *The Aesop for Children*, Aesop | THE LARK AND HER YOUNG ONES | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `blacky-the-crow-t2-001` | T2 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER III: Blacky Finds Out Who Owns The Eggs | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
 | `blacky-the-crow-t2-002` | T2 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER XII: A Tree-Top Battle | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
-| `blacky-the-crow-t2-003` | T2 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER XIV: Blacky Makes A Call | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
-| `blacky-the-crow-t2-004` | T2 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER XXIV: Farmer Brown's Boy Does Some Thinking | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
 | `blacky-the-crow-t2-005` | T2 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER XXVI: Why The Hunter Got No Ducks | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
 | `burgess-animal-book-t2-002` | T2 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XXXII Buster Bear Nearly Breaks Up School | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-bird-book-t2-001` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
@@ -376,7 +373,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `burgess-bird-book-t2-016` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-017` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-018` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
-| `burgess-bird-book-t2-019` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-020` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-021` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-022` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
@@ -388,15 +384,12 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `burgess-bird-book-t2-029` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | modern spelling: any one → anyone |
 | `burgess-bird-book-t2-030` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t2-031` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
-| `fifty-famous-people-t2-001` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | ANOTHER BIRD STORY | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-002` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | SPEAKING A PIECE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-004` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | WRITING A COMPOSITION | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-005` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | WRITING A COMPOSITION | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-006` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE WHISTLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-007` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE WHISTLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-009` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | "BECOS! BECOS! BECOS!" | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
-| `fifty-famous-people-t2-010` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE BOY AND THE WOLF | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
-| `fifty-famous-people-t2-011` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE BOY AND THE WOLF | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-012` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE BOY AND THE WOLF | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-013` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | II | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-014` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | modern spelling: To-day → Today |
@@ -410,10 +403,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fifty-famous-people-t2-023` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | removed a bracketed note or footnote marker |
 | `fifty-famous-people-t2-024` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | III | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-025` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE BOY AND THE ROBBERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
-| `fifty-famous-people-t2-026` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | A LESSON IN JUSTICE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | removed a bracketed note or footnote marker |
-| `fifty-famous-people-t2-028` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE GENERAL AND THE FOX | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
-| `fifty-famous-people-t2-030` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | A STORY OF OLD ROME | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
-| `fifty-famous-people-t2-031` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | A STORY OF OLD ROME | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-032` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | A STORY OF OLD ROME | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-033` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | SAVED BY A DOLPHIN | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-034` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | A CLEVER SLAVE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | removed a bracketed note or footnote marker |
@@ -426,25 +415,18 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fifty-famous-people-t2-043` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | WHY HE CARRIED THE TURKEY | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-044` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE CALIPH AND THE GARDENER | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-045` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE CALIPH AND THE GARDENER | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-people-t2-046` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE CALIPH AND THE GARDENER | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-047` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-048` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE LOVER OF MEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t2-050` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-stories-retold-t2-001` | T2 | *Fifty Famous Stories Retold*, James Baldwin | KING CANUTE ON THE SEASHORE. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t2-002` | T2 | *Fifty Famous Stories Retold*, James Baldwin | THE WHITE SHIP. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t2-003` | T2 | *Fifty Famous Stories Retold*, James Baldwin | II. THE THREE ANSWERS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t2-004` | T2 | *Fifty Famous Stories Retold*, James Baldwin | II. THE THREE ANSWERS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t2-005` | T2 | *Fifty Famous Stories Retold*, James Baldwin | A STORY OF ROBIN HOOD. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t2-007` | T2 | *Fifty Famous Stories Retold*, James Baldwin | SIR PHILIP SIDNEY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t2-008` | T2 | *Fifty Famous Stories Retold*, James Baldwin | THE UNGRATEFUL SOLDIER. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t2-009` | T2 | *Fifty Famous Stories Retold*, James Baldwin | SIR WALTER RALEIGH. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t2-011` | T2 | *Fifty Famous Stories Retold*, James Baldwin | THE STORY OF WILLIAM TELL. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t2-012` | T2 | *Fifty Famous Stories Retold*, James Baldwin | ARNOLD WINKELRIED. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t2-014` | T2 | *Fifty Famous Stories Retold*, James Baldwin | THE BELL OF ATRI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t2-015` | T2 | *Fifty Famous Stories Retold*, James Baldwin | THE STORY OF REGULUS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | modern spelling: To-morrow → Tomorrow |
 | `fifty-famous-stories-retold-t2-016` | T2 | *Fifty Famous Stories Retold*, James Baldwin | HORATIUS AT THE BRIDGE. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t2-017` | T2 | *Fifty Famous Stories Retold*, James Baldwin | JULIUS CÆSAR. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t2-019` | T2 | *Fifty Famous Stories Retold*, James Baldwin | THE KING AND HIS HAWK. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t2-020` | T2 | *Fifty Famous Stories Retold*, James Baldwin | THE KING AND HIS HAWK. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t2-021` | T2 | *Fifty Famous Stories Retold*, James Baldwin | DOCTOR GOLDSMITH. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t2-024` | T2 | *Fifty Famous Stories Retold*, James Baldwin | THE BARMECIDE FEAST. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t2-025` | T2 | *Fifty Famous Stories Retold*, James Baldwin | THE BLIND MEN AND THE ELEPHANT. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
@@ -463,6 +445,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `old-granny-fox-t2-005` | T2 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XVI Reddy Is Made Truly Happy | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t2-006` | T2 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XVII Granny Fox Promises Reddy Bowser’s Dinner | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `winnie-the-pooh-t2-001` | T2 | *Winnie-the-Pooh*, A. A. Milne | IN WHICH EEYORE HAS A BIRTHDAY AND GETS TWO PRESENTS | [Project Gutenberg](https://www.gutenberg.org/ebooks/67098) | none |
+| `winnie-the-pooh-t2-002` | T2 | *Winnie-the-Pooh*, A. A. Milne | LINES WRITTEN BY A BEAR OF VERY LITTLE BRAIN | [Project Gutenberg](https://www.gutenberg.org/ebooks/67098) | none |
 | `mcguffey-first-reader-t2-e001` | T2 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XVI. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t2-e002` | T2 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `blacky-the-crow-t2-e001` | T2 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER V: Blacky Calls His Friends | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
@@ -478,14 +461,13 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `old-granny-fox-t2-e001` | T2 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER III Reddy Is Sure Granny Has Lost Her Senses | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `adventures-of-johnny-chuck-t3-001` | T3 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | IX. ANOTHER STRANGE CHUCK | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-johnny-chuck-t3-002` | T3 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | XII. JOHNNY CHUCK PROVES HIS LOVE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
-| `adventures-of-johnny-chuck-t3-003` | T3 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | XII. JOHNNY CHUCK PROVES HIS LOVE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-johnny-chuck-t3-004` | T3 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | XIX. JOHNNY CHUCK'S PRIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-johnny-chuck-t3-005` | T3 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | XX. SAMMY JAY UNDERSTANDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
-| `aesop-for-children-t3-003` | T3 | *The Aesop for Children*, Aesop | THE RABBIT, THE WEASEL, AND THE CAT | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t3-005` | T3 | *The Aesop for Children*, Aesop | MERCURY AND THE WOODMAN | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
-| `aesop-for-children-t3-006` | T3 | *The Aesop for Children*, Aesop | THE EAGLE AND THE BEETLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `blacky-the-crow-t3-001` | T3 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER XXIV: Farmer Brown's Boy Does Some Thinking | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
 | `blacky-the-crow-t3-002` | T3 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER XXX: Blacky Screws Up His Courage | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
+| `blacky-the-crow-t3-003` | T3 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER XXXI: An Egg That Wouldn't Behave | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
+| `burgess-animal-book-t3-001` | T3 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER VI Striped Chipmunk and his Cousins | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-animal-book-t3-002` | T3 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XV Two Unlike Little Cousins | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | modern spelling: to-morrow → tomorrow |
 | `burgess-animal-book-t3-003` | T3 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XXXII Buster Bear Nearly Breaks Up School | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-bird-book-t3-001` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
@@ -504,7 +486,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `burgess-bird-book-t3-014` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t3-015` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t3-016` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | modern spelling: any one → anyone |
-| `burgess-bird-book-t3-017` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t3-018` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t3-019` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 | `burgess-bird-book-t3-021` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
@@ -516,47 +497,34 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fifty-famous-people-t3-003` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE WHISTLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | modern spelling: to-day → today |
 | `fifty-famous-people-t3-004` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE BOY AND THE WOLF | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t3-005` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | modern spelling: To-day → Today |
-| `fifty-famous-people-t3-006` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | II | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t3-007` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE LAD WHO RODE SIDESADDLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t3-008` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE WHISPERERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t3-009` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | removed a bracketed note or footnote marker |
 | `fifty-famous-people-t3-010` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | removed a bracketed note or footnote marker |
 | `fifty-famous-people-t3-011` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | III | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t3-012` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE BOY AND THE ROBBERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | removed a bracketed note or footnote marker |
-| `fifty-famous-people-t3-013` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE GENERAL AND THE FOX | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t3-014` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | A STORY OF OLD ROME | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t3-015` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | "LITTLE BROTHERS OF THE AIR" | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
-| `fifty-famous-people-t3-016` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE DARK DAY | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t3-017` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE SURLY GUEST | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | removed a bracketed note or footnote marker |
 | `fifty-famous-people-t3-020` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE CALIPH AND THE GARDENER | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t3-021` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t3-022` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
-| `fifty-famous-stories-retold-t3-001` | T3 | *Fifty Famous Stories Retold*, James Baldwin | THE WHITE SHIP. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t3-002` | T3 | *Fifty Famous Stories Retold*, James Baldwin | THE WHITE SHIP. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t3-003` | T3 | *Fifty Famous Stories Retold*, James Baldwin | II. THE THREE ANSWERS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t3-004` | T3 | *Fifty Famous Stories Retold*, James Baldwin | II. THE THREE ANSWERS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t3-005` | T3 | *Fifty Famous Stories Retold*, James Baldwin | A STORY OF ROBIN HOOD. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t3-009` | T3 | *Fifty Famous Stories Retold*, James Baldwin | ARNOLD WINKELRIED. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t3-012` | T3 | *Fifty Famous Stories Retold*, James Baldwin | THE BELL OF ATRI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t3-013` | T3 | *Fifty Famous Stories Retold*, James Baldwin | THE BELL OF ATRI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t3-015` | T3 | *Fifty Famous Stories Retold*, James Baldwin | JULIUS CÆSAR. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t3-016` | T3 | *Fifty Famous Stories Retold*, James Baldwin | JULIUS CÆSAR. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t3-019` | T3 | *Fifty Famous Stories Retold*, James Baldwin | THE KING AND HIS HAWK. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t3-020` | T3 | *Fifty Famous Stories Retold*, James Baldwin | THE KING AND HIS HAWK. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t3-022` | T3 | *Fifty Famous Stories Retold*, James Baldwin | THE BARMECIDE FEAST. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t3-023` | T3 | *Fifty Famous Stories Retold*, James Baldwin | THE BLIND MEN AND THE ELEPHANT. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t3-024` | T3 | *Fifty Famous Stories Retold*, James Baldwin | II. THE KITCHEN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t3-025` | T3 | *Fifty Famous Stories Retold*, James Baldwin | PICCIOLA. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t3-026` | T3 | *Fifty Famous Stories Retold*, James Baldwin | MIGNON. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t3-027` | T3 | *Fifty Famous Stories Retold*, James Baldwin | MIGNON. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `old-granny-fox-t3-001` | T3 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER V Reddy Fox Is Afraid To Go Home | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t3-002` | T3 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XIII Granny Fox Admits Growing Old | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | modern spelling: every one → everyone |
 | `old-granny-fox-t3-003` | T3 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XXIV A Midnight Visit | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `winnie-the-pooh-t3-001` | T3 | *Winnie-the-Pooh*, A. A. Milne | IN WHICH EEYORE HAS A BIRTHDAY AND GETS TWO PRESENTS | [Project Gutenberg](https://www.gutenberg.org/ebooks/67098) | none |
-| `andersens-fairy-tales-t3-001` | T3 | *Andersen's Fairy Tales*, H. C. Andersen | THE SWINEHERD | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
 | `andersens-fairy-tales-t3-002` | T3 | *Andersen's Fairy Tales*, H. C. Andersen | THE FIR TREE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
 | `andersens-fairy-tales-t3-003` | T3 | *Andersen's Fairy Tales*, H. C. Andersen | THE FIR TREE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
-| `andersens-fairy-tales-t3-004` | T3 | *Andersen's Fairy Tales*, H. C. Andersen | THE FALSE COLLAR | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
 | `black-beauty-t3-001` | T3 | *Black Beauty*, Anna Sewell | Part III | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
 | `five-children-and-it-t3-001` | T3 | *Five Children and It*, E. Nesbit | 'Oh YES!' | [Project Gutenberg](https://www.gutenberg.org/ebooks/778) | none |
 | `five-children-and-it-t3-002` | T3 | *Five Children and It*, E. Nesbit | CHAPTER 5 NO WINGS | [Project Gutenberg](https://www.gutenberg.org/ebooks/778) | none |
@@ -568,23 +536,21 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `just-so-stories-t3-002` | T3 | *Just so stories*, Rudyard Kipling | HOW THE ALPHABET WAS MADE | [Project Gutenberg](https://www.gutenberg.org/ebooks/2781) | none |
 | `mcguffey-fourth-reader-t3-001` | T3 | *McGuffey's Fourth Eclectic Reader*, William Holmes McGuffey | SUBVOCALS COMBINED. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14880) | none |
 | `mcguffey-fourth-reader-t3-002` | T3 | *McGuffey's Fourth Eclectic Reader*, William Holmes McGuffey | INFLECTION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14880) | none |
-| `peter-pan-t3-001` | T3 | *Peter Pan*, J. M. Barrie | Chapter VIII. THE MERMAIDS’ LAGOON | [Project Gutenberg](https://www.gutenberg.org/ebooks/16) | none |
-| `pinocchio-t3-001` | T3 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 6 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t3-002` | T3 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 19 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
-| `pinocchio-t3-003` | T3 | *The Adventures of Pinocchio*, Carlo Collodi | HERE LIES THE LOVELY FAIRY WITH AZURE HAIR WHO DIED OF GRIEF WHEN ABANDONED BY H | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t3-004` | T3 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 29 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t3-005` | T3 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 29 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t3-006` | T3 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 36 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `red-fairy-book-t3-001` | T3 | *The Red Fairy Book*, Andrew Lang | THE NORKA | [Project Gutenberg](https://www.gutenberg.org/ebooks/540) | none |
-| `red-fairy-book-t3-002` | T3 | *The Red Fairy Book*, Andrew Lang | WONDERFUL GROWTH OF THE BEANSTALK | [Project Gutenberg](https://www.gutenberg.org/ebooks/540) | none |
 | `wind-in-the-willows-t3-001` | T3 | *The Wind in the Willows*, Kenneth Grahame | I. THE RIVER BANK | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: to-day → today |
 | `wind-in-the-willows-t3-002` | T3 | *The Wind in the Willows*, Kenneth Grahame | “DUCKS’ DITTY.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: to-day → today; modern spelling: to-morrow → tomorrow |
 | `wind-in-the-willows-t3-003` | T3 | *The Wind in the Willows*, Kenneth Grahame | III. THE WILD WOOD | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: to-day → today |
-| `wind-in-the-willows-t3-004` | T3 | *The Wind in the Willows*, Kenneth Grahame | VI. MR. TOAD | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
+| `wind-in-the-willows-t3-005` | T3 | *The Wind in the Willows*, Kenneth Grahame | X. THE FURTHER ADVENTURES OF TOAD | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `wind-in-the-willows-t3-006` | T3 | *The Wind in the Willows*, Kenneth Grahame | X. THE FURTHER ADVENTURES OF TOAD | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `wind-in-the-willows-t3-007` | T3 | *The Wind in the Willows*, Kenneth Grahame | XI. “LIKE SUMMER TEMPESTS CAME HIS TEARS” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `wonderful-wizard-of-oz-t3-001` | T3 | *The Wonderful Wizard of Oz*, L. Frank Baum | Chapter XV The Discovery of Oz, the Terrible | [Project Gutenberg](https://www.gutenberg.org/ebooks/55) | none |
 | `andersens-fairy-tales-t4-002` | T4 | *Andersen's Fairy Tales*, H. C. Andersen | VI. The Best That the Galoshes Gave | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
+| `andersens-fairy-tales-t4-003` | T4 | *Andersen's Fairy Tales*, H. C. Andersen | THE FIR TREE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
+| `andersens-fairy-tales-t4-004` | T4 | *Andersen's Fairy Tales*, H. C. Andersen | THE FIR TREE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | modern spelling: to-morrow → tomorrow; modern spelling: To-morrow → Tomorrow |
 | `andersens-fairy-tales-t4-005` | T4 | *Andersen's Fairy Tales*, H. C. Andersen | THE SNOW QUEEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
 | `andersens-fairy-tales-t4-006` | T4 | *Andersen's Fairy Tales*, H. C. Andersen | THE ELDERBUSH | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
 | `andersens-fairy-tales-t4-007` | T4 | *Andersen's Fairy Tales*, H. C. Andersen | THE OLD HOUSE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
@@ -600,6 +566,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `black-beauty-t4-011` | T4 | *Black Beauty*, Anna Sewell | Part IV | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
 | `blue-fairy-book-t4-001` | T4 | *The Blue Fairy Book*, Andrew Lang | ALADDIN AND THE WONDERFUL LAMP | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
 | `blue-fairy-book-t4-002` | T4 | *The Blue Fairy Book*, Andrew Lang | ALADDIN AND THE WONDERFUL LAMP | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
+| `blue-fairy-book-t4-004` | T4 | *The Blue Fairy Book*, Andrew Lang | BEAUTY AND THE BEAST | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | modern spelling: any one → anyone |
 | `blue-fairy-book-t4-005` | T4 | *The Blue Fairy Book*, Andrew Lang | WHY THE SEA IS SALT | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
 | `blue-fairy-book-t4-006` | T4 | *The Blue Fairy Book*, Andrew Lang | THE HISTORY OF WHITTINGTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
 | `blue-fairy-book-t4-007` | T4 | *The Blue Fairy Book*, Andrew Lang | SNOW-WHITE AND ROSE-RED | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
@@ -629,6 +596,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `pinocchio-t4-003` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 20 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t4-004` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 31 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t4-005` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 31 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
+| `pinocchio-t4-006` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 34 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t4-007` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 36 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `red-fairy-book-t4-001` | T4 | *The Red Fairy Book*, Andrew Lang | SORIA MORIA CASTLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/540) | none |
 | `red-fairy-book-t4-002` | T4 | *The Red Fairy Book*, Andrew Lang | THE ENCHANTED PIG | [Project Gutenberg](https://www.gutenberg.org/ebooks/540) | none |
@@ -694,7 +662,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `around-the-world-in-eighty-days-t5-016` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XXV. IN WHICH A SLIGHT GLIMPSE IS HAD OF SAN FRANCISCO | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-017` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XXVIII. IN WHICH PASSEPARTOUT DOES NOT SUCCEED IN MAKING ANYBODY LISTEN  | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-019` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XXIX. IN WHICH CERTAIN INCIDENTS ARE NARRATED WHICH ARE ONLY TO BE MET W | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
-| `around-the-world-in-eighty-days-t5-020` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XXIX. IN WHICH CERTAIN INCIDENTS ARE NARRATED WHICH ARE ONLY TO BE MET W | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-021` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XXX. IN WHICH PHILEAS FOGG SIMPLY DOES HIS DUTY | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-022` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XXX. IN WHICH PHILEAS FOGG SIMPLY DOES HIS DUTY | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-023` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XXX. IN WHICH PHILEAS FOGG SIMPLY DOES HIS DUTY | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
@@ -761,12 +728,14 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `kidnapped-t5-003` | T5 | *Kidnapped*, Robert Louis Stevenson | I GO TO THE QUEEN’S FERRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `kidnapped-t5-004` | T5 | *Kidnapped*, Robert Louis Stevenson | WHAT BEFELL AT THE QUEEN’S FERRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | removed a bracketed note or footnote marker |
 | `kidnapped-t5-005` | T5 | *Kidnapped*, Robert Louis Stevenson | I GO TO SEA IN THE BRIG COVENANT OF DYSART | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | removed a bracketed note or footnote marker |
+| `kidnapped-t5-006` | T5 | *Kidnapped*, Robert Louis Stevenson | THE MAN WITH THE BELT OF GOLD | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | removed a bracketed note or footnote marker |
 | `kidnapped-t5-007` | T5 | *Kidnapped*, Robert Louis Stevenson | THE MAN WITH THE BELT OF GOLD | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `kidnapped-t5-009` | T5 | *Kidnapped*, Robert Louis Stevenson | THE LOSS OF THE BRIG | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `kidnapped-t5-010` | T5 | *Kidnapped*, Robert Louis Stevenson | THE LOSS OF THE BRIG | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `kidnapped-t5-012` | T5 | *Kidnapped*, Robert Louis Stevenson | THE ISLET | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `kidnapped-t5-013` | T5 | *Kidnapped*, Robert Louis Stevenson | THE LAD WITH THE SILVER BUTTON: THROUGH THE ISLE OF MULL | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `kidnapped-t5-015` | T5 | *Kidnapped*, Robert Louis Stevenson | THE DEATH OF THE RED FOX | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
+| `kidnapped-t5-016` | T5 | *Kidnapped*, Robert Louis Stevenson | THE DEATH OF THE RED FOX | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | removed a bracketed note or footnote marker |
 | `kidnapped-t5-017` | T5 | *Kidnapped*, Robert Louis Stevenson | I TALK WITH ALAN IN THE WOOD OF LETTERMORE | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | modern spelling: any one → anyone |
 | `kidnapped-t5-018` | T5 | *Kidnapped*, Robert Louis Stevenson | THE FLIGHT IN THE HEATHER: THE ROCKS | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `kidnapped-t5-019` | T5 | *Kidnapped*, Robert Louis Stevenson | CLUNY’S CAGE | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
@@ -855,7 +824,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `swiss-family-robinson-t5-007` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 4 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
 | `swiss-family-robinson-t5-008` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 5 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
 | `swiss-family-robinson-t5-009` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 5 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
-| `swiss-family-robinson-t5-010` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 7 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
 | `swiss-family-robinson-t5-011` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 8 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
 | `swiss-family-robinson-t5-012` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 9 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
 | `swiss-family-robinson-t5-013` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 9 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
@@ -951,6 +919,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `call-of-the-wild-t6-012` | T6 | *The call of the wild*, Jack London | Chapter V. The Toil of Trace and Trail | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-013` | T6 | *The call of the wild*, Jack London | Chapter V. The Toil of Trace and Trail | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-014` | T6 | *The call of the wild*, Jack London | Chapter VI. For the Love of a Man | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
+| `call-of-the-wild-t6-015` | T6 | *The call of the wild*, Jack London | Chapter VI. For the Love of a Man | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-016` | T6 | *The call of the wild*, Jack London | Chapter VI. For the Love of a Man | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-017` | T6 | *The call of the wild*, Jack London | Chapter VI. For the Love of a Man | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-018` | T6 | *The call of the wild*, Jack London | “Now, MUSH!” | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
@@ -1054,6 +1023,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `red-badge-of-courage-t6-022` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
 | `red-badge-of-courage-t6-023` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
 | `red-badge-of-courage-t6-025` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
+| `time-machine-t6-001` | T6 | *The Time Machine*, H. G. Wells | I. Introduction | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
 | `time-machine-t6-002` | T6 | *The Time Machine*, H. G. Wells | II. The Machine | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
 | `time-machine-t6-003` | T6 | *The Time Machine*, H. G. Wells | IV. Time Travelling | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
 | `time-machine-t6-004` | T6 | *The Time Machine*, H. G. Wells | V. In the Golden Age | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
@@ -1180,6 +1150,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `civil-disobedience-t7-003` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
 | `civil-disobedience-t7-004` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
 | `civil-disobedience-t7-005` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
+| `civil-disobedience-t7-006` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
 | `civil-disobedience-t7-007` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
 | `civil-disobedience-t7-008` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
 | `civil-disobedience-t7-009` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
@@ -1538,5 +1509,9 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `declaration-of-independence-t7-002` | T7 | *The Declaration of Independence of the United States of America*, Thomas Jefferson | IN CONGRESS, July 4, 1776 | [Project Gutenberg](https://www.gutenberg.org/ebooks/1) | none |
 | `voyage-of-the-beagle-t6-020` | T6 | *The Voyage of the Beagle*, Charles Darwin | GALAPAGOS ARCHIPELAGO | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
 | `origin-of-species-t7-009` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER V. LAWS OF VARIATION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
+| `aesop-for-children-t2-004` | T2 | *The Aesop for Children*, Aesop | THE WOLF AND THE CRANE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `fifty-famous-people-t2-e005` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | II | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `story-of-miss-moppet-t2-001` | T2 | *The Story of Miss Moppet*, Beatrix Potter | FREDERICK WARNE | [Project Gutenberg](https://www.gutenberg.org/ebooks/14848) | none |
+| `aesop-for-children-t2-005` | T2 | *The Aesop for Children*, Aesop | THE LION AND THE MOUSE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 
 <!-- end mined passages -->

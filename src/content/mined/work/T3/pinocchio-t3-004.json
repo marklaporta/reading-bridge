@@ -1,6 +1,11 @@
 {
  "id": "pinocchio-t3-004",
  "band": "T3",
+ "force": [
+  "characters.sequence@T3",
+  "infer.predict@T3",
+  "sentences.who-or-what@T3"
+ ],
  "previous": [
   {
    "writer": {
@@ -241,6 +246,243 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "characters.traits-motives@T3",
+      "evidence": [
+       "s1",
+       "s7",
+       "s10"
+      ],
+      "why": "Pinocchio's own words show worry about facing the Fairy and guilt about broken promises; his actions show his nervousness."
+     },
+     {
+      "skill": "infer.figure-out@T3",
+      "evidence": [
+       "s1",
+       "s7"
+      ],
+      "why": "The text shows he is worried about facing the Fairy and that he breaks promises, but readers must connect these ideas."
+     },
+     {
+      "skill": "details.key-details@T3",
+      "evidence": [
+       "s8",
+       "s9"
+      ],
+      "why": "The text directly describes when Pinocchio arrived and what the weather was like."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.traits-motives@T3",
+      "prompt": "How does Pinocchio feel about facing the Fairy?",
+      "answer": "He is nervous and sorry for what he has done.",
+      "lures": [
+       [
+        "He is happy because he finally gets to see her.",
+        "opposite"
+       ],
+       [
+        "He is angry because he knows she won't forgive him.",
+        "close"
+       ],
+       [
+        "He is brave and has no concerns.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s7",
+       "s10"
+      ],
+      "kind": "inferred",
+      "explain": "His questions show worry, and his repeated backing away from the door shows his nervousness."
+     },
+     {
+      "skill": "infer.figure-out@T3",
+      "prompt": "Why is Pinocchio worried about facing the Fairy?",
+      "answer": "He has broken promises he made to her.",
+      "lures": [
+       [
+        "The Fairy said she would never forgive him.",
+        "not-in-text"
+       ],
+       [
+        "He knows the Fairy will punish him badly.",
+        "close"
+       ],
+       [
+        "The snail came out and made him nervous.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s7"
+      ],
+      "kind": "inferred",
+      "explain": "He worries about facing her and admits to breaking promises; we figure out the connection."
+     },
+     {
+      "skill": "details.key-details@T3",
+      "prompt": "When Pinocchio arrived at the village, what was the weather like?",
+      "answer": "It was very dark and raining heavily.",
+      "lures": [
+       [
+        "It was sunny and warm.",
+        "opposite"
+       ],
+       [
+        "It was cold but clear outside.",
+        "opposite"
+       ],
+       [
+        "It was raining but still light outside.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s8",
+       "s9"
+      ],
+      "kind": "stated",
+      "explain": "The text directly says it was dark and raining when he arrived at night."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He is nervous and sorry for what he has done.",
+      "evidence": [
+       "s1",
+       "s6",
+       "s10",
+       "s11"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He is brave and has no concerns.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He is happy because he finally gets to see her.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He is angry because he knows she won't forgive him.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "He has broken promises he made to her.",
+      "evidence": [
+       "s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The snail came out and made him nervous.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He knows the Fairy will punish him badly.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The Fairy said she would never forgive him.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 3,
+      "choice": "It was very dark and raining heavily.",
+      "evidence": [
+       "s9"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It was sunny and warm.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "It was cold but clear outside.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It was raining but still light outside.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pinocchio-t3-004#0",
+     "choice": "He is nervous and sorry for what he has done.",
+     "confidence": 0.7,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "pinocchio-t3-004#2",
+     "choice": "It was very dark and raining heavily.",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "pinocchio-t3-004#1",
+     "choice": "He has broken promises he made to her.",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -250,107 +492,72 @@
   },
   "skills": [
    {
-    "skill": "characters.traits-motives@T3",
+    "skill": "characters.sequence@T3",
     "evidence": [
-     "s1",
-     "s7",
-     "s10"
+     "s14",
+     "s15"
     ],
-    "why": "Pinocchio's own words show worry about facing the Fairy and guilt about broken promises; his actions show his nervousness."
+    "why": "The text shows what Pinocchio did while waiting, just before the window opened and the Snail looked out."
    },
    {
-    "skill": "infer.figure-out@T3",
+    "skill": "sentences.who-or-what@T3",
     "evidence": [
-     "s1",
-     "s7"
+     "s15",
+     "s18"
     ],
-    "why": "The text shows he is worried about facing the Fairy and that he breaks promises, but readers must connect these ideas."
-   },
-   {
-    "skill": "details.key-details@T3",
-    "evidence": [
-     "s8",
-     "s9"
-    ],
-    "why": "The text directly describes when Pinocchio arrived and what the weather was like."
+    "why": "The sentence with 'she called' refers to the Snail who looked out of the window."
    }
   ],
   "questions": [
    {
-    "skill": "characters.traits-motives@T3",
-    "prompt": "How does Pinocchio feel about facing the Fairy?",
-    "answer": "He is nervous and sorry for what he has done.",
+    "skill": "characters.sequence@T3",
+    "prompt": "What did Pinocchio do just before the window opened?",
+    "answer": "He waited for a long time.",
     "lures": [
      [
-      "He is happy because he finally gets to see her.",
-      "opposite"
+      "He ran back a few steps.",
+      "plausible"
      ],
      [
-      "He is angry because he knows she won't forgive him.",
-      "close"
+      "He asked who was knocking.",
+      "other-character"
      ],
      [
-      "He is brave and has no concerns.",
-      "opposite"
+      "A tiny light glowed on his head.",
+      "other-character"
      ]
     ],
     "evidence": [
-     "s1",
-     "s7",
-     "s10"
+     "s14",
+     "s15"
     ],
-    "kind": "inferred",
-    "explain": "His questions show worry, and his repeated backing away from the door shows his nervousness."
+    "kind": "stated",
+    "explain": "The text says he waited and waited, and then after half an hour a window opened."
    },
    {
-    "skill": "infer.figure-out@T3",
-    "prompt": "Why is Pinocchio worried about facing the Fairy?",
-    "answer": "He has broken promises he made to her.",
+    "skill": "sentences.who-or-what@T3",
+    "prompt": "\"she called\" (s18). Who is \"she\"?",
+    "answer": "The large Snail",
     "lures": [
      [
-      "The Fairy said she would never forgive him.",
+      "The good little Fairy",
+      "other-character"
+     ],
+     [
+      "The village man",
       "not-in-text"
      ],
      [
-      "He knows the Fairy will punish him badly.",
-      "close"
-     ],
-     [
-      "The snail came out and made him nervous.",
-      "word-match"
+      "Pinocchio himself",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s1",
-     "s7"
-    ],
-    "kind": "inferred",
-    "explain": "He worries about facing her and admits to breaking promises; we figure out the connection."
-   },
-   {
-    "skill": "details.key-details@T3",
-    "prompt": "When Pinocchio arrived at the village, what was the weather like?",
-    "answer": "It was very dark and raining heavily.",
-    "lures": [
-     [
-      "It was sunny and warm.",
-      "opposite"
-     ],
-     [
-      "It was cold but clear outside.",
-      "opposite"
-     ],
-     [
-      "It was raining but still light outside.",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s8",
-     "s9"
+     "s15",
+     "s18"
     ],
     "kind": "stated",
-    "explain": "The text directly says it was dark and raining when he arrived at night."
+    "explain": "Pinocchio saw a large Snail look out of the window, and she is the one who called to him."
    }
   ]
  },
@@ -361,91 +568,67 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Both questions suit grade 3. The passage is short and clear. 'Raining pitchforks' is an idiom, but neither question depends on it.",
   "questions": [
    {
     "n": 1,
-    "choice": "He is nervous and sorry for what he has done.",
+    "choice": "He waited for a long time.",
     "evidence": [
-     "s1",
-     "s6",
-     "s10",
-     "s11"
+     "s14",
+     "s15"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "He is brave and has no concerns.",
+      "choice": "He ran back a few steps.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He is happy because he finally gets to see her.",
+      "choice": "He asked who was knocking.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He is angry because he knows she won't forgive him.",
-      "obviousWithoutReading": false
+      "choice": "A tiny light glowed on his head.",
+      "obviousWithoutReading": true
      }
     ],
-    "note": ""
+    "note": "s14 says he waited, and the window opens in s15. Running back happened earlier (s10-s12). The Snail asked who was knocking (s17-s18), and the light was on the Snail's head (s16). The last choice is also not an action Pinocchio took, so it is a different kind of answer."
    },
    {
     "n": 2,
-    "choice": "He has broken promises he made to her.",
+    "choice": "The large Snail",
     "evidence": [
-     "s7"
+     "s15",
+     "s16",
+     "s17",
+     "s18"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The snail came out and made him nervous.",
+      "choice": "The good little Fairy",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He knows the Fairy will punish him badly.",
+      "choice": "Pinocchio himself",
       "obviousWithoutReading": false
      },
      {
-      "choice": "The Fairy said she would never forgive him.",
+      "choice": "The village man",
       "obviousWithoutReading": false
      }
     ],
-    "note": ""
-   },
-   {
-    "n": 3,
-    "choice": "It was very dark and raining heavily.",
-    "evidence": [
-     "s9"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "It was sunny and warm.",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "It was cold but clear outside.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "It was raining but still light outside.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
+    "note": "The Snail looks out of the window in s15 and has the light on her head in s16. She is the one who calls out in s17-s18. The Fairy is only mentioned in Pinocchio's worried speech. No village man appears in the text."
    }
   ]
  },
@@ -453,17 +636,8 @@
  "noPassage": [
   {
    "id": "pinocchio-t3-004#0",
-   "choice": "He is nervous and sorry for what he has done.",
-   "confidence": 0.7,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "pinocchio-t3-004#2",
-   "choice": "It was very dark and raining heavily.",
-   "confidence": 0.3,
+   "choice": "He asked who was knocking.",
+   "confidence": 0.4,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -471,10 +645,10 @@
   },
   {
    "id": "pinocchio-t3-004#1",
-   "choice": "He has broken promises he made to her.",
-   "confidence": 0.4,
+   "choice": "The good little Fairy",
+   "confidence": 0.7,
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "low"
    }
   }

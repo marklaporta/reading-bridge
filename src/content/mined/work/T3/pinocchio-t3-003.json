@@ -1,6 +1,9 @@
 {
  "id": "pinocchio-t3-003",
  "band": "T3",
+ "force": [
+  "infer.predict@T3"
+ ],
  "previous": [
   {
    "writer": {
@@ -241,113 +244,289 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "characters.traits-motives@T3",
+      "evidence": [
+       "s5-20"
+      ],
+      "why": "The passage clearly shows what Pinocchio is like (sad, lonely, grieving) and what he wants (the Fairy back, his father found) through his own words and feelings."
+     },
+     {
+      "skill": "characters.sequence-cause@T3",
+      "evidence": [
+       "s1",
+       "s5",
+       "s7"
+      ],
+      "why": "The text directly states the causes of Pinocchio's sadness: the Fairy's death and his father's disappearance, which he repeatedly mentions."
+     },
+     {
+      "skill": "details.key-details@T3",
+      "evidence": [
+       "s1",
+       "s5"
+      ],
+      "why": "The passage clearly states the key detail: Pinocchio read words that said the Fairy was dead, which made him fall to the ground."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.traits-motives@T3",
+      "prompt": "What is Pinocchio like in this part, and what does he want?",
+      "answer": "He is sad and lonely. He wants his father and the Fairy back.",
+      "lures": [
+       [
+        "He is angry with the Assassins. He wants to punish them.",
+        "plausible"
+       ],
+       [
+        "He is happy because he wants to be free alone.",
+        "opposite"
+       ],
+       [
+        "He is worried about food and sleep. He needs a home.",
+        "too-narrow"
+       ]
+      ],
+      "evidence": [
+       "s5-20"
+      ],
+      "kind": "stated",
+      "explain": "Pinocchio directly says 'I'm so lonely' and asks for his father and the Fairy back, showing his feelings and what he wants most."
+     },
+     {
+      "skill": "characters.sequence-cause@T3",
+      "prompt": "Why is Pinocchio so sad and crying?",
+      "answer": "The Fairy died and his father is lost.",
+      "lures": [
+       [
+        "The Assassins are chasing him everywhere.",
+        "plausible"
+       ],
+       [
+        "He was too tired from crying all night.",
+        "word-match"
+       ],
+       [
+        "He wants to leave and never come back.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s5",
+       "s7"
+      ],
+      "kind": "stated",
+      "explain": "Pinocchio directly says 'why did you die?' to the Fairy and asks 'where can he be?' about his father, showing these are the reasons for his sadness."
+     },
+     {
+      "skill": "details.key-details@T3",
+      "prompt": "According to the text, what made Pinocchio fall to the ground?",
+      "answer": "He read words that said the Fairy was dead.",
+      "lures": [
+       [
+        "The Assassins knocked him down with force.",
+        "plausible"
+       ],
+       [
+        "He was too tired from crying all night.",
+        "word-match"
+       ],
+       [
+        "He tripped on the cold, hard marble floor.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s5"
+      ],
+      "kind": "stated",
+      "explain": "The text says he was 'heartbroken at reading these words,' and then Pinocchio says 'why did you die?' showing he read words about the Fairy's death."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He is sad and lonely. He wants his father and the Fairy back.",
+      "evidence": [
+       "s1",
+       "s5",
+       "s7",
+       "s8",
+       "s12"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He is happy because he wants to be free alone.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "He is worried about food and sleep. He needs a home.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He is angry with the Assassins. He wants to punish them.",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "The Fairy died and his father is lost.",
+      "evidence": [
+       "s5",
+       "s7",
+       "s15"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The Assassins are chasing him everywhere.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He was too tired from crying all night.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He wants to leave and never come back.",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 3,
+      "choice": "He read words that said the Fairy was dead.",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The Assassins knocked him down with force.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He was too tired from crying all night.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He tripped on the cold, hard marble floor.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pinocchio-t3-003#0",
+     "choice": "He is sad and lonely. He wants his father and the Fairy back.",
+     "confidence": 0.55,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "pinocchio-t3-003#1",
+     "choice": "The Fairy died and his father is lost.",
+     "confidence": 0.7,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "pinocchio-t3-003#2",
+     "choice": "He read words that said the Fairy was dead.",
+     "confidence": 0.35,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Pinocchio mentions being hanged from an oak tree, which is a frightening threat for young readers.",
+    "He says \"I want to die\" several times while in deep distress. No method is described, but a teacher or adult should be ready to talk about it with children."
+   ]
   },
   "skills": [
    {
-    "skill": "characters.traits-motives@T3",
+    "skill": "infer.predict@T3",
     "evidence": [
-     "s5-20"
+     "s7",
+     "s8"
     ],
-    "why": "The passage clearly shows what Pinocchio is like (sad, lonely, grieving) and what he wants (the Fairy back, his father found) through his own words and feelings."
-   },
-   {
-    "skill": "characters.sequence-cause@T3",
-    "evidence": [
-     "s1",
-     "s5",
-     "s7"
-    ],
-    "why": "The text directly states the causes of Pinocchio's sadness: the Fairy's death and his father's disappearance, which he repeatedly mentions."
-   },
-   {
-    "skill": "details.key-details@T3",
-    "evidence": [
-     "s1",
-     "s5"
-    ],
-    "why": "The passage clearly states the key detail: Pinocchio read words that said the Fairy was dead, which made him fall to the ground."
+    "why": "Pinocchio asks where his father is and promises never to leave him again, so the most likely next step is that he goes to look for his father."
    }
   ],
   "questions": [
    {
-    "skill": "characters.traits-motives@T3",
-    "prompt": "What is Pinocchio like in this part, and what does he want?",
-    "answer": "He is sad and lonely. He wants his father and the Fairy back.",
+    "skill": "infer.predict@T3",
+    "prompt": "What will Pinocchio most likely do next?",
+    "answer": "He will go to look for his father.",
     "lures": [
      [
-      "He is angry with the Assassins. He wants to punish them.",
+      "He will stop crying and go to sleep.",
       "plausible"
      ],
      [
-      "He is happy because he wants to be free alone.",
-      "opposite"
-     ],
-     [
-      "He is worried about food and sleep. He needs a home.",
-      "too-narrow"
-     ]
-    ],
-    "evidence": [
-     "s5-20"
-    ],
-    "kind": "stated",
-    "explain": "Pinocchio directly says 'I'm so lonely' and asks for his father and the Fairy back, showing his feelings and what he wants most."
-   },
-   {
-    "skill": "characters.sequence-cause@T3",
-    "prompt": "Why is Pinocchio so sad and crying?",
-    "answer": "The Fairy died and his father is lost.",
-    "lures": [
-     [
-      "The Assassins are chasing him everywhere.",
+      "He will hide from the Assassins in the hills.",
       "plausible"
      ],
      [
-      "He was too tired from crying all night.",
+      "He will ask the Fairy to come back alive.",
       "word-match"
-     ],
-     [
-      "He wants to leave and never come back.",
-      "opposite"
      ]
     ],
     "evidence": [
-     "s5",
-     "s7"
+     "s7",
+     "s8"
     ],
-    "kind": "stated",
-    "explain": "Pinocchio directly says 'why did you die?' to the Fairy and asks 'where can he be?' about his father, showing these are the reasons for his sadness."
-   },
-   {
-    "skill": "details.key-details@T3",
-    "prompt": "According to the text, what made Pinocchio fall to the ground?",
-    "answer": "He read words that said the Fairy was dead.",
-    "lures": [
-     [
-      "The Assassins knocked him down with force.",
-      "plausible"
-     ],
-     [
-      "He was too tired from crying all night.",
-      "word-match"
-     ],
-     [
-      "He tripped on the cold, hard marble floor.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s5"
-    ],
-    "kind": "stated",
-    "explain": "The text says he was 'heartbroken at reading these words,' and then Pinocchio says 'why did you die?' showing he read words about the Fairy's death."
+    "kind": "inferred",
+    "explain": "He asks where his father is and promises to never leave him again, so he will likely search for him."
    }
   ]
  },
@@ -358,95 +537,41 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "sonnet",
+   "model": "opus",
    "effort": "low"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The passage is a grief scene: the Marionette weeps at the Fairy's grave and fears being alone. It is emotionally intense but suitable for grade 3. One wording issue: the passage never uses the name 'Pinocchio', only 'the Marionette', so the question's name could confuse a reader who has seen only this excerpt.",
   "questions": [
    {
     "n": 1,
-    "choice": "He is sad and lonely. He wants his father and the Fairy back.",
+    "choice": "He will go to look for his father.",
     "evidence": [
-     "s1",
-     "s5",
      "s7",
      "s8",
-     "s12"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He is happy because he wants to be free alone.",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "He is worried about food and sleep. He needs a home.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He is angry with the Assassins. He wants to punish them.",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "The Fairy died and his father is lost.",
-    "evidence": [
-     "s5",
-     "s7",
+     "s14",
      "s15"
     ],
-    "oneAnswer": true,
+    "oneAnswer": false,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "The Assassins are chasing him everywhere.",
+      "choice": "He will ask the Fairy to come back alive.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He was too tired from crying all night.",
+      "choice": "He will stop crying and go to sleep.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He wants to leave and never come back.",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 3,
-    "choice": "He read words that said the Fairy was dead.",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "The Assassins knocked him down with force.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He was too tired from crying all night.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He tripped on the cold, hard marble floor.",
+      "choice": "He will hide from the Assassins in the hills.",
       "obviousWithoutReading": false
      }
     ],
-    "note": ""
+    "note": "The text does not support a single prediction. Choice D is the weak best guess: he asks where his father is, promises never to leave him, and wonders who will care for him. But he never says he will search, and the passage ends with him wishing to die. Choice A is something he is already doing (s10), so it is not a prediction, yet a reader could defend it as what he will keep doing. Choice B has some support: he has cried all night and his tears have dried (s3). Choice C uses words from the text (Assassins in s13, hills in s4), though the hills only carry his sobs. Because several choices are defensible, the item fails 'exactly one answer' and does not truly test prediction. Suggested fix: add text that hints at the next action, or ask instead what he is most worried about (being alone, with no one to feed or care for him, s14-s17). Also replace 'Pinocchio' with 'the Marionette'."
    }
   ]
  },
@@ -454,41 +579,12 @@
  "noPassage": [
   {
    "id": "pinocchio-t3-003#0",
-   "choice": "He is sad and lonely. He wants his father and the Fairy back.",
-   "confidence": 0.55,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "pinocchio-t3-003#1",
-   "choice": "The Fairy died and his father is lost.",
-   "confidence": 0.7,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "pinocchio-t3-003#2",
-   "choice": "He read words that said the Fairy was dead.",
+   "choice": "He will go to look for his father.",
    "confidence": 0.35,
    "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    }
   }
- ],
- "retag": {
-  "1": {
-   "from": "characters.sequence-cause@T3",
-   "target": "characters.sequence-cause@T3",
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  }
- }
+ ]
 }

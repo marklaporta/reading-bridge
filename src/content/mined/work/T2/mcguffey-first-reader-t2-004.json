@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-first-reader-t2-004",
  "band": "T2",
+ "force": [
+  "structure.story-parts@T2"
+ ],
  "previous": [
   {
    "writer": {
@@ -240,6 +243,232 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T2",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The text directly states what children should always do with their books."
+     },
+     {
+      "skill": "details.key-details@T2",
+      "evidence": [
+       "s5"
+      ],
+      "why": "The text clearly states who sends children to school."
+     },
+     {
+      "skill": "characters.traits-motives@T2",
+      "evidence": [
+       "s5"
+      ],
+      "why": "The text describes what kind of people the parents are."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T2",
+      "prompt": "What should children always do with their books?",
+      "answer": "Keep them neat and clean",
+      "lures": [
+       [
+        "Write lessons on them",
+        "word-match"
+       ],
+       [
+        "Take care of them every day",
+        "close"
+       ],
+       [
+        "Get a new book ready",
+        "other-detail"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 3 says 'Children should always keep their books neat and clean.'"
+     },
+     {
+      "skill": "details.key-details@T2",
+      "prompt": "Who sends children to school?",
+      "answer": "Your parents send you",
+      "lures": [
+       [
+        "Your teacher sends you",
+        "other-character"
+       ],
+       [
+        "Your principal sends you",
+        "not-in-text"
+       ],
+       [
+        "Your relatives send you",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s5"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 5 says 'Your parents are very kind to send you to school.'"
+     },
+     {
+      "skill": "characters.traits-motives@T2",
+      "prompt": "What does the text say the parents are like?",
+      "answer": "They are very kind",
+      "lures": [
+       [
+        "They are very strict",
+        "opposite"
+       ],
+       [
+        "They work at school",
+        "not-in-text"
+       ],
+       [
+        "They like to read",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s5"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 5 says 'Your parents are very kind to send you to school.'"
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Keep them neat and clean",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Take care of them every day",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Get a new book ready",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Write lessons on them",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "Your parents send you",
+      "evidence": [
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Your relatives send you",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Your principal sends you",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Your teacher sends you",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 3,
+      "choice": "They are very kind",
+      "evidence": [
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "They are very strict",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "They like to read",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "They work at school",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-first-reader-t2-004#0",
+     "choice": "Keep them neat and clean",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "mcguffey-first-reader-t2-004#1",
+     "choice": "Your parents send you",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "mcguffey-first-reader-t2-004#2",
+     "choice": "They are very kind",
+     "confidence": 0.65,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -247,224 +476,15 @@
    "ok": true,
    "issues": []
   },
-  "skills": [
-   {
-    "skill": "details.find-stated@T2",
-    "evidence": [
-     "s3"
-    ],
-    "why": "The text directly states what children should always do with their books."
-   },
-   {
-    "skill": "details.key-details@T2",
-    "evidence": [
-     "s5"
-    ],
-    "why": "The text clearly states who sends children to school."
-   },
-   {
-    "skill": "characters.traits-motives@T2",
-    "evidence": [
-     "s5"
-    ],
-    "why": "The text describes what kind of people the parents are."
-   }
-  ],
-  "questions": [
-   {
-    "skill": "details.find-stated@T2",
-    "prompt": "What should children always do with their books?",
-    "answer": "Keep them neat and clean",
-    "lures": [
-     [
-      "Write lessons on them",
-      "word-match"
-     ],
-     [
-      "Take care of them every day",
-      "close"
-     ],
-     [
-      "Get a new book ready",
-      "other-detail"
-     ]
-    ],
-    "evidence": [
-     "s3"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 3 says 'Children should always keep their books neat and clean.'"
-   },
-   {
-    "skill": "details.key-details@T2",
-    "prompt": "Who sends children to school?",
-    "answer": "Your parents send you",
-    "lures": [
-     [
-      "Your teacher sends you",
-      "other-character"
-     ],
-     [
-      "Your principal sends you",
-      "not-in-text"
-     ],
-     [
-      "Your relatives send you",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s5"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 5 says 'Your parents are very kind to send you to school.'"
-   },
-   {
-    "skill": "characters.traits-motives@T2",
-    "prompt": "What does the text say the parents are like?",
-    "answer": "They are very kind",
-    "lures": [
-     [
-      "They are very strict",
-      "opposite"
-     ],
-     [
-      "They work at school",
-      "not-in-text"
-     ],
-     [
-      "They like to read",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s5"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 5 says 'Your parents are very kind to send you to school.'"
-   }
-  ]
+  "skills": [],
+  "questions": []
  },
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "haiku",
    "effort": "low"
-  },
-  "reviewer": {
-   "model": "sonnet",
-   "effort": "low"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
-   {
-    "n": 1,
-    "choice": "Keep them neat and clean",
-    "evidence": [
-     "s3"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Take care of them every day",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Get a new book ready",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Write lessons on them",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "Your parents send you",
-    "evidence": [
-     "s5"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Your relatives send you",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Your principal sends you",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Your teacher sends you",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 3,
-    "choice": "They are very kind",
-    "evidence": [
-     "s5"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "They are very strict",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "They like to read",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "They work at school",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   }
-  ]
- },
- "done": true,
- "noPassage": [
-  {
-   "id": "mcguffey-first-reader-t2-004#0",
-   "choice": "Keep them neat and clean",
-   "confidence": 0.6,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "mcguffey-first-reader-t2-004#1",
-   "choice": "Your parents send you",
-   "confidence": 0.95,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "mcguffey-first-reader-t2-004#2",
-   "choice": "They are very kind",
-   "confidence": 0.65,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  }
- ]
+ "done": true
 }

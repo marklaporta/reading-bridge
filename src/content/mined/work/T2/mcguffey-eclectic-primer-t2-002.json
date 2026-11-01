@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-eclectic-primer-t2-002",
  "band": "T2",
+ "force": [
+  "structure.story-parts@T2"
+ ],
  "previous": [
   {
    "writer": {
@@ -229,6 +232,235 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T2",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The text directly states how logs are cut: 'they cut them with a saw,' not with an ax."
+     },
+     {
+      "skill": "details.key-details@T2",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The text states where Tom and Bess want to go: Bess asks 'May we not go and see the mill at work?'"
+     },
+     {
+      "skill": "infer.feelings-from-actions@T2",
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "why": "Tom's agreement and mention of cool air and shade show he thinks the trip will be pleasant."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T2",
+      "prompt": "How do they cut the logs?",
+      "answer": "With a saw",
+      "lures": [
+       [
+        "With an ax",
+        "word-match"
+       ],
+       [
+        "With a knife",
+        "plausible"
+       ],
+       [
+        "With a hammer",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "The text says they cut logs with a saw, not an ax, because cutting with an ax is too hard work."
+     },
+     {
+      "skill": "details.key-details@T2",
+      "prompt": "Where do Tom and Bess want to go?",
+      "answer": "To see the mill",
+      "lures": [
+       [
+        "To see the logs",
+        "close"
+       ],
+       [
+        "To get some wood",
+        "plausible"
+       ],
+       [
+        "To walk in shade",
+        "reported"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Bess asks if they can go and see the mill at work."
+     },
+     {
+      "skill": "infer.feelings-from-actions@T2",
+      "prompt": "How does Tom feel about going?",
+      "answer": "He thinks it will be nice",
+      "lures": [
+       [
+        "He is scared of mills",
+        "opposite"
+       ],
+       [
+        "He doesn't want to go",
+        "opposite"
+       ],
+       [
+        "He thinks it will rain",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "Tom says 'Yes, I think so' and mentions the cool air and shade, showing he thinks it will be pleasant."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "With a saw",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "With a hammer",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "With a knife",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "With an ax",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "To see the mill",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "To walk in shade",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "To get some wood",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "To see the logs",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 3,
+      "choice": "He thinks it will be nice",
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He thinks it will rain",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He doesn't want to go",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He is scared of mills",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t2-002#1",
+     "choice": "To see the mill",
+     "confidence": 0.25,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "mcguffey-eclectic-primer-t2-002#0",
+     "choice": "With a saw",
+     "confidence": 0.55,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "mcguffey-eclectic-primer-t2-002#2",
+     "choice": "He thinks it will be nice",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -238,101 +470,37 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T2",
+    "skill": "structure.story-parts@T2",
     "evidence": [
-     "s2"
-    ],
-    "why": "The text directly states how logs are cut: 'they cut them with a saw,' not with an ax."
-   },
-   {
-    "skill": "details.key-details@T2",
-    "evidence": [
-     "s3"
-    ],
-    "why": "The text states where Tom and Bess want to go: Bess asks 'May we not go and see the mill at work?'"
-   },
-   {
-    "skill": "infer.feelings-from-actions@T2",
-    "evidence": [
-     "s4",
      "s5"
     ],
-    "why": "Tom's agreement and mention of cool air and shade show he thinks the trip will be pleasant."
+    "why": "Sentence 5 describes the setting of this part: the air is cool and the characters can walk in the shade."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T2",
-    "prompt": "How do they cut the logs?",
-    "answer": "With a saw",
+    "skill": "structure.story-parts@T2",
+    "prompt": "What is the air like where Tom and Bess will walk?",
+    "answer": "It is cool and shady.",
     "lures": [
      [
-      "With an ax",
-      "word-match"
+      "It is hot and sunny.",
+      "opposite"
      ],
      [
-      "With a knife",
-      "plausible"
-     ],
-     [
-      "With a hammer",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "The text says they cut logs with a saw, not an ax, because cutting with an ax is too hard work."
-   },
-   {
-    "skill": "details.key-details@T2",
-    "prompt": "Where do Tom and Bess want to go?",
-    "answer": "To see the mill",
-    "lures": [
-     [
-      "To see the logs",
+      "It is cold and snowy.",
       "close"
      ],
      [
-      "To get some wood",
-      "plausible"
-     ],
-     [
-      "To walk in shade",
-      "reported"
-     ]
-    ],
-    "evidence": [
-     "s3"
-    ],
-    "kind": "stated",
-    "explain": "Bess asks if they can go and see the mill at work."
-   },
-   {
-    "skill": "infer.feelings-from-actions@T2",
-    "prompt": "How does Tom feel about going?",
-    "answer": "He thinks it will be nice",
-    "lures": [
-     [
-      "He is scared of mills",
-      "opposite"
-     ],
-     [
-      "He doesn't want to go",
-      "opposite"
-     ],
-     [
-      "He thinks it will rain",
+      "It is wet and muddy.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s4",
      "s5"
     ],
-    "kind": "inferred",
-    "explain": "Tom says 'Yes, I think so' and mentions the cool air and shade, showing he thinks it will be pleasant."
+    "kind": "stated",
+    "explain": "Sentence 5 says the air is cool and they can walk in the shade."
    }
   ]
  },
@@ -353,59 +521,8 @@
   "questions": [
    {
     "n": 1,
-    "choice": "With a saw",
+    "choice": "It is cool and shady.",
     "evidence": [
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "With a hammer",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "With a knife",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "With an ax",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "To see the mill",
-    "evidence": [
-     "s3"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "To walk in shade",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "To get some wood",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "To see the logs",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 3,
-    "choice": "He thinks it will be nice",
-    "evidence": [
-     "s4",
      "s5"
     ],
     "oneAnswer": true,
@@ -413,46 +530,28 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He thinks it will rain",
+      "choice": "It is cold and snowy.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He doesn't want to go",
+      "choice": "It is wet and muddy.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He is scared of mills",
-      "obviousWithoutReading": true
+      "choice": "It is hot and sunny.",
+      "obviousWithoutReading": false
      }
     ],
-    "note": ""
+    "note": "s5 says the air is cool and they can walk in the shade, so this answer is clear. The question asks about setting, which fits story-parts, though it is mostly simple recall. The wording is slightly off: the air is cool, but the shade belongs to the walk, not the air. A better prompt: 'What will it be like where Tom and Bess walk?'"
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "mcguffey-eclectic-primer-t2-002#1",
-   "choice": "To see the mill",
-   "confidence": 0.25,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
    "id": "mcguffey-eclectic-primer-t2-002#0",
-   "choice": "With a saw",
-   "confidence": 0.55,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "mcguffey-eclectic-primer-t2-002#2",
-   "choice": "He thinks it will be nice",
-   "confidence": 0.3,
+   "choice": "It is cool and shady.",
+   "confidence": 0.4,
    "model": {
     "model": "sonnet",
     "effort": "low"

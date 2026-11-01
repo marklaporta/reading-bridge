@@ -1,0 +1,151 @@
+{
+ "id": "pair-young-dog-5",
+ "band": "T2",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "How are Text A and Text B alike?",
+    "answer": "Both texts have a dog in them.",
+    "lures": [
+     [
+      "Both texts have a black spot on a dog.",
+      "word-match"
+     ],
+     [
+      "Both texts tell about a boy and a dog.",
+      "plausible"
+     ],
+     [
+      "Both texts tell what a dog likes to eat.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s1",
+     "b-s1"
+    ],
+    "kind": "stated",
+    "explain": "Text A says Tom and his dog, and Text B says the Dog wandered to the seashore."
+   },
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "How are Text A and Text B different?",
+    "answer": "In Text B the dog eats an oyster.",
+    "lures": [
+     [
+      "In Text B the dog finds an oyster.",
+      "close"
+     ],
+     [
+      "In Text A the dog is at the sea.",
+      "other-character"
+     ],
+     [
+      "In Text B the dog has a black spot.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s2",
+     "b-s3"
+    ],
+    "kind": "stated",
+    "explain": "Text B says the Oyster was in the Dog's stomach, while Text A only mentions a black spot on the dog's back."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "low"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Both excerpts are short and suitable for grade 2. The words 'spied' and 'in a twinkling' may need support, but the meaning is clear from context.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Both texts have a dog in them.",
+    "evidence": [
+     "a-s1",
+     "b-s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Both texts tell about a boy and a dog.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Both texts have a black spot on a dog.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Both texts tell what a dog likes to eat.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Good item. Each lure is true of only one text (boy and spot are from A, eating is from B), so the lures test real comparison."
+   },
+   {
+    "n": 2,
+    "choice": "In Text B the dog eats an oyster.",
+    "evidence": [
+     "b-s3"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "In Text B the dog has a black spot.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "In Text A the dog is at the sea.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "In Text B the dog finds an oyster.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Two choices are defensible. 'In Text B the dog finds an oyster' (b-s2: 'There he spied an Oyster') is also true and is also something that does not happen in Text A. Also, every choice states a fact about one text only, so this mostly tests recall rather than comparison. Fix: change 'finds an oyster' to a false statement, such as 'In Text A the dog finds an oyster.' Better still, make the choices name both texts, for example: 'Text A tells what the dog looks like, but Text B tells what the dog does.'"
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "pair-young-dog-5#0",
+   "choice": "Both texts have a dog in them.",
+   "confidence": 0.6,
+   "model": {
+    "model": "sonnet",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "pair-young-dog-5#1",
+   "choice": "In Text B the dog finds an oyster.",
+   "confidence": 0.2,
+   "model": {
+    "model": "sonnet",
+    "effort": "low"
+   }
+  }
+ ]
+}

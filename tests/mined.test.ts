@@ -59,3 +59,14 @@ describe('mined passages (scripts/mine/mine.mjs output)', () => {
       }
   });
 });
+
+describe('mined pairs', () => {
+  it('a pair loads as two titled sections with a- and b- sentence ids', () => {
+    const pairs = bank().items.filter((i) => i.origin === 'mined' && i.passageId.startsWith('pair-'));
+    for (const item of pairs) {
+      expect(item.question.sections, item.id).toHaveLength(2);
+      expect(item.question.sentences.every((s) => /^[ab]-s\d+$/.test(s.id)), item.id).toBe(true);
+      expect(item.question.evidence.every((e) => item.question.sentences.some((s) => s.id === e)), item.id).toBe(true);
+    }
+  });
+});

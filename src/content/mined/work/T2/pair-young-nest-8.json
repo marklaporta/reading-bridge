@@ -1,0 +1,94 @@
+{
+ "id": "pair-young-nest-8",
+ "band": "T2",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "How are the nests in Text A and Text B different?",
+    "answer": "Text A's nest is in a tree; Text B's nest is in a chimney.",
+    "lures": [
+     [
+      "Text A's nest is in a chimney; Text B's nest is in a tree.",
+      "opposite"
+     ],
+     [
+      "Both nests are in trees, and both hold two white eggs.",
+      "plausible"
+     ],
+     [
+      "Text A's bird is Blacky; Text B's bird is Jenny Wren.",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "a-s5",
+     "b-s7"
+    ],
+    "kind": "inferred",
+    "explain": "Text A says Blacky is flying right over the tree to reach the nest, and Text B says the nest is fastened inside a chimney."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "low"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Jenny Wren calls Johnny 'stupid' (b-s5). It is mild and in character, but a teacher may want to be aware of it.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A's nest is in a tree; Text B's nest is in a chimney.",
+    "evidence": [
+     "a-s1",
+     "a-s5",
+     "b-s7",
+     "b-s8"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Both nests are in trees, and both hold two white eggs.",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "Text A's bird is Blacky; Text B's bird is Jenny Wren.",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "Text A's nest is in a chimney; Text B's nest is in a tree.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The tree location for Text A is only implied: the nest is in 'the tree' (a-s5). That is still clear enough for this age. Lure 1 says 'Both...', which contradicts the word 'different' in the question. Lure 2 compares birds, not nests. It is also factually shaky, because the chimney nester in Text B is 'he', not Jenny Wren. Both of these lures can be ruled out without reading the texts. Only the reversed lure (choice 3) is a real distractor. Consider replacing lures 1 and 2 with plausible nest-location contrasts."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "pair-young-nest-8#0",
+   "choice": "Text A's nest is in a tree; Text B's nest is in a chimney.",
+   "confidence": 0.3,
+   "model": {
+    "model": "sonnet",
+    "effort": "low"
+   }
+  }
+ ]
+}

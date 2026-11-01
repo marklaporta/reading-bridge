@@ -1,6 +1,10 @@
 {
  "id": "fifty-famous-stories-retold-t2-004",
  "band": "T2",
+ "force": [
+  "words.context-clues@T2",
+  "structure.story-parts@T2"
+ ],
  "previous": [
   {
    "writer": {
@@ -232,6 +236,240 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T2",
+      "evidence": [
+       "s10"
+      ],
+      "why": "The king asks a specific question directly, and the text clearly states what it is."
+     },
+     {
+      "skill": "infer.figure-out@T2",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The text says the king does not know this person, but he greets them as the Abbot. The reader must figure out that the person is pretending to be the Abbot."
+     },
+     {
+      "skill": "characters.traits-motives@T2",
+      "evidence": [
+       "s5",
+       "s10"
+      ],
+      "why": "The king directly tells what he wants: the Abbot must answer his three questions. This shows the king's motive clearly."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T2",
+      "prompt": "What does the king ask the Abbot to tell him?",
+      "answer": "How long he will live",
+      "lures": [
+       [
+        "Why he left before",
+        "close"
+       ],
+       [
+        "How to answer the questions",
+        "close"
+       ],
+       [
+        "The reason he came back",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s10"
+      ],
+      "kind": "stated",
+      "explain": "The king says directly: 'How long shall I live?'"
+     },
+     {
+      "skill": "infer.figure-out@T2",
+      "prompt": "What can you figure out about this person?",
+      "answer": "This person is pretending to be the Abbot",
+      "lures": [
+       [
+        "This person really is the Abbot",
+        "opposite"
+       ],
+       [
+        "The king has always known this person",
+        "opposite"
+       ],
+       [
+        "This person is a friend of the king's",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "The king does not know this person but greets them as the Abbot. We figure out the person must be pretending."
+     },
+     {
+      "skill": "characters.traits-motives@T2",
+      "prompt": "What does the king want the Abbot to do?",
+      "answer": "Answer his three questions",
+      "lures": [
+       [
+        "Go back home now",
+        "plausible"
+       ],
+       [
+        "Explain why he left",
+        "close"
+       ],
+       [
+        "Run away in fear",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s5",
+       "s10"
+      ],
+      "kind": "stated",
+      "explain": "The king says 'answer my three questions' and warns what will happen if the Abbot fails."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "How long he will live",
+      "evidence": [
+       "s10",
+       "s11"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "How to answer the questions",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Why he left before",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The reason he came back",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "This person is pretending to be the Abbot",
+      "evidence": [
+       "s1",
+       "s2",
+       "s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The king has always known this person",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "This person really is the Abbot",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "This person is a friend of the king's",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 3,
+      "choice": "Answer his three questions",
+      "evidence": [
+       "s5",
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Explain why he left",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Go back home now",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Run away in fear",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "fifty-famous-stories-retold-t2-004#0",
+     "choice": "How long he will live",
+     "confidence": 0.4,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fifty-famous-stories-retold-t2-004#2",
+     "choice": "Answer his three questions",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fifty-famous-stories-retold-t2-004#1",
+     "choice": "This person is pretending to be the Abbot",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -241,103 +479,38 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T2",
-    "evidence": [
-     "s10"
-    ],
-    "why": "The king asks a specific question directly, and the text clearly states what it is."
-   },
-   {
-    "skill": "infer.figure-out@T2",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "why": "The text says the king does not know this person, but he greets them as the Abbot. The reader must figure out that the person is pretending to be the Abbot."
-   },
-   {
-    "skill": "characters.traits-motives@T2",
+    "skill": "structure.story-parts@T2",
     "evidence": [
      "s5",
      "s10"
     ],
-    "why": "The king directly tells what he wants: the Abbot must answer his three questions. This shows the king's motive clearly."
+    "why": "The king sets up the problem: the shepherd must answer three questions or lose his head."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T2",
-    "prompt": "What does the king ask the Abbot to tell him?",
-    "answer": "How long he will live",
+    "skill": "structure.story-parts@T2",
+    "prompt": "What problem does the shepherd face in this part of the story?",
+    "answer": "He must answer three questions or lose his head.",
     "lures": [
      [
-      "Why he left before",
-      "close"
-     ],
-     [
-      "How to answer the questions",
-      "close"
-     ],
-     [
-      "The reason he came back",
+      "He must find the king's lost crown or lose his head.",
       "plausible"
+     ],
+     [
+      "The king must answer three questions or lose his head.",
+      "other-character"
+     ],
+     [
+      "He must answer one question or leave the castle.",
+      "close"
      ]
     ],
     "evidence": [
-     "s10"
+     "s5"
     ],
     "kind": "stated",
-    "explain": "The king says directly: 'How long shall I live?'"
-   },
-   {
-    "skill": "infer.figure-out@T2",
-    "prompt": "What can you figure out about this person?",
-    "answer": "This person is pretending to be the Abbot",
-    "lures": [
-     [
-      "This person really is the Abbot",
-      "opposite"
-     ],
-     [
-      "The king has always known this person",
-      "opposite"
-     ],
-     [
-      "This person is a friend of the king's",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "kind": "inferred",
-    "explain": "The king does not know this person but greets them as the Abbot. We figure out the person must be pretending."
-   },
-   {
-    "skill": "characters.traits-motives@T2",
-    "prompt": "What does the king want the Abbot to do?",
-    "answer": "Answer his three questions",
-    "lures": [
-     [
-      "Go back home now",
-      "plausible"
-     ],
-     [
-      "Explain why he left",
-      "close"
-     ],
-     [
-      "Run away in fear",
-      "opposite"
-     ]
-    ],
-    "evidence": [
-     "s5",
-     "s10"
-    ],
-    "kind": "stated",
-    "explain": "The king says 'answer my three questions' and warns what will happen if the Abbot fails."
+    "explain": "The king says that if the shepherd fails to answer his three questions, he shall lose his head."
    }
   ]
  },
@@ -358,82 +531,29 @@
   "questions": [
    {
     "n": 1,
-    "choice": "How long he will live",
-    "evidence": [
-     "s10",
-     "s11"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "How to answer the questions",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Why he left before",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The reason he came back",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "This person is pretending to be the Abbot",
-    "evidence": [
-     "s1",
-     "s2",
-     "s7"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "The king has always known this person",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "This person really is the Abbot",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "This person is a friend of the king's",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 3,
-    "choice": "Answer his three questions",
+    "choice": "He must answer three questions or lose his head.",
     "evidence": [
      "s5",
-     "s10"
+     "s6"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Explain why he left",
+      "choice": "He must answer one question or leave the castle.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Go back home now",
+      "choice": "He must find the king's lost crown or lose his head.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Run away in fear",
+      "choice": "The king must answer three questions or lose his head.",
       "obviousWithoutReading": true
      }
     ],
-    "note": ""
+    "note": "Only the last choice matches s5. The king calls him 'Sir Abbot,' but s1 and s7 make it clear the speaker is the shepherd. The third choice can be ruled out from the prompt alone because it describes the king's problem, not the shepherd's. It also shares most of its wording with the key, so it may work more as a careful-reading check than as a real lure. Consider replacing it with a shepherd-centered distractor, such as 'He must answer three questions or pay a bag of gold.'"
    }
   ]
  },
@@ -441,26 +561,8 @@
  "noPassage": [
   {
    "id": "fifty-famous-stories-retold-t2-004#0",
-   "choice": "How long he will live",
-   "confidence": 0.4,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "fifty-famous-stories-retold-t2-004#2",
-   "choice": "Answer his three questions",
+   "choice": "He must answer three questions or lose his head.",
    "confidence": 0.6,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "fifty-famous-stories-retold-t2-004#1",
-   "choice": "This person is pretending to be the Abbot",
-   "confidence": 0.4,
    "model": {
     "model": "sonnet",
     "effort": "low"

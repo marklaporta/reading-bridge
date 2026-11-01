@@ -1,6 +1,9 @@
 {
  "id": "fifty-famous-people-t1-037",
  "band": "T1",
+ "force": [
+  "characters.who-feels@T1"
+ ],
  "previous": [
   {
    "writer": {
@@ -230,6 +233,236 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T1",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The text explicitly states 'this pleased him very much,' directly telling readers the King's feeling."
+     },
+     {
+      "skill": "words.same-meaning@T1",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The word 'pleased' appears in the text; from context (smile, positive reaction) a reader can match it to 'happy.'"
+     },
+     {
+      "skill": "infer.feelings-from-actions@T1",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The King's action of smiling (s1) shows how he felt; s2 confirms he was pleased."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T1",
+      "prompt": "How did King Astyages feel?",
+      "answer": "happy",
+      "lures": [
+       [
+        "sad",
+        "opposite"
+       ],
+       [
+        "surprised",
+        "plausible"
+       ],
+       [
+        "proud",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "The text says 'this pleased him very much.' Pleased means happy."
+     },
+     {
+      "skill": "words.same-meaning@T1",
+      "prompt": "'Pleased' means ___",
+      "answer": "happy",
+      "lures": [
+       [
+        "sad",
+        "opposite"
+       ],
+       [
+        "confused",
+        "plausible"
+       ],
+       [
+        "tired",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "The King smiled and was pleased, which shows pleased means something good, like happy."
+     },
+     {
+      "skill": "infer.feelings-from-actions@T1",
+      "prompt": "What does the King's smile show?",
+      "answer": "happy",
+      "lures": [
+       [
+        "sad",
+        "opposite"
+       ],
+       [
+        "bored",
+        "plausible"
+       ],
+       [
+        "surprised",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "The smile shows he was happy. The text confirms this by saying he was pleased."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "happy",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "sad",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "proud",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "surprised",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Smiled and 'pleased' show he felt happy; 'proud' is a weak but not text-supported lure."
+     },
+     {
+      "n": 2,
+      "choice": "happy",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "sad",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "tired",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "confused",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 3,
+      "choice": "happy",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "sad",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "bored",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "surprised",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Very similar to Q1; both correctly answered by the text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "fifty-famous-people-t1-037#0",
+     "choice": "surprised",
+     "confidence": 0.15,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fifty-famous-people-t1-037#1",
+     "choice": "happy",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fifty-famous-people-t1-037#2",
+     "choice": "happy",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -239,64 +472,26 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T1",
-    "evidence": [
-     "s2"
-    ],
-    "why": "The text explicitly states 'this pleased him very much,' directly telling readers the King's feeling."
-   },
-   {
-    "skill": "words.same-meaning@T1",
-    "evidence": [
-     "s2"
-    ],
-    "why": "The word 'pleased' appears in the text; from context (smile, positive reaction) a reader can match it to 'happy.'"
-   },
-   {
-    "skill": "infer.feelings-from-actions@T1",
+    "skill": "characters.who-feels@T1",
     "evidence": [
      "s1",
      "s2"
     ],
-    "why": "The King's action of smiling (s1) shows how he felt; s2 confirms he was pleased."
+    "why": "The text names King Astyages, shows him smiling, and states that Cyrus's independence pleased him very much."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T1",
+    "skill": "characters.who-feels@T1",
     "prompt": "How did King Astyages feel?",
-    "answer": "happy",
+    "answer": "pleased",
     "lures": [
      [
-      "sad",
+      "upset",
       "opposite"
      ],
      [
-      "surprised",
-      "plausible"
-     ],
-     [
-      "proud",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "The text says 'this pleased him very much.' Pleased means happy."
-   },
-   {
-    "skill": "words.same-meaning@T1",
-    "prompt": "'Pleased' means ___",
-    "answer": "happy",
-    "lures": [
-     [
-      "sad",
-      "opposite"
-     ],
-     [
-      "confused",
+      "worried",
       "plausible"
      ],
      [
@@ -307,33 +502,8 @@
     "evidence": [
      "s2"
     ],
-    "kind": "inferred",
-    "explain": "The King smiled and was pleased, which shows pleased means something good, like happy."
-   },
-   {
-    "skill": "infer.feelings-from-actions@T1",
-    "prompt": "What does the King's smile show?",
-    "answer": "happy",
-    "lures": [
-     [
-      "sad",
-      "opposite"
-     ],
-     [
-      "bored",
-      "plausible"
-     ],
-     [
-      "surprised",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "kind": "inferred",
-    "explain": "The smile shows he was happy. The text confirms this by saying he was pleased."
+    "kind": "stated",
+    "explain": "Sentence s2 says Cyrus's independence 'pleased him very much.'"
    }
   ]
  },
@@ -344,7 +514,7 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
@@ -354,7 +524,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "happy",
+    "choice": "pleased",
     "evidence": [
      "s1",
      "s2"
@@ -363,71 +533,20 @@
     "levelOk": true,
     "skillOk": true,
     "lures": [
-     {
-      "choice": "sad",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "proud",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "surprised",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Smiled and 'pleased' show he felt happy; 'proud' is a weak but not text-supported lure."
-   },
-   {
-    "n": 2,
-    "choice": "happy",
-    "evidence": [
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "sad",
-      "obviousWithoutReading": false
-     },
      {
       "choice": "tired",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "confused",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 3,
-    "choice": "happy",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "sad",
       "obviousWithoutReading": false
      },
      {
-      "choice": "bored",
-      "obviousWithoutReading": true
+      "choice": "upset",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "surprised",
+      "choice": "worried",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Very similar to Q1; both correctly answered by the text."
+    "note": "S2 states directly that the king was very pleased, and s1 supports it with the smile. The other feelings are not supported by the text. 'Pleased' is a bit above the typical grade 1 vocabulary, but the text uses it, so it is fine. The lures are plausible feeling words, so none are obviously wrong without reading."
    }
   ]
  },
@@ -435,28 +554,10 @@
  "noPassage": [
   {
    "id": "fifty-famous-people-t1-037#0",
-   "choice": "surprised",
-   "confidence": 0.15,
+   "choice": "upset",
+   "confidence": 0.35,
    "model": {
     "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "fifty-famous-people-t1-037#1",
-   "choice": "happy",
-   "confidence": 0.95,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "fifty-famous-people-t1-037#2",
-   "choice": "happy",
-   "confidence": 0.4,
-   "model": {
-    "model": "sonnet",
     "effort": "low"
    }
   }

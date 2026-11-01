@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-first-reader-t0-001",
  "band": "T0",
+ "force": [
+  "words.same-meaning@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +100,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states three qualities of the type: large, strong, and distinct. A reader must identify and recall these explicitly stated characteristics."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "How is the type?",
+      "answer": "large, strong, distinct",
+      "lures": [
+       [
+        "small and weak",
+        "opposite"
+       ],
+       [
+        "large and clear",
+        "close"
+       ],
+       [
+        "big and pretty",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says 'The type is large, strong, and distinct.'"
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "large, strong, distinct",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "small and weak",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "big and pretty",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "large and clear",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The lure 'large and clear' is a close paraphrase sharing 'large' and a synonym-like word for 'distinct', which could confuse a child who skims or misremembers the exact wording; it is not obviously wrong without reading the text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-first-reader-t0-001#0",
+     "choice": "large and clear",
+     "confidence": 0.4,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,37 +205,37 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "words.same-meaning@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states three qualities of the type: large, strong, and distinct. A reader must identify and recall these explicitly stated characteristics."
+    "why": "The word \"distinct\" is less common and has a clear simple synonym in this sentence."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "How is the type?",
-    "answer": "large, strong, distinct",
+    "skill": "words.same-meaning@T0",
+    "prompt": "Which word means the same as \"distinct\"?",
+    "answer": "clear",
     "lures": [
      [
-      "small and weak",
+      "hidden",
       "opposite"
      ],
      [
-      "large and clear",
-      "close"
+      "large",
+      "word-match"
      ],
      [
-      "big and pretty",
-      "close"
+      "bright",
+      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says 'The type is large, strong, and distinct.'"
+    "explain": "The sentence says the type is distinct, meaning it is clear and easy to tell apart."
    }
   ]
  },
@@ -153,11 +252,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The text is a single short sentence; suitable, though 'distinct' is a hard word for grade 1 and the sentence offers limited context.",
   "questions": [
    {
     "n": 1,
-    "choice": "large, strong, distinct",
+    "choice": "clear",
     "evidence": [
      "s1"
     ],
@@ -166,19 +265,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "small and weak",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "big and pretty",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "large and clear",
+      "choice": "large",
       "obviousWithoutReading": false
+     },
+     {
+      "choice": "bright",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "hidden",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "The lure 'large and clear' is a close paraphrase sharing 'large' and a synonym-like word for 'distinct', which could confuse a child who skims or misremembers the exact wording; it is not obviously wrong without reading the text."
+    "note": "'Clear' is the only true synonym of 'distinct'. 'Large' appears in the sentence as a separate adjective, so it is a plausible lure but not a synonym. 'Bright' is plausible for type but not a synonym. 'Hidden' is nearly the opposite and is obviously wrong. Vocabulary level is a bit high for grade 1 but fine for a words-in-context skill."
    }
   ]
  },
@@ -186,8 +285,8 @@
  "noPassage": [
   {
    "id": "mcguffey-first-reader-t0-001#0",
-   "choice": "large and clear",
-   "confidence": 0.4,
+   "choice": "clear",
+   "confidence": 0.7,
    "model": {
     "model": "haiku",
     "effort": "low"

@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-third-reader-t1-008",
  "band": "T1",
+ "force": [
+  "pov.said-vs-true@T1"
+ ],
  "previous": [
   {
    "writer": {
@@ -163,6 +166,167 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T1",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The text directly states what papa says is better than crying."
+     },
+     {
+      "skill": "infer.feelings-from-actions@T1",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The passage shows someone doing something instead of crying. Papa approves. We work out the person feels better from this action."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T1",
+      "prompt": "What does papa say is better than crying?",
+      "answer": "This",
+      "lures": [
+       [
+        "Crying",
+        "opposite"
+       ],
+       [
+        "Talking",
+        "plausible"
+       ],
+       [
+        "Sleeping",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Papa says 'This is a great deal better than crying' in the text."
+     },
+     {
+      "skill": "infer.feelings-from-actions@T1",
+      "prompt": "How does the person feel instead of crying?",
+      "answer": "Better",
+      "lures": [
+       [
+        "Sadder",
+        "opposite"
+       ],
+       [
+        "Confused",
+        "plausible"
+       ],
+       [
+        "Scared",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "The person is doing something instead of crying, so we figure out they feel better."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "This",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Sleeping",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Talking",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Crying",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "Better",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Sadder",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Scared",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Confused",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "Inference is thin since text states an activity is 'better' rather than a feeling, but 'Better' is the only supportable choice."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-third-reader-t1-008#0",
+     "choice": "Talking",
+     "confidence": 0.35,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "mcguffey-third-reader-t1-008#1",
+     "choice": "Better",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -172,68 +336,39 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T1",
+    "skill": "pov.said-vs-true@T1",
     "evidence": [
-     "s3"
+     "s3",
+     "s4"
     ],
-    "why": "The text directly states what papa says is better than crying."
-   },
-   {
-    "skill": "infer.feelings-from-actions@T1",
-    "evidence": [
-     "s3"
-    ],
-    "why": "The passage shows someone doing something instead of crying. Papa approves. We work out the person feels better from this action."
+    "why": "Papa says a line of dialogue, so a question can ask what he said."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T1",
-    "prompt": "What does papa say is better than crying?",
-    "answer": "This",
+    "skill": "pov.said-vs-true@T1",
+    "prompt": "What did papa say?",
+    "answer": "This is a great deal better than crying.",
     "lures": [
      [
-      "Crying",
+      "Crying is a great deal better than this.",
       "opposite"
      ],
      [
-      "Talking",
+      "Papa is sad that the reader is crying.",
       "plausible"
      ],
      [
-      "Sleeping",
-      "plausible"
+      "The text doesn't say what papa said.",
+      "not-in-text"
      ]
     ],
     "evidence": [
-     "s3"
+     "s3",
+     "s4"
     ],
     "kind": "stated",
-    "explain": "Papa says 'This is a great deal better than crying' in the text."
-   },
-   {
-    "skill": "infer.feelings-from-actions@T1",
-    "prompt": "How does the person feel instead of crying?",
-    "answer": "Better",
-    "lures": [
-     [
-      "Sadder",
-      "opposite"
-     ],
-     [
-      "Confused",
-      "plausible"
-     ],
-     [
-      "Scared",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s3"
-    ],
-    "kind": "inferred",
-    "explain": "The person is doing something instead of crying, so we figure out they feel better."
+    "explain": "Papa says it in sentence 3, and sentence 4 tells us he said it."
    }
   ]
  },
@@ -249,58 +384,34 @@
   }
  },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The passage is a tiny fragment. It contains page-header noise ('THIRD READER.' and '23 2.'), which should be removed. The single line of dialogue has no context: we don't know who is crying or what 'this' is. It is barely enough to support a question.",
   "questions": [
    {
     "n": 1,
-    "choice": "This",
+    "choice": "This is a great deal better than crying.",
     "evidence": [
-     "s3"
+     "s3",
+     "s4"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "Sleeping",
-      "obviousWithoutReading": true
+      "choice": "Crying is a great deal better than this.",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "Talking",
-      "obviousWithoutReading": true
+      "choice": "Papa is sad that the reader is crying.",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "Crying",
+      "choice": "The text doesn't say what papa said.",
       "obviousWithoutReading": false
      }
     ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "Better",
-    "evidence": [
-     "s3"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Sadder",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "Scared",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "Confused",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": "Inference is thin since text states an activity is 'better' rather than a feeling, but 'Better' is the only supportable choice."
+    "note": "Only the first choice matches s3–s4. The question just asks the child to recall a quote, so it doesn't test the said-vs-true skill, which needs a contrast between what a character says and what is actually true. Choice 3's phrase 'the reader' is confusing for this age; the child may think it means them. The answer also ignores the 'is n't it?' tag, which is fine. Leaving out the question tag doesn't change the answer."
    }
   ]
  },
@@ -308,17 +419,8 @@
  "noPassage": [
   {
    "id": "mcguffey-third-reader-t1-008#0",
-   "choice": "Talking",
-   "confidence": 0.35,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "mcguffey-third-reader-t1-008#1",
-   "choice": "Better",
-   "confidence": 0.4,
+   "choice": "This is a great deal better than crying.",
+   "confidence": 0.5,
    "model": {
     "model": "sonnet",
     "effort": "low"

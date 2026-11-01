@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-second-reader-t0-082",
  "band": "T0",
+ "force": [
+  "words.same-meaning@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -162,6 +165,106 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states what Frank watched. A natural question can ask what that was, with 'sand' as the stated answer from the passage."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What did Frank watch?",
+      "answer": "sand",
+      "lures": [
+       [
+        "a stream",
+        "too-narrow"
+       ],
+       [
+        "water",
+        "close"
+       ],
+       [
+        "rocks",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says Frank watched 'a stream of sand,' so he watched sand."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "a stream of sand",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "sand",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "rocks",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "water",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "a stream",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The text says Frank watched 'the little stream of sand,' so both 'sand' and 'a stream' are defensible answers depending on how the child parses the phrase, and neither choice exactly matches the full phrase 'a stream of sand.' This creates ambiguity: a child could reasonably pick either 'sand' or 'a stream' since the object watched is the sand-stream as a whole, not isolated sand or an isolated stream. 'Water' is wrong because the text specifies sand, not water, but a child might confuse 'stream' with water since streams are usually water-filled, making this lure not fully obvious without reading. 'Rocks' is clearly unrelated and obviously wrong."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-second-reader-t0-082#0",
+     "choice": "a stream",
+     "confidence": 0.25,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -171,37 +274,37 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "words.same-meaning@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states what Frank watched. A natural question can ask what that was, with 'sand' as the stated answer from the passage."
+    "why": "'Stream' is a less common word here, used for sand flowing steadily, and a simple one-word match fits the sentence."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What did Frank watch?",
-    "answer": "sand",
+    "skill": "words.same-meaning@T0",
+    "prompt": "Which word means the same as \"stream\" here?",
+    "answer": "flow",
     "lures": [
      [
-      "a stream",
-      "too-narrow"
-     ],
-     [
-      "water",
+      "drip",
       "close"
      ],
      [
-      "rocks",
+      "pile",
+      "plausible"
+     ],
+     [
+      "hole",
       "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "stated",
-    "explain": "The text says Frank watched 'a stream of sand,' so he watched sand."
+    "kind": "inferred",
+    "explain": "The sand is moving in a steady flow, like water in a stream."
    }
   ]
  },
@@ -218,36 +321,32 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Single short sentence; fine for grade 1. Question is simple and clear.",
   "questions": [
    {
     "n": 1,
-    "choice": "a stream of sand",
+    "choice": "flow",
     "evidence": [
      "s1"
     ],
-    "oneAnswer": false,
+    "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "sand",
+      "choice": "drip",
       "obviousWithoutReading": false
      },
      {
-      "choice": "rocks",
+      "choice": "hole",
       "obviousWithoutReading": true
      },
      {
-      "choice": "water",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "a stream",
-      "obviousWithoutReading": false
+      "choice": "pile",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "The text says Frank watched 'the little stream of sand,' so both 'sand' and 'a stream' are defensible answers depending on how the child parses the phrase, and neither choice exactly matches the full phrase 'a stream of sand.' This creates ambiguity: a child could reasonably pick either 'sand' or 'a stream' since the object watched is the sand-stream as a whole, not isolated sand or an isolated stream. 'Water' is wrong because the text specifies sand, not water, but a child might confuse 'stream' with water since streams are usually water-filled, making this lure not fully obvious without reading. 'Rocks' is clearly unrelated and obviously wrong."
+    "note": "'Stream' as a continuous running of sand is closest to 'flow'. 'Drip' is a weak distractor but means separate drops, not a continuous stream, so it is not a defensible answer. 'Hole' and 'pile' are different kinds of things (a place/a heap), not synonyms for stream. Minor concern: 'flow' is a verb/noun usage and 'stream' is a noun here; as a noun 'flow' still works, so acceptable."
    }
   ]
  },
@@ -255,8 +354,8 @@
  "noPassage": [
   {
    "id": "mcguffey-second-reader-t0-082#0",
-   "choice": "a stream",
-   "confidence": 0.25,
+   "choice": "flow",
+   "confidence": 0.8,
    "model": {
     "model": "haiku",
     "effort": "low"

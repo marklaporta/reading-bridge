@@ -1,6 +1,9 @@
 {
  "id": "mother-west-winds-children-t1-016",
  "band": "T1",
+ "force": [
+  "characters.who-feels@T1"
+ ],
  "previous": [
   {
    "writer": {
@@ -230,6 +233,236 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "infer.feelings-from-actions@T1",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The passage shows both characters laughing, an action that clearly demonstrates a feeling."
+     },
+     {
+      "skill": "sentences.who-or-what@T1",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The word 'he' in sentence 2 requires identifying who it refers to."
+     },
+     {
+      "skill": "details.find-stated@T1",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The passage explicitly states what Mr. Toad did: he laughed."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "infer.feelings-from-actions@T1",
+      "prompt": "What feeling does laughing show?",
+      "answer": "happy",
+      "lures": [
+       [
+        "sad",
+        "opposite"
+       ],
+       [
+        "scared",
+        "plausible"
+       ],
+       [
+        "tired",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Laughing shows the person feels happy."
+     },
+     {
+      "skill": "sentences.who-or-what@T1",
+      "prompt": "Who does 'he' mean in sentence 2?",
+      "answer": "old Mr. Toad",
+      "lures": [
+       [
+        "the other one",
+        "other-character"
+       ],
+       [
+        "both of them",
+        "close"
+       ],
+       [
+        "nobody at all",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "'He' in sentence 2 means old Mr. Toad."
+     },
+     {
+      "skill": "details.find-stated@T1",
+      "prompt": "What did Mr. Toad do?",
+      "answer": "He laughed.",
+      "lures": [
+       [
+        "He cried.",
+        "opposite"
+       ],
+       [
+        "He ran.",
+        "plausible"
+       ],
+       [
+        "He slept.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says Mr. Toad laughed."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "happy",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "sad",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "tired",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "scared",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "old Mr. Toad",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "the other one",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "nobody at all",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "both of them",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 3,
+      "choice": "He laughed.",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He ran.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He cried.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He slept.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mother-west-winds-children-t1-016#1",
+     "choice": "old Mr. Toad",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "mother-west-winds-children-t1-016#2",
+     "choice": "He slept.",
+     "confidence": 0.35,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "mother-west-winds-children-t1-016#0",
+     "choice": "happy",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -239,32 +472,17 @@
   },
   "skills": [
    {
-    "skill": "infer.feelings-from-actions@T1",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "why": "The passage shows both characters laughing, an action that clearly demonstrates a feeling."
-   },
-   {
-    "skill": "sentences.who-or-what@T1",
-    "evidence": [
-     "s2"
-    ],
-    "why": "The word 'he' in sentence 2 requires identifying who it refers to."
-   },
-   {
-    "skill": "details.find-stated@T1",
+    "skill": "characters.who-feels@T1",
     "evidence": [
      "s1"
     ],
-    "why": "The passage explicitly states what Mr. Toad did: he laughed."
+    "why": "Mr. Toad's feeling is shown by his laughing, which gets harder as the sentence goes on. A child can work out that he feels happy."
    }
   ],
   "questions": [
    {
-    "skill": "infer.feelings-from-actions@T1",
-    "prompt": "What feeling does laughing show?",
+    "skill": "characters.who-feels@T1",
+    "prompt": "How did Mr. Toad feel?",
     "answer": "happy",
     "lures": [
      [
@@ -281,59 +499,10 @@
      ]
     ],
     "evidence": [
-     "s1",
-     "s2"
-    ],
-    "kind": "inferred",
-    "explain": "Laughing shows the person feels happy."
-   },
-   {
-    "skill": "sentences.who-or-what@T1",
-    "prompt": "Who does 'he' mean in sentence 2?",
-    "answer": "old Mr. Toad",
-    "lures": [
-     [
-      "the other one",
-      "other-character"
-     ],
-     [
-      "both of them",
-      "close"
-     ],
-     [
-      "nobody at all",
-      "opposite"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "'He' in sentence 2 means old Mr. Toad."
-   },
-   {
-    "skill": "details.find-stated@T1",
-    "prompt": "What did Mr. Toad do?",
-    "answer": "He laughed.",
-    "lures": [
-     [
-      "He cried.",
-      "opposite"
-     ],
-     [
-      "He ran.",
-      "plausible"
-     ],
-     [
-      "He slept.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
      "s1"
     ],
-    "kind": "stated",
-    "explain": "The text says Mr. Toad laughed."
+    "kind": "inferred",
+    "explain": "He laughed harder and harder, which shows he felt happy."
    }
   ]
  },
@@ -344,7 +513,7 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
@@ -365,98 +534,29 @@
     "lures": [
      {
       "choice": "sad",
-      "obviousWithoutReading": true
+      "obviousWithoutReading": false
      },
      {
       "choice": "tired",
-      "obviousWithoutReading": true
+      "obviousWithoutReading": false
      },
      {
       "choice": "scared",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "old Mr. Toad",
-    "evidence": [
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "the other one",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "nobody at all",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "both of them",
       "obviousWithoutReading": false
      }
     ],
-    "note": ""
-   },
-   {
-    "n": 3,
-    "choice": "He laughed.",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He ran.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He cried.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He slept.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
+    "note": "Laughing harder shows he is happy. Sad and scared are clearly contradicted by laughing; tired is not supported by the text. Only 'happy' is defensible. Feeling words are simple and suit grades 1-2. The question asks who feels what, matching the skill. The lures are plausible feeling words, not absurd or off-topic, so none is obviously wrong without reading."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "mother-west-winds-children-t1-016#1",
-   "choice": "old Mr. Toad",
-   "confidence": 0.3,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "mother-west-winds-children-t1-016#2",
-   "choice": "He slept.",
-   "confidence": 0.35,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
    "id": "mother-west-winds-children-t1-016#0",
    "choice": "happy",
-   "confidence": 0.6,
+   "confidence": 0.4,
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "low"
    }
   }

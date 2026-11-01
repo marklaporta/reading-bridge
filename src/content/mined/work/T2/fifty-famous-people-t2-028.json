@@ -1,6 +1,9 @@
 {
  "id": "fifty-famous-people-t2-028",
  "band": "T2",
+ "force": [
+  "pov.fact-opinion@T2"
+ ],
  "previous": [
   {
    "writer": {
@@ -235,6 +238,239 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "infer.figure-out@T2",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The text states he fell on bushes and wasn't hurt much, but doesn't explicitly connect these facts. The reader must figure out that the bushes protected him from injury."
+     },
+     {
+      "skill": "infer.feelings-from-actions@T2",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The man's worried state is shown through his action of groping around in the dim light searching for escape, but the feeling itself is not directly stated."
+     },
+     {
+      "skill": "characters.sequence-cause@T2",
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "why": "The text describes what prevented the man's escape: rocky walls with no place to set his foot. The reader can identify this as the cause of his being unable to find a way out."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "infer.figure-out@T2",
+      "prompt": "Why was it good he landed on bushes?",
+      "answer": "They kept him from getting hurt",
+      "lures": [
+       [
+        "They grew there in the chasm",
+        "word-match"
+       ],
+       [
+        "He fell from a high place",
+        "plausible"
+       ],
+       [
+        "He had good luck that day",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "The text says he landed on bushes and wasn't hurt much. We figure out the bushes must have protected him."
+     },
+     {
+      "skill": "infer.feelings-from-actions@T2",
+      "prompt": "How did the man feel when he groped around?",
+      "answer": "Worried",
+      "lures": [
+       [
+        "Happy",
+        "opposite"
+       ],
+       [
+        "Calm",
+        "opposite"
+       ],
+       [
+        "Tired",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "The man searched desperately for escape in the dim light. His actions show he was worried, even though the text doesn't say the word."
+     },
+     {
+      "skill": "characters.sequence-cause@T2",
+      "prompt": "Why couldn't the man find a way out?",
+      "answer": "There was no place to climb",
+      "lures": [
+       [
+        "The light was dim in there",
+        "close"
+       ],
+       [
+        "He had fallen far down low",
+        "word-match"
+       ],
+       [
+        "He didn't have a strong rope",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "kind": "stated",
+      "explain": "The text says rocky walls surrounded him with no place to set his foot. That is why he couldn't escape."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "They kept him from getting hurt",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "They grew there in the chasm",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He fell from a high place",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He had good luck that day",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only the picked choice explains why landing on bushes was good; the 'grew there' option is true but doesn't answer 'why good'."
+     },
+     {
+      "n": 2,
+      "choice": "Worried",
+      "evidence": [
+       "s3",
+       "s4",
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Calm",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Happy",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Tired",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 3,
+      "choice": "There was no place to climb",
+      "evidence": [
+       "s5"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He didn't have a strong rope",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The light was dim in there",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He had fallen far down low",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Two choices are defensible: s5 gives 'no place to climb' as the real reason, but s3's 'dim light' is also stated as a condition that kept him from finding a way out. Revise to remove the dim-light option."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "fifty-famous-people-t2-028#2",
+     "choice": "There was no place to climb",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fifty-famous-people-t2-028#0",
+     "choice": "They kept him from getting hurt",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fifty-famous-people-t2-028#1",
+     "choice": "Worried",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -244,103 +480,38 @@
   },
   "skills": [
    {
-    "skill": "infer.figure-out@T2",
+    "skill": "pov.fact-opinion@T2",
     "evidence": [
      "s1",
-     "s2"
+     "s4"
     ],
-    "why": "The text states he fell on bushes and wasn't hurt much, but doesn't explicitly connect these facts. The reader must figure out that the bushes protected him from injury."
-   },
-   {
-    "skill": "infer.feelings-from-actions@T2",
-    "evidence": [
-     "s3"
-    ],
-    "why": "The man's worried state is shown through his action of groping around in the dim light searching for escape, but the feeling itself is not directly stated."
-   },
-   {
-    "skill": "characters.sequence-cause@T2",
-    "evidence": [
-     "s4",
-     "s5"
-    ],
-    "why": "The text describes what prevented the man's escape: rocky walls with no place to set his foot. The reader can identify this as the cause of his being unable to find a way out."
+    "why": "s1 gives the narrator's opinion (\"I think...\"). s4 states a fact that can be checked: the rocky walls surrounded him."
    }
   ],
   "questions": [
    {
-    "skill": "infer.figure-out@T2",
-    "prompt": "Why was it good he landed on bushes?",
-    "answer": "They kept him from getting hurt",
+    "skill": "pov.fact-opinion@T2",
+    "prompt": "Which sentence tells a fact that can be checked?",
+    "answer": "The rocky walls surrounded him on every side.",
     "lures": [
      [
-      "They grew there in the chasm",
-      "word-match"
-     ],
-     [
-      "He fell from a high place",
-      "plausible"
-     ],
-     [
-      "He had good luck that day",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "kind": "inferred",
-    "explain": "The text says he landed on bushes and wasn't hurt much. We figure out the bushes must have protected him."
-   },
-   {
-    "skill": "infer.feelings-from-actions@T2",
-    "prompt": "How did the man feel when he groped around?",
-    "answer": "Worried",
-    "lures": [
-     [
-      "Happy",
+      "I think that he must have fallen upon some bushes.",
       "opposite"
      ],
      [
-      "Calm",
-      "opposite"
+      "It was a very scary place to be trapped.",
+      "plausible"
      ],
      [
-      "Tired",
-      "plausible"
+      "He felt sure that the walls were rocky.",
+      "reported"
      ]
     ],
     "evidence": [
-     "s3"
-    ],
-    "kind": "inferred",
-    "explain": "The man searched desperately for escape in the dim light. His actions show he was worried, even though the text doesn't say the word."
-   },
-   {
-    "skill": "characters.sequence-cause@T2",
-    "prompt": "Why couldn't the man find a way out?",
-    "answer": "There was no place to climb",
-    "lures": [
-     [
-      "The light was dim in there",
-      "close"
-     ],
-     [
-      "He had fallen far down low",
-      "word-match"
-     ],
-     [
-      "He didn't have a strong rope",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s4",
-     "s5"
+     "s4"
     ],
     "kind": "stated",
-    "explain": "The text says rocky walls surrounded him with no place to set his foot. That is why he couldn't escape."
+    "explain": "The text says the walls surrounded him, which can be checked. The other sentences tell what someone thinks or feels."
    }
   ]
  },
@@ -361,123 +532,41 @@
   "questions": [
    {
     "n": 1,
-    "choice": "They kept him from getting hurt",
+    "choice": "The rocky walls surrounded him on every side.",
     "evidence": [
-     "s1",
-     "s2"
+     "s4"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "They grew there in the chasm",
+      "choice": "He felt sure that the walls were rocky.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He fell from a high place",
-      "obviousWithoutReading": false
+      "choice": "It was a very scary place to be trapped.",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "He had good luck that day",
-      "obviousWithoutReading": false
+      "choice": "I think that he must have fallen upon some bushes.",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "Only the picked choice explains why landing on bushes was good; the 'grew there' option is true but doesn't answer 'why good'."
-   },
-   {
-    "n": 2,
-    "choice": "Worried",
-    "evidence": [
-     "s3",
-     "s4",
-     "s5"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Calm",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Happy",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Tired",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 3,
-    "choice": "There was no place to climb",
-    "evidence": [
-     "s5"
-    ],
-    "oneAnswer": false,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He didn't have a strong rope",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The light was dim in there",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He had fallen far down low",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Two choices are defensible: s5 gives 'no place to climb' as the real reason, but s3's 'dim light' is also stated as a condition that kept him from finding a way out. Revise to remove the dim-light option."
+    "note": "The key comes straight from s4. 'I think' and 'very scary' are clear opinion signals, which is the point of the skill, but it means a child could rule them out without reading the text. 'He felt sure that the walls were rocky' is the strongest lure. It describes a feeling and is not in the text, yet its content is true (s4), so a careful 7-8 year old might call it a fact. Consider rewording it to something like 'He felt the walls were ugly' so it is clearly an opinion or feeling. Also note that the whole question can be answered from signal words alone, without using the passage."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "fifty-famous-people-t2-028#2",
-   "choice": "There was no place to climb",
-   "confidence": 0.3,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
    "id": "fifty-famous-people-t2-028#0",
-   "choice": "They kept him from getting hurt",
-   "confidence": 0.6,
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "fifty-famous-people-t2-028#1",
-   "choice": "Worried",
+   "choice": "The rocky walls surrounded him on every side.",
    "confidence": 0.5,
    "model": {
     "model": "sonnet",
     "effort": "low"
    }
   }
- ],
- "retag": {
-  "2": {
-   "from": "characters.sequence-cause@T2",
-   "target": "characters.sequence-cause@T2",
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  }
- }
+ ]
 }

@@ -1,6 +1,9 @@
 {
  "id": "aesop-for-children-t1-025",
  "band": "T1",
+ "force": [
+  "characters.who-feels@T1"
+ ],
  "previous": [
   {
    "writer": {
@@ -230,6 +233,235 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T1",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text clearly states where the eagle sat: in the branches of a great Oak."
+     },
+     {
+      "skill": "infer.feelings-from-actions@T1",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The text describes the action of drooping, and readers can infer sadness from this action."
+     },
+     {
+      "skill": "sentences.who-or-what@T1",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The pronoun 'she' in s2 refers to the eagle introduced in s1."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T1",
+      "prompt": "Where did the eagle sit?",
+      "answer": "high in Oak branches",
+      "lures": [
+       [
+        "on the ground",
+        "opposite"
+       ],
+       [
+        "in a nest",
+        "plausible"
+       ],
+       [
+        "in a low branch",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says the eagle sat high in the branches of a great Oak."
+     },
+     {
+      "skill": "infer.feelings-from-actions@T1",
+      "prompt": "The eagle was drooping. What did that tell you about how she felt?",
+      "answer": "She felt sad",
+      "lures": [
+       [
+        "She felt happy",
+        "opposite"
+       ],
+       [
+        "She felt scared",
+        "plausible"
+       ],
+       [
+        "She felt sleepy",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Drooping showed the eagle was sad."
+     },
+     {
+      "skill": "sentences.who-or-what@T1",
+      "prompt": "Who is 'she' in the story?",
+      "answer": "the eagle",
+      "lures": [
+       [
+        "the tree",
+        "word-match"
+       ],
+       [
+        "a branch",
+        "word-match"
+       ],
+       [
+        "a bird",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "The text introduces an eagle, then calls it 'she.'"
+     }
+    ]
+   },
+   "review": {
+    "appropriate": false,
+    "appropriateNote": "Question 3 has two defensible answers since an eagle is a bird.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "high in Oak branches",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "in a low branch",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "in a nest",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "on the ground",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "She felt sad",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "She felt happy",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She felt scared",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She felt sleepy",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 3,
+      "choice": "the eagle",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "a bird",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the tree",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "a branch",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Both 'the eagle' and 'a bird' are correct, since an eagle is a bird. Replace the 'a bird' lure."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t1-025#0",
+     "choice": "high in Oak branches",
+     "confidence": 0.5,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "aesop-for-children-t1-025#2",
+     "choice": "the eagle",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "aesop-for-children-t1-025#1",
+     "choice": "She felt sad",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -239,101 +471,37 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T1",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The text clearly states where the eagle sat: in the branches of a great Oak."
-   },
-   {
-    "skill": "infer.feelings-from-actions@T1",
+    "skill": "characters.who-feels@T1",
     "evidence": [
      "s2"
     ],
-    "why": "The text describes the action of drooping, and readers can infer sadness from this action."
-   },
-   {
-    "skill": "sentences.who-or-what@T1",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "why": "The pronoun 'she' in s2 refers to the eagle introduced in s1."
+    "why": "The text states that the Eagle seemed very sad, so a reader can name her feeling directly."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T1",
-    "prompt": "Where did the eagle sit?",
-    "answer": "high in Oak branches",
+    "skill": "characters.who-feels@T1",
+    "prompt": "How did the Eagle feel?",
+    "answer": "sad",
     "lures": [
      [
-      "on the ground",
+      "happy",
       "opposite"
      ],
      [
-      "in a nest",
+      "angry",
       "plausible"
      ],
      [
-      "in a low branch",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "The text says the eagle sat high in the branches of a great Oak."
-   },
-   {
-    "skill": "infer.feelings-from-actions@T1",
-    "prompt": "The eagle was drooping. What did that tell you about how she felt?",
-    "answer": "She felt sad",
-    "lures": [
-     [
-      "She felt happy",
-      "opposite"
-     ],
-     [
-      "She felt scared",
-      "plausible"
-     ],
-     [
-      "She felt sleepy",
+      "proud",
       "plausible"
      ]
     ],
     "evidence": [
      "s2"
     ],
-    "kind": "inferred",
-    "explain": "Drooping showed the eagle was sad."
-   },
-   {
-    "skill": "sentences.who-or-what@T1",
-    "prompt": "Who is 'she' in the story?",
-    "answer": "the eagle",
-    "lures": [
-     [
-      "the tree",
-      "word-match"
-     ],
-     [
-      "a branch",
-      "word-match"
-     ],
-     [
-      "a bird",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2"
-    ],
     "kind": "stated",
-    "explain": "The text introduces an eagle, then calls it 'she.'"
+    "explain": "Sentence 2 says the Eagle seemed very sad and drooping."
    }
   ]
  },
@@ -344,42 +512,17 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
  "review": {
-  "appropriate": false,
-  "appropriateNote": "Question 3 has two defensible answers since an eagle is a bird.",
+  "appropriate": true,
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "high in Oak branches",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "in a low branch",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "in a nest",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "on the ground",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "She felt sad",
+    "choice": "sad",
     "evidence": [
      "s2"
     ],
@@ -388,45 +531,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "She felt happy",
+      "choice": "angry",
       "obviousWithoutReading": false
      },
      {
-      "choice": "She felt scared",
+      "choice": "happy",
       "obviousWithoutReading": false
      },
      {
-      "choice": "She felt sleepy",
+      "choice": "proud",
       "obviousWithoutReading": false
      }
     ],
-    "note": ""
-   },
-   {
-    "n": 3,
-    "choice": "the eagle",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "oneAnswer": false,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "a bird",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "the tree",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "a branch",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Both 'the eagle' and 'a bird' are correct, since an eagle is a bird. Replace the 'a bird' lure."
+    "note": "Sentence 2 says the Eagle seemed very sad and drooping, so 'sad' is the only defensible answer. The question asks how a character feels, which matches the skill. Wording is simple for grades 1-2. The distractors are all plausible feelings for an eagle, so none is obviously wrong without reading the text. 'Happy' and 'proud' are contradicted by the text, and 'angry' is simply not supported."
    }
   ]
  },
@@ -434,28 +551,10 @@
  "noPassage": [
   {
    "id": "aesop-for-children-t1-025#0",
-   "choice": "high in Oak branches",
-   "confidence": 0.5,
+   "choice": "proud",
+   "confidence": 0.4,
    "model": {
     "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "aesop-for-children-t1-025#2",
-   "choice": "the eagle",
-   "confidence": 0.6,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "aesop-for-children-t1-025#1",
-   "choice": "She felt sad",
-   "confidence": 0.5,
-   "model": {
-    "model": "sonnet",
     "effort": "low"
    }
   }

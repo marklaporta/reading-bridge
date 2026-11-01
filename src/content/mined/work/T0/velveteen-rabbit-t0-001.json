@@ -1,6 +1,9 @@
 {
  "id": "velveteen-rabbit-t0-001",
  "band": "T0",
+ "force": [
+  "words.same-meaning@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +100,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text clearly states what the boy did: he sat up in bed and stretched out his hands."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What did he do?",
+      "answer": "Sat up and stretched",
+      "lures": [
+       [
+        "Lay down to sleep",
+        "opposite"
+       ],
+       [
+        "Cried for his mama",
+        "plausible"
+       ],
+       [
+        "Got out of bed",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says 'The Boy sat up in bed and stretched out his hands.'"
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Sat up and stretched",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Cried for his mama",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Got out of bed",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Lay down to sleep",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "'Got out of bed' is a plausible-sounding lure since he was in bed, but the text only says he sat up, so it's not obviously wrong without reading, though it remains incorrect."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "velveteen-rabbit-t0-001#0",
+     "choice": "Sat up and stretched",
+     "confidence": 0.4,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,29 +205,29 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "words.same-meaning@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text clearly states what the boy did: he sat up in bed and stretched out his hands."
+    "why": "The sentence uses 'stretched', a less common word, and the meaning 'reached out' is clear from the context of the Boy reaching out his hands."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What did he do?",
-    "answer": "Sat up and stretched",
+    "skill": "words.same-meaning@T0",
+    "prompt": "Which word means the same as \"stretched\" here?",
+    "answer": "reached",
     "lures": [
      [
-      "Lay down to sleep",
+      "closed",
       "opposite"
      ],
      [
-      "Cried for his mama",
+      "yawned",
       "plausible"
      ],
      [
-      "Got out of bed",
+      "pulled",
       "close"
      ]
     ],
@@ -136,7 +235,7 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says 'The Boy sat up in bed and stretched out his hands.'"
+    "explain": "The Boy stretched out his hands, which means he reached out his hands."
    }
   ]
  },
@@ -153,11 +252,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The one-sentence text is simple and suits grade 1.",
   "questions": [
    {
     "n": 1,
-    "choice": "Sat up and stretched",
+    "choice": "reached",
     "evidence": [
      "s1"
     ],
@@ -166,19 +265,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Cried for his mama",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "Got out of bed",
+      "choice": "closed",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Lay down to sleep",
-      "obviousWithoutReading": true
+      "choice": "pulled",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "yawned",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "'Got out of bed' is a plausible-sounding lure since he was in bed, but the text only says he sat up, so it's not obviously wrong without reading, though it remains incorrect."
+    "note": "\"Stretched out his hands\" means reached them out, so \"reached\" is the only synonym. \"Yawned\" fits a waking scene but doesn't mean the same as stretched. \"Closed\" and \"pulled\" are different actions. All the choices are common words a grade 1 reader knows, and the question tests meaning in context."
    }
   ]
  },
@@ -186,7 +285,7 @@
  "noPassage": [
   {
    "id": "velveteen-rabbit-t0-001#0",
-   "choice": "Sat up and stretched",
+   "choice": "pulled",
    "confidence": 0.4,
    "model": {
     "model": "haiku",

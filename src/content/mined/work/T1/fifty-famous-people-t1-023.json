@@ -1,6 +1,9 @@
 {
  "id": "fifty-famous-people-t1-023",
  "band": "T1",
+ "force": [
+  "central.retell@T1"
+ ],
  "previous": [
   {
    "writer": {
@@ -232,6 +235,237 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T1",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The text explicitly states where the men tracked the beast."
+     },
+     {
+      "skill": "characters.sequence@T1",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "Two sequential events are clearly described: gathering first (s1), then tracking (s2)."
+     },
+     {
+      "skill": "sentences.who-or-what@T1",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The pronoun 'they' in s2 refers back to the twenty men and boys introduced in s1."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T1",
+      "prompt": "Where did the men track the beast?",
+      "answer": "to a cave",
+      "lures": [
+       [
+        "up the hill",
+        "close"
+       ],
+       [
+        "into the forest",
+        "plausible"
+       ],
+       [
+        "down to water",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 says they tracked the beast 'to the mouth of a cave.'"
+     },
+     {
+      "skill": "characters.sequence@T1",
+      "prompt": "Which happened first?",
+      "answer": "The men came together.",
+      "lures": [
+       [
+        "They tracked the beast.",
+        "opposite"
+       ],
+       [
+        "They hunted the wolf.",
+        "plausible"
+       ],
+       [
+        "They climbed the hills.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says the men came together. Sentence 2 says they tracked the beast."
+     },
+     {
+      "skill": "sentences.who-or-what@T1",
+      "prompt": "Who is 'they' in sentence 2?",
+      "answer": "the twenty men and boys",
+      "lures": [
+       [
+        "the wolf they tracked",
+        "word-match"
+       ],
+       [
+        "a group of hunters",
+        "close"
+       ],
+       [
+        "the animal in the cave",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says twenty men and boys came together. 'They' in sentence 2 refers to these men and boys."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "to a cave",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "into the forest",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "down to water",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "up the hill",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'up the hill' is a plausible near-miss since text says 'far up on the hills', but 'to a cave' is the precise stated destination."
+     },
+     {
+      "n": 2,
+      "choice": "The men came together",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "They hunted the wolf",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "They climbed the hills",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "They tracked the beast",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "All lures describe events in the story, so none are obviously wrong without reading, but only one happened first."
+     },
+     {
+      "n": 3,
+      "choice": "the twenty men and boys",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "the animal in the cave",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the wolf they tracked",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "a group of hunters",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'a group of hunters' is a valid paraphrase of 'the twenty men and boys' and could be defended as equally correct, making this question not strictly one-answer."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "fifty-famous-people-t1-023#0",
+     "choice": "into the forest",
+     "confidence": 0.35,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fifty-famous-people-t1-023#1",
+     "choice": "The men came together.",
+     "confidence": 0.4,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fifty-famous-people-t1-023#2",
+     "choice": "the twenty men and boys",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -241,70 +475,31 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T1",
-    "evidence": [
-     "s2"
-    ],
-    "why": "The text explicitly states where the men tracked the beast."
-   },
-   {
-    "skill": "characters.sequence@T1",
+    "skill": "central.retell@T1",
     "evidence": [
      "s1",
      "s2"
     ],
-    "why": "Two sequential events are clearly described: gathering first (s1), then tracking (s2)."
-   },
-   {
-    "skill": "sentences.who-or-what@T1",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "why": "The pronoun 'they' in s2 refers back to the twenty men and boys introduced in s1."
+    "why": "The two sentences give a clear order of events: the men and boys start a hunt, then track the wolf to a cave."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T1",
-    "prompt": "Where did the men track the beast?",
-    "answer": "to a cave",
+    "skill": "central.retell@T1",
+    "prompt": "Which tells what happened, in order?",
+    "answer": "Men hunted a wolf to a cave.",
     "lures": [
      [
-      "up the hill",
+      "Men reached a cave, then hunted.",
       "close"
      ],
      [
-      "into the forest",
-      "plausible"
-     ],
-     [
-      "down to water",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 2 says they tracked the beast 'to the mouth of a cave.'"
-   },
-   {
-    "skill": "characters.sequence@T1",
-    "prompt": "Which happened first?",
-    "answer": "The men came together.",
-    "lures": [
-     [
-      "They tracked the beast.",
+      "A wolf hunted the men.",
       "opposite"
      ],
      [
-      "They hunted the wolf.",
-      "plausible"
-     ],
-     [
-      "They climbed the hills.",
-      "plausible"
+      "They climbed high on the hills.",
+      "too-narrow"
      ]
     ],
     "evidence": [
@@ -312,32 +507,7 @@
      "s2"
     ],
     "kind": "stated",
-    "explain": "Sentence 1 says the men came together. Sentence 2 says they tracked the beast."
-   },
-   {
-    "skill": "sentences.who-or-what@T1",
-    "prompt": "Who is 'they' in sentence 2?",
-    "answer": "the twenty men and boys",
-    "lures": [
-     [
-      "the wolf they tracked",
-      "word-match"
-     ],
-     [
-      "a group of hunters",
-      "close"
-     ],
-     [
-      "the animal in the cave",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 1 says twenty men and boys came together. 'They' in sentence 2 refers to these men and boys."
+    "explain": "Sentence 1 says the hunt began, and sentence 2 says the men tracked the wolf to a cave."
    }
   ]
  },
@@ -358,79 +528,29 @@
   "questions": [
    {
     "n": 1,
-    "choice": "to a cave",
-    "evidence": [
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "into the forest",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "down to water",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "up the hill",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "'up the hill' is a plausible near-miss since text says 'far up on the hills', but 'to a cave' is the precise stated destination."
-   },
-   {
-    "n": 2,
-    "choice": "The men came together",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "They hunted the wolf",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "They climbed the hills",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "They tracked the beast",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "All lures describe events in the story, so none are obviously wrong without reading, but only one happened first."
-   },
-   {
-    "n": 3,
-    "choice": "the twenty men and boys",
+    "choice": "Men hunted a wolf to a cave.",
     "evidence": [
      "s1",
      "s2"
     ],
-    "oneAnswer": false,
+    "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "the animal in the cave",
+      "choice": "Men reached a cave, then hunted.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "the wolf they tracked",
+      "choice": "They climbed high on the hills.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "a group of hunters",
+      "choice": "A wolf hunted the men.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "'a group of hunters' is a valid paraphrase of 'the twenty men and boys' and could be defended as equally correct, making this question not strictly one-answer."
+    "note": "The correct choice matches the order: the men came together to hunt a wolf (s1), then tracked it to a cave (s2). 'Men reached a cave, then hunted' reverses the order. 'They climbed high on the hills' is only a partial detail and does not tell the sequence; the text says the cave was far up on the hills, but not that they climbed. 'A wolf hunted the men' reverses roles. The stem 'Which tells what happened, in order?' is slightly vague, and the correct choice does not explicitly show sequence words, but it is the only defensible retell. Lures are plausible to someone who has not read the text, so none are obviously wrong."
    }
   ]
  },
@@ -438,26 +558,8 @@
  "noPassage": [
   {
    "id": "fifty-famous-people-t1-023#0",
-   "choice": "into the forest",
-   "confidence": 0.35,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "fifty-famous-people-t1-023#1",
-   "choice": "The men came together.",
+   "choice": "Men hunted a wolf to a cave.",
    "confidence": 0.4,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "fifty-famous-people-t1-023#2",
-   "choice": "the twenty men and boys",
-   "confidence": 0.6,
    "model": {
     "model": "haiku",
     "effort": "low"

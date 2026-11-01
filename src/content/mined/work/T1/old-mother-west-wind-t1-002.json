@@ -1,6 +1,9 @@
 {
  "id": "old-mother-west-wind-t1-002",
  "band": "T1",
+ "force": [
+  "words.non-literal@T1"
+ ],
  "previous": [
   {
    "writer": {
@@ -227,6 +230,234 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T1",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The passage clearly states what Johnny Chuck did first."
+     },
+     {
+      "skill": "characters.sequence@T1",
+      "evidence": [
+       "s1",
+       "s2",
+       "s3"
+      ],
+      "why": "The passage shows events in order: opening eyes, then sitting and rubbing, then not remembering."
+     },
+     {
+      "skill": "sentences.who-or-what@T1",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence 2 uses pronouns like 'them' that readers need to identify."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T1",
+      "prompt": "What did Johnny Chuck do first?",
+      "answer": "He opened his eyes.",
+      "lures": [
+       [
+        "He sat up.",
+        "word-match"
+       ],
+       [
+        "He couldn't remember.",
+        "word-match"
+       ],
+       [
+        "He left his home.",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says Johnny opened his eyes first."
+     },
+     {
+      "skill": "characters.sequence@T1",
+      "prompt": "What did Johnny do next?",
+      "answer": "He sat up and rubbed his eyes.",
+      "lures": [
+       [
+        "He couldn't remember where he was.",
+        "word-match"
+       ],
+       [
+        "He went out to play.",
+        "plausible"
+       ],
+       [
+        "He fell back to sleep.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 tells what Johnny did right after opening his eyes."
+     },
+     {
+      "skill": "sentences.who-or-what@T1",
+      "prompt": "What does 'them' mean in sentence 2?",
+      "answer": "His eyes",
+      "lures": [
+       [
+        "His hands",
+        "close"
+       ],
+       [
+        "His feet",
+        "close"
+       ],
+       [
+        "His ears",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 says Johnny 'rubbed them' right after he opened his eyes."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He opened his eyes.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He couldn't remember.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He left his home.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "He sat up.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "He sat up and rubbed his eyes.",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He went out to play.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "He fell back to sleep.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "He couldn't remember where he was.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 3,
+      "choice": "His eyes",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "His ears",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "His feet",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "His hands",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "old-mother-west-wind-t1-002#0",
+     "choice": "He opened his eyes.",
+     "confidence": 0.5,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "old-mother-west-wind-t1-002#1",
+     "choice": "He sat up and rubbed his eyes.",
+     "confidence": 0.55,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "old-mother-west-wind-t1-002#2",
+     "choice": "His eyes",
+     "confidence": 0.2,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -234,226 +465,15 @@
    "ok": true,
    "issues": []
   },
-  "skills": [
-   {
-    "skill": "details.find-stated@T1",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The passage clearly states what Johnny Chuck did first."
-   },
-   {
-    "skill": "characters.sequence@T1",
-    "evidence": [
-     "s1",
-     "s2",
-     "s3"
-    ],
-    "why": "The passage shows events in order: opening eyes, then sitting and rubbing, then not remembering."
-   },
-   {
-    "skill": "sentences.who-or-what@T1",
-    "evidence": [
-     "s2"
-    ],
-    "why": "Sentence 2 uses pronouns like 'them' that readers need to identify."
-   }
-  ],
-  "questions": [
-   {
-    "skill": "details.find-stated@T1",
-    "prompt": "What did Johnny Chuck do first?",
-    "answer": "He opened his eyes.",
-    "lures": [
-     [
-      "He sat up.",
-      "word-match"
-     ],
-     [
-      "He couldn't remember.",
-      "word-match"
-     ],
-     [
-      "He left his home.",
-      "not-in-text"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 1 says Johnny opened his eyes first."
-   },
-   {
-    "skill": "characters.sequence@T1",
-    "prompt": "What did Johnny do next?",
-    "answer": "He sat up and rubbed his eyes.",
-    "lures": [
-     [
-      "He couldn't remember where he was.",
-      "word-match"
-     ],
-     [
-      "He went out to play.",
-      "plausible"
-     ],
-     [
-      "He fell back to sleep.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 2 tells what Johnny did right after opening his eyes."
-   },
-   {
-    "skill": "sentences.who-or-what@T1",
-    "prompt": "What does 'them' mean in sentence 2?",
-    "answer": "His eyes",
-    "lures": [
-     [
-      "His hands",
-      "close"
-     ],
-     [
-      "His feet",
-      "close"
-     ],
-     [
-      "His ears",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 2 says Johnny 'rubbed them' right after he opened his eyes."
-   }
-  ]
+  "skills": [],
+  "questions": []
  },
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "haiku",
    "effort": "low"
-  },
-  "reviewer": {
-   "model": "sonnet",
-   "effort": "low"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
-   {
-    "n": 1,
-    "choice": "He opened his eyes.",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He couldn't remember.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He left his home.",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "He sat up.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "He sat up and rubbed his eyes.",
-    "evidence": [
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He went out to play.",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "He fell back to sleep.",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "He couldn't remember where he was.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 3,
-    "choice": "His eyes",
-    "evidence": [
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "His ears",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "His feet",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "His hands",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": ""
-   }
-  ]
- },
- "done": true,
- "noPassage": [
-  {
-   "id": "old-mother-west-wind-t1-002#0",
-   "choice": "He opened his eyes.",
-   "confidence": 0.5,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "old-mother-west-wind-t1-002#1",
-   "choice": "He sat up and rubbed his eyes.",
-   "confidence": 0.55,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "old-mother-west-wind-t1-002#2",
-   "choice": "His eyes",
-   "confidence": 0.2,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  }
- ]
+ "done": true
 }

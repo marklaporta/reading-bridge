@@ -1,6 +1,9 @@
 {
  "id": "fifty-famous-people-t3-018",
  "band": "T3",
+ "force": [
+  "infer.predict@T3"
+ ],
  "previous": [
   {
    "writer": {
@@ -244,6 +247,247 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "characters.traits-motives@T3",
+      "evidence": [
+       "s7",
+       "s13"
+      ],
+      "why": "Robinson Crusoe explicitly states multiple times that he wants to be a sailor and see the world, showing his strong desire and determination."
+     },
+     {
+      "skill": "characters.sequence-cause@T3",
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "why": "The sailors tell Robinson Crusoe about strange lands and wonderful things they have seen, which directly causes him to become delighted and want to be a sailor."
+     },
+     {
+      "skill": "details.key-details@T3",
+      "evidence": [
+       "s14",
+       "s15",
+       "s16"
+      ],
+      "why": "Robinson's mother clearly states specific details about a sailor's life, including that it is hard and involves great storms and wrecked ships."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.traits-motives@T3",
+      "prompt": "What does Robinson Crusoe want to do?",
+      "answer": "Be a sailor and see the world",
+      "lures": [
+       [
+        "Learn a trade like his father wishes",
+        "reported"
+       ],
+       [
+        "Watch ships sail past the river",
+        "too-narrow"
+       ],
+       [
+        "Hear about strange lands over the sea",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s7",
+       "s13"
+      ],
+      "kind": "stated",
+      "explain": "He tells his mother and father directly that he wants to be a sailor."
+     },
+     {
+      "skill": "characters.sequence-cause@T3",
+      "prompt": "Why does Robinson Crusoe want to be a sailor?",
+      "answer": "The sailors told him about strange lands",
+      "lures": [
+       [
+        "His father asked him to learn a trade",
+        "other-character"
+       ],
+       [
+        "He watched ships sail past every day",
+        "word-match"
+       ],
+       [
+        "He found the sea very beautiful",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "kind": "stated",
+      "explain": "The sailors' stories about wonderful things they saw cause him to want to become a sailor."
+     },
+     {
+      "skill": "details.key-details@T3",
+      "prompt": "What does Robinson's mother say about a sailor's life?",
+      "answer": "It is hard, with great storms and wrecked ships",
+      "lures": [
+       [
+        "Sailors visit strange lands far over the sea",
+        "word-match"
+       ],
+       [
+        "It is wonderful to sail the wide blue sea",
+        "reported"
+       ],
+       [
+        "It brings great excitement and wonderful adventure",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s14",
+       "s15",
+       "s16"
+      ],
+      "kind": "stated",
+      "explain": "In the text, Robinson's mother warns him about the dangers of sailing."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Be a sailor and see the world",
+      "evidence": [
+       "s7",
+       "s13"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Learn a trade like his father wishes",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Watch ships sail past the river",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Hear about strange lands over the sea",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Clear match to s7/s13."
+     },
+     {
+      "n": 2,
+      "choice": "The sailors told him about strange lands",
+      "evidence": [
+       "s3",
+       "s4",
+       "s5",
+       "s6",
+       "s7"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "His father asked him to learn a trade",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "He found the sea very beautiful",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He watched ships sail past every day",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Watching ships (s1-s2) and sailors' tales (s4-s6) are both presented as contributing causes before his wish; a child could reasonably pick either, so the question doesn't have a single uniquely defensible answer."
+     },
+     {
+      "n": 3,
+      "choice": "It is hard, with great storms and wrecked ships",
+      "evidence": [
+       "s14",
+       "s15",
+       "s16"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It brings great excitement and wonderful adventure",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Sailors visit strange lands far over the sea",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It is wonderful to sail the wide blue sea",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Directly matches mother's quoted words."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "fifty-famous-people-t3-018#0",
+     "choice": "Be a sailor and see the world",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fifty-famous-people-t3-018#1",
+     "choice": "The sailors told him about strange lands",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fifty-famous-people-t3-018#2",
+     "choice": "It is hard, with great storms and wrecked ships",
+     "confidence": 0.8,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -253,107 +497,41 @@
   },
   "skills": [
    {
-    "skill": "characters.traits-motives@T3",
+    "skill": "infer.predict@T3",
     "evidence": [
-     "s7",
-     "s13"
+     "s13",
+     "s17",
+     "s18"
     ],
-    "why": "Robinson Crusoe explicitly states multiple times that he wants to be a sailor and see the world, showing his strong desire and determination."
-   },
-   {
-    "skill": "characters.sequence-cause@T3",
-    "evidence": [
-     "s4",
-     "s5"
-    ],
-    "why": "The sailors tell Robinson Crusoe about strange lands and wonderful things they have seen, which directly causes him to become delighted and want to be a sailor."
-   },
-   {
-    "skill": "details.key-details@T3",
-    "evidence": [
-     "s14",
-     "s15",
-     "s16"
-    ],
-    "why": "Robinson's mother clearly states specific details about a sailor's life, including that it is hard and involves great storms and wrecked ships."
+    "why": "Robinson says he will be a sailor and nothing else, even after his mother warns about storms and drowning, so the text points to him going to sea."
    }
   ],
   "questions": [
    {
-    "skill": "characters.traits-motives@T3",
-    "prompt": "What does Robinson Crusoe want to do?",
-    "answer": "Be a sailor and see the world",
+    "skill": "infer.predict@T3",
+    "prompt": "What will Robinson most likely do next?",
+    "answer": "He will go to sea and try to become a sailor.",
     "lures": [
      [
-      "Learn a trade like his father wishes",
-      "reported"
-     ],
-     [
-      "Watch ships sail past the river",
-      "too-narrow"
-     ],
-     [
-      "Hear about strange lands over the sea",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s7",
-     "s13"
-    ],
-    "kind": "stated",
-    "explain": "He tells his mother and father directly that he wants to be a sailor."
-   },
-   {
-    "skill": "characters.sequence-cause@T3",
-    "prompt": "Why does Robinson Crusoe want to be a sailor?",
-    "answer": "The sailors told him about strange lands",
-    "lures": [
-     [
-      "His father asked him to learn a trade",
-      "other-character"
-     ],
-     [
-      "He watched ships sail past every day",
-      "word-match"
-     ],
-     [
-      "He found the sea very beautiful",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s4",
-     "s5"
-    ],
-    "kind": "stated",
-    "explain": "The sailors' stories about wonderful things they saw cause him to want to become a sailor."
-   },
-   {
-    "skill": "details.key-details@T3",
-    "prompt": "What does Robinson's mother say about a sailor's life?",
-    "answer": "It is hard, with great storms and wrecked ships",
-    "lures": [
-     [
-      "Sailors visit strange lands far over the sea",
-      "word-match"
-     ],
-     [
-      "It is wonderful to sail the wide blue sea",
-      "reported"
-     ],
-     [
-      "It brings great excitement and wonderful adventure",
+      "He will stay home and learn his father's trade.",
       "opposite"
+     ],
+     [
+      "He will write a book about the river and its ships.",
+      "plausible"
+     ],
+     [
+      "His mother will sail away to see the world.",
+      "other-character"
      ]
     ],
     "evidence": [
-     "s14",
-     "s15",
-     "s16"
+     "s13",
+     "s17",
+     "s18"
     ],
-    "kind": "stated",
-    "explain": "In the text, Robinson's mother warns him about the dangers of sailing."
+    "kind": "inferred",
+    "explain": "He says he is not afraid and will be a sailor and nothing else, even after his mother's warning."
    }
   ]
  },
@@ -364,7 +542,7 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "sonnet",
+   "model": "opus",
    "effort": "low"
   }
  },
@@ -374,85 +552,30 @@
   "questions": [
    {
     "n": 1,
-    "choice": "Be a sailor and see the world",
+    "choice": "He will go to sea and try to become a sailor.",
     "evidence": [
-     "s7",
-     "s13"
+     "s13",
+     "s17",
+     "s18"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Learn a trade like his father wishes",
+      "choice": "He will stay home and learn his father's trade.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Watch ships sail past the river",
+      "choice": "He will write a book about the river and its ships.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Hear about strange lands over the sea",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Clear match to s7/s13."
-   },
-   {
-    "n": 2,
-    "choice": "The sailors told him about strange lands",
-    "evidence": [
-     "s3",
-     "s4",
-     "s5",
-     "s6",
-     "s7"
-    ],
-    "oneAnswer": false,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "His father asked him to learn a trade",
+      "choice": "His mother will sail away to see the world.",
       "obviousWithoutReading": true
-     },
-     {
-      "choice": "He found the sea very beautiful",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He watched ships sail past every day",
-      "obviousWithoutReading": false
      }
     ],
-    "note": "Watching ships (s1-s2) and sailors' tales (s4-s6) are both presented as contributing causes before his wish; a child could reasonably pick either, so the question doesn't have a single uniquely defensible answer."
-   },
-   {
-    "n": 3,
-    "choice": "It is hard, with great storms and wrecked ships",
-    "evidence": [
-     "s14",
-     "s15",
-     "s16"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "It brings great excitement and wonderful adventure",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Sailors visit strange lands far over the sea",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "It is wonderful to sail the wide blue sea",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Directly matches mother's quoted words."
+    "note": "Robinson firmly rejects his father's trade and says he will be 'a sailor and nothing else' (s13, s18), and he is not afraid of the dangers (s17). The 'stay home' lure is a good one because the father's wish (s12) makes it tempting. The 'mother will sail away' lure is about a different person even though the question asks what Robinson will do, and it also contradicts her warning (s14-s16). A test-taker can rule it out from the question wording alone, so consider replacing it with a Robinson-centered distractor, such as 'He will be too afraid of storms to go to sea.'"
    }
   ]
  },
@@ -460,41 +583,12 @@
  "noPassage": [
   {
    "id": "fifty-famous-people-t3-018#0",
-   "choice": "Be a sailor and see the world",
-   "confidence": 0.9,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "fifty-famous-people-t3-018#1",
-   "choice": "The sailors told him about strange lands",
-   "confidence": 0.6,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "fifty-famous-people-t3-018#2",
-   "choice": "It is hard, with great storms and wrecked ships",
+   "choice": "He will go to sea and try to become a sailor.",
    "confidence": 0.8,
    "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    }
   }
- ],
- "retag": {
-  "1": {
-   "from": "characters.sequence-cause@T3",
-   "target": "characters.sequence-cause@T3",
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  }
- }
+ ]
 }

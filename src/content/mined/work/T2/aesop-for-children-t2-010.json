@@ -1,6 +1,9 @@
 {
  "id": "aesop-for-children-t2-010",
  "band": "T2",
+ "force": [
+  "structure.story-parts@T2"
+ ],
  "previous": [
   {
    "writer": {
@@ -231,6 +234,236 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T2",
+      "evidence": [
+       "s7"
+      ],
+      "why": "The text directly states what the travelers found on the beach in sentence 7."
+     },
+     {
+      "skill": "characters.sequence-cause@T2",
+      "evidence": [
+       "s6",
+       "s7"
+      ],
+      "why": "Sentence 6 shows what the travelers thought they found, and sentence 7 shows they rushed to the beach because of this belief."
+     },
+     {
+      "skill": "infer.feelings-from-actions@T2",
+      "evidence": [
+       "s7"
+      ],
+      "why": "The word 'rushed' shows a feeling without stating the word 'excited' or any emotion directly."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T2",
+      "prompt": "What did the travelers find on the beach?",
+      "answer": "A water-soaked log",
+      "lures": [
+       [
+        "A chest of gold",
+        "reported"
+       ],
+       [
+        "A fisherman's skiff",
+        "word-match"
+       ],
+       [
+        "A treasure ship",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s7"
+      ],
+      "kind": "stated",
+      "explain": "The text says they found 'nothing but a water-soaked log.'"
+     },
+     {
+      "skill": "characters.sequence-cause@T2",
+      "prompt": "Why did the travelers rush to the beach?",
+      "answer": "They thought they found a chest of gold",
+      "lures": [
+       [
+        "They wanted to collect fish",
+        "plausible"
+       ],
+       [
+        "They saw a log in the water",
+        "close"
+       ],
+       [
+        "A fisherman told them to go",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s6",
+       "s7"
+      ],
+      "kind": "stated",
+      "explain": "The travelers said they found gold, then both rushed to the beach."
+     },
+     {
+      "skill": "infer.feelings-from-actions@T2",
+      "prompt": "How did the travelers feel when they rushed to the beach?",
+      "answer": "Excited",
+      "lures": [
+       [
+        "Curious",
+        "close"
+       ],
+       [
+        "Worried",
+        "plausible"
+       ],
+       [
+        "Sad",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s7"
+      ],
+      "kind": "inferred",
+      "explain": "They rushed toward the beach, which shows excitement, though the word is not stated."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "A water-soaked log",
+      "evidence": [
+       "s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A treasure ship",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A chest of gold",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A fisherman's skiff",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Clearly stated in s7."
+     },
+     {
+      "n": 2,
+      "choice": "They thought they found a chest of gold",
+      "evidence": [
+       "s6",
+       "s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "They wanted to collect fish",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "They saw a log in the water",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A fisherman told them to go",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "They cried 'chest of gold' then rushed."
+     },
+     {
+      "n": 3,
+      "choice": "Excited",
+      "evidence": [
+       "s6",
+       "s7"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Sad",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Worried",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Curious",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Both 'Excited' and 'Curious' are defensible from crying out and rushing to the beach; question lacks a single clear answer."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t2-010#0",
+     "choice": "A water-soaked log",
+     "confidence": 0.25,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "aesop-for-children-t2-010#1",
+     "choice": "They thought they found a chest of gold",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "aesop-for-children-t2-010#2",
+     "choice": "Excited",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -240,32 +473,18 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T2",
-    "evidence": [
-     "s7"
-    ],
-    "why": "The text directly states what the travelers found on the beach in sentence 7."
-   },
-   {
-    "skill": "characters.sequence-cause@T2",
+    "skill": "structure.story-parts@T2",
     "evidence": [
      "s6",
      "s7"
     ],
-    "why": "Sentence 6 shows what the travelers thought they found, and sentence 7 shows they rushed to the beach because of this belief."
-   },
-   {
-    "skill": "infer.feelings-from-actions@T2",
-    "evidence": [
-     "s7"
-    ],
-    "why": "The word 'rushed' shows a feeling without stating the word 'excited' or any emotion directly."
+    "why": "The travelers think the object is a chest of gold, but the story's ending shows they find only a water-soaked log on the beach."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T2",
-    "prompt": "What did the travelers find on the beach?",
+    "skill": "structure.story-parts@T2",
+    "prompt": "What did the travelers find when they rushed to the beach?",
     "answer": "A water-soaked log",
     "lures": [
      [
@@ -277,64 +496,15 @@
       "word-match"
      ],
      [
-      "A treasure ship",
-      "word-match"
+      "Some savoury fish",
+      "other-character"
      ]
     ],
     "evidence": [
      "s7"
     ],
     "kind": "stated",
-    "explain": "The text says they found 'nothing but a water-soaked log.'"
-   },
-   {
-    "skill": "characters.sequence-cause@T2",
-    "prompt": "Why did the travelers rush to the beach?",
-    "answer": "They thought they found a chest of gold",
-    "lures": [
-     [
-      "They wanted to collect fish",
-      "plausible"
-     ],
-     [
-      "They saw a log in the water",
-      "close"
-     ],
-     [
-      "A fisherman told them to go",
-      "not-in-text"
-     ]
-    ],
-    "evidence": [
-     "s6",
-     "s7"
-    ],
-    "kind": "stated",
-    "explain": "The travelers said they found gold, then both rushed to the beach."
-   },
-   {
-    "skill": "infer.feelings-from-actions@T2",
-    "prompt": "How did the travelers feel when they rushed to the beach?",
-    "answer": "Excited",
-    "lures": [
-     [
-      "Curious",
-      "close"
-     ],
-     [
-      "Worried",
-      "plausible"
-     ],
-     [
-      "Sad",
-      "opposite"
-     ]
-    ],
-    "evidence": [
-     "s7"
-    ],
-    "kind": "inferred",
-    "explain": "They rushed toward the beach, which shows excitement, though the word is not stated."
+    "explain": "The travelers rushed to the beach but found nothing but a water-soaked log (s7)."
    }
   ]
  },
@@ -361,10 +531,10 @@
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "A treasure ship",
+      "choice": "Some savoury fish",
       "obviousWithoutReading": false
      },
      {
@@ -376,59 +546,7 @@
       "obviousWithoutReading": false
      }
     ],
-    "note": "Clearly stated in s7."
-   },
-   {
-    "n": 2,
-    "choice": "They thought they found a chest of gold",
-    "evidence": [
-     "s6",
-     "s7"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "They wanted to collect fish",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "They saw a log in the water",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "A fisherman told them to go",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": "They cried 'chest of gold' then rushed."
-   },
-   {
-    "n": 3,
-    "choice": "Excited",
-    "evidence": [
-     "s6",
-     "s7"
-    ],
-    "oneAnswer": false,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Sad",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Worried",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Curious",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Both 'Excited' and 'Curious' are defensible from crying out and rushing to the beach; question lacks a single clear answer."
+    "note": "Only 'A water-soaked log' is supported: s7 says they 'found nothing but a water-soaked log.' The other three choices are things the travelers guessed earlier (s3, s6), so they are good text-based lures. The question asks for one stated detail, so it tests literal recall more than story structure. To test structure, ask how the story ends or how the ending differs from what the travelers expected. 'Savoury' and 'skiff' may be unfamiliar at grade 2, but they appear only in lures and won't block the correct answer."
    }
   ]
  },
@@ -437,40 +555,11 @@
   {
    "id": "aesop-for-children-t2-010#0",
    "choice": "A water-soaked log",
-   "confidence": 0.25,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "aesop-for-children-t2-010#1",
-   "choice": "They thought they found a chest of gold",
-   "confidence": 0.3,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "aesop-for-children-t2-010#2",
-   "choice": "Excited",
-   "confidence": 0.4,
+   "confidence": 0.6,
    "model": {
     "model": "sonnet",
     "effort": "low"
    }
   }
- ],
- "retag": {
-  "1": {
-   "from": "characters.sequence-cause@T2",
-   "target": "characters.sequence-cause@T2",
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  }
- }
+ ]
 }

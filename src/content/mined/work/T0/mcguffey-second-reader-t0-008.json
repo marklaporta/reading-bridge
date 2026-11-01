@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-second-reader-t0-008",
  "band": "T0",
+ "force": [
+  "words.same-meaning@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -162,6 +165,167 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states what object is on the stool."
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The word 'fine' appears in the passage and students can learn what it means."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What is on the stool?",
+      "answer": "A basket",
+      "lures": [
+       [
+        "Some apples",
+        "word-match"
+       ],
+       [
+        "Some books",
+        "plausible"
+       ],
+       [
+        "A table",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says a basket is on the stool."
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "What does 'fine' mean?",
+      "answer": "Good",
+      "lures": [
+       [
+        "Thin",
+        "close"
+       ],
+       [
+        "Soft",
+        "plausible"
+       ],
+       [
+        "Small",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says fine apples, which means good apples."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "A basket",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A table",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Some apples",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Some books",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "'Some apples' is a weak lure since apples are in the basket on the stool, but 'basket' is the most direct and specific answer to 'what is on the stool.'"
+     },
+     {
+      "n": 2,
+      "choice": "Good",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Soft",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Thin",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Small",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "All lures are plausible alternate meanings of 'fine' in other contexts, not obviously wrong without reading, but only 'Good' fits 'fine apples' meaning good quality."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-second-reader-t0-008#0",
+     "choice": "Some apples",
+     "confidence": 0.25,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "mcguffey-second-reader-t0-008#1",
+     "choice": "Good",
+     "confidence": 0.8,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -171,60 +335,29 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The text directly states what object is on the stool."
-   },
-   {
     "skill": "words.same-meaning@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The word 'fine' appears in the passage and students can learn what it means."
+    "why": "The text uses the less common word \"fine\" to mean high quality, and a reader can match it to a simple word meaning good."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What is on the stool?",
-    "answer": "A basket",
-    "lures": [
-     [
-      "Some apples",
-      "word-match"
-     ],
-     [
-      "Some books",
-      "plausible"
-     ],
-     [
-      "A table",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "The text says a basket is on the stool."
-   },
-   {
     "skill": "words.same-meaning@T0",
-    "prompt": "What does 'fine' mean?",
-    "answer": "Good",
+    "prompt": "In this sentence, which word means the same as \"fine\"?",
+    "answer": "good",
     "lures": [
      [
-      "Thin",
+      "bad",
+      "opposite"
+     ],
+     [
+      "thin",
       "close"
      ],
      [
-      "Soft",
-      "plausible"
-     ],
-     [
-      "Small",
+      "small",
       "plausible"
      ]
     ],
@@ -232,7 +365,7 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says fine apples, which means good apples."
+    "explain": "The sentence says \"a basket of fine apples,\" and here \"fine\" means very good."
    }
   ]
  },
@@ -249,11 +382,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Single short sentence; simple vocabulary suited to grade 1. Synonym question is a fair check of word meaning.",
   "questions": [
    {
     "n": 1,
-    "choice": "A basket",
+    "choice": "good",
     "evidence": [
      "s1"
     ],
@@ -262,44 +395,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "A table",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "Some apples",
+      "choice": "bad",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Some books",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": "'Some apples' is a weak lure since apples are in the basket on the stool, but 'basket' is the most direct and specific answer to 'what is on the stool.'"
-   },
-   {
-    "n": 2,
-    "choice": "Good",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Soft",
+      "choice": "thin",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Thin",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Small",
+      "choice": "small",
       "obviousWithoutReading": false
      }
     ],
-    "note": "All lures are plausible alternate meanings of 'fine' in other contexts, not obviously wrong without reading, but only 'Good' fits 'fine apples' meaning good quality."
+    "note": "Fine apples means good apples; bad is the opposite, and thin and small do not fit the meaning. Only one choice is defensible. Note that 'fine' can also mean thin (as in fine thread), but applied to apples in this context, 'good' is the clear answer. Lures are plausible distractors rather than absurd ones."
    }
   ]
  },
@@ -307,16 +415,7 @@
  "noPassage": [
   {
    "id": "mcguffey-second-reader-t0-008#0",
-   "choice": "Some apples",
-   "confidence": 0.25,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "mcguffey-second-reader-t0-008#1",
-   "choice": "Good",
+   "choice": "good",
    "confidence": 0.8,
    "model": {
     "model": "haiku",

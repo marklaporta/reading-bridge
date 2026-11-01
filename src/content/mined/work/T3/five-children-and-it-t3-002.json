@@ -1,6 +1,11 @@
 {
  "id": "five-children-and-it-t3-002",
  "band": "T3",
+ "force": [
+  "words.context-clues@T3",
+  "infer.predict@T3",
+  "sentences.who-or-what@T3"
+ ],
  "previous": [
   {
    "writer": {
@@ -238,6 +243,246 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T3",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The passage directly states what the children saw: the flash of light when the door opened and the Vicar's dark form on the doorstep."
+     },
+     {
+      "skill": "characters.sequence-cause@T3",
+      "evidence": [
+       "s6",
+       "s7",
+       "s12"
+      ],
+      "why": "The passage shows clear cause-and-effect: the children yelled (s6), which scared the Vicar and his wife (s7), which caused the wife to believe there was a lunatic and send Andrew (s12)."
+     },
+     {
+      "skill": "infer.figure-out@T3",
+      "evidence": [
+       "s3",
+       "s4",
+       "s5",
+       "s6",
+       "s7"
+      ],
+      "why": "The passage does not state why the children yelled, but readers can infer from context: the Vicar 'fancied' hearing something (s3), the children's sarcastic comment (s4), and their coordinated yelling (s5-6) that scares him (s7) that they intended to trick him."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T3",
+      "prompt": "What did the children see when the Vicar opened his front door?",
+      "answer": "His dark form on the doorstep",
+      "lures": [
+       [
+        "A bright flash of light",
+        "word-match"
+       ],
+       [
+        "His wife screaming in fear",
+        "not-in-text"
+       ],
+       [
+        "Someone running from the church",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "The text directly says the children 'had seen his dark form on the doorstep' (s2)."
+     },
+     {
+      "skill": "characters.sequence-cause@T3",
+      "prompt": "Why did the Vicar's wife send Andrew to the church?",
+      "answer": "She thought there was a dangerous lunatic inside",
+      "lures": [
+       [
+        "The Vicar begged her to get help",
+        "plausible"
+       ],
+       [
+        "She heard yelling from inside the building",
+        "close"
+       ],
+       [
+        "A mysterious figure ran past the window",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s12"
+      ],
+      "kind": "stated",
+      "explain": "The wife tells Andrew to go because 'There's a dangerous lunatic in the church' (s12), showing her reason for sending him."
+     },
+     {
+      "skill": "infer.figure-out@T3",
+      "prompt": "Why do you think the children yelled at the Vicar's house?",
+      "answer": "To trick and scare the Vicar",
+      "lures": [
+       [
+        "To warn the Vicar of real danger",
+        "plausible"
+       ],
+       [
+        "The Vicar told them to yell",
+        "not-in-text"
+       ],
+       [
+        "To get help from the maid inside",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s4",
+       "s5",
+       "s6",
+       "s7"
+      ],
+      "kind": "inferred",
+      "explain": "The text doesn't state why they yelled, but we figure it out: the Vicar 'fancied' he heard something, they yell together, and it scares him (s7)."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "A bright flash of light",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Someone running from the church",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "His wife screaming in fear",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "His dark form on the doorstep",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Both 'A bright flash of light' (s1) and 'His dark form on the doorstep' (s2) are things the children saw, so two choices are defensible."
+     },
+     {
+      "n": 2,
+      "choice": "She thought there was a dangerous lunatic inside",
+      "evidence": [
+       "s12"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "She heard yelling from inside the building",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The Vicar begged her to get help",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A mysterious figure ran past the window",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s7 shows she heard the yell, so 'She heard yelling from inside the building' is also defensible alongside the lunatic answer."
+     },
+     {
+      "n": 3,
+      "choice": "To trick and scare the Vicar",
+      "evidence": [
+       "s3",
+       "s4",
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The Vicar told them to yell",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "To get help from the maid inside",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "To warn the Vicar of real danger",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "five-children-and-it-t3-002#0",
+     "choice": "His dark form on the doorstep",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "five-children-and-it-t3-002#1",
+     "choice": "She thought there was a dangerous lunatic inside",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "five-children-and-it-t3-002#2",
+     "choice": "To trick and scare the Vicar",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -247,111 +492,101 @@
   },
   "skills": [
    {
-    "skill": "details.key-details@T3",
+    "skill": "words.context-clues@T3",
     "evidence": [
-     "s1",
      "s2"
     ],
-    "why": "The passage directly states what the children saw: the flash of light when the door opened and the Vicar's dark form on the doorstep."
+    "why": "The word 'paused' is explained by 'for breath' in the same sentence."
    },
    {
-    "skill": "characters.sequence-cause@T3",
+    "skill": "sentences.who-or-what@T3",
     "evidence": [
-     "s6",
-     "s7",
+     "s11",
      "s12"
     ],
-    "why": "The passage shows clear cause-and-effect: the children yelled (s6), which scared the Vicar and his wife (s7), which caused the wife to believe there was a lunatic and send Andrew (s12)."
+    "why": "The pronoun 'he' in s12 refers to Andrew, who was named in s11."
    },
    {
-    "skill": "infer.figure-out@T3",
+    "skill": "infer.predict@T3",
     "evidence": [
-     "s3",
-     "s4",
-     "s5",
-     "s6",
-     "s7"
+     "s14"
     ],
-    "why": "The passage does not state why the children yelled, but readers can infer from context: the Vicar 'fancied' hearing something (s3), the children's sarcastic comment (s4), and their coordinated yelling (s5-6) that scares him (s7) that they intended to trick him."
+    "why": "Jessie tells Andrew to go to the church and catch the screamer, so he will most likely go there."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T3",
-    "prompt": "What did the children see when the Vicar opened his front door?",
-    "answer": "His dark form on the doorstep",
+    "skill": "words.context-clues@T3",
+    "prompt": "The children 'paused for breath.' What does paused mean?",
+    "answer": "Stopped for a short time",
     "lures": [
      [
-      "A bright flash of light",
-      "word-match"
+      "Kept going without stopping",
+      "opposite"
      ],
      [
-      "His wife screaming in fear",
-      "not-in-text"
+      "Shouted to the Vicar loudly",
+      "plausible"
      ],
      [
-      "Someone running from the church",
+      "Hid in the dark churchyard",
       "plausible"
      ]
     ],
     "evidence": [
-     "s1",
      "s2"
     ],
-    "kind": "stated",
-    "explain": "The text directly says the children 'had seen his dark form on the doorstep' (s2)."
+    "kind": "inferred",
+    "explain": "The children needed to catch their breath, so they stopped for a moment."
    },
    {
-    "skill": "characters.sequence-cause@T3",
-    "prompt": "Why did the Vicar's wife send Andrew to the church?",
-    "answer": "She thought there was a dangerous lunatic inside",
+    "skill": "sentences.who-or-what@T3",
+    "prompt": "In \"he must go immediately and catch it,\" who is \"he\"?",
+    "answer": "Andrew",
     "lures": [
      [
-      "The Vicar begged her to get help",
-      "plausible"
+      "The Vicar",
+      "other-character"
      ],
      [
-      "She heard yelling from inside the building",
-      "close"
+      "Jessie",
+      "other-character"
      ],
      [
-      "A mysterious figure ran past the window",
-      "plausible"
+      "The lunatic",
+      "other-character"
      ]
     ],
     "evidence": [
+     "s11",
      "s12"
     ],
-    "kind": "stated",
-    "explain": "The wife tells Andrew to go because 'There's a dangerous lunatic in the church' (s12), showing her reason for sending him."
+    "kind": "inferred",
+    "explain": "The wife says to send Andrew at once, and then says he must go and catch it."
    },
    {
-    "skill": "infer.figure-out@T3",
-    "prompt": "Why do you think the children yelled at the Vicar's house?",
-    "answer": "To trick and scare the Vicar",
+    "skill": "infer.predict@T3",
+    "prompt": "Jessie tells Andrew to go to the church and catch the screamer. What will most likely happen next?",
+    "answer": "Andrew walks over to the church",
     "lures": [
      [
-      "To warn the Vicar of real danger",
+      "Andrew stays in the kitchen with Jessie",
+      "opposite"
+     ],
+     [
+      "The Vicar's wife goes to bed early",
       "plausible"
      ],
      [
-      "The Vicar told them to yell",
-      "not-in-text"
-     ],
-     [
-      "To get help from the maid inside",
-      "close"
+      "The church bell rings for a service",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s3",
-     "s4",
-     "s5",
-     "s6",
-     "s7"
+     "s14"
     ],
     "kind": "inferred",
-    "explain": "The text doesn't state why they yelled, but we figure it out: the Vicar 'fancied' he heard something, they yell together, and it scares him (s7)."
+    "explain": "Jessie has told Andrew to go to the church, so he will most likely go there."
    }
   ]
  },
@@ -368,84 +603,85 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The passage suits this age. It uses the dated word 'lunatic' and the invented word 'unfainted', but both make sense from context. There is a small punctuation slip in s14: an opening quote mark is missing before 'there's someone screaming'. It could confuse young readers, so consider fixing it in the displayed text.",
   "questions": [
    {
     "n": 1,
-    "choice": "A bright flash of light",
+    "choice": "Stopped for a short time",
     "evidence": [
-     "s1"
-    ],
-    "oneAnswer": false,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Someone running from the church",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "His wife screaming in fear",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "His dark form on the doorstep",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Both 'A bright flash of light' (s1) and 'His dark form on the doorstep' (s2) are things the children saw, so two choices are defensible."
-   },
-   {
-    "n": 2,
-    "choice": "She thought there was a dangerous lunatic inside",
-    "evidence": [
-     "s12"
-    ],
-    "oneAnswer": false,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "She heard yelling from inside the building",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The Vicar begged her to get help",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "A mysterious figure ran past the window",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "s7 shows she heard the yell, so 'She heard yelling from inside the building' is also defensible alongside the lunatic answer."
-   },
-   {
-    "n": 3,
-    "choice": "To trick and scare the Vicar",
-    "evidence": [
-     "s3",
-     "s4",
-     "s6"
+     "s2"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The Vicar told them to yell",
+      "choice": "Shouted to the Vicar loudly",
       "obviousWithoutReading": false
      },
      {
-      "choice": "To get help from the maid inside",
+      "choice": "Kept going without stopping",
       "obviousWithoutReading": false
      },
      {
-      "choice": "To warn the Vicar of real danger",
+      "choice": "Hid in the dark churchyard",
       "obviousWithoutReading": false
      }
     ],
-    "note": ""
+    "note": "'For breath' plus 'to see what he would do' supports the meaning 'stopped'. The 'Kept going' lure is the opposite meaning, a reasonable distractor."
+   },
+   {
+    "n": 2,
+    "choice": "Andrew",
+    "evidence": [
+     "s10",
+     "s11",
+     "s12"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "The Vicar",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "The lunatic",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Jessie",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'Send Andrew at once... he must go' makes Andrew the referent. 'The Vicar' is a strong lure because the wife was just talking to him, but she says he 'shan't go' alone, which rules him out. 'The lunatic' is the 'it' to be caught, not 'he'."
+   },
+   {
+    "n": 3,
+    "choice": "Andrew walks over to the church",
+    "evidence": [
+     "s12",
+     "s14"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "The church bell rings for a service",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "The Vicar's wife goes to bed early",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "Andrew stays in the kitchen with Jessie",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The answer is supported by the orders given to Andrew. The bell lure and the bed lure are unrelated to the scene and weak. Consider replacing them with plausible but unsupported events, such as 'The children run into the Vicarage' or 'The Vicar goes alone to the church'."
    }
   ]
  },
@@ -453,8 +689,8 @@
  "noPassage": [
   {
    "id": "five-children-and-it-t3-002#0",
-   "choice": "His dark form on the doorstep",
-   "confidence": 0.3,
+   "choice": "Stopped for a short time",
+   "confidence": 0.95,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -462,8 +698,8 @@
   },
   {
    "id": "five-children-and-it-t3-002#1",
-   "choice": "She thought there was a dangerous lunatic inside",
-   "confidence": 0.3,
+   "choice": "The Vicar",
+   "confidence": 0.25,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -471,8 +707,8 @@
   },
   {
    "id": "five-children-and-it-t3-002#2",
-   "choice": "To trick and scare the Vicar",
-   "confidence": 0.3,
+   "choice": "Andrew walks over to the church",
+   "confidence": 0.6,
    "model": {
     "model": "sonnet",
     "effort": "low"
@@ -480,9 +716,9 @@
   }
  ],
  "retag": {
-  "1": {
-   "from": "characters.sequence-cause@T3",
-   "target": "characters.sequence-cause@T3",
+  "0": {
+   "from": "words.context-clues@T3",
+   "target": "words.multiple-meaning@T3",
    "model": {
     "model": "haiku",
     "effort": "low"
