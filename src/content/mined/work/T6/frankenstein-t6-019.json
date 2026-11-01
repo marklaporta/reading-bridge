@@ -1,0 +1,233 @@
+{
+ "id": "frankenstein-t6-019",
+ "band": "T6",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "skills": [
+   {
+    "skill": "details.key-details@T6",
+    "evidence": [
+     "s10"
+    ],
+    "why": "The text states outright the apparent age of the dead man."
+   },
+   {
+    "skill": "infer.strongest-inference@T6",
+    "evidence": [
+     "s8",
+     "s11"
+    ],
+    "why": "Dry, still-warm clothes and finger marks let the reader conclude he did not drown."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T6",
+    "evidence": [
+     "s8"
+    ],
+    "why": "A long sentence with a first guess and a correction can be tested for meaning."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.key-details@T6",
+    "prompt": "According to the text, about how old did the dead man appear to be?",
+    "answer": "About twenty-five years old",
+    "lures": [
+     [
+      "About thirty-five years old",
+      "close"
+     ],
+     [
+      "About fifteen years old",
+      "plausible"
+     ],
+     [
+      "About forty-five years old",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s10"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s10 says he was 'about five and twenty years of age.'"
+   },
+   {
+    "skill": "infer.strongest-inference@T6",
+    "prompt": "Which conclusion does the text most strongly support about the dead man?",
+    "answer": "He had not drowned, though found near the water",
+    "lures": [
+     [
+      "He had drowned and washed ashore on the sands",
+      "opposite"
+     ],
+     [
+      "He had been dead for many long hours",
+      "plausible"
+     ],
+     [
+      "He was one of the fishermen's own companions",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8",
+     "s11"
+    ],
+    "kind": "inferred",
+    "explain": "His dry clothes and still-warm body (s8) and the finger marks (s11) show he did not drown."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T6",
+    "prompt": "What does sentence [s8] mainly mean?",
+    "answer": "At first they thought he had drowned, but his dry clothes showed otherwise",
+    "lures": [
+     [
+      "They were certain from the start that he had been murdered",
+      "opposite"
+     ],
+     [
+      "They believed the waves had carried off all his clothing",
+      "word-match"
+     ],
+     [
+      "They judged the cold body had lain in the water for hours",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "Their first guess was drowning, but the dry, not-cold body proved it wrong."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "opus",
+   "effort": "high"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "About twenty-five years old",
+    "evidence": [
+     "s10"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "About fifteen years old",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "About forty-five years old",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "About thirty-five years old",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Directly stated in s10."
+   },
+   {
+    "n": 2,
+    "choice": "He had not drowned, though found near the water",
+    "evidence": [
+     "s7",
+     "s8",
+     "s11"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "He had been dead for many long hours",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He was one of the fishermen's own companions",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He had drowned and washed ashore on the sands",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Dry clothes, not cold, and strangulation marks (s8, s11) rule out drowning; valid inference."
+   },
+   {
+    "n": 3,
+    "choice": "At first they thought he had drowned, but his dry clothes showed otherwise",
+    "evidence": [
+     "s8"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "They believed the waves had carried off all his clothing",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "They were certain from the start that he had been murdered",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "They judged the cold body had lain in the water for hours",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Accurately paraphrases s8."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "frankenstein-t6-019#0",
+   "choice": "About twenty-five years old",
+   "confidence": 0.4,
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "frankenstein-t6-019#2",
+   "choice": "At first they thought he had drowned, but his dry clothes showed otherwise",
+   "confidence": 0.5,
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "frankenstein-t6-019#1",
+   "choice": "He had drowned and washed ashore on the sands",
+   "confidence": 0.5,
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ]
+}
