@@ -74,9 +74,30 @@ export const PLACE_DEPTH = 3;
 export const PLACE_P = TESTED_OUT_P;
 /** Evidence needed before a skill counts as developed or tested out (see the top). */
 export const EVIDENCE = { correct: 5, passages: 2, lowP: 0.75 };
-const enoughAnswers = (p: NodeProgress) => p.correct >= EVIDENCE.correct && p.passages.length >= EVIDENCE.passages;
-const enoughEvidence = (p: NodeProgress, estimates: Estimates, id: string, b: number, now: number) =>
-  enoughAnswers(p) && standardPLow(estimates, id, b, now) >= EVIDENCE.lowP;
+/**
+ * The evidence a skill can actually ask for: a skill with fewer questions than
+ * EVIDENCE.correct needs as many right as it has (on at least 2 passages), so a thin
+ * skill can't trap a reader who gets everything right. (One with every question on a
+ * single passage is closed by the bank instead: see items.ts.)
+ */
+const needs = new WeakMap<Bank, Map<string, { correct: number; passages: number }>>();
+export function evidenceNeed(bank: Bank, id: string) {
+  let m = needs.get(bank);
+  if (!m) needs.set(bank, (m = new Map()));
+  let need = m.get(id);
+  if (!need) {
+    const items = bank.byTarget.get(id) ?? [];
+    need = { correct: Math.max(1, Math.min(EVIDENCE.correct, items.length)), passages: Math.max(1, Math.min(EVIDENCE.passages, new Set(items.map((i) => i.passageId)).size)) };
+    m.set(id, need);
+  }
+  return need;
+}
+const enoughAnswers = (p: NodeProgress, bank: Bank, id: string) => {
+  const need = evidenceNeed(bank, id);
+  return p.correct >= need.correct && p.passages.length >= need.passages;
+};
+const enoughEvidence = (p: NodeProgress, estimates: Estimates, id: string, b: number, now: number, bank: Bank) =>
+  enoughAnswers(p, bank, id) && standardPLow(estimates, id, b, now) >= EVIDENCE.lowP;
 /** How early in its interval a review may come and still count as passed. */
 const EARLY = 0.25;
 /** A component takes a miss against its review only with at least this share of the blame. */
@@ -178,7 +199,7 @@ export function applyAnswer(
         if (!p.passages.includes(item.passageId)) p.passages.push(item.passageId);
       }
       const sb = bank.standardB.get(t.node) ?? t.b;
-      if (standardP(estimates, t.node, sb, now) >= DEVELOPED_P && enoughEvidence(p, estimates, t.node, sb, now)) {
+      if (standardP(estimates, t.node, sb, now) >= DEVELOPED_P && enoughEvidence(p, estimates, t.node, sb, now, bank)) {
         if (p.status === 'seen') events.started.push(t.node);
         p.status = 'reviewing';
         p.developedAt = now;
@@ -238,7 +259,7 @@ export function applyAnswer(
   // down through full-weight band links, at most PLACE_DEPTH bands, and only once the
   // harder skill itself has enough right answers to go on (EVIDENCE).
   const placer = out[item.target];
-  if (correct && placer && (placer.status === 'reviewing' || placer.status === 'confirmed' || enoughAnswers(placer))) {
+  if (correct && placer && (placer.status === 'reviewing' || placer.status === 'confirmed' || enoughAnswers(placer, bank, item.target))) {
     let at = item.target;
     for (let depth = 0; depth < PLACE_DEPTH; depth++) {
       const down = NODE[at]?.prereqs.find((q) => q.kind === 'band' && q.weight >= 1);
@@ -298,8 +319,8 @@ export function satisfied(id: string, progress: ProgressMap, estimates: Estimate
   if (p && (p.status === 'reviewing' || p.status === 'confirmed')) return true;
   if (!n.available) return gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now, depth + 1));
   // A passed placement probe skips ahead, but only on enough right answers.
-  if (p?.probePassed && enoughAnswers(p)) return true;
-  return !!p && enoughEvidence(p, estimates, id, bank.standardB.get(id)!, now);
+  if (p?.probePassed && enoughAnswers(p, bank, id)) return true;
+  return !!p && enoughEvidence(p, estimates, id, bank.standardB.get(id)!, now, bank);
 }
 
 /** Highest band index among satisfied nodes with items (-1 if none). */

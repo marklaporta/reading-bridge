@@ -595,7 +595,8 @@ export function bank(): Bank {
     const retired = retiredTargets(real);
     cached = buildBank([...real, ...templateItems(), ...passageItems(), ...extraSources.flatMap((s) => s())]);
     // A skill left with nothing it can serve (every item screened out or invalid) has no content.
-    markUnavailable(NODES.filter((n) => n.available && !cached!.byTarget.get(n.id)?.length).map((n) => n.id));
+    // So is one whose questions all sit on one passage: mastery needs 2 passages (srs.ts EVIDENCE).
+    markUnavailable(NODES.filter((n) => n.available && new Set((cached!.byTarget.get(n.id) ?? []).map((i) => i.passageId)).size < 2).map((n) => n.id));
     // Retired, not removed: a reader who has used up a skill's real-text items
     // (30 days without repeats) falls back on them instead of being pushed onto harder work.
     for (const item of cached.items) if (item.origin !== 'mined' && item.origin !== 'data' && retired.has(item.target)) item.retired = true;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bank, type Item } from '../src/engine/items';
 import type { Estimates } from '../src/engine/model';
-import { applyAnswer, bypassedSkills, DAY, dueReviews, EVIDENCE, satisfied, statuses, type ProgressMap } from '../src/engine/srs';
+import { applyAnswer, bypassedSkills, DAY, dueReviews, EVIDENCE, evidenceNeed, satisfied, statuses, type ProgressMap } from '../src/engine/srs';
 import { nodeView } from '../src/graph/view';
 import { gates, NODES } from '../src/graph/graph';
 
@@ -137,5 +137,18 @@ describe('the bypass list', () => {
     for (const item of bk.items) for (const t of item.skills) expect(NODES.find((n) => n.id === t.node)!.available, t.node).toBe(true);
     // Its view says so.
     expect(nodeView(false, 'skipped', undefined, 0).label).toBe('Skipped: no questions yet');
+  });
+});
+
+describe('thin skills', () => {
+  const bk = bank();
+  it('no served skill asks for more right answers or passages than it has', () => {
+    for (const n of NODES.filter((x) => x.available)) {
+      const items = bk.byTarget.get(n.id) ?? [];
+      const need = evidenceNeed(bk, n.id);
+      expect(need.correct, n.id).toBeLessThanOrEqual(items.length);
+      expect(need.passages, n.id).toBeLessThanOrEqual(new Set(items.map((i) => i.passageId)).size);
+      expect(need.passages, n.id).toBe(2);
+    }
   });
 });

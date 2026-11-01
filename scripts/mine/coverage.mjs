@@ -101,6 +101,12 @@ for (const b of BANDS) {
   const at = none.filter((r) => r.band === b);
   if (at.length) md.push(`- **${b}** (${at.length}): ${at.map((r) => `\`${r.id.split('@')[0]}\`${r.available ? ' (templates only)' : ''}`).join(', ')}`);
 }
+const thinFile = path.join(repo, 'docs/thin-skills.json');
+if (fs.existsSync(thinFile)) {
+  const { evidence, thin: low } = JSON.parse(fs.readFileSync(thinFile, 'utf8'));
+  md.push('', `## Served skills with a lowered bar (${low.length})`, '', `Fewer questions than the ${evidence.correct} right answers mastery asks for, so the bar is what they have (from \`npx tsx scripts/thin-skills.ts\`).`, '');
+  for (const x of low) md.push(`- \`${x.id}\`: ${x.items} questions (${x.real} real) on ${x.passages} passages; needs ${x.need.correct} right`);
+}
 md.push('', '## Nodes', '');
 md.push('| Node | Skill | Has questions in the app today | Mined passages at its band | Passed mined items | Data-table items | Real items |', '| --- | --- | --- | --- | --- | --- | --- |');
 for (const r of rows) md.push(`| \`${r.id}\` | ${r.name} | ${r.available ? 'yes' : 'no (coming later)'} | ${r.minedPassagesAtBand} | ${r.minedItems} | ${r.dataItems} | ${r.realItems} |`);
