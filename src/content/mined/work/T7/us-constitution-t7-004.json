@@ -1,7 +1,11 @@
 {
  "id": "us-constitution-t7-004",
  "band": "T7",
- "rerun": "adv3",
+ "force": [
+  "argument.evaluate@T7",
+  "details.cite-evidence@T7",
+  "sentences.transitions@T7"
+ ],
  "previous": [
   {
    "writer": {
@@ -1133,6 +1137,530 @@
      }
     }
    ]
+  },
+  {
+   "rerun": "adv3",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence states a clear 'when' detail: Congress meets on the first Monday in December unless a law sets another day."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The single long sentence has a rule, a set date and an exception clause, which suits a paraphrase question."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Appoint' has several meanings, such as naming someone to a job, but here it means to set or fix a day."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, on what day shall Congress meet unless a law sets a different day?",
+      "answer": "On the first Monday in December",
+      "lures": [
+       [
+        "At least once in every year",
+        "true-irrelevant"
+       ],
+       [
+        "On a day appointed by law",
+        "true-irrelevant"
+       ],
+       [
+        "On the third day of January",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says the meeting 'shall be on the first Monday in December, unless they shall by law appoint a different Day.'"
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the meaning of the sentence?",
+      "answer": "Congress must meet at least once a year, on a set day that a law can change.",
+      "lures": [
+       [
+        "The first Monday in December is the day named for Congress to assemble.",
+        "true-irrelevant"
+       ],
+       [
+        "Congress must hold its single yearly meeting on the first Monday in December.",
+        "scope"
+       ],
+       [
+        "Congress must meet on whatever day a law sets, unless it picks the first Monday in December.",
+        "reversed"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence requires a meeting 'at least once in every Year' on the first Monday in December 'unless they shall by law appoint a different Day.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the text, \"appoint\" most nearly means",
+      "answer": "set",
+      "lures": [
+       [
+        "assemble",
+        "true-irrelevant"
+       ],
+       [
+        "summon",
+        "true-irrelevant"
+       ],
+       [
+        "change",
+        "scope"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "Congress may 'by law appoint a different Day,' meaning it may set or fix another day for its meeting."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, on what day shall Congress meet unless a law sets a different day?",
+      "answer": "On the first Monday in December",
+      "lures": [
+       [
+        "On the third day of January",
+        "plausible"
+       ],
+       [
+        "On the first Tuesday in November",
+        "plausible"
+       ],
+       [
+        "On the last Monday in December",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says the meeting 'shall be on the first Monday in December, unless they shall by law appoint a different Day.'"
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the meaning of the sentence?",
+      "answer": "Congress must meet at least once a year, on a set day that a law can change.",
+      "lures": [
+       [
+        "Congress must meet at least once a year, and its December date can never change.",
+        "half-right"
+       ],
+       [
+        "Congress may choose to meet once a year, but only if it first passes a law to set the date.",
+        "close"
+       ],
+       [
+        "Congress must meet once a month, starting on the first Monday in December.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence requires a meeting 'at least once in every Year' on the first Monday in December 'unless they shall by law appoint a different Day.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the text, \"appoint\" most nearly means",
+      "answer": "set",
+      "lures": [
+       [
+        "hire",
+        "plausible"
+       ],
+       [
+        "furnish",
+        "plausible"
+       ],
+       [
+        "allow",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "Congress may 'by law appoint a different Day,' meaning it may set or fix another day for its meeting."
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "At least once in every year",
+         "true-irrelevant"
+        ],
+        [
+         "On a day appointed by law",
+         "true-irrelevant"
+        ],
+        [
+         "Sometime in the month of December",
+         "scope"
+        ],
+        [
+         "On a Monday early in the year",
+         "scope"
+        ],
+        [
+         "On the first Monday in January",
+         "half-right"
+        ],
+        [
+         "On the fourth day of March",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "Congress must meet on whatever day a law sets, unless it picks the first Monday in December.",
+         "reversed"
+        ],
+        [
+         "Congress must meet at least once a year, but only the President can change the day.",
+         "half-right"
+        ],
+        [
+         "Congress must meet at least once a year, and it may never meet more often than that.",
+         "half-right"
+        ],
+        [
+         "Congress must hold its single yearly meeting on the first Monday in December.",
+         "scope"
+        ],
+        [
+         "The first Monday in December is the day named for Congress to assemble.",
+         "true-irrelevant"
+        ],
+        [
+         "Congress must meet at least once a year, in a session lasting until the next December.",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "assemble",
+         "true-irrelevant"
+        ],
+        [
+         "summon",
+         "true-irrelevant"
+        ],
+        [
+         "change",
+         "scope"
+        ],
+        [
+         "postpone",
+         "scope"
+        ],
+        [
+         "nominate",
+         "close"
+        ],
+        [
+         "elect",
+         "plausible"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "At least once in every year",
+       "On the fourth day of March",
+       "On the first Monday in December",
+       "On the first Monday in January",
+       "On a day appointed by law",
+       "On the last Monday in December",
+       "On the third day of January",
+       "On the first Tuesday in November",
+       "Sometime in the month of December",
+       "On a Monday early in the year"
+      ],
+      "probs": [
+       0.04,
+       0.02,
+       0.82,
+       0.02,
+       0.04,
+       0.01,
+       0.03,
+       0.005,
+       0.01,
+       0.005
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "Congress must meet on whatever day a law sets, unless it picks the first Monday in December.",
+       "Congress must meet at least once a year, in a session lasting until the next December.",
+       "Congress may choose to meet once a year, but only if it first passes a law to set the date.",
+       "Congress must meet at least once a year, on a set day that a law can change.",
+       "Congress must hold its single yearly meeting on the first Monday in December.",
+       "The first Monday in December is the day named for Congress to assemble.",
+       "Congress must meet once a month, starting on the first Monday in December.",
+       "Congress must meet at least once a year, and its December date can never change.",
+       "Congress must meet at least once a year, and it may never meet more often than that.",
+       "Congress must meet at least once a year, but only the President can change the day."
+      ],
+      "probs": [
+       0.03,
+       0.02,
+       0.02,
+       0.8,
+       0.04,
+       0.05,
+       0.01,
+       0.01,
+       0.01,
+       0.01
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "set",
+       "hire",
+       "allow",
+       "elect",
+       "change",
+       "postpone",
+       "summon",
+       "nominate",
+       "furnish",
+       "assemble"
+      ],
+      "probs": [
+       0.82,
+       0.01,
+       0.01,
+       0.01,
+       0.03,
+       0.005,
+       0.04,
+       0.03,
+       0.005,
+       0.04
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Short public-domain constitutional text (Article I, Section 4). The legal phrasing ('shall assemble', 'appoint a different Day') suits SAT readers.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "On the first Monday in December",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "At least once in every year",
+        "obviousWithoutReading": true,
+        "temptingWithText": false
+       },
+       {
+        "choice": "On a day appointed by law",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "On the third day of January",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "The answer is stated directly in s1. 'At least once in every year' is a frequency, not a day, so a reader can reject it from the prompt alone. 'On the third day of January' relies on outside knowledge of the 20th Amendment and has no basis in the text. That is fine as a distractor, but it is weak."
+     },
+     {
+      "n": 2,
+      "choice": "Congress must meet at least once a year, on a set day that a law can change.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Congress must meet on whatever day a law sets, unless it picks the first Monday in December.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Congress must hold its single yearly meeting on the first Monday in December.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The first Monday in December is the day named for Congress to assemble.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The first choice reverses the default and the exception. The 'single yearly meeting' choice contradicts 'at least once'. The last choice is accurate but incomplete because it leaves out the yearly requirement and that a law can change the day. It is still clearly weaker than the key under 'best states', but reviewers should know it is true-but-partial rather than false."
+     },
+     {
+      "n": 3,
+      "choice": "set",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "change",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "summon",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "assemble",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "'Appoint' here means to fix or set a time, which differs from the common sense of naming someone to a position, so the skill fits. 'Change' is the strongest lure, since the clause is about changing the day. But substituting it gives 'by law change a different Day', which does not work, because 'different' already carries the change. 'Assemble' is tempting only because the word appears in the sentence. Minor weakness: a student with strong vocabulary could pick 'set' without the text, since none of the distractors is a real sense of 'appoint'. Consider using 'name' or 'nominate' as a distractor to test the multiple-meaning contrast."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "us-constitution-t7-004#1",
+     "choice": "Congress must meet at least once a year, on a set day that a law can change.",
+     "confidence": 0.9,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "us-constitution-t7-004#0",
+     "choice": "On the first Monday in December",
+     "confidence": 0.85,
+     "basis": "recall",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "us-constitution-t7-004#2",
+     "choice": "set",
+     "confidence": 0.8,
+     "basis": "knowledge",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "us-constitution-t7-004#0",
+     "choice": "On the first Monday in December",
+     "confidence": 0.75,
+     "basis": "recall",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "us-constitution-t7-004#1",
+     "choice": "Congress must meet at least once a year, on a set day that a law can change.",
+     "confidence": 0.8,
+     "basis": "recall",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "us-constitution-t7-004#2",
+     "choice": "set",
+     "confidence": 0.8,
+     "basis": "knowledge",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -1140,521 +1668,15 @@
    "ok": true,
    "issues": []
   },
-  "skills": [
-   {
-    "skill": "details.key-details@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The sentence states a clear 'when' detail: Congress meets on the first Monday in December unless a law sets another day."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The single long sentence has a rule, a set date and an exception clause, which suits a paraphrase question."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "'Appoint' has several meanings, such as naming someone to a job, but here it means to set or fix a day."
-   }
-  ],
-  "questions": [
-   {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, on what day shall Congress meet unless a law sets a different day?",
-    "answer": "On the first Monday in December",
-    "lures": [
-     [
-      "At least once in every year",
-      "true-irrelevant"
-     ],
-     [
-      "On a day appointed by law",
-      "true-irrelevant"
-     ],
-     [
-      "On the third day of January",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "The sentence says the meeting 'shall be on the first Monday in December, unless they shall by law appoint a different Day.'"
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the meaning of the sentence?",
-    "answer": "Congress must meet at least once a year, on a set day that a law can change.",
-    "lures": [
-     [
-      "The first Monday in December is the day named for Congress to assemble.",
-      "true-irrelevant"
-     ],
-     [
-      "Congress must hold its single yearly meeting on the first Monday in December.",
-      "scope"
-     ],
-     [
-      "Congress must meet on whatever day a law sets, unless it picks the first Monday in December.",
-      "reversed"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "The sentence requires a meeting 'at least once in every Year' on the first Monday in December 'unless they shall by law appoint a different Day.'"
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the text, \"appoint\" most nearly means",
-    "answer": "set",
-    "lures": [
-     [
-      "assemble",
-      "true-irrelevant"
-     ],
-     [
-      "summon",
-      "true-irrelevant"
-     ],
-     [
-      "change",
-      "scope"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "Congress may 'by law appoint a different Day,' meaning it may set or fix another day for its meeting."
-   }
-  ]
+  "skills": [],
+  "questions": []
  },
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "opus",
    "effort": "high"
-  },
-  "reviewer": {
-   "model": "opus",
-   "effort": "high"
   }
  },
- "adv": {
-  "mode": "select",
-  "original": [
-   {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, on what day shall Congress meet unless a law sets a different day?",
-    "answer": "On the first Monday in December",
-    "lures": [
-     [
-      "On the third day of January",
-      "plausible"
-     ],
-     [
-      "On the first Tuesday in November",
-      "plausible"
-     ],
-     [
-      "On the last Monday in December",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "The sentence says the meeting 'shall be on the first Monday in December, unless they shall by law appoint a different Day.'"
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the meaning of the sentence?",
-    "answer": "Congress must meet at least once a year, on a set day that a law can change.",
-    "lures": [
-     [
-      "Congress must meet at least once a year, and its December date can never change.",
-      "half-right"
-     ],
-     [
-      "Congress may choose to meet once a year, but only if it first passes a law to set the date.",
-      "close"
-     ],
-     [
-      "Congress must meet once a month, starting on the first Monday in December.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "The sentence requires a meeting 'at least once in every Year' on the first Monday in December 'unless they shall by law appoint a different Day.'"
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the text, \"appoint\" most nearly means",
-    "answer": "set",
-    "lures": [
-     [
-      "hire",
-      "plausible"
-     ],
-     [
-      "furnish",
-      "plausible"
-     ],
-     [
-      "allow",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "Congress may 'by law appoint a different Day,' meaning it may set or fix another day for its meeting."
-   }
-  ],
-  "rounds": [],
-  "candidates": {
-   "questions": [
-    {
-     "n": 1,
-     "more": [
-      [
-       "At least once in every year",
-       "true-irrelevant"
-      ],
-      [
-       "On a day appointed by law",
-       "true-irrelevant"
-      ],
-      [
-       "Sometime in the month of December",
-       "scope"
-      ],
-      [
-       "On a Monday early in the year",
-       "scope"
-      ],
-      [
-       "On the first Monday in January",
-       "half-right"
-      ],
-      [
-       "On the fourth day of March",
-       "plausible"
-      ]
-     ]
-    },
-    {
-     "n": 2,
-     "more": [
-      [
-       "Congress must meet on whatever day a law sets, unless it picks the first Monday in December.",
-       "reversed"
-      ],
-      [
-       "Congress must meet at least once a year, but only the President can change the day.",
-       "half-right"
-      ],
-      [
-       "Congress must meet at least once a year, and it may never meet more often than that.",
-       "half-right"
-      ],
-      [
-       "Congress must hold its single yearly meeting on the first Monday in December.",
-       "scope"
-      ],
-      [
-       "The first Monday in December is the day named for Congress to assemble.",
-       "true-irrelevant"
-      ],
-      [
-       "Congress must meet at least once a year, in a session lasting until the next December.",
-       "plausible"
-      ]
-     ]
-    },
-    {
-     "n": 3,
-     "more": [
-      [
-       "assemble",
-       "true-irrelevant"
-      ],
-      [
-       "summon",
-       "true-irrelevant"
-      ],
-      [
-       "change",
-       "scope"
-      ],
-      [
-       "postpone",
-       "scope"
-      ],
-      [
-       "nominate",
-       "close"
-      ],
-      [
-       "elect",
-       "plausible"
-      ]
-     ]
-    }
-   ]
-  },
-  "rank": [
-   {
-    "n": 1,
-    "options": [
-     "At least once in every year",
-     "On the fourth day of March",
-     "On the first Monday in December",
-     "On the first Monday in January",
-     "On a day appointed by law",
-     "On the last Monday in December",
-     "On the third day of January",
-     "On the first Tuesday in November",
-     "Sometime in the month of December",
-     "On a Monday early in the year"
-    ],
-    "probs": [
-     0.04,
-     0.02,
-     0.82,
-     0.02,
-     0.04,
-     0.01,
-     0.03,
-     0.005,
-     0.01,
-     0.005
-    ]
-   },
-   {
-    "n": 2,
-    "options": [
-     "Congress must meet on whatever day a law sets, unless it picks the first Monday in December.",
-     "Congress must meet at least once a year, in a session lasting until the next December.",
-     "Congress may choose to meet once a year, but only if it first passes a law to set the date.",
-     "Congress must meet at least once a year, on a set day that a law can change.",
-     "Congress must hold its single yearly meeting on the first Monday in December.",
-     "The first Monday in December is the day named for Congress to assemble.",
-     "Congress must meet once a month, starting on the first Monday in December.",
-     "Congress must meet at least once a year, and its December date can never change.",
-     "Congress must meet at least once a year, and it may never meet more often than that.",
-     "Congress must meet at least once a year, but only the President can change the day."
-    ],
-    "probs": [
-     0.03,
-     0.02,
-     0.02,
-     0.8,
-     0.04,
-     0.05,
-     0.01,
-     0.01,
-     0.01,
-     0.01
-    ]
-   },
-   {
-    "n": 3,
-    "options": [
-     "set",
-     "hire",
-     "allow",
-     "elect",
-     "change",
-     "postpone",
-     "summon",
-     "nominate",
-     "furnish",
-     "assemble"
-    ],
-    "probs": [
-     0.82,
-     0.01,
-     0.01,
-     0.01,
-     0.03,
-     0.005,
-     0.04,
-     0.03,
-     0.005,
-     0.04
-    ]
-   }
-  ],
-  "done": true
- },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "Short public-domain constitutional text (Article I, Section 4). The legal phrasing ('shall assemble', 'appoint a different Day') suits SAT readers.",
-  "questions": [
-   {
-    "n": 1,
-    "choice": "On the first Monday in December",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "At least once in every year",
-      "obviousWithoutReading": true,
-      "temptingWithText": false
-     },
-     {
-      "choice": "On a day appointed by law",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "On the third day of January",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     }
-    ],
-    "note": "The answer is stated directly in s1. 'At least once in every year' is a frequency, not a day, so a reader can reject it from the prompt alone. 'On the third day of January' relies on outside knowledge of the 20th Amendment and has no basis in the text. That is fine as a distractor, but it is weak."
-   },
-   {
-    "n": 2,
-    "choice": "Congress must meet at least once a year, on a set day that a law can change.",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Congress must meet on whatever day a law sets, unless it picks the first Monday in December.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "Congress must hold its single yearly meeting on the first Monday in December.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "The first Monday in December is the day named for Congress to assemble.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     }
-    ],
-    "note": "The first choice reverses the default and the exception. The 'single yearly meeting' choice contradicts 'at least once'. The last choice is accurate but incomplete because it leaves out the yearly requirement and that a law can change the day. It is still clearly weaker than the key under 'best states', but reviewers should know it is true-but-partial rather than false."
-   },
-   {
-    "n": 3,
-    "choice": "set",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "change",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "summon",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     },
-     {
-      "choice": "assemble",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     }
-    ],
-    "note": "'Appoint' here means to fix or set a time, which differs from the common sense of naming someone to a position, so the skill fits. 'Change' is the strongest lure, since the clause is about changing the day. But substituting it gives 'by law change a different Day', which does not work, because 'different' already carries the change. 'Assemble' is tempting only because the word appears in the sentence. Minor weakness: a student with strong vocabulary could pick 'set' without the text, since none of the distractors is a real sense of 'appoint'. Consider using 'name' or 'nominate' as a distractor to test the multiple-meaning contrast."
-   }
-  ]
- },
- "done": true,
- "noPassage": [
-  {
-   "id": "us-constitution-t7-004#1",
-   "choice": "Congress must meet at least once a year, on a set day that a law can change.",
-   "confidence": 0.9,
-   "basis": "recall",
-   "model": {
-    "model": "opus",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "us-constitution-t7-004#0",
-   "choice": "On the first Monday in December",
-   "confidence": 0.85,
-   "basis": "recall",
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "us-constitution-t7-004#2",
-   "choice": "set",
-   "confidence": 0.8,
-   "basis": "knowledge",
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  }
- ],
- "noPassage2": [
-  {
-   "id": "us-constitution-t7-004#0",
-   "choice": "On the first Monday in December",
-   "confidence": 0.75,
-   "basis": "recall",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "us-constitution-t7-004#1",
-   "choice": "Congress must meet at least once a year, on a set day that a law can change.",
-   "confidence": 0.8,
-   "basis": "recall",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "us-constitution-t7-004#2",
-   "choice": "set",
-   "confidence": 0.8,
-   "basis": "knowledge",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  }
- ]
+ "done": true
 }

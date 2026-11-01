@@ -1,7 +1,11 @@
 {
  "id": "frankenstein-t6-019",
  "band": "T6",
- "rerun": "full1",
+ "force": [
+  "central.theme@T6",
+  "central.summary@T6",
+  "characters.interactions@T6"
+ ],
  "previous": [
   {
    "writer": {
@@ -232,112 +236,618 @@
      }
     }
    ]
+  },
+  {
+   "rerun": "full1",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": [
+      "Describes finding a murdered man's body, with finger marks on his neck from strangling. This is brief and not gory, and it is suitable for ages 14 to 16."
+     ]
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T6",
+      "evidence": [
+       "s4"
+      ],
+      "why": "The witness clearly states where the fishermen landed: at a creek two miles below the harbour, not at the harbour itself."
+     },
+     {
+      "skill": "characters.sequence-cause@T6",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The text gives a clear reason the men headed back to shore: a strong northerly wind was rising."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "evidence": [
+       "s8",
+       "s9"
+      ],
+      "why": "Dry clothes and a body that was not yet cold let the reader work out that the man had died very recently, though the text never says so outright."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T6",
+      "prompt": "According to the witness, where did the fishermen come ashore that night?",
+      "answer": "At a creek about two miles below the harbour",
+      "lures": [
+       [
+        "At a creek two miles below, never used before",
+        "half-right"
+       ],
+       [
+        "At the harbour, about two miles above the creek",
+        "reversed"
+       ],
+       [
+        "At the harbour, as they usually did",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 4 says they did not land at the harbour but at a creek about two miles below it."
+     },
+     {
+      "skill": "characters.sequence-cause@T6",
+      "prompt": "According to the witness, why did the fishermen head back to shore?",
+      "answer": "A strong wind from the north began rising",
+      "lures": [
+       [
+        "They turned for port, and then a north wind rose",
+        "reversed"
+       ],
+       [
+        "It was about ten o'clock on a very dark night",
+        "true-irrelevant"
+       ],
+       [
+        "A north wind was rising, and their lantern went out",
+        "half-right"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 3 says they saw a strong northerly blast rising and so put in for port."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "What do the men's findings about the body most strongly suggest?",
+      "answer": "The man had died only a short time before",
+      "lures": [
+       [
+        "Something unusual had happened to the man",
+        "scope"
+       ],
+       [
+        "He had died recently, then been washed up by waves",
+        "half-right"
+       ],
+       [
+        "The man had drowned and washed up on shore",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s8",
+       "s9"
+      ],
+      "kind": "inferred",
+      "explain": "The clothes were dry and the body was not yet cold, so the death was recent, but efforts to revive him failed (s8, s9)."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "details.key-details@T6",
+      "prompt": "According to the witness, where did the fishermen come ashore that night?",
+      "answer": "At a creek about two miles below the harbour",
+      "lures": [
+       [
+        "At the harbour, as they usually did",
+        "opposite"
+       ],
+       [
+        "At a rocky point north of the town",
+        "plausible"
+       ],
+       [
+        "At the landing where Daniel Nugent lived",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 4 says they did not land at the harbour but at a creek about two miles below it."
+     },
+     {
+      "skill": "characters.sequence-cause@T6",
+      "prompt": "According to the witness, why did the fishermen head back to shore?",
+      "answer": "A strong wind from the north began rising",
+      "lures": [
+       [
+        "The moon had not yet risen to light the sea",
+        "true-irrelevant"
+       ],
+       [
+        "They had found a body lying on the sands",
+        "reversed"
+       ],
+       [
+        "Their boat was full after a long night of fishing",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 3 says they saw a strong northerly blast rising and so put in for port."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "What do the men's findings about the body most strongly suggest?",
+      "answer": "The man had died only a short time before",
+      "lures": [
+       [
+        "The man had drowned and washed up on shore",
+        "opposite"
+       ],
+       [
+        "The man had fallen from a fishing boat that night",
+        "plausible"
+       ],
+       [
+        "The man was still alive when the men found him",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s8",
+       "s9"
+      ],
+      "kind": "inferred",
+      "explain": "The clothes were dry and the body was not yet cold, so the death was recent, but efforts to revive him failed (s8, s9)."
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "At the cottage of an old woman near the spot",
+         "true-irrelevant"
+        ],
+        [
+         "Somewhere along the dark coast near the town",
+         "scope"
+        ],
+        [
+         "At a creek two miles below, never used before",
+         "half-right"
+        ],
+        [
+         "At the harbour, about two miles above the creek",
+         "reversed"
+        ],
+        [
+         "On the beach beside the magistrate's house",
+         "plausible"
+        ],
+        [
+         "Where the witness fell at his length on the sands",
+         "word-match"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "They usually landed at a creek below the harbour",
+         "true-irrelevant"
+        ],
+        [
+         "It was about ten o'clock on a very dark night",
+         "true-irrelevant"
+        ],
+        [
+         "A north wind was rising, and their lantern went out",
+         "half-right"
+        ],
+        [
+         "They turned for port, and then a north wind rose",
+         "reversed"
+        ],
+        [
+         "The weather made the sea unsafe for every boat",
+         "scope"
+        ],
+        [
+         "The witness's son had grown tired and seasick",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "The man was handsome and about twenty-five years old",
+         "true-irrelevant"
+        ],
+        [
+         "He had died recently, then been washed up by waves",
+         "half-right"
+        ],
+        [
+         "His dry clothes showed he had lain there for days",
+         "reversed"
+        ],
+        [
+         "Something unusual had happened to the man",
+         "scope"
+        ],
+        [
+         "He had died the moment before the witness tripped",
+         "close"
+        ],
+        [
+         "One of the fishermen had strangled the man",
+         "plausible"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "At a creek about two miles below the harbour",
+       "At the cottage of an old woman near the spot",
+       "At the harbour, about two miles above the creek",
+       "At a creek two miles below, never used before",
+       "On the beach beside the magistrate's house",
+       "At the harbour, as they usually did",
+       "Where the witness fell at his length on the sands",
+       "Somewhere along the dark coast near the town",
+       "At a rocky point north of the town",
+       "At the landing where Daniel Nugent lived"
+      ],
+      "probs": [
+       0.8,
+       0.01,
+       0.04,
+       0.07,
+       0.01,
+       0.03,
+       0.01,
+       0.02,
+       0.005,
+       0.005
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "They turned for port, and then a north wind rose",
+       "They usually landed at a creek below the harbour",
+       "The moon had not yet risen to light the sea",
+       "A strong wind from the north began rising",
+       "It was about ten o'clock on a very dark night",
+       "They had found a body lying on the sands",
+       "Their boat was full after a long night of fishing",
+       "A north wind was rising, and their lantern went out",
+       "The weather made the sea unsafe for every boat",
+       "The witness's son had grown tired and seasick"
+      ],
+      "probs": [
+       0.08,
+       0.02,
+       0.02,
+       0.78,
+       0.03,
+       0.01,
+       0.01,
+       0.03,
+       0.015,
+       0.005
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "The man had died only a short time before",
+       "One of the fishermen had strangled the man",
+       "He had died the moment before the witness tripped",
+       "The man was still alive when the men found him",
+       "Something unusual had happened to the man",
+       "The man had drowned and washed up on shore",
+       "The man had fallen from a fishing boat that night",
+       "His dry clothes showed he had lain there for days",
+       "He had died recently, then been washed up by waves",
+       "The man was handsome and about twenty-five years old"
+      ],
+      "probs": [
+       0.7,
+       0.03,
+       0.03,
+       0.03,
+       0.12,
+       0.03,
+       0.01,
+       0.01,
+       0.03,
+       0.01
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "At a creek about two miles below the harbour",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "At the harbour, about two miles above the creek",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "At a creek two miles below, never used before",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "At the harbour, as they usually did",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "s4 says they did not land at the harbour but, as they had been accustomed, at a creek about two miles below. That rules out both harbour options and the 'never used before' option."
+     },
+     {
+      "n": 2,
+      "choice": "A strong wind from the north began rising",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "They turned for port, and then a north wind rose",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It was about ten o'clock on a very dark night",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "A north wind was rising, and their lantern went out",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "s3 says they saw a strong northerly blast rising and 'accordingly' put in for port. The first lure reverses cause and effect. The time and darkness are setting details from s3 and s4, not the reason. The lantern did not go out; the men use it later in s7."
+     },
+     {
+      "n": 3,
+      "choice": "The man had died only a short time before",
+      "evidence": [
+       "s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Something unusual had happened to the man",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The man had drowned and washed up on shore",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "He had died recently, then been washed up by waves",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "s8 says the body was 'not then cold', which points directly to a recent death. The dry clothes rule out drowning and being washed ashore, so both the drowning lure and the half-right 'died recently, then washed up' lure are wrong. Possible concern: 'Something unusual had happened' is technically true, since a dry, warm body on the sands is odd. It is much vaguer than A, so 'most strongly' still points to A, but a strict reader could argue for it. Consider rewording this lure so it is clearly weaker or partly unsupported, for example 'The man had been ill for a long time'."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "frankenstein-t6-019#0",
+     "choice": "At a creek about two miles below the harbour",
+     "confidence": 0.6,
+     "basis": "recall",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "frankenstein-t6-019#1",
+     "choice": "A strong wind from the north began rising",
+     "confidence": 0.5,
+     "basis": "recall",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "frankenstein-t6-019#2",
+     "choice": "Something unusual had happened to the man",
+     "confidence": 0.45,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "frankenstein-t6-019#0",
+     "choice": "At a creek about two miles below the harbour",
+     "confidence": 0.5,
+     "basis": "recall",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "frankenstein-t6-019#1",
+     "choice": "A strong wind from the north began rising",
+     "confidence": 0.5,
+     "basis": "recall",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "frankenstein-t6-019#2",
+     "choice": "Something unusual had happened to the man",
+     "confidence": 0.4,
+     "basis": "guess",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
    "issues": [
-    "Describes finding a murdered man's body, with finger marks on his neck from strangling. This is brief and not gory, and it is suitable for ages 14 to 16."
+    "Mild: a witness describes finding a strangled body with finger marks on the neck. This is brief and not graphic, so it is fine for ages 14 to 16."
    ]
   },
   "skills": [
    {
-    "skill": "details.key-details@T6",
+    "skill": "central.summary@T6",
     "evidence": [
-     "s4"
+     "s1",
+     "s3",
+     "s6",
+     "s7",
+     "s9",
+     "s11"
     ],
-    "why": "The witness clearly states where the fishermen landed: at a creek two miles below the harbour, not at the harbour itself."
+    "why": "The excerpt is one fisherman's account to a magistrate of finding a young man's body, so a whole-text summary is clear and fair."
    },
    {
-    "skill": "characters.sequence-cause@T6",
+    "skill": "characters.interactions@T6",
     "evidence": [
-     "s3"
+     "s8"
     ],
-    "why": "The text gives a clear reason the men headed back to shore: a strong northerly wind was rising."
-   },
-   {
-    "skill": "infer.strongest-inference@T6",
-    "evidence": [
-     "s8",
-     "s9"
-    ],
-    "why": "Dry clothes and a body that was not yet cold let the reader work out that the man had died very recently, though the text never says so outright."
+    "why": "What the men found when they examined the body (dry clothes, warm body) changed their first idea that the man had drowned."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T6",
-    "prompt": "According to the witness, where did the fishermen come ashore that night?",
-    "answer": "At a creek about two miles below the harbour",
+    "skill": "central.summary@T6",
+    "prompt": "Which choice best summarizes the excerpt?",
+    "answer": "A fisherman tells a magistrate how he and his companions found a young man's body on the shore one night.",
     "lures": [
      [
-      "At a creek two miles below, never used before",
+      "A fisherman tells a magistrate how he found a young man's body, and how an old woman brought the man back to life.",
       "half-right"
      ],
      [
-      "At the harbour, about two miles above the creek",
+      "A magistrate tells a fisherman how a young man's body was found on the shore near an old woman's cottage one night.",
       "reversed"
      ],
      [
-      "At the harbour, as they usually did",
-      "opposite"
+      "A fisherman tells a magistrate how he and his son found a drowned sailor washed up on the shore one night.",
+      "close"
      ]
     ],
     "evidence": [
-     "s4"
+     "s1",
+     "s3",
+     "s6",
+     "s7",
+     "s9",
+     "s11"
     ],
-    "kind": "stated",
-    "explain": "Sentence 4 says they did not land at the harbour but at a creek about two miles below it."
+    "kind": "inferred",
+    "explain": "Most of the excerpt is the fisherman's account to the magistrate of tripping over a young man's body on the sands and trying to revive him (s3 to s11)."
    },
    {
-    "skill": "characters.sequence-cause@T6",
-    "prompt": "According to the witness, why did the fishermen head back to shore?",
-    "answer": "A strong wind from the north began rising",
+    "skill": "characters.interactions@T6",
+    "prompt": "According to the fisherman, how did examining the body change the men's first idea about the dead man?",
+    "answer": "The dry clothes and warm body showed he had not drowned at sea.",
     "lures": [
      [
-      "They turned for port, and then a north wind rose",
-      "reversed"
-     ],
-     [
-      "It was about ten o'clock on a very dark night",
-      "true-irrelevant"
-     ],
-     [
-      "A north wind was rising, and their lantern went out",
-      "half-right"
-     ]
-    ],
-    "evidence": [
-     "s3"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 3 says they saw a strong northerly blast rising and so put in for port."
-   },
-   {
-    "skill": "infer.strongest-inference@T6",
-    "prompt": "What do the men's findings about the body most strongly suggest?",
-    "answer": "The man had died only a short time before",
-    "lures": [
-     [
-      "Something unusual had happened to the man",
+      "The examination showed them that something about his death seemed unusual.",
       "scope"
      ],
      [
-      "He had died recently, then been washed up by waves",
+      "The dry clothes showed he had not drowned but had died many hours before.",
       "half-right"
      ],
      [
-      "The man had drowned and washed up on shore",
+      "The wet clothes and cold body showed he had drowned at sea.",
       "opposite"
      ]
     ],
     "evidence": [
-     "s8",
-     "s9"
+     "s8"
     ],
     "kind": "inferred",
-    "explain": "The clothes were dry and the body was not yet cold, so the death was recent, but efforts to revive him failed (s8, s9)."
+    "explain": "In s8 the men first think the man drowned, but then they find his clothes are not wet and his body is not cold."
    }
   ]
  },
@@ -356,77 +866,57 @@
   "mode": "select",
   "original": [
    {
-    "skill": "details.key-details@T6",
-    "prompt": "According to the witness, where did the fishermen come ashore that night?",
-    "answer": "At a creek about two miles below the harbour",
+    "skill": "central.summary@T6",
+    "prompt": "Which choice best summarizes the excerpt?",
+    "answer": "A fisherman tells a magistrate how he and his companions found a young man's body on the shore one night.",
     "lures": [
      [
-      "At the harbour, as they usually did",
-      "opposite"
+      "A fisherman tells a magistrate how a strong wind forced his boat to land at a creek below the harbour.",
+      "too-narrow"
      ],
      [
-      "At a rocky point north of the town",
-      "plausible"
+      "A fisherman tells a magistrate how he saw a stranger strangle a young man on the dark shore.",
+      "half-right"
      ],
      [
-      "At the landing where Daniel Nugent lived",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s4"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 4 says they did not land at the harbour but at a creek about two miles below it."
-   },
-   {
-    "skill": "characters.sequence-cause@T6",
-    "prompt": "According to the witness, why did the fishermen head back to shore?",
-    "answer": "A strong wind from the north began rising",
-    "lures": [
-     [
-      "The moon had not yet risen to light the sea",
-      "true-irrelevant"
-     ],
-     [
-      "They had found a body lying on the sands",
-      "reversed"
-     ],
-     [
-      "Their boat was full after a long night of fishing",
+      "A kind magistrate questions a prisoner and quickly decides that he is guilty of a cruel murder.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s3"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 3 says they saw a strong northerly blast rising and so put in for port."
-   },
-   {
-    "skill": "infer.strongest-inference@T6",
-    "prompt": "What do the men's findings about the body most strongly suggest?",
-    "answer": "The man had died only a short time before",
-    "lures": [
-     [
-      "The man had drowned and washed up on shore",
-      "opposite"
-     ],
-     [
-      "The man had fallen from a fishing boat that night",
-      "plausible"
-     ],
-     [
-      "The man was still alive when the men found him",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s8",
-     "s9"
+     "s1",
+     "s3",
+     "s6",
+     "s7",
+     "s9",
+     "s11"
     ],
     "kind": "inferred",
-    "explain": "The clothes were dry and the body was not yet cold, so the death was recent, but efforts to revive him failed (s8, s9)."
+    "explain": "Most of the excerpt is the fisherman's account to the magistrate of tripping over a young man's body on the sands and trying to revive him (s3 to s11)."
+   },
+   {
+    "skill": "characters.interactions@T6",
+    "prompt": "According to the fisherman, how did examining the body change the men's first idea about the dead man?",
+    "answer": "The dry clothes and warm body showed he had not drowned at sea.",
+    "lures": [
+     [
+      "The wet clothes and cold body showed he had drowned at sea.",
+      "opposite"
+     ],
+     [
+      "The strong north wind showed he had been thrown onto the shore.",
+      "close"
+     ],
+     [
+      "The lantern light showed he was the fisherman's own missing son.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8"
+    ],
+    "kind": "inferred",
+    "explain": "In s8 the men first think the man drowned, but then they find his clothes are not wet and his body is not cold."
    }
   ],
   "rounds": [],
@@ -436,28 +926,28 @@
      "n": 1,
      "more": [
       [
-       "At the cottage of an old woman near the spot",
+       "A kind old magistrate looks at the narrator with some severity and asks who will act as witnesses.",
        "true-irrelevant"
       ],
       [
-       "Somewhere along the dark coast near the town",
+       "A fisherman tells a magistrate how he tripped over something on the dark sands while carrying his fishing tackle.",
        "scope"
       ],
       [
-       "At a creek two miles below, never used before",
+       "A fisherman tells a magistrate how he found a young man's body, and how an old woman brought the man back to life.",
        "half-right"
       ],
       [
-       "At the harbour, about two miles above the creek",
+       "A magistrate tells a fisherman how a young man's body was found on the shore near an old woman's cottage one night.",
        "reversed"
       ],
       [
-       "On the beach beside the magistrate's house",
+       "A group of witnesses tells a magistrate about a series of mysterious deaths along their coast that year.",
        "plausible"
       ],
       [
-       "Where the witness fell at his length on the sands",
-       "word-match"
+       "A fisherman tells a magistrate how he and his son found a drowned sailor washed up on the shore one night.",
+       "close"
       ]
      ]
     },
@@ -465,56 +955,27 @@
      "n": 2,
      "more": [
       [
-       "They usually landed at a creek below the harbour",
+       "His handsome face showed he was a young man of about twenty-five.",
        "true-irrelevant"
       ],
       [
-       "It was about ten o'clock on a very dark night",
-       "true-irrelevant"
-      ],
-      [
-       "A north wind was rising, and their lantern went out",
+       "The dry clothes showed he had not drowned but had died many hours before.",
        "half-right"
       ],
       [
-       "They turned for port, and then a north wind rose",
+       "Their belief that he had drowned made them ignore his dry clothes and warm body.",
        "reversed"
       ],
       [
-       "The weather made the sea unsafe for every boat",
+       "The examination showed them that something about his death seemed unusual.",
        "scope"
       ],
       [
-       "The witness's son had grown tired and seasick",
-       "plausible"
-      ]
-     ]
-    },
-    {
-     "n": 3,
-     "more": [
-      [
-       "The man was handsome and about twenty-five years old",
-       "true-irrelevant"
-      ],
-      [
-       "He had died recently, then been washed up by waves",
-       "half-right"
-      ],
-      [
-       "His dry clothes showed he had lain there for days",
-       "reversed"
-      ],
-      [
-       "Something unusual had happened to the man",
-       "scope"
-      ],
-      [
-       "He had died the moment before the witness tripped",
+       "The damp clothes and cooling body showed he had drowned only recently.",
        "close"
       ],
       [
-       "One of the fishermen had strangled the man",
+       "The cuts and bruises on his body showed he had fought hard with someone.",
        "plausible"
       ]
      ]
@@ -525,82 +986,55 @@
    {
     "n": 1,
     "options": [
-     "At a creek about two miles below the harbour",
-     "At the cottage of an old woman near the spot",
-     "At the harbour, about two miles above the creek",
-     "At a creek two miles below, never used before",
-     "On the beach beside the magistrate's house",
-     "At the harbour, as they usually did",
-     "Where the witness fell at his length on the sands",
-     "Somewhere along the dark coast near the town",
-     "At a rocky point north of the town",
-     "At the landing where Daniel Nugent lived"
+     "A kind magistrate questions a prisoner and quickly decides that he is guilty of a cruel murder.",
+     "A fisherman tells a magistrate how he found a young man's body, and how an old woman brought the man back to life.",
+     "A kind old magistrate looks at the narrator with some severity and asks who will act as witnesses.",
+     "A magistrate tells a fisherman how a young man's body was found on the shore near an old woman's cottage one night.",
+     "A fisherman tells a magistrate how he tripped over something on the dark sands while carrying his fishing tackle.",
+     "A fisherman tells a magistrate how a strong wind forced his boat to land at a creek below the harbour.",
+     "A fisherman tells a magistrate how he and his companions found a young man's body on the shore one night.",
+     "A fisherman tells a magistrate how he saw a stranger strangle a young man on the dark shore.",
+     "A group of witnesses tells a magistrate about a series of mysterious deaths along their coast that year.",
+     "A fisherman tells a magistrate how he and his son found a drowned sailor washed up on the shore one night."
     ],
     "probs": [
-     0.8,
-     0.01,
-     0.04,
-     0.07,
-     0.01,
-     0.03,
-     0.01,
      0.02,
-     0.005,
-     0.005
+     0.06,
+     0.02,
+     0.04,
+     0.03,
+     0.02,
+     0.65,
+     0.03,
+     0.02,
+     0.11
     ]
    },
    {
     "n": 2,
     "options": [
-     "They turned for port, and then a north wind rose",
-     "They usually landed at a creek below the harbour",
-     "The moon had not yet risen to light the sea",
-     "A strong wind from the north began rising",
-     "It was about ten o'clock on a very dark night",
-     "They had found a body lying on the sands",
-     "Their boat was full after a long night of fishing",
-     "A north wind was rising, and their lantern went out",
-     "The weather made the sea unsafe for every boat",
-     "The witness's son had grown tired and seasick"
+     "Their belief that he had drowned made them ignore his dry clothes and warm body.",
+     "The damp clothes and cooling body showed he had drowned only recently.",
+     "The examination showed them that something about his death seemed unusual.",
+     "The cuts and bruises on his body showed he had fought hard with someone.",
+     "The wet clothes and cold body showed he had drowned at sea.",
+     "The strong north wind showed he had been thrown onto the shore.",
+     "The lantern light showed he was the fisherman's own missing son.",
+     "His handsome face showed he was a young man of about twenty-five.",
+     "The dry clothes and warm body showed he had not drowned at sea.",
+     "The dry clothes showed he had not drowned but had died many hours before."
     ],
     "probs": [
-     0.08,
+     0.03,
+     0.03,
+     0.2,
      0.02,
-     0.02,
-     0.78,
-     0.03,
+     0.07,
      0.01,
      0.01,
-     0.03,
-     0.015,
-     0.005
-    ]
-   },
-   {
-    "n": 3,
-    "options": [
-     "The man had died only a short time before",
-     "One of the fishermen had strangled the man",
-     "He had died the moment before the witness tripped",
-     "The man was still alive when the men found him",
-     "Something unusual had happened to the man",
-     "The man had drowned and washed up on shore",
-     "The man had fallen from a fishing boat that night",
-     "His dry clothes showed he had lain there for days",
-     "He had died recently, then been washed up by waves",
-     "The man was handsome and about twenty-five years old"
-    ],
-    "probs": [
-     0.7,
-     0.03,
-     0.03,
-     0.03,
-     0.12,
-     0.03,
      0.01,
-     0.01,
-     0.03,
-     0.01
+     0.57,
+     0.05
     ]
    }
   ],
@@ -608,91 +1042,68 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "This is a Frankenstein excerpt, a standard high-school text. The strangled body is described without gore and suits ages 14 to 16. The old wording ('deposed', 'fell at his length') is understandable in context.",
   "questions": [
    {
     "n": 1,
-    "choice": "At a creek about two miles below the harbour",
+    "choice": "A fisherman tells a magistrate how he and his companions found a young man's body on the shore one night.",
     "evidence": [
-     "s4"
+     "s2",
+     "s3",
+     "s4",
+     "s6",
+     "s7",
+     "s10"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "At the harbour, about two miles above the creek",
+      "choice": "A fisherman tells a magistrate how he found a young man's body, and how an old woman brought the man back to life.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "At a creek two miles below, never used before",
+      "choice": "A magistrate tells a fisherman how a young man's body was found on the shore near an old woman's cottage one night.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "At the harbour, as they usually did",
+      "choice": "A fisherman tells a magistrate how he and his son found a drowned sailor washed up on the shore one night.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "s4 says they did not land at the harbour but, as they had been accustomed, at a creek about two miles below. That rules out both harbour options and the 'never used before' option."
+    "note": "Sound question with one clear answer. Each wrong choice fails on one specific point. The first says the man was revived, but s9 says 'in vain'. The second reverses the speaker roles (s3). The fourth calls him a drowned sailor, but s8 rules out drowning, and it also leaves out the brother-in-law."
    },
    {
     "n": 2,
-    "choice": "A strong wind from the north began rising",
-    "evidence": [
-     "s3"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "They turned for port, and then a north wind rose",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "It was about ten o'clock on a very dark night",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "A north wind was rising, and their lantern went out",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     }
-    ],
-    "note": "s3 says they saw a strong northerly blast rising and 'accordingly' put in for port. The first lure reverses cause and effect. The time and darkness are setting details from s3 and s4, not the reason. The lantern did not go out; the men use it later in s7."
-   },
-   {
-    "n": 3,
-    "choice": "The man had died only a short time before",
+    "choice": "The dry clothes and warm body showed he had not drowned at sea.",
     "evidence": [
      "s8"
     ],
-    "oneAnswer": true,
+    "oneAnswer": false,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "Something unusual had happened to the man",
+      "choice": "The examination showed them that something about his death seemed unusual.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "The man had drowned and washed up on shore",
+      "choice": "The wet clothes and cold body showed he had drowned at sea.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "He had died recently, then been washed up by waves",
+      "choice": "The dry clothes showed he had not drowned but had died many hours before.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "s8 says the body was 'not then cold', which points directly to a recent death. The dry clothes rule out drowning and being washed ashore, so both the drowning lure and the half-right 'died recently, then washed up' lure are wrong. Possible concern: 'Something unusual had happened' is technically true, since a dry, warm body on the sands is odd. It is much vaguer than A, so 'most strongly' still points to A, but a strict reader could argue for it. Consider rewording this lure so it is clearly weaker or partly unsupported, for example 'The man had been ill for a long time'."
+    "note": "There are two defensible answers. The first choice is vague but true: once they found dry clothes and a body that was not cold, the death did seem unusual and not a drowning. A careful reader could defend it, so it should be replaced with a clearly false choice. The second choice reverses s8. The fourth contradicts 'the body was not then cold'. The skill label also does not fit. This question tests a key detail and the inference drawn from it, not interactions between characters. It would be better tagged as key details or inference."
    }
   ]
  },
@@ -700,7 +1111,7 @@
  "noPassage": [
   {
    "id": "frankenstein-t6-019#0",
-   "choice": "At a creek about two miles below the harbour",
+   "choice": "A fisherman tells a magistrate how he and his companions found a young man's body on the shore one night.",
    "confidence": 0.6,
    "basis": "recall",
    "model": {
@@ -710,21 +1121,11 @@
   },
   {
    "id": "frankenstein-t6-019#1",
-   "choice": "A strong wind from the north began rising",
-   "confidence": 0.5,
-   "basis": "recall",
+   "choice": "The examination showed them that something about his death seemed unusual.",
+   "confidence": 0.3,
+   "basis": "guess",
    "model": {
     "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "frankenstein-t6-019#2",
-   "choice": "Something unusual had happened to the man",
-   "confidence": 0.45,
-   "basis": "recall",
-   "model": {
-    "model": "opus",
     "effort": "medium"
    }
   }
@@ -732,9 +1133,9 @@
  "noPassage2": [
   {
    "id": "frankenstein-t6-019#0",
-   "choice": "At a creek about two miles below the harbour",
-   "confidence": 0.5,
-   "basis": "recall",
+   "choice": "A fisherman tells a magistrate how he and his companions found a young man's body on the shore one night.",
+   "confidence": 0.4,
+   "basis": "guess",
    "model": {
     "model": "haiku",
     "effort": "medium"
@@ -742,23 +1143,24 @@
   },
   {
    "id": "frankenstein-t6-019#1",
-   "choice": "A strong wind from the north began rising",
-   "confidence": 0.5,
-   "basis": "recall",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "frankenstein-t6-019#2",
-   "choice": "Something unusual had happened to the man",
-   "confidence": 0.4,
+   "choice": "The examination showed them that something about his death seemed unusual.",
+   "confidence": 0.35,
    "basis": "guess",
    "model": {
     "model": "haiku",
     "effort": "medium"
    }
   }
- ]
+ ],
+ "retag": {
+  "0": {
+   "from": "central.summary@T6",
+   "target": "central.summary@T6",
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   },
+   "graphVersion": 2
+  }
+ }
 }

@@ -1,7 +1,11 @@
 {
  "id": "emma-t7-001",
  "band": "T7",
- "rerun": "full1",
+ "force": [
+  "central.theme@T7",
+  "details.cite-evidence@T7",
+  "sentences.transitions@T7"
+ ],
  "previous": [
   {
    "writer": {
@@ -231,6 +235,538 @@
      }
     }
    ]
+  },
+  {
+   "rerun": "full1",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "Sentence 1 states exactly what Mrs. Goddard's note asked for, so a fair 'according to the text' question exists."
+     },
+     {
+      "skill": "characters.sequence-cause",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The request (s1) leads to an invitation and to the evening no longer being dreaded (s2), a clear cause and result."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "'Close' in 'close of the present day' has several meanings, and the reference to 'the evening' in s2 shows it means 'end.'"
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, what did Mrs. Goddard's note ask for?",
+      "answer": "permission to bring Miss Smith with her",
+      "lures": [
+       [
+        "permission to bring Miss Smith, a stranger to Emma",
+        "half-right"
+       ],
+       [
+        "permission to bring all her pupils with her",
+        "scope"
+       ],
+       [
+        "permission to send Miss Smith in her place",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says the note requested 'to be allowed to bring Miss Smith with her.'"
+     },
+     {
+      "skill": "characters.sequence-cause@T7",
+      "prompt": "Based on the passage, what was one result of Mrs. Goddard's request?",
+      "answer": "Emma no longer dreaded the coming evening.",
+      "lures": [
+       [
+        "Emma had long felt interest in Miss Smith.",
+        "true-irrelevant"
+       ],
+       [
+        "Emma sent an invitation, though a rather cool one.",
+        "half-right"
+       ],
+       [
+        "Emma began to dread the coming evening.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 says that after the invitation was returned, the evening was 'no longer dreaded.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in sentence 1, the word \"close\" most nearly means",
+      "answer": "end",
+      "lures": [
+       [
+        "beginning",
+        "reversed"
+       ],
+       [
+        "climax",
+        "scope"
+       ],
+       [
+        "nearness",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "The 'close of the present day' is the evening that sentence 2 mentions, so 'close' means the end of the day."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, what did Mrs. Goddard's note ask for?",
+      "answer": "permission to bring Miss Smith with her",
+      "lures": [
+       [
+        "permission to send Miss Smith in her place",
+        "close"
+       ],
+       [
+        "that Emma call on Miss Smith at school",
+        "plausible"
+       ],
+       [
+        "that Emma take an interest in Miss Smith",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says the note requested 'to be allowed to bring Miss Smith with her.'"
+     },
+     {
+      "skill": "characters.sequence-cause@T7",
+      "prompt": "Based on the passage, what was one result of Mrs. Goddard's request?",
+      "answer": "Emma no longer dreaded the coming evening.",
+      "lures": [
+       [
+        "Emma began to dread the coming evening.",
+        "opposite"
+       ],
+       [
+        "Miss Smith grew eager to meet Emma.",
+        "plausible"
+       ],
+       [
+        "Emma had long felt interest in Miss Smith.",
+        "true-irrelevant"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 says that after the invitation was returned, the evening was 'no longer dreaded.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in sentence 1, the word \"close\" most nearly means",
+      "answer": "end",
+      "lures": [
+       [
+        "nearness",
+        "plausible"
+       ],
+       [
+        "shutting",
+        "close"
+       ],
+       [
+        "warmth",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "The 'close of the present day' is the evening that sentence 2 mentions, so 'close' means the end of the day."
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "permission to bring all her pupils with her",
+         "scope"
+        ],
+        [
+         "permission to bring Miss Smith, a stranger to Emma",
+         "half-right"
+        ],
+        [
+         "permission for Miss Smith to bring her along",
+         "reversed"
+        ],
+        [
+         "a description of Miss Smith's admired beauty",
+         "true-irrelevant"
+        ],
+        [
+         "that Emma send her carriage that evening",
+         "plausible"
+        ],
+        [
+         "that Emma ask Miss Smith to stay the night",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "Miss Smith was a girl of seventeen.",
+         "true-irrelevant"
+        ],
+        [
+         "Emma sent an invitation, though a rather cool one.",
+         "half-right"
+        ],
+        [
+         "Mrs. Goddard no longer dreaded the coming evening.",
+         "reversed"
+        ],
+        [
+         "Emma no longer dreaded any evening at home.",
+         "scope"
+        ],
+        [
+         "Emma's dread of the evening prompted the note.",
+         "reversed"
+        ],
+        [
+         "Emma resolved to make Miss Smith her friend.",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "invitation",
+         "true-irrelevant"
+        ],
+        [
+         "morning",
+         "true-irrelevant"
+        ],
+        [
+         "climax",
+         "scope"
+        ],
+        [
+         "beginning",
+         "reversed"
+        ],
+        [
+         "stuffiness",
+         "plausible"
+        ],
+        [
+         "secrecy",
+         "plausible"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "permission to bring Miss Smith with her",
+       "permission to send Miss Smith in her place",
+       "that Emma send her carriage that evening",
+       "a description of Miss Smith's admired beauty",
+       "that Emma call on Miss Smith at school",
+       "that Emma ask Miss Smith to stay the night",
+       "permission to bring all her pupils with her",
+       "permission to bring Miss Smith, a stranger to Emma",
+       "permission for Miss Smith to bring her along",
+       "that Emma take an interest in Miss Smith"
+      ],
+      "probs": [
+       0.72,
+       0.03,
+       0.01,
+       0.02,
+       0.01,
+       0.01,
+       0.03,
+       0.12,
+       0.03,
+       0.02
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "Mrs. Goddard no longer dreaded the coming evening.",
+       "Emma had long felt interest in Miss Smith.",
+       "Emma no longer dreaded the coming evening.",
+       "Emma no longer dreaded any evening at home.",
+       "Miss Smith was a girl of seventeen.",
+       "Miss Smith grew eager to meet Emma.",
+       "Emma sent an invitation, though a rather cool one.",
+       "Emma's dread of the evening prompted the note.",
+       "Emma resolved to make Miss Smith her friend.",
+       "Emma began to dread the coming evening."
+      ],
+      "probs": [
+       0.01,
+       0.06,
+       0.62,
+       0.03,
+       0.02,
+       0.01,
+       0.03,
+       0.02,
+       0.07,
+       0.13
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "end",
+       "shutting",
+       "morning",
+       "climax",
+       "nearness",
+       "stuffiness",
+       "warmth",
+       "secrecy",
+       "invitation",
+       "beginning"
+      ],
+      "probs": [
+       0.72,
+       0.05,
+       0.02,
+       0.04,
+       0.05,
+       0.01,
+       0.01,
+       0.01,
+       0.01,
+       0.08
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "permission to bring Miss Smith with her",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "permission to send Miss Smith in her place",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "permission to bring all her pupils with her",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "permission to bring Miss Smith, a stranger to Emma",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      " note": "",
+      "note": "Choice 4 is wrong because the note did not describe Miss Smith, and the text says Emma 'knew very well by sight' and had long been interested in her. A very sharp reader might argue that knowing someone only by sight still leaves her socially a stranger. That reading does not change the key, because choice 1 is plainly right and choice 4 adds a claim the note never makes. To remove the argument, consider rewording choice 4 to 'someone Emma had never seen.'"
+     },
+     {
+      "n": 2,
+      "choice": "Emma no longer dreaded the coming evening.",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Emma had long felt interest in Miss Smith.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Emma sent an invitation, though a rather cool one.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Emma began to dread the coming evening.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "This is a strong cause-and-effect item. Choice 1 is true in the text but happened before the request, so it is a cause or background, not a result. That makes it a fair, well-built lure. Choice 3 is ruled out by 'A very gracious invitation.' Choice 4 says the opposite of s2."
+     },
+     {
+      "n": 3,
+      "choice": "end",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "climax",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "nearness",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "beginning",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "'Close of the present day' clearly means its end, and s2 backs this up by referring to 'the evening.' 'Nearness' is a good multiple-meaning lure because it is the common adjective sense of 'close.' 'Climax' is weak but not absurd."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "emma-t7-001#0",
+     "choice": "permission to bring Miss Smith, a stranger to Emma",
+     "confidence": 0.5,
+     "basis": "recall",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "emma-t7-001#1",
+     "choice": "Emma sent an invitation, though a rather cool one.",
+     "confidence": 0.4,
+     "basis": "recall",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "emma-t7-001#2",
+     "choice": "end",
+     "confidence": 0.5,
+     "basis": "knowledge",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "emma-t7-001#0",
+     "choice": "permission to bring Miss Smith with her",
+     "confidence": 0.8,
+     "basis": "recall",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "emma-t7-001#1",
+     "choice": "Emma no longer dreaded the coming evening.",
+     "confidence": 0.35,
+     "basis": "guess",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "emma-t7-001#2",
+     "choice": "end",
+     "confidence": 0.6,
+     "basis": "knowledge",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -240,45 +776,36 @@
   },
   "skills": [
    {
-    "skill": "details.key-details@T7",
+    "skill": "details.cite-evidence@T7",
     "evidence": [
      "s1"
     ],
-    "why": "Sentence 1 states exactly what Mrs. Goddard's note asked for, so a fair 'according to the text' question exists."
+    "why": "Sentence 1 states plainly why Emma was interested in Miss Smith, so a claim can be matched to one exact quotation."
    },
    {
-    "skill": "characters.sequence-cause",
+    "skill": "sentences.transitions@T7",
     "evidence": [
-     "s1",
-     "s2"
+     "s1"
     ],
-    "why": "The request (s1) leads to an invitation and to the evening no longer being dreaded (s2), a clear cause and result."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "why": "'Close' in 'close of the present day' has several meanings, and the reference to 'the evening' in s2 shows it means 'end.'"
+    "why": "In sentence 1, 'for' links 'a most welcome request' to the reason it was welcome, which makes a clear cause relation."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, what did Mrs. Goddard's note ask for?",
-    "answer": "permission to bring Miss Smith with her",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The passage suggests that Emma's interest in Miss Smith came mainly from how Miss Smith looked. Which quotation best supports this claim?",
+    "answer": "\"on account of her beauty\"",
     "lures": [
      [
-      "permission to bring Miss Smith, a stranger to Emma",
-      "half-right"
+      "\"a girl of seventeen\"",
+      "true-irrelevant"
      ],
      [
-      "permission to bring all her pupils with her",
-      "scope"
+      "\"to be allowed to bring Miss Smith\"",
+      "true-irrelevant"
      ],
      [
-      "permission to send Miss Smith in her place",
+      "\"had long felt an interest in\"",
       "close"
      ]
     ],
@@ -286,57 +813,31 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "Sentence 1 says the note requested 'to be allowed to bring Miss Smith with her.'"
+    "explain": "Sentence 1 says Emma's interest was 'on account of her beauty', which gives the reason for it."
    },
    {
-    "skill": "characters.sequence-cause@T7",
-    "prompt": "Based on the passage, what was one result of Mrs. Goddard's request?",
-    "answer": "Emma no longer dreaded the coming evening.",
+    "skill": "sentences.transitions@T7",
+    "prompt": "In sentence 1, Emma calls Mrs. Goddard's note \"a most welcome request: for Miss Smith was a girl of seventeen.\" How does the word \"for\" relate what follows it to what comes before it?",
+    "answer": "It gives the reason the request was welcome",
     "lures": [
      [
-      "Emma had long felt interest in Miss Smith.",
-      "true-irrelevant"
-     ],
-     [
-      "Emma sent an invitation, though a rather cool one.",
+      "It gives the reason Mrs. Goddard sent the request",
       "half-right"
      ],
      [
-      "Emma began to dread the coming evening.",
-      "opposite"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 2 says that after the invitation was returned, the evening was 'no longer dreaded.'"
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in sentence 1, the word \"close\" most nearly means",
-    "answer": "end",
-    "lures": [
-     [
-      "beginning",
+      "It gives the result of the request being welcome",
       "reversed"
      ],
      [
-      "climax",
-      "scope"
-     ],
-     [
-      "nearness",
-      "plausible"
+      "It describes the girl Mrs. Goddard wished to bring",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
-     "s1",
-     "s2"
+     "s1"
     ],
     "kind": "inferred",
-    "explain": "The 'close of the present day' is the evening that sentence 2 mentions, so 'close' means the end of the day."
+    "explain": "After 'for', the text explains why the request was welcome: Emma had long been interested in Miss Smith."
    }
   ]
  },
@@ -355,78 +856,52 @@
   "mode": "select",
   "original": [
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, what did Mrs. Goddard's note ask for?",
-    "answer": "permission to bring Miss Smith with her",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The passage suggests that Emma's interest in Miss Smith came mainly from how Miss Smith looked. Which quotation best supports this claim?",
+    "answer": "\"on account of her beauty\"",
     "lures": [
      [
-      "permission to send Miss Smith in her place",
+      "\"had long felt an interest in\"",
       "close"
      ],
      [
-      "that Emma call on Miss Smith at school",
-      "plausible"
+      "\"requesting, in most respectful terms\"",
+      "other-character"
      ],
      [
-      "that Emma take an interest in Miss Smith",
-      "word-match"
+      "\"a girl of seventeen\"",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "Sentence 1 says the note requested 'to be allowed to bring Miss Smith with her.'"
+    "explain": "Sentence 1 says Emma's interest was 'on account of her beauty', which gives the reason for it."
    },
    {
-    "skill": "characters.sequence-cause@T7",
-    "prompt": "Based on the passage, what was one result of Mrs. Goddard's request?",
-    "answer": "Emma no longer dreaded the coming evening.",
+    "skill": "sentences.transitions@T7",
+    "prompt": "In sentence 1, Emma calls Mrs. Goddard's note \"a most welcome request: for Miss Smith was a girl of seventeen.\" How does the word \"for\" relate what follows it to what comes before it?",
+    "answer": "It gives the reason the request was welcome",
     "lures": [
      [
-      "Emma began to dread the coming evening.",
-      "opposite"
-     ],
-     [
-      "Miss Smith grew eager to meet Emma.",
+      "It shows a contrast with the request just named",
       "plausible"
      ],
      [
-      "Emma had long felt interest in Miss Smith.",
-      "true-irrelevant"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 2 says that after the invitation was returned, the evening was 'no longer dreaded.'"
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in sentence 1, the word \"close\" most nearly means",
-    "answer": "end",
-    "lures": [
-     [
-      "nearness",
-      "plausible"
+      "It adds one more request to the first one",
+      "word-match"
      ],
      [
-      "shutting",
+      "It gives an example of a respectful request",
       "close"
-     ],
-     [
-      "warmth",
-      "plausible"
      ]
     ],
     "evidence": [
-     "s1",
-     "s2"
+     "s1"
     ],
     "kind": "inferred",
-    "explain": "The 'close of the present day' is the evening that sentence 2 mentions, so 'close' means the end of the day."
+    "explain": "After 'for', the text explains why the request was welcome: Emma had long been interested in Miss Smith."
    }
   ],
   "rounds": [],
@@ -436,28 +911,28 @@
      "n": 1,
      "more": [
       [
-       "permission to bring all her pupils with her",
-       "scope"
-      ],
-      [
-       "permission to bring Miss Smith, a stranger to Emma",
-       "half-right"
-      ],
-      [
-       "permission for Miss Smith to bring her along",
-       "reversed"
-      ],
-      [
-       "a description of Miss Smith's admired beauty",
+       "\"to be allowed to bring Miss Smith\"",
        "true-irrelevant"
       ],
       [
-       "that Emma send her carriage that evening",
-       "plausible"
+       "\"A very gracious invitation was returned\"",
+       "true-irrelevant"
       ],
       [
-       "that Emma ask Miss Smith to stay the night",
-       "plausible"
+       "\"the evening no longer dreaded\"",
+       "true-irrelevant"
+      ],
+      [
+       "\"a most welcome request\"",
+       "scope"
+      ],
+      [
+       "\"the fair mistress of the mansion\"",
+       "other-character"
+      ],
+      [
+       "\"looking forward to exactly such a close\"",
+       "word-match"
       ]
      ]
     },
@@ -465,56 +940,27 @@
      "n": 2,
      "more": [
       [
-       "Miss Smith was a girl of seventeen.",
-       "true-irrelevant"
+       "It gives the result of the request being welcome",
+       "reversed"
       ],
       [
-       "Emma sent an invitation, though a rather cool one.",
+       "It gives the reason Mrs. Goddard sent the request",
        "half-right"
       ],
       [
-       "Mrs. Goddard no longer dreaded the coming evening.",
-       "reversed"
-      ],
-      [
-       "Emma no longer dreaded any evening at home.",
+       "It explains why Emma welcomes every such request",
        "scope"
       ],
       [
-       "Emma's dread of the evening prompted the note.",
-       "reversed"
-      ],
-      [
-       "Emma resolved to make Miss Smith her friend.",
-       "plausible"
-      ]
-     ]
-    },
-    {
-     "n": 3,
-     "more": [
-      [
-       "invitation",
+       "It describes the girl Mrs. Goddard wished to bring",
        "true-irrelevant"
       ],
       [
-       "morning",
-       "true-irrelevant"
+       "It limits how welcome the request truly was",
+       "opposite"
       ],
       [
-       "climax",
-       "scope"
-      ],
-      [
-       "beginning",
-       "reversed"
-      ],
-      [
-       "stuffiness",
-       "plausible"
-      ],
-      [
-       "secrecy",
+       "It shows the time at which the request arrived",
        "plausible"
       ]
      ]
@@ -525,82 +971,55 @@
    {
     "n": 1,
     "options": [
-     "permission to bring Miss Smith with her",
-     "permission to send Miss Smith in her place",
-     "that Emma send her carriage that evening",
-     "a description of Miss Smith's admired beauty",
-     "that Emma call on Miss Smith at school",
-     "that Emma ask Miss Smith to stay the night",
-     "permission to bring all her pupils with her",
-     "permission to bring Miss Smith, a stranger to Emma",
-     "permission for Miss Smith to bring her along",
-     "that Emma take an interest in Miss Smith"
+     "\"looking forward to exactly such a close\"",
+     "\"the evening no longer dreaded\"",
+     "\"had long felt an interest in\"",
+     "\"A very gracious invitation was returned\"",
+     "\"a girl of seventeen\"",
+     "\"a most welcome request\"",
+     "\"the fair mistress of the mansion\"",
+     "\"to be allowed to bring Miss Smith\"",
+     "\"requesting, in most respectful terms\"",
+     "\"on account of her beauty\""
     ],
     "probs": [
-     0.72,
-     0.03,
-     0.01,
-     0.02,
      0.01,
      0.01,
      0.03,
-     0.12,
+     0.01,
      0.03,
-     0.02
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.87
     ]
    },
    {
     "n": 2,
     "options": [
-     "Mrs. Goddard no longer dreaded the coming evening.",
-     "Emma had long felt interest in Miss Smith.",
-     "Emma no longer dreaded the coming evening.",
-     "Emma no longer dreaded any evening at home.",
-     "Miss Smith was a girl of seventeen.",
-     "Miss Smith grew eager to meet Emma.",
-     "Emma sent an invitation, though a rather cool one.",
-     "Emma's dread of the evening prompted the note.",
-     "Emma resolved to make Miss Smith her friend.",
-     "Emma began to dread the coming evening."
+     "It gives the reason Mrs. Goddard sent the request",
+     "It shows a contrast with the request just named",
+     "It describes the girl Mrs. Goddard wished to bring",
+     "It shows the time at which the request arrived",
+     "It gives the reason the request was welcome",
+     "It adds one more request to the first one",
+     "It gives the result of the request being welcome",
+     "It gives an example of a respectful request",
+     "It explains why Emma welcomes every such request",
+     "It limits how welcome the request truly was"
     ],
     "probs": [
-     0.01,
-     0.06,
-     0.62,
-     0.03,
-     0.02,
-     0.01,
-     0.03,
-     0.02,
-     0.07,
-     0.13
-    ]
-   },
-   {
-    "n": 3,
-    "options": [
-     "end",
-     "shutting",
-     "morning",
-     "climax",
-     "nearness",
-     "stuffiness",
-     "warmth",
-     "secrecy",
-     "invitation",
-     "beginning"
-    ],
-    "probs": [
-     0.72,
-     0.05,
-     0.02,
-     0.04,
      0.05,
      0.01,
+     0.02,
+     0.01,
+     0.85,
+     0.01,
+     0.02,
      0.01,
      0.01,
-     0.01,
-     0.08
+     0.01
     ]
    }
   ],
@@ -608,11 +1027,39 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The passage, from Jane Austen's Emma, is suitable for readers aged 16 to 18. Its period style (\"fair mistress of the mansion\", the semicolon-and-colon syntax) is normal for SAT-level reading and should not confuse this age group.",
   "questions": [
    {
     "n": 1,
-    "choice": "permission to bring Miss Smith with her",
+    "choice": "\"on account of her beauty\"",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "\"had long felt an interest in\"",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "\"a girl of seventeen\"",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
+     },
+     {
+      "choice": "\"to be allowed to bring Miss Smith\"",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The answer is correct and the only defensible one. The problem is that the claim in the prompt (\"how Miss Smith looked\") paraphrases the answer almost word for word, so a reader can match \"looked\" to \"beauty\" without reading the passage. That weakens the cite-evidence test, which is why skillOk is false. \"had long felt an interest in\" is a good lure because it shows interest but not the reason for it. The other two lures have nothing to do with appearance. Fix: state the claim less transparently, for example \"Emma's interest in Miss Smith was based on a quality she could observe without knowing her personally.\" Better still, replace the lures with other appearance-adjacent or cause-like phrases from the text."
+   },
+   {
+    "n": 2,
+    "choice": "It gives the reason the request was welcome",
     "evidence": [
      "s1"
     ],
@@ -621,80 +1068,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "permission to send Miss Smith in her place",
+      "choice": "It gives the reason Mrs. Goddard sent the request",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "permission to bring all her pupils with her",
+      "choice": "It describes the girl Mrs. Goddard wished to bring",
       "obviousWithoutReading": false,
-      "temptingWithText": false
+      "temptingWithText": true
      },
      {
-      "choice": "permission to bring Miss Smith, a stranger to Emma",
+      "choice": "It gives the result of the request being welcome",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    " note": "",
-    "note": "Choice 4 is wrong because the note did not describe Miss Smith, and the text says Emma 'knew very well by sight' and had long been interested in her. A very sharp reader might argue that knowing someone only by sight still leaves her socially a stranger. That reading does not change the key, because choice 1 is plainly right and choice 4 adds a claim the note never makes. To remove the argument, consider rewording choice 4 to 'someone Emma had never seen.'"
-   },
-   {
-    "n": 2,
-    "choice": "Emma no longer dreaded the coming evening.",
-    "evidence": [
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Emma had long felt interest in Miss Smith.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "Emma sent an invitation, though a rather cool one.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "Emma began to dread the coming evening.",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     }
-    ],
-    "note": "This is a strong cause-and-effect item. Choice 1 is true in the text but happened before the request, so it is a cause or background, not a result. That makes it a fair, well-built lure. Choice 3 is ruled out by 'A very gracious invitation.' Choice 4 says the opposite of s2."
-   },
-   {
-    "n": 3,
-    "choice": "end",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "climax",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     },
-     {
-      "choice": "nearness",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "beginning",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     }
-    ],
-    "note": "'Close of the present day' clearly means its end, and s2 backs this up by referring to 'the evening.' 'Nearness' is a good multiple-meaning lure because it is the common adjective sense of 'close.' 'Climax' is weak but not absurd."
+    "note": "\"For\" is a causal conjunction here, explaining why the request was \"most welcome.\" It is a good transitions item with plausible lures. Two cautions. (1) The prompt says \"Emma calls Mrs. Goddard's note...\", but the words belong to the narrator, in free indirect style that reflects Emma's view. Rephrase to \"The narrator calls...\" or \"In sentence 1, the note is called...\". (2) \"It describes the girl Mrs. Goddard wished to bring\" is literally true of what follows \"for\", but it describes content rather than the logical relationship the question asks about. It stays defensibly wrong only if the prompt keeps the stress on how \"for\" relates the two parts, which it currently does."
    }
   ]
  },
@@ -702,9 +1091,9 @@
  "noPassage": [
   {
    "id": "emma-t7-001#0",
-   "choice": "permission to bring Miss Smith, a stranger to Emma",
-   "confidence": 0.5,
-   "basis": "recall",
+   "choice": "\"on account of her beauty\"",
+   "confidence": 0.93,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -712,21 +1101,11 @@
   },
   {
    "id": "emma-t7-001#1",
-   "choice": "Emma sent an invitation, though a rather cool one.",
-   "confidence": 0.4,
+   "choice": "It gives the reason the request was welcome",
+   "confidence": 0.85,
    "basis": "recall",
    "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "emma-t7-001#2",
-   "choice": "end",
-   "confidence": 0.5,
-   "basis": "knowledge",
-   "model": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "medium"
    }
   }
@@ -734,9 +1113,9 @@
  "noPassage2": [
   {
    "id": "emma-t7-001#0",
-   "choice": "permission to bring Miss Smith with her",
+   "choice": "\"on account of her beauty\"",
    "confidence": 0.8,
-   "basis": "recall",
+   "basis": "wording",
    "model": {
     "model": "haiku",
     "effort": "medium"
@@ -744,23 +1123,24 @@
   },
   {
    "id": "emma-t7-001#1",
-   "choice": "Emma no longer dreaded the coming evening.",
-   "confidence": 0.35,
-   "basis": "guess",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "emma-t7-001#2",
-   "choice": "end",
-   "confidence": 0.6,
+   "choice": "It gives the reason the request was welcome",
+   "confidence": 0.9,
    "basis": "knowledge",
    "model": {
     "model": "haiku",
     "effort": "medium"
    }
   }
- ]
+ ],
+ "retag": {
+  "0": {
+   "from": "details.cite-evidence@T7",
+   "target": "details.cite-evidence@T7",
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   },
+   "graphVersion": 2
+  }
+ }
 }

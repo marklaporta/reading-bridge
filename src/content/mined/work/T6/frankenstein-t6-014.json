@@ -1,7 +1,11 @@
 {
  "id": "frankenstein-t6-014",
  "band": "T6",
- "rerun": "full1",
+ "force": [
+  "central.theme@T6",
+  "central.summary@T6",
+  "characters.interactions@T6"
+ ],
  "previous": [
   {
    "writer": {
@@ -705,6 +709,548 @@
      }
     }
    ]
+  },
+  {
+   "rerun": "full1",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T6",
+      "evidence": [
+       "s3"
+      ],
+      "why": "Sentence 3 is a tricky sentence whose meaning depends on 'detrimental', 'reflect' and who causes the excess, so a fair paraphrase question exists."
+     },
+     {
+      "skill": "argument.claims-evidence@T6",
+      "evidence": [
+       "s6",
+       "s7",
+       "s8"
+      ],
+      "why": "The speaker claims his request is 'reasonable and moderate' and backs it with reasons: the pair would be cut off from the world and their lives would be harmless."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "evidence": [
+       "s4",
+       "s5",
+       "s10",
+       "s11"
+      ],
+      "why": "The conditional 'If any being felt emotions of benevolence' and the plea to excite 'the sympathy of some existing thing' imply no one has shown him kindness, though this is never stated."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T6",
+      "prompt": "Read sentence 3: \"This passion is detrimental to me, for you do not reflect that you are the cause of its excess.\" What does this sentence mean?",
+      "answer": "His anger hurts his own case, and you fail to see you made it so strong.",
+      "lures": [
+       [
+        "His anger hurts you, and he fails to see that he made it so strong himself.",
+        "reversed"
+       ],
+       [
+        "His anger hurts his own case, and he fails to see that he caused it.",
+        "reversed"
+       ],
+       [
+        "His anger hurts his own case, and you made him this angry on purpose.",
+        "half-right"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "'Detrimental to me' means harmful to the speaker, and 'you are the cause of its excess' blames the listener for how strong the anger has become."
+     },
+     {
+      "skill": "argument.claims-evidence@T6",
+      "prompt": "In sentences 6 to 8, the speaker claims his request is \"reasonable and moderate.\" Which reason does he give to support this claim?",
+      "answer": "The two of them would live apart from people and harm no one.",
+      "lures": [
+       [
+        "The two of them would live apart from people and be truly happy.",
+        "half-right"
+       ],
+       [
+        "He would make peace with all humans for the sake of one kind friend.",
+        "true-irrelevant"
+       ],
+       [
+        "A companion would make him gentle enough to live among people.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s7",
+       "s8"
+      ],
+      "kind": "stated",
+      "explain": "Sentences 7 and 8 say the pair would be 'cut off from all the world' and their lives would be 'harmless.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "Based on sentences 4, 5, 10 and 11, which idea about the speaker is most strongly supported?",
+      "answer": "So far, no living being has shown him any kindness or sympathy.",
+      "lures": [
+       [
+        "So far, no living being has shown him kindness, and he no longer wants any.",
+        "half-right"
+       ],
+       [
+        "He thinks a mate as hideous as himself would be enough to content him.",
+        "true-irrelevant"
+       ],
+       [
+        "His creator alone has refused to show him any kindness or sympathy.",
+        "scope"
+       ]
+      ],
+      "evidence": [
+       "s4",
+       "s5",
+       "s10",
+       "s11"
+      ],
+      "kind": "inferred",
+      "explain": "He speaks of kindness only as an 'if', calls such hopes 'dreams', and begs to excite 'the sympathy of some existing thing,' showing he has had none."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "sentences.sentence-meaning@T6",
+      "prompt": "Read sentence 3: \"This passion is detrimental to me, for you do not reflect that you are the cause of its excess.\" What does this sentence mean?",
+      "answer": "His anger hurts his own case, and you fail to see you made it so strong.",
+      "lures": [
+       [
+        "His anger hurts you, and he fails to see that he made it so strong himself.",
+        "reversed"
+       ],
+       [
+        "His anger helps his own case, because it shows you how badly he suffers.",
+        "opposite"
+       ],
+       [
+        "His anger hurts his own case, but it will fade once you agree to help.",
+        "half-right"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "'Detrimental to me' means harmful to the speaker, and 'you are the cause of its excess' blames the listener for how strong the anger has become."
+     },
+     {
+      "skill": "argument.claims-evidence@T6",
+      "prompt": "In sentences 6 to 8, the speaker claims his request is \"reasonable and moderate.\" Which reason does he give to support this claim?",
+      "answer": "The two of them would live apart from people and harm no one.",
+      "lures": [
+       [
+        "His creator owes him a debt for making him so ugly and alone.",
+        "plausible"
+       ],
+       [
+        "A companion would make him gentle enough to live among people.",
+        "opposite"
+       ],
+       [
+        "His rage will grow worse each day that his request is refused.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s7",
+       "s8"
+      ],
+      "kind": "stated",
+      "explain": "Sentences 7 and 8 say the pair would be 'cut off from all the world' and their lives would be 'harmless.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "Based on sentences 4, 5, 10 and 11, which idea about the speaker is most strongly supported?",
+      "answer": "So far, no living being has shown him any kindness or sympathy.",
+      "lures": [
+       [
+        "Several people once pitied him but later turned away from him.",
+        "close"
+       ],
+       [
+        "He has never wanted friendship or kindness from any living being.",
+        "opposite"
+       ],
+       [
+        "His creator has helped him often but refuses this one request.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s4",
+       "s5",
+       "s10",
+       "s11"
+      ],
+      "kind": "inferred",
+      "explain": "He speaks of kindness only as an 'if', calls such hopes 'dreams', and begs to excite 'the sympathy of some existing thing,' showing he has had none."
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "He would repay any kindness shown to him a hundred times over.",
+         "true-irrelevant"
+        ],
+        [
+         "He meant to speak calmly, but his rage twisted his face into horrible shapes.",
+         "true-irrelevant"
+        ],
+        [
+         "Strong feelings always do harm, whoever feels them and whatever has caused them.",
+         "scope"
+        ],
+        [
+         "His anger hurts his own case, and you made him this angry on purpose.",
+         "half-right"
+        ],
+        [
+         "His anger hurts his own case, and he fails to see that he caused it.",
+         "reversed"
+        ],
+        [
+         "His passion for science harms him, and you never think about what it costs.",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "He would make peace with all humans for the sake of one kind friend.",
+         "true-irrelevant"
+        ],
+        [
+         "He has dreamed of happiness that he now knows can never come true.",
+         "true-irrelevant"
+        ],
+        [
+         "The two of them would live apart from people and be truly happy.",
+         "half-right"
+        ],
+        [
+         "Creatures who are cut off from the world are always gentle and harmless.",
+         "scope"
+        ],
+        [
+         "Being so attached to each other would make them cut off from the world.",
+         "reversed"
+        ],
+        [
+         "His creator could build a second being quickly and with very little effort.",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "So far, no living being has shown him kindness, and he no longer wants any.",
+         "half-right"
+        ],
+        [
+         "His creator alone has refused to show him any kindness or sympathy.",
+         "scope"
+        ],
+        [
+         "He believes his own anger is why no one has ever shown him kindness.",
+         "reversed"
+        ],
+        [
+         "He thinks a mate as hideous as himself would be enough to content him.",
+         "true-irrelevant"
+        ],
+        [
+         "He speaks calmly to his creator after a burst of terrible rage.",
+         "true-irrelevant"
+        ],
+        [
+         "He once lived happily among people until they saw his frightening face.",
+         "plausible"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "His anger helps his own case, because it shows you how badly he suffers.",
+       "Strong feelings always do harm, whoever feels them and whatever has caused them.",
+       "His passion for science harms him, and you never think about what it costs.",
+       "His anger hurts you, and he fails to see that he made it so strong himself.",
+       "His anger hurts his own case, and you fail to see you made it so strong.",
+       "His anger hurts his own case, but it will fade once you agree to help.",
+       "He meant to speak calmly, but his rage twisted his face into horrible shapes.",
+       "He would repay any kindness shown to him a hundred times over.",
+       "His anger hurts his own case, and you made him this angry on purpose.",
+       "His anger hurts his own case, and he fails to see that he caused it."
+      ],
+      "probs": [
+       0.01,
+       0.01,
+       0.01,
+       0.06,
+       0.78,
+       0.02,
+       0.01,
+       0.01,
+       0.04,
+       0.05
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "Being so attached to each other would make them cut off from the world.",
+       "A companion would make him gentle enough to live among people.",
+       "His creator could build a second being quickly and with very little effort.",
+       "Creatures who are cut off from the world are always gentle and harmless.",
+       "He has dreamed of happiness that he now knows can never come true.",
+       "His rage will grow worse each day that his request is refused.",
+       "His creator owes him a debt for making him so ugly and alone.",
+       "The two of them would live apart from people and harm no one.",
+       "He would make peace with all humans for the sake of one kind friend.",
+       "The two of them would live apart from people and be truly happy."
+      ],
+      "probs": [
+       0.04,
+       0.06,
+       0.02,
+       0.01,
+       0.02,
+       0.01,
+       0.02,
+       0.7,
+       0.04,
+       0.08
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "Several people once pitied him but later turned away from him.",
+       "He has never wanted friendship or kindness from any living being.",
+       "His creator has helped him often but refuses this one request.",
+       "So far, no living being has shown him any kindness or sympathy.",
+       "He speaks calmly to his creator after a burst of terrible rage.",
+       "He thinks a mate as hideous as himself would be enough to content him.",
+       "His creator alone has refused to show him any kindness or sympathy.",
+       "So far, no living being has shown him kindness, and he no longer wants any.",
+       "He once lived happily among people until they saw his frightening face.",
+       "He believes his own anger is why no one has ever shown him kindness."
+      ],
+      "probs": [
+       0.02,
+       0.01,
+       0.01,
+       0.75,
+       0.02,
+       0.05,
+       0.04,
+       0.06,
+       0.02,
+       0.02
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain passage from Mary Shelley's Frankenstein (the creature asks Victor for a mate). Its themes of rejection, rage and loneliness suit grade 9 to 10. The archaic diction ('detrimental', 'benevolence', 'gratification') is manageable at this level.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "His anger hurts his own case, and you fail to see you made it so strong.",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "His anger hurts you, and he fails to see that he made it so strong himself.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "His anger hurts his own case, and you made him this angry on purpose.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "His anger hurts his own case, and he fails to see that he caused it.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "'Detrimental to me' plus s2 ('I intended to reason') supports 'hurts his own case'. 'You do not reflect that you are the cause of its excess' means the creator fails to see that he made the anger so strong. The choices mix 'his' (the speaker) with 'you' (the creator), which could briefly confuse a reader who takes 'you' to mean themselves. Consider 'his creator fails to see...' for clarity."
+     },
+     {
+      "n": 2,
+      "choice": "The two of them would live apart from people and harm no one.",
+      "evidence": [
+       "s6",
+       "s7",
+       "s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A companion would make him gentle enough to live among people.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "He would make peace with all humans for the sake of one kind friend.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The two of them would live apart from people and be truly happy.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "s7 says they would be 'cut off from all the world', and s8 says their lives would be 'harmless'. The 'truly happy' lure is a good near-miss because s8 explicitly says 'Our lives will not be happy'. The 'make peace' lure echoes s4, which falls outside the cited range and is conditional. The 'live among people' lure contradicts s7, so it is less tempting."
+     },
+     {
+      "n": 3,
+      "choice": "So far, no living being has shown him any kindness or sympathy.",
+      "evidence": [
+       "s4",
+       "s5",
+       "s11"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He thinks a mate as hideous as himself would be enough to content him.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "His creator alone has refused to show him any kindness or sympathy.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "So far, no living being has shown him kindness, and he no longer wants any.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The answer is inferred from s4 ('If any being felt emotions of benevolence towards me', implying none has), s5 (dreams that 'cannot be realised') and s11 ('Let me see that I excite the sympathy of some existing thing'). 'No longer wants any' contradicts s10 and s11. 'Creator alone' is unsupported because s4 implies no being has shown benevolence. Risk: the 'hideous mate' choice is literally true per s6 ('it shall content me'). It is wrong only because of the stem's sentence restriction, and it is stated outright rather than inferred. A student could argue it is a true idea about the speaker. Recommend replacing it with a lure that is false or unsupported anywhere in the passage, for example 'He believes he can never feel kindness toward anyone.' That lure is contradicted by s4."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "frankenstein-t6-014#0",
+     "choice": "His anger hurts his own case, and you fail to see you made it so strong.",
+     "confidence": 0.85,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "frankenstein-t6-014#1",
+     "choice": "The two of them would live apart from people and harm no one.",
+     "confidence": 0.8,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "frankenstein-t6-014#2",
+     "choice": "So far, no living being has shown him any kindness or sympathy.",
+     "confidence": 0.5,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "frankenstein-t6-014#0",
+     "choice": "His anger hurts his own case, and you fail to see you made it so strong.",
+     "confidence": 0.6,
+     "basis": "recall",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "frankenstein-t6-014#1",
+     "choice": "The two of them would live apart from people and harm no one.",
+     "confidence": 0.6,
+     "basis": "recall",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "frankenstein-t6-014#2",
+     "choice": "So far, no living being has shown him any kindness or sympathy.",
+     "confidence": 0.6,
+     "basis": "recall",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -714,108 +1260,117 @@
   },
   "skills": [
    {
-    "skill": "sentences.sentence-meaning@T6",
-    "evidence": [
-     "s3"
-    ],
-    "why": "Sentence 3 is a tricky sentence whose meaning depends on 'detrimental', 'reflect' and who causes the excess, so a fair paraphrase question exists."
-   },
-   {
-    "skill": "argument.claims-evidence@T6",
-    "evidence": [
-     "s6",
-     "s7",
-     "s8"
-    ],
-    "why": "The speaker claims his request is 'reasonable and moderate' and backs it with reasons: the pair would be cut off from the world and their lives would be harmless."
-   },
-   {
-    "skill": "infer.strongest-inference@T6",
+    "skill": "central.theme@T6",
     "evidence": [
      "s4",
-     "s5",
+     "s7",
      "s10",
      "s11"
     ],
-    "why": "The conditional 'If any being felt emotions of benevolence' and the plea to excite 'the sympathy of some existing thing' imply no one has shown him kindness, though this is never stated."
+    "why": "The creature's plea shows a feared being's longing for kindness and company, a clear big idea about life."
+   },
+   {
+    "skill": "central.summary@T6",
+    "evidence": [
+     "s1",
+     "s2",
+     "s6",
+     "s8",
+     "s10",
+     "s11"
+    ],
+    "why": "The excerpt moves from rage to a calm request for a companion, which can be summed up in one sentence."
+   },
+   {
+    "skill": "characters.interactions@T6",
+    "evidence": [
+     "s3",
+     "s4"
+    ],
+    "why": "The creature explains how others' treatment of him, kind or not, shapes his feelings and actions."
    }
   ],
   "questions": [
    {
-    "skill": "sentences.sentence-meaning@T6",
-    "prompt": "Read sentence 3: \"This passion is detrimental to me, for you do not reflect that you are the cause of its excess.\" What does this sentence mean?",
-    "answer": "His anger hurts his own case, and you fail to see you made it so strong.",
+    "skill": "central.theme@T6",
+    "prompt": "Which idea about life does the excerpt most clearly explore?",
+    "answer": "Even a being others fear deeply longs for kindness and company.",
     "lures": [
      [
-      "His anger hurts you, and he fails to see that he made it so strong himself.",
+      "Being cut off from the world makes beings colder toward others.",
       "reversed"
      ],
      [
-      "His anger hurts his own case, and he fails to see that he caused it.",
+      "Even a feared being longs for company, but only to gain power over others.",
+      "half-right"
+     ],
+     [
+      "A being's longing for company is what makes others fear and reject it.",
       "reversed"
-     ],
-     [
-      "His anger hurts his own case, and you made him this angry on purpose.",
-      "half-right"
-     ]
-    ],
-    "evidence": [
-     "s3"
-    ],
-    "kind": "stated",
-    "explain": "'Detrimental to me' means harmful to the speaker, and 'you are the cause of its excess' blames the listener for how strong the anger has become."
-   },
-   {
-    "skill": "argument.claims-evidence@T6",
-    "prompt": "In sentences 6 to 8, the speaker claims his request is \"reasonable and moderate.\" Which reason does he give to support this claim?",
-    "answer": "The two of them would live apart from people and harm no one.",
-    "lures": [
-     [
-      "The two of them would live apart from people and be truly happy.",
-      "half-right"
-     ],
-     [
-      "He would make peace with all humans for the sake of one kind friend.",
-      "true-irrelevant"
-     ],
-     [
-      "A companion would make him gentle enough to live among people.",
-      "opposite"
-     ]
-    ],
-    "evidence": [
-     "s7",
-     "s8"
-    ],
-    "kind": "stated",
-    "explain": "Sentences 7 and 8 say the pair would be 'cut off from all the world' and their lives would be 'harmless.'"
-   },
-   {
-    "skill": "infer.strongest-inference@T6",
-    "prompt": "Based on sentences 4, 5, 10 and 11, which idea about the speaker is most strongly supported?",
-    "answer": "So far, no living being has shown him any kindness or sympathy.",
-    "lures": [
-     [
-      "So far, no living being has shown him kindness, and he no longer wants any.",
-      "half-right"
-     ],
-     [
-      "He thinks a mate as hideous as himself would be enough to content him.",
-      "true-irrelevant"
-     ],
-     [
-      "His creator alone has refused to show him any kindness or sympathy.",
-      "scope"
      ]
     ],
     "evidence": [
      "s4",
-     "s5",
+     "s7",
      "s10",
      "s11"
     ],
     "kind": "inferred",
-    "explain": "He speaks of kindness only as an 'if', calls such hopes 'dreams', and begs to excite 'the sympathy of some existing thing,' showing he has had none."
+    "explain": "The creature begs for sympathy and a companion (s10, s11) and says isolation would make the two more attached (s7)."
+   },
+   {
+    "skill": "central.summary@T6",
+    "prompt": "Which choice best summarizes the excerpt?",
+    "answer": "After an outburst of rage, the creature calmly asks his maker for a companion like himself.",
+    "lures": [
+     [
+      "The creature calmly asks for a companion, promising that the two of them will live happily forever.",
+      "half-right"
+     ],
+     [
+      "The creature says he would make peace with all humans for the sake of one kind being.",
+      "true-irrelevant"
+     ],
+     [
+      "After a fit of rage, the creature threatens to harm everyone unless his maker obeys him.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s6",
+     "s8",
+     "s10",
+     "s11"
+    ],
+    "kind": "inferred",
+    "explain": "He calms himself (s1), asks for a creature as hideous as himself (s6), and pleads for this one benefit (s10, s11)."
+   },
+   {
+    "skill": "characters.interactions@T6",
+    "prompt": "According to the creature, how would the way others treat him affect him?",
+    "answer": "Kindness shown to him would be returned many times over.",
+    "lures": [
+     [
+      "Kindness would be repaid many times over, but cruelty forgotten at once.",
+      "half-right"
+     ],
+     [
+      "Repaying kindness many times over would make others treat him kindly.",
+      "reversed"
+     ],
+     [
+      "Kindness shown to him would only make him trust others less.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "In s4 he says he would return kindness \"a hundred and a hundredfold\" and make peace with the whole kind."
    }
   ]
  },
@@ -834,80 +1389,85 @@
   "mode": "select",
   "original": [
    {
-    "skill": "sentences.sentence-meaning@T6",
-    "prompt": "Read sentence 3: \"This passion is detrimental to me, for you do not reflect that you are the cause of its excess.\" What does this sentence mean?",
-    "answer": "His anger hurts his own case, and you fail to see you made it so strong.",
+    "skill": "central.theme@T6",
+    "prompt": "Which idea about life does the excerpt most clearly explore?",
+    "answer": "Even a being others fear deeply longs for kindness and company.",
     "lures": [
      [
-      "His anger hurts you, and he fails to see that he made it so strong himself.",
+      "Chasing knowledge without limits brings ruin to those who seek it.",
+      "plausible"
+     ],
+     [
+      "Strong anger helps a being win what it asks of others.",
+      "opposite"
+     ],
+     [
+      "Being cut off from the world makes beings colder toward others.",
       "reversed"
-     ],
-     [
-      "His anger helps his own case, because it shows you how badly he suffers.",
-      "opposite"
-     ],
-     [
-      "His anger hurts his own case, but it will fade once you agree to help.",
-      "half-right"
-     ]
-    ],
-    "evidence": [
-     "s3"
-    ],
-    "kind": "stated",
-    "explain": "'Detrimental to me' means harmful to the speaker, and 'you are the cause of its excess' blames the listener for how strong the anger has become."
-   },
-   {
-    "skill": "argument.claims-evidence@T6",
-    "prompt": "In sentences 6 to 8, the speaker claims his request is \"reasonable and moderate.\" Which reason does he give to support this claim?",
-    "answer": "The two of them would live apart from people and harm no one.",
-    "lures": [
-     [
-      "His creator owes him a debt for making him so ugly and alone.",
-      "plausible"
-     ],
-     [
-      "A companion would make him gentle enough to live among people.",
-      "opposite"
-     ],
-     [
-      "His rage will grow worse each day that his request is refused.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s7",
-     "s8"
-    ],
-    "kind": "stated",
-    "explain": "Sentences 7 and 8 say the pair would be 'cut off from all the world' and their lives would be 'harmless.'"
-   },
-   {
-    "skill": "infer.strongest-inference@T6",
-    "prompt": "Based on sentences 4, 5, 10 and 11, which idea about the speaker is most strongly supported?",
-    "answer": "So far, no living being has shown him any kindness or sympathy.",
-    "lures": [
-     [
-      "Several people once pitied him but later turned away from him.",
-      "close"
-     ],
-     [
-      "He has never wanted friendship or kindness from any living being.",
-      "opposite"
-     ],
-     [
-      "His creator has helped him often but refuses this one request.",
-      "plausible"
      ]
     ],
     "evidence": [
      "s4",
-     "s5",
+     "s7",
      "s10",
      "s11"
     ],
     "kind": "inferred",
-    "explain": "He speaks of kindness only as an 'if', calls such hopes 'dreams', and begs to excite 'the sympathy of some existing thing,' showing he has had none."
+    "explain": "The creature begs for sympathy and a companion (s10, s11) and says isolation would make the two more attached (s7)."
+   },
+   {
+    "skill": "central.summary@T6",
+    "prompt": "Which choice best summarizes the excerpt?",
+    "answer": "After an outburst of rage, the creature calmly asks his maker for a companion like himself.",
+    "lures": [
+     [
+      "The creature admits that his anger is harmful and blames his maker for making it worse.",
+      "too-narrow"
+     ],
+     [
+      "After a fit of rage, the creature threatens to harm everyone unless his maker obeys him.",
+      "plausible"
+     ],
+     [
+      "The creature makes a selfish and unfair demand that his maker is right to refuse.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s6",
+     "s8",
+     "s10",
+     "s11"
+    ],
+    "kind": "inferred",
+    "explain": "He calms himself (s1), asks for a creature as hideous as himself (s6), and pleads for this one benefit (s10, s11)."
+   },
+   {
+    "skill": "characters.interactions@T6",
+    "prompt": "According to the creature, how would the way others treat him affect him?",
+    "answer": "Kindness shown to him would be returned many times over.",
+    "lures": [
+     [
+      "Kindness shown to him would only make him trust others less.",
+      "opposite"
+     ],
+     [
+      "He would return kindness to his maker but never to others.",
+      "close"
+     ],
+     [
+      "Cruel treatment has left him unable to feel anything at all.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "In s4 he says he would return kindness \"a hundred and a hundredfold\" and make peace with the whole kind."
    }
   ],
   "rounds": [],
@@ -917,28 +1477,28 @@
      "n": 1,
      "more": [
       [
-       "He would repay any kindness shown to him a hundred times over.",
+       "Rage can twist a face into a sight too horrible to look at.",
        "true-irrelevant"
       ],
       [
-       "He meant to speak calmly, but his rage twisted his face into horrible shapes.",
-       "true-irrelevant"
-      ],
-      [
-       "Strong feelings always do harm, whoever feels them and whatever has caused them.",
+       "Every creature on earth needs the love of the whole human race.",
        "scope"
       ],
       [
-       "His anger hurts his own case, and you made him this angry on purpose.",
+       "Even a feared being longs for company, but only to gain power over others.",
        "half-right"
       ],
       [
-       "His anger hurts his own case, and he fails to see that he caused it.",
+       "A being's longing for company is what makes others fear and reject it.",
        "reversed"
       ],
       [
-       "His passion for science harms him, and you never think about what it costs.",
+       "People who look different are usually kinder than those who judge them.",
        "plausible"
+      ],
+      [
+       "Dreams of bliss are always sweeter than anything real life can offer.",
+       "word-match"
       ]
      ]
     },
@@ -946,27 +1506,27 @@
      "n": 2,
      "more": [
       [
-       "He would make peace with all humans for the sake of one kind friend.",
+       "The creature says he would make peace with all humans for the sake of one kind being.",
        "true-irrelevant"
       ],
       [
-       "He has dreamed of happiness that he now knows can never come true.",
-       "true-irrelevant"
-      ],
-      [
-       "The two of them would live apart from people and be truly happy.",
-       "half-right"
-      ],
-      [
-       "Creatures who are cut off from the world are always gentle and harmless.",
+       "The creature describes a single moment of anger that twists his face into frightening shapes.",
        "scope"
       ],
       [
-       "Being so attached to each other would make them cut off from the world.",
+       "After an outburst of rage, the creature calmly asks his maker to make him look like a human.",
+       "half-right"
+      ],
+      [
+       "After an outburst of rage, the maker calmly asks the creature to accept a life alone.",
        "reversed"
       ],
       [
-       "His creator could build a second being quickly and with very little effort.",
+       "The creature calmly asks for a companion, promising that the two of them will live happily forever.",
+       "half-right"
+      ],
+      [
+       "The creature begs his maker's forgiveness for past crimes and asks to be allowed to die.",
        "plausible"
       ]
      ]
@@ -975,28 +1535,28 @@
      "n": 3,
      "more": [
       [
-       "So far, no living being has shown him kindness, and he no longer wants any.",
-       "half-right"
+       "A companion as hideous as himself would leave him content.",
+       "true-irrelevant"
       ],
       [
-       "His creator alone has refused to show him any kindness or sympathy.",
+       "He would return kindness only to a creature as hideous as himself.",
        "scope"
       ],
       [
-       "He believes his own anger is why no one has ever shown him kindness.",
+       "Kindness would be repaid many times over, but cruelty forgotten at once.",
+       "half-right"
+      ],
+      [
+       "Repaying kindness many times over would make others treat him kindly.",
        "reversed"
       ],
       [
-       "He thinks a mate as hideous as himself would be enough to content him.",
-       "true-irrelevant"
-      ],
-      [
-       "He speaks calmly to his creator after a burst of terrible rage.",
-       "true-irrelevant"
-      ],
-      [
-       "He once lived happily among people until they saw his frightening face.",
+       "Pity from others would only make him more ashamed of his looks.",
        "plausible"
+      ],
+      [
+       "Life with a mate would be harmless, though not truly happy.",
+       "true-irrelevant"
       ]
      ]
     }
@@ -1006,82 +1566,82 @@
    {
     "n": 1,
     "options": [
-     "His anger helps his own case, because it shows you how badly he suffers.",
-     "Strong feelings always do harm, whoever feels them and whatever has caused them.",
-     "His passion for science harms him, and you never think about what it costs.",
-     "His anger hurts you, and he fails to see that he made it so strong himself.",
-     "His anger hurts his own case, and you fail to see you made it so strong.",
-     "His anger hurts his own case, but it will fade once you agree to help.",
-     "He meant to speak calmly, but his rage twisted his face into horrible shapes.",
-     "He would repay any kindness shown to him a hundred times over.",
-     "His anger hurts his own case, and you made him this angry on purpose.",
-     "His anger hurts his own case, and he fails to see that he caused it."
+     "Rage can twist a face into a sight too horrible to look at.",
+     "People who look different are usually kinder than those who judge them.",
+     "Even a feared being longs for company, but only to gain power over others.",
+     "A being's longing for company is what makes others fear and reject it.",
+     "Strong anger helps a being win what it asks of others.",
+     "Dreams of bliss are always sweeter than anything real life can offer.",
+     "Chasing knowledge without limits brings ruin to those who seek it.",
+     "Being cut off from the world makes beings colder toward others.",
+     "Even a being others fear deeply longs for kindness and company.",
+     "Every creature on earth needs the love of the whole human race."
     ],
     "probs": [
-     0.01,
-     0.01,
-     0.01,
-     0.06,
-     0.78,
      0.02,
-     0.01,
-     0.01,
+     0.02,
      0.04,
-     0.05
+     0.04,
+     0.02,
+     0.02,
+     0.02,
+     0.04,
+     0.76,
+     0.02
     ]
    },
    {
     "n": 2,
     "options": [
-     "Being so attached to each other would make them cut off from the world.",
-     "A companion would make him gentle enough to live among people.",
-     "His creator could build a second being quickly and with very little effort.",
-     "Creatures who are cut off from the world are always gentle and harmless.",
-     "He has dreamed of happiness that he now knows can never come true.",
-     "His rage will grow worse each day that his request is refused.",
-     "His creator owes him a debt for making him so ugly and alone.",
-     "The two of them would live apart from people and harm no one.",
-     "He would make peace with all humans for the sake of one kind friend.",
-     "The two of them would live apart from people and be truly happy."
+     "The creature says he would make peace with all humans for the sake of one kind being.",
+     "After an outburst of rage, the creature calmly asks his maker to make him look like a human.",
+     "The creature begs his maker's forgiveness for past crimes and asks to be allowed to die.",
+     "After an outburst of rage, the maker calmly asks the creature to accept a life alone.",
+     "After a fit of rage, the creature threatens to harm everyone unless his maker obeys him.",
+     "The creature admits that his anger is harmful and blames his maker for making it worse.",
+     "After an outburst of rage, the creature calmly asks his maker for a companion like himself.",
+     "The creature describes a single moment of anger that twists his face into frightening shapes.",
+     "The creature calmly asks for a companion, promising that the two of them will live happily forever.",
+     "The creature makes a selfish and unfair demand that his maker is right to refuse."
     ],
     "probs": [
      0.04,
-     0.06,
-     0.02,
-     0.01,
-     0.02,
-     0.01,
-     0.02,
-     0.7,
      0.04,
-     0.08
+     0.02,
+     0.02,
+     0.06,
+     0.03,
+     0.62,
+     0.04,
+     0.1,
+     0.03
     ]
    },
    {
     "n": 3,
     "options": [
-     "Several people once pitied him but later turned away from him.",
-     "He has never wanted friendship or kindness from any living being.",
-     "His creator has helped him often but refuses this one request.",
-     "So far, no living being has shown him any kindness or sympathy.",
-     "He speaks calmly to his creator after a burst of terrible rage.",
-     "He thinks a mate as hideous as himself would be enough to content him.",
-     "His creator alone has refused to show him any kindness or sympathy.",
-     "So far, no living being has shown him kindness, and he no longer wants any.",
-     "He once lived happily among people until they saw his frightening face.",
-     "He believes his own anger is why no one has ever shown him kindness."
+     "Kindness shown to him would be returned many times over.",
+     "Kindness shown to him would only make him trust others less.",
+     "Repaying kindness many times over would make others treat him kindly.",
+     "Cruel treatment has left him unable to feel anything at all.",
+     "A companion as hideous as himself would leave him content.",
+     "Life with a mate would be harmless, though not truly happy.",
+     "He would return kindness to his maker but never to others.",
+     "Pity from others would only make him more ashamed of his looks.",
+     "Kindness would be repaid many times over, but cruelty forgotten at once.",
+     "He would return kindness only to a creature as hideous as himself."
     ],
     "probs": [
-     0.02,
-     0.01,
-     0.01,
-     0.75,
-     0.02,
-     0.05,
+     0.72,
+     0.03,
      0.04,
-     0.06,
-     0.02,
-     0.02
+     0.03,
+     0.03,
+     0.03,
+     0.03,
+     0.03,
+     0.05,
+     0.01
     ]
    }
   ],
@@ -1089,73 +1649,15 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain passage from Mary Shelley's Frankenstein (the creature asks Victor for a mate). Its themes of rejection, rage and loneliness suit grade 9 to 10. The archaic diction ('detrimental', 'benevolence', 'gratification') is manageable at this level.",
+  "appropriateNote": "This passage from Mary Shelley's Frankenstein is suitable for ages 14 to 16. It describes rage and a 'hideous' appearance, with no graphic violence. Some vocabulary is demanding ('detrimental', 'benevolence', 'gratification'), but it is manageable at grade 9 to 10.",
   "questions": [
    {
     "n": 1,
-    "choice": "His anger hurts his own case, and you fail to see you made it so strong.",
-    "evidence": [
-     "s2",
-     "s3"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "His anger hurts you, and he fails to see that he made it so strong himself.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "His anger hurts his own case, and you made him this angry on purpose.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "His anger hurts his own case, and he fails to see that he caused it.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     }
-    ],
-    "note": "'Detrimental to me' plus s2 ('I intended to reason') supports 'hurts his own case'. 'You do not reflect that you are the cause of its excess' means the creator fails to see that he made the anger so strong. The choices mix 'his' (the speaker) with 'you' (the creator), which could briefly confuse a reader who takes 'you' to mean themselves. Consider 'his creator fails to see...' for clarity."
-   },
-   {
-    "n": 2,
-    "choice": "The two of them would live apart from people and harm no one.",
-    "evidence": [
-     "s6",
-     "s7",
-     "s8"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "A companion would make him gentle enough to live among people.",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     },
-     {
-      "choice": "He would make peace with all humans for the sake of one kind friend.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "The two of them would live apart from people and be truly happy.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     }
-    ],
-    "note": "s7 says they would be 'cut off from all the world', and s8 says their lives would be 'harmless'. The 'truly happy' lure is a good near-miss because s8 explicitly says 'Our lives will not be happy'. The 'make peace' lure echoes s4, which falls outside the cited range and is conditional. The 'live among people' lure contradicts s7, so it is less tempting."
-   },
-   {
-    "n": 3,
-    "choice": "So far, no living being has shown him any kindness or sympathy.",
+    "choice": "Even a being others fear deeply longs for kindness and company.",
     "evidence": [
      "s4",
-     "s5",
+     "s7",
+     "s10",
      "s11"
     ],
     "oneAnswer": true,
@@ -1163,22 +1665,82 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He thinks a mate as hideous as himself would be enough to content him.",
+      "choice": "Even a feared being longs for company, but only to gain power over others.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "His creator alone has refused to show him any kindness or sympathy.",
+      "choice": "A being's longing for company is what makes others fear and reject it.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "So far, no living being has shown him kindness, and he no longer wants any.",
+      "choice": "Being cut off from the world makes beings colder toward others.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "The answer is inferred from s4 ('If any being felt emotions of benevolence towards me', implying none has), s5 (dreams that 'cannot be realised') and s11 ('Let me see that I excite the sympathy of some existing thing'). 'No longer wants any' contradicts s10 and s11. 'Creator alone' is unsupported because s4 implies no being has shown benevolence. Risk: the 'hideous mate' choice is literally true per s6 ('it shall content me'). It is wrong only because of the stem's sentence restriction, and it is stated outright rather than inferred. A student could argue it is a true idea about the speaker. Recommend replacing it with a lure that is false or unsupported anywhere in the passage, for example 'He believes he can never feel kindness toward anyone.' That lure is contradicted by s4."
+    "note": "The key is well supported: s4 (he would return kindness 'a hundredfold'), s7 and s11 (he longs for sympathy). The 'power' lure tempts readers who focus on 'fiendish rage' and 'I demand', but s8 ('harmless') rules it out. The 'cut off' lure picks up wording from s7 but reverses its meaning: the creature says isolation would make them 'more attached'. The 'longing causes fear' lure misreads s3 and reverses its cause and effect."
+   },
+   {
+    "n": 2,
+    "choice": "After an outburst of rage, the creature calmly asks his maker for a companion like himself.",
+    "evidence": [
+     "s1",
+     "s2",
+     "s6",
+     "s10",
+     "s11"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "The creature says he would make peace with all humans for the sake of one kind being.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "After a fit of rage, the creature threatens to harm everyone unless his maker obeys him.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "The creature calmly asks for a companion, promising that the two of them will live happily forever.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The 'make peace' choice is accurate (s4) but covers only one detail, not the whole excerpt. This makes it a valid 'not the best summary' distractor; reviewers should confirm that 'best summarizes' is clear enough to exclude it. The 'threatens' choice invents a threat that is not in the excerpt. The 'happily forever' choice contradicts s8 ('Our lives will not be happy')."
+   },
+   {
+    "n": 3,
+    "choice": "Kindness shown to him would be returned many times over.",
+    "evidence": [
+     "s4"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Kindness shown to him would only make him trust others less.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Repaying kindness many times over would make others treat him kindly.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Kindness would be repaid many times over, but cruelty forgotten at once.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The key closely paraphrases s4, so this is close to literal recall. It only weakly tests the 'interactions' skill. The 'repaying kindness' lure reverses cause and effect. The 'cruelty forgotten' lure adds an unsupported claim to a correct first half; s3 suggests his rage comes from mistreatment, which runs against it. The 'trust less' lure directly contradicts s4 and is unlikely to tempt readers."
    }
   ]
  },
@@ -1186,31 +1748,31 @@
  "noPassage": [
   {
    "id": "frankenstein-t6-014#0",
-   "choice": "His anger hurts his own case, and you fail to see you made it so strong.",
-   "confidence": 0.85,
+   "choice": "Even a being others fear deeply longs for kindness and company.",
+   "confidence": 0.8,
    "basis": "recall",
    "model": {
-    "model": "opus",
+    "model": "sonnet",
     "effort": "medium"
    }
   },
   {
    "id": "frankenstein-t6-014#1",
-   "choice": "The two of them would live apart from people and harm no one.",
-   "confidence": 0.8,
+   "choice": "After an outburst of rage, the creature calmly asks his maker for a companion like himself.",
+   "confidence": 0.7,
    "basis": "recall",
    "model": {
-    "model": "opus",
+    "model": "sonnet",
     "effort": "medium"
    }
   },
   {
    "id": "frankenstein-t6-014#2",
-   "choice": "So far, no living being has shown him any kindness or sympathy.",
-   "confidence": 0.5,
+   "choice": "Kindness shown to him would be returned many times over.",
+   "confidence": 0.75,
    "basis": "recall",
    "model": {
-    "model": "opus",
+    "model": "sonnet",
     "effort": "medium"
    }
   }
@@ -1218,8 +1780,8 @@
  "noPassage2": [
   {
    "id": "frankenstein-t6-014#0",
-   "choice": "His anger hurts his own case, and you fail to see you made it so strong.",
-   "confidence": 0.6,
+   "choice": "Even a being others fear deeply longs for kindness and company.",
+   "confidence": 0.8,
    "basis": "recall",
    "model": {
     "model": "haiku",
@@ -1228,8 +1790,8 @@
   },
   {
    "id": "frankenstein-t6-014#1",
-   "choice": "The two of them would live apart from people and harm no one.",
-   "confidence": 0.6,
+   "choice": "After an outburst of rage, the creature calmly asks his maker for a companion like himself.",
+   "confidence": 0.7,
    "basis": "recall",
    "model": {
     "model": "haiku",
@@ -1238,8 +1800,8 @@
   },
   {
    "id": "frankenstein-t6-014#2",
-   "choice": "So far, no living being has shown him any kindness or sympathy.",
-   "confidence": 0.6,
+   "choice": "Kindness shown to him would be returned many times over.",
+   "confidence": 0.5,
    "basis": "recall",
    "model": {
     "model": "haiku",
@@ -1249,10 +1811,10 @@
  ],
  "retag": {
   "1": {
-   "from": "argument.claims-evidence@T6",
-   "target": "argument.claims-evidence@T6",
+   "from": "central.summary@T6",
+   "target": "central.summary@T6",
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "low"
    },
    "graphVersion": 2

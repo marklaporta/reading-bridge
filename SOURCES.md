@@ -900,7 +900,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `autobiography-of-benjamin-franklin-t6-009` | T6 | *Autobiography of Benjamin Franklin*, Benjamin Franklin | ALBANY PLAN OF UNION | [Project Gutenberg](https://www.gutenberg.org/ebooks/20203) | none |
 | `autobiography-of-benjamin-franklin-t6-010` | T6 | *Autobiography of Benjamin Franklin*, Benjamin Franklin | FRANKLIN'S DEFENSE OF THE FRONTIER | [Project Gutenberg](https://www.gutenberg.org/ebooks/20203) | none |
 | `call-of-the-wild-t6-001` | T6 | *The call of the wild*, Jack London | Chapter I. Into the Primitive | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
-| `call-of-the-wild-t6-002` | T6 | *The call of the wild*, Jack London | Chapter I. Into the Primitive | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-003` | T6 | *The call of the wild*, Jack London | Chapter I. Into the Primitive | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-004` | T6 | *The call of the wild*, Jack London | Chapter II. The Law of Club and Fang | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-005` | T6 | *The call of the wild*, Jack London | Chapter II. The Law of Club and Fang | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
@@ -1076,6 +1075,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `up-from-slavery-t6-017` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter X. A Harder Task Than Making Bricks Without Straw | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
 | `up-from-slavery-t6-018` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter X. A Harder Task Than Making Bricks Without Straw | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
 | `up-from-slavery-t6-019` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter X. A Harder Task Than Making Bricks Without Straw | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `up-from-slavery-t6-020` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter X. A Harder Task Than Making Bricks Without Straw | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
 | `up-from-slavery-t6-021` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter X. A Harder Task Than Making Bricks Without Straw | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
 | `up-from-slavery-t6-022` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter XII. Raising Money | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
 | `up-from-slavery-t6-023` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter XIII. Two Thousand Miles For A Five-Minute Speech | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | modern spelling: to-morrow → tomorrow |

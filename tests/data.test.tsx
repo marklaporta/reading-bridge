@@ -61,7 +61,7 @@ describe('given tags and skill availability', () => {
     const { markAvailable } = await import('../src/graph/graph');
     const stored = JSON.stringify(data);
     const item = dataItems[0];
-    const later = 'argument.evaluate@T7';
+    const later = 'conventions.commas@T7';
     expect(NODE[later].available).toBe(false);
     const raw = {
       passage: b.passages.get(item.passageId)!,

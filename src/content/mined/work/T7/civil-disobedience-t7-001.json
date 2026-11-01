@@ -1,7 +1,11 @@
 {
  "id": "civil-disobedience-t7-001",
  "band": "T7",
- "rerun": "full1",
+ "force": [
+  "argument.evaluate@T7",
+  "details.cite-evidence@T7",
+  "sentences.transitions@T7"
+ ],
  "previous": [
   {
    "writer": {
@@ -735,6 +739,538 @@
      }
     ]
    }
+  },
+  {
+   "rerun": "full1",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "why": "Sentence 2 makes a claim (a man cannot be associated with the government without disgrace), and sentence 3 gives the reason: the government is also the slave's government."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "Sentence 3 is long and old-fashioned in its word order ('cannot for an instant recognize that political organization as my government which is...'), so a restatement question is natural."
+     },
+     {
+      "skill": "structure.text-structure@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "Sentence 1 poses a question that sentence 2 directly answers ('I answer that...'), so it has a clear function in the passage."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "prompt": "In the passage, the author claims that a man cannot be associated with the American government without disgrace. What reason does he give for this claim?",
+      "answer": "It is also the government of people held as slaves.",
+      "lures": [
+       [
+        "He cannot recognize it as his government for even an instant.",
+        "true-irrelevant"
+       ],
+       [
+        "It has failed to govern its people fairly in many ways.",
+        "scope"
+       ],
+       [
+        "It taxes its citizens unfairly in order to pay for war.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 3 supports the claim in sentence 2 by saying the government is 'the slave's government also.'"
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states what the author means in the third sentence?",
+      "answer": "He refuses to accept as his own a government that also supports slavery.",
+      "lures": [
+       [
+        "He says a man cannot be linked with the government without disgrace.",
+        "true-irrelevant"
+       ],
+       [
+        "He refuses to accept any government at all as his own.",
+        "scope"
+       ],
+       [
+        "He will accept the government as his own once slavery has ended.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "He says he 'cannot for an instant recognize' as his government one that is 'the slave's government also.'"
+     },
+     {
+      "skill": "structure.text-structure@T7",
+      "prompt": "What is the main function of the first sentence in the passage?",
+      "answer": "It asks a question that the next sentences then answer.",
+      "lures": [
+       [
+        "It introduces the main question of Thoreau's entire essay.",
+        "scope"
+       ],
+       [
+        "It focuses on the American government as it is today.",
+        "true-irrelevant"
+       ],
+       [
+        "It asks a question that the author leaves for readers to answer.",
+        "half-right"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 1 asks how a man should behave toward the government, and sentence 2 begins 'I answer that...'"
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "prompt": "In the passage, the author claims that a man cannot be associated with the American government without disgrace. What reason does he give for this claim?",
+      "answer": "It is also the government of people held as slaves.",
+      "lures": [
+       [
+        "It taxes its citizens unfairly in order to pay for war.",
+        "plausible"
+       ],
+       [
+        "It ignores the opinions of most of the people it rules.",
+        "plausible"
+       ],
+       [
+        "Enslaved people themselves refuse to recognize it as theirs.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 3 supports the claim in sentence 2 by saying the government is 'the slave's government also.'"
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states what the author means in the third sentence?",
+      "answer": "He refuses to accept as his own a government that also supports slavery.",
+      "lures": [
+       [
+        "He accepts the government as his own even though it supports slavery.",
+        "opposite"
+       ],
+       [
+        "He will accept the government as his own once slavery has ended.",
+        "plausible"
+       ],
+       [
+        "He needs more than an instant to decide if the government is his.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "He says he 'cannot for an instant recognize' as his government one that is 'the slave's government also.'"
+     },
+     {
+      "skill": "structure.text-structure@T7",
+      "prompt": "What is the main function of the first sentence in the passage?",
+      "answer": "It asks a question that the next sentences then answer.",
+      "lures": [
+       [
+        "It states the claim that the rest of the passage supports.",
+        "close"
+       ],
+       [
+        "It describes how most Americans feel about their government.",
+        "plausible"
+       ],
+       [
+        "It gives the reason he will not accept the government.",
+        "true-irrelevant"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 1 asks how a man should behave toward the government, and sentence 2 begins 'I answer that...'"
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "He cannot recognize it as his government for even an instant.",
+         "true-irrelevant"
+        ],
+        [
+         "It has failed to govern its people fairly in many ways.",
+         "scope"
+        ],
+        [
+         "It governs enslaved people but has promised to free them soon.",
+         "half-right"
+        ],
+        [
+         "It treats the author himself as though he were a slave.",
+         "reversed"
+        ],
+        [
+         "It refuses to govern those who are held as slaves.",
+         "opposite"
+        ],
+        [
+         "It was founded without the consent of the people it rules.",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "He asks how a man should behave toward the American government.",
+         "true-irrelevant"
+        ],
+        [
+         "He refuses to accept any government at all as his own.",
+         "scope"
+        ],
+        [
+         "He refuses to accept the government, so he plans to leave America.",
+         "half-right"
+        ],
+        [
+         "He says the government refuses to recognize him as one of its own.",
+         "reversed"
+        ],
+        [
+         "He says a man cannot be linked with the government without disgrace.",
+         "true-irrelevant"
+        ],
+        [
+         "He respects the government's laws but objects to its current leaders.",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "It focuses on the American government as it is today.",
+         "true-irrelevant"
+        ],
+        [
+         "It introduces the main question of Thoreau's entire essay.",
+         "scope"
+        ],
+        [
+         "It asks a question that the author leaves for readers to answer.",
+         "half-right"
+        ],
+        [
+         "It answers a question raised in the sentences that follow it.",
+         "reversed"
+        ],
+        [
+         "It challenges readers to defend the government against criticism.",
+         "plausible"
+        ],
+        [
+         "It gives an example of the disgrace the author describes.",
+         "word-match"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "It governs enslaved people but has promised to free them soon.",
+       "He cannot recognize it as his government for even an instant.",
+       "It has failed to govern its people fairly in many ways.",
+       "It taxes its citizens unfairly in order to pay for war.",
+       "It ignores the opinions of most of the people it rules.",
+       "It treats the author himself as though he were a slave.",
+       "Enslaved people themselves refuse to recognize it as theirs.",
+       "It was founded without the consent of the people it rules.",
+       "It is also the government of people held as slaves.",
+       "It refuses to govern those who are held as slaves."
+      ],
+      "probs": [
+       0.01,
+       0.08,
+       0.02,
+       0.01,
+       0.01,
+       0.01,
+       0.01,
+       0.01,
+       0.83,
+       0.01
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "He refuses to accept any government at all as his own.",
+       "He says a man cannot be linked with the government without disgrace.",
+       "He respects the government's laws but objects to its current leaders.",
+       "He accepts the government as his own even though it supports slavery.",
+       "He will accept the government as his own once slavery has ended.",
+       "He says the government refuses to recognize him as one of its own.",
+       "He asks how a man should behave toward the American government.",
+       "He refuses to accept as his own a government that also supports slavery.",
+       "He refuses to accept the government, so he plans to leave America.",
+       "He needs more than an instant to decide if the government is his."
+      ],
+      "probs": [
+       0.02,
+       0.04,
+       0.01,
+       0.01,
+       0.02,
+       0.01,
+       0.01,
+       0.86,
+       0.01,
+       0.01
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "It focuses on the American government as it is today.",
+       "It challenges readers to defend the government against criticism.",
+       "It answers a question raised in the sentences that follow it.",
+       "It introduces the main question of Thoreau's entire essay.",
+       "It gives an example of the disgrace the author describes.",
+       "It describes how most Americans feel about their government.",
+       "It asks a question that the next sentences then answer.",
+       "It gives the reason he will not accept the government.",
+       "It asks a question that the author leaves for readers to answer.",
+       "It states the claim that the rest of the passage supports."
+      ],
+      "probs": [
+       0.03,
+       0.01,
+       0.01,
+       0.1,
+       0.01,
+       0.01,
+       0.78,
+       0.01,
+       0.03,
+       0.01
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain political prose (Thoreau, 'Civil Disobedience') on slavery and conscience. This topic and style are standard for SAT readers aged 16–18. The archaic phrasing ('How does it become a man to behave') may slow some readers but is clear in context.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "It is also the government of people held as slaves.",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He cannot recognize it as his government for even an instant.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It has failed to govern its people fairly in many ways.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "It taxes its citizens unfairly in order to pay for war.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "Strong item. The first lure is the best one because it restates s3's refusal, which is his conclusion, not his reason. The tax/war lure matches Thoreau's wider essay but has no support in this excerpt, so readers with outside knowledge might be drawn to it. That is acceptable because the excerpt does not support it."
+     },
+     {
+      "n": 2,
+      "choice": "He refuses to accept as his own a government that also supports slavery.",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He refuses to accept any government at all as his own.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "He says a man cannot be linked with the government without disgrace.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "He will accept the government as his own once slavery has ended.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Good lures. One overgeneralizes ('any government'), one paraphrases s2 instead of s3, and one adds an inference the text does not state. 'Supports slavery' is a fair paraphrase of 'the slave's government also,' though 'is also the government of enslaved people' would be more literal."
+     },
+     {
+      "n": 3,
+      "choice": "It asks a question that the next sentences then answer.",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It focuses on the American government as it is today.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It introduces the main question of Thoreau's entire essay.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It asks a question that the author leaves for readers to answer.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "The key is clear: s2 opens with 'I answer.' However, the choice about 'Thoreau's entire essay' depends on outside knowledge. The excerpt never names Thoreau or shows the rest of the essay, so it cannot be judged from the text alone. A knowledgeable student could also argue it is roughly true. Replace it with a choice that can be evaluated from the passage, such as 'It presents a claim that the later sentences argue against.'"
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "civil-disobedience-t7-001#0",
+     "choice": "It is also the government of people held as slaves.",
+     "confidence": 0.9,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "civil-disobedience-t7-001#1",
+     "choice": "He refuses to accept as his own a government that also supports slavery.",
+     "confidence": 0.85,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "civil-disobedience-t7-001#2",
+     "choice": "It asks a question that the next sentences then answer.",
+     "confidence": 0.8,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "civil-disobedience-t7-001#0",
+     "choice": "It is also the government of people held as slaves.",
+     "confidence": 0.9,
+     "basis": "recall",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "civil-disobedience-t7-001#1",
+     "choice": "He refuses to accept as his own a government that also supports slavery.",
+     "confidence": 0.85,
+     "basis": "recall",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "civil-disobedience-t7-001#2",
+     "choice": "It asks a question that the next sentences then answer.",
+     "confidence": 0.85,
+     "basis": "recall",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -744,103 +1280,37 @@
   },
   "skills": [
    {
-    "skill": "argument.claims-evidence@T7",
-    "evidence": [
-     "s2",
-     "s3"
-    ],
-    "why": "Sentence 2 makes a claim (a man cannot be associated with the government without disgrace), and sentence 3 gives the reason: the government is also the slave's government."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
+    "skill": "details.cite-evidence@T7",
     "evidence": [
      "s3"
     ],
-    "why": "Sentence 3 is long and old-fashioned in its word order ('cannot for an instant recognize that political organization as my government which is...'), so a restatement question is natural."
-   },
-   {
-    "skill": "structure.text-structure@T7",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "why": "Sentence 1 poses a question that sentence 2 directly answers ('I answer that...'), so it has a clear function in the passage."
+    "why": "Sentence 3 states the author's reason for rejecting the government, that it is also the slave's government. Other short quotes from s1 to s3 make fair choices that show the topic or the refusal but not that reason."
    }
   ],
   "questions": [
    {
-    "skill": "argument.claims-evidence@T7",
-    "prompt": "In the passage, the author claims that a man cannot be associated with the American government without disgrace. What reason does he give for this claim?",
-    "answer": "It is also the government of people held as slaves.",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The author objects to the government because it supports slavery. Which quotation from the text best supports this claim?",
+    "answer": "\"as my government which is the slave’s government also\"",
     "lures": [
      [
-      "He cannot recognize it as his government for even an instant.",
-      "true-irrelevant"
-     ],
-     [
-      "It has failed to govern its people fairly in many ways.",
+      "\"recognize that political organization as my government\"",
       "scope"
      ],
      [
-      "It taxes its citizens unfairly in order to pay for war.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s2",
-     "s3"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 3 supports the claim in sentence 2 by saying the government is 'the slave's government also.'"
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states what the author means in the third sentence?",
-    "answer": "He refuses to accept as his own a government that also supports slavery.",
-    "lures": [
-     [
-      "He says a man cannot be linked with the government without disgrace.",
+      "\"that he cannot without disgrace be associated with it\"",
       "true-irrelevant"
      ],
      [
-      "He refuses to accept any government at all as his own.",
-      "scope"
-     ],
-     [
-      "He will accept the government as his own once slavery has ended.",
-      "plausible"
+      "\"I cannot for an instant recognize that political organization\"",
+      "close"
      ]
     ],
     "evidence": [
      "s3"
     ],
-    "kind": "inferred",
-    "explain": "He says he 'cannot for an instant recognize' as his government one that is 'the slave's government also.'"
-   },
-   {
-    "skill": "structure.text-structure@T7",
-    "prompt": "What is the main function of the first sentence in the passage?",
-    "answer": "It asks a question that the next sentences then answer.",
-    "lures": [
-     [
-      "It introduces the main question of Thoreau's entire essay.",
-      "scope"
-     ],
-     [
-      "It focuses on the American government as it is today.",
-      "true-irrelevant"
-     ],
-     [
-      "It asks a question that the author leaves for readers to answer.",
-      "half-right"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 1 asks how a man should behave toward the government, and sentence 2 begins 'I answer that...'"
+    "kind": "stated",
+    "explain": "Only the end of sentence 3 links the author's refusal to the government being the slave's government. The other quotes show his question or his refusal but give no reason."
    }
   ]
  },
@@ -859,78 +1329,28 @@
   "mode": "select",
   "original": [
    {
-    "skill": "argument.claims-evidence@T7",
-    "prompt": "In the passage, the author claims that a man cannot be associated with the American government without disgrace. What reason does he give for this claim?",
-    "answer": "It is also the government of people held as slaves.",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The author objects to the government because it supports slavery. Which quotation from the text best supports this claim?",
+    "answer": "\"as my government which is the slave’s government also\"",
     "lures": [
      [
-      "It taxes its citizens unfairly in order to pay for war.",
-      "plausible"
-     ],
-     [
-      "It ignores the opinions of most of the people it rules.",
-      "plausible"
-     ],
-     [
-      "Enslaved people themselves refuse to recognize it as theirs.",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s2",
-     "s3"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 3 supports the claim in sentence 2 by saying the government is 'the slave's government also.'"
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states what the author means in the third sentence?",
-    "answer": "He refuses to accept as his own a government that also supports slavery.",
-    "lures": [
-     [
-      "He accepts the government as his own even though it supports slavery.",
-      "opposite"
-     ],
-     [
-      "He will accept the government as his own once slavery has ended.",
-      "plausible"
-     ],
-     [
-      "He needs more than an instant to decide if the government is his.",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s3"
-    ],
-    "kind": "inferred",
-    "explain": "He says he 'cannot for an instant recognize' as his government one that is 'the slave's government also.'"
-   },
-   {
-    "skill": "structure.text-structure@T7",
-    "prompt": "What is the main function of the first sentence in the passage?",
-    "answer": "It asks a question that the next sentences then answer.",
-    "lures": [
-     [
-      "It states the claim that the rest of the passage supports.",
+      "\"I cannot for an instant recognize that political organization\"",
       "close"
      ],
      [
-      "It describes how most Americans feel about their government.",
-      "plausible"
+      "\"that he cannot without disgrace be associated with it\"",
+      "true-irrelevant"
      ],
      [
-      "It gives the reason he will not accept the government.",
-      "true-irrelevant"
+      "\"a man to behave toward the American government today\"",
+      "word-match"
      ]
     ],
     "evidence": [
-     "s1",
-     "s2"
+     "s3"
     ],
-    "kind": "inferred",
-    "explain": "Sentence 1 asks how a man should behave toward the government, and sentence 2 begins 'I answer that...'"
+    "kind": "stated",
+    "explain": "Only the end of sentence 3 links the author's refusal to the government being the slave's government. The other quotes show his question or his refusal but give no reason."
    }
   ],
   "rounds": [],
@@ -940,86 +1360,28 @@
      "n": 1,
      "more": [
       [
-       "He cannot recognize it as his government for even an instant.",
+       "\"How does it become a man to behave\"",
        "true-irrelevant"
       ],
       [
-       "It has failed to govern its people fairly in many ways.",
+       "\"toward the American government today? I answer that\"",
+       "true-irrelevant"
+      ],
+      [
+       "\"recognize that political organization as my government\"",
        "scope"
       ],
       [
-       "It governs enslaved people but has promised to free them soon.",
-       "half-right"
-      ],
-      [
-       "It treats the author himself as though he were a slave.",
-       "reversed"
-      ],
-      [
-       "It refuses to govern those who are held as slaves.",
-       "opposite"
-      ],
-      [
-       "It was founded without the consent of the people it rules.",
-       "plausible"
-      ]
-     ]
-    },
-    {
-     "n": 2,
-     "more": [
-      [
-       "He asks how a man should behave toward the American government.",
-       "true-irrelevant"
-      ],
-      [
-       "He refuses to accept any government at all as his own.",
+       "\"I answer that he cannot without disgrace\"",
        "scope"
       ],
       [
-       "He refuses to accept the government, so he plans to leave America.",
-       "half-right"
-      ],
-      [
-       "He says the government refuses to recognize him as one of its own.",
-       "reversed"
-      ],
-      [
-       "He says a man cannot be linked with the government without disgrace.",
-       "true-irrelevant"
-      ],
-      [
-       "He respects the government's laws but objects to its current leaders.",
-       "plausible"
-      ]
-     ]
-    },
-    {
-     "n": 3,
-     "more": [
-      [
-       "It focuses on the American government as it is today.",
-       "true-irrelevant"
-      ],
-      [
-       "It introduces the main question of Thoreau's entire essay.",
-       "scope"
-      ],
-      [
-       "It asks a question that the author leaves for readers to answer.",
-       "half-right"
-      ],
-      [
-       "It answers a question raised in the sentences that follow it.",
-       "reversed"
-      ],
-      [
-       "It challenges readers to defend the government against criticism.",
+       "\"That government is best which governs least\"",
        "plausible"
       ],
       [
-       "It gives an example of the disgrace the author describes.",
-       "word-match"
+       "\"Government is at best but an expedient\"",
+       "plausible"
       ]
      ]
     }
@@ -1029,82 +1391,28 @@
    {
     "n": 1,
     "options": [
-     "It governs enslaved people but has promised to free them soon.",
-     "He cannot recognize it as his government for even an instant.",
-     "It has failed to govern its people fairly in many ways.",
-     "It taxes its citizens unfairly in order to pay for war.",
-     "It ignores the opinions of most of the people it rules.",
-     "It treats the author himself as though he were a slave.",
-     "Enslaved people themselves refuse to recognize it as theirs.",
-     "It was founded without the consent of the people it rules.",
-     "It is also the government of people held as slaves.",
-     "It refuses to govern those who are held as slaves."
-    ],
-    "probs": [
-     0.01,
-     0.08,
-     0.02,
-     0.01,
-     0.01,
-     0.01,
-     0.01,
-     0.01,
-     0.83,
-     0.01
-    ]
-   },
-   {
-    "n": 2,
-    "options": [
-     "He refuses to accept any government at all as his own.",
-     "He says a man cannot be linked with the government without disgrace.",
-     "He respects the government's laws but objects to its current leaders.",
-     "He accepts the government as his own even though it supports slavery.",
-     "He will accept the government as his own once slavery has ended.",
-     "He says the government refuses to recognize him as one of its own.",
-     "He asks how a man should behave toward the American government.",
-     "He refuses to accept as his own a government that also supports slavery.",
-     "He refuses to accept the government, so he plans to leave America.",
-     "He needs more than an instant to decide if the government is his."
+     "\"that he cannot without disgrace be associated with it\"",
+     "\"I cannot for an instant recognize that political organization\"",
+     "\"How does it become a man to behave\"",
+     "\"recognize that political organization as my government\"",
+     "\"That government is best which governs least\"",
+     "\"a man to behave toward the American government today\"",
+     "\"Government is at best but an expedient\"",
+     "\"I answer that he cannot without disgrace\"",
+     "\"toward the American government today? I answer that\"",
+     "\"as my government which is the slave’s government also\""
     ],
     "probs": [
      0.02,
-     0.04,
-     0.01,
-     0.01,
-     0.02,
-     0.01,
-     0.01,
-     0.86,
-     0.01,
-     0.01
-    ]
-   },
-   {
-    "n": 3,
-    "options": [
-     "It focuses on the American government as it is today.",
-     "It challenges readers to defend the government against criticism.",
-     "It answers a question raised in the sentences that follow it.",
-     "It introduces the main question of Thoreau's entire essay.",
-     "It gives an example of the disgrace the author describes.",
-     "It describes how most Americans feel about their government.",
-     "It asks a question that the next sentences then answer.",
-     "It gives the reason he will not accept the government.",
-     "It asks a question that the author leaves for readers to answer.",
-     "It states the claim that the rest of the passage supports."
-    ],
-    "probs": [
-     0.03,
-     0.01,
+     0.1,
      0.01,
      0.1,
      0.01,
      0.01,
-     0.78,
      0.01,
-     0.03,
-     0.01
+     0.02,
+     0.02,
+     0.7
     ]
    }
   ],
@@ -1112,40 +1420,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain political prose (Thoreau, 'Civil Disobedience') on slavery and conscience. This topic and style are standard for SAT readers aged 16–18. The archaic phrasing ('How does it become a man to behave') may slow some readers but is clear in context.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "It is also the government of people held as slaves.",
-    "evidence": [
-     "s2",
-     "s3"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He cannot recognize it as his government for even an instant.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "It has failed to govern its people fairly in many ways.",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     },
-     {
-      "choice": "It taxes its citizens unfairly in order to pay for war.",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     }
-    ],
-    "note": "Strong item. The first lure is the best one because it restates s3's refusal, which is his conclusion, not his reason. The tax/war lure matches Thoreau's wider essay but has no support in this excerpt, so readers with outside knowledge might be drawn to it. That is acceptable because the excerpt does not support it."
-   },
-   {
-    "n": 2,
-    "choice": "He refuses to accept as his own a government that also supports slavery.",
+    "choice": "\"as my government which is the slave’s government also\"",
     "evidence": [
      "s3"
     ],
@@ -1154,51 +1433,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He refuses to accept any government at all as his own.",
+      "choice": "\"that he cannot without disgrace be associated with it\"",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "He says a man cannot be linked with the government without disgrace.",
+      "choice": "\"I cannot for an instant recognize that political organization\"",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "He will accept the government as his own once slavery has ended.",
+      "choice": "\"recognize that political organization as my government\"",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "Good lures. One overgeneralizes ('any government'), one paraphrases s2 instead of s3, and one adds an inference the text does not state. 'Supports slavery' is a fair paraphrase of 'the slave's government also,' though 'is also the government of enslaved people' would be more literal."
-   },
-   {
-    "n": 3,
-    "choice": "It asks a question that the next sentences then answer.",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "It focuses on the American government as it is today.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "It introduces the main question of Thoreau's entire essay.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "It asks a question that the author leaves for readers to answer.",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     }
-    ],
-    "note": "The key is clear: s2 opens with 'I answer.' However, the choice about 'Thoreau's entire essay' depends on outside knowledge. The excerpt never names Thoreau or shows the rest of the essay, so it cannot be judged from the text alone. A knowledgeable student could also argue it is roughly true. Replace it with a choice that can be evaluated from the passage, such as 'It presents a claim that the later sentences argue against.'"
+    "note": "Only the keyed quotation mentions slavery, so exactly one answer is defensible. One weakness is that the claim in the prompt says 'slavery', and only one choice contains 'slave'. A test-wise student could match that word without reading the passage. The three wrong choices show the author's objection, but none names its cause. The two s3 fragments are especially tempting because they come from the same sentence as the answer. Consider rewording the claim, for example 'because it is bound up with an institution he finds unjust', so students must interpret the passage rather than match a word."
    }
   ]
  },
@@ -1206,31 +1456,11 @@
  "noPassage": [
   {
    "id": "civil-disobedience-t7-001#0",
-   "choice": "It is also the government of people held as slaves.",
-   "confidence": 0.9,
+   "choice": "\"as my government which is the slave’s government also\"",
+   "confidence": 0.6,
    "basis": "recall",
    "model": {
-    "model": "opus",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "civil-disobedience-t7-001#1",
-   "choice": "He refuses to accept as his own a government that also supports slavery.",
-   "confidence": 0.85,
-   "basis": "recall",
-   "model": {
-    "model": "opus",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "civil-disobedience-t7-001#2",
-   "choice": "It asks a question that the next sentences then answer.",
-   "confidence": 0.8,
-   "basis": "recall",
-   "model": {
-    "model": "opus",
+    "model": "sonnet",
     "effort": "medium"
    }
   }
@@ -1238,28 +1468,8 @@
  "noPassage2": [
   {
    "id": "civil-disobedience-t7-001#0",
-   "choice": "It is also the government of people held as slaves.",
+   "choice": "\"as my government which is the slave’s government also\"",
    "confidence": 0.9,
-   "basis": "recall",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "civil-disobedience-t7-001#1",
-   "choice": "He refuses to accept as his own a government that also supports slavery.",
-   "confidence": 0.85,
-   "basis": "recall",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "civil-disobedience-t7-001#2",
-   "choice": "It asks a question that the next sentences then answer.",
-   "confidence": 0.85,
    "basis": "recall",
    "model": {
     "model": "haiku",
@@ -1269,19 +1479,10 @@
  ],
  "retag": {
   "0": {
-   "from": "argument.claims-evidence@T7",
-   "target": "argument.claims-evidence@T7",
+   "from": "details.cite-evidence@T7",
+   "target": "details.cite-evidence@T7",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  },
-  "2": {
-   "from": "structure.text-structure@T7",
-   "target": "structure.text-structure@T7",
-   "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "low"
    },
    "graphVersion": 2

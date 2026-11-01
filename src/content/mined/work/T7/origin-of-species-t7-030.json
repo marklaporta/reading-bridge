@@ -1,7 +1,11 @@
 {
  "id": "origin-of-species-t7-030",
  "band": "T7",
- "rerun": "full1",
+ "force": [
+  "argument.evaluate@T7",
+  "details.cite-evidence@T7",
+  "sentences.transitions@T7"
+ ],
  "previous": [
   {
    "writer": {
@@ -492,6 +496,548 @@
      "graphVersion": 2
     }
    }
+  },
+  {
+   "rerun": "full1",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "structure.text-structure@T7",
+      "evidence": [
+       "s1",
+       "s2",
+       "s3"
+      ],
+      "why": "Sentence 2 has a clear job: it warns that the analogy behind sentence 1 could mislead, before the author goes on."
+     },
+     {
+      "skill": "sentences.linking-words@T7",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "why": "'Nevertheless' in sentence 3 shows the author carrying on with his argument despite the warning in sentence 2."
+     },
+     {
+      "skill": "argument.claims-evidence@T7",
+      "evidence": [
+       "s3",
+       "s4",
+       "s5"
+      ],
+      "why": "The claim that all living things have much in common is backed by specific evidence: poisons act alike on plants and animals, and the gall-fly's poison changes roses and oaks."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "structure.text-structure@T7",
+      "prompt": "What is the main function of sentence 2 (\"But analogy may be a deceitful guide\") in the passage?",
+      "answer": "It admits that the kind of reasoning being used could mislead.",
+      "lures": [
+       [
+        "It admits that analogy could mislead, a doubt the next lines confirm.",
+        "half-right"
+       ],
+       [
+        "It argues that reasoning by analogy should never be trusted at all.",
+        "scope"
+       ],
+       [
+        "It shows that critics, not the author, distrust this kind of reasoning.",
+        "reversed"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 2 warns that analogy can be a 'deceitful guide,' yet sentence 3 goes on with 'Nevertheless,' so it is a caution, not a rejection."
+     },
+     {
+      "skill": "sentences.linking-words@T7",
+      "prompt": "In sentence 3, the word \"Nevertheless\" mainly shows that the author",
+      "answer": "continues his argument despite the warning he has just given.",
+      "lures": [
+       [
+        "continues his argument but switches to a different kind of reasoning.",
+        "half-right"
+       ],
+       [
+        "draws a final conclusion from all of the earlier examples.",
+        "true-irrelevant"
+       ],
+       [
+        "lists the chemical and cellular features that all living things share.",
+        "true-irrelevant"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 2 warns about analogy, and 'Nevertheless' in sentence 3 signals that he presses on anyway by listing what all living things share."
+     },
+     {
+      "skill": "argument.claims-evidence@T7",
+      "prompt": "Which detail does the author offer as evidence that plants and animals have much in common?",
+      "answer": "The same poison often acts in a similar way on both.",
+      "lures": [
+       [
+        "The gall-fly's poison produces growths on roses and on animals alike.",
+        "half-right"
+       ],
+       [
+        "The same poison acts on both, though always more strongly on animals.",
+        "half-right"
+       ],
+       [
+        "Every poison acts in exactly the same way on all living things.",
+        "scope"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 4 says 'the same poison often similarly affects plants and animals' as an example of what living things share."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "structure.text-structure@T7",
+      "prompt": "What is the main function of sentence 2 (\"But analogy may be a deceitful guide\") in the passage?",
+      "answer": "It admits that the kind of reasoning being used could mislead.",
+      "lures": [
+       [
+        "It rejects the idea that all life shares one early ancestor.",
+        "opposite"
+       ],
+       [
+        "It introduces the example of the poison made by the gall-fly.",
+        "true-irrelevant"
+       ],
+       [
+        "It shows that the author has decided to give up his argument.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 2 warns that analogy can be a 'deceitful guide,' yet sentence 3 goes on with 'Nevertheless,' so it is a caution, not a rejection."
+     },
+     {
+      "skill": "sentences.linking-words@T7",
+      "prompt": "In sentence 3, the word \"Nevertheless\" mainly shows that the author",
+      "answer": "continues his argument despite the warning he has just given.",
+      "lures": [
+       [
+        "draws a final conclusion from all of the earlier examples.",
+        "true-irrelevant"
+       ],
+       [
+        "agrees that the warning puts an end to his reasoning.",
+        "opposite"
+       ],
+       [
+        "gives an example to explain what the warning means.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 2 warns about analogy, and 'Nevertheless' in sentence 3 signals that he presses on anyway by listing what all living things share."
+     },
+     {
+      "skill": "argument.claims-evidence@T7",
+      "prompt": "Which detail does the author offer as evidence that plants and animals have much in common?",
+      "answer": "The same poison often acts in a similar way on both.",
+      "lures": [
+       [
+        "Living things slowly change over many generations into new kinds.",
+        "plausible"
+       ],
+       [
+        "All living things came from one form into which life was breathed.",
+        "reversed"
+       ],
+       [
+        "Analogy can sometimes lead a careful thinker in the wrong direction.",
+        "true-irrelevant"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 4 says 'the same poison often similarly affects plants and animals' as an example of what living things share."
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "It lists the features that all living things are said to share.",
+         "true-irrelevant"
+        ],
+        [
+         "It argues that reasoning by analogy should never be trusted at all.",
+         "scope"
+        ],
+        [
+         "It admits that analogy could mislead, a doubt the next lines confirm.",
+         "half-right"
+        ],
+        [
+         "It shows that critics, not the author, distrust this kind of reasoning.",
+         "reversed"
+        ],
+        [
+         "It states the author's final view that all life had one origin.",
+         "true-irrelevant"
+        ],
+        [
+         "It mocks other naturalists who rely too heavily on comparisons.",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "lists the chemical and cellular features that all living things share.",
+         "true-irrelevant"
+        ],
+        [
+         "dismisses every objection that has ever been raised against analogy.",
+         "scope"
+        ],
+        [
+         "continues his argument but switches to a different kind of reasoning.",
+         "half-right"
+        ],
+        [
+         "suggests that the shared features are what made him doubt analogy.",
+         "reversed"
+        ],
+        [
+         "denies that analogy could ever be a deceitful guide at all.",
+         "word-match"
+        ],
+        [
+         "turns to a new topic unrelated to the warning just before it.",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "The same poison acts on both, though always more strongly on animals.",
+         "half-right"
+        ],
+        [
+         "The gall-fly's poison produces growths on roses and on animals alike.",
+         "half-right"
+        ],
+        [
+         "Every poison acts in exactly the same way on all living things.",
+         "scope"
+        ],
+        [
+         "Plants produce growths that poison the gall-flies that feed on them.",
+         "reversed"
+        ],
+        [
+         "The author first reaches his belief by reasoning from analogy.",
+         "true-irrelevant"
+        ],
+        [
+         "Plants and animals both need sunlight in order to grow and reproduce.",
+         "plausible"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "It admits that analogy could mislead, a doubt the next lines confirm.",
+       "It shows that the author has decided to give up his argument.",
+       "It states the author's final view that all life had one origin.",
+       "It argues that reasoning by analogy should never be trusted at all.",
+       "It admits that the kind of reasoning being used could mislead.",
+       "It lists the features that all living things are said to share.",
+       "It rejects the idea that all life shares one early ancestor.",
+       "It introduces the example of the poison made by the gall-fly.",
+       "It shows that critics, not the author, distrust this kind of reasoning.",
+       "It mocks other naturalists who rely too heavily on comparisons."
+      ],
+      "probs": [
+       0.08,
+       0.01,
+       0.02,
+       0.03,
+       0.8,
+       0.01,
+       0.01,
+       0.01,
+       0.02,
+       0.01
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "denies that analogy could ever be a deceitful guide at all.",
+       "continues his argument but switches to a different kind of reasoning.",
+       "continues his argument despite the warning he has just given.",
+       "suggests that the shared features are what made him doubt analogy.",
+       "dismisses every objection that has ever been raised against analogy.",
+       "draws a final conclusion from all of the earlier examples.",
+       "lists the chemical and cellular features that all living things share.",
+       "turns to a new topic unrelated to the warning just before it.",
+       "gives an example to explain what the warning means.",
+       "agrees that the warning puts an end to his reasoning."
+      ],
+      "probs": [
+       0.02,
+       0.06,
+       0.82,
+       0.02,
+       0.01,
+       0.02,
+       0.02,
+       0.01,
+       0.01,
+       0.01
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "Analogy can sometimes lead a careful thinker in the wrong direction.",
+       "Every poison acts in exactly the same way on all living things.",
+       "The gall-fly's poison produces growths on roses and on animals alike.",
+       "The same poison often acts in a similar way on both.",
+       "Plants produce growths that poison the gall-flies that feed on them.",
+       "Living things slowly change over many generations into new kinds.",
+       "Plants and animals both need sunlight in order to grow and reproduce.",
+       "The same poison acts on both, though always more strongly on animals.",
+       "All living things came from one form into which life was breathed.",
+       "The author first reaches his belief by reasoning from analogy."
+      ],
+      "probs": [
+       0.01,
+       0.02,
+       0.08,
+       0.82,
+       0.01,
+       0.01,
+       0.01,
+       0.03,
+       0.005,
+       0.005
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain Darwin passage (Origin of Species) on common descent. The content suits ages 16–18. Archaic terms such as \"germinal vesicles\" and \"gall-fly\" appear, but no question depends on them.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "It admits that the kind of reasoning being used could mislead.",
+      "evidence": [
+       "s1",
+       "s2",
+       "s3",
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It admits that analogy could mislead, a doubt the next lines confirm.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It argues that reasoning by analogy should never be trusted at all.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It shows that critics, not the author, distrust this kind of reasoning.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "The first choice uses the same opening as the key and then adds a false claim. The next lines do not confirm the doubt: \"Nevertheless\" and \"Therefore\" show the author keeps using analogy anyway. This makes it a strong, fair lure. The \"never... at all\" choice is plausible to a careless reader who takes \"deceitful guide\" as a full rejection. Its absolute wording is a mild giveaway."
+     },
+     {
+      "n": 2,
+      "choice": "continues his argument despite the warning he has just given.",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "continues his argument but switches to a different kind of reasoning.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "draws a final conclusion from all of the earlier examples.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "lists the chemical and cellular features that all living things share.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The author keeps reasoning by analogy, as s5 shows with \"infer from analogy,\" so the \"switches\" choice is wrong. The final conclusion comes in s5, marked by \"Therefore.\" The last choice describes what s3 says rather than what the word \"Nevertheless\" does. It answers a different question and may tempt careless readers."
+     },
+     {
+      "n": 3,
+      "choice": "The same poison often acts in a similar way on both.",
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Every poison acts in exactly the same way on all living things.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The gall-fly's poison produces growths on roses and on animals alike.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The same poison acts on both, though always more strongly on animals.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "The key matches s4 closely, including the hedge \"often similarly.\" The gall-fly lure is a good misreading test: the text names only the wild rose and the oak-tree, both plants. The \"Every... exactly\" choice turns \"often\" into an absolute. The \"more strongly on animals\" detail has no basis in the text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "origin-of-species-t7-030#0",
+     "choice": "It admits that the kind of reasoning being used could mislead.",
+     "confidence": 0.8,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "origin-of-species-t7-030#1",
+     "choice": "continues his argument despite the warning he has just given.",
+     "confidence": 0.75,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "origin-of-species-t7-030#2",
+     "choice": "The same poison often acts in a similar way on both.",
+     "confidence": 0.9,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "origin-of-species-t7-030#0",
+     "choice": "It admits that the kind of reasoning being used could mislead.",
+     "confidence": 0.6,
+     "basis": "wording",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "origin-of-species-t7-030#1",
+     "choice": "continues his argument despite the warning he has just given.",
+     "confidence": 0.7,
+     "basis": "wording",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "origin-of-species-t7-030#2",
+     "choice": "The same poison often acts in a similar way on both.",
+     "confidence": 0.7,
+     "basis": "wording",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -501,108 +1047,103 @@
   },
   "skills": [
    {
-    "skill": "structure.text-structure@T7",
+    "skill": "argument.evaluate@T7",
     "evidence": [
-     "s1",
-     "s2",
-     "s3"
-    ],
-    "why": "Sentence 2 has a clear job: it warns that the analogy behind sentence 1 could mislead, before the author goes on."
-   },
-   {
-    "skill": "sentences.linking-words@T7",
-    "evidence": [
-     "s2",
-     "s3"
-    ],
-    "why": "'Nevertheless' in sentence 3 shows the author carrying on with his argument despite the warning in sentence 2."
-   },
-   {
-    "skill": "argument.claims-evidence@T7",
-    "evidence": [
-     "s3",
      "s4",
      "s5"
     ],
-    "why": "The claim that all living things have much in common is backed by specific evidence: poisons act alike on plants and animals, and the gall-fly's poison changes roses and oaks."
+    "why": "Darwin uses the shared effect of poisons on plants and animals as support for his inference of one common origin, so a hypothetical finding can clearly weaken that reasoning."
+   },
+   {
+    "skill": "details.cite-evidence@T7",
+    "evidence": [
+     "s2"
+    ],
+    "why": "Sentence 2 directly admits that reasoning by analogy may mislead, which a claim about the author's caution can be tied to."
+   },
+   {
+    "skill": "sentences.transitions@T7",
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "why": "'Nevertheless' opens s3 and sets aside the doubt raised in s2, a clear concession relationship."
    }
   ],
   "questions": [
    {
-    "skill": "structure.text-structure@T7",
-    "prompt": "What is the main function of sentence 2 (\"But analogy may be a deceitful guide\") in the passage?",
-    "answer": "It admits that the kind of reasoning being used could mislead.",
+    "skill": "argument.evaluate@T7",
+    "prompt": "In the passage, Darwin infers that all living things probably came from one first form, partly because the same poison often affects plants and animals in similar ways. Which finding, if true, would most directly weaken this reasoning?",
+    "answer": "Most poisons that harm animals are found to have no effect on plants.",
     "lures": [
      [
-      "It admits that analogy could mislead, a doubt the next lines confirm.",
-      "half-right"
-     ],
-     [
-      "It argues that reasoning by analogy should never be trusted at all.",
+      "One poison that harms a certain beetle is found to harm no plant.",
       "scope"
      ],
      [
-      "It shows that critics, not the author, distrust this kind of reasoning.",
+      "Most poisons affect plants and animals alike, though in differing amounts.",
+      "half-right"
+     ],
+     [
+      "The gall-fly's poison is found to cause growths on many other trees.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s5"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 4 uses poisons that affect plants and animals alike as a sign of shared nature, so finding that poisons rarely do so would undercut that support."
+   },
+   {
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The passage suggests that Darwin admits his way of reasoning could lead him to a wrong conclusion. Which quotation from the passage best supports this claim?",
+    "answer": "\"But analogy may be a deceitful guide\"",
+    "lures": [
+     [
+      "\"Therefore I should infer from analogy\"",
       "reversed"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2",
-     "s3"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 2 warns that analogy can be a 'deceitful guide,' yet sentence 3 goes on with 'Nevertheless,' so it is a caution, not a rejection."
-   },
-   {
-    "skill": "sentences.linking-words@T7",
-    "prompt": "In sentence 3, the word \"Nevertheless\" mainly shows that the author",
-    "answer": "continues his argument despite the warning he has just given.",
-    "lures": [
-     [
-      "continues his argument but switches to a different kind of reasoning.",
-      "half-right"
      ],
      [
-      "draws a final conclusion from all of the earlier examples.",
+      "\"all living things have much in common\"",
       "true-irrelevant"
      ],
      [
-      "lists the chemical and cellular features that all living things share.",
-      "true-irrelevant"
+      "\"Analogy would lead me one step further\"",
+      "word-match"
      ]
     ],
     "evidence": [
-     "s2",
-     "s3"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 2 warns about analogy, and 'Nevertheless' in sentence 3 signals that he presses on anyway by listing what all living things share."
-   },
-   {
-    "skill": "argument.claims-evidence@T7",
-    "prompt": "Which detail does the author offer as evidence that plants and animals have much in common?",
-    "answer": "The same poison often acts in a similar way on both.",
-    "lures": [
-     [
-      "The gall-fly's poison produces growths on roses and on animals alike.",
-      "half-right"
-     ],
-     [
-      "The same poison acts on both, though always more strongly on animals.",
-      "half-right"
-     ],
-     [
-      "Every poison acts in exactly the same way on all living things.",
-      "scope"
-     ]
-    ],
-    "evidence": [
-     "s3",
-     "s4"
+     "s2"
     ],
     "kind": "stated",
-    "explain": "Sentence 4 says 'the same poison often similarly affects plants and animals' as an example of what living things share."
+    "explain": "Sentence 2 says outright that analogy, the method he is using, may mislead."
+   },
+   {
+    "skill": "sentences.transitions@T7",
+    "prompt": "Sentence 3 begins with the word \"Nevertheless.\" How does this word connect sentence 3 to sentence 2?",
+    "answer": "It sets aside the doubt just raised and goes on with the argument.",
+    "lures": [
+     [
+      "It turns the whole passage from a warning into a firm proof of one origin.",
+      "scope"
+     ],
+     [
+      "It admits the doubt just raised and then drops the argument entirely.",
+      "half-right"
+     ],
+     [
+      "It shows that sentence 3 is a result of the warning in sentence 2.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 2 warns that analogy may mislead, and \"Nevertheless\" signals that sentence 3 continues the argument despite that warning."
    }
   ]
  },
@@ -621,80 +1162,78 @@
   "mode": "select",
   "original": [
    {
-    "skill": "structure.text-structure@T7",
-    "prompt": "What is the main function of sentence 2 (\"But analogy may be a deceitful guide\") in the passage?",
-    "answer": "It admits that the kind of reasoning being used could mislead.",
+    "skill": "argument.evaluate@T7",
+    "prompt": "In the passage, Darwin infers that all living things probably came from one first form, partly because the same poison often affects plants and animals in similar ways. Which finding, if true, would most directly weaken this reasoning?",
+    "answer": "Most poisons that harm animals are found to have no effect on plants.",
     "lures": [
      [
-      "It rejects the idea that all life shares one early ancestor.",
-      "opposite"
-     ],
-     [
-      "It introduces the example of the poison made by the gall-fly.",
-      "true-irrelevant"
-     ],
-     [
-      "It shows that the author has decided to give up his argument.",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2",
-     "s3"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 2 warns that analogy can be a 'deceitful guide,' yet sentence 3 goes on with 'Nevertheless,' so it is a caution, not a rejection."
-   },
-   {
-    "skill": "sentences.linking-words@T7",
-    "prompt": "In sentence 3, the word \"Nevertheless\" mainly shows that the author",
-    "answer": "continues his argument despite the warning he has just given.",
-    "lures": [
-     [
-      "draws a final conclusion from all of the earlier examples.",
-      "true-irrelevant"
-     ],
-     [
-      "agrees that the warning puts an end to his reasoning.",
-      "opposite"
-     ],
-     [
-      "gives an example to explain what the warning means.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s2",
-     "s3"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 2 warns about analogy, and 'Nevertheless' in sentence 3 signals that he presses on anyway by listing what all living things share."
-   },
-   {
-    "skill": "argument.claims-evidence@T7",
-    "prompt": "Which detail does the author offer as evidence that plants and animals have much in common?",
-    "answer": "The same poison often acts in a similar way on both.",
-    "lures": [
-     [
-      "Living things slowly change over many generations into new kinds.",
+      "Some plants make poisons that can harm the animals that eat them.",
       "plausible"
      ],
      [
-      "All living things came from one form into which life was breathed.",
-      "reversed"
+      "Fossils show that some animal species changed slowly over long periods.",
+      "plausible"
      ],
      [
-      "Analogy can sometimes lead a careful thinker in the wrong direction.",
+      "The gall-fly's poison is found to cause growths on many other trees.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s5"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 4 uses poisons that affect plants and animals alike as a sign of shared nature, so finding that poisons rarely do so would undercut that support."
+   },
+   {
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The passage suggests that Darwin admits his way of reasoning could lead him to a wrong conclusion. Which quotation from the passage best supports this claim?",
+    "answer": "\"But analogy may be a deceitful guide\"",
+    "lures": [
+     [
+      "\"Analogy would lead me one step further\"",
+      "word-match"
+     ],
+     [
+      "\"all living things have much in common\"",
+      "true-irrelevant"
+     ],
+     [
+      "\"the same poison often similarly affects plants\"",
       "true-irrelevant"
      ]
     ],
     "evidence": [
-     "s3",
-     "s4"
+     "s2"
     ],
     "kind": "stated",
-    "explain": "Sentence 4 says 'the same poison often similarly affects plants and animals' as an example of what living things share."
+    "explain": "Sentence 2 says outright that analogy, the method he is using, may mislead."
+   },
+   {
+    "skill": "sentences.transitions@T7",
+    "prompt": "Sentence 3 begins with the word \"Nevertheless.\" How does this word connect sentence 3 to sentence 2?",
+    "answer": "It sets aside the doubt just raised and goes on with the argument.",
+    "lures": [
+     [
+      "It gives an example of how reasoning by analogy can mislead a thinker.",
+      "plausible"
+     ],
+     [
+      "It shows that sentence 3 is a result of the warning in sentence 2.",
+      "plausible"
+     ],
+     [
+      "It adds one more reason to distrust the use of analogy.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 2 warns that analogy may mislead, and \"Nevertheless\" signals that sentence 3 continues the argument despite that warning."
    }
   ],
   "rounds": [],
@@ -704,27 +1243,27 @@
      "n": 1,
      "more": [
       [
-       "It lists the features that all living things are said to share.",
+       "Plants and animals are found to share the same basic cellular structure.",
        "true-irrelevant"
       ],
       [
-       "It argues that reasoning by analogy should never be trusted at all.",
+       "One poison that harms a certain beetle is found to harm no plant.",
        "scope"
       ],
       [
-       "It admits that analogy could mislead, a doubt the next lines confirm.",
+       "Most poisons affect plants and animals alike, though in differing amounts.",
        "half-right"
       ],
       [
-       "It shows that critics, not the author, distrust this kind of reasoning.",
+       "A shared origin is shown to be the cause of poisons' similar effects.",
        "reversed"
       ],
       [
-       "It states the author's final view that all life had one origin.",
-       "true-irrelevant"
+       "The gall-fly is found to lay its eggs inside the leaves of the oak.",
+       "word-match"
       ],
       [
-       "It mocks other naturalists who rely too heavily on comparisons.",
+       "Many plants are found to recover from poisons more quickly than animals.",
        "plausible"
       ]
      ]
@@ -733,27 +1272,27 @@
      "n": 2,
      "more": [
       [
-       "lists the chemical and cellular features that all living things share.",
+       "\"into which life was first breathed\"",
        "true-irrelevant"
       ],
       [
-       "dismisses every objection that has ever been raised against analogy.",
+       "\"have descended from some one prototype\"",
+       "true-irrelevant"
+      ],
+      [
+       "\"that probably all the organic beings\"",
        "scope"
       ],
       [
-       "continues his argument but switches to a different kind of reasoning.",
-       "half-right"
-      ],
-      [
-       "suggests that the shared features are what made him doubt analogy.",
+       "\"Therefore I should infer from analogy\"",
        "reversed"
       ],
       [
-       "denies that analogy could ever be a deceitful guide at all.",
+       "\"so trifling a circumstance\"",
        "word-match"
       ],
       [
-       "turns to a new topic unrelated to the warning just before it.",
+       "\"monstrous growths on the wild rose or oak-tree\"",
        "plausible"
       ]
      ]
@@ -762,28 +1301,28 @@
      "n": 3,
      "more": [
       [
-       "The same poison acts on both, though always more strongly on animals.",
+       "It admits the doubt just raised and then drops the argument entirely.",
        "half-right"
       ],
       [
-       "The gall-fly's poison produces growths on roses and on animals alike.",
-       "half-right"
-      ],
-      [
-       "Every poison acts in exactly the same way on all living things.",
-       "scope"
-      ],
-      [
-       "Plants produce growths that poison the gall-flies that feed on them.",
+       "It shows that the doubt in sentence 2 follows from the facts in sentence 3.",
        "reversed"
       ],
       [
-       "The author first reaches his belief by reasoning from analogy.",
+       "It turns the whole passage from a warning into a firm proof of one origin.",
+       "scope"
+      ],
+      [
+       "It introduces the list of traits that all living things have in common.",
        "true-irrelevant"
       ],
       [
-       "Plants and animals both need sunlight in order to grow and reproduce.",
+       "It shows that sentence 3 repeats the idea of sentence 2 in new words.",
        "plausible"
+      ],
+      [
+       "It shows that analogy, like a guide, can lead the reader one step further.",
+       "word-match"
       ]
      ]
     }
@@ -793,82 +1332,82 @@
    {
     "n": 1,
     "options": [
-     "It admits that analogy could mislead, a doubt the next lines confirm.",
-     "It shows that the author has decided to give up his argument.",
-     "It states the author's final view that all life had one origin.",
-     "It argues that reasoning by analogy should never be trusted at all.",
-     "It admits that the kind of reasoning being used could mislead.",
-     "It lists the features that all living things are said to share.",
-     "It rejects the idea that all life shares one early ancestor.",
-     "It introduces the example of the poison made by the gall-fly.",
-     "It shows that critics, not the author, distrust this kind of reasoning.",
-     "It mocks other naturalists who rely too heavily on comparisons."
+     "The gall-fly is found to lay its eggs inside the leaves of the oak.",
+     "The gall-fly's poison is found to cause growths on many other trees.",
+     "Most poisons that harm animals are found to have no effect on plants.",
+     "One poison that harms a certain beetle is found to harm no plant.",
+     "Many plants are found to recover from poisons more quickly than animals.",
+     "Some plants make poisons that can harm the animals that eat them.",
+     "Fossils show that some animal species changed slowly over long periods.",
+     "A shared origin is shown to be the cause of poisons' similar effects.",
+     "Plants and animals are found to share the same basic cellular structure.",
+     "Most poisons affect plants and animals alike, though in differing amounts."
     ],
     "probs": [
-     0.08,
      0.01,
      0.02,
-     0.03,
-     0.8,
-     0.01,
-     0.01,
-     0.01,
+     0.82,
+     0.05,
      0.02,
-     0.01
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.04
     ]
    },
    {
     "n": 2,
     "options": [
-     "denies that analogy could ever be a deceitful guide at all.",
-     "continues his argument but switches to a different kind of reasoning.",
-     "continues his argument despite the warning he has just given.",
-     "suggests that the shared features are what made him doubt analogy.",
-     "dismisses every objection that has ever been raised against analogy.",
-     "draws a final conclusion from all of the earlier examples.",
-     "lists the chemical and cellular features that all living things share.",
-     "turns to a new topic unrelated to the warning just before it.",
-     "gives an example to explain what the warning means.",
-     "agrees that the warning puts an end to his reasoning."
+     "\"Analogy would lead me one step further\"",
+     "\"all living things have much in common\"",
+     "\"Therefore I should infer from analogy\"",
+     "\"But analogy may be a deceitful guide\"",
+     "\"monstrous growths on the wild rose or oak-tree\"",
+     "\"have descended from some one prototype\"",
+     "\"the same poison often similarly affects plants\"",
+     "\"so trifling a circumstance\"",
+     "\"into which life was first breathed\"",
+     "\"that probably all the organic beings\""
     ],
     "probs": [
      0.02,
-     0.06,
-     0.82,
-     0.02,
      0.01,
      0.02,
-     0.02,
+     0.9,
      0.01,
      0.01,
-     0.01
+     0.01,
+     0.01,
+     0.005,
+     0.005
     ]
    },
    {
     "n": 3,
     "options": [
-     "Analogy can sometimes lead a careful thinker in the wrong direction.",
-     "Every poison acts in exactly the same way on all living things.",
-     "The gall-fly's poison produces growths on roses and on animals alike.",
-     "The same poison often acts in a similar way on both.",
-     "Plants produce growths that poison the gall-flies that feed on them.",
-     "Living things slowly change over many generations into new kinds.",
-     "Plants and animals both need sunlight in order to grow and reproduce.",
-     "The same poison acts on both, though always more strongly on animals.",
-     "All living things came from one form into which life was breathed.",
-     "The author first reaches his belief by reasoning from analogy."
+     "It shows that analogy, like a guide, can lead the reader one step further.",
+     "It gives an example of how reasoning by analogy can mislead a thinker.",
+     "It shows that the doubt in sentence 2 follows from the facts in sentence 3.",
+     "It shows that sentence 3 repeats the idea of sentence 2 in new words.",
+     "It adds one more reason to distrust the use of analogy.",
+     "It sets aside the doubt just raised and goes on with the argument.",
+     "It turns the whole passage from a warning into a firm proof of one origin.",
+     "It shows that sentence 3 is a result of the warning in sentence 2.",
+     "It admits the doubt just raised and then drops the argument entirely.",
+     "It introduces the list of traits that all living things have in common."
     ],
     "probs": [
      0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.86,
+     0.04,
      0.02,
-     0.08,
-     0.82,
-     0.01,
-     0.01,
-     0.01,
-     0.03,
-     0.005,
-     0.005
+     0.02,
+     0.01
     ]
    }
   ],
@@ -876,15 +1415,13 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain Darwin passage (Origin of Species) on common descent. The content suits ages 16–18. Archaic terms such as \"germinal vesicles\" and \"gall-fly\" appear, but no question depends on them.",
+  "appropriateNote": "Public-domain passage from Darwin's 'On the Origin of Species'. The topic and language suit SAT readers aged 16 to 18. Terms like 'germinal vesicles' and 'gall-fly' are unusual, but none of the questions depends on them.",
   "questions": [
    {
     "n": 1,
-    "choice": "It admits that the kind of reasoning being used could mislead.",
+    "choice": "Most poisons that harm animals are found to have no effect on plants.",
     "evidence": [
-     "s1",
-     "s2",
-     "s3",
+     "s4",
      "s5"
     ],
     "oneAnswer": true,
@@ -892,26 +1429,54 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "It admits that analogy could mislead, a doubt the next lines confirm.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "It argues that reasoning by analogy should never be trusted at all.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "It shows that critics, not the author, distrust this kind of reasoning.",
+      "choice": "The gall-fly's poison is found to cause growths on many other trees.",
       "obviousWithoutReading": false,
       "temptingWithText": false
+     },
+     {
+      "choice": "One poison that harms a certain beetle is found to harm no plant.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Most poisons affect plants and animals alike, though in differing amounts.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The first choice uses the same opening as the key and then adds a false claim. The next lines do not confirm the doubt: \"Nevertheless\" and \"Therefore\" show the author keeps using analogy anyway. This makes it a strong, fair lure. The \"never... at all\" choice is plausible to a careless reader who takes \"deceitful guide\" as a full rejection. Its absolute wording is a mild giveaway."
+    "note": "Darwin claims the same poison 'often' affects plants and animals alike. A general finding that most animal poisons don't affect plants removes that premise. The single-beetle case is a good lure: 'often' already allows exceptions, so one counterexample doesn't weaken the reasoning. The gall-fly choice supports the argument or is irrelevant. 'Differing amounts' keeps the shared effect, so it does not weaken it."
    },
    {
     "n": 2,
-    "choice": "continues his argument despite the warning he has just given.",
+    "choice": "\"But analogy may be a deceitful guide\"",
+    "evidence": [
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "\"Analogy would lead me one step further\"",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "\"all living things have much in common\"",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "\"Therefore I should infer from analogy\"",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Only s2 admits that the method could mislead. The other two 'analogy' quotations are good lures, since a careless reader may match on the word 'analogy' alone."
+   },
+   {
+    "n": 3,
+    "choice": "It sets aside the doubt just raised and goes on with the argument.",
     "evidence": [
      "s2",
      "s3"
@@ -921,71 +1486,42 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "continues his argument but switches to a different kind of reasoning.",
+      "choice": "It turns the whole passage from a warning into a firm proof of one origin.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "draws a final conclusion from all of the earlier examples.",
+      "choice": "It shows that sentence 3 is a result of the warning in sentence 2.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "lists the chemical and cellular features that all living things share.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     }
-    ],
-    "note": "The author keeps reasoning by analogy, as s5 shows with \"infer from analogy,\" so the \"switches\" choice is wrong. The final conclusion comes in s5, marked by \"Therefore.\" The last choice describes what s3 says rather than what the word \"Nevertheless\" does. It answers a different question and may tempt careless readers."
-   },
-   {
-    "n": 3,
-    "choice": "The same poison often acts in a similar way on both.",
-    "evidence": [
-     "s3",
-     "s4"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Every poison acts in exactly the same way on all living things.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "The gall-fly's poison produces growths on roses and on animals alike.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "The same poison acts on both, though always more strongly on animals.",
+      "choice": "It admits the doubt just raised and then drops the argument entirely.",
       "obviousWithoutReading": false,
       "temptingWithText": false
      }
     ],
-    "note": "The key matches s4 closely, including the hedge \"often similarly.\" The gall-fly lure is a good misreading test: the text names only the wild rose and the oak-tree, both plants. The \"Every... exactly\" choice turns \"often\" into an absolute. The \"more strongly on animals\" detail has no basis in the text."
+    "note": "'Nevertheless' grants the caution and then continues the argument. 'Firm proof' contradicts 'probably' in s5. 'Result' gives the wrong logical relation. 'Drops the argument' contradicts s3 to s5. Minor concern: a student who knows what 'nevertheless' means can rule out choices C and D without the passage. This is usual for transition items, though."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "origin-of-species-t7-030#0",
-   "choice": "It admits that the kind of reasoning being used could mislead.",
-   "confidence": 0.8,
+   "id": "origin-of-species-t7-030#1",
+   "choice": "\"But analogy may be a deceitful guide\"",
+   "confidence": 0.95,
    "basis": "recall",
    "model": {
-    "model": "opus",
+    "model": "sonnet",
     "effort": "medium"
    }
   },
   {
-   "id": "origin-of-species-t7-030#1",
-   "choice": "continues his argument despite the warning he has just given.",
-   "confidence": 0.75,
-   "basis": "recall",
+   "id": "origin-of-species-t7-030#0",
+   "choice": "Most poisons that harm animals are found to have no effect on plants.",
+   "confidence": 0.8,
+   "basis": "knowledge",
    "model": {
     "model": "opus",
     "effort": "medium"
@@ -993,8 +1529,8 @@
   },
   {
    "id": "origin-of-species-t7-030#2",
-   "choice": "The same poison often acts in a similar way on both.",
-   "confidence": 0.9,
+   "choice": "It sets aside the doubt just raised and goes on with the argument.",
+   "confidence": 0.85,
    "basis": "recall",
    "model": {
     "model": "opus",
@@ -1005,9 +1541,9 @@
  "noPassage2": [
   {
    "id": "origin-of-species-t7-030#0",
-   "choice": "It admits that the kind of reasoning being used could mislead.",
+   "choice": "Most poisons that harm animals are found to have no effect on plants.",
    "confidence": 0.6,
-   "basis": "wording",
+   "basis": "knowledge",
    "model": {
     "model": "haiku",
     "effort": "medium"
@@ -1015,9 +1551,9 @@
   },
   {
    "id": "origin-of-species-t7-030#1",
-   "choice": "continues his argument despite the warning he has just given.",
-   "confidence": 0.7,
-   "basis": "wording",
+   "choice": "\"But analogy may be a deceitful guide\"",
+   "confidence": 0.9,
+   "basis": "recall",
    "model": {
     "model": "haiku",
     "effort": "medium"
@@ -1025,9 +1561,9 @@
   },
   {
    "id": "origin-of-species-t7-030#2",
-   "choice": "The same poison often acts in a similar way on both.",
-   "confidence": 0.7,
-   "basis": "wording",
+   "choice": "It sets aside the doubt just raised and goes on with the argument.",
+   "confidence": 0.6,
+   "basis": "knowledge",
    "model": {
     "model": "haiku",
     "effort": "medium"
@@ -1035,20 +1571,11 @@
   }
  ],
  "retag": {
-  "0": {
-   "from": "structure.text-structure@T7",
-   "target": "structure.text-structure@T7",
+  "1": {
+   "from": "details.cite-evidence@T7",
+   "target": "details.cite-evidence@T7",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  },
-  "2": {
-   "from": "argument.claims-evidence@T7",
-   "target": "argument.claims-evidence@T7",
-   "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "low"
    },
    "graphVersion": 2

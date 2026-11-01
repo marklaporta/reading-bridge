@@ -1,7 +1,11 @@
 {
  "id": "great-expectations-t7-001",
  "band": "T7",
- "rerun": "full1",
+ "force": [
+  "central.theme@T7",
+  "details.cite-evidence@T7",
+  "sentences.transitions@T7"
+ ],
  "previous": [
   {
    "writer": {
@@ -692,112 +696,555 @@
      }
     }
    ]
+  },
+  {
+   "rerun": "full1",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": [
+      "Mentions a father who beat his wife and son while drunk. It is told briefly in plain speech with no graphic detail, so it is suitable for ages 16 to 18."
+     ]
+    },
+    "skills": [
+     {
+      "skill": "pov.stated-vs-meant@T7",
+      "evidence": [
+       "s5"
+      ],
+      "why": "Joe's comparison with the anvil is ironic: he means his father worked hard at beating him but hardly worked at his trade."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s3",
+       "s5"
+      ],
+      "why": "'Hammered' could mean a blacksmith's work, but here it means beating a person, and s5 plays the two meanings against each other."
+     },
+     {
+      "skill": "characters.sequence-cause@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "Joe says his father hammered at his mother when he was overcome by drink."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "pov.stated-vs-meant@T7",
+      "prompt": "Joe says his father hammered at him \"with a wigor only to be equalled by the wigor with which he didn't hammer at his anwil.\" Joe most likely means that his father",
+      "answer": "put far more effort into beating him than into his work",
+      "lures": [
+       [
+        "neglected his work at the anvil more than most smiths did",
+        "scope"
+       ],
+       [
+        "beat him with great force, and worked just as hard at the forge",
+        "half-right"
+       ],
+       [
+        "worked as hard at his trade as he did at home",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "Joe says his father's energy in beating him matched the energy he did NOT put into hammering his anvil, so he worked very little."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the sentence \"he hammered away at my mother, most onmerciful,\" the phrase \"hammered away at\" most nearly means",
+      "answer": "beat violently and repeatedly",
+      "lures": [
+       [
+        "treated unkindly and unfairly",
+        "scope"
+       ],
+       [
+        "beat violently but rarely",
+        "half-right"
+       ],
+       [
+        "struck with a blacksmith's hammer",
+        "literal"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "\"Most onmerciful\" and the later contrast with the anvil show that the father was striking his wife, not working."
+     },
+     {
+      "skill": "characters.sequence-cause@T7",
+      "prompt": "According to Joe, what led his father to hammer at his mother?",
+      "answer": "His father had been drinking heavily.",
+      "lures": [
+       [
+        "His father drank, and his mother provoked him.",
+        "half-right"
+       ],
+       [
+        "His father seldom worked at his anvil.",
+        "true-irrelevant"
+       ],
+       [
+        "His father was simply cruel by nature.",
+        "scope"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Joe says his father was \"given to drink, and when he were overtook with drink, he hammered away at my mother.\""
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "pov.stated-vs-meant@T7",
+      "prompt": "Joe says his father hammered at him \"with a wigor only to be equalled by the wigor with which he didn't hammer at his anwil.\" Joe most likely means that his father",
+      "answer": "put far more effort into beating him than into his work",
+      "lures": [
+       [
+        "worked as hard at his trade as he did at home",
+        "opposite"
+       ],
+       [
+        "was too weak from drink to strike him very hard",
+        "plausible"
+       ],
+       [
+        "hammered at his anvil only when he felt angry",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "Joe says his father's energy in beating him matched the energy he did NOT put into hammering his anvil, so he worked very little."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the sentence \"he hammered away at my mother, most onmerciful,\" the phrase \"hammered away at\" most nearly means",
+      "answer": "beat violently and repeatedly",
+      "lures": [
+       [
+        "worked patiently and steadily on",
+        "literal"
+       ],
+       [
+        "shouted loudly and angrily at",
+        "close"
+       ],
+       [
+        "complained constantly and bitterly to",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "\"Most onmerciful\" and the later contrast with the anvil show that the father was striking his wife, not working."
+     },
+     {
+      "skill": "characters.sequence-cause@T7",
+      "prompt": "According to Joe, what led his father to hammer at his mother?",
+      "answer": "His father had been drinking heavily.",
+      "lures": [
+       [
+        "His mother wanted Joe sent to school.",
+        "word-match"
+       ],
+       [
+        "His father had lost his work at the forge.",
+        "plausible"
+       ],
+       [
+        "Joe had disobeyed his father's orders.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Joe says his father was \"given to drink, and when he were overtook with drink, he hammered away at my mother.\""
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "beat Joe's mother without mercy whenever he had been drinking",
+         "true-irrelevant"
+        ],
+        [
+         "neglected his work at the anvil more than most smiths did",
+         "scope"
+        ],
+        [
+         "beat him with great force, and worked just as hard at the forge",
+         "half-right"
+        ],
+        [
+         "drank because his work at the anvil was going so badly",
+         "reversed"
+        ],
+        [
+         "struck him with the same iron hammer he used at his anvil",
+         "literal"
+        ],
+        [
+         "felt ashamed afterward of how harshly he had treated his son",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "drank heavily and often",
+         "true-irrelevant"
+        ],
+        [
+         "treated unkindly and unfairly",
+         "scope"
+        ],
+        [
+         "beat violently but rarely",
+         "half-right"
+        ],
+        [
+         "was beaten severely by",
+         "reversed"
+        ],
+        [
+         "struck with a blacksmith's hammer",
+         "literal"
+        ],
+        [
+         "argued fiercely and repeatedly with",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "His father seldom worked at his anvil.",
+         "true-irrelevant"
+        ],
+        [
+         "His father was simply cruel by nature.",
+         "scope"
+        ],
+        [
+         "His father drank, and his mother provoked him.",
+         "half-right"
+        ],
+        [
+         "His mother's drinking had angered his father.",
+         "reversed"
+        ],
+        [
+         "His father drank to forget beating her.",
+         "reversed"
+        ],
+        [
+         "His mother tried to shield young Joe.",
+         "plausible"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "drank because his work at the anvil was going so badly",
+       "beat him with great force, and worked just as hard at the forge",
+       "felt ashamed afterward of how harshly he had treated his son",
+       "struck him with the same iron hammer he used at his anvil",
+       "beat Joe's mother without mercy whenever he had been drinking",
+       "neglected his work at the anvil more than most smiths did",
+       "hammered at his anvil only when he felt angry",
+       "worked as hard at his trade as he did at home",
+       "was too weak from drink to strike him very hard",
+       "put far more effort into beating him than into his work"
+      ],
+      "probs": [
+       0.01,
+       0.04,
+       0.01,
+       0.02,
+       0.01,
+       0.12,
+       0.01,
+       0.03,
+       0.01,
+       0.74
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "worked patiently and steadily on",
+       "drank heavily and often",
+       "argued fiercely and repeatedly with",
+       "treated unkindly and unfairly",
+       "shouted loudly and angrily at",
+       "beat violently but rarely",
+       "struck with a blacksmith's hammer",
+       "was beaten severely by",
+       "beat violently and repeatedly",
+       "complained constantly and bitterly to"
+      ],
+      "probs": [
+       0.01,
+       0.01,
+       0.02,
+       0.04,
+       0.01,
+       0.03,
+       0.04,
+       0.01,
+       0.82,
+       0.01
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "His mother's drinking had angered his father.",
+       "His father drank to forget beating her.",
+       "His father had been drinking heavily.",
+       "His father seldom worked at his anvil.",
+       "His father was simply cruel by nature.",
+       "Joe had disobeyed his father's orders.",
+       "His father drank, and his mother provoked him.",
+       "His mother tried to shield young Joe.",
+       "His mother wanted Joe sent to school.",
+       "His father had lost his work at the forge."
+      ],
+      "probs": [
+       0.01,
+       0.01,
+       0.85,
+       0.03,
+       0.02,
+       0.01,
+       0.04,
+       0.01,
+       0.01,
+       0.01
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Passage from Great Expectations about a drunken father beating his wife and son. The violence is told in a restrained, ironic voice, so it suits readers aged 16 to 18. The dialect spellings (wigor, anwil, onmerciful) are part of the author's style, and the questions quote them directly. They should not confuse this age group.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "put far more effort into beating him than into his work",
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "beat him with great force, and worked just as hard at the forge",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "neglected his work at the anvil more than most smiths did",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "worked as hard at his trade as he did at home",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      " note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-001#1",
+     "choice": "beat violently and repeatedly",
+     "confidence": 0.75,
+     "basis": "wording",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-001#2",
+     "choice": "His father drank, and his mother provoked him.",
+     "confidence": 0.6,
+     "basis": "recall",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-001#0",
+     "choice": "put far more effort into beating him than into his work",
+     "confidence": 0.9,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "great-expectations-t7-001#0",
+     "choice": "put far more effort into beating him than into his work",
+     "confidence": 0.8,
+     "basis": "recall",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-001#1",
+     "choice": "beat violently and repeatedly",
+     "confidence": 0.85,
+     "basis": "knowledge",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-001#2",
+     "choice": "His father had been drinking heavily.",
+     "confidence": 0.75,
+     "basis": "recall",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
    "issues": [
-    "Mentions a father who beat his wife and son while drunk. It is told briefly in plain speech with no graphic detail, so it is suitable for ages 16 to 18."
+    "Mentions a father who beat his wife and child when drunk. It is told briefly, with dark humor and no graphic detail, so it is suitable for ages 16 to 18."
    ]
   },
   "skills": [
    {
-    "skill": "pov.stated-vs-meant@T7",
-    "evidence": [
-     "s5"
-    ],
-    "why": "Joe's comparison with the anvil is ironic: he means his father worked hard at beating him but hardly worked at his trade."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "evidence": [
-     "s3",
-     "s5"
-    ],
-    "why": "'Hammered' could mean a blacksmith's work, but here it means beating a person, and s5 plays the two meanings against each other."
-   },
-   {
-    "skill": "characters.sequence-cause@T7",
+    "skill": "details.cite-evidence@T7",
     "evidence": [
      "s3"
     ],
-    "why": "Joe says his father hammered at his mother when he was overcome by drink."
+    "why": "Sentence 3 alone ties the father's violence to his drinking, and other similar-length quotes are about hammering but not drink."
+   },
+   {
+    "skill": "sentences.transitions@T7",
+    "evidence": [
+     "s4",
+     "s5"
+    ],
+    "why": "'And' opens s5 and adds more about the hammering of Joe that s4 only briefly mentions."
    }
   ],
   "questions": [
    {
-    "skill": "pov.stated-vs-meant@T7",
-    "prompt": "Joe says his father hammered at him \"with a wigor only to be equalled by the wigor with which he didn't hammer at his anwil.\" Joe most likely means that his father",
-    "answer": "put far more effort into beating him than into his work",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "Joe suggests that his father became violent when he had been drinking. Which quotation best supports this claim?",
+    "answer": "\"when he were overtook with drink, he hammered away at my mother\"",
     "lures": [
      [
-      "neglected his work at the anvil more than most smiths did",
+      "\"My father, Pip, he were given to drink\"",
       "scope"
      ],
      [
-      "beat him with great force, and worked just as hard at the forge",
+      "\"he hammered away at my mother, most onmerciful\"",
       "half-right"
      ],
      [
-      "worked as hard at his trade as he did at home",
-      "opposite"
-     ]
-    ],
-    "evidence": [
-     "s5"
-    ],
-    "kind": "inferred",
-    "explain": "Joe says his father's energy in beating him matched the energy he did NOT put into hammering his anvil, so he worked very little."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the sentence \"he hammered away at my mother, most onmerciful,\" the phrase \"hammered away at\" most nearly means",
-    "answer": "beat violently and repeatedly",
-    "lures": [
-     [
-      "treated unkindly and unfairly",
-      "scope"
-     ],
-     [
-      "beat violently but rarely",
-      "half-right"
-     ],
-     [
-      "struck with a blacksmith's hammer",
-      "literal"
-     ]
-    ],
-    "evidence": [
-     "s3",
-     "s5"
-    ],
-    "kind": "inferred",
-    "explain": "\"Most onmerciful\" and the later contrast with the anvil show that the father was striking his wife, not working."
-   },
-   {
-    "skill": "characters.sequence-cause@T7",
-    "prompt": "According to Joe, what led his father to hammer at his mother?",
-    "answer": "His father had been drinking heavily.",
-    "lures": [
-     [
-      "His father drank, and his mother provoked him.",
-      "half-right"
-     ],
-     [
-      "His father seldom worked at his anvil.",
-      "true-irrelevant"
-     ],
-     [
-      "His father was simply cruel by nature.",
-      "scope"
+      "\"he hammered at me with a wigor only to be equalled\"",
+      "word-match"
      ]
     ],
     "evidence": [
      "s3"
     ],
     "kind": "stated",
-    "explain": "Joe says his father was \"given to drink, and when he were overtook with drink, he hammered away at my mother.\""
+    "explain": "Sentence 3 is the only quote that links the hammering to the father being 'overtook with drink.'"
+   },
+   {
+    "skill": "sentences.transitions@T7",
+    "prompt": "In sentence 5, Joe begins with the word \"And.\" How does this word link sentence 5 to sentence 4?",
+    "answer": "It adds more about the idea just mentioned",
+    "lures": [
+     [
+      "It adds more to every idea in Joe's whole story",
+      "scope"
+     ],
+     [
+      "It links back to Pip's opening question about school",
+      "true-irrelevant"
+     ],
+     [
+      "It shows a result caused by the idea just mentioned",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s5"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 4 says the father hammered at Joe too, and sentence 5 adds how hard he did it."
    }
   ]
  },
@@ -816,77 +1263,53 @@
   "mode": "select",
   "original": [
    {
-    "skill": "pov.stated-vs-meant@T7",
-    "prompt": "Joe says his father hammered at him \"with a wigor only to be equalled by the wigor with which he didn't hammer at his anwil.\" Joe most likely means that his father",
-    "answer": "put far more effort into beating him than into his work",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "Joe suggests that his father became violent when he had been drinking. Which quotation best supports this claim?",
+    "answer": "\"when he were overtook with drink, he hammered away at my mother\"",
     "lures": [
      [
-      "worked as hard at his trade as he did at home",
-      "opposite"
-     ],
-     [
-      "was too weak from drink to strike him very hard",
-      "plausible"
-     ],
-     [
-      "hammered at his anvil only when he felt angry",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s5"
-    ],
-    "kind": "inferred",
-    "explain": "Joe says his father's energy in beating him matched the energy he did NOT put into hammering his anvil, so he worked very little."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the sentence \"he hammered away at my mother, most onmerciful,\" the phrase \"hammered away at\" most nearly means",
-    "answer": "beat violently and repeatedly",
-    "lures": [
-     [
-      "worked patiently and steadily on",
-      "literal"
-     ],
-     [
-      "shouted loudly and angrily at",
-      "close"
-     ],
-     [
-      "complained constantly and bitterly to",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s3",
-     "s5"
-    ],
-    "kind": "inferred",
-    "explain": "\"Most onmerciful\" and the later contrast with the anvil show that the father was striking his wife, not working."
-   },
-   {
-    "skill": "characters.sequence-cause@T7",
-    "prompt": "According to Joe, what led his father to hammer at his mother?",
-    "answer": "His father had been drinking heavily.",
-    "lures": [
-     [
-      "His mother wanted Joe sent to school.",
+      "\"he hammered at me with a wigor only to be equalled\"",
       "word-match"
      ],
      [
-      "His father had lost his work at the forge.",
-      "plausible"
+      "\"It were a’most the only hammering he did, indeed\"",
+      "true-irrelevant"
      ],
      [
-      "Joe had disobeyed his father's orders.",
-      "plausible"
+      "\"settling himself to his usual occupation when he was thoughtful\"",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
      "s3"
     ],
     "kind": "stated",
-    "explain": "Joe says his father was \"given to drink, and when he were overtook with drink, he hammered away at my mother.\""
+    "explain": "Sentence 3 is the only quote that links the hammering to the father being 'overtook with drink.'"
+   },
+   {
+    "skill": "sentences.transitions@T7",
+    "prompt": "In sentence 5, Joe begins with the word \"And.\" How does this word link sentence 5 to sentence 4?",
+    "answer": "It adds more about the idea just mentioned",
+    "lures": [
+     [
+      "It sets up a contrast with the idea just mentioned",
+      "close"
+     ],
+     [
+      "It shows a result caused by the idea just mentioned",
+      "plausible"
+     ],
+     [
+      "It admits a point against the idea just mentioned",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s5"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 4 says the father hammered at Joe too, and sentence 5 adds how hard he did it."
    }
   ],
   "rounds": [],
@@ -896,28 +1319,28 @@
      "n": 1,
      "more": [
       [
-       "beat Joe's mother without mercy whenever he had been drinking",
-       "true-irrelevant"
-      ],
-      [
-       "neglected his work at the anvil more than most smiths did",
+       "\"My father, Pip, he were given to drink\"",
        "scope"
       ],
       [
-       "beat him with great force, and worked just as hard at the forge",
-       "half-right"
+       "\"the wigor with which he didn’t hammer at his anwil\"",
+       "true-irrelevant"
       ],
       [
-       "drank because his work at the anvil was going so badly",
+       "\"Why didn’t you ever go to school, Joe, when you were as little\"",
        "reversed"
       ],
       [
-       "struck him with the same iron hammer he used at his anvil",
-       "literal"
+       "\"slowly raking the fire between the lower bars\"",
+       "true-irrelevant"
       ],
       [
-       "felt ashamed afterward of how harshly he had treated his son",
-       "plausible"
+       "\"he hammered away at my mother, most onmerciful\"",
+       "half-right"
+      ],
+      [
+       "\"You’re a listening and understanding, Pip?\"",
+       "true-irrelevant"
       ]
      ]
     },
@@ -925,57 +1348,28 @@
      "n": 2,
      "more": [
       [
-       "drank heavily and often",
-       "true-irrelevant"
+       "It shows the cause behind the idea just mentioned",
+       "reversed"
       ],
       [
-       "treated unkindly and unfairly",
-       "scope"
+       "It turns to a new topic unrelated to that idea",
+       "opposite"
       ],
       [
-       "beat violently but rarely",
+       "It adds more, then takes back the idea just mentioned",
        "half-right"
       ],
       [
-       "was beaten severely by",
-       "reversed"
-      ],
-      [
-       "struck with a blacksmith's hammer",
-       "literal"
-      ],
-      [
-       "argued fiercely and repeatedly with",
-       "plausible"
-      ]
-     ]
-    },
-    {
-     "n": 3,
-     "more": [
-      [
-       "His father seldom worked at his anvil.",
+       "It links back to Pip's opening question about school",
        "true-irrelevant"
       ],
       [
-       "His father was simply cruel by nature.",
+       "It adds more to every idea in Joe's whole story",
        "scope"
       ],
       [
-       "His father drank, and his mother provoked him.",
-       "half-right"
-      ],
-      [
-       "His mother's drinking had angered his father.",
-       "reversed"
-      ],
-      [
-       "His father drank to forget beating her.",
-       "reversed"
-      ],
-      [
-       "His mother tried to shield young Joe.",
-       "plausible"
+       "It sums up the idea just mentioned in brief",
+       "close"
       ]
      ]
     }
@@ -985,82 +1379,55 @@
    {
     "n": 1,
     "options": [
-     "drank because his work at the anvil was going so badly",
-     "beat him with great force, and worked just as hard at the forge",
-     "felt ashamed afterward of how harshly he had treated his son",
-     "struck him with the same iron hammer he used at his anvil",
-     "beat Joe's mother without mercy whenever he had been drinking",
-     "neglected his work at the anvil more than most smiths did",
-     "hammered at his anvil only when he felt angry",
-     "worked as hard at his trade as he did at home",
-     "was too weak from drink to strike him very hard",
-     "put far more effort into beating him than into his work"
+     "\"slowly raking the fire between the lower bars\"",
+     "\"settling himself to his usual occupation when he was thoughtful\"",
+     "\"he hammered away at my mother, most onmerciful\"",
+     "\"It were a’most the only hammering he did, indeed\"",
+     "\"the wigor with which he didn’t hammer at his anwil\"",
+     "\"he hammered at me with a wigor only to be equalled\"",
+     "\"My father, Pip, he were given to drink\"",
+     "\"Why didn’t you ever go to school, Joe, when you were as little\"",
+     "\"when he were overtook with drink, he hammered away at my mother\"",
+     "\"You’re a listening and understanding, Pip?\""
     ],
     "probs": [
-     0.01,
-     0.04,
-     0.01,
+     0.005,
+     0.005,
+     0.08,
      0.02,
      0.01,
-     0.12,
-     0.01,
      0.03,
-     0.01,
-     0.74
+     0.08,
+     0.005,
+     0.76,
+     0.005
     ]
    },
    {
     "n": 2,
     "options": [
-     "worked patiently and steadily on",
-     "drank heavily and often",
-     "argued fiercely and repeatedly with",
-     "treated unkindly and unfairly",
-     "shouted loudly and angrily at",
-     "beat violently but rarely",
-     "struck with a blacksmith's hammer",
-     "was beaten severely by",
-     "beat violently and repeatedly",
-     "complained constantly and bitterly to"
+     "It admits a point against the idea just mentioned",
+     "It sums up the idea just mentioned in brief",
+     "It shows a result caused by the idea just mentioned",
+     "It sets up a contrast with the idea just mentioned",
+     "It shows the cause behind the idea just mentioned",
+     "It turns to a new topic unrelated to that idea",
+     "It adds more, then takes back the idea just mentioned",
+     "It links back to Pip's opening question about school",
+     "It adds more about the idea just mentioned",
+     "It adds more to every idea in Joe's whole story"
     ],
     "probs": [
      0.01,
-     0.01,
      0.02,
      0.04,
-     0.01,
      0.03,
-     0.04,
      0.01,
+     0.01,
+     0.01,
+     0.02,
      0.82,
-     0.01
-    ]
-   },
-   {
-    "n": 3,
-    "options": [
-     "His mother's drinking had angered his father.",
-     "His father drank to forget beating her.",
-     "His father had been drinking heavily.",
-     "His father seldom worked at his anvil.",
-     "His father was simply cruel by nature.",
-     "Joe had disobeyed his father's orders.",
-     "His father drank, and his mother provoked him.",
-     "His mother tried to shield young Joe.",
-     "His mother wanted Joe sent to school.",
-     "His father had lost his work at the forge."
-    ],
-    "probs": [
-     0.01,
-     0.01,
-     0.85,
-     0.03,
-     0.02,
-     0.01,
-     0.04,
-     0.01,
-     0.01,
-     0.01
+     0.03
     ]
    }
   ],
@@ -1068,11 +1435,39 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Passage from Great Expectations about a drunken father beating his wife and son. The violence is told in a restrained, ironic voice, so it suits readers aged 16 to 18. The dialect spellings (wigor, anwil, onmerciful) are part of the author's style, and the questions quote them directly. They should not confuse this age group.",
+  "appropriateNote": "The excerpt from Great Expectations mentions domestic violence (a father beating his wife and son). It is brief, non-graphic and standard SAT-level literary content. Joe's dialect spellings ('onmerciful', 'wigor', 'anwil') are part of the author's style and decodable for readers aged 16 to 18.",
   "questions": [
    {
     "n": 1,
-    "choice": "put far more effort into beating him than into his work",
+    "choice": "\"when he were overtook with drink, he hammered away at my mother\"",
+    "evidence": [
+     "s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "\"he hammered away at my mother, most onmerciful\"",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "\"he hammered at me with a wigor only to be equalled\"",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "\"My father, Pip, he were given to drink\"",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The claim has two parts: drinking and violence. Only the keyed quotation links them in one clause ('when he were overtook with drink'). The other quotations each give only one part: violence alone (A, B) or drinking alone (C). All the choices are real phrases from the text, so the lures work well. One weakness: the answer is the longest choice and the only one with both key ideas, so a test-wise student could guess it by length. Consider trimming the correct quotation or lengthening one lure."
+   },
+   {
+    "n": 2,
+    "choice": "It adds more about the idea just mentioned",
     "evidence": [
      "s4",
      "s5"
@@ -1082,31 +1477,31 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "beat him with great force, and worked just as hard at the forge",
+      "choice": "It shows a result caused by the idea just mentioned",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "neglected his work at the anvil more than most smiths did",
+      "choice": "It links back to Pip's opening question about school",
       "obviousWithoutReading": false,
-      "temptingWithText": true
+      "temptingWithText": false
      },
      {
-      "choice": "worked as hard at his trade as he did at home",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
+      "choice": "It adds more to every idea in Joe's whole story",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
      }
     ],
-    " note": ""
+    "note": "Sentence 4 ends with 'excepting at myself', and sentence 5 ('And he hammered at me...') expands on that point. This is additive, not causal. The 'result' lure is the main trap, since a reader might think the beating follows from the drinking. The 'school' lure is off-target: s5 does not return to schooling, though Joe's whole answer is meant to explain it. The 'every idea' lure overgeneralizes so plainly that test-wise students will reject it without reading. Consider replacing it with something like 'It contrasts the father's treatment of Joe with his treatment of Joe's mother.' The item is fairly easy for SAT level but acceptable."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "great-expectations-t7-001#1",
-   "choice": "beat violently and repeatedly",
-   "confidence": 0.75,
+   "id": "great-expectations-t7-001#0",
+   "choice": "\"when he were overtook with drink, he hammered away at my mother\"",
+   "confidence": 0.85,
    "basis": "wording",
    "model": {
     "model": "sonnet",
@@ -1114,20 +1509,10 @@
    }
   },
   {
-   "id": "great-expectations-t7-001#2",
-   "choice": "His father drank, and his mother provoked him.",
-   "confidence": 0.6,
-   "basis": "recall",
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "great-expectations-t7-001#0",
-   "choice": "put far more effort into beating him than into his work",
-   "confidence": 0.9,
-   "basis": "recall",
+   "id": "great-expectations-t7-001#1",
+   "choice": "It adds more about the idea just mentioned",
+   "confidence": 0.75,
+   "basis": "wording",
    "model": {
     "model": "opus",
     "effort": "medium"
@@ -1137,8 +1522,8 @@
  "noPassage2": [
   {
    "id": "great-expectations-t7-001#0",
-   "choice": "put far more effort into beating him than into his work",
-   "confidence": 0.8,
+   "choice": "\"when he were overtook with drink, he hammered away at my mother\"",
+   "confidence": 0.75,
    "basis": "recall",
    "model": {
     "model": "haiku",
@@ -1147,23 +1532,24 @@
   },
   {
    "id": "great-expectations-t7-001#1",
-   "choice": "beat violently and repeatedly",
-   "confidence": 0.85,
+   "choice": "It adds more about the idea just mentioned",
+   "confidence": 0.5,
    "basis": "knowledge",
    "model": {
     "model": "haiku",
     "effort": "medium"
    }
-  },
-  {
-   "id": "great-expectations-t7-001#2",
-   "choice": "His father had been drinking heavily.",
-   "confidence": 0.75,
-   "basis": "recall",
+  }
+ ],
+ "retag": {
+  "0": {
+   "from": "details.cite-evidence@T7",
+   "target": "details.cite-evidence@T7",
    "model": {
     "model": "haiku",
-    "effort": "medium"
-   }
+    "effort": "low"
+   },
+   "graphVersion": 2
   }
- ]
+ }
 }

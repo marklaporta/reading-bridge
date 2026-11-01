@@ -1,7 +1,11 @@
 {
  "id": "declaration-of-sentiments-t7-007",
  "band": "T7",
- "rerun": "full1",
+ "force": [
+  "argument.evaluate@T7",
+  "details.cite-evidence@T7",
+  "sentences.transitions@T7"
+ ],
  "previous": [
   {
    "writer": {
@@ -454,6 +458,530 @@
      }
     }
    ]
+  },
+  {
+   "rerun": "full1",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The passage is one long, formal sentence whose overall meaning can be restated plainly."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Publish' is used in a less common sense here: making something known through what women say, not printing it."
+     },
+     {
+      "skill": "characters.sequence-cause@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence gives a clear reason: women should learn the laws so that they stop saying they are satisfied."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the meaning of the resolution?",
+      "answer": "Women should learn the laws so they stop saying they are content with their unfair position.",
+      "lures": [
+       [
+        "Men should learn the laws so they stop saying women are content with their position.",
+        "reversed"
+       ],
+       [
+        "All citizens should learn the laws so no one stays content with an unfair position.",
+        "scope"
+       ],
+       [
+        "Women should demand the vote, since the laws deny them all the rights they want.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The resolution says women should be 'enlightened in regard to the laws' so they will no longer declare themselves 'satisfied with their present position.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the text, the word \"publish\" most nearly means",
+      "answer": "reveal",
+      "lures": [
+       [
+        "publicly deny",
+        "half-right"
+       ],
+       [
+        "openly regret",
+        "half-right"
+       ],
+       [
+        "print",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "Women 'publish their degradation' by 'declaring themselves satisfied,' so their own words make their low position known."
+     },
+     {
+      "skill": "characters.sequence-cause@T7",
+      "prompt": "According to the text, why should the women of the country be enlightened about the laws?",
+      "answer": "so they will stop saying they are satisfied with their position",
+      "lures": [
+       [
+        "so they can understand the laws under which they live",
+        "true-irrelevant"
+       ],
+       [
+        "so they will stop saying they are satisfied and start obeying the laws",
+        "half-right"
+       ],
+       [
+        "so they will be able to change the laws that govern them",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says women should be enlightened 'that they may no longer' declare themselves 'satisfied with their present position.'"
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the meaning of the resolution?",
+      "answer": "Women should learn the laws so they stop saying they are content with their unfair position.",
+      "lures": [
+       [
+        "Women should stay content with their position until they have learned all of the laws.",
+        "opposite"
+       ],
+       [
+        "Women should publish their own laws so the country learns how unfair its rules are.",
+        "word-match"
+       ],
+       [
+        "Women should demand the vote, since the laws deny them all the rights they want.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The resolution says women should be 'enlightened in regard to the laws' so they will no longer declare themselves 'satisfied with their present position.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the text, the word \"publish\" most nearly means",
+      "answer": "reveal",
+      "lures": [
+       [
+        "print",
+        "close"
+       ],
+       [
+        "hide",
+        "opposite"
+       ],
+       [
+        "approve",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "Women 'publish their degradation' by 'declaring themselves satisfied,' so their own words make their low position known."
+     },
+     {
+      "skill": "characters.sequence-cause@T7",
+      "prompt": "According to the text, why should the women of the country be enlightened about the laws?",
+      "answer": "so they will stop saying they are satisfied with their position",
+      "lures": [
+       [
+        "so they will be able to change the laws that govern them",
+        "plausible"
+       ],
+       [
+        "so they will publish the laws for women across the country",
+        "word-match"
+       ],
+       [
+        "so they will see they already have all the rights they want",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says women should be enlightened 'that they may no longer' declare themselves 'satisfied with their present position.'"
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "The resolution names the laws under which the women of this country live.",
+         "true-irrelevant"
+        ],
+        [
+         "All citizens should learn the laws so no one stays content with an unfair position.",
+         "scope"
+        ],
+        [
+         "Women should learn the laws so they can explain them to the men who wrote them.",
+         "half-right"
+        ],
+        [
+         "Women are content with their position because they have already learned the laws.",
+         "reversed"
+        ],
+        [
+         "Men should learn the laws so they stop saying women are content with their position.",
+         "reversed"
+        ],
+        [
+         "Women should learn the laws so they can win back the rights they once enjoyed.",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "learn",
+         "true-irrelevant"
+        ],
+        [
+         "publicly deny",
+         "half-right"
+        ],
+        [
+         "openly regret",
+         "half-right"
+        ],
+        [
+         "cause",
+         "reversed"
+        ],
+        [
+         "distribute",
+         "literal"
+        ],
+        [
+         "excuse",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "so they can understand the laws under which they live",
+         "true-irrelevant"
+        ],
+        [
+         "so every citizen will stop saying the country's laws are fair",
+         "scope"
+        ],
+        [
+         "so they will stop saying they are satisfied and start obeying the laws",
+         "half-right"
+        ],
+        [
+         "so men will stop saying the women are satisfied with their position",
+         "reversed"
+        ],
+        [
+         "because they have already said they are unhappy with their position",
+         "reversed"
+        ],
+        [
+         "so they will learn to write laws that treat them more fairly",
+         "plausible"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "The resolution names the laws under which the women of this country live.",
+       "All citizens should learn the laws so no one stays content with an unfair position.",
+       "Women should learn the laws so they can win back the rights they once enjoyed.",
+       "Women should demand the vote, since the laws deny them all the rights they want.",
+       "Men should learn the laws so they stop saying women are content with their position.",
+       "Women should learn the laws so they can explain them to the men who wrote them.",
+       "Women should publish their own laws so the country learns how unfair its rules are.",
+       "Women should learn the laws so they stop saying they are content with their unfair position.",
+       "Women are content with their position because they have already learned the laws.",
+       "Women should stay content with their position until they have learned all of the laws."
+      ],
+      "probs": [
+       0.02,
+       0.03,
+       0.03,
+       0.03,
+       0.04,
+       0.02,
+       0.02,
+       0.77,
+       0.02,
+       0.02
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "hide",
+       "cause",
+       "learn",
+       "print",
+       "excuse",
+       "publicly deny",
+       "reveal",
+       "approve",
+       "openly regret",
+       "distribute"
+      ],
+      "probs": [
+       0.01,
+       0.02,
+       0.01,
+       0.12,
+       0.01,
+       0.03,
+       0.68,
+       0.02,
+       0.02,
+       0.08
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "so they will stop saying they are satisfied and start obeying the laws",
+       "so they will stop saying they are satisfied with their position",
+       "so they will publish the laws for women across the country",
+       "so they will see they already have all the rights they want",
+       "because they have already said they are unhappy with their position",
+       "so they will learn to write laws that treat them more fairly",
+       "so they will be able to change the laws that govern them",
+       "so they can understand the laws under which they live",
+       "so every citizen will stop saying the country's laws are fair",
+       "so men will stop saying the women are satisfied with their position"
+      ],
+      "probs": [
+       0.06,
+       0.66,
+       0.02,
+       0.01,
+       0.01,
+       0.02,
+       0.04,
+       0.12,
+       0.02,
+       0.04
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A public-domain resolution from the women's rights movement (Seneca Falls, 1848). The single long sentence and words like 'degradation' and 'enlightened' suit ages 16-18. The content is appropriate.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Women should learn the laws so they stop saying they are content with their unfair position.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "All citizens should learn the laws so no one stays content with an unfair position.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Women should demand the vote, since the laws deny them all the rights they want.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Men should learn the laws so they stop saying women are content with their position.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "Only D names the right group (women) and the stated purpose (to stop declaring themselves satisfied). A widens the group to all citizens. B brings in the vote, which the text never mentions, and twists 'all the rights they want.' C swaps in men as the speakers."
+     },
+     {
+      "n": 2,
+      "choice": "reveal",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "print",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "publicly deny",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "openly regret",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "'Publish their degradation' means they make their degraded state known by declaring themselves satisfied. 'Print' is the common-meaning trap, which makes this a good multiple-meaning item. 'Publicly deny' could tempt a reader who thinks claiming satisfaction amounts to denying degradation, but the text says they publish it, not deny it."
+     },
+     {
+      "n": 3,
+      "choice": "so they will stop saying they are satisfied with their position",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "so they will stop saying they are satisfied and start obeying the laws",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "so they will be able to change the laws that govern them",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "so they can understand the laws under which they live",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "B matches the purpose clause 'that they may no longer... declar[e] themselves satisfied.' D is a problem. Being 'enlightened in regard to the laws' simply means understanding them, so D restates the premise and is technically true 'according to the text.' A student could defend it, even though it is circular rather than a reason. Replace D with a clearly unsupported purpose, such as 'so they can teach the laws to their children.' Optionally, make B fuller by covering both stated aims (no longer claiming satisfaction or claiming to have all the rights they want). The skill tag 'characters.sequence-cause' is odd for a text with no characters, but the item does test stated purpose and cause."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "declaration-of-sentiments-t7-007#1",
+     "choice": "reveal",
+     "confidence": 0.6,
+     "basis": "recall",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "declaration-of-sentiments-t7-007#2",
+     "choice": "so they will stop saying they are satisfied with their position",
+     "confidence": 0.8,
+     "basis": "recall",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "declaration-of-sentiments-t7-007#0",
+     "choice": "Women should learn the laws so they stop saying they are content with their unfair position.",
+     "confidence": 0.9,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "declaration-of-sentiments-t7-007#0",
+     "choice": "Women should learn the laws so they stop saying they are content with their unfair position.",
+     "confidence": 0.4,
+     "basis": "guess",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "declaration-of-sentiments-t7-007#1",
+     "choice": "reveal",
+     "confidence": 0.5,
+     "basis": "knowledge",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "declaration-of-sentiments-t7-007#2",
+     "choice": "so they will stop saying they are satisfied with their position",
+     "confidence": 0.4,
+     "basis": "guess",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -463,99 +991,68 @@
   },
   "skills": [
    {
-    "skill": "sentences.sentence-meaning@T7",
+    "skill": "argument.evaluate@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The passage is one long, formal sentence whose overall meaning can be restated plainly."
+    "why": "The resolution makes a clear claim: women who say they have all the rights they want are showing ignorance of the laws. A hypothetical finding can directly support or weaken that claim."
    },
    {
-    "skill": "words.multiple-meaning@T7",
+    "skill": "details.cite-evidence@T7",
     "evidence": [
      "s1"
     ],
-    "why": "'Publish' is used in a less common sense here: making something known through what women say, not printing it."
-   },
-   {
-    "skill": "characters.sequence-cause@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The sentence gives a clear reason: women should learn the laws so that they stop saying they are satisfied."
+    "why": "The sentence has several separate phrases. Only one of them shows that saying you are satisfied reveals a low position, so a fair choice among quotations is possible."
    }
   ],
   "questions": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the meaning of the resolution?",
-    "answer": "Women should learn the laws so they stop saying they are content with their unfair position.",
+    "skill": "argument.evaluate@T7",
+    "prompt": "The resolution claims that women who say they have all the rights they want are speaking out of ignorance of the laws. Which finding, if true, would most directly support this claim?",
+    "answer": "Women who said they wanted no new rights knew very little about the laws they lived under.",
     "lures": [
      [
-      "Men should learn the laws so they stop saying women are content with their position.",
-      "reversed"
-     ],
-     [
-      "All citizens should learn the laws so no one stays content with an unfair position.",
-      "scope"
-     ],
-     [
-      "Women should demand the vote, since the laws deny them all the rights they want.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "The resolution says women should be 'enlightened in regard to the laws' so they will no longer declare themselves 'satisfied with their present position.'"
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the text, the word \"publish\" most nearly means",
-    "answer": "reveal",
-    "lures": [
-     [
-      "publicly deny",
-      "half-right"
-     ],
-     [
-      "openly regret",
-      "half-right"
-     ],
-     [
-      "print",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "Women 'publish their degradation' by 'declaring themselves satisfied,' so their own words make their low position known."
-   },
-   {
-    "skill": "characters.sequence-cause@T7",
-    "prompt": "According to the text, why should the women of the country be enlightened about the laws?",
-    "answer": "so they will stop saying they are satisfied with their position",
-    "lures": [
-     [
-      "so they can understand the laws under which they live",
+      "Women who declared themselves satisfied often admitted that their position was a low one.",
       "true-irrelevant"
      ],
      [
-      "so they will stop saying they are satisfied and start obeying the laws",
-      "half-right"
+      "Women who knew very little about the laws were the ones most eager to demand new rights.",
+      "reversed"
      ],
      [
-      "so they will be able to change the laws that govern them",
-      "plausible"
+      "One woman who said she wanted no new rights had never read a single property law.",
+      "scope"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The resolution links saying 'they have all the rights they want' to 'their ignorance' of 'the laws under which they live,' so a finding that such women knew little about the laws supports it."
+   },
+   {
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The resolution suggests that when women say they are content with their place, they are actually revealing how low that place is. Which quotation from the text best supports this claim?",
+    "answer": "\"publish their degradation by declaring themselves satisfied\"",
+    "lures": [
+     [
+      "\"declaring themselves satisfied with their present position\"",
+      "scope"
+     ],
+     [
+      "\"asserting that they have all the rights they want\"",
+      "reversed"
+     ],
+     [
+      "\"that they may no longer publish\"",
+      "word-match"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says women should be enlightened 'that they may no longer' declare themselves 'satisfied with their present position.'"
+    "explain": "This phrase says that by declaring themselves satisfied, women 'publish,' or make public, their 'degradation,' or low position."
    }
   ]
  },
@@ -574,76 +1071,52 @@
   "mode": "select",
   "original": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the meaning of the resolution?",
-    "answer": "Women should learn the laws so they stop saying they are content with their unfair position.",
+    "skill": "argument.evaluate@T7",
+    "prompt": "The resolution claims that women who say they have all the rights they want are speaking out of ignorance of the laws. Which finding, if true, would most directly support this claim?",
+    "answer": "Women who said they wanted no new rights knew very little about the laws they lived under.",
     "lures": [
      [
-      "Women should stay content with their position until they have learned all of the laws.",
+      "Women who had carefully studied the laws were just as likely to say they wanted no new rights.",
       "opposite"
      ],
      [
-      "Women should publish their own laws so the country learns how unfair its rules are.",
-      "word-match"
+      "Most women in the country were unhappy with the amount of work they did at home.",
+      "plausible"
      ],
      [
-      "Women should demand the vote, since the laws deny them all the rights they want.",
-      "plausible"
+      "Women who knew the laws well were more likely to attend public meetings and debates.",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The resolution says women should be 'enlightened in regard to the laws' so they will no longer declare themselves 'satisfied with their present position.'"
+    "explain": "The resolution links saying 'they have all the rights they want' to 'their ignorance' of 'the laws under which they live,' so a finding that such women knew little about the laws supports it."
    },
    {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the text, the word \"publish\" most nearly means",
-    "answer": "reveal",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The resolution suggests that when women say they are content with their place, they are actually revealing how low that place is. Which quotation from the text best supports this claim?",
+    "answer": "\"publish their degradation by declaring themselves satisfied\"",
     "lures": [
      [
-      "print",
+      "\"be enlightened in regard to the laws\"",
+      "true-irrelevant"
+     ],
+     [
+      "\"nor their ignorance, by asserting that they\"",
       "close"
      ],
      [
-      "hide",
-      "opposite"
-     ],
-     [
-      "approve",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "Women 'publish their degradation' by 'declaring themselves satisfied,' so their own words make their low position known."
-   },
-   {
-    "skill": "characters.sequence-cause@T7",
-    "prompt": "According to the text, why should the women of the country be enlightened about the laws?",
-    "answer": "so they will stop saying they are satisfied with their position",
-    "lures": [
-     [
-      "so they will be able to change the laws that govern them",
-      "plausible"
-     ],
-     [
-      "so they will publish the laws for women across the country",
+      "\"to the laws under which they live\"",
       "word-match"
-     ],
-     [
-      "so they will see they already have all the rights they want",
-      "opposite"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says women should be enlightened 'that they may no longer' declare themselves 'satisfied with their present position.'"
+    "explain": "This phrase says that by declaring themselves satisfied, women 'publish,' or make public, their 'degradation,' or low position."
    }
   ],
   "rounds": [],
@@ -653,27 +1126,27 @@
      "n": 1,
      "more": [
       [
-       "The resolution names the laws under which the women of this country live.",
-       "true-irrelevant"
+       "Women who knew very little about the laws were the ones most eager to demand new rights.",
+       "reversed"
       ],
       [
-       "All citizens should learn the laws so no one stays content with an unfair position.",
-       "scope"
-      ],
-      [
-       "Women should learn the laws so they can explain them to the men who wrote them.",
+       "Women who said they wanted no new rights were content, and most had read the laws closely.",
        "half-right"
       ],
       [
-       "Women are content with their position because they have already learned the laws.",
-       "reversed"
+       "Many people in the country, men and women alike, knew very little about the laws they lived under.",
+       "scope"
       ],
       [
-       "Men should learn the laws so they stop saying women are content with their position.",
-       "reversed"
+       "Women who declared themselves satisfied often admitted that their position was a low one.",
+       "true-irrelevant"
       ],
       [
-       "Women should learn the laws so they can win back the rights they once enjoyed.",
+       "One woman who said she wanted no new rights had never read a single property law.",
+       "scope"
+      ],
+      [
+       "Women who said they wanted no new rights mostly came from wealthy families with comfortable homes.",
        "plausible"
       ]
      ]
@@ -682,57 +1155,28 @@
      "n": 2,
      "more": [
       [
-       "learn",
-       "true-irrelevant"
-      ],
-      [
-       "publicly deny",
-       "half-right"
-      ],
-      [
-       "openly regret",
-       "half-right"
-      ],
-      [
-       "cause",
-       "reversed"
-      ],
-      [
-       "distribute",
-       "literal"
-      ],
-      [
-       "excuse",
-       "plausible"
-      ]
-     ]
-    },
-    {
-     "n": 3,
-     "more": [
-      [
-       "so they can understand the laws under which they live",
-       "true-irrelevant"
-      ],
-      [
-       "so every citizen will stop saying the country's laws are fair",
+       "\"declaring themselves satisfied with their present position\"",
        "scope"
       ],
       [
-       "so they will stop saying they are satisfied and start obeying the laws",
+       "\"asserting that they have all the rights they want\"",
+       "reversed"
+      ],
+      [
+       "\"their present position, nor their ignorance\"",
        "half-right"
       ],
       [
-       "so men will stop saying the women are satisfied with their position",
-       "reversed"
+       "\"the women of this country ought to be enlightened\"",
+       "true-irrelevant"
       ],
       [
-       "because they have already said they are unhappy with their position",
-       "reversed"
+       "\"that they may no longer publish\"",
+       "word-match"
       ],
       [
-       "so they will learn to write laws that treat them more fairly",
-       "plausible"
+       "\"nor their ignorance\"",
+       "word-match"
       ]
      ]
     }
@@ -742,82 +1186,55 @@
    {
     "n": 1,
     "options": [
-     "The resolution names the laws under which the women of this country live.",
-     "All citizens should learn the laws so no one stays content with an unfair position.",
-     "Women should learn the laws so they can win back the rights they once enjoyed.",
-     "Women should demand the vote, since the laws deny them all the rights they want.",
-     "Men should learn the laws so they stop saying women are content with their position.",
-     "Women should learn the laws so they can explain them to the men who wrote them.",
-     "Women should publish their own laws so the country learns how unfair its rules are.",
-     "Women should learn the laws so they stop saying they are content with their unfair position.",
-     "Women are content with their position because they have already learned the laws.",
-     "Women should stay content with their position until they have learned all of the laws."
+     "Women who said they wanted no new rights mostly came from wealthy families with comfortable homes.",
+     "Women who said they wanted no new rights were content, and most had read the laws closely.",
+     "One woman who said she wanted no new rights had never read a single property law.",
+     "Women who declared themselves satisfied often admitted that their position was a low one.",
+     "Women who knew very little about the laws were the ones most eager to demand new rights.",
+     "Many people in the country, men and women alike, knew very little about the laws they lived under.",
+     "Most women in the country were unhappy with the amount of work they did at home.",
+     "Women who had carefully studied the laws were just as likely to say they wanted no new rights.",
+     "Women who said they wanted no new rights knew very little about the laws they lived under.",
+     "Women who knew the laws well were more likely to attend public meetings and debates."
     ],
     "probs": [
      0.02,
-     0.03,
-     0.03,
-     0.03,
+     0.02,
      0.04,
+     0.05,
+     0.04,
+     0.03,
+     0.01,
      0.02,
-     0.02,
-     0.77,
-     0.02,
+     0.75,
      0.02
     ]
    },
    {
     "n": 2,
     "options": [
-     "hide",
-     "cause",
-     "learn",
-     "print",
-     "excuse",
-     "publicly deny",
-     "reveal",
-     "approve",
-     "openly regret",
-     "distribute"
+     "\"nor their ignorance, by asserting that they\"",
+     "\"be enlightened in regard to the laws\"",
+     "\"publish their degradation by declaring themselves satisfied\"",
+     "\"to the laws under which they live\"",
+     "\"the women of this country ought to be enlightened\"",
+     "\"their present position, nor their ignorance\"",
+     "\"asserting that they have all the rights they want\"",
+     "\"nor their ignorance\"",
+     "\"that they may no longer publish\"",
+     "\"declaring themselves satisfied with their present position\""
     ],
     "probs": [
-     0.01,
      0.02,
      0.01,
-     0.12,
+     0.85,
+     0.01,
+     0.01,
+     0.02,
+     0.02,
      0.01,
      0.03,
-     0.68,
-     0.02,
-     0.02,
-     0.08
-    ]
-   },
-   {
-    "n": 3,
-    "options": [
-     "so they will stop saying they are satisfied and start obeying the laws",
-     "so they will stop saying they are satisfied with their position",
-     "so they will publish the laws for women across the country",
-     "so they will see they already have all the rights they want",
-     "because they have already said they are unhappy with their position",
-     "so they will learn to write laws that treat them more fairly",
-     "so they will be able to change the laws that govern them",
-     "so they can understand the laws under which they live",
-     "so every citizen will stop saying the country's laws are fair",
-     "so men will stop saying the women are satisfied with their position"
-    ],
-    "probs": [
-     0.06,
-     0.66,
-     0.02,
-     0.01,
-     0.01,
-     0.02,
-     0.04,
-     0.12,
-     0.02,
-     0.04
+     0.02
     ]
    }
   ],
@@ -825,11 +1242,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "A public-domain resolution from the women's rights movement (Seneca Falls, 1848). The single long sentence and words like 'degradation' and 'enlightened' suit ages 16-18. The content is appropriate.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "Women should learn the laws so they stop saying they are content with their unfair position.",
+    "choice": "Women who said they wanted no new rights knew very little about the laws they lived under.",
     "evidence": [
      "s1"
     ],
@@ -838,26 +1255,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "All citizens should learn the laws so no one stays content with an unfair position.",
+      "choice": "One woman who said she wanted no new rights had never read a single property law.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "Women should demand the vote, since the laws deny them all the rights they want.",
+      "choice": "Women who declared themselves satisfied often admitted that their position was a low one.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "Men should learn the laws so they stop saying women are content with their position.",
+      "choice": "Women who knew very little about the laws were the ones most eager to demand new rights.",
       "obviousWithoutReading": false,
-      "temptingWithText": false
+      "temptingWithText": true
      }
     ],
-    "note": "Only D names the right group (women) and the stated purpose (to stop declaring themselves satisfied). A widens the group to all citizens. B brings in the vote, which the text never mentions, and twists 'all the rights they want.' C swaps in men as the speakers."
+    "note": "The key holds up. It is the only choice that links saying 'all the rights they want' to ignorance of the laws across the group. A is a single case, so it is weak support. B is about the degradation clause, not ignorance. C reverses the link and would weaken the claim. Minor point: the key is close to a restatement of the claim. That is acceptable for a support item, but a reader could match it on wording alone."
    },
    {
     "n": 2,
-    "choice": "reveal",
+    "choice": "\"publish their degradation by declaring themselves satisfied\"",
     "evidence": [
      "s1"
     ],
@@ -866,50 +1283,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "print",
+      "choice": "\"asserting that they have all the rights they want\"",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "publicly deny",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "openly regret",
+      "choice": "\"that they may no longer publish\"",
       "obviousWithoutReading": false,
       "temptingWithText": false
-     }
-    ],
-    "note": "'Publish their degradation' means they make their degraded state known by declaring themselves satisfied. 'Print' is the common-meaning trap, which makes this a good multiple-meaning item. 'Publicly deny' could tempt a reader who thinks claiming satisfaction amounts to denying degradation, but the text says they publish it, not deny it."
-   },
-   {
-    "n": 3,
-    "choice": "so they will stop saying they are satisfied with their position",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": false,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "so they will stop saying they are satisfied and start obeying the laws",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
      },
      {
-      "choice": "so they will be able to change the laws that govern them",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "so they can understand the laws under which they live",
+      "choice": "\"declaring themselves satisfied with their present position\"",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "B matches the purpose clause 'that they may no longer... declar[e] themselves satisfied.' D is a problem. Being 'enlightened in regard to the laws' simply means understanding them, so D restates the premise and is technically true 'according to the text.' A student could defend it, even though it is circular rather than a reason. Replace D with a clearly unsupported purpose, such as 'so they can teach the laws to their children.' Optionally, make B fuller by covering both stated aims (no longer claiming satisfaction or claiming to have all the rights they want). The skill tag 'characters.sequence-cause' is odd for a text with no characters, but the item does test stated purpose and cause."
+    "note": "Only A joins contentment ('declaring themselves satisfied') to revealing a low place ('publish their degradation'). D shows contentment but says nothing about lowness, so it is the strongest lure. B goes with the separate ignorance clause. C is a fragment with no content about contentment or lowness, so it is a weak distractor. 'Degradation' and 'publish' (meaning 'make public') are within SAT level."
    }
   ]
  },
@@ -917,18 +1306,8 @@
  "noPassage": [
   {
    "id": "declaration-of-sentiments-t7-007#1",
-   "choice": "reveal",
-   "confidence": 0.6,
-   "basis": "recall",
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "declaration-of-sentiments-t7-007#2",
-   "choice": "so they will stop saying they are satisfied with their position",
-   "confidence": 0.8,
+   "choice": "\"publish their degradation by declaring themselves satisfied\"",
+   "confidence": 0.9,
    "basis": "recall",
    "model": {
     "model": "sonnet",
@@ -937,9 +1316,9 @@
   },
   {
    "id": "declaration-of-sentiments-t7-007#0",
-   "choice": "Women should learn the laws so they stop saying they are content with their unfair position.",
+   "choice": "Women who said they wanted no new rights knew very little about the laws they lived under.",
    "confidence": 0.9,
-   "basis": "recall",
+   "basis": "wording",
    "model": {
     "model": "opus",
     "effort": "medium"
@@ -949,9 +1328,9 @@
  "noPassage2": [
   {
    "id": "declaration-of-sentiments-t7-007#0",
-   "choice": "Women should learn the laws so they stop saying they are content with their unfair position.",
-   "confidence": 0.4,
-   "basis": "guess",
+   "choice": "Women who said they wanted no new rights knew very little about the laws they lived under.",
+   "confidence": 0.8,
+   "basis": "wording",
    "model": {
     "model": "haiku",
     "effort": "medium"
@@ -959,23 +1338,24 @@
   },
   {
    "id": "declaration-of-sentiments-t7-007#1",
-   "choice": "reveal",
-   "confidence": 0.5,
-   "basis": "knowledge",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "declaration-of-sentiments-t7-007#2",
-   "choice": "so they will stop saying they are satisfied with their position",
-   "confidence": 0.4,
-   "basis": "guess",
+   "choice": "\"publish their degradation by declaring themselves satisfied\"",
+   "confidence": 0.9,
+   "basis": "recall",
    "model": {
     "model": "haiku",
     "effort": "medium"
    }
   }
- ]
+ ],
+ "retag": {
+  "1": {
+   "from": "details.cite-evidence@T7",
+   "target": "details.cite-evidence@T7",
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   },
+   "graphVersion": 2
+  }
+ }
 }

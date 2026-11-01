@@ -1,7 +1,11 @@
 {
  "id": "jekyll-and-hyde-t6-003",
  "band": "T6",
- "rerun": "full1",
+ "force": [
+  "sentences.transitions@T6",
+  "structure.org-patterns@T6",
+  "pov.author-vs-others@T6"
+ ],
  "previous": [
   {
    "writer": {
@@ -462,6 +466,927 @@
      }
     }
    ]
+  },
+  {
+   "rerun": "full1",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T6",
+      "evidence": [
+       "s8"
+      ],
+      "why": "Sentence 8 states plainly how much of the house Mr. Hyde used and how those rooms were furnished, which supports a fair 'according to the text' question."
+     },
+     {
+      "skill": "sentences.linking-words@T6",
+      "evidence": [
+       "s9",
+       "s10"
+      ],
+      "why": "'However' in sentence 10 sets the ransacked state of the rooms against the fine furnishings described just before it."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "evidence": [
+       "s1",
+       "s3",
+       "s4",
+       "s6"
+      ],
+      "why": "The woman's 'odious joy' at Hyde being in trouble and the inspector's remark let readers infer how she feels about Hyde, though the text never says so directly."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T6",
+      "prompt": "According to the text, how much of the house had Mr. Hyde used?",
+      "answer": "only a couple of rooms, which were well furnished",
+      "lures": [
+       [
+        "only a couple of rooms, which Jekyll had furnished for him",
+        "half-right"
+       ],
+       [
+        "only a couple of rooms, which were bare and dusty",
+        "half-right"
+       ],
+       [
+        "the whole house, furnished with luxury and good taste",
+        "scope"
+       ]
+      ],
+      "evidence": [
+       "s8"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 8 says Hyde 'had only used a couple of rooms' that were 'furnished with luxury and good taste.'"
+     },
+     {
+      "skill": "sentences.linking-words@T6",
+      "prompt": "In sentence 10, what does the word 'however' show?",
+      "answer": "The rooms' messy state contrasts with their fine furnishings.",
+      "lures": [
+       [
+        "The rooms' messy state shows the furnishings were cheap.",
+        "half-right"
+       ],
+       [
+        "The rooms were searched because their furnishings were so fine.",
+        "reversed"
+       ],
+       [
+        "The rooms' fine furnishings were wrecked beyond repair.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s9",
+       "s10"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 9 describes elegant furnishings, and 'however' in sentence 10 turns to the rooms being 'recently and hurriedly ransacked.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "Which conclusion about the old woman's feelings toward Mr. Hyde does the text support most strongly?",
+      "answer": "She dislikes him and is pleased to hear he is in trouble.",
+      "lures": [
+       [
+        "She dislikes him and fears he will punish her for talking.",
+        "half-right"
+       ],
+       [
+        "She dislikes him but refuses to let the men search.",
+        "half-right"
+       ],
+       [
+        "She is fond of him and is worried about his safety.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s3",
+       "s4",
+       "s6"
+      ],
+      "kind": "inferred",
+      "explain": "Her 'flash of odious joy' at 'he is in trouble!' and the inspector's remark that Hyde isn't 'very popular' show she dislikes him, while she still asks 'What has he done?'"
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "details.key-details@T6",
+      "prompt": "According to the text, how much of the house had Mr. Hyde used?",
+      "answer": "only a couple of rooms, which were well furnished",
+      "lures": [
+       [
+        "nearly every room, all of them plainly furnished",
+        "opposite"
+       ],
+       [
+        "only a couple of rooms, which were bare and dusty",
+        "half-right"
+       ],
+       [
+        "the whole house, which he shared with the old woman",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s8"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 8 says Hyde 'had only used a couple of rooms' that were 'furnished with luxury and good taste.'"
+     },
+     {
+      "skill": "sentences.linking-words@T6",
+      "prompt": "In sentence 10, what does the word 'however' show?",
+      "answer": "The rooms' messy state contrasts with their fine furnishings.",
+      "lures": [
+       [
+        "The rooms were searched because their furnishings were so fine.",
+        "reversed"
+       ],
+       [
+        "The rooms' messy state happened long before the men arrived.",
+        "opposite"
+       ],
+       [
+        "The picture on the wall was a gift from Henry Jekyll.",
+        "true-irrelevant"
+       ]
+      ],
+      "evidence": [
+       "s9",
+       "s10"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 9 describes elegant furnishings, and 'however' in sentence 10 turns to the rooms being 'recently and hurriedly ransacked.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "Which conclusion about the old woman's feelings toward Mr. Hyde does the text support most strongly?",
+      "answer": "She dislikes him and is pleased to hear he is in trouble.",
+      "lures": [
+       [
+        "She is fond of him and is worried about his safety.",
+        "opposite"
+       ],
+       [
+        "She already knows exactly which crime he has committed.",
+        "plausible"
+       ],
+       [
+        "She dislikes him but refuses to let the men search.",
+        "half-right"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s3",
+       "s4",
+       "s6"
+      ],
+      "kind": "inferred",
+      "explain": "Her 'flash of odious joy' at 'he is in trouble!' and the inspector's remark that Hyde isn't 'very popular' show she dislikes him, while she still asks 'What has he done?'"
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "the hearth, where many papers had been burned",
+         "true-irrelevant"
+        ],
+        [
+         "the whole house, furnished with luxury and good taste",
+         "scope"
+        ],
+        [
+         "only a couple of rooms, which Jekyll had furnished for him",
+         "half-right"
+        ],
+        [
+         "most rooms, leaving only a couple for the old woman",
+         "reversed"
+        ],
+        [
+         "a single room, used mainly for storing his papers",
+         "plausible"
+        ],
+        [
+         "about half the rooms, which were well furnished",
+         "close"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "The inspector found part of a green cheque book.",
+         "true-irrelevant"
+        ],
+        [
+         "Everything in the passage contrasts with what came before.",
+         "scope"
+        ],
+        [
+         "The rooms' messy state shows the furnishings were cheap.",
+         "half-right"
+        ],
+        [
+         "The fine furnishings were added after the rooms were searched.",
+         "reversed"
+        ],
+        [
+         "The inspector is surprised Hyde lived in such comfort.",
+         "plausible"
+        ],
+        [
+         "The rooms' fine furnishings were wrecked beyond repair.",
+         "close"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "She is the only person still living in the house.",
+         "true-irrelevant"
+        ],
+        [
+         "She dislikes everyone, including Utterson and the inspector.",
+         "scope"
+        ],
+        [
+         "She dislikes him and fears he will punish her for talking.",
+         "half-right"
+        ],
+        [
+         "He dislikes her and is pleased to hear she is in trouble.",
+         "reversed"
+        ],
+        [
+         "She is mildly curious about him but feels little either way.",
+         "close"
+        ],
+        [
+         "The text does not show how she feels about him.",
+         "not-in-text"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "the whole house, which he shared with the old woman",
+       "a single room, used mainly for storing his papers",
+       "the hearth, where many papers had been burned",
+       "nearly every room, all of them plainly furnished",
+       "the whole house, furnished with luxury and good taste",
+       "only a couple of rooms, which Jekyll had furnished for him",
+       "about half the rooms, which were well furnished",
+       "most rooms, leaving only a couple for the old woman",
+       "only a couple of rooms, which were bare and dusty",
+       "only a couple of rooms, which were well furnished"
+      ],
+      "probs": [
+       0.01,
+       0.02,
+       0.02,
+       0.01,
+       0.03,
+       0.08,
+       0.03,
+       0.02,
+       0.03,
+       0.75
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "The inspector is surprised Hyde lived in such comfort.",
+       "Everything in the passage contrasts with what came before.",
+       "The picture on the wall was a gift from Henry Jekyll.",
+       "The rooms' messy state happened long before the men arrived.",
+       "The rooms' messy state contrasts with their fine furnishings.",
+       "The rooms' messy state shows the furnishings were cheap.",
+       "The rooms' fine furnishings were wrecked beyond repair.",
+       "The rooms were searched because their furnishings were so fine.",
+       "The inspector found part of a green cheque book.",
+       "The fine furnishings were added after the rooms were searched."
+      ],
+      "probs": [
+       0.03,
+       0.02,
+       0.01,
+       0.03,
+       0.8,
+       0.03,
+       0.04,
+       0.02,
+       0.01,
+       0.01
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "The text does not show how she feels about him.",
+       "He dislikes her and is pleased to hear she is in trouble.",
+       "She dislikes him but refuses to let the men search.",
+       "She already knows exactly which crime he has committed.",
+       "She is mildly curious about him but feels little either way.",
+       "She dislikes him and fears he will punish her for talking.",
+       "She dislikes him and is pleased to hear he is in trouble.",
+       "She is fond of him and is worried about his safety.",
+       "She is the only person still living in the house.",
+       "She dislikes everyone, including Utterson and the inspector."
+      ],
+      "probs": [
+       0.02,
+       0.01,
+       0.03,
+       0.01,
+       0.03,
+       0.06,
+       0.78,
+       0.03,
+       0.01,
+       0.02
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The passage is from Stevenson's 'Strange Case of Dr Jekyll and Mr Hyde'. It mentions a murder and a police search but nothing graphic, so it suits ages 14 to 16.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "only a couple of rooms, which were well furnished",
+      "evidence": [
+       "s8",
+       "s9"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "the whole house, furnished with luxury and good taste",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "only a couple of rooms, which Jekyll had furnished for him",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "only a couple of rooms, which were bare and dusty",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "Strong lures. 'The whole extent of the house' in s8 makes the first lure tempting. The Jekyll lure is wrong for two reasons: only the picture is linked to Jekyll, and only as Utterson's guess ('as Utterson supposed'), not as fact."
+     },
+     {
+      "n": 2,
+      "choice": "The rooms' messy state contrasts with their fine furnishings.",
+      "evidence": [
+       "s9",
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The rooms' messy state shows the furnishings were cheap.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "The rooms' fine furnishings were wrecked beyond repair.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The rooms were searched because their furnishings were so fine.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The word 'contrasts' appears only in the key, and contrast is what 'however' signals. A test-savvy student could match the two without reading. Consider rewording the key, for example 'The rooms' fine furnishings are set against their ransacked state.'"
+     },
+     {
+      "n": 3,
+      "choice": "She dislikes him and is pleased to hear he is in trouble.",
+      "evidence": [
+       "s1",
+       "s2",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "She dislikes him but refuses to let the men search.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "She dislikes him and fears he will punish her for talking.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "She is fond of him and is worried about his safety.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "'A flash of odious joy' makes the answer nearly explicit, so the inference load is light. Readers this age may not know 'odious', but the word 'joy' still carries the meaning. The 'fond of him' lure catches readers who take 'he is in trouble! What has he done?' as concern."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "jekyll-and-hyde-t6-003#0",
+     "choice": "only a couple of rooms, which were well furnished",
+     "confidence": 0.5,
+     "basis": "recall",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "jekyll-and-hyde-t6-003#1",
+     "choice": "The rooms' messy state contrasts with their fine furnishings.",
+     "confidence": 0.82,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "jekyll-and-hyde-t6-003#2",
+     "choice": "She dislikes him and is pleased to hear he is in trouble.",
+     "confidence": 0.88,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "jekyll-and-hyde-t6-003#0",
+     "choice": "only a couple of rooms, which were well furnished",
+     "confidence": 0.6,
+     "basis": "recall",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "jekyll-and-hyde-t6-003#1",
+     "choice": "The rooms' messy state contrasts with their fine furnishings.",
+     "confidence": 0.8,
+     "basis": "wording",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "jekyll-and-hyde-t6-003#2",
+     "choice": "She dislikes him and fears he will punish her for talking.",
+     "confidence": 0.5,
+     "basis": "guess",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "central.summary@T6",
+      "evidence": [
+       "s1",
+       "s8",
+       "s10",
+       "s11",
+       "s12"
+      ],
+      "why": "The excerpt follows one clear sequence: Hyde's rooms are searched and clues are found that satisfy the inspector, so a whole-text summary can be told apart from narrow or distorted ones."
+     },
+     {
+      "skill": "characters.interactions@T6",
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "why": "The text shows how finding the cheque book, the stick and the bank money changes the inspector's state of mind, so events clearly shape a character."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "central.summary@T6",
+      "prompt": "Which choice best summarizes the passage?",
+      "answer": "Searching Hyde's fine but ransacked rooms, the inspector finds clues that convince him Hyde is guilty.",
+      "lures": [
+       [
+        "Searching Hyde's rooms, Utterson finds clues that convince the doubtful inspector that Hyde is guilty.",
+        "reversed"
+       ],
+       [
+        "Utterson and the inspector search Hyde's rooms but find nothing useful because every paper was burned.",
+        "half-right"
+       ],
+       [
+        "Two visitors search a suspect's house and discover that someone has recently disturbed it.",
+        "scope"
+       ]
+      ],
+      "evidence": [
+       "s8",
+       "s10",
+       "s11",
+       "s12"
+      ],
+      "kind": "inferred",
+      "explain": "Most of the passage describes the search of Hyde's rooms (s8-s10) and the clues that clinch the inspector's suspicions (s11-s12)."
+     },
+     {
+      "skill": "characters.interactions@T6",
+      "prompt": "How do the half-burned cheque book and the other half of the stick affect the inspector?",
+      "answer": "They settle his suspicions about Hyde and leave him delighted.",
+      "lures": [
+       [
+        "They settle his suspicions about Hyde but leave him grim and troubled.",
+        "half-right"
+       ],
+       [
+        "They delight Utterson, who now feels certain that Hyde is guilty.",
+        "reversed"
+       ],
+       [
+        "They help a little, but only the bank visit convinces him.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 11 says the finds clinched his suspicions and the officer declared himself delighted."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "central.summary@T6",
+      "prompt": "Which choice best summarizes the passage?",
+      "answer": "Searching Hyde's fine but ransacked rooms, the inspector finds clues that convince him Hyde is guilty.",
+      "lures": [
+       [
+        "Hyde's housekeeper shows open delight when she hears that her master is in trouble with police.",
+        "too-narrow"
+       ],
+       [
+        "Utterson and the inspector search Hyde's rooms but find nothing useful because every paper was burned.",
+        "half-right"
+       ],
+       [
+        "The inspector unfairly enjoys Hyde's trouble, showing that the police care more about blame than truth.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s8",
+       "s10",
+       "s11",
+       "s12"
+      ],
+      "kind": "inferred",
+      "explain": "Most of the passage describes the search of Hyde's rooms (s8-s10) and the clues that clinch the inspector's suspicions (s11-s12)."
+     },
+     {
+      "skill": "characters.interactions@T6",
+      "prompt": "How do the half-burned cheque book and the other half of the stick affect the inspector?",
+      "answer": "They settle his suspicions about Hyde and leave him delighted.",
+      "lures": [
+       [
+        "They make him doubt that Hyde is really the guilty man.",
+        "opposite"
+       ],
+       [
+        "They make him suspect the old woman of helping Hyde escape.",
+        "plausible"
+       ],
+       [
+        "They make him believe Jekyll gave Hyde all these fine things.",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 11 says the finds clinched his suspicions and the officer declared himself delighted."
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "Hyde's few rooms are richly furnished with wine, silver plate, elegant linen, and a fine painting.",
+         "true-irrelevant"
+        ],
+        [
+         "Two visitors search a suspect's house and discover that someone has recently disturbed it.",
+         "scope"
+        ],
+        [
+         "Searching Hyde's fine but ransacked rooms, the inspector decides Jekyll must have burned the papers.",
+         "half-right"
+        ],
+        [
+         "Searching Hyde's rooms, Utterson finds clues that convince the doubtful inspector that Hyde is guilty.",
+         "reversed"
+        ],
+        [
+         "A visit to the bank reveals that several thousand pounds are lying to Hyde's credit.",
+         "true-irrelevant"
+        ],
+        [
+         "Utterson begins to suspect that his friend Jekyll is secretly tied to Hyde's crimes.",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "They settle his suspicions about Hyde but leave him grim and troubled.",
+         "half-right"
+        ],
+        [
+         "They delight Utterson, who now feels certain that Hyde is guilty.",
+         "reversed"
+        ],
+        [
+         "They are found in the grey ashes and behind the door.",
+         "true-irrelevant"
+        ],
+        [
+         "His delight at Hyde's guilt leads him to search for these clues.",
+         "reversed"
+        ],
+        [
+         "They help a little, but only the bank visit convinces him.",
+         "close"
+        ],
+        [
+         "They convince him that Hyde burned the papers to hide debts.",
+         "plausible"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "Two visitors search a suspect's house and discover that someone has recently disturbed it.",
+       "Hyde's housekeeper shows open delight when she hears that her master is in trouble with police.",
+       "Searching Hyde's fine but ransacked rooms, the inspector finds clues that convince him Hyde is guilty.",
+       "Utterson begins to suspect that his friend Jekyll is secretly tied to Hyde's crimes.",
+       "Hyde's few rooms are richly furnished with wine, silver plate, elegant linen, and a fine painting.",
+       "Searching Hyde's fine but ransacked rooms, the inspector decides Jekyll must have burned the papers.",
+       "Utterson and the inspector search Hyde's rooms but find nothing useful because every paper was burned.",
+       "A visit to the bank reveals that several thousand pounds are lying to Hyde's credit.",
+       "Searching Hyde's rooms, Utterson finds clues that convince the doubtful inspector that Hyde is guilty.",
+       "The inspector unfairly enjoys Hyde's trouble, showing that the police care more about blame than truth."
+      ],
+      "probs": [
+       0.04,
+       0.02,
+       0.6,
+       0.03,
+       0.02,
+       0.04,
+       0.04,
+       0.02,
+       0.17,
+       0.02
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "His delight at Hyde's guilt leads him to search for these clues.",
+       "They help a little, but only the bank visit convinces him.",
+       "They make him suspect the old woman of helping Hyde escape.",
+       "They delight Utterson, who now feels certain that Hyde is guilty.",
+       "They settle his suspicions about Hyde and leave him delighted.",
+       "They convince him that Hyde burned the papers to hide debts.",
+       "They make him believe Jekyll gave Hyde all these fine things.",
+       "They settle his suspicions about Hyde but leave him grim and troubled.",
+       "They are found in the grey ashes and behind the door.",
+       "They make him doubt that Hyde is really the guilty man."
+      ],
+      "probs": [
+       0.04,
+       0.06,
+       0.02,
+       0.04,
+       0.66,
+       0.04,
+       0.02,
+       0.07,
+       0.03,
+       0.02
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A short excerpt from Stevenson's Strange Case of Dr Jekyll and Mr Hyde about a police search after a murder. It contains no graphic content and suits ages 14-16. A few words ('napery', 'disinterred', 'lock-fast', 'plate') are dated, but the context makes the meaning clear enough for this age.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Searching Hyde's fine but ransacked rooms, the inspector finds clues that convince him Hyde is guilty.",
+      "evidence": [
+       "s8",
+       "s9",
+       "s10",
+       "s11",
+       "s12"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Two visitors search a suspect's house and discover that someone has recently disturbed it.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Utterson and the inspector search Hyde's rooms but find nothing useful because every paper was burned.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Searching Hyde's rooms, Utterson finds clues that convince the doubtful inspector that Hyde is guilty.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Choice A is accurate but incomplete. It leaves out the clues and the inspector's conclusion, so B is clearly the best summary. Choice C is contradicted by s11: the cheque book survived the fire and the stick was found. Choice D gets the roles wrong. The inspector finds the clues (s11), and he was already suspicious, not doubtful. Utterson's only role is supposing where the picture came from (s9)."
+     },
+     {
+      "n": 2,
+      "choice": "They settle his suspicions about Hyde and leave him delighted.",
+      "evidence": [
+       "s11"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "They help a little, but only the bank visit convinces him.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "They delight Utterson, who now feels certain that Hyde is guilty.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "They settle his suspicions about Hyde but leave him grim and troubled.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "s11 says the find 'clinched his suspicions' and that 'the officer declared himself delighted'. Choice A misreads s12: the bank visit only 'completed his gratification' and did not create his conviction. Choice B gives the delight to the wrong man. Choice D gets the first half right and the emotion wrong. The skill fit is weak. The key repeats the word 'delighted' almost exactly, so this is close to literal retrieval rather than analysis of how an event shapes a character. Consider asking why the find pleases him or what it shows about his attitude, for example comparing his gratification with the housekeeper's 'odious joy'."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "jekyll-and-hyde-t6-003#0",
+     "choice": "Searching Hyde's fine but ransacked rooms, the inspector finds clues that convince him Hyde is guilty.",
+     "confidence": 0.3,
+     "basis": "recall",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "jekyll-and-hyde-t6-003#1",
+     "choice": "They settle his suspicions about Hyde but leave him grim and troubled.",
+     "confidence": 0.7,
+     "basis": "recall",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "jekyll-and-hyde-t6-003#0",
+     "choice": "Two visitors search a suspect's house and discover that someone has recently disturbed it.",
+     "confidence": 0.4,
+     "basis": "guess",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "jekyll-and-hyde-t6-003#1",
+     "choice": "They settle his suspicions about Hyde but leave him grim and troubled.",
+     "confidence": 0.4,
+     "basis": "knowledge",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -471,71 +1396,37 @@
   },
   "skills": [
    {
-    "skill": "details.key-details@T6",
-    "evidence": [
-     "s8"
-    ],
-    "why": "Sentence 8 states plainly how much of the house Mr. Hyde used and how those rooms were furnished, which supports a fair 'according to the text' question."
-   },
-   {
-    "skill": "sentences.linking-words@T6",
+    "skill": "sentences.transitions@T6",
     "evidence": [
      "s9",
      "s10"
     ],
-    "why": "'However' in sentence 10 sets the ransacked state of the rooms against the fine furnishings described just before it."
+    "why": "Sentence 10 opens with 'At this moment, however,' which turns from the rooms' luxury in s9 to their ransacked state."
    },
    {
-    "skill": "infer.strongest-inference@T6",
+    "skill": "pov.author-vs-others@T6",
     "evidence": [
-     "s1",
-     "s3",
-     "s4",
-     "s6"
+     "s9"
     ],
-    "why": "The woman's 'odious joy' at Hyde being in trouble and the inspector's remark let readers infer how she feels about Hyde, though the text never says so directly."
+    "why": "The parenthetical '(as Utterson supposed)' marks the claim that the picture was Jekyll's gift as Utterson's guess, not the narrator's stated fact."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T6",
-    "prompt": "According to the text, how much of the house had Mr. Hyde used?",
-    "answer": "only a couple of rooms, which were well furnished",
+    "skill": "sentences.transitions@T6",
+    "prompt": "Sentence 10 begins with \"At this moment, however,\". How does this phrase link sentence 10 to the sentence before it?",
+    "answer": "It sets the rooms' current mess against their fine furnishings",
     "lures": [
      [
-      "only a couple of rooms, which Jekyll had furnished for him",
+      "It sets the rooms' mess against their furnishings, showing Hyde lived poorly",
       "half-right"
      ],
      [
-      "only a couple of rooms, which were bare and dusty",
-      "half-right"
-     ],
-     [
-      "the whole house, furnished with luxury and good taste",
-      "scope"
-     ]
-    ],
-    "evidence": [
-     "s8"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 8 says Hyde 'had only used a couple of rooms' that were 'furnished with luxury and good taste.'"
-   },
-   {
-    "skill": "sentences.linking-words@T6",
-    "prompt": "In sentence 10, what does the word 'however' show?",
-    "answer": "The rooms' messy state contrasts with their fine furnishings.",
-    "lures": [
-     [
-      "The rooms' messy state shows the furnishings were cheap.",
-      "half-right"
-     ],
-     [
-      "The rooms were searched because their furnishings were so fine.",
+      "It sets the rooms' fine furnishings against the mess they had before",
       "reversed"
      ],
      [
-      "The rooms' fine furnishings were wrecked beyond repair.",
+      "It shows the rooms had always been untidy despite their fine things",
       "close"
      ]
     ],
@@ -544,34 +1435,31 @@
      "s10"
     ],
     "kind": "inferred",
-    "explain": "Sentence 9 describes elegant furnishings, and 'however' in sentence 10 turns to the rooms being 'recently and hurriedly ransacked.'"
+    "explain": "Sentence 9 lists the rooms' luxuries, and sentence 10 uses \"however\" to contrast them with the recent, hurried ransacking."
    },
    {
-    "skill": "infer.strongest-inference@T6",
-    "prompt": "Which conclusion about the old woman's feelings toward Mr. Hyde does the text support most strongly?",
-    "answer": "She dislikes him and is pleased to hear he is in trouble.",
+    "skill": "pov.author-vs-others@T6",
+    "prompt": "In sentence 9, a good picture is described as \"a gift (as Utterson supposed) from Henry Jekyll.\" Whose view is it that the picture was a gift from Jekyll?",
+    "answer": "Utterson's guess, which the narrator reports but does not confirm",
     "lures": [
      [
-      "She dislikes him and fears he will punish her for talking.",
+      "The narrator's own statement, given as a certain fact",
+      "reversed"
+     ],
+     [
+      "Utterson's guess, which the bank visit later proves correct",
       "half-right"
      ],
      [
-      "She dislikes him but refuses to let the men search.",
-      "half-right"
-     ],
-     [
-      "She is fond of him and is worried about his safety.",
-      "opposite"
+      "Jekyll's own claim, which Utterson repeats but does not confirm",
+      "reversed"
      ]
     ],
     "evidence": [
-     "s1",
-     "s3",
-     "s4",
-     "s6"
+     "s9"
     ],
-    "kind": "inferred",
-    "explain": "Her 'flash of odious joy' at 'he is in trouble!' and the inspector's remark that Hyde isn't 'very popular' show she dislikes him, while she still asks 'What has he done?'"
+    "kind": "stated",
+    "explain": "The words \"as Utterson supposed\" show the idea is Utterson's guess, not a fact the narrator confirms."
    }
   ]
  },
@@ -590,45 +1478,21 @@
   "mode": "select",
   "original": [
    {
-    "skill": "details.key-details@T6",
-    "prompt": "According to the text, how much of the house had Mr. Hyde used?",
-    "answer": "only a couple of rooms, which were well furnished",
+    "skill": "sentences.transitions@T6",
+    "prompt": "Sentence 10 begins with \"At this moment, however,\". How does this phrase link sentence 10 to the sentence before it?",
+    "answer": "It sets the rooms' current mess against their fine furnishings",
     "lures": [
      [
-      "nearly every room, all of them plainly furnished",
+      "It adds more examples of the rooms' fine furnishings",
       "opposite"
      ],
      [
-      "only a couple of rooms, which were bare and dusty",
-      "half-right"
-     ],
-     [
-      "the whole house, which he shared with the old woman",
+      "It shows that the fine furnishings caused the mess",
       "plausible"
-     ]
-    ],
-    "evidence": [
-     "s8"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 8 says Hyde 'had only used a couple of rooms' that were 'furnished with luxury and good taste.'"
-   },
-   {
-    "skill": "sentences.linking-words@T6",
-    "prompt": "In sentence 10, what does the word 'however' show?",
-    "answer": "The rooms' messy state contrasts with their fine furnishings.",
-    "lures": [
-     [
-      "The rooms were searched because their furnishings were so fine.",
-      "reversed"
      ],
      [
-      "The rooms' messy state happened long before the men arrived.",
-      "opposite"
-     ],
-     [
-      "The picture on the wall was a gift from Henry Jekyll.",
-      "true-irrelevant"
+      "It admits the rooms were less elegant than they seemed",
+      "close"
      ]
     ],
     "evidence": [
@@ -636,34 +1500,31 @@
      "s10"
     ],
     "kind": "inferred",
-    "explain": "Sentence 9 describes elegant furnishings, and 'however' in sentence 10 turns to the rooms being 'recently and hurriedly ransacked.'"
+    "explain": "Sentence 9 lists the rooms' luxuries, and sentence 10 uses \"however\" to contrast them with the recent, hurried ransacking."
    },
    {
-    "skill": "infer.strongest-inference@T6",
-    "prompt": "Which conclusion about the old woman's feelings toward Mr. Hyde does the text support most strongly?",
-    "answer": "She dislikes him and is pleased to hear he is in trouble.",
+    "skill": "pov.author-vs-others@T6",
+    "prompt": "In sentence 9, a good picture is described as \"a gift (as Utterson supposed) from Henry Jekyll.\" Whose view is it that the picture was a gift from Jekyll?",
+    "answer": "Utterson's guess, which the narrator reports but does not confirm",
     "lures": [
      [
-      "She is fond of him and is worried about his safety.",
-      "opposite"
+      "The narrator's own statement, given as a certain fact",
+      "reversed"
      ],
      [
-      "She already knows exactly which crime he has committed.",
+      "The inspector's conclusion after carefully searching the rooms",
+      "other-character"
+     ],
+     [
+      "The old woman's claim when she let the men in",
       "plausible"
-     ],
-     [
-      "She dislikes him but refuses to let the men search.",
-      "half-right"
      ]
     ],
     "evidence": [
-     "s1",
-     "s3",
-     "s4",
-     "s6"
+     "s9"
     ],
-    "kind": "inferred",
-    "explain": "Her 'flash of odious joy' at 'he is in trouble!' and the inspector's remark that Hyde isn't 'very popular' show she dislikes him, while she still asks 'What has he done?'"
+    "kind": "stated",
+    "explain": "The words \"as Utterson supposed\" show the idea is Utterson's guess, not a fact the narrator confirms."
    }
   ],
   "rounds": [],
@@ -673,27 +1534,27 @@
      "n": 1,
      "more": [
       [
-       "the hearth, where many papers had been burned",
+       "It notes that Hyde had used only a couple of the house's rooms",
        "true-irrelevant"
       ],
       [
-       "the whole house, furnished with luxury and good taste",
+       "It contrasts one emptied drawer with the elegant silver plate",
        "scope"
       ],
       [
-       "only a couple of rooms, which Jekyll had furnished for him",
+       "It sets the rooms' mess against their furnishings, showing Hyde lived poorly",
        "half-right"
       ],
       [
-       "most rooms, leaving only a couple for the old woman",
+       "It sets the rooms' fine furnishings against the mess they had before",
        "reversed"
       ],
       [
-       "a single room, used mainly for storing his papers",
+       "It signals that the story jumps forward to a later day",
        "plausible"
       ],
       [
-       "about half the rooms, which were well furnished",
+       "It shows the rooms had always been untidy despite their fine things",
        "close"
       ]
      ]
@@ -702,57 +1563,28 @@
      "n": 2,
      "more": [
       [
-       "The inspector found part of a green cheque book.",
+       "Jekyll's taste in art, which the narrator states as a plain fact",
        "true-irrelevant"
       ],
       [
-       "Everything in the passage contrasts with what came before.",
+       "Utterson and the inspector's shared opinion, reached together",
        "scope"
       ],
       [
-       "The rooms' messy state shows the furnishings were cheap.",
+       "Utterson's guess, which the bank visit later proves correct",
        "half-right"
       ],
       [
-       "The fine furnishings were added after the rooms were searched.",
+       "Jekyll's own claim, which Utterson repeats but does not confirm",
        "reversed"
       ],
       [
-       "The inspector is surprised Hyde lived in such comfort.",
+       "Hyde's boast to the old woman about his wealthy friend",
        "plausible"
       ],
       [
-       "The rooms' fine furnishings were wrecked beyond repair.",
+       "Utterson's firm knowledge, learned from Jekyll himself",
        "close"
-      ]
-     ]
-    },
-    {
-     "n": 3,
-     "more": [
-      [
-       "She is the only person still living in the house.",
-       "true-irrelevant"
-      ],
-      [
-       "She dislikes everyone, including Utterson and the inspector.",
-       "scope"
-      ],
-      [
-       "She dislikes him and fears he will punish her for talking.",
-       "half-right"
-      ],
-      [
-       "He dislikes her and is pleased to hear she is in trouble.",
-       "reversed"
-      ],
-      [
-       "She is mildly curious about him but feels little either way.",
-       "close"
-      ],
-      [
-       "The text does not show how she feels about him.",
-       "not-in-text"
       ]
      ]
     }
@@ -762,82 +1594,55 @@
    {
     "n": 1,
     "options": [
-     "the whole house, which he shared with the old woman",
-     "a single room, used mainly for storing his papers",
-     "the hearth, where many papers had been burned",
-     "nearly every room, all of them plainly furnished",
-     "the whole house, furnished with luxury and good taste",
-     "only a couple of rooms, which Jekyll had furnished for him",
-     "about half the rooms, which were well furnished",
-     "most rooms, leaving only a couple for the old woman",
-     "only a couple of rooms, which were bare and dusty",
-     "only a couple of rooms, which were well furnished"
+     "It sets the rooms' fine furnishings against the mess they had before",
+     "It sets the rooms' mess against their furnishings, showing Hyde lived poorly",
+     "It contrasts one emptied drawer with the elegant silver plate",
+     "It sets the rooms' current mess against their fine furnishings",
+     "It admits the rooms were less elegant than they seemed",
+     "It shows that the fine furnishings caused the mess",
+     "It shows the rooms had always been untidy despite their fine things",
+     "It signals that the story jumps forward to a later day",
+     "It adds more examples of the rooms' fine furnishings",
+     "It notes that Hyde had used only a couple of the house's rooms"
     ],
     "probs": [
-     0.01,
-     0.02,
-     0.02,
-     0.01,
+     0.04,
+     0.06,
      0.03,
-     0.08,
+     0.7,
      0.03,
      0.02,
+     0.04,
      0.03,
-     0.75
+     0.03,
+     0.02
     ]
    },
    {
     "n": 2,
     "options": [
-     "The inspector is surprised Hyde lived in such comfort.",
-     "Everything in the passage contrasts with what came before.",
-     "The picture on the wall was a gift from Henry Jekyll.",
-     "The rooms' messy state happened long before the men arrived.",
-     "The rooms' messy state contrasts with their fine furnishings.",
-     "The rooms' messy state shows the furnishings were cheap.",
-     "The rooms' fine furnishings were wrecked beyond repair.",
-     "The rooms were searched because their furnishings were so fine.",
-     "The inspector found part of a green cheque book.",
-     "The fine furnishings were added after the rooms were searched."
+     "Utterson's guess, which the narrator reports but does not confirm",
+     "Jekyll's own claim, which Utterson repeats but does not confirm",
+     "Utterson's guess, which the bank visit later proves correct",
+     "Utterson and the inspector's shared opinion, reached together",
+     "Jekyll's taste in art, which the narrator states as a plain fact",
+     "The old woman's claim when she let the men in",
+     "The narrator's own statement, given as a certain fact",
+     "The inspector's conclusion after carefully searching the rooms",
+     "Utterson's firm knowledge, learned from Jekyll himself",
+     "Hyde's boast to the old woman about his wealthy friend"
     ],
     "probs": [
-     0.03,
-     0.02,
-     0.01,
-     0.03,
-     0.8,
+     0.78,
      0.03,
      0.04,
      0.02,
-     0.01,
-     0.01
-    ]
-   },
-   {
-    "n": 3,
-    "options": [
-     "The text does not show how she feels about him.",
-     "He dislikes her and is pleased to hear she is in trouble.",
-     "She dislikes him but refuses to let the men search.",
-     "She already knows exactly which crime he has committed.",
-     "She is mildly curious about him but feels little either way.",
-     "She dislikes him and fears he will punish her for talking.",
-     "She dislikes him and is pleased to hear he is in trouble.",
-     "She is fond of him and is worried about his safety.",
-     "She is the only person still living in the house.",
-     "She dislikes everyone, including Utterson and the inspector."
-    ],
-    "probs": [
      0.02,
-     0.01,
-     0.03,
-     0.01,
-     0.03,
-     0.06,
-     0.78,
-     0.03,
-     0.01,
-     0.02
+     0.02,
+     0.04,
+     0.02,
+     0.02,
+     0.01
     ]
    }
   ],
@@ -845,40 +1650,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage is from Stevenson's 'Strange Case of Dr Jekyll and Mr Hyde'. It mentions a murder and a police search but nothing graphic, so it suits ages 14 to 16.",
+  "appropriateNote": "Excerpt from Stevenson's 'Strange Case of Dr Jekyll and Mr Hyde' (police search of Hyde's rooms). The content is suitable for ages 14 to 16. Old words such as 'napery', 'plate', 'disinterred' and 'lock-fast' don't block either question.",
   "questions": [
    {
     "n": 1,
-    "choice": "only a couple of rooms, which were well furnished",
-    "evidence": [
-     "s8",
-     "s9"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "the whole house, furnished with luxury and good taste",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "only a couple of rooms, which Jekyll had furnished for him",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "only a couple of rooms, which were bare and dusty",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     }
-    ],
-    "note": "Strong lures. 'The whole extent of the house' in s8 makes the first lure tempting. The Jekyll lure is wrong for two reasons: only the picture is linked to Jekyll, and only as Utterson's guess ('as Utterson supposed'), not as fact."
-   },
-   {
-    "n": 2,
-    "choice": "The rooms' messy state contrasts with their fine furnishings.",
+    "choice": "It sets the rooms' current mess against their fine furnishings",
     "evidence": [
      "s9",
      "s10"
@@ -888,71 +1664,59 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The rooms' messy state shows the furnishings were cheap.",
+      "choice": "It sets the rooms' fine furnishings against the mess they had before",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "It sets the rooms' mess against their furnishings, showing Hyde lived poorly",
       "obviousWithoutReading": false,
       "temptingWithText": false
      },
      {
-      "choice": "The rooms' fine furnishings were wrecked beyond repair.",
+      "choice": "It shows the rooms had always been untidy despite their fine things",
       "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "The rooms were searched because their furnishings were so fine.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
+      "temptingWithText": false
      }
     ],
-    "note": "The word 'contrasts' appears only in the key, and contrast is what 'however' signals. A test-savvy student could match the two without reading. Consider rewording the key, for example 'The rooms' fine furnishings are set against their ransacked state.'"
+    "note": "Sentence 9 describes the fine furnishings. Sentence 10 says 'At this moment, however', and then describes recent, hurried ransacking. Choice 1 reverses the time order: the mess is now, not before. A careless reader who only notices 'sets X against Y' could pick it. Choice 2 contradicts 'luxury and good taste' in s8. Choice 4 contradicts 'recently and hurriedly' in s10. Minor test-wise cue: choices 1 and 3 are near-mirror wordings, which hints that one of them is the key."
    },
    {
-    "n": 3,
-    "choice": "She dislikes him and is pleased to hear he is in trouble.",
+    "n": 2,
+    "choice": "Utterson's guess, which the narrator reports but does not confirm",
     "evidence": [
-     "s1",
-     "s2",
-     "s3"
+     "s9"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "She dislikes him but refuses to let the men search.",
-      "obviousWithoutReading": false,
+      "choice": "Jekyll's own claim, which Utterson repeats but does not confirm",
+      "obviousWithoutReading": true,
       "temptingWithText": false
      },
      {
-      "choice": "She dislikes him and fears he will punish her for talking.",
+      "choice": "Utterson's guess, which the bank visit later proves correct",
       "obviousWithoutReading": false,
-      "temptingWithText": false
+      "temptingWithText": true
      },
      {
-      "choice": "She is fond of him and is worried about his safety.",
-      "obviousWithoutReading": false,
+      "choice": "The narrator's own statement, given as a certain fact",
+      "obviousWithoutReading": true,
       "temptingWithText": true
      }
     ],
-    "note": "'A flash of odious joy' makes the answer nearly explicit, so the inference load is light. Readers this age may not know 'odious', but the word 'joy' still carries the meaning. The 'fond of him' lure catches readers who take 'he is in trouble! What has he done?' as concern."
+    "note": "The prompt quotes '(as Utterson supposed)', so it nearly gives away the answer. Choices 2 and 4 can be ruled out from the prompt alone, without reading the passage. Only choice 3 calls for the text: s12's bank visit concerns Hyde's money and says nothing about the picture. Choice 3 might tempt a reader who skims the passage. Consider asking without quoting the parenthesis, e.g. 'In sentence 9, who believes the picture was a gift from Jekyll, and does the narrator confirm it?'. This would make the item test point of view rather than reading the prompt."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "jekyll-and-hyde-t6-003#0",
-   "choice": "only a couple of rooms, which were well furnished",
-   "confidence": 0.5,
-   "basis": "recall",
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
    "id": "jekyll-and-hyde-t6-003#1",
-   "choice": "The rooms' messy state contrasts with their fine furnishings.",
-   "confidence": 0.82,
+   "choice": "Utterson's guess, which the narrator reports but does not confirm",
+   "confidence": 0.9,
    "basis": "recall",
    "model": {
     "model": "opus",
@@ -960,9 +1724,9 @@
    }
   },
   {
-   "id": "jekyll-and-hyde-t6-003#2",
-   "choice": "She dislikes him and is pleased to hear he is in trouble.",
-   "confidence": 0.88,
+   "id": "jekyll-and-hyde-t6-003#0",
+   "choice": "It sets the rooms' current mess against their fine furnishings",
+   "confidence": 0.85,
    "basis": "recall",
    "model": {
     "model": "opus",
@@ -973,18 +1737,8 @@
  "noPassage2": [
   {
    "id": "jekyll-and-hyde-t6-003#0",
-   "choice": "only a couple of rooms, which were well furnished",
-   "confidence": 0.6,
-   "basis": "recall",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "jekyll-and-hyde-t6-003#1",
-   "choice": "The rooms' messy state contrasts with their fine furnishings.",
-   "confidence": 0.8,
+   "choice": "It sets the rooms' current mess against their fine furnishings",
+   "confidence": 0.5,
    "basis": "wording",
    "model": {
     "model": "haiku",
@@ -992,10 +1746,10 @@
    }
   },
   {
-   "id": "jekyll-and-hyde-t6-003#2",
-   "choice": "She dislikes him and fears he will punish her for talking.",
-   "confidence": 0.5,
-   "basis": "guess",
+   "id": "jekyll-and-hyde-t6-003#1",
+   "choice": "Utterson's guess, which the narrator reports but does not confirm",
+   "confidence": 0.8,
+   "basis": "wording",
    "model": {
     "model": "haiku",
     "effort": "medium"

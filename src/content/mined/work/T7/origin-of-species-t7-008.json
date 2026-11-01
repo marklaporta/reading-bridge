@@ -1,7 +1,11 @@
 {
  "id": "origin-of-species-t7-008",
  "band": "T7",
- "rerun": "full1",
+ "force": [
+  "argument.evaluate@T7",
+  "details.cite-evidence@T7",
+  "sentences.transitions@T7"
+ ],
  "previous": [
   {
    "writer": {
@@ -471,6 +475,538 @@
      "graphVersion": 2
     }
    }
+  },
+  {
+   "rerun": "full1",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "characters.sequence-cause@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence 2 states a clear cause: the two parent species were very different, and their descendants inherit those differences."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence 2 is long and has several clauses, so a paraphrase question fits it well."
+     },
+     {
+      "skill": "sentences.linking-words@T7",
+      "evidence": [
+       "s2",
+       "s3",
+       "s4"
+      ],
+      "why": "'Hence' in sentence 4 marks the ranking of the groups as a result of the points in sentences 2 and 3."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.sequence-cause@T7",
+      "prompt": "According to the passage, why will the six descendants of (I) differ considerably from the eight descendants of (A)?",
+      "answer": "(I) and (A) were already far apart, and their descendants inherited those differences.",
+      "lures": [
+       [
+        "The species that once linked (A) and (I) have died out, except for (F).",
+        "true-irrelevant"
+       ],
+       [
+        "The descendants grew apart from each other, and this pushed (I) and (A) far apart.",
+        "reversed"
+       ],
+       [
+        "The descendants of (I) lived in harsher places than the descendants of (A).",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 says (I) and (A) stood at nearly opposite ends of the genus and that their descendants will differ 'owing to inheritance.'"
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of sentence 2?",
+      "answer": "Because their parent species were very unlike, the two groups of descendants will also be quite unlike.",
+      "lures": [
+       [
+        "Because the two groups of descendants are quite unlike, their parent species must have been very unlike.",
+        "reversed"
+       ],
+       [
+        "The original species (I) and (A) stood nearly at the extreme points of their genus.",
+        "scope"
+       ],
+       [
+        "Nearly all the intermediate species that once linked (A) and (I) have now died out.",
+        "true-irrelevant"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 2 says the descendants differ because of inheritance from very different parents, and both groups keep diverging."
+     },
+     {
+      "skill": "sentences.linking-words@T7",
+      "prompt": "In sentence 4, the word 'Hence' shows that the way the two groups will be ranked",
+      "answer": "is a result of the points made in sentences 2 and 3",
+      "lures": [
+       [
+        "is a result of the extinction in sentence 3 alone",
+        "scope"
+       ],
+       [
+        "places the two groups in very distinct genera or sub-families",
+        "true-irrelevant"
+       ],
+       [
+        "is one more example like those given in sentences 2 and 3",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3",
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "'Hence' means 'for this reason.' Sentence 4 ranks the groups as distinct genera because of the divergence in sentence 2 and the extinction of the intermediate species in sentence 3."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "characters.sequence-cause@T7",
+      "prompt": "According to the passage, why will the six descendants of (I) differ considerably from the eight descendants of (A)?",
+      "answer": "(I) and (A) were already far apart, and their descendants inherited those differences.",
+      "lures": [
+       [
+        "The descendants of (I) lived in harsher places than the descendants of (A).",
+        "plausible"
+       ],
+       [
+        "The descendants of (I) stopped changing while the descendants of (A) kept diverging.",
+        "close"
+       ],
+       [
+        "Species (F) became extinct and left no descendants to connect the groups.",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 says (I) and (A) stood at nearly opposite ends of the genus and that their descendants will differ 'owing to inheritance.'"
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of sentence 2?",
+      "answer": "Because their parent species were very unlike, the two groups of descendants will also be quite unlike.",
+      "lures": [
+       [
+        "Although their parent species were very unlike, the two groups of descendants will slowly become quite alike.",
+        "opposite"
+       ],
+       [
+        "Because their parent species were very unlike, the two groups of descendants will soon stop changing at all.",
+        "half-right"
+       ],
+       [
+        "Because the two groups of descendants are quite unlike, their parent species must have been very unlike.",
+        "reversed"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 2 says the descendants differ because of inheritance from very different parents, and both groups keep diverging."
+     },
+     {
+      "skill": "sentences.linking-words@T7",
+      "prompt": "In sentence 4, the word 'Hence' shows that the way the two groups will be ranked",
+      "answer": "is a result of the points made in sentences 2 and 3",
+      "lures": [
+       [
+        "goes against the points made in sentences 2 and 3",
+        "opposite"
+       ],
+       [
+        "happened earlier than the events described in sentences 2 and 3",
+        "plausible"
+       ],
+       [
+        "is one more example like those given in sentences 2 and 3",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3",
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "'Hence' means 'for this reason.' Sentence 4 ranks the groups as distinct genera because of the divergence in sentence 2 and the extinction of the intermediate species in sentence 3."
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "The species that once linked (A) and (I) have died out, except for (F).",
+         "true-irrelevant"
+        ],
+        [
+         "(I) and (A) were already far apart, but their descendants lost those differences over time.",
+         "half-right"
+        ],
+        [
+         "The descendants grew apart from each other, and this pushed (I) and (A) far apart.",
+         "reversed"
+        ],
+        [
+         "Every species in the original genus was already far apart from every other one.",
+         "scope"
+        ],
+        [
+         "The descendants of (I) and (A) faced different competitors in their own regions.",
+         "plausible"
+        ],
+        [
+         "(I) and (A) belonged to two separate genera from the very beginning.",
+         "close"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "Nearly all the intermediate species that once linked (A) and (I) have now died out.",
+         "true-irrelevant"
+        ],
+        [
+         "The six descendants of (I) and the eight of (A) will be ranked as very distinct genera.",
+         "true-irrelevant"
+        ],
+        [
+         "The original species (I) and (A) stood nearly at the extreme points of their genus.",
+         "scope"
+        ],
+        [
+         "Because their parent species were very unlike, the two groups will compete until one dies out.",
+         "half-right"
+        ],
+        [
+         "Species with different parents always end up in different sub-families over time.",
+         "scope"
+        ],
+        [
+         "Surroundings matter more than inheritance in deciding how unlike the two groups become.",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "explains why the points made in sentences 2 and 3 are true",
+         "reversed"
+        ],
+        [
+         "is a result of the extinction in sentence 3 alone",
+         "scope"
+        ],
+        [
+         "is a result of every point made in Darwin's whole book",
+         "scope"
+        ],
+        [
+         "places the two groups in very distinct genera or sub-families",
+         "true-irrelevant"
+        ],
+        [
+         "is a result of sentences 2 and 3, though Darwin doubts it",
+         "half-right"
+        ],
+        [
+         "is a guess Darwin makes without giving any reasons",
+         "plausible"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "The descendants grew apart from each other, and this pushed (I) and (A) far apart.",
+       "The descendants of (I) stopped changing while the descendants of (A) kept diverging.",
+       "The species that once linked (A) and (I) have died out, except for (F).",
+       "(I) and (A) were already far apart, and their descendants inherited those differences.",
+       "(I) and (A) belonged to two separate genera from the very beginning.",
+       "(I) and (A) were already far apart, but their descendants lost those differences over time.",
+       "Every species in the original genus was already far apart from every other one.",
+       "The descendants of (I) lived in harsher places than the descendants of (A).",
+       "The descendants of (I) and (A) faced different competitors in their own regions.",
+       "Species (F) became extinct and left no descendants to connect the groups."
+      ],
+      "probs": [
+       0.05,
+       0.02,
+       0.2,
+       0.62,
+       0.02,
+       0.02,
+       0.02,
+       0.02,
+       0.02,
+       0.01
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "Surroundings matter more than inheritance in deciding how unlike the two groups become.",
+       "Because their parent species were very unlike, the two groups will compete until one dies out.",
+       "Because the two groups of descendants are quite unlike, their parent species must have been very unlike.",
+       "Because their parent species were very unlike, the two groups of descendants will soon stop changing at all.",
+       "The six descendants of (I) and the eight of (A) will be ranked as very distinct genera.",
+       "Species with different parents always end up in different sub-families over time.",
+       "Nearly all the intermediate species that once linked (A) and (I) have now died out.",
+       "The original species (I) and (A) stood nearly at the extreme points of their genus.",
+       "Although their parent species were very unlike, the two groups of descendants will slowly become quite alike.",
+       "Because their parent species were very unlike, the two groups of descendants will also be quite unlike."
+      ],
+      "probs": [
+       0.01,
+       0.01,
+       0.04,
+       0.01,
+       0.03,
+       0.01,
+       0.03,
+       0.04,
+       0.01,
+       0.81
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "is a result of every point made in Darwin's whole book",
+       "is one more example like those given in sentences 2 and 3",
+       "is a result of sentences 2 and 3, though Darwin doubts it",
+       "is a result of the points made in sentences 2 and 3",
+       "is a result of the extinction in sentence 3 alone",
+       "goes against the points made in sentences 2 and 3",
+       "happened earlier than the events described in sentences 2 and 3",
+       "places the two groups in very distinct genera or sub-families",
+       "is a guess Darwin makes without giving any reasons",
+       "explains why the points made in sentences 2 and 3 are true"
+      ],
+      "probs": [
+       0.02,
+       0.03,
+       0.03,
+       0.82,
+       0.03,
+       0.01,
+       0.01,
+       0.03,
+       0.01,
+       0.01
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain Darwin passage on divergence and classification. The vocabulary and syntax (genera, sub-families, lettered species) are demanding but within SAT range for ages 16-18.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "(I) and (A) were already far apart, and their descendants inherited those differences.",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The descendants grew apart from each other, and this pushed (I) and (A) far apart.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The species that once linked (A) and (I) have died out, except for (F).",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The descendants of (I) lived in harsher places than the descendants of (A).",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "s2 gives the cause directly: (I) and (A) 'differed largely', so their descendants 'owing to inheritance, differ considerably'. The first lure reverses cause and effect. The extinction lure is true (s3) but explains why the groups are ranked as distinct genera (s4), not why they differ. The habitat lure has no support in the text, and a careless reader is unlikely to pick it."
+     },
+     {
+      "n": 2,
+      "choice": "Because their parent species were very unlike, the two groups of descendants will also be quite unlike.",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Because the two groups of descendants are quite unlike, their parent species must have been very unlike.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Nearly all the intermediate species that once linked (A) and (I) have now died out.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The original species (I) and (A) stood nearly at the extreme points of their genus.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The first lure reverses the direction of inference. The extinction lure is the content of s3, not s2. The 'extreme points' lure is a subordinate premise inside s2, not its main claim. The added divergence clause in s2 supports the key without making any other choice defensible."
+     },
+     {
+      "n": 3,
+      "choice": "is a result of the points made in sentences 2 and 3",
+      "evidence": [
+       "s2",
+       "s3",
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "is one more example like those given in sentences 2 and 3",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "is a result of the extinction in sentence 3 alone",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "places the two groups in very distinct genera or sub-families",
+        "obviousWithoutReading": true,
+        "temptingWithText": true
+       }
+      ],
+      "note": "'Hence' signals a conclusion drawn from both the inherited divergence (s2) and the extinction of intermediates (s3). The 's3 alone' lure is tempting because s3 is flagged as 'a very important consideration', but s2 also feeds the conclusion. The last choice restates what s4 says rather than what 'Hence' signals, so it is a different kind of answer. It also reads awkwardly after the stem ('shows that the way ... places'); consider replacing it with a relationship-type distractor, such as a contrast."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "origin-of-species-t7-008#0",
+     "choice": "(I) and (A) were already far apart, and their descendants inherited those differences.",
+     "confidence": 0.35,
+     "basis": "recall",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "origin-of-species-t7-008#1",
+     "choice": "Because their parent species were very unlike, the two groups of descendants will also be quite unlike.",
+     "confidence": 0.75,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "origin-of-species-t7-008#2",
+     "choice": "is a result of the points made in sentences 2 and 3",
+     "confidence": 0.8,
+     "basis": "wording",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "origin-of-species-t7-008#0",
+     "choice": "(I) and (A) were already far apart, and their descendants inherited those differences.",
+     "confidence": 0.7,
+     "basis": "knowledge",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "origin-of-species-t7-008#1",
+     "choice": "Because their parent species were very unlike, the two groups of descendants will also be quite unlike.",
+     "confidence": 0.7,
+     "basis": "knowledge",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "origin-of-species-t7-008#2",
+     "choice": "is a result of the points made in sentences 2 and 3",
+     "confidence": 0.75,
+     "basis": "wording",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -480,93 +1016,96 @@
   },
   "skills": [
    {
-    "skill": "characters.sequence-cause@T7",
-    "evidence": [
-     "s2"
-    ],
-    "why": "Sentence 2 states a clear cause: the two parent species were very different, and their descendants inherit those differences."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "evidence": [
-     "s2"
-    ],
-    "why": "Sentence 2 is long and has several clauses, so a paraphrase question fits it well."
-   },
-   {
-    "skill": "sentences.linking-words@T7",
+    "skill": "argument.evaluate@T7",
     "evidence": [
      "s2",
      "s3",
      "s4"
     ],
-    "why": "'Hence' in sentence 4 marks the ranking of the groups as a result of the points in sentences 2 and 3."
+    "why": "S4 makes a clear claim: the descendants of (A) and (I) must be ranked as very distinct groups. S3 rests this partly on the extinction of the in-between species, so a finding of living in-between species would clearly weaken it."
+   },
+   {
+    "skill": "details.cite-evidence@T7",
+    "evidence": [
+     "s3"
+    ],
+    "why": "S3 alone states that the species linking (A) and (I) died out. Other quotes of similar length about difference and divergence make fair wrong choices."
+   },
+   {
+    "skill": "sentences.transitions@T7",
+    "evidence": [
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "why": "'Hence' opens s4 and shows that it is a conclusion drawn from the points in s2 and s3."
    }
   ],
   "questions": [
    {
-    "skill": "characters.sequence-cause@T7",
-    "prompt": "According to the passage, why will the six descendants of (I) differ considerably from the eight descendants of (A)?",
-    "answer": "(I) and (A) were already far apart, and their descendants inherited those differences.",
+    "skill": "argument.evaluate@T7",
+    "prompt": "The author claims that the species descended from (A) and those descended from (I) will have to be ranked as very distinct groups. Which finding, if true, would most directly weaken this claim?",
+    "answer": "Many living species were found that fill the gap between the two groups.",
     "lures": [
      [
-      "The species that once linked (A) and (I) have died out, except for (F).",
-      "true-irrelevant"
-     ],
-     [
-      "The descendants grew apart from each other, and this pushed (I) and (A) far apart.",
-      "reversed"
-     ],
-     [
-      "The descendants of (I) lived in harsher places than the descendants of (A).",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 2 says (I) and (A) stood at nearly opposite ends of the genus and that their descendants will differ 'owing to inheritance.'"
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main point of sentence 2?",
-    "answer": "Because their parent species were very unlike, the two groups of descendants will also be quite unlike.",
-    "lures": [
-     [
-      "Because the two groups of descendants are quite unlike, their parent species must have been very unlike.",
-      "reversed"
-     ],
-     [
-      "The original species (I) and (A) stood nearly at the extreme points of their genus.",
+      "One living species was found that shares a few traits with (A).",
       "scope"
      ],
      [
-      "Nearly all the intermediate species that once linked (A) and (I) have now died out.",
+      "All of the species that once linked (A) and (I) were found to be extinct.",
       "true-irrelevant"
+     ],
+     [
+      "Many living species were found, all of them closely related to (I) alone.",
+      "half-right"
      ]
     ],
     "evidence": [
-     "s2"
+     "s3",
+     "s4"
     ],
     "kind": "inferred",
-    "explain": "Sentence 2 says the descendants differ because of inheritance from very different parents, and both groups keep diverging."
+    "explain": "S3 says the groups stand apart because the connecting species are extinct, so living in-between species would undercut the claim in s4."
    },
    {
-    "skill": "sentences.linking-words@T7",
-    "prompt": "In sentence 4, the word 'Hence' shows that the way the two groups will be ranked",
-    "answer": "is a result of the points made in sentences 2 and 3",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The author suggests that the species that once linked (A) and (I) have mostly died out. Which quotation from the text best supports this claim?",
+    "answer": "\"have all become, excepting (F), extinct, and have left no descendants\"",
     "lures": [
      [
-      "is a result of the extinction in sentence 3 alone",
+      "\"which connected the original species (A) and (I)\"",
       "scope"
      ],
      [
-      "places the two groups in very distinct genera or sub-families",
+      "\"the two groups, moreover, are supposed to have gone on diverging in different directions\"",
       "true-irrelevant"
      ],
      [
-      "is one more example like those given in sentences 2 and 3",
+      "\"But as the original species (I) differed largely from (A)\"",
+      "true-irrelevant"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "S3 states directly that every connecting species except (F) is extinct and left no descendants."
+   },
+   {
+    "skill": "sentences.transitions@T7",
+    "prompt": "The last sentence begins with the word \"Hence.\" How does this word relate that sentence to the sentences before it?",
+    "answer": "It signals a conclusion drawn from the points made before it.",
+    "lures": [
+     [
+      "It signals a conclusion drawn only from the sentence just before it.",
+      "scope"
+     ],
+     [
+      "It signals that the two groups kept diverging in different directions.",
+      "true-irrelevant"
+     ],
+     [
+      "It signals an extra point added to the ones made before it.",
       "close"
      ]
     ],
@@ -576,7 +1115,7 @@
      "s4"
     ],
     "kind": "inferred",
-    "explain": "'Hence' means 'for this reason.' Sentence 4 ranks the groups as distinct genera because of the divergence in sentence 2 and the extinction of the intermediate species in sentence 3."
+    "explain": "S4 draws a conclusion from s2 and s3: because the groups differ and the linking species are extinct, they must be ranked as distinct genera."
    }
   ]
  },
@@ -595,68 +1134,69 @@
   "mode": "select",
   "original": [
    {
-    "skill": "characters.sequence-cause@T7",
-    "prompt": "According to the passage, why will the six descendants of (I) differ considerably from the eight descendants of (A)?",
-    "answer": "(I) and (A) were already far apart, and their descendants inherited those differences.",
+    "skill": "argument.evaluate@T7",
+    "prompt": "The author claims that the species descended from (A) and those descended from (I) will have to be ranked as very distinct groups. Which finding, if true, would most directly weaken this claim?",
+    "answer": "Many living species were found that fill the gap between the two groups.",
     "lures": [
      [
-      "The descendants of (I) lived in harsher places than the descendants of (A).",
+      "The original species (A) and (I) were found to differ greatly from each other.",
+      "opposite"
+     ],
+     [
+      "The descendants of (A) were found to have spread into many different places.",
       "plausible"
      ],
      [
-      "The descendants of (I) stopped changing while the descendants of (A) kept diverging.",
+      "All of the species that once linked (A) and (I) were found to be extinct.",
+      "true-irrelevant"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "S3 says the groups stand apart because the connecting species are extinct, so living in-between species would undercut the claim in s4."
+   },
+   {
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The author suggests that the species that once linked (A) and (I) have mostly died out. Which quotation from the text best supports this claim?",
+    "answer": "\"have all become, excepting (F), extinct, and have left no descendants\"",
+    "lures": [
+     [
+      "\"the two groups, moreover, are supposed to have gone on diverging in different directions\"",
+      "true-irrelevant"
+     ],
+     [
+      "\"standing nearly at the extreme points of the original genus\"",
       "close"
      ],
      [
-      "Species (F) became extinct and left no descendants to connect the groups.",
-      "other-character"
+      "\"The six descendants from (I) will form two sub-genera or even genera\"",
+      "word-match"
      ]
     ],
     "evidence": [
-     "s2"
+     "s3"
     ],
     "kind": "stated",
-    "explain": "Sentence 2 says (I) and (A) stood at nearly opposite ends of the genus and that their descendants will differ 'owing to inheritance.'"
+    "explain": "S3 states directly that every connecting species except (F) is extinct and left no descendants."
    },
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main point of sentence 2?",
-    "answer": "Because their parent species were very unlike, the two groups of descendants will also be quite unlike.",
+    "skill": "sentences.transitions@T7",
+    "prompt": "The last sentence begins with the word \"Hence.\" How does this word relate that sentence to the sentences before it?",
+    "answer": "It signals a conclusion drawn from the points made before it.",
     "lures": [
      [
-      "Although their parent species were very unlike, the two groups of descendants will slowly become quite alike.",
+      "It signals a contrast with the points made before it.",
       "opposite"
      ],
      [
-      "Because their parent species were very unlike, the two groups of descendants will soon stop changing at all.",
-      "half-right"
-     ],
-     [
-      "Because the two groups of descendants are quite unlike, their parent species must have been very unlike.",
-      "reversed"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 2 says the descendants differ because of inheritance from very different parents, and both groups keep diverging."
-   },
-   {
-    "skill": "sentences.linking-words@T7",
-    "prompt": "In sentence 4, the word 'Hence' shows that the way the two groups will be ranked",
-    "answer": "is a result of the points made in sentences 2 and 3",
-    "lures": [
-     [
-      "goes against the points made in sentences 2 and 3",
-      "opposite"
-     ],
-     [
-      "happened earlier than the events described in sentences 2 and 3",
+      "It signals an example of the points made before it.",
       "plausible"
      ],
      [
-      "is one more example like those given in sentences 2 and 3",
+      "It signals an extra point added to the ones made before it.",
       "close"
      ]
     ],
@@ -666,7 +1206,7 @@
      "s4"
     ],
     "kind": "inferred",
-    "explain": "'Hence' means 'for this reason.' Sentence 4 ranks the groups as distinct genera because of the divergence in sentence 2 and the extinction of the intermediate species in sentence 3."
+    "explain": "S4 draws a conclusion from s2 and s3: because the groups differ and the linking species are extinct, they must be ranked as distinct genera."
    }
   ],
   "rounds": [],
@@ -676,28 +1216,28 @@
      "n": 1,
      "more": [
       [
-       "The species that once linked (A) and (I) have died out, except for (F).",
+       "The descendants of (I) were found to form two sub-genera rather than one.",
        "true-irrelevant"
       ],
       [
-       "(I) and (A) were already far apart, but their descendants lost those differences over time.",
-       "half-right"
-      ],
-      [
-       "The descendants grew apart from each other, and this pushed (I) and (A) far apart.",
-       "reversed"
-      ],
-      [
-       "Every species in the original genus was already far apart from every other one.",
+       "One living species was found that shares a few traits with (A).",
        "scope"
       ],
       [
-       "The descendants of (I) and (A) faced different competitors in their own regions.",
-       "plausible"
+       "Many living species were found, all of them closely related to (I) alone.",
+       "half-right"
       ],
       [
-       "(I) and (A) belonged to two separate genera from the very beginning.",
-       "close"
+       "The two groups were found to become distinct before the linking species died.",
+       "reversed"
+      ],
+      [
+       "No living species were found that fill the gap between the two groups.",
+       "opposite"
+      ],
+      [
+       "The descendants of (A) were found to number more than eight species.",
+       "plausible"
       ]
      ]
     },
@@ -705,27 +1245,27 @@
      "n": 2,
      "more": [
       [
-       "Nearly all the intermediate species that once linked (A) and (I) have now died out.",
+       "\"the six descendants from (I) will, owing to inheritance, differ considerably\"",
        "true-irrelevant"
       ],
       [
-       "The six descendants of (I) and the eight of (A) will be ranked as very distinct genera.",
+       "\"But as the original species (I) differed largely from (A)\"",
        "true-irrelevant"
       ],
       [
-       "The original species (I) and (A) stood nearly at the extreme points of their genus.",
+       "\"will have to be ranked as very distinct genera, or even as distinct sub-families\"",
+       "reversed"
+      ],
+      [
+       "\"which connected the original species (A) and (I)\"",
        "scope"
       ],
       [
-       "Because their parent species were very unlike, the two groups will compete until one dies out.",
-       "half-right"
+       "\"this is a very important consideration\"",
+       "word-match"
       ],
       [
-       "Species with different parents always end up in different sub-families over time.",
-       "scope"
-      ],
-      [
-       "Surroundings matter more than inheritance in deciding how unlike the two groups become.",
+       "\"the eight descendants from (A)\"",
        "plausible"
       ]
      ]
@@ -734,27 +1274,27 @@
      "n": 3,
      "more": [
       [
-       "explains why the points made in sentences 2 and 3 are true",
-       "reversed"
-      ],
-      [
-       "is a result of the extinction in sentence 3 alone",
-       "scope"
-      ],
-      [
-       "is a result of every point made in Darwin's whole book",
-       "scope"
-      ],
-      [
-       "places the two groups in very distinct genera or sub-families",
+       "It signals that the two groups kept diverging in different directions.",
        "true-irrelevant"
       ],
       [
-       "is a result of sentences 2 and 3, though Darwin doubts it",
+       "It signals a conclusion drawn only from the sentence just before it.",
+       "scope"
+      ],
+      [
+       "It signals a conclusion, one the author then goes on to doubt.",
        "half-right"
       ],
       [
-       "is a guess Darwin makes without giving any reasons",
+       "It signals a cause of the points made before it.",
+       "reversed"
+      ],
+      [
+       "It signals a restatement of the points made before it.",
+       "close"
+      ],
+      [
+       "It signals a shift to a topic unlike the ones before it.",
        "plausible"
       ]
      ]
@@ -765,82 +1305,82 @@
    {
     "n": 1,
     "options": [
-     "The descendants grew apart from each other, and this pushed (I) and (A) far apart.",
-     "The descendants of (I) stopped changing while the descendants of (A) kept diverging.",
-     "The species that once linked (A) and (I) have died out, except for (F).",
-     "(I) and (A) were already far apart, and their descendants inherited those differences.",
-     "(I) and (A) belonged to two separate genera from the very beginning.",
-     "(I) and (A) were already far apart, but their descendants lost those differences over time.",
-     "Every species in the original genus was already far apart from every other one.",
-     "The descendants of (I) lived in harsher places than the descendants of (A).",
-     "The descendants of (I) and (A) faced different competitors in their own regions.",
-     "Species (F) became extinct and left no descendants to connect the groups."
+     "The descendants of (A) were found to number more than eight species.",
+     "No living species were found that fill the gap between the two groups.",
+     "Many living species were found that fill the gap between the two groups.",
+     "One living species was found that shares a few traits with (A).",
+     "The original species (A) and (I) were found to differ greatly from each other.",
+     "The two groups were found to become distinct before the linking species died.",
+     "The descendants of (I) were found to form two sub-genera rather than one.",
+     "Many living species were found, all of them closely related to (I) alone.",
+     "The descendants of (A) were found to have spread into many different places.",
+     "All of the species that once linked (A) and (I) were found to be extinct."
     ],
     "probs": [
-     0.05,
      0.02,
-     0.2,
-     0.62,
+     0.04,
+     0.7,
+     0.06,
+     0.03,
+     0.03,
      0.02,
+     0.04,
      0.02,
-     0.02,
-     0.02,
-     0.02,
-     0.01
+     0.04
     ]
    },
    {
     "n": 2,
     "options": [
-     "Surroundings matter more than inheritance in deciding how unlike the two groups become.",
-     "Because their parent species were very unlike, the two groups will compete until one dies out.",
-     "Because the two groups of descendants are quite unlike, their parent species must have been very unlike.",
-     "Because their parent species were very unlike, the two groups of descendants will soon stop changing at all.",
-     "The six descendants of (I) and the eight of (A) will be ranked as very distinct genera.",
-     "Species with different parents always end up in different sub-families over time.",
-     "Nearly all the intermediate species that once linked (A) and (I) have now died out.",
-     "The original species (I) and (A) stood nearly at the extreme points of their genus.",
-     "Although their parent species were very unlike, the two groups of descendants will slowly become quite alike.",
-     "Because their parent species were very unlike, the two groups of descendants will also be quite unlike."
+     "\"will have to be ranked as very distinct genera, or even as distinct sub-families\"",
+     "\"which connected the original species (A) and (I)\"",
+     "\"the two groups, moreover, are supposed to have gone on diverging in different directions\"",
+     "\"have all become, excepting (F), extinct, and have left no descendants\"",
+     "\"this is a very important consideration\"",
+     "\"the eight descendants from (A)\"",
+     "\"The six descendants from (I) will form two sub-genera or even genera\"",
+     "\"But as the original species (I) differed largely from (A)\"",
+     "\"the six descendants from (I) will, owing to inheritance, differ considerably\"",
+     "\"standing nearly at the extreme points of the original genus\""
     ],
     "probs": [
-     0.01,
-     0.01,
+     0.02,
      0.04,
-     0.01,
      0.03,
+     0.8,
      0.01,
+     0.01,
+     0.02,
      0.03,
-     0.04,
-     0.01,
-     0.81
+     0.02,
+     0.02
     ]
    },
    {
     "n": 3,
     "options": [
-     "is a result of every point made in Darwin's whole book",
-     "is one more example like those given in sentences 2 and 3",
-     "is a result of sentences 2 and 3, though Darwin doubts it",
-     "is a result of the points made in sentences 2 and 3",
-     "is a result of the extinction in sentence 3 alone",
-     "goes against the points made in sentences 2 and 3",
-     "happened earlier than the events described in sentences 2 and 3",
-     "places the two groups in very distinct genera or sub-families",
-     "is a guess Darwin makes without giving any reasons",
-     "explains why the points made in sentences 2 and 3 are true"
+     "It signals a contrast with the points made before it.",
+     "It signals a cause of the points made before it.",
+     "It signals that the two groups kept diverging in different directions.",
+     "It signals a conclusion drawn from the points made before it.",
+     "It signals an example of the points made before it.",
+     "It signals an extra point added to the ones made before it.",
+     "It signals a shift to a topic unlike the ones before it.",
+     "It signals a conclusion, one the author then goes on to doubt.",
+     "It signals a conclusion drawn only from the sentence just before it.",
+     "It signals a restatement of the points made before it."
     ],
     "probs": [
+     0.01,
      0.02,
      0.03,
-     0.03,
-     0.82,
-     0.03,
+     0.8,
      0.01,
+     0.02,
      0.01,
-     0.03,
-     0.01,
-     0.01
+     0.02,
+     0.06,
+     0.02
     ]
    }
   ],
@@ -848,67 +1388,68 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain Darwin passage on divergence and classification. The vocabulary and syntax (genera, sub-families, lettered species) are demanding but within SAT range for ages 16-18.",
+  "appropriateNote": "This is a public-domain passage from Darwin. Its scientific reasoning fits SAT-level readers. The parenthetical letter labels are a little dense but can be followed.",
   "questions": [
    {
     "n": 1,
-    "choice": "(I) and (A) were already far apart, and their descendants inherited those differences.",
+    "choice": "Many living species were found that fill the gap between the two groups.",
     "evidence": [
-     "s2"
+     "s3",
+     "s4"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The descendants grew apart from each other, and this pushed (I) and (A) far apart.",
+      "choice": "One living species was found that shares a few traits with (A).",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "The species that once linked (A) and (I) have died out, except for (F).",
+      "choice": "Many living species were found, all of them closely related to (I) alone.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "All of the species that once linked (A) and (I) were found to be extinct.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "In s3 and s4, the claim rests on the extinction of the linking species. Living species that fill the gap would directly undercut it. The last choice restates s3, so it supports the claim instead of weakening it. A careless reader might pick it because it echoes the text. One species sharing a few traits with (A) is too weak to weaken the claim, and (F) already survives anyway."
+   },
+   {
+    "n": 2,
+    "choice": "\"have all become, excepting (F), extinct, and have left no descendants\"",
+    "evidence": [
+     "s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "\"which connected the original species (A) and (I)\"",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "The descendants of (I) lived in harsher places than the descendants of (A).",
+      "choice": "\"the two groups, moreover, are supposed to have gone on diverging in different directions\"",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "\"But as the original species (I) differed largely from (A)\"",
       "obviousWithoutReading": false,
       "temptingWithText": false
      }
     ],
-    "note": "s2 gives the cause directly: (I) and (A) 'differed largely', so their descendants 'owing to inheritance, differ considerably'. The first lure reverses cause and effect. The extinction lure is true (s3) but explains why the groups are ranked as distinct genera (s4), not why they differ. The habitat lure has no support in the text, and a careless reader is unlikely to pick it."
-   },
-   {
-    "n": 2,
-    "choice": "Because their parent species were very unlike, the two groups of descendants will also be quite unlike.",
-    "evidence": [
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Because the two groups of descendants are quite unlike, their parent species must have been very unlike.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "Nearly all the intermediate species that once linked (A) and (I) have now died out.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "The original species (I) and (A) stood nearly at the extreme points of their genus.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     }
-    ],
-    "note": "The first lure reverses the direction of inference. The extinction lure is the content of s3, not s2. The 'extreme points' lure is a subordinate premise inside s2, not its main claim. The added divergence clause in s2 supports the key without making any other choice defensible."
+    "note": "The quotation \"which connected the original species (A) and (I)\" comes from the same sentence. It names the linking species but says nothing about extinction, which makes it a fair lure. The prompt says \"mostly died out\"; this matches \"all ... excepting (F).\""
    },
    {
     "n": 3,
-    "choice": "is a result of the points made in sentences 2 and 3",
+    "choice": "It signals a conclusion drawn from the points made before it.",
     "evidence": [
      "s2",
      "s3",
@@ -919,42 +1460,42 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "is one more example like those given in sentences 2 and 3",
-      "obviousWithoutReading": false,
+      "choice": "It signals that the two groups kept diverging in different directions.",
+      "obviousWithoutReading": true,
       "temptingWithText": false
      },
      {
-      "choice": "is a result of the extinction in sentence 3 alone",
+      "choice": "It signals an extra point added to the ones made before it.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "places the two groups in very distinct genera or sub-families",
-      "obviousWithoutReading": true,
+      "choice": "It signals a conclusion drawn only from the sentence just before it.",
+      "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "'Hence' signals a conclusion drawn from both the inherited divergence (s2) and the extinction of intermediates (s3). The 's3 alone' lure is tempting because s3 is flagged as 'a very important consideration', but s2 also feeds the conclusion. The last choice restates what s4 says rather than what 'Hence' signals, so it is a different kind of answer. It also reads awkwardly after the stem ('shows that the way ... places'); consider replacing it with a relationship-type distractor, such as a contrast."
+    "note": "The choice about the groups diverging describes content, not what the word does. That makes it a different kind of answer. The \"only from the sentence just before it\" choice is wrong because s4 draws on the inherited difference and divergence in s2 as well as the extinction in s3. It is still a reasonable trap, since s3 is the point the author stresses most."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "origin-of-species-t7-008#0",
-   "choice": "(I) and (A) were already far apart, and their descendants inherited those differences.",
-   "confidence": 0.35,
-   "basis": "recall",
+   "id": "origin-of-species-t7-008#1",
+   "choice": "\"have all become, excepting (F), extinct, and have left no descendants\"",
+   "confidence": 0.93,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
    }
   },
   {
-   "id": "origin-of-species-t7-008#1",
-   "choice": "Because their parent species were very unlike, the two groups of descendants will also be quite unlike.",
-   "confidence": 0.75,
-   "basis": "recall",
+   "id": "origin-of-species-t7-008#0",
+   "choice": "Many living species were found that fill the gap between the two groups.",
+   "confidence": 0.85,
+   "basis": "knowledge",
    "model": {
     "model": "opus",
     "effort": "medium"
@@ -962,8 +1503,8 @@
   },
   {
    "id": "origin-of-species-t7-008#2",
-   "choice": "is a result of the points made in sentences 2 and 3",
-   "confidence": 0.8,
+   "choice": "It signals a conclusion drawn from the points made before it.",
+   "confidence": 0.6,
    "basis": "wording",
    "model": {
     "model": "opus",
@@ -974,8 +1515,8 @@
  "noPassage2": [
   {
    "id": "origin-of-species-t7-008#0",
-   "choice": "(I) and (A) were already far apart, and their descendants inherited those differences.",
-   "confidence": 0.7,
+   "choice": "Many living species were found that fill the gap between the two groups.",
+   "confidence": 0.85,
    "basis": "knowledge",
    "model": {
     "model": "haiku",
@@ -984,9 +1525,9 @@
   },
   {
    "id": "origin-of-species-t7-008#1",
-   "choice": "Because their parent species were very unlike, the two groups of descendants will also be quite unlike.",
+   "choice": "\"have all become, excepting (F), extinct, and have left no descendants\"",
    "confidence": 0.7,
-   "basis": "knowledge",
+   "basis": "recall",
    "model": {
     "model": "haiku",
     "effort": "medium"
@@ -994,13 +1535,24 @@
   },
   {
    "id": "origin-of-species-t7-008#2",
-   "choice": "is a result of the points made in sentences 2 and 3",
-   "confidence": 0.75,
+   "choice": "It signals a conclusion drawn from the points made before it.",
+   "confidence": 0.7,
    "basis": "wording",
    "model": {
     "model": "haiku",
     "effort": "medium"
    }
   }
- ]
+ ],
+ "retag": {
+  "1": {
+   "from": "details.cite-evidence@T7",
+   "target": "details.cite-evidence@T7",
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   },
+   "graphVersion": 2
+  }
+ }
 }

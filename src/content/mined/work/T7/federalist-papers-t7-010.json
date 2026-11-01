@@ -1,7 +1,11 @@
 {
  "id": "federalist-papers-t7-010",
  "band": "T7",
- "rerun": "adv3",
+ "force": [
+  "argument.evaluate@T7",
+  "details.cite-evidence@T7",
+  "sentences.transitions@T7"
+ ],
  "previous": [
   {
    "writer": {
@@ -1452,6 +1456,530 @@
      }
     }
    ]
+  },
+  {
+   "rerun": "adv3",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The single sentence is long and inverted, so restating its meaning in plain words is a fair task."
+     },
+     {
+      "skill": "structure.text-structure@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The words 'the point at the examination of which we are now arrived' show that the sentence introduces the next topic."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Energetic' is used to mean strong and effective, not its everyday sense of lively."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states what the sentence means?",
+      "answer": "The writer will now examine why the Union needs a strong constitution.",
+      "lures": [
+       [
+        "The writer will now examine why a strong constitution needs the Union.",
+        "reversed"
+       ],
+       [
+        "The writer will now examine why every nation needs a strong constitution.",
+        "scope"
+       ],
+       [
+        "The writer will now examine why the Union needs exactly the proposed plan.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence says the writer has 'now arrived' at examining why a Constitution 'at least equally energetic' is needed to preserve the Union."
+     },
+     {
+      "skill": "structure.text-structure@T7",
+      "prompt": "What does the sentence mainly do?",
+      "answer": "It announces the topic the writer is about to discuss.",
+      "lures": [
+       [
+        "It names only the Union as the writer's next topic.",
+        "scope"
+       ],
+       [
+        "It mentions that a new constitution has been proposed.",
+        "true-irrelevant"
+       ],
+       [
+        "It sums up the argument the writer has just finished.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The phrase 'the point at the examination of which we are now arrived' shows that the sentence introduces what comes next."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the sentence, \"energetic\" most nearly means",
+      "answer": "strong and effective",
+      "lures": [
+       [
+        "strong but harsh",
+        "half-right"
+       ],
+       [
+        "effective but short-lived",
+        "half-right"
+       ],
+       [
+        "busy and active",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "A Constitution strong enough to preserve the Union must be 'energetic' in the sense of powerful and effective, not cheerful or busy."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states what the sentence means?",
+      "answer": "The writer will now examine why the Union needs a strong constitution.",
+      "lures": [
+       [
+        "The writer will now argue that the Union should split into smaller parts.",
+        "opposite"
+       ],
+       [
+        "The writer has already proven that the Union needs a new constitution.",
+        "close"
+       ],
+       [
+        "The writer will now explain how the proposed constitution would be voted on.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence says the writer has 'now arrived' at examining why a Constitution 'at least equally energetic' is needed to preserve the Union."
+     },
+     {
+      "skill": "structure.text-structure@T7",
+      "prompt": "What does the sentence mainly do?",
+      "answer": "It announces the topic the writer is about to discuss.",
+      "lures": [
+       [
+        "It sums up the argument the writer has just finished.",
+        "opposite"
+       ],
+       [
+        "It lists the powers the new government would have.",
+        "plausible"
+       ],
+       [
+        "It answers critics who say the Union is not needed.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The phrase 'the point at the examination of which we are now arrived' shows that the sentence introduces what comes next."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the sentence, \"energetic\" most nearly means",
+      "answer": "strong and effective",
+      "lures": [
+       [
+        "lively and cheerful",
+        "plausible"
+       ],
+       [
+        "busy and active",
+        "close"
+       ],
+       [
+        "gentle and limited",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "A Constitution strong enough to preserve the Union must be 'energetic' in the sense of powerful and effective, not cheerful or busy."
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "The writer will now examine why a strong constitution needs the Union.",
+         "reversed"
+        ],
+        [
+         "The writer will now examine the Union and argue it is not worth saving.",
+         "half-right"
+        ],
+        [
+         "The writer will now examine why every nation needs a strong constitution.",
+         "scope"
+        ],
+        [
+         "The writer will now examine why the Union needs a strong president.",
+         "scope"
+        ],
+        [
+         "The writer notes that a constitution has been proposed and is under review.",
+         "true-irrelevant"
+        ],
+        [
+         "The writer will now examine why the Union needs exactly the proposed plan.",
+         "close"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "It announces a topic that critics of the plan want examined.",
+         "reversed"
+        ],
+        [
+         "It announces the topic and then settles it with proof.",
+         "half-right"
+        ],
+        [
+         "It announces every topic the whole series will cover.",
+         "scope"
+        ],
+        [
+         "It names only the Union as the writer's next topic.",
+         "scope"
+        ],
+        [
+         "It mentions that a new constitution has been proposed.",
+         "true-irrelevant"
+        ],
+        [
+         "It warns readers that the Union is in immediate danger.",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "strong but harsh",
+         "half-right"
+        ],
+        [
+         "effective but short-lived",
+         "half-right"
+        ],
+        [
+         "newly proposed",
+         "true-irrelevant"
+        ],
+        [
+         "armed and military",
+         "scope"
+        ],
+        [
+         "physically vigorous",
+         "literal"
+        ],
+        [
+         "strict and controlling",
+         "close"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "The writer will now examine why the Union needs a strong president.",
+       "The writer will now explain how the proposed constitution would be voted on.",
+       "The writer has already proven that the Union needs a new constitution.",
+       "The writer will now examine why a strong constitution needs the Union.",
+       "The writer will now examine why the Union needs exactly the proposed plan.",
+       "The writer will now examine the Union and argue it is not worth saving.",
+       "The writer will now examine why every nation needs a strong constitution.",
+       "The writer notes that a constitution has been proposed and is under review.",
+       "The writer will now examine why the Union needs a strong constitution.",
+       "The writer will now argue that the Union should split into smaller parts."
+      ],
+      "probs": [
+       0.03,
+       0.01,
+       0.03,
+       0.04,
+       0.08,
+       0.01,
+       0.03,
+       0.03,
+       0.73,
+       0.01
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "It warns readers that the Union is in immediate danger.",
+       "It announces the topic the writer is about to discuss.",
+       "It announces a topic that critics of the plan want examined.",
+       "It sums up the argument the writer has just finished.",
+       "It announces every topic the whole series will cover.",
+       "It mentions that a new constitution has been proposed.",
+       "It names only the Union as the writer's next topic.",
+       "It announces the topic and then settles it with proof.",
+       "It answers critics who say the Union is not needed.",
+       "It lists the powers the new government would have."
+      ],
+      "probs": [
+       0.04,
+       0.7,
+       0.03,
+       0.04,
+       0.03,
+       0.04,
+       0.04,
+       0.03,
+       0.03,
+       0.02
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "armed and military",
+       "strict and controlling",
+       "busy and active",
+       "strong but harsh",
+       "strong and effective",
+       "physically vigorous",
+       "lively and cheerful",
+       "effective but short-lived",
+       "newly proposed",
+       "gentle and limited"
+      ],
+      "probs": [
+       0.02,
+       0.05,
+       0.06,
+       0.04,
+       0.7,
+       0.04,
+       0.02,
+       0.02,
+       0.02,
+       0.03
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "This is a public-domain founding-era text (Federalist No. 23) of the kind used on the SAT. The inverted phrasing \"the point at the examination of which we are now arrived\" is demanding but suits readers aged 16 to 18.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The writer will now examine why the Union needs a strong constitution.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The writer will now examine why a strong constitution needs the Union.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The writer will now examine why the Union needs exactly the proposed plan.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The writer will now examine why every nation needs a strong constitution.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "The sentence says a constitution 'at least equally energetic' is necessary 'to the preservation of the Union', so the Union needs a strong constitution. Choice B is a good lure because 'at least equally energetic' means as strong or stronger, not 'exactly the proposed plan'. Choice A reverses the relationship. Choice C overgeneralizes beyond the Union."
+     },
+     {
+      "n": 2,
+      "choice": "It announces the topic the writer is about to discuss.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It sums up the argument the writer has just finished.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It mentions that a new constitution has been proposed.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It names only the Union as the writer's next topic.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "'The point at the examination of which we are now arrived' signals a new topic, not a summary. Choice C is a true detail ('the one proposed') but is not the sentence's main function. Choice D is wrong because the topic is the need for an energetic constitution to preserve the Union, not the Union alone. Its 'only' wording is a little awkward but still works as a lure."
+     },
+     {
+      "n": 3,
+      "choice": "strong and effective",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "busy and active",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "strong but harsh",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "effective but short-lived",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "Here 'energetic' describes a constitution's vigor and capacity to govern, so 'strong and effective' fits. 'Busy and active' is the common everyday sense and makes a good multiple-meaning lure. 'Strong but harsh' adds a negative tone the text does not support. Nothing in the sentence suggests 'short-lived'."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "federalist-papers-t7-010#2",
+     "choice": "strong and effective",
+     "confidence": 0.7,
+     "basis": "knowledge",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-010#0",
+     "choice": "The writer will now examine why the Union needs a strong constitution.",
+     "confidence": 0.85,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-010#1",
+     "choice": "It announces the topic the writer is about to discuss.",
+     "confidence": 0.85,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "federalist-papers-t7-010#0",
+     "choice": "The writer will now examine why the Union needs a strong constitution.",
+     "confidence": 0.65,
+     "basis": "knowledge",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-010#1",
+     "choice": "It announces the topic the writer is about to discuss.",
+     "confidence": 0.6,
+     "basis": "knowledge",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-010#2",
+     "choice": "strong and effective",
+     "confidence": 0.7,
+     "basis": "knowledge",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -1461,99 +1989,37 @@
   },
   "skills": [
    {
-    "skill": "sentences.sentence-meaning@T7",
+    "skill": "details.cite-evidence@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The single sentence is long and inverted, so restating its meaning in plain words is a fair task."
-   },
-   {
-    "skill": "structure.text-structure@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The words 'the point at the examination of which we are now arrived' show that the sentence introduces the next topic."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "'Energetic' is used to mean strong and effective, not its everyday sense of lively."
+    "why": "The one sentence has separate phrases for different ideas. Only one of them says the government must be at least as strong as the proposed plan, so the matching quote can be told apart from the others."
    }
   ],
   "questions": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states what the sentence means?",
-    "answer": "The writer will now examine why the Union needs a strong constitution.",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The author suggests that a weaker plan of government than the one being offered would not be good enough. Which quotation from the text best supports this claim?",
+    "answer": "\"at least equally energetic with the one proposed\"",
     "lures": [
      [
-      "The writer will now examine why a strong constitution needs the Union.",
-      "reversed"
-     ],
-     [
-      "The writer will now examine why every nation needs a strong constitution.",
+      "\"THE necessity of a Constitution ... to the preservation of the Union\"",
       "scope"
      ],
      [
-      "The writer will now examine why the Union needs exactly the proposed plan.",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "The sentence says the writer has 'now arrived' at examining why a Constitution 'at least equally energetic' is needed to preserve the Union."
-   },
-   {
-    "skill": "structure.text-structure@T7",
-    "prompt": "What does the sentence mainly do?",
-    "answer": "It announces the topic the writer is about to discuss.",
-    "lures": [
-     [
-      "It names only the Union as the writer's next topic.",
-      "scope"
-     ],
-     [
-      "It mentions that a new constitution has been proposed.",
+      "\"THE necessity of a Constitution ... is the point\"",
       "true-irrelevant"
      ],
      [
-      "It sums up the argument the writer has just finished.",
-      "opposite"
+      "\"a Constitution ... the one proposed\"",
+      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The phrase 'the point at the examination of which we are now arrived' shows that the sentence introduces what comes next."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the sentence, \"energetic\" most nearly means",
-    "answer": "strong and effective",
-    "lures": [
-     [
-      "strong but harsh",
-      "half-right"
-     ],
-     [
-      "effective but short-lived",
-      "half-right"
-     ],
-     [
-      "busy and active",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "A Constitution strong enough to preserve the Union must be 'energetic' in the sense of powerful and effective, not cheerful or busy."
+    "explain": "Only the phrase \"at least equally energetic with the one proposed\" says the government must be at least as strong as the plan offered, which rules out anything weaker."
    }
   ]
  },
@@ -1572,76 +2038,28 @@
   "mode": "select",
   "original": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states what the sentence means?",
-    "answer": "The writer will now examine why the Union needs a strong constitution.",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The author suggests that a weaker plan of government than the one being offered would not be good enough. Which quotation from the text best supports this claim?",
+    "answer": "\"at least equally energetic with the one proposed\"",
     "lures": [
      [
-      "The writer will now argue that the Union should split into smaller parts.",
-      "opposite"
+      "\"to the preservation of the Union\"",
+      "true-irrelevant"
      ],
      [
-      "The writer has already proven that the Union needs a new constitution.",
+      "\"the point at the examination of which\"",
+      "word-match"
+     ],
+     [
+      "\"THE necessity of a Constitution\"",
       "close"
-     ],
-     [
-      "The writer will now explain how the proposed constitution would be voted on.",
-      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The sentence says the writer has 'now arrived' at examining why a Constitution 'at least equally energetic' is needed to preserve the Union."
-   },
-   {
-    "skill": "structure.text-structure@T7",
-    "prompt": "What does the sentence mainly do?",
-    "answer": "It announces the topic the writer is about to discuss.",
-    "lures": [
-     [
-      "It sums up the argument the writer has just finished.",
-      "opposite"
-     ],
-     [
-      "It lists the powers the new government would have.",
-      "plausible"
-     ],
-     [
-      "It answers critics who say the Union is not needed.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "The phrase 'the point at the examination of which we are now arrived' shows that the sentence introduces what comes next."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the sentence, \"energetic\" most nearly means",
-    "answer": "strong and effective",
-    "lures": [
-     [
-      "lively and cheerful",
-      "plausible"
-     ],
-     [
-      "busy and active",
-      "close"
-     ],
-     [
-      "gentle and limited",
-      "opposite"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "A Constitution strong enough to preserve the Union must be 'energetic' in the sense of powerful and effective, not cheerful or busy."
+    "explain": "Only the phrase \"at least equally energetic with the one proposed\" says the government must be at least as strong as the plan offered, which rules out anything weaker."
    }
   ],
   "rounds": [],
@@ -1651,86 +2069,28 @@
      "n": 1,
      "more": [
       [
-       "The writer will now examine why a strong constitution needs the Union.",
-       "reversed"
-      ],
-      [
-       "The writer will now examine the Union and argue it is not worth saving.",
-       "half-right"
-      ],
-      [
-       "The writer will now examine why every nation needs a strong constitution.",
-       "scope"
-      ],
-      [
-       "The writer will now examine why the Union needs a strong president.",
-       "scope"
-      ],
-      [
-       "The writer notes that a constitution has been proposed and is under review.",
+       "\"we are now arrived\"",
        "true-irrelevant"
       ],
       [
-       "The writer will now examine why the Union needs exactly the proposed plan.",
-       "close"
-      ]
-     ]
-    },
-    {
-     "n": 2,
-     "more": [
-      [
-       "It announces a topic that critics of the plan want examined.",
-       "reversed"
-      ],
-      [
-       "It announces the topic and then settles it with proof.",
+       "\"the one proposed, to the preservation of the Union\"",
        "half-right"
       ],
       [
-       "It announces every topic the whole series will cover.",
+       "\"THE necessity of a Constitution ... to the preservation of the Union\"",
        "scope"
       ],
       [
-       "It names only the Union as the writer's next topic.",
-       "scope"
+       "\"the preservation of the Union, is the point\"",
+       "word-match"
       ],
       [
-       "It mentions that a new constitution has been proposed.",
+       "\"THE necessity of a Constitution ... is the point\"",
        "true-irrelevant"
       ],
       [
-       "It warns readers that the Union is in immediate danger.",
+       "\"a Constitution ... the one proposed\"",
        "plausible"
-      ]
-     ]
-    },
-    {
-     "n": 3,
-     "more": [
-      [
-       "strong but harsh",
-       "half-right"
-      ],
-      [
-       "effective but short-lived",
-       "half-right"
-      ],
-      [
-       "newly proposed",
-       "true-irrelevant"
-      ],
-      [
-       "armed and military",
-       "scope"
-      ],
-      [
-       "physically vigorous",
-       "literal"
-      ],
-      [
-       "strict and controlling",
-       "close"
       ]
      ]
     }
@@ -1740,82 +2100,28 @@
    {
     "n": 1,
     "options": [
-     "The writer will now examine why the Union needs a strong president.",
-     "The writer will now explain how the proposed constitution would be voted on.",
-     "The writer has already proven that the Union needs a new constitution.",
-     "The writer will now examine why a strong constitution needs the Union.",
-     "The writer will now examine why the Union needs exactly the proposed plan.",
-     "The writer will now examine the Union and argue it is not worth saving.",
-     "The writer will now examine why every nation needs a strong constitution.",
-     "The writer notes that a constitution has been proposed and is under review.",
-     "The writer will now examine why the Union needs a strong constitution.",
-     "The writer will now argue that the Union should split into smaller parts."
+     "\"the preservation of the Union, is the point\"",
+     "\"THE necessity of a Constitution ... to the preservation of the Union\"",
+     "\"a Constitution ... the one proposed\"",
+     "\"we are now arrived\"",
+     "\"the one proposed, to the preservation of the Union\"",
+     "\"the point at the examination of which\"",
+     "\"to the preservation of the Union\"",
+     "\"THE necessity of a Constitution\"",
+     "\"at least equally energetic with the one proposed\"",
+     "\"THE necessity of a Constitution ... is the point\""
     ],
     "probs": [
-     0.03,
-     0.01,
-     0.03,
-     0.04,
+     0.02,
      0.08,
+     0.06,
+     0.01,
+     0.05,
      0.01,
      0.03,
      0.03,
-     0.73,
-     0.01
-    ]
-   },
-   {
-    "n": 2,
-    "options": [
-     "It warns readers that the Union is in immediate danger.",
-     "It announces the topic the writer is about to discuss.",
-     "It announces a topic that critics of the plan want examined.",
-     "It sums up the argument the writer has just finished.",
-     "It announces every topic the whole series will cover.",
-     "It mentions that a new constitution has been proposed.",
-     "It names only the Union as the writer's next topic.",
-     "It announces the topic and then settles it with proof.",
-     "It answers critics who say the Union is not needed.",
-     "It lists the powers the new government would have."
-    ],
-    "probs": [
-     0.04,
-     0.7,
-     0.03,
-     0.04,
-     0.03,
-     0.04,
-     0.04,
-     0.03,
-     0.03,
-     0.02
-    ]
-   },
-   {
-    "n": 3,
-    "options": [
-     "armed and military",
-     "strict and controlling",
-     "busy and active",
-     "strong but harsh",
-     "strong and effective",
-     "physically vigorous",
-     "lively and cheerful",
-     "effective but short-lived",
-     "newly proposed",
-     "gentle and limited"
-    ],
-    "probs": [
-     0.02,
-     0.05,
-     0.06,
-     0.04,
-     0.7,
-     0.04,
-     0.02,
-     0.02,
-     0.02,
-     0.03
+     0.64,
+     0.07
     ]
    }
   ],
@@ -1823,11 +2129,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "This is a public-domain founding-era text (Federalist No. 23) of the kind used on the SAT. The inverted phrasing \"the point at the examination of which we are now arrived\" is demanding but suits readers aged 16 to 18.",
+  "appropriateNote": "This is the opening sentence of Federalist No. 23 (Hamilton). Its long, inverted syntax is typical of SAT founding-document passages and is suitable for readers aged 16 to 18.",
   "questions": [
    {
     "n": 1,
-    "choice": "The writer will now examine why the Union needs a strong constitution.",
+    "choice": "\"at least equally energetic with the one proposed\"",
     "evidence": [
      "s1"
     ],
@@ -1836,110 +2142,34 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The writer will now examine why a strong constitution needs the Union.",
+      "choice": "\"THE necessity of a Constitution ... to the preservation of the Union\"",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "The writer will now examine why the Union needs exactly the proposed plan.",
+      "choice": "\"a Constitution ... the one proposed\"",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "The writer will now examine why every nation needs a strong constitution.",
+      "choice": "\"THE necessity of a Constitution ... is the point\"",
       "obviousWithoutReading": false,
       "temptingWithText": false
      }
     ],
-    "note": "The sentence says a constitution 'at least equally energetic' is necessary 'to the preservation of the Union', so the Union needs a strong constitution. Choice B is a good lure because 'at least equally energetic' means as strong or stronger, not 'exactly the proposed plan'. Choice A reverses the relationship. Choice C overgeneralizes beyond the Union."
-   },
-   {
-    "n": 2,
-    "choice": "It announces the topic the writer is about to discuss.",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "It sums up the argument the writer has just finished.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "It mentions that a new constitution has been proposed.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "It names only the Union as the writer's next topic.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     }
-    ],
-    "note": "'The point at the examination of which we are now arrived' signals a new topic, not a summary. Choice C is a true detail ('the one proposed') but is not the sentence's main function. Choice D is wrong because the topic is the need for an energetic constitution to preserve the Union, not the Union alone. Its 'only' wording is a little awkward but still works as a lure."
-   },
-   {
-    "n": 3,
-    "choice": "strong and effective",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "busy and active",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "strong but harsh",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "effective but short-lived",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     }
-    ],
-    "note": "Here 'energetic' describes a constitution's vigor and capacity to govern, so 'strong and effective' fits. 'Busy and active' is the common everyday sense and makes a good multiple-meaning lure. 'Strong but harsh' adds a negative tone the text does not support. Nothing in the sentence suggests 'short-lived'."
+    "note": "The claim compares a weaker plan with the proposed one, and only the phrase 'at least equally energetic' expresses that minimum. Choice 1 is the strongest lure: it shows a Constitution is needed to keep the Union, but its ellipsis cuts out the comparison that answers the question. Choice 2 also mentions 'the one proposed', but its ellipsis likewise drops 'at least equally energetic', so it only identifies the plan and sets no standard. Choice 4 only announces the topic of the essay. Because the prompt's word 'weaker' lines up with 'at least equally', a test-wise student could find the key quickly. The lures are still on-topic and drawn from the text, so they are not obviously wrong."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "federalist-papers-t7-010#2",
-   "choice": "strong and effective",
-   "confidence": 0.7,
-   "basis": "knowledge",
+   "id": "federalist-papers-t7-010#0",
+   "choice": "\"at least equally energetic with the one proposed\"",
+   "confidence": 0.85,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "federalist-papers-t7-010#0",
-   "choice": "The writer will now examine why the Union needs a strong constitution.",
-   "confidence": 0.85,
-   "basis": "recall",
-   "model": {
-    "model": "opus",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "federalist-papers-t7-010#1",
-   "choice": "It announces the topic the writer is about to discuss.",
-   "confidence": 0.85,
-   "basis": "recall",
-   "model": {
-    "model": "opus",
     "effort": "medium"
    }
   }
@@ -1947,29 +2177,9 @@
  "noPassage2": [
   {
    "id": "federalist-papers-t7-010#0",
-   "choice": "The writer will now examine why the Union needs a strong constitution.",
-   "confidence": 0.65,
-   "basis": "knowledge",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "federalist-papers-t7-010#1",
-   "choice": "It announces the topic the writer is about to discuss.",
-   "confidence": 0.6,
-   "basis": "knowledge",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "federalist-papers-t7-010#2",
-   "choice": "strong and effective",
+   "choice": "\"at least equally energetic with the one proposed\"",
    "confidence": 0.7,
-   "basis": "knowledge",
+   "basis": "wording",
    "model": {
     "model": "haiku",
     "effort": "medium"
@@ -1977,11 +2187,11 @@
   }
  ],
  "retag": {
-  "1": {
-   "from": "structure.text-structure@T7",
-   "target": "structure.text-structure@T7",
+  "0": {
+   "from": "details.cite-evidence@T7",
+   "target": "details.cite-evidence@T7",
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "low"
    },
    "graphVersion": 2

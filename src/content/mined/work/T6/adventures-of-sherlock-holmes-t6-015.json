@@ -1,7 +1,11 @@
 {
  "id": "adventures-of-sherlock-holmes-t6-015",
  "band": "T6",
- "rerun": "full1",
+ "force": [
+  "central.theme@T6",
+  "central.summary@T6",
+  "characters.interactions@T6"
+ ],
  "previous": [
   {
    "writer": {
@@ -264,113 +268,622 @@
      "graphVersion": 2
     }
    }
+  },
+  {
+   "rerun": "full1",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": [
+      "Minor: a narrator plans to sell a stolen stone, and he forces it down a goose's throat. Neither is graphic, and both suit ages 14 to 16."
+     ]
+    },
+    "skills": [
+     {
+      "skill": "characters.sequence-cause@T6",
+      "evidence": [
+       "s13",
+       "s14",
+       "s15"
+      ],
+      "why": "The text shows a clear chain of events: the bird struggles, the sister comes out, and the bird escapes as the narrator turns to her."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Went to the bad' is an idiom, and 'serving his time in Pentonville' in the same sentence shows that it means turning to crime."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "evidence": [
+       "s3"
+      ],
+      "why": "'I knew one or two things about him' hints, without saying it, that the narrator trusts Maudsley because he holds secrets over him."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.sequence-cause@T6",
+      "prompt": "According to sentences 13 to 15, what allowed the goose to break loose?",
+      "answer": "He turned to speak to his sister as she came out.",
+      "lures": [
+       [
+        "His sister came out, and he handed the bird to her.",
+        "half-right"
+       ],
+       [
+        "He turned toward his sister because the goose had escaped.",
+        "reversed"
+       ],
+       [
+        "He let go so he could tell her which goose he wanted.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s14",
+       "s15"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 15 says the bird broke loose 'as I turned to speak to her.'"
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "prompt": "In sentence 1, the phrase \"went to the bad\" suggests that Maudsley",
+      "answer": "turned to a life of crime",
+      "lures": [
+       [
+        "turned to crime but later gave it up",
+        "half-right"
+       ],
+       [
+        "made one foolish mistake when young",
+        "scope"
+       ],
+       [
+        "began drinking and gambling heavily",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The same sentence says Maudsley has been 'serving his time in Pentonville,' which means he has been in prison."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "Sentence 3 most strongly suggests that the narrator trusts Maudsley because",
+      "answer": "he knows secrets he could use against Maudsley.",
+      "lures": [
+       [
+        "Maudsley once told him how thieves sell stolen goods.",
+        "true-irrelevant"
+       ],
+       [
+        "Maudsley has just finished serving time in Pentonville.",
+        "true-irrelevant"
+       ],
+       [
+        "Maudsley has always been an honest and loyal friend.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "The narrator says he knew Maudsley would be true to him 'for I knew one or two things about him,' which suggests he holds something over Maudsley."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "characters.sequence-cause@T6",
+      "prompt": "According to sentences 13 to 15, what allowed the goose to break loose?",
+      "answer": "He turned to speak to his sister as she came out.",
+      "lures": [
+       [
+        "His sister rushed over and frightened it out of his hands.",
+        "close"
+       ],
+       [
+        "The stone stuck in its throat and made it choke.",
+        "plausible"
+       ],
+       [
+        "He set it down behind the shed to check on the stone.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s14",
+       "s15"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 15 says the bird broke loose 'as I turned to speak to her.'"
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "prompt": "In sentence 1, the phrase \"went to the bad\" suggests that Maudsley",
+      "answer": "turned to a life of crime",
+      "lures": [
+       [
+        "fell into very poor health",
+        "plausible"
+       ],
+       [
+        "moved to a rough part of London",
+        "literal"
+       ],
+       [
+        "began drinking and gambling heavily",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The same sentence says Maudsley has been 'serving his time in Pentonville,' which means he has been in prison."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "Sentence 3 most strongly suggests that the narrator trusts Maudsley because",
+      "answer": "he knows secrets he could use against Maudsley.",
+      "lures": [
+       [
+        "Maudsley still owes him money from an old debt.",
+        "plausible"
+       ],
+       [
+        "Maudsley has always been an honest and loyal friend.",
+        "opposite"
+       ],
+       [
+        "Maudsley once told him how thieves sell stolen goods.",
+        "true-irrelevant"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "The narrator says he knew Maudsley would be true to him 'for I knew one or two things about him,' which suggests he holds something over Maudsley."
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "He had driven it behind the little shed in the yard.",
+         "true-irrelevant"
+        ],
+        [
+         "His sister came out, and he handed the bird to her.",
+         "half-right"
+        ],
+        [
+         "He turned toward his sister because the goose had escaped.",
+         "reversed"
+        ],
+        [
+         "He felt the stone slide down into the bird's crop.",
+         "true-irrelevant"
+        ],
+        [
+         "He let go so he could tell her which goose he wanted.",
+         "close"
+        ],
+        [
+         "He loosened his grip to pry its bill open once more.",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "liked to talk about the ways of thieves",
+         "true-irrelevant"
+        ],
+        [
+         "turned to crime but later gave it up",
+         "half-right"
+        ],
+        [
+         "led the narrator into a life of crime",
+         "reversed"
+        ],
+        [
+         "made one foolish mistake when young",
+         "scope"
+        ],
+        [
+         "stole a precious stone from a hotel",
+         "other-character"
+        ],
+        [
+         "went off to live in Kilburn",
+         "literal"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "Maudsley has just finished serving time in Pentonville.",
+         "true-irrelevant"
+        ],
+        [
+         "he knows facts about Maudsley that would prove him innocent.",
+         "half-right"
+        ],
+        [
+         "Maudsley knows secrets he could use against the narrator.",
+         "reversed"
+        ],
+        [
+         "he knows the secrets of many thieves across London.",
+         "scope"
+        ],
+        [
+         "his sister has always been as good as her word.",
+         "other-character"
+        ],
+        [
+         "Maudsley expects a large share of the stone's price.",
+         "plausible"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "He set it down behind the shed to check on the stone.",
+       "The stone stuck in its throat and made it choke.",
+       "He let go so he could tell her which goose he wanted.",
+       "His sister came out, and he handed the bird to her.",
+       "He loosened his grip to pry its bill open once more.",
+       "He had driven it behind the little shed in the yard.",
+       "He turned to speak to his sister as she came out.",
+       "He turned toward his sister because the goose had escaped.",
+       "His sister rushed over and frightened it out of his hands.",
+       "He felt the stone slide down into the bird's crop."
+      ],
+      "probs": [
+       0.02,
+       0.02,
+       0.05,
+       0.04,
+       0.02,
+       0.02,
+       0.75,
+       0.04,
+       0.03,
+       0.01
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "turned to a life of crime",
+       "went off to live in Kilburn",
+       "liked to talk about the ways of thieves",
+       "began drinking and gambling heavily",
+       "moved to a rough part of London",
+       "made one foolish mistake when young",
+       "fell into very poor health",
+       "stole a precious stone from a hotel",
+       "led the narrator into a life of crime",
+       "turned to crime but later gave it up"
+      ],
+      "probs": [
+       0.75,
+       0.01,
+       0.02,
+       0.04,
+       0.02,
+       0.03,
+       0.01,
+       0.02,
+       0.02,
+       0.08
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "Maudsley still owes him money from an old debt.",
+       "Maudsley has just finished serving time in Pentonville.",
+       "he knows the secrets of many thieves across London.",
+       "Maudsley expects a large share of the stone's price.",
+       "he knows secrets he could use against Maudsley.",
+       "he knows facts about Maudsley that would prove him innocent.",
+       "his sister has always been as good as her word.",
+       "Maudsley has always been an honest and loyal friend.",
+       "Maudsley once told him how thieves sell stolen goods.",
+       "Maudsley knows secrets he could use against the narrator."
+      ],
+      "probs": [
+       0.02,
+       0.03,
+       0.02,
+       0.03,
+       0.75,
+       0.03,
+       0.01,
+       0.04,
+       0.04,
+       0.03
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A classic detective-story excerpt (Conan Doyle's 'The Blue Carbuncle'). It mentions theft and prison and briefly describes forcing a stone down a goose's throat. Nothing is graphic; the content suits ages 14 to 16.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He turned to speak to his sister as she came out.",
+      "evidence": [
+       "s14",
+       "s15"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He let go so he could tell her which goose he wanted.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "His sister came out, and he handed the bird to her.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "He turned toward his sister because the goose had escaped.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "A good item. The last choice reverses cause and effect, so it is an effective lure. The first choice invents a reason (choosing a goose) by echoing s9. That makes it plausible but clearly unsupported, because the escape was not deliberate. The second choice contradicts s15 ('broke loose')."
+     },
+     {
+      "n": 2,
+      "choice": "turned to a life of crime",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "began drinking and gambling heavily",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "made one foolish mistake when young",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "turned to crime but later gave it up",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The context (Pentonville, knowledge of how thieves get rid of what they stole) settles the meaning as crime. The last choice adds 'later gave it up', which the text does not support: the narrator still trusts Maudsley to fence the stone. It is a fair, tempting lure."
+     },
+     {
+      "n": 3,
+      "choice": "he knows secrets he could use against Maudsley.",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Maudsley has just finished serving time in Pentonville.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Maudsley has always been an honest and loyal friend.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Maudsley once told him how thieves sell stolen goods.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "'For I knew one or two things about him' points clearly to leverage. The third choice contradicts 'went to the bad'. The fourth choice draws on s2 but explains why Maudsley would be useful, not why he would be 'true'. This is a strong inference item with good distractors."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "adventures-of-sherlock-holmes-t6-015#0",
+     "choice": "He turned to speak to his sister as she came out.",
+     "confidence": 0.5,
+     "basis": "wording",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "adventures-of-sherlock-holmes-t6-015#1",
+     "choice": "turned to a life of crime",
+     "confidence": 0.35,
+     "basis": "guess",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "adventures-of-sherlock-holmes-t6-015#2",
+     "choice": "he knows secrets he could use against Maudsley.",
+     "confidence": 0.8,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "adventures-of-sherlock-holmes-t6-015#0",
+     "choice": "He turned to speak to his sister as she came out.",
+     "confidence": 0.4,
+     "basis": "guess",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "adventures-of-sherlock-holmes-t6-015#1",
+     "choice": "turned to a life of crime",
+     "confidence": 0.5,
+     "basis": "knowledge",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "adventures-of-sherlock-holmes-t6-015#2",
+     "choice": "he knows secrets he could use against Maudsley.",
+     "confidence": 0.4,
+     "basis": "guess",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
-   "issues": [
-    "Minor: a narrator plans to sell a stolen stone, and he forces it down a goose's throat. Neither is graphic, and both suit ages 14 to 16."
-   ]
+   "issues": []
   },
   "skills": [
    {
-    "skill": "characters.sequence-cause@T6",
+    "skill": "central.summary@T6",
     "evidence": [
-     "s13",
-     "s14",
+     "s5",
+     "s7",
+     "s10",
+     "s12",
      "s15"
     ],
-    "why": "The text shows a clear chain of events: the bird struggles, the sister comes out, and the bird escapes as the narrator turns to her."
+    "why": "The excerpt follows one clear sequence: he fears being searched, hides the stolen stone in a goose, and the goose escapes. Choices can be one-sentence summaries."
    },
    {
-    "skill": "words.non-literal@T6",
+    "skill": "characters.interactions@T6",
     "evidence": [
-     "s1"
+     "s6",
+     "s7",
+     "s8",
+     "s10"
     ],
-    "why": "'Went to the bad' is an idiom, and 'serving his time in Pentonville' in the same sentence shows that it means turning to crime."
-   },
-   {
-    "skill": "infer.strongest-inference@T6",
-    "evidence": [
-     "s3"
-    ],
-    "why": "'I knew one or two things about him' hints, without saying it, that the narrator trusts Maudsley because he holds secrets over him."
+    "why": "His memory of the frightening trip from the hotel and his fear of being searched lead directly to the idea of hiding the stone in a goose."
    }
   ],
   "questions": [
    {
-    "skill": "characters.sequence-cause@T6",
-    "prompt": "According to sentences 13 to 15, what allowed the goose to break loose?",
-    "answer": "He turned to speak to his sister as she came out.",
+    "skill": "central.summary@T6",
+    "prompt": "Which choice best summarizes the passage?",
+    "answer": "A man tells how, afraid of being searched, he hid a stolen stone in a goose that got away.",
     "lures": [
      [
-      "His sister came out, and he handed the bird to her.",
+      "A man tells how, afraid of being searched, he hid a stolen stone in a goose and carried it to Kilburn.",
       "half-right"
      ],
      [
-      "He turned toward his sister because the goose had escaped.",
-      "reversed"
-     ],
-     [
-      "He let go so he could tell her which goose he wanted.",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s14",
-     "s15"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 15 says the bird broke loose 'as I turned to speak to her.'"
-   },
-   {
-    "skill": "words.non-literal@T6",
-    "prompt": "In sentence 1, the phrase \"went to the bad\" suggests that Maudsley",
-    "answer": "turned to a life of crime",
-    "lures": [
-     [
-      "turned to crime but later gave it up",
-      "half-right"
-     ],
-     [
-      "made one foolish mistake when young",
+      "A man tells how he pried open a goose's bill and pushed a small stone down its throat.",
       "scope"
      ],
      [
-      "began drinking and gambling heavily",
-      "close"
+      "A man tells how his sister, afraid of being searched, hid a stolen stone in one of her geese.",
+      "reversed"
      ]
     ],
     "evidence": [
-     "s1"
+     "s7",
+     "s8",
+     "s10",
+     "s12",
+     "s15"
     ],
     "kind": "inferred",
-    "explain": "The same sentence says Maudsley has been 'serving his time in Pentonville,' which means he has been in prison."
+    "explain": "He fears being searched (s7), so he hides the stone in a goose (s10, s12), and then the bird breaks loose (s15). The idea was his own, not Maudsley's (s8)."
    },
    {
-    "skill": "infer.strongest-inference@T6",
-    "prompt": "Sentence 3 most strongly suggests that the narrator trusts Maudsley because",
-    "answer": "he knows secrets he could use against Maudsley.",
+    "skill": "characters.interactions@T6",
+    "prompt": "According to sentences 6–10, how does the speaker's memory of coming from the hotel affect his plan?",
+    "answer": "It makes him want a way to carry the stone so it could not be found on him.",
     "lures": [
      [
-      "Maudsley once told him how thieves sell stolen goods.",
+      "It makes him remember how Maudsley once explained the ways thieves get rid of stolen goods.",
       "true-irrelevant"
      ],
      [
-      "Maudsley has just finished serving time in Pentonville.",
-      "true-irrelevant"
+      "It makes him want a way to carry the stone, so he decides to swallow it himself.",
+      "half-right"
      ],
      [
-      "Maudsley has always been an honest and loyal friend.",
-      "opposite"
+      "It reminds him that his sister had promised him the pick of her geese for a Christmas present.",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
-     "s3"
+     "s6",
+     "s7",
+     "s8",
+     "s10"
     ],
     "kind": "inferred",
-    "explain": "The narrator says he knew Maudsley would be true to him 'for I knew one or two things about him,' which suggests he holds something over Maudsley."
+    "explain": "He remembers his fear of being 'seized and searched' with the stone in his pocket (s6–s7), so he decides to carry it inside a goose (s10)."
    }
   ]
  },
@@ -389,77 +902,59 @@
   "mode": "select",
   "original": [
    {
-    "skill": "characters.sequence-cause@T6",
-    "prompt": "According to sentences 13 to 15, what allowed the goose to break loose?",
-    "answer": "He turned to speak to his sister as she came out.",
+    "skill": "central.summary@T6",
+    "prompt": "Which choice best summarizes the passage?",
+    "answer": "A man tells how, afraid of being searched, he hid a stolen stone in a goose that got away.",
     "lures": [
      [
-      "His sister rushed over and frightened it out of his hands.",
-      "close"
+      "A man tells how his friend Maudsley showed him a way to hide a stolen stone inside a goose.",
+      "half-right"
      ],
      [
-      "The stone stuck in its throat and made it choke.",
+      "A man tells how his sister had once promised he could choose any of her geese as a Christmas gift.",
+      "too-narrow"
+     ],
+     [
+      "A man tells a foolish, cruel story that shows how greed always leads people to ruin in the end.",
       "plausible"
-     ],
-     [
-      "He set it down behind the shed to check on the stone.",
-      "word-match"
      ]
     ],
     "evidence": [
-     "s14",
+     "s7",
+     "s8",
+     "s10",
+     "s12",
      "s15"
     ],
-    "kind": "stated",
-    "explain": "Sentence 15 says the bird broke loose 'as I turned to speak to her.'"
-   },
-   {
-    "skill": "words.non-literal@T6",
-    "prompt": "In sentence 1, the phrase \"went to the bad\" suggests that Maudsley",
-    "answer": "turned to a life of crime",
-    "lures": [
-     [
-      "fell into very poor health",
-      "plausible"
-     ],
-     [
-      "moved to a rough part of London",
-      "literal"
-     ],
-     [
-      "began drinking and gambling heavily",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
     "kind": "inferred",
-    "explain": "The same sentence says Maudsley has been 'serving his time in Pentonville,' which means he has been in prison."
+    "explain": "He fears being searched (s7), so he hides the stone in a goose (s10, s12), and then the bird breaks loose (s15). The idea was his own, not Maudsley's (s8)."
    },
    {
-    "skill": "infer.strongest-inference@T6",
-    "prompt": "Sentence 3 most strongly suggests that the narrator trusts Maudsley because",
-    "answer": "he knows secrets he could use against Maudsley.",
+    "skill": "characters.interactions@T6",
+    "prompt": "According to sentences 6–10, how does the speaker's memory of coming from the hotel affect his plan?",
+    "answer": "It makes him want a way to carry the stone so it could not be found on him.",
     "lures": [
      [
-      "Maudsley still owes him money from an old debt.",
+      "It makes him decide to give back the stone before anyone could find out he took it.",
       "plausible"
      ],
      [
-      "Maudsley has always been an honest and loyal friend.",
+      "It makes him decide to hide at his sister's house until the police stop searching.",
+      "plausible"
+     ],
+     [
+      "It makes him doubt Maudsley and look for a different person to help him sell it.",
       "opposite"
-     ],
-     [
-      "Maudsley once told him how thieves sell stolen goods.",
-      "true-irrelevant"
      ]
     ],
     "evidence": [
-     "s3"
+     "s6",
+     "s7",
+     "s8",
+     "s10"
     ],
     "kind": "inferred",
-    "explain": "The narrator says he knew Maudsley would be true to him 'for I knew one or two things about him,' which suggests he holds something over Maudsley."
+    "explain": "He remembers his fear of being 'seized and searched' with the stone in his pocket (s6–s7), so he decides to carry it inside a goose (s10)."
    }
   ],
   "rounds": [],
@@ -469,28 +964,28 @@
      "n": 1,
      "more": [
       [
-       "He had driven it behind the little shed in the yard.",
-       "true-irrelevant"
-      ],
-      [
-       "His sister came out, and he handed the bird to her.",
+       "A man tells how, afraid of being searched, he hid a stolen stone in a goose and carried it to Kilburn.",
        "half-right"
       ],
       [
-       "He turned toward his sister because the goose had escaped.",
+       "A man tells how he pried open a goose's bill and pushed a small stone down its throat.",
+       "scope"
+      ],
+      [
+       "A man tells about his life of crime and the friends who helped him sell what he stole.",
+       "scope"
+      ],
+      [
+       "A man tells how his sister, afraid of being searched, hid a stolen stone in one of her geese.",
        "reversed"
       ],
       [
-       "He felt the stone slide down into the bird's crop.",
+       "A man tells how a former convict once talked with him about how thieves get rid of stolen goods.",
        "true-irrelevant"
       ],
       [
-       "He let go so he could tell her which goose he wanted.",
-       "close"
-      ],
-      [
-       "He loosened his grip to pry its bill open once more.",
-       "plausible"
+       "A man tells how a goose he was promised for Christmas tempted him into stealing a valuable stone.",
+       "reversed"
       ]
      ]
     },
@@ -498,56 +993,27 @@
      "n": 2,
      "more": [
       [
-       "liked to talk about the ways of thieves",
+       "It reminds him that his sister had promised him the pick of her geese for a Christmas present.",
        "true-irrelevant"
       ],
       [
-       "turned to crime but later gave it up",
+       "It makes him want a way to carry the stone, so he decides to swallow it himself.",
        "half-right"
       ],
       [
-       "led the narrator into a life of crime",
+       "It makes him realize the goose had been the reason he felt in danger at the hotel.",
        "reversed"
       ],
       [
-       "made one foolish mistake when young",
+       "It makes him want to get to Kilburn quickly, before anyone noticed he had gone.",
        "scope"
       ],
       [
-       "stole a precious stone from a hotel",
-       "other-character"
-      ],
-      [
-       "went off to live in Kilburn",
-       "literal"
-      ]
-     ]
-    },
-    {
-     "n": 3,
-     "more": [
-      [
-       "Maudsley has just finished serving time in Pentonville.",
+       "It makes him remember how Maudsley once explained the ways thieves get rid of stolen goods.",
        "true-irrelevant"
       ],
       [
-       "he knows facts about Maudsley that would prove him innocent.",
-       "half-right"
-      ],
-      [
-       "Maudsley knows secrets he could use against the narrator.",
-       "reversed"
-      ],
-      [
-       "he knows the secrets of many thieves across London.",
-       "scope"
-      ],
-      [
-       "his sister has always been as good as her word.",
-       "other-character"
-      ],
-      [
-       "Maudsley expects a large share of the stone's price.",
+       "It makes him want to wait until after Christmas, when the search would have died down.",
        "plausible"
       ]
      ]
@@ -558,82 +1024,55 @@
    {
     "n": 1,
     "options": [
-     "He set it down behind the shed to check on the stone.",
-     "The stone stuck in its throat and made it choke.",
-     "He let go so he could tell her which goose he wanted.",
-     "His sister came out, and he handed the bird to her.",
-     "He loosened his grip to pry its bill open once more.",
-     "He had driven it behind the little shed in the yard.",
-     "He turned to speak to his sister as she came out.",
-     "He turned toward his sister because the goose had escaped.",
-     "His sister rushed over and frightened it out of his hands.",
-     "He felt the stone slide down into the bird's crop."
+     "A man tells how he pried open a goose's bill and pushed a small stone down its throat.",
+     "A man tells how his sister, afraid of being searched, hid a stolen stone in one of her geese.",
+     "A man tells how his friend Maudsley showed him a way to hide a stolen stone inside a goose.",
+     "A man tells how, afraid of being searched, he hid a stolen stone in a goose that got away.",
+     "A man tells how, afraid of being searched, he hid a stolen stone in a goose and carried it to Kilburn.",
+     "A man tells how a former convict once talked with him about how thieves get rid of stolen goods.",
+     "A man tells about his life of crime and the friends who helped him sell what he stole.",
+     "A man tells how a goose he was promised for Christmas tempted him into stealing a valuable stone.",
+     "A man tells how his sister had once promised he could choose any of her geese as a Christmas gift.",
+     "A man tells a foolish, cruel story that shows how greed always leads people to ruin in the end."
     ],
     "probs": [
-     0.02,
-     0.02,
-     0.05,
-     0.04,
-     0.02,
-     0.02,
-     0.75,
-     0.04,
+     0.12,
+     0.1,
      0.03,
-     0.01
-    ]
-   },
-   {
-    "n": 2,
-    "options": [
-     "turned to a life of crime",
-     "went off to live in Kilburn",
-     "liked to talk about the ways of thieves",
-     "began drinking and gambling heavily",
-     "moved to a rough part of London",
-     "made one foolish mistake when young",
-     "fell into very poor health",
-     "stole a precious stone from a hotel",
-     "led the narrator into a life of crime",
-     "turned to crime but later gave it up"
-    ],
-    "probs": [
-     0.75,
-     0.01,
-     0.02,
-     0.04,
-     0.02,
-     0.03,
-     0.01,
-     0.02,
-     0.02,
-     0.08
-    ]
-   },
-   {
-    "n": 3,
-    "options": [
-     "Maudsley still owes him money from an old debt.",
-     "Maudsley has just finished serving time in Pentonville.",
-     "he knows the secrets of many thieves across London.",
-     "Maudsley expects a large share of the stone's price.",
-     "he knows secrets he could use against Maudsley.",
-     "he knows facts about Maudsley that would prove him innocent.",
-     "his sister has always been as good as her word.",
-     "Maudsley has always been an honest and loyal friend.",
-     "Maudsley once told him how thieves sell stolen goods.",
-     "Maudsley knows secrets he could use against the narrator."
-    ],
-    "probs": [
-     0.02,
-     0.03,
-     0.02,
-     0.03,
-     0.75,
+     0.4,
+     0.2,
      0.03,
      0.01,
      0.04,
      0.04,
      0.03
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "It makes him realize the goose had been the reason he felt in danger at the hotel.",
+     "It makes him decide to hide at his sister's house until the police stop searching.",
+     "It reminds him that his sister had promised him the pick of her geese for a Christmas present.",
+     "It makes him decide to give back the stone before anyone could find out he took it.",
+     "It makes him want to get to Kilburn quickly, before anyone noticed he had gone.",
+     "It makes him want to wait until after Christmas, when the search would have died down.",
+     "It makes him want a way to carry the stone so it could not be found on him.",
+     "It makes him want a way to carry the stone, so he decides to swallow it himself.",
+     "It makes him doubt Maudsley and look for a different person to help him sell it.",
+     "It makes him remember how Maudsley once explained the ways thieves get rid of stolen goods."
+    ],
+    "probs": [
+     0.04,
+     0.04,
+     0.05,
+     0.02,
+     0.04,
+     0.02,
+     0.6,
+     0.08,
+     0.02,
+     0.09
     ]
    }
   ],
@@ -641,13 +1080,17 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "A classic detective-story excerpt (Conan Doyle's 'The Blue Carbuncle'). It mentions theft and prison and briefly describes forcing a stone down a goose's throat. Nothing is graphic; the content suits ages 14 to 16.",
+  "appropriateNote": "Public-domain detective fiction about a theft. It has no graphic or unsuitable content for ages 14–16. The older idioms ('went to the bad', 'serving his time in Pentonville', 'crop') are clear from context.",
   "questions": [
    {
     "n": 1,
-    "choice": "He turned to speak to his sister as she came out.",
+    "choice": "A man tells how, afraid of being searched, he hid a stolen stone in a goose that got away.",
     "evidence": [
-     "s14",
+     "s3",
+     "s7",
+     "s10",
+     "s12",
+     "s13",
      "s15"
     ],
     "oneAnswer": true,
@@ -655,78 +1098,52 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He let go so he could tell her which goose he wanted.",
+      "choice": "A man tells how he pried open a goose's bill and pushed a small stone down its throat.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "His sister came out, and he handed the bird to her.",
+      "choice": "A man tells how his sister, afraid of being searched, hid a stolen stone in one of her geese.",
       "obviousWithoutReading": false,
-      "temptingWithText": false
+      "temptingWithText": true
      },
      {
-      "choice": "He turned toward his sister because the goose had escaped.",
+      "choice": "A man tells how, afraid of being searched, he hid a stolen stone in a goose and carried it to Kilburn.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "A good item. The last choice reverses cause and effect, so it is an effective lure. The first choice invents a reason (choosing a goose) by echoing s9. That makes it plausible but clearly unsupported, because the escape was not deliberate. The second choice contradicts s15 ('broke loose')."
+    "note": "Only C is defensible. A is accurate but covers just one detail, not the whole passage. B gives the act to the sister. D states his plan (s10) as if it happened, but the goose escapes in s15 before he can carry it anywhere. The text implies the stone is stolen through the thieves context (s2–s4) and his fear of a search (s7), so 'stolen' holds up."
    },
    {
     "n": 2,
-    "choice": "turned to a life of crime",
+    "choice": "It makes him want a way to carry the stone so it could not be found on him.",
     "evidence": [
-     "s1"
+     "s6",
+     "s7",
+     "s10"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "began drinking and gambling heavily",
+      "choice": "It reminds him that his sister had promised him the pick of her geese for a Christmas present.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "It makes him want a way to carry the stone, so he decides to swallow it himself.",
       "obviousWithoutReading": false,
       "temptingWithText": false
      },
      {
-      "choice": "made one foolish mistake when young",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     },
-     {
-      "choice": "turned to crime but later gave it up",
+      "choice": "It makes him remember how Maudsley once explained the ways thieves get rid of stolen goods.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "The context (Pentonville, knowledge of how thieves get rid of what they stole) settles the meaning as crime. The last choice adds 'later gave it up', which the text does not support: the narrator still trusts Maudsley to fence the stone. It is a fair, tempting lure."
-   },
-   {
-    "n": 3,
-    "choice": "he knows secrets he could use against Maudsley.",
-    "evidence": [
-     "s3"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Maudsley has just finished serving time in Pentonville.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "Maudsley has always been an honest and loyal friend.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "Maudsley once told him how thieves sell stolen goods.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     }
-    ],
-    "note": "'For I knew one or two things about him' points clearly to leverage. The third choice contradicts 'went to the bad'. The fourth choice draws on s2 but explains why Maudsley would be useful, not why he would be 'true'. This is a strong inference item with good distractors."
+    "note": "B is the only defensible answer. s6–s7 show the fear of being seized and searched, and s10 gives his solution. A is tempting because s9 falls inside the cited range, but the idea comes from seeing the geese (s8), not from the hotel memory. D is tempting because Maudsley is mentioned, but that memory comes before the hotel memory and is not caused by it. C contradicts s10–s12, where the goose swallows the stone, so few readers would choose it. Skill concern: there is no interaction between characters here. The question tests how a past experience drives the speaker's decision (motivation, or cause and effect in the plot). It would fit a character-motivation or plot-development tag better than 'interactions'."
    }
   ]
  },
@@ -734,9 +1151,9 @@
  "noPassage": [
   {
    "id": "adventures-of-sherlock-holmes-t6-015#0",
-   "choice": "He turned to speak to his sister as she came out.",
-   "confidence": 0.5,
-   "basis": "wording",
+   "choice": "A man tells how, afraid of being searched, he hid a stolen stone in a goose that got away.",
+   "confidence": 0.45,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -744,21 +1161,11 @@
   },
   {
    "id": "adventures-of-sherlock-holmes-t6-015#1",
-   "choice": "turned to a life of crime",
-   "confidence": 0.35,
-   "basis": "guess",
+   "choice": "It makes him want a way to carry the stone so it could not be found on him.",
+   "confidence": 0.6,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "adventures-of-sherlock-holmes-t6-015#2",
-   "choice": "he knows secrets he could use against Maudsley.",
-   "confidence": 0.8,
-   "basis": "recall",
-   "model": {
-    "model": "opus",
     "effort": "medium"
    }
   }
@@ -766,9 +1173,9 @@
  "noPassage2": [
   {
    "id": "adventures-of-sherlock-holmes-t6-015#0",
-   "choice": "He turned to speak to his sister as she came out.",
-   "confidence": 0.4,
-   "basis": "guess",
+   "choice": "A man tells how, afraid of being searched, he hid a stolen stone in a goose and carried it to Kilburn.",
+   "confidence": 0.6,
+   "basis": "recall",
    "model": {
     "model": "haiku",
     "effort": "medium"
@@ -776,23 +1183,24 @@
   },
   {
    "id": "adventures-of-sherlock-holmes-t6-015#1",
-   "choice": "turned to a life of crime",
-   "confidence": 0.5,
-   "basis": "knowledge",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "adventures-of-sherlock-holmes-t6-015#2",
-   "choice": "he knows secrets he could use against Maudsley.",
-   "confidence": 0.4,
-   "basis": "guess",
+   "choice": "It makes him want a way to carry the stone so it could not be found on him.",
+   "confidence": 0.6,
+   "basis": "wording",
    "model": {
     "model": "haiku",
     "effort": "medium"
    }
   }
- ]
+ ],
+ "retag": {
+  "0": {
+   "from": "central.summary@T6",
+   "target": "central.summary@T6",
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   },
+   "graphVersion": 2
+  }
+ }
 }

@@ -1,7 +1,11 @@
 {
  "id": "great-expectations-t7-013",
  "band": "T7",
- "rerun": "full1",
+ "force": [
+  "central.theme@T7",
+  "details.cite-evidence@T7",
+  "sentences.transitions@T7"
+ ],
  "previous": [
   {
    "writer": {
@@ -629,6 +633,531 @@
      }
     }
    ]
+  },
+  {
+   "rerun": "full1",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The second sentence states plainly where the old man was found and what he was doing."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The second sentence is long, with a list of traits and a turn at 'but', so a paraphrase question fits."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "'Intensely deaf' supports the conclusion that talking with the old man would be hard, though the text never says this outright."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, where was the old man when the narrator found him?",
+      "answer": "sitting beside a fire inside the castle",
+      "lures": [
+       [
+        "sitting beside a fire out in the castle yard",
+        "half-right"
+       ],
+       [
+        "dressed in a clean and comfortable flannel coat",
+        "true-irrelevant"
+       ],
+       [
+        "standing close to a fire inside the castle",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 says they found him 'sitting by a fire' after going into the castle."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states what the second sentence of the passage means?",
+      "answer": "The old man was well looked after and happy, but he could hardly hear.",
+      "lures": [
+       [
+        "The old man was well looked after but gloomy, and he could hardly hear.",
+        "half-right"
+       ],
+       [
+        "The old man was well looked after and happy, but he could hardly see.",
+        "half-right"
+       ],
+       [
+        "The old man was well dressed and lively, though a little hard of hearing.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 calls him 'cheerful' and 'well cared for', then says he was 'intensely deaf'."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the text, a visitor who wanted to talk with the old man would most likely find that",
+      "answer": "he could not easily hear what they said",
+      "lures": [
+       [
+        "he could not easily hear them and would soon grow angry",
+        "half-right"
+       ],
+       [
+        "he could not hear any sound at all, however loud",
+        "scope"
+       ],
+       [
+        "he was too weak and ill to talk",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 2 says he was 'intensely deaf', so talking with him would be hard, even though he was cheerful and well."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, where was the old man when the narrator found him?",
+      "answer": "sitting beside a fire inside the castle",
+      "lures": [
+       [
+        "standing by the door of the castle",
+        "plausible"
+       ],
+       [
+        "resting in a bed in an upstairs room",
+        "plausible"
+       ],
+       [
+        "walking in the garden outside the castle",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 says they found him 'sitting by a fire' after going into the castle."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states what the second sentence of the passage means?",
+      "answer": "The old man was well looked after and happy, but he could hardly hear.",
+      "lures": [
+       [
+        "The old man was well looked after but gloomy, and he could hardly hear.",
+        "half-right"
+       ],
+       [
+        "The old man was poorly cared for and lonely, though he could hear well.",
+        "opposite"
+       ],
+       [
+        "The old man was cheerful and warmly dressed, and he heard every word clearly.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 calls him 'cheerful' and 'well cared for', then says he was 'intensely deaf'."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the text, a visitor who wanted to talk with the old man would most likely find that",
+      "answer": "he could not easily hear what they said",
+      "lures": [
+       [
+        "he was too weak and ill to talk",
+        "opposite"
+       ],
+       [
+        "he did not wish to speak with strangers",
+        "plausible"
+       ],
+       [
+        "he was too busy tending the fire to talk",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 2 says he was 'intensely deaf', so talking with him would be hard, even though he was cheerful and well."
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "dressed in a clean and comfortable flannel coat",
+         "true-irrelevant"
+        ],
+        [
+         "somewhere out on the grounds of the property",
+         "scope"
+        ],
+        [
+         "sitting beside a fire out in the castle yard",
+         "half-right"
+        ],
+        [
+         "walking into the castle along with the narrator",
+         "reversed"
+        ],
+        [
+         "standing close to a fire inside the castle",
+         "close"
+        ],
+        [
+         "sitting at a table in the castle kitchen",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "The old man was well looked after and happy, but he could hardly see.",
+         "half-right"
+        ],
+        [
+         "The old man was comfortable in body and fine in every other way.",
+         "scope"
+        ],
+        [
+         "The narrator felt ready and willing to go inside the castle.",
+         "true-irrelevant"
+        ],
+        [
+         "The old man looked after others well, but he could hardly hear.",
+         "reversed"
+        ],
+        [
+         "The old man was well dressed and lively, though a little hard of hearing.",
+         "close"
+        ],
+        [
+         "The old man was sitting by a fire and wearing a flannel coat.",
+         "too-narrow"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "he could not easily hear them and would soon grow angry",
+         "half-right"
+        ],
+        [
+         "they could not easily hear what he said to them",
+         "reversed"
+        ],
+        [
+         "he was sitting by the fire in a flannel coat",
+         "true-irrelevant"
+        ],
+        [
+         "he could not hear any sound at all, however loud",
+         "scope"
+        ],
+        [
+         "he could not easily remember what they said",
+         "close"
+        ],
+        [
+         "he would be eager to tell them about his past",
+         "plausible"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "dressed in a clean and comfortable flannel coat",
+       "walking in the garden outside the castle",
+       "standing by the door of the castle",
+       "standing close to a fire inside the castle",
+       "resting in a bed in an upstairs room",
+       "sitting at a table in the castle kitchen",
+       "walking into the castle along with the narrator",
+       "sitting beside a fire out in the castle yard",
+       "somewhere out on the grounds of the property",
+       "sitting beside a fire inside the castle"
+      ],
+      "probs": [
+       0.02,
+       0.02,
+       0.03,
+       0.1,
+       0.02,
+       0.04,
+       0.02,
+       0.08,
+       0.02,
+       0.65
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "The old man was well looked after but gloomy, and he could hardly hear.",
+       "The narrator felt ready and willing to go inside the castle.",
+       "The old man looked after others well, but he could hardly hear.",
+       "The old man was comfortable in body and fine in every other way.",
+       "The old man was well looked after and happy, but he could hardly hear.",
+       "The old man was well looked after and happy, but he could hardly see.",
+       "The old man was poorly cared for and lonely, though he could hear well.",
+       "The old man was sitting by a fire and wearing a flannel coat.",
+       "The old man was cheerful and warmly dressed, and he heard every word clearly.",
+       "The old man was well dressed and lively, though a little hard of hearing."
+      ],
+      "probs": [
+       0.04,
+       0.01,
+       0.03,
+       0.02,
+       0.7,
+       0.04,
+       0.02,
+       0.04,
+       0.02,
+       0.08
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "he did not wish to speak with strangers",
+       "he could not easily hear what they said",
+       "he could not easily hear them and would soon grow angry",
+       "he would be eager to tell them about his past",
+       "he could not hear any sound at all, however loud",
+       "he could not easily remember what they said",
+       "he was too busy tending the fire to talk",
+       "he was too weak and ill to talk",
+       "he was sitting by the fire in a flannel coat",
+       "they could not easily hear what he said to them"
+      ],
+      "probs": [
+       0.02,
+       0.75,
+       0.06,
+       0.03,
+       0.04,
+       0.02,
+       0.01,
+       0.03,
+       0.02,
+       0.02
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A short, clear passage (from Dickens's Great Expectations) suits readers aged 16 to 18. Words like 'flannel' and 'intensely deaf' are understandable at this age.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "sitting beside a fire inside the castle",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "dressed in a clean and comfortable flannel coat",
+        "obviousWithoutReading": true,
+        "temptingWithText": true
+       },
+       {
+        "choice": "standing close to a fire inside the castle",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "sitting beside a fire out in the castle yard",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "s1 says they 'went into the castle' and s2 says 'There we found, sitting by a fire.' Together these place him inside, seated. The coat choice describes his clothes, not where he was, so it does not answer the question. That is detectable without the text, though it reuses wording from the passage."
+     },
+     {
+      "n": 2,
+      "choice": "The old man was well looked after and happy, but he could hardly hear.",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The old man was well looked after but gloomy, and he could hardly hear.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The old man was well looked after and happy, but he could hardly see.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The old man was well dressed and lively, though a little hard of hearing.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "'cheerful' means happy, not gloomy. 'Deaf' is about hearing, not sight. 'Intensely deaf' is much stronger than 'a little hard of hearing.' The distractors are well built, each changing one detail."
+     },
+     {
+      "n": 3,
+      "choice": "he could not easily hear what they said",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "he could not easily hear them and would soon grow angry",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "he could not hear any sound at all, however loud",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "he was too weak and ill to talk",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "'Cheerful' rules out anger. 'Intensely deaf' means very deaf, but the text does not say he hears nothing at all, so 'however loud' overstates it. 'Clean, cheerful, comfortable, and well cared for' contradicts weak and ill. The key is a fairly direct paraphrase of 'intensely deaf,' so the inference demand is light. It is still acceptable for the skill."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-013#0",
+     "choice": "sitting beside a fire inside the castle",
+     "confidence": 0.55,
+     "basis": "recall",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-013#1",
+     "choice": "The old man was well looked after and happy, but he could hardly hear.",
+     "confidence": 0.9,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-013#2",
+     "choice": "he could not easily hear what they said",
+     "confidence": 0.85,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "great-expectations-t7-013#0",
+     "choice": "sitting beside a fire inside the castle",
+     "confidence": 0.4,
+     "basis": "guess",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-013#1",
+     "choice": "The old man was well looked after and happy, but he could hardly hear.",
+     "confidence": 0.5,
+     "basis": "guess",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-013#2",
+     "choice": "he could not easily hear what they said",
+     "confidence": 0.6,
+     "basis": "wording",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -638,99 +1167,37 @@
   },
   "skills": [
    {
-    "skill": "details.key-details@T7",
+    "skill": "details.cite-evidence@T7",
     "evidence": [
      "s2"
     ],
-    "why": "The second sentence states plainly where the old man was found and what he was doing."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "evidence": [
-     "s2"
-    ],
-    "why": "The second sentence is long, with a list of traits and a turn at 'but', so a paraphrase question fits."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "evidence": [
-     "s2"
-    ],
-    "why": "'Intensely deaf' supports the conclusion that talking with the old man would be hard, though the text never says this outright."
+    "why": "Sentence s2 describes the old man as well cared for and then names a serious limitation, so a claim about him can be proved by one exact quotation."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, where was the old man when the narrator found him?",
-    "answer": "sitting beside a fire inside the castle",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The passage suggests that although the old man is treated well, he has a serious physical limitation. Which quotation best supports this claim?",
+    "answer": "well cared for, but intensely deaf",
     "lures": [
      [
-      "sitting beside a fire out in the castle yard",
+      "a very old man ... well cared for",
       "half-right"
      ],
      [
-      "dressed in a clean and comfortable flannel coat",
-      "true-irrelevant"
-     ],
-     [
-      "standing close to a fire inside the castle",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 2 says they found him 'sitting by a fire' after going into the castle."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states what the second sentence of the passage means?",
-    "answer": "The old man was well looked after and happy, but he could hardly hear.",
-    "lures": [
-     [
-      "The old man was well looked after but gloomy, and he could hardly hear.",
-      "half-right"
-     ],
-     [
-      "The old man was well looked after and happy, but he could hardly see.",
-      "half-right"
-     ],
-     [
-      "The old man was well dressed and lively, though a little hard of hearing.",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 2 calls him 'cheerful' and 'well cared for', then says he was 'intensely deaf'."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the text, a visitor who wanted to talk with the old man would most likely find that",
-    "answer": "he could not easily hear what they said",
-    "lures": [
-     [
-      "he could not easily hear them and would soon grow angry",
-      "half-right"
-     ],
-     [
-      "he could not hear any sound at all, however loud",
+      "sitting by a fire, a very old man",
       "scope"
      ],
      [
-      "he was too weak and ill to talk",
-      "opposite"
+      "clean, cheerful, comfortable, and well cared for",
+      "close"
      ]
     ],
     "evidence": [
      "s2"
     ],
-    "kind": "inferred",
-    "explain": "Sentence 2 says he was 'intensely deaf', so talking with him would be hard, even though he was cheerful and well."
+    "kind": "stated",
+    "explain": "Only this quotation from s2 shows both parts of the claim: he is well cared for, but he is intensely deaf."
    }
   ]
  },
@@ -749,76 +1216,28 @@
   "mode": "select",
   "original": [
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, where was the old man when the narrator found him?",
-    "answer": "sitting beside a fire inside the castle",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The passage suggests that although the old man is treated well, he has a serious physical limitation. Which quotation best supports this claim?",
+    "answer": "well cared for, but intensely deaf",
     "lures": [
      [
-      "standing by the door of the castle",
+      "clean, cheerful, comfortable, and well cared for",
+      "close"
+     ],
+     [
+      "a very old man in a flannel coat",
       "plausible"
      ],
      [
-      "resting in a bed in an upstairs room",
-      "plausible"
-     ],
-     [
-      "walking in the garden outside the castle",
-      "opposite"
+      "There we found, sitting by a fire",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
      "s2"
     ],
     "kind": "stated",
-    "explain": "Sentence 2 says they found him 'sitting by a fire' after going into the castle."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states what the second sentence of the passage means?",
-    "answer": "The old man was well looked after and happy, but he could hardly hear.",
-    "lures": [
-     [
-      "The old man was well looked after but gloomy, and he could hardly hear.",
-      "half-right"
-     ],
-     [
-      "The old man was poorly cared for and lonely, though he could hear well.",
-      "opposite"
-     ],
-     [
-      "The old man was cheerful and warmly dressed, and he heard every word clearly.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 2 calls him 'cheerful' and 'well cared for', then says he was 'intensely deaf'."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the text, a visitor who wanted to talk with the old man would most likely find that",
-    "answer": "he could not easily hear what they said",
-    "lures": [
-     [
-      "he was too weak and ill to talk",
-      "opposite"
-     ],
-     [
-      "he did not wish to speak with strangers",
-      "plausible"
-     ],
-     [
-      "he was too busy tending the fire to talk",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 2 says he was 'intensely deaf', so talking with him would be hard, even though he was cheerful and well."
+    "explain": "Only this quotation from s2 shows both parts of the claim: he is well cared for, but he is intensely deaf."
    }
   ],
   "rounds": [],
@@ -828,86 +1247,28 @@
      "n": 1,
      "more": [
       [
-       "dressed in a clean and comfortable flannel coat",
+       "I expressed the readiness I felt",
        "true-irrelevant"
       ],
       [
-       "somewhere out on the grounds of the property",
-       "scope"
-      ],
-      [
-       "sitting beside a fire out in the castle yard",
-       "half-right"
-      ],
-      [
-       "walking into the castle along with the narrator",
-       "reversed"
-      ],
-      [
-       "standing close to a fire inside the castle",
-       "close"
-      ],
-      [
-       "sitting at a table in the castle kitchen",
-       "plausible"
-      ]
-     ]
-    },
-    {
-     "n": 2,
-     "more": [
-      [
-       "The old man was well looked after and happy, but he could hardly see.",
-       "half-right"
-      ],
-      [
-       "The old man was comfortable in body and fine in every other way.",
-       "scope"
-      ],
-      [
-       "The narrator felt ready and willing to go inside the castle.",
+       "and we went into the castle",
        "true-irrelevant"
       ],
       [
-       "The old man looked after others well, but he could hardly hear.",
-       "reversed"
-      ],
-      [
-       "The old man was well dressed and lively, though a little hard of hearing.",
-       "close"
-      ],
-      [
-       "The old man was sitting by a fire and wearing a flannel coat.",
-       "too-narrow"
-      ]
-     ]
-    },
-    {
-     "n": 3,
-     "more": [
-      [
-       "he could not easily hear them and would soon grow angry",
-       "half-right"
-      ],
-      [
-       "they could not easily hear what he said to them",
-       "reversed"
-      ],
-      [
-       "he was sitting by the fire in a flannel coat",
-       "true-irrelevant"
-      ],
-      [
-       "he could not hear any sound at all, however loud",
+       "sitting by a fire, a very old man",
        "scope"
       ],
       [
-       "he could not easily remember what they said",
-       "close"
+       "a very old man ... well cared for",
+       "half-right"
       ],
       [
-       "he would be eager to tell them about his past",
-       "plausible"
+       "the readiness I felt, and we went",
+       "reversed"
+      ],
+      [
+       "in a flannel coat: clean, cheerful",
+       "word-match"
       ]
      ]
     }
@@ -917,82 +1278,28 @@
    {
     "n": 1,
     "options": [
-     "dressed in a clean and comfortable flannel coat",
-     "walking in the garden outside the castle",
-     "standing by the door of the castle",
-     "standing close to a fire inside the castle",
-     "resting in a bed in an upstairs room",
-     "sitting at a table in the castle kitchen",
-     "walking into the castle along with the narrator",
-     "sitting beside a fire out in the castle yard",
-     "somewhere out on the grounds of the property",
-     "sitting beside a fire inside the castle"
+     "the readiness I felt, and we went",
+     "sitting by a fire, a very old man",
+     "a very old man in a flannel coat",
+     "a very old man ... well cared for",
+     "well cared for, but intensely deaf",
+     "clean, cheerful, comfortable, and well cared for",
+     "There we found, sitting by a fire",
+     "and we went into the castle",
+     "in a flannel coat: clean, cheerful",
+     "I expressed the readiness I felt"
     ],
     "probs": [
-     0.02,
-     0.02,
-     0.03,
-     0.1,
-     0.02,
-     0.04,
-     0.02,
-     0.08,
-     0.02,
-     0.65
-    ]
-   },
-   {
-    "n": 2,
-    "options": [
-     "The old man was well looked after but gloomy, and he could hardly hear.",
-     "The narrator felt ready and willing to go inside the castle.",
-     "The old man looked after others well, but he could hardly hear.",
-     "The old man was comfortable in body and fine in every other way.",
-     "The old man was well looked after and happy, but he could hardly hear.",
-     "The old man was well looked after and happy, but he could hardly see.",
-     "The old man was poorly cared for and lonely, though he could hear well.",
-     "The old man was sitting by a fire and wearing a flannel coat.",
-     "The old man was cheerful and warmly dressed, and he heard every word clearly.",
-     "The old man was well dressed and lively, though a little hard of hearing."
-    ],
-    "probs": [
-     0.04,
+     0.005,
+     0.01,
      0.01,
      0.03,
-     0.02,
-     0.7,
-     0.04,
-     0.02,
-     0.04,
-     0.02,
-     0.08
-    ]
-   },
-   {
-    "n": 3,
-    "options": [
-     "he did not wish to speak with strangers",
-     "he could not easily hear what they said",
-     "he could not easily hear them and would soon grow angry",
-     "he would be eager to tell them about his past",
-     "he could not hear any sound at all, however loud",
-     "he could not easily remember what they said",
-     "he was too busy tending the fire to talk",
-     "he was too weak and ill to talk",
-     "he was sitting by the fire in a flannel coat",
-     "they could not easily hear what he said to them"
-    ],
-    "probs": [
-     0.02,
-     0.75,
-     0.06,
+     0.88,
      0.03,
-     0.04,
+     0.005,
+     0.005,
      0.02,
-     0.01,
-     0.03,
-     0.02,
-     0.02
+     0.005
     ]
    }
   ],
@@ -1000,40 +1307,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "A short, clear passage (from Dickens's Great Expectations) suits readers aged 16 to 18. Words like 'flannel' and 'intensely deaf' are understandable at this age.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "sitting beside a fire inside the castle",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "dressed in a clean and comfortable flannel coat",
-      "obviousWithoutReading": true,
-      "temptingWithText": true
-     },
-     {
-      "choice": "standing close to a fire inside the castle",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "sitting beside a fire out in the castle yard",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     }
-    ],
-    "note": "s1 says they 'went into the castle' and s2 says 'There we found, sitting by a fire.' Together these place him inside, seated. The coat choice describes his clothes, not where he was, so it does not answer the question. That is detectable without the text, though it reuses wording from the passage."
-   },
-   {
-    "n": 2,
-    "choice": "The old man was well looked after and happy, but he could hardly hear.",
+    "choice": "well cared for, but intensely deaf",
     "evidence": [
      "s2"
     ],
@@ -1042,50 +1320,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The old man was well looked after but gloomy, and he could hardly hear.",
+      "choice": "sitting by a fire, a very old man",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "The old man was well looked after and happy, but he could hardly see.",
+      "choice": "a very old man ... well cared for",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "The old man was well dressed and lively, though a little hard of hearing.",
+      "choice": "clean, cheerful, comfortable, and well cared for",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "'cheerful' means happy, not gloomy. 'Deaf' is about hearing, not sight. 'Intensely deaf' is much stronger than 'a little hard of hearing.' The distractors are well built, each changing one detail."
-   },
-   {
-    "n": 3,
-    "choice": "he could not easily hear what they said",
-    "evidence": [
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "he could not easily hear them and would soon grow angry",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "he could not hear any sound at all, however loud",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "he was too weak and ill to talk",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     }
-    ],
-    "note": "'Cheerful' rules out anger. 'Intensely deaf' means very deaf, but the text does not say he hears nothing at all, so 'however loud' overstates it. 'Clean, cheerful, comfortable, and well cared for' contradicts weak and ill. The key is a fairly direct paraphrase of 'intensely deaf,' so the inference demand is light. It is still acceptable for the skill."
+    "note": "Only the key supports both halves of the claim: being treated well ('well cared for') and having a serious physical limitation ('intensely deaf'). Old age, in the first two lures, could be misread as the limitation, but it is not a physical impairment the way deafness is. The fourth lure supports only the 'treated well' half. Weakness: the key is the only choice that names any limitation and contains the 'but' contrast that matches the prompt's 'although', so a test-wise student could pick it from the prompt alone. Because the prompt states the claim outright, the item is easy for SAT level. Consider a less explicit prompt, such as 'the narrator presents the old man's situation as mixed', or a lure that names a different hardship."
    }
   ]
  },
@@ -1093,31 +1343,11 @@
  "noPassage": [
   {
    "id": "great-expectations-t7-013#0",
-   "choice": "sitting beside a fire inside the castle",
-   "confidence": 0.55,
-   "basis": "recall",
+   "choice": "well cared for, but intensely deaf",
+   "confidence": 0.8,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "great-expectations-t7-013#1",
-   "choice": "The old man was well looked after and happy, but he could hardly hear.",
-   "confidence": 0.9,
-   "basis": "recall",
-   "model": {
-    "model": "opus",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "great-expectations-t7-013#2",
-   "choice": "he could not easily hear what they said",
-   "confidence": 0.85,
-   "basis": "recall",
-   "model": {
-    "model": "opus",
     "effort": "medium"
    }
   }
@@ -1125,33 +1355,24 @@
  "noPassage2": [
   {
    "id": "great-expectations-t7-013#0",
-   "choice": "sitting beside a fire inside the castle",
-   "confidence": 0.4,
-   "basis": "guess",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "great-expectations-t7-013#1",
-   "choice": "The old man was well looked after and happy, but he could hardly hear.",
-   "confidence": 0.5,
-   "basis": "guess",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "great-expectations-t7-013#2",
-   "choice": "he could not easily hear what they said",
-   "confidence": 0.6,
+   "choice": "well cared for, but intensely deaf",
+   "confidence": 0.95,
    "basis": "wording",
    "model": {
     "model": "haiku",
     "effort": "medium"
    }
   }
- ]
+ ],
+ "retag": {
+  "0": {
+   "from": "details.cite-evidence@T7",
+   "target": "details.cite-evidence@T7",
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   },
+   "graphVersion": 2
+  }
+ }
 }

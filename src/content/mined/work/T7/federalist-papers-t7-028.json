@@ -1,7 +1,11 @@
 {
  "id": "federalist-papers-t7-028",
  "band": "T7",
- "rerun": "adv3",
+ "force": [
+  "argument.evaluate@T7",
+  "details.cite-evidence@T7",
+  "sentences.transitions@T7"
+ ],
  "previous": [
   {
    "writer": {
@@ -1375,6 +1379,530 @@
      }
     }
    ]
+  },
+  {
+   "rerun": "adv3",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence 2 states what judges can be impeached for, a detail found only by reading the excerpt."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "Sentence 3 is long and abstract, and a reader must restate its claim that impeachment is the only check that fits judicial independence."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The word 'character' in 'the judicial character' carries an older meaning, the judge's role or office, not personality."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, judges may be impeached for",
+      "answer": "behaving badly in office",
+      "lures": [
+       [
+        "behaving badly in private life",
+        "half-right"
+       ],
+       [
+        "being dismissed from their office",
+        "true-irrelevant"
+       ],
+       [
+        "being tried by the Senate",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 says judges are 'liable to be impeached for malconduct,' which means bad conduct in office."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of sentence 3?",
+      "answer": "Impeachment holds judges to account without weakening their needed independence.",
+      "lures": [
+       [
+        "New York's constitution also allows its own judges to be impeached for misconduct.",
+        "scope"
+       ],
+       [
+        "Judges impeached by the House are tried by the Senate and may then be removed.",
+        "true-irrelevant"
+       ],
+       [
+        "Impeachment is a useful tool, but it threatens judges' needed independence.",
+        "half-right"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 3 calls impeachment the only check 'consistent with the necessary independence of the judicial character.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in sentence 3, \"character\" most nearly means",
+      "answer": "role",
+      "lures": [
+       [
+        "independence",
+        "true-irrelevant"
+       ],
+       [
+        "conduct",
+        "true-irrelevant"
+       ],
+       [
+        "reputation",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "In 'the judicial character' the word refers to the position or role of being a judge, not a person's traits."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, judges may be impeached for",
+      "answer": "behaving badly in office",
+      "lures": [
+       [
+        "growing too old to serve",
+        "plausible"
+       ],
+       [
+        "losing the trust of voters",
+        "plausible"
+       ],
+       [
+        "being tried by the Senate",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 says judges are 'liable to be impeached for malconduct,' which means bad conduct in office."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of sentence 3?",
+      "answer": "Impeachment holds judges to account without weakening their needed independence.",
+      "lures": [
+       [
+        "Judges should be fully independent and never answer to anyone at all.",
+        "opposite"
+       ],
+       [
+        "Impeachment is a useful tool, but it threatens judges' needed independence.",
+        "half-right"
+       ],
+       [
+        "Judges should be removed whenever the Senate disagrees with their rulings.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 3 calls impeachment the only check 'consistent with the necessary independence of the judicial character.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in sentence 3, \"character\" most nearly means",
+      "answer": "role",
+      "lures": [
+       [
+        "personality",
+        "plausible"
+       ],
+       [
+        "reputation",
+        "close"
+       ],
+       [
+        "honesty",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "In 'the judicial character' the word refers to the position or role of being a judge, not a person's traits."
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "behaving badly in private life",
+         "half-right"
+        ],
+        [
+         "any conduct the House dislikes",
+         "scope"
+        ],
+        [
+         "bringing charges against the House",
+         "reversed"
+        ],
+        [
+         "being dismissed from their office",
+         "true-irrelevant"
+        ],
+        [
+         "holding any other office",
+         "word-match"
+        ],
+        [
+         "making unpopular legal rulings",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "Judges impeached by the House are tried by the Senate and may then be removed.",
+         "true-irrelevant"
+        ],
+        [
+         "New York's constitution borrowed its rule for judges from this new federal plan.",
+         "reversed"
+        ],
+        [
+         "New York's constitution also allows its own judges to be impeached for misconduct.",
+         "scope"
+        ],
+        [
+         "Every branch of government should be held to account only through impeachment.",
+         "scope"
+        ],
+        [
+         "Impeachment holds judges to account, but only the voters can truly remove them.",
+         "half-right"
+        ],
+        [
+         "Judges should serve fixed terms so that they remain answerable to the people.",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "independence",
+         "true-irrelevant"
+        ],
+        [
+         "conduct",
+         "true-irrelevant"
+        ],
+        [
+         "occupant",
+         "reversed"
+        ],
+        [
+         "government",
+         "scope"
+        ],
+        [
+         "letter",
+         "plausible"
+        ],
+        [
+         "figure",
+         "plausible"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "growing too old to serve",
+       "losing the trust of voters",
+       "being tried by the Senate",
+       "being dismissed from their office",
+       "behaving badly in office",
+       "holding any other office",
+       "any conduct the House dislikes",
+       "making unpopular legal rulings",
+       "bringing charges against the House",
+       "behaving badly in private life"
+      ],
+      "probs": [
+       0.02,
+       0.02,
+       0.04,
+       0.04,
+       0.7,
+       0.02,
+       0.03,
+       0.03,
+       0.02,
+       0.08
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "Judges should serve fixed terms so that they remain answerable to the people.",
+       "Judges impeached by the House are tried by the Senate and may then be removed.",
+       "Judges should be removed whenever the Senate disagrees with their rulings.",
+       "New York's constitution also allows its own judges to be impeached for misconduct.",
+       "Every branch of government should be held to account only through impeachment.",
+       "New York's constitution borrowed its rule for judges from this new federal plan.",
+       "Impeachment holds judges to account, but only the voters can truly remove them.",
+       "Impeachment is a useful tool, but it threatens judges' needed independence.",
+       "Impeachment holds judges to account without weakening their needed independence.",
+       "Judges should be fully independent and never answer to anyone at all."
+      ],
+      "probs": [
+       0.02,
+       0.08,
+       0.01,
+       0.1,
+       0.02,
+       0.04,
+       0.02,
+       0.05,
+       0.64,
+       0.02
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "role",
+       "conduct",
+       "honesty",
+       "personality",
+       "figure",
+       "government",
+       "letter",
+       "occupant",
+       "independence",
+       "reputation"
+      ],
+      "probs": [
+       0.55,
+       0.06,
+       0.03,
+       0.08,
+       0.06,
+       0.02,
+       0.01,
+       0.03,
+       0.06,
+       0.1
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Excerpt from Federalist No. 79 on impeaching judges. 'They' in s2 is never named, but 'judicial character' and 'our own judges' in s3 make clear it means judges. The old-fashioned wording ('malconduct', 'are comprised in') is manageable for ages 16 to 18.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "behaving badly in office",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "being tried by the Senate",
+        "obviousWithoutReading": true,
+        "temptingWithText": true
+       },
+       {
+        "choice": "being dismissed from their office",
+        "obviousWithoutReading": true,
+        "temptingWithText": true
+       },
+       {
+        "choice": "behaving badly in private life",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "s2 says only 'malconduct' and never says 'in office'. The key works because the passage is about impeachment and removal from office. Two lures, 'being tried by the Senate' and 'being dismissed from their office', are consequences of impeachment, not reasons for it. Test-wise readers can reject them without the text ('impeached for being dismissed' makes no sense), though a careless reader might grab them by matching words in s2. A stronger distractor would be another plausible offense the text doesn't name, such as 'making unpopular rulings'."
+     },
+     {
+      "n": 2,
+      "choice": "Impeachment holds judges to account without weakening their needed independence.",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Judges impeached by the House are tried by the Senate and may then be removed.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "New York's constitution also allows its own judges to be impeached for misconduct.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Impeachment is a useful tool, but it threatens judges' needed independence.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Problem: the 'New York' choice uses outside knowledge, since the text says only 'our own Constitution' and never names New York. A reader can't check that choice against the passage. Rewrite it as 'The writer's own state constitution also allows its judges to be impeached.' Doing so makes it a fair lure, because it states the secondary clause of s3 rather than the main claim. The key is also slightly weaker than the text: it leaves out 'only', and the core claim is that impeachment is the only provision consistent with independence. Consider 'Impeachment is the only way to hold judges accountable that is consistent with their needed independence.' The first lure restates s2, not s3, and the third reverses the claim. Both are good lures."
+     },
+     {
+      "n": 3,
+      "choice": "role",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "conduct",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "independence",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "reputation",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "'Judicial character' means the nature or role of a judge. This is a good multiple-meaning item, because the common sense of 'character' (moral qualities or reputation) doesn't fit here. 'Conduct' tempts readers who remember 'malconduct' from s2. 'Independence' tempts by sitting right next to the word, but swapping it in gives 'independence of the judicial independence', which a careful reader will reject. 'Role' is also a bit loose, since 'nature' or 'office' would fit more exactly, but it is the only defensible choice."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "federalist-papers-t7-028#0",
+     "choice": "behaving badly in office",
+     "confidence": 0.6,
+     "basis": "knowledge",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-028#2",
+     "choice": "conduct",
+     "confidence": 0.5,
+     "basis": "knowledge",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-028#1",
+     "choice": "Impeachment holds judges to account without weakening their needed independence.",
+     "confidence": 0.6,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "federalist-papers-t7-028#0",
+     "choice": "behaving badly in office",
+     "confidence": 0.75,
+     "basis": "knowledge",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-028#1",
+     "choice": "Impeachment is a useful tool, but it threatens judges' needed independence.",
+     "confidence": 0.4,
+     "basis": "guess",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-028#2",
+     "choice": "conduct",
+     "confidence": 0.4,
+     "basis": "guess",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -1384,99 +1912,70 @@
   },
   "skills": [
    {
-    "skill": "details.key-details@T7",
+    "skill": "argument.evaluate@T7",
     "evidence": [
+     "s3",
      "s2"
     ],
-    "why": "Sentence 2 states what judges can be impeached for, a detail found only by reading the excerpt."
+    "why": "s3 states a clear claim: impeachment is the only way to hold judges responsible that still keeps them independent. A finding about other removal methods would directly support or weaken it."
    },
    {
-    "skill": "sentences.sentence-meaning@T7",
+    "skill": "details.cite-evidence@T7",
     "evidence": [
      "s3"
     ],
-    "why": "Sentence 3 is long and abstract, and a reader must restate its claim that impeachment is the only check that fits judicial independence."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "evidence": [
-     "s3"
-    ],
-    "why": "The word 'character' in 'the judicial character' carries an older meaning, the judge's role or office, not personality."
+    "why": "s3 ends by saying this is the same provision found in 'our own Constitution' for 'our own judges', which supports a claim that can be proved with one quotation."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, judges may be impeached for",
-    "answer": "behaving badly in office",
+    "skill": "argument.evaluate@T7",
+    "prompt": "The author claims that impeachment is the only way of holding judges responsible that still keeps judges independent. Which finding, if true, would most directly support this claim?",
+    "answer": "Where lawmakers could remove judges by a simple vote, judges often shaped rulings to please those lawmakers.",
     "lures": [
      [
-      "behaving badly in private life",
-      "half-right"
+      "Where judges could be impeached by the House, they often shaped rulings to please the House members.",
+      "reversed"
      ],
      [
-      "being dismissed from their office",
+      "Where judges could be impeached, convicted judges were also barred from holding any other public office.",
       "true-irrelevant"
      ],
      [
-      "being tried by the Senate",
+      "Where judges faced any kind of oversight at all, they lost nearly all of their independence in practice.",
+      "scope"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "In s3 the author says only impeachment fits 'the necessary independence' of judges, so evidence that an easier removal method made judges less independent supports him."
+   },
+   {
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The author suggests that the method for holding judges responsible is the same one already used in his own state. Which quotation from the text best supports this claim?",
+    "answer": "\"which we find in our own Constitution in respect to our own judges\"",
+    "lures": [
+     [
+      "\"This is the only provision on the point\"",
+      "scope"
+     ],
+     [
+      "\"the only provision on the point which is consistent with the necessary independence\"",
+      "true-irrelevant"
+     ],
+     [
+      "\"The precautions for their responsibility are comprised in the article respecting impeachments\"",
       "word-match"
      ]
     ],
     "evidence": [
-     "s2"
+     "s3"
     ],
     "kind": "stated",
-    "explain": "Sentence 2 says judges are 'liable to be impeached for malconduct,' which means bad conduct in office."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main point of sentence 3?",
-    "answer": "Impeachment holds judges to account without weakening their needed independence.",
-    "lures": [
-     [
-      "New York's constitution also allows its own judges to be impeached for misconduct.",
-      "scope"
-     ],
-     [
-      "Judges impeached by the House are tried by the Senate and may then be removed.",
-      "true-irrelevant"
-     ],
-     [
-      "Impeachment is a useful tool, but it threatens judges' needed independence.",
-      "half-right"
-     ]
-    ],
-    "evidence": [
-     "s3"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 3 calls impeachment the only check 'consistent with the necessary independence of the judicial character.'"
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in sentence 3, \"character\" most nearly means",
-    "answer": "role",
-    "lures": [
-     [
-      "independence",
-      "true-irrelevant"
-     ],
-     [
-      "conduct",
-      "true-irrelevant"
-     ],
-     [
-      "reputation",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s3"
-    ],
-    "kind": "inferred",
-    "explain": "In 'the judicial character' the word refers to the position or role of being a judge, not a person's traits."
+    "explain": "Only s3's phrase 'our own Constitution' and 'our own judges' links the plan to the author's own state."
    }
   ]
  },
@@ -1495,76 +1994,53 @@
   "mode": "select",
   "original": [
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, judges may be impeached for",
-    "answer": "behaving badly in office",
+    "skill": "argument.evaluate@T7",
+    "prompt": "The author claims that impeachment is the only way of holding judges responsible that still keeps judges independent. Which finding, if true, would most directly support this claim?",
+    "answer": "Where lawmakers could remove judges by a simple vote, judges often shaped rulings to please those lawmakers.",
     "lures": [
      [
-      "growing too old to serve",
-      "plausible"
-     ],
-     [
-      "losing the trust of voters",
-      "plausible"
-     ],
-     [
-      "being tried by the Senate",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 2 says judges are 'liable to be impeached for malconduct,' which means bad conduct in office."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main point of sentence 3?",
-    "answer": "Impeachment holds judges to account without weakening their needed independence.",
-    "lures": [
-     [
-      "Judges should be fully independent and never answer to anyone at all.",
+      "Where lawmakers could remove judges by a simple vote, judges ruled just as freely as other judges.",
       "opposite"
      ],
      [
-      "Impeachment is a useful tool, but it threatens judges' needed independence.",
-      "half-right"
+      "Where judges faced impeachment, the House brought charges far more often than the Senate convicted.",
+      "word-match"
      ],
      [
-      "Judges should be removed whenever the Senate disagrees with their rulings.",
+      "Judges who served for life were usually older and more experienced than judges with set terms.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s3"
+     "s3",
+     "s2"
     ],
     "kind": "inferred",
-    "explain": "Sentence 3 calls impeachment the only check 'consistent with the necessary independence of the judicial character.'"
+    "explain": "In s3 the author says only impeachment fits 'the necessary independence' of judges, so evidence that an easier removal method made judges less independent supports him."
    },
    {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in sentence 3, \"character\" most nearly means",
-    "answer": "role",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The author suggests that the method for holding judges responsible is the same one already used in his own state. Which quotation from the text best supports this claim?",
+    "answer": "\"which we find in our own Constitution in respect to our own judges\"",
     "lures": [
      [
-      "personality",
-      "plausible"
+      "\"the only provision on the point which is consistent with the necessary independence\"",
+      "true-irrelevant"
      ],
      [
-      "reputation",
-      "close"
+      "\"The precautions for their responsibility are comprised in the article respecting impeachments\"",
+      "word-match"
      ],
      [
-      "honesty",
-      "plausible"
+      "\"liable to be impeached for malconduct by the House of Representatives\"",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
      "s3"
     ],
-    "kind": "inferred",
-    "explain": "In 'the judicial character' the word refers to the position or role of being a judge, not a person's traits."
+    "kind": "stated",
+    "explain": "Only s3's phrase 'our own Constitution' and 'our own judges' links the plan to the author's own state."
    }
   ],
   "rounds": [],
@@ -1574,28 +2050,28 @@
      "n": 1,
      "more": [
       [
-       "behaving badly in private life",
-       "half-right"
-      ],
-      [
-       "any conduct the House dislikes",
-       "scope"
-      ],
-      [
-       "bringing charges against the House",
-       "reversed"
-      ],
-      [
-       "being dismissed from their office",
+       "Where judges could be impeached, convicted judges were also barred from holding any other public office.",
        "true-irrelevant"
       ],
       [
-       "holding any other office",
-       "word-match"
+       "Where judges faced any kind of oversight at all, they lost nearly all of their independence in practice.",
+       "scope"
       ],
       [
-       "making unpopular legal rulings",
+       "Where lawmakers could remove judges by a simple vote, judges ruled more cautiously but no less fairly.",
+       "half-right"
+      ],
+      [
+       "Where judges could be impeached by the House, they often shaped rulings to please the House members.",
+       "reversed"
+      ],
+      [
+       "Where judges were chosen by voters, they usually stayed in office longer than judges who were appointed.",
        "plausible"
+      ],
+      [
+       "Where the Senate tried impeachments, trials often lasted longer than the charging process in the House.",
+       "word-match"
       ]
      ]
     },
@@ -1603,57 +2079,28 @@
      "n": 2,
      "more": [
       [
-       "Judges impeached by the House are tried by the Senate and may then be removed.",
+       "\"and, if convicted, may be dismissed from office\"",
        "true-irrelevant"
       ],
       [
-       "New York's constitution borrowed its rule for judges from this new federal plan.",
-       "reversed"
+       "\"disqualified for holding any other\"",
+       "true-irrelevant"
       ],
       [
-       "New York's constitution also allows its own judges to be impeached for misconduct.",
+       "\"This is the only provision on the point\"",
        "scope"
       ],
       [
-       "Every branch of government should be held to account only through impeachment.",
-       "scope"
-      ],
-      [
-       "Impeachment holds judges to account, but only the voters can truly remove them.",
+       "\"consistent with the necessary independence of the judicial character, and is the only one\"",
        "half-right"
       ],
       [
-       "Judges should serve fixed terms so that they remain answerable to the people.",
-       "plausible"
-      ]
-     ]
-    },
-    {
-     "n": 3,
-     "more": [
-      [
-       "independence",
-       "true-irrelevant"
-      ],
-      [
-       "conduct",
-       "true-irrelevant"
-      ],
-      [
-       "occupant",
-       "reversed"
-      ],
-      [
-       "government",
-       "scope"
-      ],
-      [
-       "letter",
+       "\"They are liable to be impeached ... and tried by the Senate\"",
        "plausible"
       ],
       [
-       "figure",
-       "plausible"
+       "\"the article respecting impeachments\"",
+       "word-match"
       ]
      ]
     }
@@ -1663,82 +2110,55 @@
    {
     "n": 1,
     "options": [
-     "growing too old to serve",
-     "losing the trust of voters",
-     "being tried by the Senate",
-     "being dismissed from their office",
-     "behaving badly in office",
-     "holding any other office",
-     "any conduct the House dislikes",
-     "making unpopular legal rulings",
-     "bringing charges against the House",
-     "behaving badly in private life"
+     "Where judges faced impeachment, the House brought charges far more often than the Senate convicted.",
+     "Where judges could be impeached, convicted judges were also barred from holding any other public office.",
+     "Judges who served for life were usually older and more experienced than judges with set terms.",
+     "Where lawmakers could remove judges by a simple vote, judges often shaped rulings to please those lawmakers.",
+     "Where the Senate tried impeachments, trials often lasted longer than the charging process in the House.",
+     "Where judges could be impeached by the House, they often shaped rulings to please the House members.",
+     "Where lawmakers could remove judges by a simple vote, judges ruled just as freely as other judges.",
+     "Where lawmakers could remove judges by a simple vote, judges ruled more cautiously but no less fairly.",
+     "Where judges faced any kind of oversight at all, they lost nearly all of their independence in practice.",
+     "Where judges were chosen by voters, they usually stayed in office longer than judges who were appointed."
     ],
     "probs": [
      0.02,
+     0.03,
+     0.01,
+     0.8,
+     0.01,
+     0.05,
      0.02,
-     0.04,
-     0.04,
-     0.7,
      0.02,
      0.03,
-     0.03,
-     0.02,
-     0.08
+     0.01
     ]
    },
    {
     "n": 2,
     "options": [
-     "Judges should serve fixed terms so that they remain answerable to the people.",
-     "Judges impeached by the House are tried by the Senate and may then be removed.",
-     "Judges should be removed whenever the Senate disagrees with their rulings.",
-     "New York's constitution also allows its own judges to be impeached for misconduct.",
-     "Every branch of government should be held to account only through impeachment.",
-     "New York's constitution borrowed its rule for judges from this new federal plan.",
-     "Impeachment holds judges to account, but only the voters can truly remove them.",
-     "Impeachment is a useful tool, but it threatens judges' needed independence.",
-     "Impeachment holds judges to account without weakening their needed independence.",
-     "Judges should be fully independent and never answer to anyone at all."
+     "\"which we find in our own Constitution in respect to our own judges\"",
+     "\"the only provision on the point which is consistent with the necessary independence\"",
+     "\"the article respecting impeachments\"",
+     "\"They are liable to be impeached ... and tried by the Senate\"",
+     "\"The precautions for their responsibility are comprised in the article respecting impeachments\"",
+     "\"liable to be impeached for malconduct by the House of Representatives\"",
+     "\"consistent with the necessary independence of the judicial character, and is the only one\"",
+     "\"and, if convicted, may be dismissed from office\"",
+     "\"This is the only provision on the point\"",
+     "\"disqualified for holding any other\""
     ],
     "probs": [
-     0.02,
-     0.08,
+     0.88,
      0.01,
-     0.1,
-     0.02,
-     0.04,
-     0.02,
-     0.05,
-     0.64,
-     0.02
-    ]
-   },
-   {
-    "n": 3,
-    "options": [
-     "role",
-     "conduct",
-     "honesty",
-     "personality",
-     "figure",
-     "government",
-     "letter",
-     "occupant",
-     "independence",
-     "reputation"
-    ],
-    "probs": [
-     0.55,
-     0.06,
-     0.03,
-     0.08,
-     0.06,
+     0.01,
+     0.01,
      0.02,
      0.01,
+     0.01,
+     0.01,
      0.03,
-     0.06,
-     0.1
+     0.01
     ]
    }
   ],
@@ -1746,12 +2166,13 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Excerpt from Federalist No. 79 on impeaching judges. 'They' in s2 is never named, but 'judicial character' and 'our own judges' in s3 make clear it means judges. The old-fashioned wording ('malconduct', 'are comprised in') is manageable for ages 16 to 18.",
+  "appropriateNote": "A short excerpt from Federalist No. 79 about how judges can be held responsible. It is suitable for SAT-level readers. A few words are old-fashioned (\"malconduct,\" \"comprised in\"), but they are clear in context.",
   "questions": [
    {
     "n": 1,
-    "choice": "behaving badly in office",
+    "choice": "Where lawmakers could remove judges by a simple vote, judges often shaped rulings to please those lawmakers.",
     "evidence": [
+     "s3",
      "s2"
     ],
     "oneAnswer": true,
@@ -1759,26 +2180,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "being tried by the Senate",
-      "obviousWithoutReading": true,
-      "temptingWithText": true
-     },
-     {
-      "choice": "being dismissed from their office",
-      "obviousWithoutReading": true,
-      "temptingWithText": true
-     },
-     {
-      "choice": "behaving badly in private life",
+      "choice": "Where judges could be impeached, convicted judges were also barred from holding any other public office.",
       "obviousWithoutReading": false,
-      "temptingWithText": false
+      "temptingWithText": true
+     },
+     {
+      "choice": "Where judges could be impeached by the House, they often shaped rulings to please the House members.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Where judges faced any kind of oversight at all, they lost nearly all of their independence in practice.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s2 says only 'malconduct' and never says 'in office'. The key works because the passage is about impeachment and removal from office. Two lures, 'being tried by the Senate' and 'being dismissed from their office', are consequences of impeachment, not reasons for it. Test-wise readers can reject them without the text ('impeached for being dismissed' makes no sense), though a careless reader might grab them by matching words in s2. A stronger distractor would be another plausible offense the text doesn't name, such as 'making unpopular rulings'."
+    "note": "The author claims that impeachment is the only method of holding judges responsible that keeps them independent. Showing that an easier removal method damages independence supports that claim. The bar on holding other office only repeats a detail from s2 and is not evidence for the claim. The other two lures weaken the claim: one says impeachment itself harms independence, and the other says any oversight at all, impeachment included, destroys it. The lures are well built and the question tests evaluating support for an argument."
    },
    {
     "n": 2,
-    "choice": "Impeachment holds judges to account without weakening their needed independence.",
+    "choice": "\"which we find in our own Constitution in respect to our own judges\"",
     "evidence": [
      "s3"
     ],
@@ -1787,80 +2208,42 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Judges impeached by the House are tried by the Senate and may then be removed.",
+      "choice": "\"the only provision on the point which is consistent with the necessary independence\"",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "New York's constitution also allows its own judges to be impeached for misconduct.",
+      "choice": "\"The precautions for their responsibility are comprised in the article respecting impeachments\"",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "Impeachment is a useful tool, but it threatens judges' needed independence.",
+      "choice": "\"This is the only provision on the point\"",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "Problem: the 'New York' choice uses outside knowledge, since the text says only 'our own Constitution' and never names New York. A reader can't check that choice against the passage. Rewrite it as 'The writer's own state constitution also allows its judges to be impeached.' Doing so makes it a fair lure, because it states the secondary clause of s3 rather than the main claim. The key is also slightly weaker than the text: it leaves out 'only', and the core claim is that impeachment is the only provision consistent with independence. Consider 'Impeachment is the only way to hold judges accountable that is consistent with their needed independence.' The first lure restates s2, not s3, and the third reverses the claim. Both are good lures."
-   },
-   {
-    "n": 3,
-    "choice": "role",
-    "evidence": [
-     "s3"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "conduct",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "independence",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "reputation",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     }
-    ],
-    "note": "'Judicial character' means the nature or role of a judge. This is a good multiple-meaning item, because the common sense of 'character' (moral qualities or reputation) doesn't fit here. 'Conduct' tempts readers who remember 'malconduct' from s2. 'Independence' tempts by sitting right next to the word, but swapping it in gives 'independence of the judicial independence', which a careful reader will reject. 'Role' is also a bit loose, since 'nature' or 'office' would fit more exactly, but it is the only defensible choice."
+    "note": "Only the chosen quotation says the method matches the one already in the author's own constitution. The other three quotations are about independence, the impeachment article, or the method being the only one. Two of them come from the same sentence, s3, so they are good tempting lures. One problem: the prompt says \"his own state,\" but the excerpt never mentions a state. Readers can only know that \"our own Constitution\" means New York's if they have outside knowledge. Suggested rewording: \"...the same one already used under what the author calls 'our own Constitution.'\" The keyed answer is still the only defensible one."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "federalist-papers-t7-028#0",
-   "choice": "behaving badly in office",
-   "confidence": 0.6,
-   "basis": "knowledge",
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "federalist-papers-t7-028#2",
-   "choice": "conduct",
-   "confidence": 0.5,
-   "basis": "knowledge",
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
    "id": "federalist-papers-t7-028#1",
-   "choice": "Impeachment holds judges to account without weakening their needed independence.",
-   "confidence": 0.6,
-   "basis": "recall",
+   "choice": "\"which we find in our own Constitution in respect to our own judges\"",
+   "confidence": 0.85,
+   "basis": "wording",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-028#0",
+   "choice": "Where lawmakers could remove judges by a simple vote, judges often shaped rulings to please those lawmakers.",
+   "confidence": 0.8,
+   "basis": "knowledge",
    "model": {
     "model": "opus",
     "effort": "medium"
@@ -1870,9 +2253,9 @@
  "noPassage2": [
   {
    "id": "federalist-papers-t7-028#0",
-   "choice": "behaving badly in office",
-   "confidence": 0.75,
-   "basis": "knowledge",
+   "choice": "Where lawmakers could remove judges by a simple vote, judges often shaped rulings to please those lawmakers.",
+   "confidence": 0.6,
+   "basis": "recall",
    "model": {
     "model": "haiku",
     "effort": "medium"
@@ -1880,23 +2263,24 @@
   },
   {
    "id": "federalist-papers-t7-028#1",
-   "choice": "Impeachment is a useful tool, but it threatens judges' needed independence.",
-   "confidence": 0.4,
-   "basis": "guess",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "federalist-papers-t7-028#2",
-   "choice": "conduct",
-   "confidence": 0.4,
-   "basis": "guess",
+   "choice": "\"which we find in our own Constitution in respect to our own judges\"",
+   "confidence": 0.8,
+   "basis": "wording",
    "model": {
     "model": "haiku",
     "effort": "medium"
    }
   }
- ]
+ ],
+ "retag": {
+  "1": {
+   "from": "details.cite-evidence@T7",
+   "target": "details.cite-evidence@T7",
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   },
+   "graphVersion": 2
+  }
+ }
 }

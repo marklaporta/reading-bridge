@@ -1,7 +1,11 @@
 {
  "id": "age-of-innocence-t7-019",
  "band": "T7",
- "rerun": "adv3",
+ "force": [
+  "central.theme@T7",
+  "details.cite-evidence@T7",
+  "sentences.transitions@T7"
+ ],
  "previous": [
   {
    "writer": {
@@ -1587,6 +1591,371 @@
      }
     }
    ]
+  },
+  {
+   "rerun": "adv3",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The word 'note' in 'on a different note' has several common meanings, and the context points to a change in the sound of her voice."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "Her making a place for him on the bench, without rising, supports a clear inference that she welcomes him to sit with her."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the sentence, \"note\" most nearly means",
+      "answer": "tone",
+      "lures": [
+       [
+        "melody",
+        "scope"
+       ],
+       [
+        "written symbol",
+        "half-right"
+       ],
+       [
+        "message",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "She 'murmured again, on a different note,' so 'note' refers to the changed tone of her voice."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the sentence, what can most reasonably be inferred about how the woman responds to the man?",
+      "answer": "She invites him to sit beside her.",
+      "lures": [
+       [
+        "She welcomes anyone who comes near the bench.",
+        "scope"
+       ],
+       [
+        "She stays seated but sends him away.",
+        "half-right"
+       ],
+       [
+        "She wants him to leave her alone.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "She 'made a place for him on the bench' without rising, which suggests she wants him to sit with her."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the sentence, \"note\" most nearly means",
+      "answer": "tone",
+      "lures": [
+       [
+        "letter",
+        "plausible"
+       ],
+       [
+        "record",
+        "plausible"
+       ],
+       [
+        "notice",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "She 'murmured again, on a different note,' so 'note' refers to the changed tone of her voice."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the sentence, what can most reasonably be inferred about how the woman responds to the man?",
+      "answer": "She invites him to sit beside her.",
+      "lures": [
+       [
+        "She wants him to leave her alone.",
+        "opposite"
+       ],
+       [
+        "She stands up to greet him warmly.",
+        "close"
+       ],
+       [
+        "She is too surprised to speak at all.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "She 'made a place for him on the bench' without rising, which suggests she wants him to sit with her."
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "murmur",
+         "true-irrelevant"
+        ],
+        [
+         "place",
+         "true-irrelevant"
+        ],
+        [
+         "melody",
+         "scope"
+        ],
+        [
+         "written symbol",
+         "half-right"
+        ],
+        [
+         "remark",
+         "close"
+        ],
+        [
+         "message",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "He keeps standing and looks down at her.",
+         "true-irrelevant"
+        ],
+        [
+         "She welcomes anyone who comes near the bench.",
+         "scope"
+        ],
+        [
+         "She stays seated but sends him away.",
+         "half-right"
+        ],
+        [
+         "He invites her to sit beside him.",
+         "reversed"
+        ],
+        [
+         "She makes room but asks him to stand.",
+         "half-right"
+        ],
+        [
+         "She asks him to join her on a walk.",
+         "plausible"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "tone",
+       "message",
+       "place",
+       "letter",
+       "melody",
+       "murmur",
+       "notice",
+       "record",
+       "remark",
+       "written symbol"
+      ],
+      "probs": [
+       0.34,
+       0.18,
+       0.02,
+       0.06,
+       0.07,
+       0.03,
+       0.1,
+       0.07,
+       0.07,
+       0.06
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "He invites her to sit beside him.",
+       "She wants him to leave her alone.",
+       "She asks him to join her on a walk.",
+       "She stands up to greet him warmly.",
+       "She invites him to sit beside her.",
+       "She makes room but asks him to stand.",
+       "She is too surprised to speak at all.",
+       "She welcomes anyone who comes near the bench.",
+       "He keeps standing and looks down at her.",
+       "She stays seated but sends him away."
+      ],
+      "probs": [
+       0.04,
+       0.08,
+       0.04,
+       0.07,
+       0.55,
+       0.03,
+       0.04,
+       0.06,
+       0.03,
+       0.06
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A short literary excerpt with no content problems for readers aged 16 to 18. The older phrasing is clear.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "tone",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "message",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "melody",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "written symbol",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "\"On a different note\" describes the way she says \"Oh\" again, so the meaning is tone of voice. \"Melody\" tempts readers who take the musical sense of \"note\" too literally. \"Message\" tempts readers who know \"note\" as a short written message. \"Written symbol\" is less tempting because she is speaking, not writing. This tests multiple-meaning vocabulary well."
+     },
+     {
+      "n": 2,
+      "choice": "She invites him to sit beside her.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "She wants him to leave her alone.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "She welcomes anyone who comes near the bench.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "She stays seated but sends him away.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "\"Made a place for him on the bench\" directly supports the key. \"Stays seated but sends him away\" uses \"without rising\" from the text but then contradicts it, so careless readers may choose it. \"Welcomes anyone\" overgeneralizes; the text says \"for him.\" The inference is quite close to the literal text, so this is an easy strongest-inference item, but it still fits the skill."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "age-of-innocence-t7-019#0",
+     "choice": "tone",
+     "confidence": 0.6,
+     "basis": "wording",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "age-of-innocence-t7-019#1",
+     "choice": "She invites him to sit beside her.",
+     "confidence": 0.5,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "age-of-innocence-t7-019#0",
+     "choice": "tone",
+     "confidence": 0.35,
+     "basis": "guess",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "age-of-innocence-t7-019#1",
+     "choice": "She wants him to leave her alone.",
+     "confidence": 0.3,
+     "basis": "guess",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -1594,362 +1963,15 @@
    "ok": true,
    "issues": []
   },
-  "skills": [
-   {
-    "skill": "words.multiple-meaning@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The word 'note' in 'on a different note' has several common meanings, and the context points to a change in the sound of her voice."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "Her making a place for him on the bench, without rising, supports a clear inference that she welcomes him to sit with her."
-   }
-  ],
-  "questions": [
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the sentence, \"note\" most nearly means",
-    "answer": "tone",
-    "lures": [
-     [
-      "melody",
-      "scope"
-     ],
-     [
-      "written symbol",
-      "half-right"
-     ],
-     [
-      "message",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "She 'murmured again, on a different note,' so 'note' refers to the changed tone of her voice."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the sentence, what can most reasonably be inferred about how the woman responds to the man?",
-    "answer": "She invites him to sit beside her.",
-    "lures": [
-     [
-      "She welcomes anyone who comes near the bench.",
-      "scope"
-     ],
-     [
-      "She stays seated but sends him away.",
-      "half-right"
-     ],
-     [
-      "She wants him to leave her alone.",
-      "opposite"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "She 'made a place for him on the bench' without rising, which suggests she wants him to sit with her."
-   }
-  ]
+  "skills": [],
+  "questions": []
  },
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "opus",
    "effort": "high"
-  },
-  "reviewer": {
-   "model": "opus",
-   "effort": "high"
   }
  },
- "adv": {
-  "mode": "select",
-  "original": [
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the sentence, \"note\" most nearly means",
-    "answer": "tone",
-    "lures": [
-     [
-      "letter",
-      "plausible"
-     ],
-     [
-      "record",
-      "plausible"
-     ],
-     [
-      "notice",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "She 'murmured again, on a different note,' so 'note' refers to the changed tone of her voice."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the sentence, what can most reasonably be inferred about how the woman responds to the man?",
-    "answer": "She invites him to sit beside her.",
-    "lures": [
-     [
-      "She wants him to leave her alone.",
-      "opposite"
-     ],
-     [
-      "She stands up to greet him warmly.",
-      "close"
-     ],
-     [
-      "She is too surprised to speak at all.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "She 'made a place for him on the bench' without rising, which suggests she wants him to sit with her."
-   }
-  ],
-  "rounds": [],
-  "candidates": {
-   "questions": [
-    {
-     "n": 1,
-     "more": [
-      [
-       "murmur",
-       "true-irrelevant"
-      ],
-      [
-       "place",
-       "true-irrelevant"
-      ],
-      [
-       "melody",
-       "scope"
-      ],
-      [
-       "written symbol",
-       "half-right"
-      ],
-      [
-       "remark",
-       "close"
-      ],
-      [
-       "message",
-       "plausible"
-      ]
-     ]
-    },
-    {
-     "n": 2,
-     "more": [
-      [
-       "He keeps standing and looks down at her.",
-       "true-irrelevant"
-      ],
-      [
-       "She welcomes anyone who comes near the bench.",
-       "scope"
-      ],
-      [
-       "She stays seated but sends him away.",
-       "half-right"
-      ],
-      [
-       "He invites her to sit beside him.",
-       "reversed"
-      ],
-      [
-       "She makes room but asks him to stand.",
-       "half-right"
-      ],
-      [
-       "She asks him to join her on a walk.",
-       "plausible"
-      ]
-     ]
-    }
-   ]
-  },
-  "rank": [
-   {
-    "n": 1,
-    "options": [
-     "tone",
-     "message",
-     "place",
-     "letter",
-     "melody",
-     "murmur",
-     "notice",
-     "record",
-     "remark",
-     "written symbol"
-    ],
-    "probs": [
-     0.34,
-     0.18,
-     0.02,
-     0.06,
-     0.07,
-     0.03,
-     0.1,
-     0.07,
-     0.07,
-     0.06
-    ]
-   },
-   {
-    "n": 2,
-    "options": [
-     "He invites her to sit beside him.",
-     "She wants him to leave her alone.",
-     "She asks him to join her on a walk.",
-     "She stands up to greet him warmly.",
-     "She invites him to sit beside her.",
-     "She makes room but asks him to stand.",
-     "She is too surprised to speak at all.",
-     "She welcomes anyone who comes near the bench.",
-     "He keeps standing and looks down at her.",
-     "She stays seated but sends him away."
-    ],
-    "probs": [
-     0.04,
-     0.08,
-     0.04,
-     0.07,
-     0.55,
-     0.03,
-     0.04,
-     0.06,
-     0.03,
-     0.06
-    ]
-   }
-  ],
-  "done": true
- },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "A short literary excerpt with no content problems for readers aged 16 to 18. The older phrasing is clear.",
-  "questions": [
-   {
-    "n": 1,
-    "choice": "tone",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "message",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "melody",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "written symbol",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     }
-    ],
-    "note": "\"On a different note\" describes the way she says \"Oh\" again, so the meaning is tone of voice. \"Melody\" tempts readers who take the musical sense of \"note\" too literally. \"Message\" tempts readers who know \"note\" as a short written message. \"Written symbol\" is less tempting because she is speaking, not writing. This tests multiple-meaning vocabulary well."
-   },
-   {
-    "n": 2,
-    "choice": "She invites him to sit beside her.",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "She wants him to leave her alone.",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     },
-     {
-      "choice": "She welcomes anyone who comes near the bench.",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     },
-     {
-      "choice": "She stays seated but sends him away.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     }
-    ],
-    "note": "\"Made a place for him on the bench\" directly supports the key. \"Stays seated but sends him away\" uses \"without rising\" from the text but then contradicts it, so careless readers may choose it. \"Welcomes anyone\" overgeneralizes; the text says \"for him.\" The inference is quite close to the literal text, so this is an easy strongest-inference item, but it still fits the skill."
-   }
-  ]
- },
- "done": true,
- "noPassage": [
-  {
-   "id": "age-of-innocence-t7-019#0",
-   "choice": "tone",
-   "confidence": 0.6,
-   "basis": "wording",
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "age-of-innocence-t7-019#1",
-   "choice": "She invites him to sit beside her.",
-   "confidence": 0.5,
-   "basis": "recall",
-   "model": {
-    "model": "opus",
-    "effort": "medium"
-   }
-  }
- ],
- "noPassage2": [
-  {
-   "id": "age-of-innocence-t7-019#0",
-   "choice": "tone",
-   "confidence": 0.35,
-   "basis": "guess",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "age-of-innocence-t7-019#1",
-   "choice": "She wants him to leave her alone.",
-   "confidence": 0.3,
-   "basis": "guess",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  }
- ]
+ "done": true
 }

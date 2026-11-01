@@ -1,7 +1,11 @@
 {
  "id": "federalist-papers-t7-003",
  "band": "T7",
- "rerun": "full1",
+ "force": [
+  "argument.evaluate@T7",
+  "details.cite-evidence@T7",
+  "sentences.transitions@T7"
+ ],
  "previous": [
   {
    "writer": {
@@ -928,6 +932,537 @@
      }
     ]
    }
+  },
+  {
+   "rerun": "full1",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "structure.text-structure@T7",
+      "evidence": [
+       "s2",
+       "s3",
+       "s4"
+      ],
+      "why": "Sentence 3 turns the passage from a broad answer (s2) to a more specific one (s4), so a fair question can ask what it does."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "'Admits of' is used in its less common sense of 'allows for,' not 'confesses.'"
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s4"
+      ],
+      "why": "Sentence 4 is long and tricky, and its point can be put in plain words."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "structure.text-structure@T7",
+      "prompt": "Which choice best describes the function of sentence 3 (\"But, unfortunately for us, the question admits of a more particular answer\") in the passage?",
+      "answer": "It moves from a general answer to a more specific one.",
+      "lures": [
+       [
+        "It moves to a specific answer, one the author finds reassuring.",
+        "half-right"
+       ],
+       [
+        "It notes that the States share the motives of all other nations.",
+        "true-irrelevant"
+       ],
+       [
+        "It admits the answer is unfortunate for the author's opponents.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3",
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 2 gives a broad answer, and sentence 3 says there is a 'more particular' answer, which sentence 4 begins to give."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in sentence 3, \"admits of\" most nearly means",
+      "answer": "allows for",
+      "lures": [
+       [
+        "permits and requires",
+        "half-right"
+       ],
+       [
+        "is put forward",
+        "true-irrelevant"
+       ],
+       [
+        "accepts as true",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "The question 'admits of a more particular answer' means it allows for a more specific answer."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of sentence 4?",
+      "answer": "Quarrels seen under the union hint at worse ones without it.",
+      "lures": [
+       [
+        "The States have disagreed even under a federal constitution.",
+        "scope"
+       ],
+       [
+        "Quarrels seen under the union show the union itself is failing.",
+        "half-right"
+       ],
+       [
+        "Quarrels under the union prove the States will surely go to war.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 4 says that disputes seen even under a federal constitution let us judge what might happen if its limits were removed."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "structure.text-structure@T7",
+      "prompt": "Which choice best describes the function of sentence 3 (\"But, unfortunately for us, the question admits of a more particular answer\") in the passage?",
+      "answer": "It moves from a general answer to a more specific one.",
+      "lures": [
+       [
+        "It admits the opening question cannot really be answered.",
+        "opposite"
+       ],
+       [
+        "It restates the general answer given in the sentence before.",
+        "close"
+       ],
+       [
+        "It rejects the general answer as too extreme to be true.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3",
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 2 gives a broad answer, and sentence 3 says there is a 'more particular' answer, which sentence 4 begins to give."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in sentence 3, \"admits of\" most nearly means",
+      "answer": "allows for",
+      "lures": [
+       [
+        "confesses to",
+        "plausible"
+       ],
+       [
+        "lets in",
+        "literal"
+       ],
+       [
+        "accepts as true",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "The question 'admits of a more particular answer' means it allows for a more specific answer."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of sentence 4?",
+      "answer": "Quarrels seen under the union hint at worse ones without it.",
+      "lures": [
+       [
+        "Without a federal union, the States would have no reason to quarrel.",
+        "opposite"
+       ],
+       [
+        "Quarrels between the States have been caused mainly by foreign nations.",
+        "plausible"
+       ],
+       [
+        "Every nation in history has gone to war for the same reasons.",
+        "true-irrelevant"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 4 says that disputes seen even under a federal constitution let us judge what might happen if its limits were removed."
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "It notes that the States share the motives of all other nations.",
+         "true-irrelevant"
+        ],
+        [
+         "It shifts the whole essay from history to the present day.",
+         "scope"
+        ],
+        [
+         "It moves to a specific answer, one the author finds reassuring.",
+         "half-right"
+        ],
+        [
+         "It moves from a specific answer to a more general one.",
+         "reversed"
+        ],
+        [
+         "It grants that the opponents' question is a fair one to ask.",
+         "plausible"
+        ],
+        [
+         "It admits the answer is unfortunate for the author's opponents.",
+         "word-match"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "is put forward",
+         "true-irrelevant"
+        ],
+        [
+         "insists upon",
+         "scope"
+        ],
+        [
+         "permits and requires",
+         "half-right"
+        ],
+        [
+         "results from",
+         "reversed"
+        ],
+        [
+         "rules out",
+         "opposite"
+        ],
+        [
+         "gives way to",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "Opponents ask, with seeming triumph, why the States would fight.",
+         "true-irrelevant"
+        ],
+        [
+         "The States have disagreed even under a federal constitution.",
+         "scope"
+        ],
+        [
+         "Quarrels seen under the union show the union itself is failing.",
+         "half-right"
+        ],
+        [
+         "The union's restraints have caused the quarrels among the States.",
+         "reversed"
+        ],
+        [
+         "The States' quarrels so far have been too minor to judge by.",
+         "opposite"
+        ],
+        [
+         "Quarrels under the union prove the States will surely go to war.",
+         "close"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "It moves to a specific answer, one the author finds reassuring.",
+       "It grants that the opponents' question is a fair one to ask.",
+       "It rejects the general answer as too extreme to be true.",
+       "It restates the general answer given in the sentence before.",
+       "It moves from a general answer to a more specific one.",
+       "It admits the opening question cannot really be answered.",
+       "It admits the answer is unfortunate for the author's opponents.",
+       "It moves from a specific answer to a more general one.",
+       "It shifts the whole essay from history to the present day.",
+       "It notes that the States share the motives of all other nations."
+      ],
+      "probs": [
+       0.04,
+       0.02,
+       0.02,
+       0.02,
+       0.82,
+       0.01,
+       0.03,
+       0.01,
+       0.01,
+       0.02
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "is put forward",
+       "accepts as true",
+       "rules out",
+       "insists upon",
+       "confesses to",
+       "results from",
+       "allows for",
+       "lets in",
+       "gives way to",
+       "permits and requires"
+      ],
+      "probs": [
+       0.01,
+       0.03,
+       0.01,
+       0.01,
+       0.02,
+       0.01,
+       0.85,
+       0.02,
+       0.01,
+       0.03
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "The States' quarrels so far have been too minor to judge by.",
+       "Quarrels under the union prove the States will surely go to war.",
+       "The States have disagreed even under a federal constitution.",
+       "Quarrels seen under the union hint at worse ones without it.",
+       "Without a federal union, the States would have no reason to quarrel.",
+       "The union's restraints have caused the quarrels among the States.",
+       "Opponents ask, with seeming triumph, why the States would fight.",
+       "Quarrels seen under the union show the union itself is failing.",
+       "Every nation in history has gone to war for the same reasons.",
+       "Quarrels between the States have been caused mainly by foreign nations."
+      ],
+      "probs": [
+       0.02,
+       0.04,
+       0.06,
+       0.8,
+       0.01,
+       0.02,
+       0.01,
+       0.02,
+       0.01,
+       0.01
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain excerpt from Federalist No. 6 (Hamilton). The content suits SAT readers. The archaic phrasing ('admits of', 'within our immediate contemplation') is typical of SAT founding-document passages and should not confuse readers aged 16 to 18.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "It moves from a general answer to a more specific one.",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It moves to a specific answer, one the author finds reassuring.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "It admits the answer is unfortunate for the author's opponents.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It notes that the States share the motives of all other nations.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Sentence 2 gives the 'full' general answer (the same inducements as all nations), and sentence 3 turns to a 'more particular' one. Choice A is contradicted by 'unfortunately' and is only weakly tempting. Choice C misreads 'unfortunately for us'. Choice D describes the function of sentence 2, not sentence 3."
+     },
+     {
+      "n": 2,
+      "choice": "allows for",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "is put forward",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "accepts as true",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "permits and requires",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "'Admits of' here means 'allows for / is open to', which is a good multiple-meaning test against 'admit' = 'concede' (choice B). Choice D is awkwardly built: it pairs a correct sense ('permits') with an incorrect one ('requires'), so test-wise students may reject it for its internal tension. Consider replacing it with a single-sense distractor such as 'confesses to' or 'lets in'."
+     },
+     {
+      "n": 3,
+      "choice": "Quarrels seen under the union hint at worse ones without it.",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Quarrels under the union prove the States will surely go to war.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The States have disagreed even under a federal constitution.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Quarrels seen under the union show the union itself is failing.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Choice A overstates the claim: the text says experience lets us 'form a judgment of what might be expected', not that it proves certain war. Choice B is literally true but is only the premise, not the main point, which is the inference about what would happen 'if those restraints were removed'. B is the strongest lure, and 'main point' is the deciding qualifier, so the answer holds. The word 'worse' in choice C is inferred from 'tendency' plus the war context rather than stated outright, but it is defensible."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "federalist-papers-t7-003#1",
+     "choice": "allows for",
+     "confidence": 0.6,
+     "basis": "wording",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-003#0",
+     "choice": "It moves from a general answer to a more specific one.",
+     "confidence": 0.85,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-003#2",
+     "choice": "Quarrels seen under the union hint at worse ones without it.",
+     "confidence": 0.85,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "federalist-papers-t7-003#0",
+     "choice": "It moves from a general answer to a more specific one.",
+     "confidence": 0.7,
+     "basis": "wording",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-003#1",
+     "choice": "allows for",
+     "confidence": 0.8,
+     "basis": "knowledge",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-003#2",
+     "choice": "Quarrels seen under the union hint at worse ones without it.",
+     "confidence": 0.7,
+     "basis": "knowledge",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -937,103 +1472,101 @@
   },
   "skills": [
    {
-    "skill": "structure.text-structure@T7",
+    "skill": "sentences.transitions@T7",
     "evidence": [
      "s2",
-     "s3",
-     "s4"
-    ],
-    "why": "Sentence 3 turns the passage from a broad answer (s2) to a more specific one (s4), so a fair question can ask what it does."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "evidence": [
      "s3"
     ],
-    "why": "'Admits of' is used in its less common sense of 'allows for,' not 'confesses.'"
+    "why": "'But' opening s3 turns from the general answer in s2 to a more particular one."
    },
    {
-    "skill": "sentences.sentence-meaning@T7",
+    "skill": "details.cite-evidence@T7",
     "evidence": [
      "s4"
     ],
-    "why": "Sentence 4 is long and tricky, and its point can be put in plain words."
+    "why": "s4 states that Americans already have enough experience of disputes among the states to judge what would happen without federal limits."
+   },
+   {
+    "skill": "argument.evaluate@T7",
+    "evidence": [
+     "s4"
+    ],
+    "why": "s4 claims that causes of conflict among the states already exist under a federal constitution, so a finding about past quarrels would support it."
    }
   ],
   "questions": [
    {
-    "skill": "structure.text-structure@T7",
-    "prompt": "Which choice best describes the function of sentence 3 (\"But, unfortunately for us, the question admits of a more particular answer\") in the passage?",
-    "answer": "It moves from a general answer to a more specific one.",
+    "skill": "sentences.transitions@T7",
+    "prompt": "Sentence 3 begins with the word \"But.\" How does sentence 3 relate to sentence 2?",
+    "answer": "It turns from a general answer to a more specific one.",
     "lures": [
      [
-      "It moves to a specific answer, one the author finds reassuring.",
-      "half-right"
+      "It turns from one general answer to a full list of specific causes.",
+      "scope"
      ],
      [
-      "It notes that the States share the motives of all other nations.",
-      "true-irrelevant"
+      "It turns from a specific answer to a more general one.",
+      "reversed"
      ],
      [
-      "It admits the answer is unfortunate for the author's opponents.",
-      "word-match"
+      "It gives the result that follows from the answer in sentence 2.",
+      "plausible"
      ]
     ],
     "evidence": [
      "s2",
-     "s3",
-     "s4"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 2 gives a broad answer, and sentence 3 says there is a 'more particular' answer, which sentence 4 begins to give."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in sentence 3, \"admits of\" most nearly means",
-    "answer": "allows for",
-    "lures": [
-     [
-      "permits and requires",
-      "half-right"
-     ],
-     [
-      "is put forward",
-      "true-irrelevant"
-     ],
-     [
-      "accepts as true",
-      "close"
-     ]
-    ],
-    "evidence": [
      "s3"
     ],
     "kind": "inferred",
-    "explain": "The question 'admits of a more particular answer' means it allows for a more specific answer."
+    "explain": "Sentence 2 gives a broad answer, and sentence 3 says the question also 'admits of a more particular answer.'"
    },
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main point of sentence 4?",
-    "answer": "Quarrels seen under the union hint at worse ones without it.",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The author claims that Americans have already seen enough of the states' disagreements to predict what would happen if federal limits were removed. Which quotation best supports this claim?",
+    "answer": "\"we have had sufficient experience to enable us to form a judgment\"",
     "lures": [
      [
-      "The States have disagreed even under a federal constitution.",
+      "\"There are causes of differences within our immediate contemplation\"",
       "scope"
      ],
      [
-      "Quarrels seen under the union show the union itself is failing.",
+      "\"of what might be expected if those restraints were removed\"",
       "half-right"
      ],
      [
-      "Quarrels under the union prove the States will surely go to war.",
-      "close"
+      "\"even under the restraints of a federal constitution\"",
+      "true-irrelevant"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 4 says Americans have had 'sufficient experience' to judge what might be expected without federal restraints."
+   },
+   {
+    "skill": "argument.evaluate@T7",
+    "prompt": "The author claims that the states already have causes for dispute, even while they are bound by a federal constitution. Which finding, if true, would most directly support this claim?",
+    "answer": "The states have had several serious quarrels with one another under the current union.",
+    "lures": [
+     [
+      "The states began quarreling only after they stopped being bound by a constitution.",
+      "reversed"
+     ],
+     [
+      "The states have had serious quarrels under the union, but only with European powers.",
+      "half-right"
+     ],
+     [
+      "Provinces within every nation in history have quarreled with one another.",
+      "scope"
      ]
     ],
     "evidence": [
      "s4"
     ],
     "kind": "inferred",
-    "explain": "Sentence 4 says that disputes seen even under a federal constitution let us judge what might happen if its limits were removed."
+    "explain": "Sentence 4 points to disputes that have arisen 'even under the restraints of a federal constitution,' so past quarrels among the states would support the claim directly."
    }
   ]
  },
@@ -1052,78 +1585,77 @@
   "mode": "select",
   "original": [
    {
-    "skill": "structure.text-structure@T7",
-    "prompt": "Which choice best describes the function of sentence 3 (\"But, unfortunately for us, the question admits of a more particular answer\") in the passage?",
-    "answer": "It moves from a general answer to a more specific one.",
+    "skill": "sentences.transitions@T7",
+    "prompt": "Sentence 3 begins with the word \"But.\" How does sentence 3 relate to sentence 2?",
+    "answer": "It turns from a general answer to a more specific one.",
     "lures": [
      [
-      "It admits the opening question cannot really be answered.",
-      "opposite"
+      "It gives the result that follows from the answer in sentence 2.",
+      "plausible"
      ],
      [
-      "It restates the general answer given in the sentence before.",
+      "It adds another general answer like the one in sentence 2.",
       "close"
      ],
      [
-      "It rejects the general answer as too extreme to be true.",
-      "plausible"
+      "It admits that the answer in sentence 2 is mistaken.",
+      "opposite"
      ]
     ],
     "evidence": [
      "s2",
-     "s3",
-     "s4"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 2 gives a broad answer, and sentence 3 says there is a 'more particular' answer, which sentence 4 begins to give."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in sentence 3, \"admits of\" most nearly means",
-    "answer": "allows for",
-    "lures": [
-     [
-      "confesses to",
-      "plausible"
-     ],
-     [
-      "lets in",
-      "literal"
-     ],
-     [
-      "accepts as true",
-      "close"
-     ]
-    ],
-    "evidence": [
      "s3"
     ],
     "kind": "inferred",
-    "explain": "The question 'admits of a more particular answer' means it allows for a more specific answer."
+    "explain": "Sentence 2 gives a broad answer, and sentence 3 says the question also 'admits of a more particular answer.'"
    },
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main point of sentence 4?",
-    "answer": "Quarrels seen under the union hint at worse ones without it.",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The author claims that Americans have already seen enough of the states' disagreements to predict what would happen if federal limits were removed. Which quotation best supports this claim?",
+    "answer": "\"we have had sufficient experience to enable us to form a judgment\"",
     "lures": [
      [
-      "Without a federal union, the States would have no reason to quarrel.",
-      "opposite"
+      "\"unfortunately for us, the question admits of a more particular answer\"",
+      "close"
      ],
      [
-      "Quarrels between the States have been caused mainly by foreign nations.",
-      "plausible"
+      "\"what inducements could the States have, if disunited, to make war\"",
+      "word-match"
      ],
      [
-      "Every nation in history has gone to war for the same reasons.",
+      "\"which have, at different times, deluged in blood all the nations in the world\"",
       "true-irrelevant"
      ]
     ],
     "evidence": [
      "s4"
     ],
+    "kind": "stated",
+    "explain": "Sentence 4 says Americans have had 'sufficient experience' to judge what might be expected without federal restraints."
+   },
+   {
+    "skill": "argument.evaluate@T7",
+    "prompt": "The author claims that the states already have causes for dispute, even while they are bound by a federal constitution. Which finding, if true, would most directly support this claim?",
+    "answer": "The states have had several serious quarrels with one another under the current union.",
+    "lures": [
+     [
+      "Nations around the world have often gone to war over land and wealth.",
+      "close"
+     ],
+     [
+      "The states have settled every disagreement peacefully under the current union.",
+      "opposite"
+     ],
+     [
+      "Many people have argued that separate states would have no reason to fight.",
+      "reported"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
     "kind": "inferred",
-    "explain": "Sentence 4 says that disputes seen even under a federal constitution let us judge what might happen if its limits were removed."
+    "explain": "Sentence 4 points to disputes that have arisen 'even under the restraints of a federal constitution,' so past quarrels among the states would support the claim directly."
    }
   ],
   "rounds": [],
@@ -1133,28 +1665,28 @@
      "n": 1,
      "more": [
       [
-       "It notes that the States share the motives of all other nations.",
-       "true-irrelevant"
-      ],
-      [
-       "It shifts the whole essay from history to the present day.",
-       "scope"
-      ],
-      [
-       "It moves to a specific answer, one the author finds reassuring.",
-       "half-right"
-      ],
-      [
-       "It moves from a specific answer to a more general one.",
+       "It turns from a specific answer to a more general one.",
        "reversed"
       ],
       [
-       "It grants that the opponents' question is a fair one to ask.",
+       "It turns from a general answer to a question of its own.",
+       "half-right"
+      ],
+      [
+       "It shows the author's regret, as the words \"unfortunately for us\" make clear.",
+       "true-irrelevant"
+      ],
+      [
+       "It turns from one general answer to a full list of specific causes.",
+       "scope"
+      ],
+      [
+       "It dismisses the question in sentence 1 as not worth answering.",
        "plausible"
       ],
       [
-       "It admits the answer is unfortunate for the author's opponents.",
-       "word-match"
+       "It qualifies sentence 2 by limiting its answer to the American states.",
+       "close"
       ]
      ]
     },
@@ -1162,28 +1694,28 @@
      "n": 2,
      "more": [
       [
-       "is put forward",
-       "true-irrelevant"
-      ],
-      [
-       "insists upon",
+       "\"There are causes of differences within our immediate contemplation\"",
        "scope"
       ],
       [
-       "permits and requires",
+       "\"even under the restraints of a federal constitution\"",
+       "true-irrelevant"
+      ],
+      [
+       "\"of what might be expected if those restraints were removed\"",
        "half-right"
       ],
       [
-       "results from",
+       "\"with an air of seeming triumph, what inducements could the States have\"",
        "reversed"
       ],
       [
-       "rules out",
-       "opposite"
+       "\"It would be a full answer to this question to say\"",
+       "true-irrelevant"
       ],
       [
-       "gives way to",
-       "plausible"
+       "\"precisely the same inducements which have, at different times\"",
+       "word-match"
       ]
      ]
     },
@@ -1191,27 +1723,27 @@
      "n": 3,
      "more": [
       [
-       "Opponents ask, with seeming triumph, why the States would fight.",
-       "true-irrelevant"
-      ],
-      [
-       "The States have disagreed even under a federal constitution.",
-       "scope"
-      ],
-      [
-       "Quarrels seen under the union show the union itself is failing.",
-       "half-right"
-      ],
-      [
-       "The union's restraints have caused the quarrels among the States.",
+       "The states began quarreling only after they stopped being bound by a constitution.",
        "reversed"
       ],
       [
-       "The States' quarrels so far have been too minor to judge by.",
-       "opposite"
+       "The states have had serious quarrels under the union, but only with European powers.",
+       "half-right"
       ],
       [
-       "Quarrels under the union prove the States will surely go to war.",
+       "Provinces within every nation in history have quarreled with one another.",
+       "scope"
+      ],
+      [
+       "The federal constitution places real limits on what the states may do.",
+       "true-irrelevant"
+      ],
+      [
+       "The states would grow richer if they separated into smaller nations.",
+       "plausible"
+      ],
+      [
+       "Disunited states in other lands have often turned against one another.",
        "close"
       ]
      ]
@@ -1222,82 +1754,82 @@
    {
     "n": 1,
     "options": [
-     "It moves to a specific answer, one the author finds reassuring.",
-     "It grants that the opponents' question is a fair one to ask.",
-     "It rejects the general answer as too extreme to be true.",
-     "It restates the general answer given in the sentence before.",
-     "It moves from a general answer to a more specific one.",
-     "It admits the opening question cannot really be answered.",
-     "It admits the answer is unfortunate for the author's opponents.",
-     "It moves from a specific answer to a more general one.",
-     "It shifts the whole essay from history to the present day.",
-     "It notes that the States share the motives of all other nations."
+     "It turns from a general answer to a more specific one.",
+     "It adds another general answer like the one in sentence 2.",
+     "It qualifies sentence 2 by limiting its answer to the American states.",
+     "It dismisses the question in sentence 1 as not worth answering.",
+     "It gives the result that follows from the answer in sentence 2.",
+     "It turns from one general answer to a full list of specific causes.",
+     "It turns from a specific answer to a more general one.",
+     "It shows the author's regret, as the words \"unfortunately for us\" make clear.",
+     "It admits that the answer in sentence 2 is mistaken.",
+     "It turns from a general answer to a question of its own."
     ],
     "probs": [
+     0.8,
+     0.03,
+     0.03,
+     0.01,
+     0.03,
      0.04,
      0.02,
      0.02,
-     0.02,
-     0.82,
      0.01,
-     0.03,
-     0.01,
-     0.01,
-     0.02
+     0.01
     ]
    },
    {
     "n": 2,
     "options": [
-     "is put forward",
-     "accepts as true",
-     "rules out",
-     "insists upon",
-     "confesses to",
-     "results from",
-     "allows for",
-     "lets in",
-     "gives way to",
-     "permits and requires"
+     "\"even under the restraints of a federal constitution\"",
+     "\"what inducements could the States have, if disunited, to make war\"",
+     "\"There are causes of differences within our immediate contemplation\"",
+     "\"we have had sufficient experience to enable us to form a judgment\"",
+     "\"precisely the same inducements which have, at different times\"",
+     "\"with an air of seeming triumph, what inducements could the States have\"",
+     "\"unfortunately for us, the question admits of a more particular answer\"",
+     "\"of what might be expected if those restraints were removed\"",
+     "\"It would be a full answer to this question to say\"",
+     "\"which have, at different times, deluged in blood all the nations in the world\""
     ],
     "probs": [
-     0.01,
      0.03,
      0.01,
+     0.06,
+     0.8,
      0.01,
-     0.02,
      0.01,
-     0.85,
-     0.02,
      0.01,
-     0.03
+     0.05,
+     0.01,
+     0.01
     ]
    },
    {
     "n": 3,
     "options": [
-     "The States' quarrels so far have been too minor to judge by.",
-     "Quarrels under the union prove the States will surely go to war.",
-     "The States have disagreed even under a federal constitution.",
-     "Quarrels seen under the union hint at worse ones without it.",
-     "Without a federal union, the States would have no reason to quarrel.",
-     "The union's restraints have caused the quarrels among the States.",
-     "Opponents ask, with seeming triumph, why the States would fight.",
-     "Quarrels seen under the union show the union itself is failing.",
-     "Every nation in history has gone to war for the same reasons.",
-     "Quarrels between the States have been caused mainly by foreign nations."
+     "Disunited states in other lands have often turned against one another.",
+     "The states began quarreling only after they stopped being bound by a constitution.",
+     "Provinces within every nation in history have quarreled with one another.",
+     "The states have settled every disagreement peacefully under the current union.",
+     "The states have had several serious quarrels with one another under the current union.",
+     "The states have had serious quarrels under the union, but only with European powers.",
+     "Many people have argued that separate states would have no reason to fight.",
+     "Nations around the world have often gone to war over land and wealth.",
+     "The federal constitution places real limits on what the states may do.",
+     "The states would grow richer if they separated into smaller nations."
     ],
     "probs": [
      0.02,
-     0.04,
-     0.06,
-     0.8,
-     0.01,
+     0.02,
      0.02,
      0.01,
+     0.88,
      0.02,
      0.01,
-     0.01
+     0.01,
+     0.01,
+     0
     ]
    }
   ],
@@ -1305,11 +1837,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain excerpt from Federalist No. 6 (Hamilton). The content suits SAT readers. The archaic phrasing ('admits of', 'within our immediate contemplation') is typical of SAT founding-document passages and should not confuse readers aged 16 to 18.",
+  "appropriateNote": "This is Federalist No. 7 (Hamilton), a standard public-domain SAT-style founding document. The wording is formal but suits 16–18-year-olds.",
   "questions": [
    {
     "n": 1,
-    "choice": "It moves from a general answer to a more specific one.",
+    "choice": "It turns from a general answer to a more specific one.",
     "evidence": [
      "s2",
      "s3"
@@ -1319,54 +1851,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "It moves to a specific answer, one the author finds reassuring.",
+      "choice": "It gives the result that follows from the answer in sentence 2.",
       "obviousWithoutReading": false,
       "temptingWithText": false
      },
      {
-      "choice": "It admits the answer is unfortunate for the author's opponents.",
+      "choice": "It turns from one general answer to a full list of specific causes.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "It notes that the States share the motives of all other nations.",
+      "choice": "It turns from a specific answer to a more general one.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "Sentence 2 gives the 'full' general answer (the same inducements as all nations), and sentence 3 turns to a 'more particular' one. Choice A is contradicted by 'unfortunately' and is only weakly tempting. Choice C misreads 'unfortunately for us'. Choice D describes the function of sentence 2, not sentence 3."
+    "note": "s2 gives a broad answer ('the same inducements which have... deluged in blood all the nations'). s3 says the question 'admits of a more particular answer.' The third choice is a good lure: s3 only promises specifics and lists none. The last choice reverses the direction of the shift, which catches careless readers."
    },
    {
     "n": 2,
-    "choice": "allows for",
-    "evidence": [
-     "s3"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "is put forward",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     },
-     {
-      "choice": "accepts as true",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "permits and requires",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     }
-    ],
-    "note": "'Admits of' here means 'allows for / is open to', which is a good multiple-meaning test against 'admit' = 'concede' (choice B). Choice D is awkwardly built: it pairs a correct sense ('permits') with an incorrect one ('requires'), so test-wise students may reject it for its internal tension. Consider replacing it with a single-sense distractor such as 'confesses to' or 'lets in'."
-   },
-   {
-    "n": 3,
-    "choice": "Quarrels seen under the union hint at worse ones without it.",
+    "choice": "\"we have had sufficient experience to enable us to form a judgment\"",
     "evidence": [
      "s4"
     ],
@@ -1375,22 +1879,50 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Quarrels under the union prove the States will surely go to war.",
+      "choice": "\"even under the restraints of a federal constitution\"",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "The States have disagreed even under a federal constitution.",
+      "choice": "\"There are causes of differences within our immediate contemplation\"",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "Quarrels seen under the union show the union itself is failing.",
+      "choice": "\"of what might be expected if those restraints were removed\"",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "Choice A overstates the claim: the text says experience lets us 'form a judgment of what might be expected', not that it proves certain war. Choice B is literally true but is only the premise, not the main point, which is the inference about what would happen 'if those restraints were removed'. B is the strongest lure, and 'main point' is the deciding qualifier, so the answer holds. The word 'worse' in choice C is inferred from 'tendency' plus the war context rather than stated outright, but it is defensible."
+    "note": "Only the chosen phrase states the key idea of enough experience to judge. The other choices cover the setting, the existence of disputes, or the prediction itself, not the basis for it. The prompt's paraphrase ('seen enough... to predict') closely mirrors the answer's wording, which makes the item somewhat easier, but it still has one best answer."
+   },
+   {
+    "n": 3,
+    "choice": "The states have had several serious quarrels with one another under the current union.",
+    "evidence": [
+     "s4"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "The states began quarreling only after they stopped being bound by a constitution.",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Provinces within every nation in history have quarreled with one another.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "The states have had serious quarrels under the union, but only with European powers.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The first lure contradicts the claim as stated in the prompt itself ('even while they are bound'), so it can be ruled out without reading the text; consider replacing it. The provinces choice echoes the general answer in s2 and does not bear on the states specifically. The European-powers choice works only because disputes are meant to be among the states; suggest revising the prompt to 'causes for dispute with one another' so that choice is unambiguously wrong."
    }
   ]
  },
@@ -1398,8 +1930,8 @@
  "noPassage": [
   {
    "id": "federalist-papers-t7-003#1",
-   "choice": "allows for",
-   "confidence": 0.6,
+   "choice": "\"we have had sufficient experience to enable us to form a judgment\"",
+   "confidence": 0.8,
    "basis": "wording",
    "model": {
     "model": "sonnet",
@@ -1408,7 +1940,7 @@
   },
   {
    "id": "federalist-papers-t7-003#0",
-   "choice": "It moves from a general answer to a more specific one.",
+   "choice": "It turns from a general answer to a more specific one.",
    "confidence": 0.85,
    "basis": "recall",
    "model": {
@@ -1418,9 +1950,9 @@
   },
   {
    "id": "federalist-papers-t7-003#2",
-   "choice": "Quarrels seen under the union hint at worse ones without it.",
-   "confidence": 0.85,
-   "basis": "recall",
+   "choice": "The states have had several serious quarrels with one another under the current union.",
+   "confidence": 0.9,
+   "basis": "wording",
    "model": {
     "model": "opus",
     "effort": "medium"
@@ -1430,9 +1962,9 @@
  "noPassage2": [
   {
    "id": "federalist-papers-t7-003#0",
-   "choice": "It moves from a general answer to a more specific one.",
-   "confidence": 0.7,
-   "basis": "wording",
+   "choice": "It turns from a specific answer to a more general one.",
+   "confidence": 0.25,
+   "basis": "guess",
    "model": {
     "model": "haiku",
     "effort": "medium"
@@ -1440,9 +1972,9 @@
   },
   {
    "id": "federalist-papers-t7-003#1",
-   "choice": "allows for",
-   "confidence": 0.8,
-   "basis": "knowledge",
+   "choice": "\"we have had sufficient experience to enable us to form a judgment\"",
+   "confidence": 0.75,
+   "basis": "recall",
    "model": {
     "model": "haiku",
     "effort": "medium"
@@ -1450,8 +1982,8 @@
   },
   {
    "id": "federalist-papers-t7-003#2",
-   "choice": "Quarrels seen under the union hint at worse ones without it.",
-   "confidence": 0.7,
+   "choice": "The states have had several serious quarrels with one another under the current union.",
+   "confidence": 0.9,
    "basis": "knowledge",
    "model": {
     "model": "haiku",
@@ -1460,11 +1992,11 @@
   }
  ],
  "retag": {
-  "0": {
-   "from": "structure.text-structure@T7",
-   "target": "structure.text-structure@T7",
+  "1": {
+   "from": "details.cite-evidence@T7",
+   "target": "details.cite-evidence@T7",
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "low"
    },
    "graphVersion": 2

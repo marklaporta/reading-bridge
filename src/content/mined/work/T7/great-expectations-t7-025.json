@@ -1,7 +1,11 @@
 {
  "id": "great-expectations-t7-025",
  "band": "T7",
- "rerun": "full1",
+ "force": [
+  "central.theme@T7",
+  "details.cite-evidence@T7",
+  "sentences.transitions@T7"
+ ],
  "previous": [
   {
    "writer": {
@@ -686,6 +690,531 @@
      }
     }
    ]
+  },
+  {
+   "rerun": "full1",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "Sentence 3 states plainly where the narrator found Miss Havisham, which supports a fair 'where' question."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s4"
+      ],
+      "why": "Sentence 4 is long and broken up by commas ('close before, and lost in the contemplation of, the ashy fire'), so restating it plainly is a natural task."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s4"
+      ],
+      "why": "'Lost' has several common meanings. In sentence 4 it means deeply absorbed, which only context shows."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, where did the narrator find Miss Havisham?",
+      "answer": "In the larger room across the landing",
+      "lures": [
+       [
+        "In the larger room, seated at the long table",
+        "half-right"
+       ],
+       [
+        "Somewhere on the upper floor of the house",
+        "scope"
+       ],
+       [
+        "By the ashy fire in her own bedroom",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 3 says she was not in her own room but in the larger room across the landing."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states what sentence 4 means?",
+      "answer": "When his knock got no reply, he looked in and saw her deep in thought by the fire.",
+      "lures": [
+       [
+        "When his knock got no reply, he looked in and saw her busily poking at the dying fire.",
+        "half-right"
+       ],
+       [
+        "When he looked in at the door, he saw that her chair was old and badly ragged.",
+        "scope"
+       ],
+       [
+        "When he looked in at the door, he found her asleep in a ragged chair by the fire.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 4 says he knocked 'in vain' and saw her 'lost in the contemplation of' the fire, meaning she was absorbed in thought, not asleep or busy."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in sentence 4, \"lost\" most nearly means",
+      "answer": "absorbed",
+      "lures": [
+       [
+        "interested",
+        "scope"
+       ],
+       [
+        "forgotten",
+        "reversed"
+       ],
+       [
+        "missing",
+        "literal"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "She is 'lost in the contemplation of' the fire, meaning her attention was fully taken up by staring at it."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, where did the narrator find Miss Havisham?",
+      "answer": "In the larger room across the landing",
+      "lures": [
+       [
+        "In her own room at the top of the stairs",
+        "opposite"
+       ],
+       [
+        "At the gate, beside an elderly servant woman",
+        "other-character"
+       ],
+       [
+        "In the house across the back courtyard",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 3 says she was not in her own room but in the larger room across the landing."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states what sentence 4 means?",
+      "answer": "When his knock got no reply, he looked in and saw her deep in thought by the fire.",
+      "lures": [
+       [
+        "When she answered his knock, he went in and sat down with her close to the fire.",
+        "opposite"
+       ],
+       [
+        "When his knock got no reply, he looked in and saw her busily poking at the dying fire.",
+        "half-right"
+       ],
+       [
+        "When he looked in at the door, he found her asleep in a ragged chair by the fire.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 4 says he knocked 'in vain' and saw her 'lost in the contemplation of' the fire, meaning she was absorbed in thought, not asleep or busy."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in sentence 4, \"lost\" most nearly means",
+      "answer": "absorbed",
+      "lures": [
+       [
+        "missing",
+        "literal"
+       ],
+       [
+        "confused",
+        "close"
+       ],
+       [
+        "defeated",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "She is 'lost in the contemplation of' the fire, meaning her attention was fully taken up by staring at it."
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "In the dark passage where the candle stood",
+         "true-irrelevant"
+        ],
+        [
+         "Somewhere on the upper floor of the house",
+         "scope"
+        ],
+        [
+         "In the larger room, seated at the long table",
+         "half-right"
+        ],
+        [
+         "Coming down the staircase carrying the candle",
+         "reversed"
+        ],
+        [
+         "By the ashy fire in her own bedroom",
+         "close"
+        ],
+        [
+         "In the garden behind the ruined brewery",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "After climbing the stairs alone, he found her room empty and crossed the landing.",
+         "true-irrelevant"
+        ],
+        [
+         "When he looked in at the door, he saw that her chair was old and badly ragged.",
+         "scope"
+        ],
+        [
+         "When his knock got no reply, he looked in and saw her waiting impatiently for him.",
+         "half-right"
+        ],
+        [
+         "When her knock got no reply, she looked in and saw him deep in thought by the fire.",
+         "reversed"
+        ],
+        [
+         "Seeing her deep in thought by the fire, he knocked loudly to get her attention.",
+         "reversed"
+        ],
+        [
+         "When his knock got no reply, he looked in and saw she had wandered off and gotten lost.",
+         "literal"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "seated",
+         "true-irrelevant"
+        ],
+        [
+         "interested",
+         "scope"
+        ],
+        [
+         "unnoticed",
+         "reversed"
+        ],
+        [
+         "forgotten",
+         "reversed"
+        ],
+        [
+         "abandoned",
+         "plausible"
+        ],
+        [
+         "drowsy",
+         "close"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "In the dark passage where the candle stood",
+       "Somewhere on the upper floor of the house",
+       "By the ashy fire in her own bedroom",
+       "In her own room at the top of the stairs",
+       "In the larger room, seated at the long table",
+       "Coming down the staircase carrying the candle",
+       "At the gate, beside an elderly servant woman",
+       "In the house across the back courtyard",
+       "In the garden behind the ruined brewery",
+       "In the larger room across the landing"
+      ],
+      "probs": [
+       0.01,
+       0.02,
+       0.04,
+       0.03,
+       0.08,
+       0.01,
+       0.01,
+       0.01,
+       0.01,
+       0.78
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "When his knock got no reply, he looked in and saw she had wandered off and gotten lost.",
+       "When his knock got no reply, he looked in and saw her waiting impatiently for him.",
+       "When she answered his knock, he went in and sat down with her close to the fire.",
+       "Seeing her deep in thought by the fire, he knocked loudly to get her attention.",
+       "When her knock got no reply, she looked in and saw him deep in thought by the fire.",
+       "When he looked in at the door, he saw that her chair was old and badly ragged.",
+       "After climbing the stairs alone, he found her room empty and crossed the landing.",
+       "When his knock got no reply, he looked in and saw her deep in thought by the fire.",
+       "When his knock got no reply, he looked in and saw her busily poking at the dying fire.",
+       "When he looked in at the door, he found her asleep in a ragged chair by the fire."
+      ],
+      "probs": [
+       0.01,
+       0.02,
+       0.01,
+       0.02,
+       0.02,
+       0.02,
+       0.01,
+       0.85,
+       0.02,
+       0.02
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "forgotten",
+       "missing",
+       "drowsy",
+       "defeated",
+       "seated",
+       "abandoned",
+       "absorbed",
+       "unnoticed",
+       "interested",
+       "confused"
+      ],
+      "probs": [
+       0.02,
+       0.02,
+       0.02,
+       0.01,
+       0.01,
+       0.01,
+       0.86,
+       0.01,
+       0.02,
+       0.02
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain passage (Dickens, Great Expectations). The content and vocabulary suit readers aged 16 to 18. 'Supplementary house' and 'hearth' are within SAT range.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "In the larger room across the landing",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Somewhere on the upper floor of the house",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "By the ashy fire in her own bedroom",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "In the larger room, seated at the long table",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      " note": "",
+      "note": "Choice A is also true. The narrator 'ascended the staircase' (s2) and found her in a room 'across the landing' (s3), so she was on an upper floor. A is only less precise, and the prompt asks 'where', not 'most precisely where'. Fix: replace A with something the text contradicts, e.g. 'In the dark passage at the foot of the staircase'. B is a good lure: it borrows 'ashy fire' but s3 says she was 'not in her own room'. C is a good lure: it gets the room right but invents the table, while s4 places her in a chair on the hearth."
+     },
+     {
+      "n": 2,
+      "choice": "When his knock got no reply, he looked in and saw her deep in thought by the fire.",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "When he looked in at the door, he saw that her chair was old and badly ragged.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "When his knock got no reply, he looked in and saw her busily poking at the dying fire.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "When he looked in at the door, he found her asleep in a ragged chair by the fire.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "B paraphrases 'after knocking in vain' and 'lost in the contemplation of' correctly. A is true but covers only a minor detail, so it is clearly not the best statement of the sentence's meaning. 'Badly' slightly overstates 'ragged' but stays close to the text. C contradicts the stillness of 'contemplation'. D wrongly treats 'lost in contemplation' as sleep. Well built."
+     },
+     {
+      "n": 3,
+      "choice": "absorbed",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "forgotten",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "missing",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "interested",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "'Lost in the contemplation of' means deeply absorbed. 'Missing' is the common everyday sense of 'lost', which makes it a good multiple-meaning lure. 'Interested' is weaker than the text's sense but close enough to tempt a careless reader. It is still clearly second-best, because 'lost in' means total absorption, not mere interest. 'Forgotten' is a real sense of 'lost' but fits the context poorly."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-025#0",
+     "choice": "In the larger room across the landing",
+     "confidence": 0.4,
+     "basis": "recall",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-025#2",
+     "choice": "absorbed",
+     "confidence": 0.5,
+     "basis": "wording",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-025#1",
+     "choice": "When his knock got no reply, he looked in and saw her deep in thought by the fire.",
+     "confidence": 0.7,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "great-expectations-t7-025#0",
+     "choice": "By the ashy fire in her own bedroom",
+     "confidence": 0.5,
+     "basis": "wording",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-025#1",
+     "choice": "When his knock got no reply, he looked in and saw her deep in thought by the fire.",
+     "confidence": 0.6,
+     "basis": "wording",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-025#2",
+     "choice": "absorbed",
+     "confidence": 0.7,
+     "basis": "wording",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -695,99 +1224,37 @@
   },
   "skills": [
    {
-    "skill": "details.key-details@T7",
+    "skill": "details.cite-evidence@T7",
     "evidence": [
-     "s3"
+     "s2"
     ],
-    "why": "Sentence 3 states plainly where the narrator found Miss Havisham, which supports a fair 'where' question."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "evidence": [
-     "s4"
-    ],
-    "why": "Sentence 4 is long and broken up by commas ('close before, and lost in the contemplation of, the ashy fire'), so restating it plainly is a natural task."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "evidence": [
-     "s4"
-    ],
-    "why": "'Lost' has several common meanings. In sentence 4 it means deeply absorbed, which only context shows."
+    "why": "Sentence s2 states plainly that the narrator climbed the stairs alone. Other sentences give quotes of similar length that are on topic but do not prove this."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, where did the narrator find Miss Havisham?",
-    "answer": "In the larger room across the landing",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The narrator goes up to find Miss Havisham without anyone leading the way. Which quotation from the passage best supports this claim?",
+    "answer": "\"I took it up and ascended the staircase alone\"",
     "lures": [
      [
-      "In the larger room, seated at the long table",
-      "half-right"
+      "\"was in the larger room across the landing\"",
+      "true-irrelevant"
      ],
      [
-      "Somewhere on the upper floor of the house",
-      "scope"
+      "\"Miss Havisham was not in her own room\"",
+      "true-irrelevant"
      ],
      [
-      "By the ashy fire in her own bedroom",
+      "\"The lighted candle stood in the dark passage within\"",
       "close"
      ]
     ],
     "evidence": [
-     "s3"
+     "s2"
     ],
     "kind": "stated",
-    "explain": "Sentence 3 says she was not in her own room but in the larger room across the landing."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states what sentence 4 means?",
-    "answer": "When his knock got no reply, he looked in and saw her deep in thought by the fire.",
-    "lures": [
-     [
-      "When his knock got no reply, he looked in and saw her busily poking at the dying fire.",
-      "half-right"
-     ],
-     [
-      "When he looked in at the door, he saw that her chair was old and badly ragged.",
-      "scope"
-     ],
-     [
-      "When he looked in at the door, he found her asleep in a ragged chair by the fire.",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s4"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 4 says he knocked 'in vain' and saw her 'lost in the contemplation of' the fire, meaning she was absorbed in thought, not asleep or busy."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in sentence 4, \"lost\" most nearly means",
-    "answer": "absorbed",
-    "lures": [
-     [
-      "interested",
-      "scope"
-     ],
-     [
-      "forgotten",
-      "reversed"
-     ],
-     [
-      "missing",
-      "literal"
-     ]
-    ],
-    "evidence": [
-     "s4"
-    ],
-    "kind": "inferred",
-    "explain": "She is 'lost in the contemplation of' the fire, meaning her attention was fully taken up by staring at it."
+    "explain": "Sentence s2 says the narrator climbed the staircase \"alone,\" which shows that no one led him."
    }
   ]
  },
@@ -806,76 +1273,28 @@
   "mode": "select",
   "original": [
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, where did the narrator find Miss Havisham?",
-    "answer": "In the larger room across the landing",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The narrator goes up to find Miss Havisham without anyone leading the way. Which quotation from the passage best supports this claim?",
+    "answer": "\"I took it up and ascended the staircase alone\"",
     "lures": [
      [
-      "In her own room at the top of the stairs",
-      "opposite"
+      "\"The lighted candle stood in the dark passage within\"",
+      "close"
      ],
      [
-      "At the gate, beside an elderly servant woman",
-      "other-character"
+      "\"An elderly woman, whom I had seen before\"",
+      "plausible"
      ],
      [
-      "In the house across the back courtyard",
-      "word-match"
+      "\"Miss Havisham was not in her own room\"",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
-     "s3"
+     "s2"
     ],
     "kind": "stated",
-    "explain": "Sentence 3 says she was not in her own room but in the larger room across the landing."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states what sentence 4 means?",
-    "answer": "When his knock got no reply, he looked in and saw her deep in thought by the fire.",
-    "lures": [
-     [
-      "When she answered his knock, he went in and sat down with her close to the fire.",
-      "opposite"
-     ],
-     [
-      "When his knock got no reply, he looked in and saw her busily poking at the dying fire.",
-      "half-right"
-     ],
-     [
-      "When he looked in at the door, he found her asleep in a ragged chair by the fire.",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s4"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 4 says he knocked 'in vain' and saw her 'lost in the contemplation of' the fire, meaning she was absorbed in thought, not asleep or busy."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in sentence 4, \"lost\" most nearly means",
-    "answer": "absorbed",
-    "lures": [
-     [
-      "missing",
-      "literal"
-     ],
-     [
-      "confused",
-      "close"
-     ],
-     [
-      "defeated",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s4"
-    ],
-    "kind": "inferred",
-    "explain": "She is 'lost in the contemplation of' the fire, meaning her attention was fully taken up by staring at it."
+    "explain": "Sentence s2 says the narrator climbed the staircase \"alone,\" which shows that no one led him."
    }
   ],
   "rounds": [],
@@ -885,86 +1304,28 @@
      "n": 1,
      "more": [
       [
-       "In the dark passage where the candle stood",
+       "\"one of the servants who lived in the supplementary house\"",
        "true-irrelevant"
       ],
       [
-       "Somewhere on the upper floor of the house",
-       "scope"
-      ],
-      [
-       "In the larger room, seated at the long table",
-       "half-right"
-      ],
-      [
-       "Coming down the staircase carrying the candle",
+       "\"across the back courtyard, opened the gate\"",
        "reversed"
       ],
       [
-       "By the ashy fire in her own bedroom",
-       "close"
+       "\"as of old, and I took it up\"",
+       "scope"
       ],
       [
-       "In the garden behind the ruined brewery",
-       "plausible"
-      ]
-     ]
-    },
-    {
-     "n": 2,
-     "more": [
-      [
-       "After climbing the stairs alone, he found her room empty and crossed the landing.",
+       "\"was in the larger room across the landing\"",
        "true-irrelevant"
       ],
       [
-       "When he looked in at the door, he saw that her chair was old and badly ragged.",
-       "scope"
-      ],
-      [
-       "When his knock got no reply, he looked in and saw her waiting impatiently for him.",
-       "half-right"
-      ],
-      [
-       "When her knock got no reply, she looked in and saw him deep in thought by the fire.",
-       "reversed"
-      ],
-      [
-       "Seeing her deep in thought by the fire, he knocked loudly to get her attention.",
-       "reversed"
-      ],
-      [
-       "When his knock got no reply, he looked in and saw she had wandered off and gotten lost.",
-       "literal"
-      ]
-     ]
-    },
-    {
-     "n": 3,
-     "more": [
-      [
-       "seated",
-       "true-irrelevant"
-      ],
-      [
-       "interested",
-       "scope"
-      ],
-      [
-       "unnoticed",
-       "reversed"
-      ],
-      [
-       "forgotten",
-       "reversed"
-      ],
-      [
-       "abandoned",
+       "\"Looking in at the door, after knocking in vain\"",
        "plausible"
       ],
       [
-       "drowsy",
-       "close"
+       "\"I saw her sitting on the hearth in a ragged chair\"",
+       "true-irrelevant"
       ]
      ]
     }
@@ -974,82 +1335,28 @@
    {
     "n": 1,
     "options": [
-     "In the dark passage where the candle stood",
-     "Somewhere on the upper floor of the house",
-     "By the ashy fire in her own bedroom",
-     "In her own room at the top of the stairs",
-     "In the larger room, seated at the long table",
-     "Coming down the staircase carrying the candle",
-     "At the gate, beside an elderly servant woman",
-     "In the house across the back courtyard",
-     "In the garden behind the ruined brewery",
-     "In the larger room across the landing"
+     "\"as of old, and I took it up\"",
+     "\"I saw her sitting on the hearth in a ragged chair\"",
+     "\"Looking in at the door, after knocking in vain\"",
+     "\"across the back courtyard, opened the gate\"",
+     "\"The lighted candle stood in the dark passage within\"",
+     "\"Miss Havisham was not in her own room\"",
+     "\"I took it up and ascended the staircase alone\"",
+     "\"one of the servants who lived in the supplementary house\"",
+     "\"was in the larger room across the landing\"",
+     "\"An elderly woman, whom I had seen before\""
     ],
     "probs": [
-     0.01,
+     0.02,
+     0.02,
+     0.03,
+     0.03,
+     0.05,
+     0.03,
+     0.72,
      0.02,
      0.04,
-     0.03,
-     0.08,
-     0.01,
-     0.01,
-     0.01,
-     0.01,
-     0.78
-    ]
-   },
-   {
-    "n": 2,
-    "options": [
-     "When his knock got no reply, he looked in and saw she had wandered off and gotten lost.",
-     "When his knock got no reply, he looked in and saw her waiting impatiently for him.",
-     "When she answered his knock, he went in and sat down with her close to the fire.",
-     "Seeing her deep in thought by the fire, he knocked loudly to get her attention.",
-     "When her knock got no reply, she looked in and saw him deep in thought by the fire.",
-     "When he looked in at the door, he saw that her chair was old and badly ragged.",
-     "After climbing the stairs alone, he found her room empty and crossed the landing.",
-     "When his knock got no reply, he looked in and saw her deep in thought by the fire.",
-     "When his knock got no reply, he looked in and saw her busily poking at the dying fire.",
-     "When he looked in at the door, he found her asleep in a ragged chair by the fire."
-    ],
-    "probs": [
-     0.01,
-     0.02,
-     0.01,
-     0.02,
-     0.02,
-     0.02,
-     0.01,
-     0.85,
-     0.02,
-     0.02
-    ]
-   },
-   {
-    "n": 3,
-    "options": [
-     "forgotten",
-     "missing",
-     "drowsy",
-     "defeated",
-     "seated",
-     "abandoned",
-     "absorbed",
-     "unnoticed",
-     "interested",
-     "confused"
-    ],
-    "probs": [
-     0.02,
-     0.02,
-     0.02,
-     0.01,
-     0.01,
-     0.01,
-     0.86,
-     0.01,
-     0.02,
-     0.02
+     0.04
     ]
    }
   ],
@@ -1057,92 +1364,35 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain passage (Dickens, Great Expectations). The content and vocabulary suit readers aged 16 to 18. 'Supplementary house' and 'hearth' are within SAT range.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "In the larger room across the landing",
+    "choice": "\"I took it up and ascended the staircase alone\"",
     "evidence": [
-     "s3"
-    ],
-    "oneAnswer": false,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Somewhere on the upper floor of the house",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "By the ashy fire in her own bedroom",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "In the larger room, seated at the long table",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     }
-    ],
-    " note": "",
-    "note": "Choice A is also true. The narrator 'ascended the staircase' (s2) and found her in a room 'across the landing' (s3), so she was on an upper floor. A is only less precise, and the prompt asks 'where', not 'most precisely where'. Fix: replace A with something the text contradicts, e.g. 'In the dark passage at the foot of the staircase'. B is a good lure: it borrows 'ashy fire' but s3 says she was 'not in her own room'. C is a good lure: it gets the room right but invents the table, while s4 places her in a chair on the hearth."
-   },
-   {
-    "n": 2,
-    "choice": "When his knock got no reply, he looked in and saw her deep in thought by the fire.",
-    "evidence": [
-     "s4"
+     "s2"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "When he looked in at the door, he saw that her chair was old and badly ragged.",
+      "choice": "\"The lighted candle stood in the dark passage within\"",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "When his knock got no reply, he looked in and saw her busily poking at the dying fire.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "When he looked in at the door, he found her asleep in a ragged chair by the fire.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     }
-    ],
-    "note": "B paraphrases 'after knocking in vain' and 'lost in the contemplation of' correctly. A is true but covers only a minor detail, so it is clearly not the best statement of the sentence's meaning. 'Badly' slightly overstates 'ragged' but stays close to the text. C contradicts the stillness of 'contemplation'. D wrongly treats 'lost in contemplation' as sleep. Well built."
-   },
-   {
-    "n": 3,
-    "choice": "absorbed",
-    "evidence": [
-     "s4"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "forgotten",
+      "choice": "\"Miss Havisham was not in her own room\"",
       "obviousWithoutReading": false,
       "temptingWithText": false
      },
      {
-      "choice": "missing",
+      "choice": "\"was in the larger room across the landing\"",
       "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "interested",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
+      "temptingWithText": false
      }
     ],
-    "note": "'Lost in the contemplation of' means deeply absorbed. 'Missing' is the common everyday sense of 'lost', which makes it a good multiple-meaning lure. 'Interested' is weaker than the text's sense but close enough to tempt a careless reader. It is still clearly second-best, because 'lost in' means total absorption, not mere interest. 'Forgotten' is a real sense of 'lost' but fits the context poorly."
+    "note": "Only s2's \"ascended the staircase alone\" shows the narrator went up unaccompanied. The candle lure is from the same sentence and describes the scene but says nothing about being unaccompanied. The key repeats the claim's idea through the word \"alone\", so a test-taker could match it without reading closely. That makes the item easy, but it is still valid."
    }
   ]
  },
@@ -1150,31 +1400,11 @@
  "noPassage": [
   {
    "id": "great-expectations-t7-025#0",
-   "choice": "In the larger room across the landing",
-   "confidence": 0.4,
-   "basis": "recall",
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "great-expectations-t7-025#2",
-   "choice": "absorbed",
-   "confidence": 0.5,
+   "choice": "\"I took it up and ascended the staircase alone\"",
+   "confidence": 0.85,
    "basis": "wording",
    "model": {
     "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "great-expectations-t7-025#1",
-   "choice": "When his knock got no reply, he looked in and saw her deep in thought by the fire.",
-   "confidence": 0.7,
-   "basis": "recall",
-   "model": {
-    "model": "opus",
     "effort": "medium"
    }
   }
@@ -1182,33 +1412,24 @@
  "noPassage2": [
   {
    "id": "great-expectations-t7-025#0",
-   "choice": "By the ashy fire in her own bedroom",
-   "confidence": 0.5,
-   "basis": "wording",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "great-expectations-t7-025#1",
-   "choice": "When his knock got no reply, he looked in and saw her deep in thought by the fire.",
-   "confidence": 0.6,
-   "basis": "wording",
-   "model": {
-    "model": "haiku",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "great-expectations-t7-025#2",
-   "choice": "absorbed",
-   "confidence": 0.7,
+   "choice": "\"I took it up and ascended the staircase alone\"",
+   "confidence": 0.85,
    "basis": "wording",
    "model": {
     "model": "haiku",
     "effort": "medium"
    }
   }
- ]
+ ],
+ "retag": {
+  "0": {
+   "from": "details.cite-evidence@T7",
+   "target": "details.cite-evidence@T7",
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   },
+   "graphVersion": 2
+  }
+ }
 }

@@ -2,9 +2,9 @@
  "id": "us-constitution-t7-011",
  "band": "T7",
  "force": [
-  "structure.text-structure@T7",
-  "sentences.transitions@T7",
-  "pov.author-purpose@T7"
+  "argument.evaluate@T7",
+  "details.cite-evidence@T7",
+  "sentences.transitions@T7"
  ],
  "previous": [
   {
@@ -554,6 +554,211 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "pov.author-purpose@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The single sentence has one clear purpose: granting the President a temporary appointment power during the Senate's recess. That supports a fair main-purpose question. Text structure and transitions are skipped because a one-sentence excerpt has no larger whole for a part to serve and no linking words between sentences."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "pov.author-purpose@T7",
+      "prompt": "The main purpose of the excerpt is to",
+      "answer": "let the President fill openings for a limited time during a Senate break",
+      "lures": [
+       [
+        "note that commissions granted during a Senate break expire when the next session ends",
+        "true-irrelevant"
+       ],
+       [
+        "let the President fill openings during a Senate break with permanent appointments",
+        "half-right"
+       ],
+       [
+        "require that the Senate approve every appointment before the person can begin work",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence gives the President power to fill vacancies during the Senate's recess with commissions that expire at the end of the Senate's next session."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "pov.author-purpose@T7",
+      "prompt": "The main purpose of the excerpt is to",
+      "answer": "let the President fill openings for a limited time during a Senate break",
+      "lures": [
+       [
+        "require that the Senate approve every appointment before the person can begin work",
+        "opposite"
+       ],
+       [
+        "explain how the President may remove officials from office during the Senate's break",
+        "plausible"
+       ],
+       [
+        "set rules for how long each session of the Senate is allowed to last",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence gives the President power to fill vacancies during the Senate's recess with commissions that expire at the end of the Senate's next session."
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "note that commissions granted during a Senate break expire when the next session ends",
+         "true-irrelevant"
+        ],
+        [
+         "describe the full range of the President's powers over all federal appointments",
+         "scope"
+        ],
+        [
+         "let the President fill openings during a Senate break with permanent appointments",
+         "half-right"
+        ],
+        [
+         "let the Senate fill openings for a limited time while the President is away",
+         "reversed"
+        ],
+        [
+         "require the President to leave openings unfilled until the Senate returns from its break",
+         "plausible"
+        ],
+        [
+         "forbid the President from filling any openings while the Senate is in recess",
+         "opposite"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "require the President to leave openings unfilled until the Senate returns from its break",
+       "note that commissions granted during a Senate break expire when the next session ends",
+       "describe the full range of the President's powers over all federal appointments",
+       "set rules for how long each session of the Senate is allowed to last",
+       "explain how the President may remove officials from office during the Senate's break",
+       "require that the Senate approve every appointment before the person can begin work",
+       "let the President fill openings for a limited time during a Senate break",
+       "forbid the President from filling any openings while the Senate is in recess",
+       "let the President fill openings during a Senate break with permanent appointments",
+       "let the Senate fill openings for a limited time while the President is away"
+      ],
+      "probs": [
+       0.01,
+       0.08,
+       0.01,
+       0.01,
+       0.01,
+       0.01,
+       0.82,
+       0.01,
+       0.03,
+       0.01
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain constitutional text (U.S. Constitution, Art. II, Sec. 2) that suits SAT-level readers aged 16-18.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "let the President fill openings for a limited time during a Senate break",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "note that commissions granted during a Senate break expire when the next session ends",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "require that the Senate approve every appointment before the person can begin work",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "let the President fill openings during a Senate break with permanent appointments",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "s1's main clause grants the President power to fill vacancies during the Recess. The phrase 'shall expire at the End of their next session' limits that power, which matches the key. Choice A is a strong partial-detail distractor: it states only the expiration limit and leaves out the main grant of power, so it is a detail and not the main purpose. Choice C stays defensible as the single best answer. Choice B contradicts the text, since the person serves under the commission before the Senate acts. Choice D contradicts 'shall expire', but a careless reader who skims past the second clause might pick it. Main-purpose questions on a one-sentence excerpt only lightly test author purpose, but the skill fits."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "us-constitution-t7-011#0",
+     "choice": "let the President fill openings for a limited time during a Senate break",
+     "confidence": 0.85,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "us-constitution-t7-011#0",
+     "choice": "let the President fill openings for a limited time during a Senate break",
+     "confidence": 0.9,
+     "basis": "recall",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -563,37 +768,37 @@
   },
   "skills": [
    {
-    "skill": "pov.author-purpose@T7",
+    "skill": "details.cite-evidence@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The single sentence has one clear purpose: granting the President a temporary appointment power during the Senate's recess. That supports a fair main-purpose question. Text structure and transitions are skipped because a one-sentence excerpt has no larger whole for a part to serve and no linking words between sentences."
+    "why": "The sentence says recess appointments are temporary. Exact phrases from it can serve as choices, and only one of them shows the time limit."
    }
   ],
   "questions": [
    {
-    "skill": "pov.author-purpose@T7",
-    "prompt": "The main purpose of the excerpt is to",
-    "answer": "let the President fill openings for a limited time during a Senate break",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The passage suggests that jobs the President fills while the Senate is on break are held only for a limited time. Which quotation from the passage best supports this claim?",
+    "answer": "\"which shall expire at the End of their next session\"",
     "lures": [
      [
-      "note that commissions granted during a Senate break expire when the next session ends",
+      "\"to fill up all Vacancies that may happen during the Recess\"",
       "true-irrelevant"
      ],
      [
-      "let the President fill openings during a Senate break with permanent appointments",
-      "half-right"
+      "\"The President shall have Power to fill up all Vacancies\"",
+      "true-irrelevant"
      ],
      [
-      "require that the Senate approve every appointment before the person can begin work",
-      "opposite"
+      "\"Vacancies that may happen during the Recess of the Senate\"",
+      "close"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "inferred",
-    "explain": "The sentence gives the President power to fill vacancies during the Senate's recess with commissions that expire at the end of the Senate's next session."
+    "kind": "stated",
+    "explain": "Only this phrase says the appointments end at a set time, the end of the Senate's next session."
    }
   ]
  },
@@ -612,28 +817,28 @@
   "mode": "select",
   "original": [
    {
-    "skill": "pov.author-purpose@T7",
-    "prompt": "The main purpose of the excerpt is to",
-    "answer": "let the President fill openings for a limited time during a Senate break",
+    "skill": "details.cite-evidence@T7",
+    "prompt": "The passage suggests that jobs the President fills while the Senate is on break are held only for a limited time. Which quotation from the passage best supports this claim?",
+    "answer": "\"which shall expire at the End of their next session\"",
     "lures": [
      [
-      "require that the Senate approve every appointment before the person can begin work",
-      "opposite"
+      "\"The President shall have Power to fill up all Vacancies\"",
+      "true-irrelevant"
      ],
      [
-      "explain how the President may remove officials from office during the Senate's break",
-      "plausible"
+      "\"Vacancies that may happen during the Recess of the Senate\"",
+      "close"
      ],
      [
-      "set rules for how long each session of the Senate is allowed to last",
+      "\"the Recess of the Senate, by granting Commissions\"",
       "word-match"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "inferred",
-    "explain": "The sentence gives the President power to fill vacancies during the Senate's recess with commissions that expire at the end of the Senate's next session."
+    "kind": "stated",
+    "explain": "Only this phrase says the appointments end at a set time, the end of the Senate's next session."
    }
   ],
   "rounds": [],
@@ -643,28 +848,28 @@
      "n": 1,
      "more": [
       [
-       "note that commissions granted during a Senate break expire when the next session ends",
+       "\"to fill up all Vacancies that may happen during the Recess\"",
        "true-irrelevant"
       ],
       [
-       "describe the full range of the President's powers over all federal appointments",
+       "\"The President shall have Power ... by granting Commissions\"",
        "scope"
       ],
       [
-       "let the President fill openings during a Senate break with permanent appointments",
-       "half-right"
+       "\"The President shall have Power ... during the Recess of the Senate\"",
+       "true-irrelevant"
       ],
       [
-       "let the Senate fill openings for a limited time while the President is away",
+       "\"shall have Power to fill up all Vacancies that may happen\"",
        "reversed"
       ],
       [
-       "require the President to leave openings unfilled until the Senate returns from its break",
-       "plausible"
+       "\"fill up all Vacancies ... by granting Commissions\"",
+       "scope"
       ],
       [
-       "forbid the President from filling any openings while the Senate is in recess",
-       "opposite"
+       "\"The President shall have Power to fill up\"",
+       "word-match"
       ]
      ]
     }
@@ -674,27 +879,27 @@
    {
     "n": 1,
     "options": [
-     "require the President to leave openings unfilled until the Senate returns from its break",
-     "note that commissions granted during a Senate break expire when the next session ends",
-     "describe the full range of the President's powers over all federal appointments",
-     "set rules for how long each session of the Senate is allowed to last",
-     "explain how the President may remove officials from office during the Senate's break",
-     "require that the Senate approve every appointment before the person can begin work",
-     "let the President fill openings for a limited time during a Senate break",
-     "forbid the President from filling any openings while the Senate is in recess",
-     "let the President fill openings during a Senate break with permanent appointments",
-     "let the Senate fill openings for a limited time while the President is away"
+     "\"which shall expire at the End of their next session\"",
+     "\"The President shall have Power ... by granting Commissions\"",
+     "\"Vacancies that may happen during the Recess of the Senate\"",
+     "\"fill up all Vacancies ... by granting Commissions\"",
+     "\"the Recess of the Senate, by granting Commissions\"",
+     "\"The President shall have Power ... during the Recess of the Senate\"",
+     "\"to fill up all Vacancies that may happen during the Recess\"",
+     "\"The President shall have Power to fill up all Vacancies\"",
+     "\"The President shall have Power to fill up\"",
+     "\"shall have Power to fill up all Vacancies that may happen\""
     ],
     "probs": [
+     0.88,
      0.01,
-     0.08,
+     0.02,
      0.01,
      0.01,
      0.01,
+     0.02,
      0.01,
-     0.82,
      0.01,
-     0.03,
      0.01
     ]
    }
@@ -703,11 +908,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain constitutional text (U.S. Constitution, Art. II, Sec. 2) that suits SAT-level readers aged 16-18.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "let the President fill openings for a limited time during a Senate break",
+    "choice": "\"which shall expire at the End of their next session\"",
     "evidence": [
      "s1"
     ],
@@ -716,22 +921,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "note that commissions granted during a Senate break expire when the next session ends",
+      "choice": "\"Vacancies that may happen during the Recess of the Senate\"",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "require that the Senate approve every appointment before the person can begin work",
+      "choice": "\"to fill up all Vacancies that may happen during the Recess\"",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "\"The President shall have Power to fill up all Vacancies\"",
       "obviousWithoutReading": false,
       "temptingWithText": false
-     },
-     {
-      "choice": "let the President fill openings during a Senate break with permanent appointments",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
      }
     ],
-    "note": "s1's main clause grants the President power to fill vacancies during the Recess. The phrase 'shall expire at the End of their next session' limits that power, which matches the key. Choice A is a strong partial-detail distractor: it states only the expiration limit and leaves out the main grant of power, so it is a detail and not the main purpose. Choice C stays defensible as the single best answer. Choice B contradicts the text, since the person serves under the commission before the Senate acts. Choice D contradicts 'shall expire', but a careless reader who skims past the second clause might pick it. Main-purpose questions on a one-sentence excerpt only lightly test author purpose, but the skill fits."
+    "note": "Only the 'expire' clause speaks to how long the appointment lasts. The other three quotations describe when vacancies arise or the President's power to fill them, not the limited term. The key is somewhat easy for SAT level because 'expire' lines up directly with 'limited time' in the stem, but the item is still valid. A careless reader might choose a 'during the Recess' quotation because it involves timing. 'Jobs' is a fair paraphrase of the vacancies filled by commissions."
    }
   ]
  },
@@ -739,11 +944,11 @@
  "noPassage": [
   {
    "id": "us-constitution-t7-011#0",
-   "choice": "let the President fill openings for a limited time during a Senate break",
-   "confidence": 0.85,
+   "choice": "\"which shall expire at the End of their next session\"",
+   "confidence": 0.93,
    "basis": "recall",
    "model": {
-    "model": "opus",
+    "model": "sonnet",
     "effort": "medium"
    }
   }
@@ -751,13 +956,24 @@
  "noPassage2": [
   {
    "id": "us-constitution-t7-011#0",
-   "choice": "let the President fill openings for a limited time during a Senate break",
-   "confidence": 0.9,
+   "choice": "\"which shall expire at the End of their next session\"",
+   "confidence": 0.8,
    "basis": "recall",
    "model": {
     "model": "haiku",
     "effort": "medium"
    }
   }
- ]
+ ],
+ "retag": {
+  "0": {
+   "from": "details.cite-evidence@T7",
+   "target": "details.cite-evidence@T7",
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   },
+   "graphVersion": 2
+  }
+ }
 }

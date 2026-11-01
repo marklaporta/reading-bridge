@@ -1,7 +1,11 @@
 {
  "id": "frankenstein-t6-009",
  "band": "T6",
- "rerun": "full1",
+ "force": [
+  "central.theme@T6",
+  "central.summary@T6",
+  "characters.interactions@T6"
+ ],
  "previous": [
   {
    "writer": {
@@ -691,6 +695,538 @@
      }
     }
    ]
+  },
+  {
+   "rerun": "full1",
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T6",
+      "evidence": [
+       "s7"
+      ],
+      "why": "The phrase \"the fangs of remorse tore my bosom and would not forgo their hold\" is a metaphor for lasting guilt, and the text contrasts it with Justine being \"sustained by innocence.\""
+     },
+     {
+      "skill": "characters.sequence-cause@T6",
+      "evidence": [
+       "s6",
+       "s11"
+      ],
+      "why": "Sentence 6 states the cause of the narrator rushing out: he saw that the crowd and judges had already condemned Justine. The formal verdict comes only the next morning."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T6",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The long first sentence separates the approval given to Elizabeth's generosity from the renewed anger aimed at Justine, which makes a fair paraphrase question."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T6",
+      "prompt": "The narrator says \"the fangs of remorse tore my bosom and would not forgo their hold.\" What does this phrase mean?",
+      "answer": "His guilt gave him deep pain that would not go away",
+      "lures": [
+       [
+        "His guilt gave him deep pain, so he confessed it to the judges",
+        "half-right"
+       ],
+       [
+        "His deep pain over his brother made him begin to feel guilty",
+        "reversed"
+       ],
+       [
+        "A wild animal had bitten him and would not let go",
+        "literal"
+       ]
+      ],
+      "evidence": [
+       "s7"
+      ],
+      "kind": "inferred",
+      "explain": "Remorse is guilt, and \"would not forgo their hold\" means it would not let go, while Justine was \"sustained by innocence.\""
+     },
+     {
+      "skill": "characters.sequence-cause@T6",
+      "prompt": "According to the passage, what made the narrator rush out of the court during the trial?",
+      "answer": "He saw that the crowd and judges had already judged her",
+      "lures": [
+       [
+        "He felt upset by everything that happened during the trial",
+        "scope"
+       ],
+       [
+        "He saw that the crowd and judges had already judged him",
+        "reversed"
+       ],
+       [
+        "He heard the judges announce that Justine was found guilty of murder",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s6",
+       "s11"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 6 says he rushed out when he saw that \"the popular voice and the countenances of the judges had already condemned\" her. The verdict came only the next morning."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T6",
+      "prompt": "Which choice best states what the first sentence of the passage means?",
+      "answer": "People praised Elizabeth for speaking up, but they grew angrier at Justine.",
+      "lures": [
+       [
+        "People praised Elizabeth for speaking up, and they began to pity Justine.",
+        "half-right"
+       ],
+       [
+        "People in the court reacted strongly to the words that were spoken.",
+        "scope"
+       ],
+       [
+        "Elizabeth's appeal was both simple and powerful in the words it used.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says the approval was for Elizabeth's \"generous interference,\" not for Justine, on whom public anger \"was turned with renewed violence.\""
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "mode": "select",
+    "original": [
+     {
+      "skill": "words.non-literal@T6",
+      "prompt": "The narrator says \"the fangs of remorse tore my bosom and would not forgo their hold.\" What does this phrase mean?",
+      "answer": "His guilt gave him deep pain that would not go away",
+      "lures": [
+       [
+        "A wild animal had bitten him and would not let go",
+        "literal"
+       ],
+       [
+        "His guilt gave him deep pain that quickly faded away",
+        "half-right"
+       ],
+       [
+        "Justine's guilt gave her deep pain that would not go away",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s7"
+      ],
+      "kind": "inferred",
+      "explain": "Remorse is guilt, and \"would not forgo their hold\" means it would not let go, while Justine was \"sustained by innocence.\""
+     },
+     {
+      "skill": "characters.sequence-cause@T6",
+      "prompt": "According to the passage, what made the narrator rush out of the court during the trial?",
+      "answer": "He saw that the crowd and judges had already judged her",
+      "lures": [
+       [
+        "He heard the judges announce that Justine was found guilty of murder",
+        "close"
+       ],
+       [
+        "He feared that the crowd would soon discover his own secret",
+        "plausible"
+       ],
+       [
+        "He could not bear to watch Justine weep without answering",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s6",
+       "s11"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 6 says he rushed out when he saw that \"the popular voice and the countenances of the judges had already condemned\" her. The verdict came only the next morning."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T6",
+      "prompt": "Which choice best states what the first sentence of the passage means?",
+      "answer": "People praised Elizabeth for speaking up, but they grew angrier at Justine.",
+      "lures": [
+       [
+        "People praised Elizabeth for speaking up, and they began to pity Justine.",
+        "half-right"
+       ],
+       [
+        "People admired Justine for her silence, but they grew angrier at Elizabeth.",
+        "reversed"
+       ],
+       [
+        "People agreed with Elizabeth that Justine must surely be innocent of the crime.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says the approval was for Elizabeth's \"generous interference,\" not for Justine, on whom public anger \"was turned with renewed violence.\""
+     }
+    ],
+    "rounds": [],
+    "candidates": {
+     "questions": [
+      {
+       "n": 1,
+       "more": [
+        [
+         "Justine felt calmer because she knew she was innocent",
+         "true-irrelevant"
+        ],
+        [
+         "Everyone in the court felt pain that would not go away",
+         "scope"
+        ],
+        [
+         "His guilt gave him deep pain, so he confessed it to the judges",
+         "half-right"
+        ],
+        [
+         "His deep pain over his brother made him begin to feel guilty",
+         "reversed"
+        ],
+        [
+         "His anger at the crowd gave him pain that would not go away",
+         "close"
+        ],
+        [
+         "Remorse is a beast that bites those who lie in court",
+         "word-match"
+        ]
+       ]
+      },
+      {
+       "n": 2,
+       "more": [
+        [
+         "He saw that Elizabeth's speech had stirred the crowd's approval",
+         "true-irrelevant"
+        ],
+        [
+         "He felt upset by everything that happened during the trial",
+         "scope"
+        ],
+        [
+         "He saw the judges had condemned her while the crowd defended her",
+         "half-right"
+        ],
+        [
+         "He saw that the crowd and judges had already judged him",
+         "reversed"
+        ],
+        [
+         "He saw that the crowd and judges still doubted her guilt",
+         "opposite"
+        ],
+        [
+         "He wanted to find the real murderer before the verdict came",
+         "plausible"
+        ]
+       ]
+      },
+      {
+       "n": 3,
+       "more": [
+        [
+         "Justine wept while Elizabeth spoke, but she gave no answer to her.",
+         "true-irrelevant"
+        ],
+        [
+         "People in the court reacted strongly to the words that were spoken.",
+         "scope"
+        ],
+        [
+         "People praised Elizabeth for speaking up, so the judges freed Justine.",
+         "half-right"
+        ],
+        [
+         "People praised Elizabeth because they had grown angrier at Justine.",
+         "reversed"
+        ],
+        [
+         "People accused Elizabeth of the blackest ingratitude for defending Justine.",
+         "other-character"
+        ],
+        [
+         "Elizabeth's appeal was both simple and powerful in the words it used.",
+         "word-match"
+        ]
+       ]
+      }
+     ]
+    },
+    "rank": [
+     {
+      "n": 1,
+      "options": [
+       "Justine's guilt gave her deep pain that would not go away",
+       "His guilt gave him deep pain that would not go away",
+       "His anger at the crowd gave him pain that would not go away",
+       "His guilt gave him deep pain, so he confessed it to the judges",
+       "His guilt gave him deep pain that quickly faded away",
+       "A wild animal had bitten him and would not let go",
+       "Remorse is a beast that bites those who lie in court",
+       "Justine felt calmer because she knew she was innocent",
+       "Everyone in the court felt pain that would not go away",
+       "His deep pain over his brother made him begin to feel guilty"
+      ],
+      "probs": [
+       0.03,
+       0.82,
+       0.02,
+       0.03,
+       0.01,
+       0.03,
+       0.02,
+       0.01,
+       0.01,
+       0.02
+      ]
+     },
+     {
+      "n": 2,
+      "options": [
+       "He feared that the crowd would soon discover his own secret",
+       "He heard the judges announce that Justine was found guilty of murder",
+       "He saw that the crowd and judges had already judged her",
+       "He saw that the crowd and judges had already judged him",
+       "He wanted to find the real murderer before the verdict came",
+       "He saw that the crowd and judges still doubted her guilt",
+       "He felt upset by everything that happened during the trial",
+       "He could not bear to watch Justine weep without answering",
+       "He saw the judges had condemned her while the crowd defended her",
+       "He saw that Elizabeth's speech had stirred the crowd's approval"
+      ],
+      "probs": [
+       0.04,
+       0.04,
+       0.72,
+       0.03,
+       0.02,
+       0.02,
+       0.08,
+       0.02,
+       0.02,
+       0.01
+      ]
+     },
+     {
+      "n": 3,
+      "options": [
+       "Elizabeth's appeal was both simple and powerful in the words it used.",
+       "People praised Elizabeth for speaking up, so the judges freed Justine.",
+       "People praised Elizabeth for speaking up, but they grew angrier at Justine.",
+       "People in the court reacted strongly to the words that were spoken.",
+       "Justine wept while Elizabeth spoke, but she gave no answer to her.",
+       "People admired Justine for her silence, but they grew angrier at Elizabeth.",
+       "People praised Elizabeth because they had grown angrier at Justine.",
+       "People praised Elizabeth for speaking up, and they began to pity Justine.",
+       "People accused Elizabeth of the blackest ingratitude for defending Justine.",
+       "People agreed with Elizabeth that Justine must surely be innocent of the crime."
+      ],
+      "probs": [
+       0.05,
+       0.01,
+       0.75,
+       0.04,
+       0.02,
+       0.01,
+       0.04,
+       0.04,
+       0.03,
+       0.01
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "This is an excerpt from Frankenstein covering Justine's trial. It mentions murder and a death sentence, but nothing is graphic, and it suits readers aged 14 to 16.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "His guilt gave him deep pain that would not go away",
+      "evidence": [
+       "s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "His guilt gave him deep pain, so he confessed it to the judges",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "A wild animal had bitten him and would not let go",
+        "obviousWithoutReading": true,
+        "temptingWithText": false
+       },
+       {
+        "choice": "His deep pain over his brother made him begin to feel guilty",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "This is a solid figurative-language item. The 'wild animal' choice is a purely literal reading, so many students will rule it out without the text. Choice B adds a confession that never happens; s6 and s10 show he stays silent. Choice D wrongly says the phrase explains where his guilt came from. The phrase actually describes guilt that keeps hurting him."
+     },
+     {
+      "n": 2,
+      "choice": "He saw that the crowd and judges had already judged her",
+      "evidence": [
+       "s6"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He heard the judges announce that Justine was found guilty of murder",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "He saw that the crowd and judges had already judged him",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "He felt upset by everything that happened during the trial",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Choice D can be defended. s3 says his 'agitation and anguish was extreme during the whole trial,' and s6 gives 'I could not sustain the horror of my situation' as part of why he left. D is vague, but it is not false, and the prompt does not ask for the specific trigger. Fix this by rewording the prompt to ask 'what did the narrator notice just before he rushed out' or by making D clearly false. Choice A is a good lure because the verdict actually comes the next morning (s11). Choice C may tempt readers who misread 'my unhappy victim' or 'the horror of my situation.'"
+     },
+     {
+      "n": 3,
+      "choice": "People praised Elizabeth for speaking up, but they grew angrier at Justine.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Elizabeth's appeal was both simple and powerful in the words it used.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "People in the court reacted strongly to the words that were spoken.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "People in the court reacted strongly to the words that were spoken.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "People praised Elizabeth for speaking up, and they began to pity Justine.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Choices A and C are partly true but incomplete or vague. Because the prompt says 'best states,' only B captures the full contrast in the sentence. Choice D reverses the key 'not in favour of poor Justine' clause, which makes it a strong lure for careless readers. The words 'approbation' and 'indignation' are hard for this age, but the item tests overall sentence meaning, so that is acceptable."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "frankenstein-t6-009#0",
+     "choice": "His guilt gave him deep pain that would not go away",
+     "confidence": 0.9,
+     "basis": "knowledge",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "frankenstein-t6-009#1",
+     "choice": "He saw that the crowd and judges had already judged her",
+     "confidence": 0.4,
+     "basis": "recall",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "frankenstein-t6-009#2",
+     "choice": "People praised Elizabeth for speaking up, but they grew angrier at Justine.",
+     "confidence": 0.85,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "frankenstein-t6-009#0",
+     "choice": "His guilt gave him deep pain that would not go away",
+     "confidence": 0.9,
+     "basis": "recall",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "frankenstein-t6-009#1",
+     "choice": "He saw that the crowd and judges had already judged her",
+     "confidence": 0.5,
+     "basis": "knowledge",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "frankenstein-t6-009#2",
+     "choice": "People in the court reacted strongly to the words that were spoken.",
+     "confidence": 0.4,
+     "basis": "guess",
+     "model": {
+      "model": "haiku",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -700,101 +1236,116 @@
   },
   "skills": [
    {
-    "skill": "words.non-literal@T6",
+    "skill": "central.theme@T6",
     "evidence": [
+     "s4",
+     "s6",
      "s7"
     ],
-    "why": "The phrase \"the fangs of remorse tore my bosom and would not forgo their hold\" is a metaphor for lasting guilt, and the text contrasts it with Justine being \"sustained by innocence.\""
+    "why": "The narrator says his guilt tortures him more than the trial tortures the innocent Justine, which gives the excerpt a clear big idea."
    },
    {
-    "skill": "characters.sequence-cause@T6",
+    "skill": "central.summary@T6",
     "evidence": [
+     "s1",
+     "s3",
+     "s4",
      "s6",
+     "s8",
+     "s9",
      "s11"
     ],
-    "why": "Sentence 6 states the cause of the narrator rushing out: he saw that the crowd and judges had already condemned Justine. The formal verdict comes only the next morning."
+    "why": "The excerpt follows a clear sequence: the trial, the narrator's anguish and flight, a sleepless night, and the verdict. That supports choosing a whole-text summary."
    },
    {
-    "skill": "sentences.sentence-meaning@T6",
+    "skill": "characters.interactions@T6",
     "evidence": [
-     "s1"
+     "s1",
+     "s2"
     ],
-    "why": "The long first sentence separates the approval given to Elizabeth's generosity from the renewed anger aimed at Justine, which makes a fair paraphrase question."
+    "why": "Elizabeth's appeal has an unexpected effect: the crowd praises her but turns more angrily on Justine."
    }
   ],
   "questions": [
    {
-    "skill": "words.non-literal@T6",
-    "prompt": "The narrator says \"the fangs of remorse tore my bosom and would not forgo their hold.\" What does this phrase mean?",
-    "answer": "His guilt gave him deep pain that would not go away",
+    "skill": "central.theme@T6",
+    "prompt": "Which idea about life does the excerpt most clearly explore?",
+    "answer": "Secret guilt can cause more pain than being wrongly accused.",
     "lures": [
      [
-      "His guilt gave him deep pain, so he confessed it to the judges",
-      "half-right"
-     ],
-     [
-      "His deep pain over his brother made him begin to feel guilty",
+      "Being wrongly accused hurts more than carrying a secret guilt.",
       "reversed"
      ],
      [
-      "A wild animal had bitten him and would not let go",
-      "literal"
+      "Kind words can win praise for a speaker without helping the accused.",
+      "true-irrelevant"
+     ],
+     [
+      "Strong feelings can make any hard situation feel even worse.",
+      "scope"
      ]
     ],
     "evidence": [
+     "s4",
+     "s6",
      "s7"
     ],
     "kind": "inferred",
-    "explain": "Remorse is guilt, and \"would not forgo their hold\" means it would not let go, while Justine was \"sustained by innocence.\""
+    "explain": "In s7 the narrator says Justine is held up by her innocence while remorse tears at him."
    },
    {
-    "skill": "characters.sequence-cause@T6",
-    "prompt": "According to the passage, what made the narrator rush out of the court during the trial?",
-    "answer": "He saw that the crowd and judges had already judged her",
+    "skill": "central.summary@T6",
+    "prompt": "Which choice best summarizes the excerpt?",
+    "answer": "During Justine's trial, the narrator, sure she is innocent, suffers guilt, flees the court, and learns she is condemned.",
     "lures": [
      [
-      "He felt upset by everything that happened during the trial",
+      "After a wretched night, the narrator returns to the court, where an officer tells him the ballots were all black.",
       "scope"
      ],
      [
-      "He saw that the crowd and judges had already judged him",
-      "reversed"
-     ],
-     [
-      "He heard the judges announce that Justine was found guilty of murder",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s6",
-     "s11"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 6 says he rushed out when he saw that \"the popular voice and the countenances of the judges had already condemned\" her. The verdict came only the next morning."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T6",
-    "prompt": "Which choice best states what the first sentence of the passage means?",
-    "answer": "People praised Elizabeth for speaking up, but they grew angrier at Justine.",
-    "lures": [
-     [
-      "People praised Elizabeth for speaking up, and they began to pity Justine.",
+      "During Justine's trial, the narrator, sure she is innocent, suffers guilt, then stays to hear the judges pardon her.",
       "half-right"
      ],
      [
-      "People in the court reacted strongly to the words that were spoken.",
-      "scope"
-     ],
-     [
-      "Elizabeth's appeal was both simple and powerful in the words it used.",
-      "word-match"
+      "Elizabeth speaks warmly for Justine, and the crowd praises Elizabeth's kindness but grows even angrier at the accused girl.",
+      "too-narrow"
      ]
     ],
     "evidence": [
-     "s1"
+     "s3",
+     "s4",
+     "s6",
+     "s8",
+     "s9",
+     "s11"
+    ],
+    "kind": "inferred",
+    "explain": "The narrator knows Justine is innocent (s4), suffers and rushes out (s6-s7), and returns to learn she is condemned (s11)."
+   },
+   {
+    "skill": "characters.interactions@T6",
+    "prompt": "How does the crowd's response to Elizabeth's appeal affect Justine?",
+    "answer": "It makes the public angrier at Justine, whom they now call ungrateful.",
+    "lures": [
+     [
+      "It wins praise for Elizabeth, whose generous words stir a murmur of approval.",
+      "true-irrelevant"
+     ],
+     [
+      "It changes how the crowd feels about the people involved in the trial.",
+      "scope"
+     ],
+     [
+      "It makes the public angrier at Elizabeth, whom they now call ungrateful.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
     ],
     "kind": "stated",
-    "explain": "Sentence 1 says the approval was for Elizabeth's \"generous interference,\" not for Justine, on whom public anger \"was turned with renewed violence.\""
+    "explain": "In s1 the crowd's approval goes to Elizabeth while anger turns on Justine, charging her with ingratitude."
    }
   ]
  },
@@ -813,77 +1364,84 @@
   "mode": "select",
   "original": [
    {
-    "skill": "words.non-literal@T6",
-    "prompt": "The narrator says \"the fangs of remorse tore my bosom and would not forgo their hold.\" What does this phrase mean?",
-    "answer": "His guilt gave him deep pain that would not go away",
+    "skill": "central.theme@T6",
+    "prompt": "Which idea about life does the excerpt most clearly explore?",
+    "answer": "Secret guilt can cause more pain than being wrongly accused.",
     "lures": [
      [
-      "A wild animal had bitten him and would not let go",
-      "literal"
+      "Honest people on trial will nearly always be found innocent.",
+      "opposite"
      ],
      [
-      "His guilt gave him deep pain that quickly faded away",
+      "Chasing forbidden knowledge can lead a person into terrible danger.",
+      "plausible"
+     ],
+     [
+      "A friend's words can win a crowd over and save the accused.",
       "half-right"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s6",
+     "s7"
+    ],
+    "kind": "inferred",
+    "explain": "In s7 the narrator says Justine is held up by her innocence while remorse tears at him."
+   },
+   {
+    "skill": "central.summary@T6",
+    "prompt": "Which choice best summarizes the excerpt?",
+    "answer": "During Justine's trial, the narrator, sure she is innocent, suffers guilt, flees the court, and learns she is condemned.",
+    "lures": [
+     [
+      "Elizabeth speaks warmly for Justine, and the crowd praises Elizabeth's kindness but grows even angrier at the accused girl.",
+      "too-narrow"
      ],
      [
-      "Justine's guilt gave her deep pain that would not go away",
+      "During Justine's trial, the narrator boldly names the real killer, but the judges refuse to believe him and condemn her.",
+      "plausible"
+     ],
+     [
+      "During Justine's trial, the narrator feels relieved when she is condemned, since he had always believed she was guilty.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s4",
+     "s6",
+     "s8",
+     "s9",
+     "s11"
+    ],
+    "kind": "inferred",
+    "explain": "The narrator knows Justine is innocent (s4), suffers and rushes out (s6-s7), and returns to learn she is condemned (s11)."
+   },
+   {
+    "skill": "characters.interactions@T6",
+    "prompt": "How does the crowd's response to Elizabeth's appeal affect Justine?",
+    "answer": "It makes the public angrier at Justine, whom they now call ungrateful.",
+    "lures": [
+     [
+      "It makes the public pity Justine and doubt that she is guilty.",
+      "opposite"
+     ],
+     [
+      "It makes the judges look again at the evidence against Justine.",
+      "plausible"
+     ],
+     [
+      "It leads Justine to speak up and defend herself before the court.",
       "other-character"
      ]
     ],
     "evidence": [
-     "s7"
-    ],
-    "kind": "inferred",
-    "explain": "Remorse is guilt, and \"would not forgo their hold\" means it would not let go, while Justine was \"sustained by innocence.\""
-   },
-   {
-    "skill": "characters.sequence-cause@T6",
-    "prompt": "According to the passage, what made the narrator rush out of the court during the trial?",
-    "answer": "He saw that the crowd and judges had already judged her",
-    "lures": [
-     [
-      "He heard the judges announce that Justine was found guilty of murder",
-      "close"
-     ],
-     [
-      "He feared that the crowd would soon discover his own secret",
-      "plausible"
-     ],
-     [
-      "He could not bear to watch Justine weep without answering",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s6",
-     "s11"
+     "s1",
+     "s2"
     ],
     "kind": "stated",
-    "explain": "Sentence 6 says he rushed out when he saw that \"the popular voice and the countenances of the judges had already condemned\" her. The verdict came only the next morning."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T6",
-    "prompt": "Which choice best states what the first sentence of the passage means?",
-    "answer": "People praised Elizabeth for speaking up, but they grew angrier at Justine.",
-    "lures": [
-     [
-      "People praised Elizabeth for speaking up, and they began to pity Justine.",
-      "half-right"
-     ],
-     [
-      "People admired Justine for her silence, but they grew angrier at Elizabeth.",
-      "reversed"
-     ],
-     [
-      "People agreed with Elizabeth that Justine must surely be innocent of the crime.",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 1 says the approval was for Elizabeth's \"generous interference,\" not for Justine, on whom public anger \"was turned with renewed violence.\""
+    "explain": "In s1 the crowd's approval goes to Elizabeth while anger turns on Justine, charging her with ingratitude."
    }
   ],
   "rounds": [],
@@ -893,28 +1451,28 @@
      "n": 1,
      "more": [
       [
-       "Justine felt calmer because she knew she was innocent",
+       "Kind words can win praise for a speaker without helping the accused.",
        "true-irrelevant"
       ],
       [
-       "Everyone in the court felt pain that would not go away",
+       "Strong feelings can make any hard situation feel even worse.",
        "scope"
       ],
       [
-       "His guilt gave him deep pain, so he confessed it to the judges",
+       "Secret guilt causes deep pain, but confessing it quickly brings relief.",
        "half-right"
       ],
       [
-       "His deep pain over his brother made him begin to feel guilty",
+       "Being wrongly accused hurts more than carrying a secret guilt.",
        "reversed"
       ],
       [
-       "His anger at the crowd gave him pain that would not go away",
+       "Fear of punishment can make a person run away from the truth.",
        "close"
       ],
       [
-       "Remorse is a beast that bites those who lie in court",
-       "word-match"
+       "Innocence alone is enough to protect a person from real harm.",
+       "plausible"
       ]
      ]
     },
@@ -922,27 +1480,27 @@
      "n": 2,
      "more": [
       [
-       "He saw that Elizabeth's speech had stirred the crowd's approval",
-       "true-irrelevant"
-      ],
-      [
-       "He felt upset by everything that happened during the trial",
+       "After a wretched night, the narrator returns to the court, where an officer tells him the ballots were all black.",
        "scope"
       ],
       [
-       "He saw the judges had condemned her while the crowd defended her",
+       "The narrator suspects the dæmon of killing his brother and of using its cruel sport to frame an innocent woman.",
+       "true-irrelevant"
+      ],
+      [
+       "During Justine's trial, the narrator, sure she is innocent, suffers guilt, then stays to hear the judges pardon her.",
        "half-right"
       ],
       [
-       "He saw that the crowd and judges had already judged him",
+       "During Justine's trial, Justine suffers more than the narrator, who is calmed by knowing that she is innocent.",
        "reversed"
       ],
       [
-       "He saw that the crowd and judges still doubted her guilt",
-       "opposite"
+       "During Justine's trial, Elizabeth, sure Justine is innocent, rushes from the court in agony and later learns the verdict.",
+       "other-character"
       ],
       [
-       "He wanted to find the real murderer before the verdict came",
+       "During Justine's trial, the narrator, sure she is innocent, confesses his secret, but the court condemns her anyway.",
        "plausible"
       ]
      ]
@@ -951,27 +1509,27 @@
      "n": 3,
      "more": [
       [
-       "Justine wept while Elizabeth spoke, but she gave no answer to her.",
-       "true-irrelevant"
-      ],
-      [
-       "People in the court reacted strongly to the words that were spoken.",
-       "scope"
-      ],
-      [
-       "People praised Elizabeth for speaking up, so the judges freed Justine.",
-       "half-right"
-      ],
-      [
-       "People praised Elizabeth because they had grown angrier at Justine.",
+       "It makes the public angrier at Elizabeth, whom they now call ungrateful.",
        "reversed"
       ],
       [
-       "People accused Elizabeth of the blackest ingratitude for defending Justine.",
+       "It makes the public angrier at Justine, whom they now call a liar.",
+       "half-right"
+      ],
+      [
+       "It wins praise for Elizabeth, whose generous words stir a murmur of approval.",
+       "true-irrelevant"
+      ],
+      [
+       "It changes how the crowd feels about the people involved in the trial.",
+       "scope"
+      ],
+      [
+       "It fills the narrator with agony, since he feels sure that she is innocent.",
        "other-character"
       ],
       [
-       "Elizabeth's appeal was both simple and powerful in the words it used.",
+       "It makes Justine weep as Elizabeth speaks, though she does not answer.",
        "word-match"
       ]
      ]
@@ -982,82 +1540,82 @@
    {
     "n": 1,
     "options": [
-     "Justine's guilt gave her deep pain that would not go away",
-     "His guilt gave him deep pain that would not go away",
-     "His anger at the crowd gave him pain that would not go away",
-     "His guilt gave him deep pain, so he confessed it to the judges",
-     "His guilt gave him deep pain that quickly faded away",
-     "A wild animal had bitten him and would not let go",
-     "Remorse is a beast that bites those who lie in court",
-     "Justine felt calmer because she knew she was innocent",
-     "Everyone in the court felt pain that would not go away",
-     "His deep pain over his brother made him begin to feel guilty"
+     "Fear of punishment can make a person run away from the truth.",
+     "Being wrongly accused hurts more than carrying a secret guilt.",
+     "A friend's words can win a crowd over and save the accused.",
+     "Kind words can win praise for a speaker without helping the accused.",
+     "Strong feelings can make any hard situation feel even worse.",
+     "Secret guilt causes deep pain, but confessing it quickly brings relief.",
+     "Secret guilt can cause more pain than being wrongly accused.",
+     "Honest people on trial will nearly always be found innocent.",
+     "Chasing forbidden knowledge can lead a person into terrible danger.",
+     "Innocence alone is enough to protect a person from real harm."
     ],
     "probs": [
      0.03,
-     0.82,
+     0.12,
      0.02,
-     0.03,
-     0.01,
-     0.03,
+     0.04,
+     0.04,
+     0.04,
+     0.65,
      0.02,
-     0.01,
-     0.01,
+     0.02,
      0.02
     ]
    },
    {
     "n": 2,
     "options": [
-     "He feared that the crowd would soon discover his own secret",
-     "He heard the judges announce that Justine was found guilty of murder",
-     "He saw that the crowd and judges had already judged her",
-     "He saw that the crowd and judges had already judged him",
-     "He wanted to find the real murderer before the verdict came",
-     "He saw that the crowd and judges still doubted her guilt",
-     "He felt upset by everything that happened during the trial",
-     "He could not bear to watch Justine weep without answering",
-     "He saw the judges had condemned her while the crowd defended her",
-     "He saw that Elizabeth's speech had stirred the crowd's approval"
+     "The narrator suspects the dæmon of killing his brother and of using its cruel sport to frame an innocent woman.",
+     "During Justine's trial, the narrator, sure she is innocent, suffers guilt, then stays to hear the judges pardon her.",
+     "During Justine's trial, Elizabeth, sure Justine is innocent, rushes from the court in agony and later learns the verdict.",
+     "During Justine's trial, the narrator, sure she is innocent, confesses his secret, but the court condemns her anyway.",
+     "During Justine's trial, the narrator feels relieved when she is condemned, since he had always believed she was guilty.",
+     "During Justine's trial, Justine suffers more than the narrator, who is calmed by knowing that she is innocent.",
+     "Elizabeth speaks warmly for Justine, and the crowd praises Elizabeth's kindness but grows even angrier at the accused girl.",
+     "During Justine's trial, the narrator, sure she is innocent, suffers guilt, flees the court, and learns she is condemned.",
+     "During Justine's trial, the narrator boldly names the real killer, but the judges refuse to believe him and condemn her.",
+     "After a wretched night, the narrator returns to the court, where an officer tells him the ballots were all black."
     ],
     "probs": [
+     0.01,
+     0.1,
+     0.02,
+     0.02,
+     0.01,
+     0.02,
      0.04,
-     0.04,
-     0.72,
-     0.03,
-     0.02,
-     0.02,
-     0.08,
-     0.02,
-     0.02,
-     0.01
+     0.65,
+     0.01,
+     0.12
     ]
    },
    {
     "n": 3,
     "options": [
-     "Elizabeth's appeal was both simple and powerful in the words it used.",
-     "People praised Elizabeth for speaking up, so the judges freed Justine.",
-     "People praised Elizabeth for speaking up, but they grew angrier at Justine.",
-     "People in the court reacted strongly to the words that were spoken.",
-     "Justine wept while Elizabeth spoke, but she gave no answer to her.",
-     "People admired Justine for her silence, but they grew angrier at Elizabeth.",
-     "People praised Elizabeth because they had grown angrier at Justine.",
-     "People praised Elizabeth for speaking up, and they began to pity Justine.",
-     "People accused Elizabeth of the blackest ingratitude for defending Justine.",
-     "People agreed with Elizabeth that Justine must surely be innocent of the crime."
+     "It makes Justine weep as Elizabeth speaks, though she does not answer.",
+     "It leads Justine to speak up and defend herself before the court.",
+     "It makes the public angrier at Elizabeth, whom they now call ungrateful.",
+     "It changes how the crowd feels about the people involved in the trial.",
+     "It makes the public pity Justine and doubt that she is guilty.",
+     "It makes the public angrier at Justine, whom they now call ungrateful.",
+     "It makes the judges look again at the evidence against Justine.",
+     "It wins praise for Elizabeth, whose generous words stir a murmur of approval.",
+     "It makes the public angrier at Justine, whom they now call a liar.",
+     "It fills the narrator with agony, since he feels sure that she is innocent."
     ],
     "probs": [
-     0.05,
-     0.01,
-     0.75,
-     0.04,
      0.02,
      0.01,
-     0.04,
-     0.04,
      0.03,
-     0.01
+     0.1,
+     0.02,
+     0.6,
+     0.01,
+     0.15,
+     0.03,
+     0.03
     ]
    }
   ],
@@ -1065,67 +1623,73 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "This is an excerpt from Frankenstein covering Justine's trial. It mentions murder and a death sentence, but nothing is graphic, and it suits readers aged 14 to 16.",
+  "appropriateNote": "Public-domain excerpt from Frankenstein. It deals with a murder trial and condemnation without graphic detail, which suits readers aged 14 to 16. Words like 'approbation', 'ignominy' and 'countenances' are demanding but fair at this level.",
   "questions": [
    {
     "n": 1,
-    "choice": "His guilt gave him deep pain that would not go away",
+    "choice": "Secret guilt can cause more pain than being wrongly accused.",
     "evidence": [
-     "s7"
+     "s7",
+     "s3",
+     "s6"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "His guilt gave him deep pain, so he confessed it to the judges",
+      "choice": "Being wrongly accused hurts more than carrying a secret guilt.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "A wild animal had bitten him and would not let go",
-      "obviousWithoutReading": true,
-      "temptingWithText": false
+      "choice": "Kind words can win praise for a speaker without helping the accused.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "His deep pain over his brother made him begin to feel guilty",
+      "choice": "Strong feelings can make any hard situation feel even worse.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "This is a solid figurative-language item. The 'wild animal' choice is a purely literal reading, so many students will rule it out without the text. Choice B adds a confession that never happens; s6 and s10 show he stays silent. Choice D wrongly says the phrase explains where his guilt came from. The phrase actually describes guilt that keeps hurting him."
+    "note": "s7 states the key idea outright: 'The tortures of the accused did not equal mine; she was sustained by innocence, but the fangs of remorse tore my bosom.' Choice A reverses it, which makes it a good lure. Choice B is a real idea from s1, but only s1 supports it, while the narrator's remorse fills s3 to s8. 'Most clearly' therefore separates the two, but B is a strong competitor. Consider moving B further from the text's support. Choice C is a vague overgeneralization ('any hard situation')."
    },
    {
     "n": 2,
-    "choice": "He saw that the crowd and judges had already judged her",
+    "choice": "During Justine's trial, the narrator, sure she is innocent, suffers guilt, flees the court, and learns she is condemned.",
     "evidence": [
-     "s6"
+     "s3",
+     "s4",
+     "s6",
+     "s7",
+     "s11"
     ],
-    "oneAnswer": false,
+    "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "He heard the judges announce that Justine was found guilty of murder",
+      "choice": "During Justine's trial, the narrator, sure she is innocent, suffers guilt, then stays to hear the judges pardon her.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Elizabeth speaks warmly for Justine, and the crowd praises Elizabeth's kindness but grows even angrier at the accused girl.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "He saw that the crowd and judges had already judged him",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "He felt upset by everything that happened during the trial",
+      "choice": "After a wretched night, the narrator returns to the court, where an officer tells him the ballots were all black.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "Choice D can be defended. s3 says his 'agitation and anguish was extreme during the whole trial,' and s6 gives 'I could not sustain the horror of my situation' as part of why he left. D is vague, but it is not false, and the prompt does not ask for the specific trigger. Fix this by rewording the prompt to ask 'what did the narrator notice just before he rushed out' or by making D clearly false. Choice A is a good lure because the verdict actually comes the next morning (s11). Choice C may tempt readers who misread 'my unhappy victim' or 'the horror of my situation.'"
+    "note": "Choices B and D are accurate but partial: B covers only s1 and D covers only s8 to s11. These are good summary lures. Choice A contradicts both s6 (he rushes out) and s11 (she is condemned), so few readers who have the text will pick it. It is still a useful near-copy of the key that tests attention to the ending."
    },
    {
     "n": 3,
-    "choice": "People praised Elizabeth for speaking up, but they grew angrier at Justine.",
+    "choice": "It makes the public angrier at Justine, whom they now call ungrateful.",
     "evidence": [
      "s1"
     ],
@@ -1134,27 +1698,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Elizabeth's appeal was both simple and powerful in the words it used.",
+      "choice": "It makes the public angrier at Elizabeth, whom they now call ungrateful.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "People in the court reacted strongly to the words that were spoken.",
+      "choice": "It changes how the crowd feels about the people involved in the trial.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "People in the court reacted strongly to the words that were spoken.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     },
-     {
-      "choice": "People praised Elizabeth for speaking up, and they began to pity Justine.",
+      "choice": "It wins praise for Elizabeth, whose generous words stir a murmur of approval.",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "Choices A and C are partly true but incomplete or vague. Because the prompt says 'best states,' only B captures the full contrast in the sentence. Choice D reverses the key 'not in favour of poor Justine' clause, which makes it a strong lure for careless readers. The words 'approbation' and 'indignation' are hard for this age, but the item tests overall sentence meaning, so that is acceptable."
+    "note": "s1 says the indignation was 'turned with renewed violence' on Justine, 'charging her with the blackest ingratitude.' Choice A swaps the names, which makes it a good lure. Choice D is true to s1 but describes the effect on Elizabeth, not Justine, so it does not answer the stem. Choice B is weak: it is a vague catch-all that is loosely true and never names Justine. Some students may argue it is defensible. Consider replacing it with a specific, clearly false effect on Justine, such as 'It makes the crowd pity Justine more.'"
    }
   ]
  },
@@ -1162,9 +1721,9 @@
  "noPassage": [
   {
    "id": "frankenstein-t6-009#0",
-   "choice": "His guilt gave him deep pain that would not go away",
-   "confidence": 0.9,
-   "basis": "knowledge",
+   "choice": "Secret guilt can cause more pain than being wrongly accused.",
+   "confidence": 0.7,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -1172,8 +1731,8 @@
   },
   {
    "id": "frankenstein-t6-009#1",
-   "choice": "He saw that the crowd and judges had already judged her",
-   "confidence": 0.4,
+   "choice": "During Justine's trial, the narrator, sure she is innocent, suffers guilt, flees the court, and learns she is condemned.",
+   "confidence": 0.5,
    "basis": "recall",
    "model": {
     "model": "sonnet",
@@ -1182,11 +1741,11 @@
   },
   {
    "id": "frankenstein-t6-009#2",
-   "choice": "People praised Elizabeth for speaking up, but they grew angrier at Justine.",
-   "confidence": 0.85,
+   "choice": "It changes how the crowd feels about the people involved in the trial.",
+   "confidence": 0.4,
    "basis": "recall",
    "model": {
-    "model": "opus",
+    "model": "sonnet",
     "effort": "medium"
    }
   }
@@ -1194,8 +1753,8 @@
  "noPassage2": [
   {
    "id": "frankenstein-t6-009#0",
-   "choice": "His guilt gave him deep pain that would not go away",
-   "confidence": 0.9,
+   "choice": "Secret guilt can cause more pain than being wrongly accused.",
+   "confidence": 0.6,
    "basis": "recall",
    "model": {
     "model": "haiku",
@@ -1204,9 +1763,9 @@
   },
   {
    "id": "frankenstein-t6-009#1",
-   "choice": "He saw that the crowd and judges had already judged her",
-   "confidence": 0.5,
-   "basis": "knowledge",
+   "choice": "During Justine's trial, the narrator, sure she is innocent, suffers guilt, flees the court, and learns she is condemned.",
+   "confidence": 0.7,
+   "basis": "recall",
    "model": {
     "model": "haiku",
     "effort": "medium"
@@ -1214,13 +1773,24 @@
   },
   {
    "id": "frankenstein-t6-009#2",
-   "choice": "People in the court reacted strongly to the words that were spoken.",
-   "confidence": 0.4,
-   "basis": "guess",
+   "choice": "It makes the public angrier at Justine, whom they now call ungrateful.",
+   "confidence": 0.7,
+   "basis": "recall",
    "model": {
     "model": "haiku",
     "effort": "medium"
    }
   }
- ]
+ ],
+ "retag": {
+  "1": {
+   "from": "central.summary@T6",
+   "target": "central.summary@T6",
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   },
+   "graphVersion": 2
+  }
+ }
 }
