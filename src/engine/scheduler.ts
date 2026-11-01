@@ -12,9 +12,9 @@
 // missed probe waits a day before that band is probed again. While the level node has
 // had only a few tries, the probe may also go by what its prerequisites predict, so one
 // early miss can't keep a band shut while she does well below it.
-import { BANDS, bandIndex, levelNode, NODE, stepsBack } from '../graph/graph';
+import { BANDS, bandIndex, gates, levelNode, NODE, stepsBack } from '../graph/graph';
 import type { Bank, Item } from './items';
-import { rollingAccuracy, type LearnerState } from './learner';
+import type { LearnerState } from './learner';
 import { estimate, predict } from './model';
 import { pausedNodes, remediationTargets } from './remediation';
 import { DAY, dueReviews, reachedBand, satisfied, STRONG_WEIGHT, statuses, type Status } from './srs';
@@ -39,8 +39,10 @@ export interface SessionContext {
   correct: number;
   /** Strands of the questions asked so far this session, most recent last. */
   strands: string[];
-  /** Band index of the last new-work question, if any. */
+  /** Band index of the last new-work question, if any (kept for the summary; not used to gate). */
   lastNewBand?: number;
+  /** Difficulty of the last new-work question, if any: new work moves from it in small steps. */
+  lastNewB?: number;
   /** Items already served this session. */
   served: Set<string>;
   /** Target skills of the questions asked so far this session, most recent last. */
@@ -54,17 +56,10 @@ const MAX_PER_PASSAGE = 3;
 /** Frontier nodes on harder texts get a little priority, so a strong reader climbs fast. */
 const CLIMB = 0.25;
 const PLACEMENT_DROP = 0.12;
-/** A session heading under this accuracy gets easier questions at once. */
-const SESSION_FLOOR = 0.86;
-const SESSION_GAIN = 2.5;
-/** Rolling accuracy under this raises targets from a session's first question. */
-const ROLLING_TARGET = 0.88;
-/** The most the rolling signal alone shifts targets (new work 0.80 to about 0.83). */
-const ROLLING_MAX = 0.1;
-/** Priority of practice on skills she knows when her rolling accuracy is low (new work is 0.4 to 1). */
+/** Largest difficulty step (logits) between consecutive new-work questions: about one band. */
+export const MAX_STEP_B = 1.5;
+/** Priority of practice on skills she knows while a session is being eased (new work is 0.4 to 1). */
 const LEAN_ON_REVIEWS = 1;
-/** How strongly a rolling shortfall raises targets. */
-const ROLLING_GAIN = 2;
 /** Within one skill, how strongly real-text items are preferred over retellings and templates. */
 const REAL_TEXT_BONUS = 0.3;
 export const PROBE_P = 0.7;
@@ -77,10 +72,8 @@ const DUE_REVIEW = 2.2;
 const SAME_SKILL_RUN = 3;
 /** Questions answered since a missed probe before it may be tried again the same day. */
 export const PROBE_RETRY_AFTER = 8;
-/** Rolling accuracy needed for a same-day probe retry. */
-const RETRY_ROLLING = 0.85;
-/** Most probes of one band in a day. */
-const PROBES_PER_DAY = 2;
+/** Accuracy since a missed probe needed to try it again. */
+const RETRY_ACCURACY = 0.85;
 const STRUGGLING = 0.04;
 const PROBE_PRIORITY = 2.5;
 /** Up to this many tries on a level node, a probe may also go by its prerequisites. */
@@ -101,13 +94,20 @@ interface Candidate {
  * (a reader who often lands under 84% gets new work pitched nearer 0.83 from the
  * first question, and more reviews of what she knows, so sessions clear 80%).
  */
-export function easing(ctx: SessionContext, rolling?: number) {
-  const base = rolling !== undefined && rolling < ROLLING_TARGET ? Math.min(ROLLING_MAX, (ROLLING_TARGET - rolling) * ROLLING_GAIN) : 0;
-  if (ctx.answered < 3) return base;
+/**
+ * Easing for Alpha's XP gate (no XP for a session under 80%), session-local and
+ * evidence-driven: only while this session's running accuracy puts the gate at risk
+ * (under EASE.floor) are targets raised; at or above it nothing changes. A reader who
+ * is passing is never eased. (EASE.mode 'none' turns it off, for comparison.)
+ */
+export const EASE = { mode: 'session' as 'session' | 'none', floor: 0.83, safe: 0.86, gain: 2.5 };
+
+export function easing(ctx: SessionContext) {
+  if (ctx.answered < 3) return 0;
   const acc = ctx.correct / ctx.answered;
-  if (acc < SESSION_FLOOR) return Math.max(base, Math.min(0.12, (SESSION_FLOOR + 0.02 - acc) * SESSION_GAIN));
-  if (acc > 0.9 && ctx.answered >= 5) return base > 0 ? base / 2 : -0.03;
-  return base;
+  if (EASE.mode === 'session' && acc < EASE.floor) return Math.min(0.12, (EASE.safe - acc) * EASE.gain);
+  if (acc > 0.9 && ctx.answered >= 5) return -0.03;
+  return 0;
 }
 
 export function candidates(state: LearnerState, bank: Bank, now: number, status = statuses(state.progress, state.estimates, bank, now)): Candidate[] {
@@ -132,10 +132,43 @@ export function candidates(state: LearnerState, bank: Bank, now: number, status 
     if (s === 'developing') add({ node: id, mode: 'new', pTarget: NEW_P, priority: 0.6 + 0.1 * bandIndex(NODE[id].band) });
     if (s === 'frontier') add({ node: id, mode: 'new', pTarget: NEW_P, priority: 0.4 + CLIMB * bandIndex(NODE[id].band) });
   }
+  // Unlock value: a frontier skill that is all that stands between her and a skill at a
+  // higher band ranks as that higher skill would. Otherwise an easy gateway (bold words
+  // and captions at T2, say) can wait for weeks while a strong reader's climb to charts
+  // at T4 and beyond is held shut behind it.
+  // Counted only up to the next band she is climbing to, so a gateway for a far band
+  // doesn't pull a reader off her climb early on.
+  const nextBand = reachedBand(state.progress, state.estimates, bank, now) + 1;
+  for (const [id, need] of gatewayBands(status, state, bank, now)) {
+    if (paused.has(id)) continue;
+    add({ node: id, mode: 'new', pTarget: NEW_P, priority: 0.4 + CLIMB * Math.min(need, nextBand) });
+  }
   // Beside, not instead of, the node's own candidate: a probe the node isn't ready for mustn't hide it.
   const probe = probeNode(state, bank, now);
   const probes: Candidate[] = probe && !paused.has(probe) ? [{ node: probe, mode: 'new', pTarget: 0.85, priority: PROBE_PRIORITY, probe: true }] : [];
   return [...out.values(), ...probes];
+}
+
+/**
+ * For each frontier skill that gates a locked skill with questions (through skills
+ * without questions yet, or themselves locked), the highest band it unlocks.
+ */
+function gatewayBands(status: Record<string, Status>, state: LearnerState, bank: Bank, now: number) {
+  const out = new Map<string, number>();
+  const walk = (id: string, band: number, seen: Set<string>) => {
+    if (seen.has(id)) return;
+    seen.add(id);
+    for (const q of gates(NODE[id])) {
+      const n = NODE[q.id];
+      if (!n || satisfied(q.id, state.progress, state.estimates, bank, now)) continue;
+      // A frontier gate is what to work on; a locked one is itself held back, so look further down.
+      const open = status[q.id] === 'frontier' || status[q.id] === 'developing';
+      if (n.available && open) out.set(q.id, Math.max(out.get(q.id) ?? 0, band));
+      else walk(q.id, band, seen);
+    }
+  };
+  for (const [id, st] of Object.entries(status)) if (st === 'locked' && NODE[id].available) walk(id, bandIndex(NODE[id].band), new Set());
+  return out;
 }
 
 /**
@@ -161,13 +194,13 @@ export function probeNode(state: LearnerState, bank: Bank, now: number): string 
   const p = state.progress[id];
   if (!NODE[id]?.available) return undefined;
   if (p?.probedAt !== undefined && now - p.probedAt < DAY) {
-    // After a miss, one more try the same day once she has answered PROBE_RETRY_AFTER
-    // more questions: a single unlucky miss shouldn't hold a strong reader back a day.
+    // After a miss, no clock: try again as soon as the evidence since the miss says so,
+    // PROBE_RETRY_AFTER more answers with at least RETRY_ACCURACY of them right. A reader
+    // who keeps passing never waits; one who is struggling isn't probed again on luck.
     const since = Object.values(state.history).filter((t0) => t0 > p.probedAt!).length;
-    const today = (p.probeTimes ?? [p.probedAt]).filter((t0) => now - t0 < DAY).length;
-    // Only for a reader who is doing well overall (for a struggling reader the miss is the signal).
-    const rolling = rollingAccuracy(state);
-    if (since < PROBE_RETRY_AFTER || today >= PROBES_PER_DAY || rolling === undefined || rolling < RETRY_ROLLING) return undefined;
+    const recent = (state.recent ?? []).slice(-Math.min(since, 40));
+    const right = recent.filter(Boolean).length / Math.max(1, recent.length);
+    if (since < PROBE_RETRY_AFTER || right < RETRY_ACCURACY) return undefined;
   }
   if (satisfied(id, state.progress, state.estimates, bank, now)) return undefined;
   return id;
@@ -192,13 +225,12 @@ export function nextBlock(state: LearnerState, bank: Bank, ctx: SessionContext, 
 function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number, relaxed: boolean): Block | undefined {
   const status = statuses(state.progress, state.estimates, bank, now);
   const cands = candidates(state, bank, now, status);
-  const rolling = rollingAccuracy(state);
-  const shift = easing(ctx, rolling);
+  const shift = easing(ctx);
   // Relaxed, or a session heading under target: skills she has developed are on offer as
   // extra practice too (not a review pass unless due), so raised targets can actually be met.
-  if (relaxed || shift >= STRUGGLING || (rolling !== undefined && rolling < ROLLING_TARGET)) {
+  if (relaxed || shift >= STRUGGLING) {
     for (const [id, s] of Object.entries(status)) {
-      if ((s === 'reviewing' || s === 'confirmed') && !cands.some((c) => c.node === id)) cands.push({ node: id, mode: 'review', pTarget: REVIEW_P, priority: relaxed ? 0 : rolling !== undefined && rolling < ROLLING_TARGET ? LEAN_ON_REVIEWS : 0.5 });
+      if ((s === 'reviewing' || s === 'confirmed') && !cands.some((c) => c.node === id)) cands.push({ node: id, mode: 'review', pTarget: REVIEW_P, priority: relaxed ? 0 : LEAN_ON_REVIEWS });
     }
   }
   if (!cands.length) return undefined;
@@ -229,7 +261,9 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
     const current = pool.some((i) => !i.retired && fresh(i, state, ctx, now));
     for (const item of pool) {
       if (!fresh(item, state, ctx, now) || (item.retired && current)) continue;
-      if (c.mode !== 'review' && ctx.lastNewBand !== undefined && Math.abs(bandIndex(item.band) - ctx.lastNewBand) > 1) continue;
+      // Smoothness by what the question demands, not by band: new work moves at most
+      // MAX_STEP_B in difficulty from the last new-work question (up or down).
+      if (c.mode !== 'review' && ctx.lastNewB !== undefined && Math.abs(item.b - ctx.lastNewB) > MAX_STEP_B) continue;
       // A probe goes by the better of its own estimate and its prerequisites' (see probeSecondLook).
       const own = predict(state.estimates, item, now);
       const p = c.probe ? Math.max(own, probeSecondLook(state, item, c.node, now)) : own;
@@ -254,8 +288,8 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
   // Fill the passage with up to two more questions on other skills she can work on.
   const planned: Planned[] = [{ itemId: best.item.id, mode: best.cand.mode, predicted: best.p, ...(best.cand.probe ? { probe: true } : {}) }];
   const used = new Set([best.item.target]);
-  // New work after this block is measured from this passage's band when the first question is new work.
-  const newBand = best.cand.mode !== 'review' ? bandIndex(best.item.band) : ctx.lastNewBand;
+  // New work after this block is measured from this question's difficulty when it is new work.
+  let newB = best.cand.mode !== 'review' ? best.item.b : ctx.lastNewB;
   const candByNode = new Map(cands.filter((c) => !c.probe).map((c) => [c.node, c]));
   const companions = (bank.byPassage.get(best.item.passageId) ?? [])
     .filter((i) => !used.has(i.target) && fresh(i, state, ctx, now))
@@ -264,9 +298,8 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       const s: Status | undefined = status[i.target];
       const p = predict(state.estimates, i, now);
       const pT = Math.min(0.95, (c?.pTarget ?? NEW_P) + shift);
-      // Companions are new work or review like any other question: new work keeps the one-band rule.
-      const jump = !!c && c.mode !== 'review' && newBand !== undefined && Math.abs(bandIndex(i.band) - newBand) > 1;
-      const ok = !jump && (c ? p >= 0.6 : (s === 'reviewing' || s === 'confirmed') && p >= 0.75);
+      // Companions are new work or review like any other question: new work keeps the step rule.
+      const ok = c ? p >= 0.6 : (s === 'reviewing' || s === 'confirmed') && p >= 0.75;
       return { i, c, p, ok, score: (c?.priority ?? 0) - 8 * Math.abs(p - pT) };
     })
     .filter((x) => x.ok)
@@ -274,8 +307,12 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
   for (const x of companions) {
     if (planned.length >= MAX_PER_PASSAGE) break;
     if (used.has(x.i.target)) continue;
+    // New-work companions keep the step rule, measured from the question before them.
+    const isNew = !!x.c && x.c.mode !== 'review';
+    if (isNew && newB !== undefined && Math.abs(x.i.b - newB) > MAX_STEP_B) continue;
     used.add(x.i.target);
     planned.push({ itemId: x.i.id, mode: x.c?.mode ?? 'review', predicted: x.p });
+    if (isNew) newB = x.i.b;
   }
   return { passageId: best.item.passageId, items: planned };
 }

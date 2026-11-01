@@ -1,7 +1,7 @@
 // Synthetic learners (weak, average, strong) with true per-skill abilities answer
 // with the same conjunctive model the engine assumes.
 import { describe, expect, it } from 'vitest';
-import { BANDS } from '../src/graph/graph';
+import { MAX_STEP_B } from '../src/engine/scheduler';
 import { makeLearner, runDays } from './helpers/sim';
 
 const LEARNERS = [
@@ -31,12 +31,12 @@ describe('simulation', () => {
     expect(mean(accs)).toBeLessThanOrEqual(0.88);
   });
 
-  it('difficulty never jumps more than one band between new-work questions in a session', () => {
+  it('difficulty never steps more than MAX_STEP_B between new-work questions in a session', () => {
     for (const r of results)
       for (const x of r.runs) {
         for (let d = 0; d < 8; d++) {
           const day = x.served.slice(d * 20, d * 20 + 20).filter((s) => s.mode === 'new');
-          for (let i = 1; i < day.length; i++) expect(Math.abs(BANDS.indexOf(day[i].item.band) - BANDS.indexOf(day[i - 1].item.band))).toBeLessThanOrEqual(1);
+          for (let i = 1; i < day.length; i++) expect(Math.abs(day[i].item.b - day[i - 1].item.b)).toBeLessThanOrEqual(MAX_STEP_B + 1e-9);
         }
       }
   });

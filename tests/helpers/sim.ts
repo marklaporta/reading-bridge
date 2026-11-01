@@ -70,7 +70,10 @@ export function runSession(l: Learner, state: LearnerState, n: number, now: numb
       ctx.strands.push(item.strand);
       ctx.targets!.push(item.target);
       ctx.served.add(item.id);
-      if (planned.mode === 'new') ctx.lastNewBand = ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'].indexOf(item.band);
+      if (planned.mode === 'new') {
+        ctx.lastNewBand = ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'].indexOf(item.band);
+        ctx.lastNewB = item.b;
+      }
       l.truth[item.target] += l.learnRate;
       t += 60_000;
     }

@@ -54,6 +54,8 @@ export interface SessionRecord {
   strengthened: string[];
   strands: string[];
   lastNewBand?: number;
+  /** Difficulty of the last new-work question (the scheduler's step rule). */
+  lastNewB?: number;
   /** Node whose tip is showing before the current question, if any. */
   tip?: string;
 }
@@ -83,6 +85,7 @@ export function contextOf(s: SessionRecord): SessionContext {
     strands: s.strands,
     targets: s.answers.map((a) => a.target),
     lastNewBand: s.lastNewBand,
+    lastNewB: s.lastNewB,
     served: new Set(s.answers.map((a) => a.itemId).concat(s.block ? s.block.items.map((p) => p.itemId) : [])),
   };
 }
@@ -190,6 +193,7 @@ export function pick(app: AppState, choice: number, msSinceShown: number, now: n
         answers: [...s.answers, record],
         strands: [...s.strands, item.strand],
         lastNewBand: planned.mode === 'new' ? ix : s.lastNewBand,
+        lastNewB: planned.mode === 'new' ? item.b : s.lastNewB,
         started: uniq([...s.started, ...ev.started]),
         developed: uniq([...s.developed, ...ev.developed]),
         confirmed: uniq([...s.confirmed, ...ev.confirmed]),

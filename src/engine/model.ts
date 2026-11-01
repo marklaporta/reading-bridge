@@ -20,6 +20,8 @@ export interface NodeEstimate {
   variance: number;
   /** When the estimate was last updated (ms), for uncertainty drift. */
   updatedAt: number;
+  /** Running surprise: a moving average of (result - prediction) on items tagging this skill. */
+  surprise?: number;
 }
 
 export const PRIOR_THETA = -1.5;
@@ -28,6 +30,12 @@ const MIN_VARIANCE = 0.05;
 const MAX_STEP = 2;
 /** Uncertainty grows a little while a skill goes unpractised (per day). */
 const DRIFT_PER_DAY = 0.01;
+/** How fast the running surprise follows new results (scaled by the tag's weight). */
+const SURPRISE_DECAY = 0.3;
+/** Running surprise beyond this re-opens a skill's uncertainty... */
+const SURPRISE_AT = 0.12;
+/** ...to at least this variance (more for bigger surprises). */
+const SURPRISE_VARIANCE = 0.8;
 const DAY = 86_400_000;
 
 export const sigma = (x: number) => 1 / (1 + Math.exp(-x));
@@ -79,10 +87,22 @@ export function adoptPrior(est: Estimates, id: string, now: number): Estimates {
 }
 
 /** Chance the learner gets the item right (first try). */
+/**
+ * Chance of a right answer on one skill, averaged over how unsure we are of her
+ * ability (the probit approximation): a skill she has barely shown, or a harder text
+ * she hasn't read yet, predicts nearer 50/50 instead of trusting a borrowed estimate.
+ */
+export const PREDICT = { uncertainty: 0 };
+
+export function skillP(e: NodeEstimate, b: number) {
+  return sigma((e.theta - b) / Math.sqrt(1 + (PREDICT.uncertainty * Math.PI * e.variance) / 8));
+}
+
+/** Chance she gets the item right (first try), from every skill it demands. */
 export function predict(est: Estimates, item: Pick<Item, 'skills' | 'question'>, now = 0): number {
   const g = guessRate(item as Item);
   let q = 1;
-  for (const t of item.skills) q *= Math.pow(sigma(estimate(est, t.node, now).theta - t.b), t.weight);
+  for (const t of item.skills) q *= Math.pow(skillP(estimate(est, t.node, now), t.b), t.weight);
   return g + (1 - g) * q;
 }
 
@@ -117,10 +137,17 @@ export function update(est: Estimates, item: Pick<Item, 'skills' | 'question'>, 
     const e = estimate(est, t.node, now);
     const dP = (1 - g) * q * t.weight * (1 - sig[i]);
     const info = (dP * dP) / (p * (1 - p));
-    const variance = Math.max(MIN_VARIANCE, 1 / (1 / e.variance + evidence * info));
+    // Volatility (as in Glicko-2): when results keep beating (or missing) the prediction
+    // on this skill, the estimate is off, so its uncertainty opens back up and it moves
+    // faster. A strong reader who keeps getting it right gets credit in a few answers
+    // instead of creeping up for a dozen.
+    const surprise = (1 - SURPRISE_DECAY * t.weight) * (e.surprise ?? 0) + SURPRISE_DECAY * t.weight * (x - p);
+    const floor = Math.abs(surprise) > SURPRISE_AT ? Math.min(PRIOR_VARIANCE, SURPRISE_VARIANCE * (Math.abs(surprise) / SURPRISE_AT)) : 0;
+    const prior = Math.max(e.variance, floor);
+    const variance = Math.max(MIN_VARIANCE, 1 / (1 / prior + evidence * info));
     const score = ((x - p) / (p * (1 - p))) * dP;
     const step = Math.max(-MAX_STEP, Math.min(MAX_STEP, evidence * variance * score));
-    next[t.node] = { theta: e.theta + step, variance, updatedAt: now };
+    next[t.node] = { theta: e.theta + step, variance, updatedAt: now, surprise };
   });
   return { estimates: next, predicted, blame };
 }

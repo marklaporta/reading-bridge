@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blameShares, estimate, predict, PRIOR_THETA, sigma, update, type Estimates } from '../src/engine/model';
+import { PREDICT, blameShares, estimate, predict, PRIOR_THETA, sigma, update, type Estimates } from '../src/engine/model';
 import type { SkillTag } from '../src/engine/items';
 
 const q4 = { choices: [{ text: 'a' }, { text: 'b', lure: 'opposite' as const }, { text: 'c', lure: 'opposite' as const }, { text: 'd', lure: 'opposite' as const }] };
@@ -10,9 +10,11 @@ describe('prediction', () => {
   it('is conjunctive with a guessing floor', () => {
     const est: Estimates = { a: { theta: 1, variance: 0.1, updatedAt: 0 }, b: { theta: 0, variance: 0.1, updatedAt: 0 } };
     const p = predict(est, item([tag('a', 1, 0, 'target'), tag('b', 0.5, 0)]));
-    expect(p).toBeCloseTo(0.25 + 0.75 * sigma(1) * Math.pow(sigma(0), 0.5), 6);
+    // Each skill's chance is averaged over the uncertainty of its estimate (probit approximation).
+    const s = (theta: number, v: number) => sigma(theta / Math.sqrt(1 + (PREDICT.uncertainty * Math.PI * v) / 8));
+    expect(p).toBeCloseTo(0.25 + 0.75 * s(1, 0.1) * Math.pow(s(0, 0.1), 0.5), 6);
     const two = predict(est, item([tag('a', 1, 0, 'target')], [{ text: 'x' }, { text: 'y', lure: 'thinks-stated' }]));
-    expect(two).toBeCloseTo(0.5 + 0.5 * sigma(1), 6);
+    expect(two).toBeCloseTo(0.5 + 0.5 * sigma(1 / Math.sqrt(1 + (PREDICT.uncertainty * Math.PI * 0.1) / 8)), 6);
   });
 
   it('a new node takes its prior from its prerequisites', () => {

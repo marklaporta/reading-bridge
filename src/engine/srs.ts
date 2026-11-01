@@ -53,8 +53,6 @@ export interface NodeProgress {
   /** When a placement probe last asked this node, and whether one was passed. */
   probedAt?: number;
   probePassed?: boolean;
-  /** When probes on this node were asked (recent ones only), to limit retries in a day. */
-  probeTimes?: number[];
   /** Developed by placement (a right answer on the same skill at a harder band), not by practice here. */
   placedAt?: number;
   /** The item whose right answer placed it. */
@@ -153,7 +151,6 @@ export function applyAnswer(
     const p: NodeProgress = prev ? { ...prev, passages: [...prev.passages], passedGaps: [...prev.passedGaps] } : fresh(now);
     if (isTarget && probe) {
       p.probedAt = now;
-      p.probeTimes = [...(p.probeTimes ?? []).filter((t0) => now - t0 < DAY), now];
       if (correct) p.probePassed = true;
     }
     if (isTarget) {
@@ -260,7 +257,16 @@ export function applyAnswer(
   // credit, as Math Academy's encompassings); a miss isn't held against it. Slow
   // learners (speed < 1) get explicit reviews instead.
   if (correct) {
-    for (const id of item.encompasses ?? []) {
+    // The whole chain down the same skill, as for placement (PLACE_DEPTH bands), so a
+    // reader working well above a skill isn't kept on explicit reviews of it.
+    const chain = new Set(item.encompasses ?? []);
+    for (let at = item.target, d = 0; d < PLACE_DEPTH; d++) {
+      const down = NODE[at]?.prereqs.find((q) => q.kind === 'band' && q.weight >= 1);
+      if (!down) break;
+      at = down.id;
+      if (NODE[at]?.available) chain.add(at);
+    }
+    for (const id of chain) {
       const prev = out[id];
       if (!prev || (prev.status !== 'reviewing' && prev.status !== 'confirmed') || prev.speed < 1) continue;
       if ((now - prev.lastReviewAt) / DAY < 0.5 || !reviewDue(prev, now)) continue;
@@ -294,7 +300,6 @@ export function reachedBand(progress: ProgressMap, estimates: Estimates, bank: B
 
 /** Status of every node, for scheduling and the skill map. */
 export function statuses(progress: ProgressMap, estimates: Estimates, bank: Bank, now: number): Record<string, Status> {
-  const reach = reachedBand(progress, estimates, bank, now);
   const out: Record<string, Status> = {};
   for (const n of NODES) {
     const p = progress[n.id];
@@ -302,7 +307,8 @@ export function statuses(progress: ProgressMap, estimates: Estimates, bank: Bank
       out[n.id] = p.status;
       continue;
     }
-    const open = n.available && bandIndex(n.band) <= reach + 1 && gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now));
+    // No band ceiling: a skill opens when what it needs is there, whatever the band.
+    const open = n.available && gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now));
     out[n.id] = open ? 'frontier' : 'locked';
   }
   return out;
