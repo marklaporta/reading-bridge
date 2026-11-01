@@ -52,6 +52,8 @@ export interface Item {
   origin: Origin;
   /** Two texts side by side. */
   twoTexts: boolean;
+  /** A retelling or template on a skill real text now covers: used only when that skill's real-text items are used up. */
+  retired?: boolean;
   /**
    * Skills this item practises in full without needing them to be right (the same
    * skill on an easier text): a right answer counts as their review when due, but
@@ -588,8 +590,15 @@ export function bank(): Bank {
   if (!cached) {
     const real = [...minedItems(), ...dataItems()];
     const retired = retiredTargets(real);
-    const other = [...templateItems(), ...passageItems()].filter((r) => !retired.has(r.target));
-    cached = buildBank([...real, ...other, ...extraSources.flatMap((s) => s())]);
+    cached = buildBank([...real, ...templateItems(), ...passageItems(), ...extraSources.flatMap((s) => s())]);
+    // Retired, not removed: a reader who has used up a skill's real-text items
+    // (30 days without repeats) falls back on them instead of being pushed onto harder work.
+    for (const item of cached.items) if (item.origin !== 'mined' && item.origin !== 'data' && retired.has(item.target)) item.retired = true;
+    // A skill's standard item is its median current (not retired) item.
+    for (const id of retired) {
+      const bs = (cached.byTarget.get(id) ?? []).filter((i) => !i.retired).map((i) => i.b).sort((a, b) => a - b);
+      if (bs.length) cached.standardB.set(id, bs[Math.floor(bs.length / 2)]);
+    }
   }
   return cached;
 }

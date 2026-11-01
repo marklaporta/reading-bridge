@@ -13,9 +13,20 @@ export interface LearnerState {
   remediation: RemediationState;
   /** Nodes whose tip she has seen. */
   tipsShown: string[];
+  /** Her last answers across sessions (right or not, rapid guesses left out), newest last. */
+  recent?: boolean[];
 }
 
-export const emptyLearner = (): LearnerState => ({ estimates: {}, progress: {}, history: {}, remediation: emptyRemediation(), tipsShown: [] });
+/** How many recent answers the rolling accuracy looks at. */
+export const RECENT = 40;
+
+/** Accuracy over her recent answers across sessions, or undefined with too few. */
+export function rollingAccuracy(state: LearnerState) {
+  const r = state.recent ?? [];
+  return r.length >= 10 ? r.filter(Boolean).length / r.length : undefined;
+}
+
+export const emptyLearner = (): LearnerState => ({ estimates: {}, progress: {}, history: {}, remediation: emptyRemediation(), tipsShown: [], recent: [] });
 
 export interface AnswerInput {
   correct: boolean;
@@ -51,5 +62,6 @@ export function recordAnswer(state: LearnerState, item: Item, input: AnswerInput
   const { progress, events } = applyAnswer(state.progress, item, input.correct, input.now, estimates, bank, input.probe, blame);
   const log = logAnswer(state.remediation.log, { itemId: item.id, correct: input.correct, predicted, blame, at: input.now }, item.skills);
   const remediation = afterAnswer({ ...state.remediation, log }, { target: item.target, correct: input.correct }, estimates, progress, bank, input.now, newId);
-  return { state: { ...state, estimates, progress, history, remediation }, effect: { predicted, blame, events } };
+  const recent = [...(state.recent ?? []), input.correct].slice(-RECENT);
+  return { state: { ...state, estimates, progress, history, remediation, recent }, effect: { predicted, blame, events } };
 }

@@ -70,3 +70,18 @@ describe('simulation', () => {
     for (const g of gaps) for (let i = 1; i < g.length; i++) expect(g[i]).toBeGreaterThanOrEqual(g[i - 1] * 0.9);
   });
 });
+
+describe('weak readers still clear 80%', () => {
+  it("a weak reader's sessions average 82% or more, and fewer than 20% fall under 80%", () => {
+    const accs: number[] = [];
+    for (let s = 1; s <= 9; s++) {
+      const r = runDays(makeLearner(1.5, s * 101), 8, 20);
+      for (let d = 0; d < 8; d++) {
+        const sl = r.served.slice(d * 20, d * 20 + 20);
+        if (sl.length) accs.push(sl.filter((q) => q.correct).length / sl.length);
+      }
+    }
+    expect(mean(accs)).toBeGreaterThanOrEqual(0.82);
+    expect(accs.filter((a) => a < 0.8).length / accs.length).toBeLessThan(0.2);
+  });
+});

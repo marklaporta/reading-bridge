@@ -14,7 +14,7 @@
 // early miss can't keep a band shut while she does well below it.
 import { BANDS, bandIndex, levelNode, NODE, stepsBack } from '../graph/graph';
 import type { Bank, Item } from './items';
-import type { LearnerState } from './learner';
+import { rollingAccuracy, type LearnerState } from './learner';
 import { estimate, predict } from './model';
 import { pausedNodes, remediationTargets } from './remediation';
 import { DAY, dueReviews, reachedBand, satisfied, STRONG_WEIGHT, statuses, type Status } from './srs';
@@ -52,6 +52,17 @@ const MAX_PER_PASSAGE = 3;
 /** Frontier nodes on harder texts get a little priority, so a strong reader climbs fast. */
 const CLIMB = 0.25;
 const PLACEMENT_DROP = 0.12;
+/** A session heading under this accuracy gets easier questions at once. */
+const SESSION_FLOOR = 0.86;
+const SESSION_GAIN = 2.5;
+/** Rolling accuracy under this raises targets from a session's first question. */
+const ROLLING_TARGET = 0.88;
+/** The most the rolling signal alone shifts targets (new work 0.80 to about 0.83). */
+const ROLLING_MAX = 0.1;
+/** Priority of practice on skills she knows when her rolling accuracy is low (new work is 0.4 to 1). */
+const LEAN_ON_REVIEWS = 1;
+/** How strongly a rolling shortfall raises targets. */
+const ROLLING_GAIN = 2;
 /** Within one skill, how strongly real-text items are preferred over retellings and templates. */
 const REAL_TEXT_BONUS = 0.3;
 export const PROBE_P = 0.7;
@@ -69,12 +80,19 @@ interface Candidate {
 }
 
 /** Shift targets up when the session is going badly, a little down when it is easy. */
-export function easing(ctx: SessionContext) {
-  if (ctx.answered < 3) return 0;
+/**
+ * Shift targets up when she is struggling, a little down when it is easy. Two
+ * signals: this session's accuracy, and her rolling accuracy over recent sessions
+ * (a reader who often lands under 84% gets new work pitched nearer 0.83 from the
+ * first question, and more reviews of what she knows, so sessions clear 80%).
+ */
+export function easing(ctx: SessionContext, rolling?: number) {
+  const base = rolling !== undefined && rolling < ROLLING_TARGET ? Math.min(ROLLING_MAX, (ROLLING_TARGET - rolling) * ROLLING_GAIN) : 0;
+  if (ctx.answered < 3) return base;
   const acc = ctx.correct / ctx.answered;
-  if (acc < 0.84) return Math.min(0.12, (0.86 - acc) * 1.2);
-  if (acc > 0.92 && ctx.answered >= 5) return -0.03;
-  return 0;
+  if (acc < SESSION_FLOOR) return Math.max(base, Math.min(0.12, (SESSION_FLOOR + 0.02 - acc) * SESSION_GAIN));
+  if (acc > 0.92 && ctx.answered >= 5) return base > 0 ? base / 2 : -0.03;
+  return base;
 }
 
 export function candidates(state: LearnerState, bank: Bank, now: number, status = statuses(state.progress, state.estimates, bank, now)): Candidate[] {
@@ -150,12 +168,13 @@ export function nextBlock(state: LearnerState, bank: Bank, ctx: SessionContext, 
 function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number, relaxed: boolean): Block | undefined {
   const status = statuses(state.progress, state.estimates, bank, now);
   const cands = candidates(state, bank, now, status);
-  const shift = easing(ctx);
+  const rolling = rollingAccuracy(state);
+  const shift = easing(ctx, rolling);
   // Relaxed, or a session heading under target: skills she has developed are on offer as
   // extra practice too (not a review pass unless due), so raised targets can actually be met.
-  if (relaxed || shift >= STRUGGLING) {
+  if (relaxed || shift >= STRUGGLING || (rolling !== undefined && rolling < ROLLING_TARGET)) {
     for (const [id, s] of Object.entries(status)) {
-      if ((s === 'reviewing' || s === 'confirmed') && !cands.some((c) => c.node === id)) cands.push({ node: id, mode: 'review', pTarget: REVIEW_P, priority: relaxed ? 0 : 0.5 });
+      if ((s === 'reviewing' || s === 'confirmed') && !cands.some((c) => c.node === id)) cands.push({ node: id, mode: 'review', pTarget: REVIEW_P, priority: relaxed ? 0 : rolling !== undefined && rolling < ROLLING_TARGET ? LEAN_ON_REVIEWS : 0.5 });
     }
   }
   if (!cands.length) return undefined;
@@ -177,8 +196,11 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
     // strong reader places quickly; the target settles at 0.80 as the estimate firms up.
     const placing = c.mode === 'new' ? PLACEMENT_DROP * Math.max(0, Math.min(1, (estimate(state.estimates, c.node, now).variance - 0.8) / 2)) : 0;
     const pT = Math.min(0.95, c.pTarget + shift - placing);
-    for (const item of bank.byTarget.get(c.node) ?? []) {
-      if (!fresh(item, state, ctx, now)) continue;
+    const pool = bank.byTarget.get(c.node) ?? [];
+    // Retired retellings and templates only once this skill's current items are used up.
+    const current = pool.some((i) => !i.retired && fresh(i, state, ctx, now));
+    for (const item of pool) {
+      if (!fresh(item, state, ctx, now) || (item.retired && current)) continue;
       if (c.mode !== 'review' && ctx.lastNewBand !== undefined && Math.abs(bandIndex(item.band) - ctx.lastNewBand) > 1) continue;
       // A probe goes by the better of its own estimate and its prerequisites' (see probeSecondLook).
       const own = predict(state.estimates, item, now);
