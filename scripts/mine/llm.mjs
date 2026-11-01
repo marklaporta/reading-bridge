@@ -93,7 +93,7 @@ const stage = (name, band, targets) => pick(name, band, targets, OVERRIDES);
 const CONCURRENCY = Number(opt('--concurrency', 12));
 // --adversarial: rewrite wrong choices a no-passage reader sees through (see adversarialLures).
 const ADVERSARIAL = flag('--adversarial');
-const ADV_ROUNDS = Number(opt('--adv-rounds', 2));
+const ADV_ROUNDS = Number(opt('--adv-rounds', 1));
 const LURES = {
   opposite: 'the reverse of the right answer',
   close: 'close in meaning to the right answer, but not what the text supports',
@@ -104,6 +104,11 @@ const LURES = {
   plausible: 'sounds right, but the text never supports it',
   'too-narrow': 'one detail offered as the main idea',
   literal: 'reads a figure of speech word for word',
+  // SAT-style families common sense can't beat (used by --adv-select).
+  'true-irrelevant': 'accurate about the passage, often near its own words, but does not answer this question (another part, or a detail instead of the point)',
+  scope: 'the right idea, but too broad or too narrow',
+  'half-right': 'the first half matches the passage, the second half distorts it',
+  reversed: 'the relationship reversed: cause and effect swapped, or the wrong person or text holding the view',
   'thinks-stated': '(said-or-figured only) "the story said it" for something we worked out',
   'thinks-inferred': '(said-or-figured only) "we figured it out" for something the story said',
 };
@@ -565,21 +570,85 @@ ${JSON.stringify(items.map(({ n, q, a }) => ({ n, prompt: q.prompt, answer: q.an
 Reply with JSON only: {"questions":[{"n":1,"lures":[["text","type"],["text","type"],["text","type"]]}]}`;
 }
 
+/**
+ * --adv-select: over-generate and select. The writer adds 6 more wrong choices per question;
+ * a no-passage reader scores all 10 options; the 3 wrong choices it finds most likely to be
+ * right are kept. The reviewer then checks, with the text, that only the key is defensible.
+ */
+const FAMILIES = ['true-irrelevant', 'scope', 'half-right', 'reversed'];
+
+function advCandidatesPrompt(p, qs) {
+  return `Real text (public domain, ${p.title} by ${p.author}) for readers aged ${AGE[p.band]} (${BAND_INFO[p.band].gradeLabel}). Sentence ids are in brackets.
+
+TEXT:
+${textOf(p)}
+
+For each question below, write 6 MORE wrong choices, at least 4 of them from these families, all built from this passage's own content so they sound as reasonable as the answer without the text: true-irrelevant, scope, half-right, reversed (defined below). Each must be clearly wrong, or not supported, once you read this excerpt, yet as reasonable-sounding as the answer to someone who has not read it: match the answer's length, grammar, specificity and tone; prefer statements that are true of the book or author elsewhere, or that sound like sensible, balanced readings, but that this excerpt contradicts or does not support. No two wrong choices may say the same thing, and none may be a fair paraphrase of the answer. Types: ${Object.entries(LURES).filter(([k]) => !k.startsWith('thinks-')).map(([k, v]) => `${k} (${v})`).join('; ')}.
+
+${JSON.stringify(qs.map((q, i) => ({ n: i + 1, prompt: q.prompt, answer: q.answer, wrong: q.lures.map((l) => l[0]), evidence: q.evidence })), null, 1)}
+
+Reply with JSON only: {"questions":[{"n":1,"more":[["text","type"],["text","type"],["text","type"],["text","type"],["text","type"],["text","type"]]}]}`;
+}
+
+function advRankPrompt(sets) {
+  return `Without any text to read, for each multiple-choice question below give, for every option, the probability (0 to 1, summing to 1) that it is the right answer. Use whatever you can: wording, general knowledge, what sounds most reasonable.
+
+${JSON.stringify(sets.map((x) => ({ n: x.n, prompt: x.prompt, options: x.options })), null, 1)}
+
+Reply with JSON only: {"questions":[{"n":1,"probs":[0.1,0.1]}]}`;
+}
+
+async function selectLures(p, w, save) {
+  w.adv ??= { mode: 'select', original: structuredClone(w.writer.questions), rounds: [] };
+  const qs = w.writer.questions.slice(0, 3);
+  const skills = qs.map((q) => normSkill(q.skill, p.band));
+  if (!w.adv.candidates) {
+    w.adv.candidates = await claude(stage('writer', p.band, []), advCandidatesPrompt(p, qs));
+    save();
+  }
+  if (!w.adv.rank) {
+    const sets = qs.map((q, i) => {
+      const more = (w.adv.candidates.questions ?? []).find((x) => x.n === i + 1)?.more ?? [];
+      const pool = [[q.answer, 'key'], ...q.lures, ...more.filter((l) => Array.isArray(l) && l[0] && same(l[0]) !== same(q.answer))];
+      const options = pool.map((l) => l[0]).sort((a, b) => shuffleKey(a) - shuffleKey(b));
+      return { n: i + 1, prompt: q.prompt, options, pool };
+    });
+    const r = await claude(stage('blind', p.band, skills), advRankPrompt(sets));
+    w.adv.rank = sets.map((x) => ({ n: x.n, options: x.options, probs: (r.questions ?? []).find((y) => y.n === x.n)?.probs ?? [] }));
+    for (const x of sets) {
+      const probs = w.adv.rank.find((y) => y.n === x.n).probs;
+      if (probs.length !== x.options.length) continue;
+      const score = new Map(x.options.map((o, k) => [same(o), probs[k]]));
+      const wrong = x.pool.slice(1).sort((a, b) => (score.get(same(b[0])) ?? 0) - (score.get(same(a[0])) ?? 0));
+      // At least 2 of the 3 kept from the SAT-style families, then the best of the rest.
+      const keep = [];
+      const add = (l) => !keep.some((k) => same(k[0]) === same(l[0])) && keep.length < 3 && keep.push(l);
+      for (const l of wrong.filter((l) => FAMILIES.includes(l[1])).slice(0, 2)) add(l);
+      for (const l of wrong) add(l);
+      if (keep.length === 3) w.writer.questions[x.n - 1] = { ...w.writer.questions[x.n - 1], lures: keep };
+    }
+    save();
+  }
+  w.adv.done = true;
+  save();
+}
+
 async function adversarialLures(p, w, save) {
+  if (flag('--adv-select')) return selectLures(p, w, save);
   w.adv ??= { original: structuredClone(w.writer.questions), rounds: [] };
   const qs = () => w.writer.questions.slice(0, 3);
   while (w.adv.rounds.length <= ADV_ROUNDS) {
     const round = w.adv.rounds.length;
     const skills = qs().map((q) => normSkill(q.skill, p.band));
     const check = await claude(stage('blind', p.band, skills), advCheckPrompt(qs()));
+    // Only clues a student could use: a pick from recall of a famous text isn't fixed by rewording.
     const picked = qs()
       .map((q, i) => ({ n: i + 1, i, q, a: (check.answers ?? []).find((x) => x.n === i + 1) }))
-      .filter((x) => x.a && same(x.a.choice) === same(x.q.answer));
+      .filter((x) => x.a && same(x.a.choice) === same(x.q.answer) && x.a.basis !== 'recall');
     const entry = { checks: (check.answers ?? []).map((a) => ({ n: a.n, choice: a.choice, confidence: a.confidence, basis: a.basis, why: a.why, key: same(a.choice) === same(qs()[a.n - 1]?.answer) })) };
     w.adv.rounds.push(entry);
     save();
-    // The last round only measures; rewrites stop when nothing is guessed.
-    if (!picked.length || round === ADV_ROUNDS) break;
+    if (!picked.length || round >= ADV_ROUNDS) break;
     const r = await claude(stage('writer', p.band, []), advRewritePrompt(p, picked));
     entry.rewrote = [];
     for (const x of r.questions ?? []) {
@@ -589,6 +658,8 @@ async function adversarialLures(p, w, save) {
       entry.rewrote.push(x.n);
     }
     save();
+    // The final no-passage samples measure the result; no extra check round.
+    if (round + 1 >= ADV_ROUNDS) break;
   }
   w.adv.done = true;
   save();
@@ -609,7 +680,8 @@ async function noPassageChecks(works) {
   // Batch questions that share a model and effort.
   const groups = new Map();
   for (const b of pending) {
-    const m = stage('blind', b.w.band, [b.q.skill]);
+    // The second sample is Haiku: it remembers famous texts less, so it checks a "recall" excuse.
+    const m = b.key === 'noPassage2' ? { ...stage('blind', b.w.band, [b.q.skill]), model: 'haiku' } : stage('blind', b.w.band, [b.q.skill]);
     const key = `${m.model}/${m.effort}/${b.key}`;
     groups.set(key, [...(groups.get(key) ?? []), { ...b, m }]);
   }
@@ -633,6 +705,9 @@ async function noPassageChecks(works) {
 }
 
 // ---------- verdicts and collection ----------
+
+/** How adversarial items fared on the no-passage samples, for the run log. */
+const guessStats = { missed: 0, 'second-missed': 0, 'recall-excused': 0, failed: 0, missing: 0 };
 
 /** Every gate for every question of a passage. */
 function verdicts(p, w) {
@@ -680,8 +755,13 @@ function verdicts(p, w) {
       const np = (w.noPassage ?? []).find((x) => x.id === `${w.id}#${i}`);
       const np2 = (w.noPassage2 ?? []).find((x) => x.id === `${w.id}#${i}`);
       if (w.adv) {
-        // Accuracy, not confidence: fails if the key is picked in both orders (or a sample is missing).
-        gates.needsPassage = !!np && !!np2 && !(same(np.choice) === same(q.answer) && same(np2.choice) === same(q.answer));
+        // Accuracy, not confidence: fails if both samples (two orders, the second on Haiku) pick the key,
+        // unless both say they recalled the text itself, which a student can't do.
+        const k1 = same(np?.choice) === same(q.answer);
+        const k2 = same(np2?.choice) === same(q.answer);
+        const recall = np?.basis === 'recall' && np2?.basis === 'recall';
+        gates.needsPassage = !!np && !!np2 && !(k1 && k2 && !recall);
+        guessStats[!np || !np2 ? 'missing' : !k1 ? 'missed' : !k2 ? 'second-missed' : recall ? 'recall-excused' : 'failed']++;
       } else {
         // Runs from before the accuracy gate keep the confidence rule until they are rerun.
         gates.needsPassage = !np || !(same(np.choice) === same(q.answer) && np.confidence >= 0.6);
@@ -774,6 +854,7 @@ function collect() {
   writeSources(bankPassages);
   fs.writeFileSync(path.join(MINED, 'bank.json'), JSON.stringify({ passages: bankPassages, items: passed.map(strip) }) + '\n');
   console.log(`${passages} passages done (${screened} screened out), ${items.length} questions, ${passed.length} passed`);
+  if (Object.values(guessStats).some(Boolean)) console.log('  adversarial no-passage samples:', JSON.stringify(guessStats));
   for (const [k, v] of Object.entries(gateCounts)) console.log(`  gate ${k}: ${v.pass}/${v.total}`);
   const byNode = {};
   for (const i of passed) byNode[i.target] = (byNode[i.target] ?? 0) + 1;
@@ -891,14 +972,16 @@ if (flag('--collect')) {
   console.log(`${n} passages to redo`);
   args.push('--run');
 } else if (flag('--rerun')) {
+  // --rerun-tag names a rerun, so a later one with a new tag can rerun the same passages again.
+  const RERUN_TAG = opt('--rerun-tag', 'rerun');
   let n = 0;
   for (const p of selection()) {
     const file = workFile(p.id, p.band);
     if (!fs.existsSync(file)) continue;
     const w = JSON.parse(fs.readFileSync(file, 'utf8'));
-    if (!w.done || w.rerun) continue; // not finished yet, or already rerun
+    if (!w.done || w.rerun === RERUN_TAG) continue; // not finished yet, or already rerun under this tag
     const { id: _i, band: _b, done: _d, force: _f, previous = [], ...run } = w;
-    fs.writeFileSync(file, JSON.stringify({ id: p.id, band: p.band, rerun: true, previous: run.writer ? [...previous, run] : previous }, null, 1));
+    fs.writeFileSync(file, JSON.stringify({ id: p.id, band: p.band, rerun: RERUN_TAG, previous: run.writer ? [...previous, run] : previous }, null, 1));
     n++;
   }
   console.log(`${n} passages queued to rerun`);
