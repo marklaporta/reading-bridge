@@ -3,6 +3,7 @@
 // thing allowed to slow the climb.
 import { describe, expect, it } from 'vitest';
 import { BANDS } from '../src/graph/graph';
+import { EVIDENCE } from '../src/engine/srs';
 import { makeLearner, runDays } from './helpers/sim';
 
 describe('a perfect reader', () => {
@@ -14,7 +15,7 @@ describe('a perfect reader', () => {
     expect(r.served.every((v) => v.correct)).toBe(true);
     for (const b of BANDS) expect(first[b], b).toBeGreaterThanOrEqual(0);
     for (let i = 1; i < BANDS.length; i++) expect(first[BANDS[i]]).toBeGreaterThan(first[BANDS[i - 1]]);
-    expect(first.T3).toBeLessThanOrEqual(25);
+    expect(first.T3).toBeLessThanOrEqual(35);
     expect(first.T7).toBeLessThan(400);
   });
 
@@ -24,22 +25,22 @@ describe('a perfect reader', () => {
 });
 
 describe('evidence before advancing (Mark: two right in a row is not enough)', () => {
-  const r = runDays(makeLearner(30, 3), 1, 12);
+  const r = runDays(makeLearner(30, 3), 1, 20);
 
-  it('stays on one-sentence T0 texts until literal understanding has 3 right on 2 passages', () => {
+  it('stays on one-sentence T0 texts until literal understanding has 5 right on 2 passages', () => {
     const firstAbove = r.served.findIndex((v) => v.item.band !== 'T0');
-    expect(firstAbove).toBeGreaterThanOrEqual(3);
+    expect(firstAbove).toBeGreaterThanOrEqual(EVIDENCE.correct);
     const lit = r.served.slice(0, firstAbove).filter((v) => v.item.skills.some((s) => s.node === 'details.find-stated@T0' && (s.role === 'target' || s.weight >= 0.5)) && v.correct);
-    expect(lit.length).toBeGreaterThanOrEqual(3);
+    expect(lit.length).toBeGreaterThanOrEqual(EVIDENCE.correct);
     expect(new Set(lit.map((v) => v.item.passageId)).size).toBeGreaterThanOrEqual(2);
     for (const v of r.served.slice(0, firstAbove)) expect(v.item.question.sentences).toHaveLength(1);
   });
 
-  it('no skill counts as developed on fewer than 3 right answers from 2 passages', () => {
+  it('no skill counts as developed on fewer than 5 right answers from 2 passages', () => {
     for (const [, p] of Object.entries(r.state.progress)) {
       if (p.status !== 'reviewing' && p.status !== 'confirmed') continue;
       if (p.placedAt !== undefined) continue;
-      expect(p.correct).toBeGreaterThanOrEqual(3);
+      expect(p.correct).toBeGreaterThanOrEqual(EVIDENCE.correct);
       expect(p.passages.length).toBeGreaterThanOrEqual(2);
     }
   });

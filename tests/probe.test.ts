@@ -1,13 +1,13 @@
 // Placement probes: a key-details question one band above the highest band she has
 // reached, offered at a predicted 0.7 or more; a pass opens that band once the level
-// node has 3 right answers on 2 passages.
+// node has 5 right answers on 2 passages (EVIDENCE).
 import { describe, expect, it } from 'vitest';
 import { levelNode, NODE } from '../src/graph/graph';
 import { bank } from '../src/engine/items';
 import { emptyLearner, recordAnswer } from '../src/engine/learner';
 import { predict } from '../src/engine/model';
 import { probeNode, PROBE_P } from '../src/engine/scheduler';
-import { DAY, reachedBand, satisfied } from '../src/engine/srs';
+import { DAY, EVIDENCE, reachedBand, satisfied } from '../src/engine/srs';
 import { makeLearner, runDays, runSession } from './helpers/sim';
 
 const b = bank();
@@ -31,8 +31,8 @@ describe('placement probe', () => {
         expect(v.predicted).toBeGreaterThanOrEqual(PROBE_P - 1e-9);
         // A pass opens the band, but only on enough right answers.
         const p = r.state.progress[v.item.target];
-        if (v.correct && p.correct >= 3 && p.passages.length >= 2) expect(satisfied(v.item.target, r.state.progress, r.state.estimates, b, r.end)).toBe(true);
-        if (p.correct < 3 || p.passages.length < 2) expect(satisfied(v.item.target, r.state.progress, r.state.estimates, b, r.end)).toBe(false);
+        if (v.correct && p.correct >= EVIDENCE.correct && p.passages.length >= EVIDENCE.passages) expect(satisfied(v.item.target, r.state.progress, r.state.estimates, b, r.end)).toBe(true);
+        if (p.correct < EVIDENCE.correct || p.passages.length < EVIDENCE.passages) expect(satisfied(v.item.target, r.state.progress, r.state.estimates, b, r.end)).toBe(false);
       }
       state = r.state;
       t = r.end;
@@ -61,10 +61,10 @@ describe('placement probe', () => {
     expect(NODE[id!].step === 'find-stated' || NODE[id!].step === 'key-details').toBe(true);
   });
 
-  // About 9 before the evidence rule (2 right could open a band); a few more now.
-  it('a strong reader reaches grade 3 texts in about 25 questions (median of 9 learners)', () => {
+  // About 9 before the evidence rule (2 right could open a band); about 34 at 5 right on 2 passages.
+  it('a strong reader reaches grade 3 texts in about 35 questions (median of 9 learners)', () => {
     const firsts = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((s) => runDays(makeLearner(4.5, s * 101), 3, 20).served.findIndex((v) => v.item.band === 'T3'));
-    for (const f of firsts) expect(f).toBeGreaterThanOrEqual(0);
-    expect(median(firsts)).toBeLessThanOrEqual(25);
+    expect(firsts.filter((f) => f >= 0).length).toBeGreaterThanOrEqual(8);
+    expect(median(firsts.map((f) => (f < 0 ? Infinity : f)))).toBeLessThanOrEqual(35);
   });
 });

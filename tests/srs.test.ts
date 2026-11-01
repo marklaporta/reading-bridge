@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bank, type Item } from '../src/engine/items';
 import type { Estimates } from '../src/engine/model';
-import { applyAnswer, DAY, dueReviews, satisfied, statuses, type ProgressMap } from '../src/engine/srs';
+import { applyAnswer, DAY, dueReviews, EVIDENCE, satisfied, statuses, type ProgressMap } from '../src/engine/srs';
 import { gates, NODES } from '../src/graph/graph';
 
 const b = bank();
@@ -10,25 +10,26 @@ const items = b.byTarget.get(node)!;
 const byPassage = (n: number) => items.filter((i, k, all) => all.findIndex((j) => j.passageId === i.passageId) === k)[n];
 const high: Estimates = { [node]: { theta: 3, variance: 0.2, updatedAt: 0 } };
 const T0 = Date.UTC(2026, 0, 5);
+/** Right answers a skill needs before it counts as developed. */
+const N = EVIDENCE.correct;
 
 function answer(p: ProgressMap, item: Item, correct: boolean, at: number, est = high) {
   return applyAnswer(p, item, correct, at, est, b);
 }
 
 describe('developing to developed', () => {
-  it('needs predicted >= 0.9 and 3 right answers on at least 2 passages', () => {
-    let p: ProgressMap = {};
-    let r = answer(p, byPassage(0), true, T0);
+  it('needs predicted >= 0.9 and 5 right answers on at least 2 passages', () => {
+    let r = answer({}, byPassage(0), true, T0);
     expect(r.events.started).toContain(node);
-    p = r.progress;
-    p = answer(p, byPassage(0), true, T0 + 1000).progress;
-    expect(p[node].status).toBe('developing');
-    r = answer(p, byPassage(0), true, T0 + 2000);
+    for (let i = 1; i < N; i++) {
+      expect(r.progress[node].status).toBe('developing');
+      r = answer(r.progress, byPassage(0), true, T0 + i * 1000);
+    }
     expect(r.progress[node].status, 'one passage is not enough').toBe('developing');
-    r = answer(r.progress, byPassage(1), true, T0 + 3000);
+    r = answer(r.progress, byPassage(1), true, T0 + N * 1000);
     expect(r.progress[node].status).toBe('reviewing');
     expect(r.events.developed).toContain(node);
-    expect(r.progress[node].due).toBe(T0 + 3000 + DAY);
+    expect(r.progress[node].due).toBe(T0 + N * 1000 + DAY);
   });
 
   it('is not developed while predicted success is low', () => {
@@ -41,7 +42,7 @@ describe('developing to developed', () => {
 
 function developed(at: number) {
   let p: ProgressMap = {};
-  for (let i = 0; i < 3; i++) p = answer(p, byPassage(i), true, at + i).progress;
+  for (let i = 0; i < N; i++) p = answer(p, byPassage(i), true, at + i).progress;
   expect(p[node].status).toBe('reviewing');
   return p;
 }
@@ -51,7 +52,7 @@ describe('reviews', () => {
     let p = developed(T0);
     let t = T0;
     const gaps: number[] = [];
-    let k = 3;
+    let k = N;
     while (p[node].status !== 'confirmed' && gaps.length < 6) {
       const due = p[node].due;
       gaps.push(Math.round((due - t) / DAY * 10) / 10);
@@ -67,19 +68,19 @@ describe('reviews', () => {
   it('a miss shortens the interval; two in a row send the node back to developing', () => {
     let p = developed(T0);
     const t1 = p[node].due;
-    p = answer(p, byPassage(4), true, t1).progress;
+    p = answer(p, byPassage(N + 1), true, t1).progress;
     const interval = p[node].intervalDays;
-    p = answer(p, byPassage(5), false, p[node].due).progress;
+    p = answer(p, byPassage(N + 2), false, p[node].due).progress;
     expect(p[node].intervalDays).toBeLessThan(interval);
-    const r = answer(p, byPassage(6), false, p[node].due);
+    const r = answer(p, byPassage(N + 3), false, p[node].due);
     expect(r.progress[node].status).toBe('developing');
     expect(r.events.lapsed).toContain(node);
   });
 
   it('early reviews grow the interval less than on-time ones', () => {
     const p = developed(T0);
-    const onTime = answer(p, byPassage(4), true, p[node].due).progress[node].intervalDays;
-    const early = answer(p, byPassage(4), true, T0 + 0.6 * DAY).progress[node].intervalDays;
+    const onTime = answer(p, byPassage(N + 1), true, p[node].due).progress[node].intervalDays;
+    const early = answer(p, byPassage(N + 1), true, T0 + 0.6 * DAY).progress[node].intervalDays;
     expect(early).toBeLessThan(onTime);
   });
 

@@ -1,10 +1,10 @@
 // Placement: a right answer on a skill at a harder band develops the same skill on
 // easier texts (Math Academy's encompassings), confirmed later only by reviews, once
-// the harder skill itself has enough right answers (3, on 2 passages).
+// the harder skill itself has enough right answers (5, on 2 passages).
 import { describe, expect, it } from 'vitest';
 import { bank } from '../src/engine/items';
 import type { Estimates } from '../src/engine/model';
-import { applyAnswer, DAY, PLACE_DEPTH, type ProgressMap } from '../src/engine/srs';
+import { applyAnswer, DAY, EVIDENCE, PLACE_DEPTH, type ProgressMap } from '../src/engine/srs';
 import { NODE } from '../src/graph/graph';
 import { makeLearner, runDays } from './helpers/sim';
 
@@ -15,19 +15,22 @@ const high = (ids: string[]): Estimates => Object.fromEntries(ids.map((id) => [i
 describe('placement', () => {
   const chain = ['details.key-details@T3', 'details.key-details@T2', 'details.find-stated@T2', 'details.find-stated@T1', 'details.find-stated@T0'];
   const items = b.byTarget.get('details.key-details@T3')!;
-  const [first, second] = items.filter((i, k) => items.findIndex((j) => j.passageId === i.passageId) === k);
-  const item = items.find((i) => i.passageId !== first.passageId && i.passageId !== second.passageId)!;
-  // Two right answers on the harder skill already: the next one is the third.
+  // One item per passage: all but one of the right answers needed come first.
+  const distinct = items.filter((i, k) => items.findIndex((j) => j.passageId === i.passageId) === k);
+  const before = distinct.slice(0, EVIDENCE.correct - 1);
+  const item = distinct[EVIDENCE.correct - 1];
   const primed = (): ProgressMap => {
     let p: ProgressMap = {};
-    for (const i of [first, second]) p = applyAnswer(p, i, true, T0, high(chain), b).progress;
+    for (const i of before) p = applyAnswer(p, i, true, T0, high(chain), b).progress;
     return p;
   };
 
-  it('places nothing on fewer than 3 right answers on 2 passages', () => {
-    const r = applyAnswer({}, first, true, T0, high(chain), b);
-    expect(Object.values(r.progress).some((p) => p.placedAt)).toBe(false);
-    expect(Object.values(applyAnswer(r.progress, second, true, T0, high(chain), b).progress).some((p) => p.placedAt)).toBe(false);
+  it('places nothing on fewer than 5 right answers on 2 passages', () => {
+    let p: ProgressMap = {};
+    for (const i of before) {
+      p = applyAnswer(p, i, true, T0, high(chain), b).progress;
+      expect(Object.values(p).some((x) => x.placedAt)).toBe(false);
+    }
   });
 
   it('a right answer places the same skill on easier texts, at most 3 bands down, with a first check in a day', () => {
@@ -65,10 +68,12 @@ describe('placement', () => {
     expect(r.events.lapsed).toContain(id);
   });
 
-  it('a strong reader who places up the bands has lower same-strand skills developed with checks scheduled', () => {
+  // With 5 right answers needed on the harder skill, a reader climbing in order has
+  // usually developed the easier ones first, so placement rarely fires; when it does,
+  // checks are scheduled.
+  it('a strong reader\'s placed skills, if any, are developed with checks scheduled', () => {
     const { state } = runDays(makeLearner(4.5, 101), 2, 30);
     const placed = Object.entries(state.progress).filter(([, p]) => p.placedAt !== undefined);
-    expect(placed.length).toBeGreaterThan(0);
     for (const [, p] of placed) {
       expect(['reviewing', 'confirmed', 'developing']).toContain(p.status);
       if (p.status !== 'developing') expect(p.due).toBeGreaterThan(p.placedAt!);

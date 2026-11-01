@@ -2,11 +2,11 @@
 // -> reviewing -> confirmed:
 // - frontier: every prerequisite is satisfied: developed, or tested out (enough
 //   evidence, below).
-// - enough evidence: at least 3 right answers on at least 2 passages, counting items
+// - enough evidence: at least 5 right answers on at least 2 passages, counting items
 //   where the node is the target or a component with weight >= 0.5, and the cautious
 //   estimate of success on its standard item (one standard deviation down) >= 0.75.
-//   Two right answers in a row is weak evidence with four choices (a guesser does it
-//   1 time in 16), so nothing changes status on less.
+//   A few right answers in a row is weak evidence with four choices (a guesser gets
+//   2 in a row 1 time in 16), so nothing changes status on less.
 // - developed (reviewing): enough evidence and predicted success >= 0.9.
 // - reviews at about 1 day, then the interval grows about 2.3x, scaled by the node's
 //   learning speed and by how early or late the review came. A miss halves the
@@ -71,7 +71,7 @@ export const PLACE_DEPTH = 3;
 /** Placement only where the model already expects it: predicted success on the node's standard item. */
 export const PLACE_P = TESTED_OUT_P;
 /** Evidence needed before a skill counts as developed or tested out (see the top). */
-export const EVIDENCE = { correct: 3, passages: 2, lowP: 0.75 };
+export const EVIDENCE = { correct: 5, passages: 2, lowP: 0.75 };
 const enoughAnswers = (p: NodeProgress) => p.correct >= EVIDENCE.correct && p.passages.length >= EVIDENCE.passages;
 const enoughEvidence = (p: NodeProgress, estimates: Estimates, id: string, b: number, now: number) =>
   enoughAnswers(p) && standardPLow(estimates, id, b, now) >= EVIDENCE.lowP;
@@ -180,7 +180,8 @@ export function applyAnswer(
         if (p.status === 'seen') events.started.push(t.node);
         p.status = 'reviewing';
         p.developedAt = now;
-        p.speed = clamp(4.5 / Math.max(1, p.attemptsTarget), 0.5, 1.5);
+        // 1.5 when developed in the fewest tries the evidence rule allows, 1 at half again as many.
+        p.speed = clamp((1.5 * EVIDENCE.correct) / Math.max(1, p.attemptsTarget), 0.5, 1.5);
         p.intervalDays = 1;
         p.lastReviewAt = now;
         p.due = now + DAY;
@@ -233,7 +234,7 @@ export function applyAnswer(
   // nodes are marked developed (placed) with a first review in about a day; they are
   // confirmed only by spaced reviews, and lapse like any other. Same strand step only,
   // down through full-weight band links, at most PLACE_DEPTH bands, and only once the
-  // harder skill itself has enough right answers to go on.
+  // harder skill itself has enough right answers to go on (EVIDENCE).
   const placer = out[item.target];
   if (correct && placer && (placer.status === 'reviewing' || placer.status === 'confirmed' || enoughAnswers(placer))) {
     let at = item.target;
