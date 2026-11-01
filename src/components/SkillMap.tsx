@@ -9,7 +9,7 @@ import type { AppState } from '../engine/session';
 import { DAY, statuses } from '../engine/srs';
 import { BAND_INFO, BANDS, DEPENDENTS, friendlyName, NODE, NODES } from '../graph/graph';
 import { LOOKS, nodeView, type Look } from '../graph/view';
-import { CHIP_H, CHIP_W, colX, COL_W, grid, HEAD_H, LABEL_W } from './mapGrid';
+import { CHIP_H, CHIP_W, grid, HEAD_H, LABEL_W } from './mapGrid';
 import './SkillMap.css';
 
 interface Props {
@@ -55,9 +55,9 @@ function linkPath(from: string, to: string) {
   const c = GRID.pos[to];
   const y1 = a.y - HEAD_H + CHIP_H / 2;
   const y2 = c.y - HEAD_H + CHIP_H / 2;
-  if (c.x <= a.x) {
-    // Same column: loop round the left side, wider for longer jumps so loops do not stack.
-    const xl = c.x - 12 - Math.min(48, Math.abs(y2 - y1) * 0.12);
+  if (c.x < a.x + CHIP_W + 8) {
+    // Same band, so the chips overlap in x: loop round the left side, wider for longer jumps so loops do not stack.
+    const xl = Math.min(a.x, c.x) - 8 - Math.min(40, Math.abs(y2 - y1) * 0.1);
     return `M ${a.x} ${y1} C ${xl} ${y1}, ${xl} ${y2}, ${c.x} ${y2}`;
   }
   const x1 = a.x + CHIP_W;
@@ -139,7 +139,7 @@ export function SkillMap({ app, highlight = [], onClose, initialPath = false, in
     const target = initialSelected ? GRID.pos[initialSelected] : undefined;
     anchor.current = target
       ? { wx: target.x, wy: target.y, cx: el.clientWidth / 2, cy: el.clientHeight / 2 }
-      : { wx: colX(Math.max(0, band - 2)) - LABEL_W, wy: 0, cx: 0, cy: 0 };
+      : { wx: GRID.bands[Math.max(0, band - 2)].x - LABEL_W, wy: 0, cx: 0, cy: 0 };
     setZ(k);
     if (k === zRef.current) {
       // No zoom change, so the layout effect will not run: scroll now.
@@ -291,11 +291,11 @@ export function SkillMap({ app, highlight = [], onClose, initialPath = false, in
             <div className={`map-world ${selected ? 'has-focus' : ''} ${showNext ? 'show-next' : ''}`} style={{ zoom: z, width: GRID.width, height: GRID.height }}>
               <div className="map-cols" style={{ height: HEAD_H, width: GRID.width }}>
                 <div className="map-corner" style={{ width: LABEL_W }} />
-                {BANDS.map((band) => {
+                {BANDS.map((band, bi) => {
                   const ns = NODES.filter((n) => n.band === band && n.available);
                   const done = ns.filter((n) => learnedLook(views[n.id].look)).length;
                   return (
-                    <div key={band} className="map-col" style={{ width: COL_W }} title={BAND_INFO[band].label}>
+                    <div key={band} className="map-col" style={{ width: GRID.bands[bi].width }} title={BAND_INFO[band].label}>
                       <span className="map-col-name">{band === 'T7' ? 'SAT 🎯' : cap(BAND_INFO[band].gradeLabel)}</span>
                       {ns.length > 0 ? (
                         <span className="map-col-bar" aria-label={`${done} of ${ns.length} learned`}>
@@ -331,6 +331,9 @@ export function SkillMap({ app, highlight = [], onClose, initialPath = false, in
                       <path d="M 0 0 L 10 5 L 0 10 z" className="link-head" />
                     </marker>
                   </defs>
+                  {GRID.bands.slice(1).map((band, i) => (
+                    <line key={i} x1={band.x} y1={0} x2={band.x} y2={bodyH} className="band-edge" />
+                  ))}
                   {NODES.flatMap((n) =>
                     n.prereqs.map((p) => {
                       const a = GRID.pos[p.id];

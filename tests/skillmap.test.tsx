@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { SkillMap } from '../src/components/SkillMap';
-import { NODE, NODES } from '../src/graph/graph';
+import { BANDS, NODE, NODES } from '../src/graph/graph';
 import { layout, overlaps, pathToSat, toMermaid } from '../src/graph/layout';
 import { nodeView } from '../src/graph/view';
 import { CHIP_H, CHIP_W, grid } from '../src/components/mapGrid';
@@ -34,6 +34,17 @@ describe('skill map layout', () => {
       const row = g.rows.find((r) => r.strand === NODE[id].strand)!;
       expect(p.y).toBeGreaterThanOrEqual(row.y);
       expect(p.y + CHIP_H).toBeLessThanOrEqual(row.y + row.height);
+    }
+  });
+
+  it('map grid: every prerequisite sits to the left of the skill that needs it', () => {
+    const g = grid();
+    for (const n of NODES) for (const p of n.prereqs) expect(g.pos[p.id].x, `${p.id} -> ${n.id}`).toBeLessThan(g.pos[n.id].x);
+    // Bands stay in order: every chip fits inside its own band's column.
+    for (const n of NODES) {
+      const band = g.bands[BANDS.indexOf(n.band)];
+      expect(g.pos[n.id].x).toBeGreaterThanOrEqual(band.x);
+      expect(g.pos[n.id].x + CHIP_W).toBeLessThanOrEqual(band.x + band.width);
     }
   });
 
