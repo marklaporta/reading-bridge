@@ -249,6 +249,7 @@ function loadPairs() {
     console.error(`scripts/mine/pairs.json:\n  ${problems.join('\n  ')}`);
     process.exit(1);
   }
+  for (const p of out) PAIR_BY_ID.set(p.id, p);
   return out;
 }
 
@@ -277,6 +278,13 @@ BAD: answer "argue, using the example of genius, that each person should trust t
 };
 const exampleFor = (band) => (band <= 'T1' ? EXAMPLES.young : band <= 'T3' ? EXAMPLES.middle : band <= 'T5' ? EXAMPLES.upper : EXAMPLES.sat);
 
+/** T6-T7 texts are often famous: questions must need this excerpt, not the book's reputation. */
+const ANCHOR = (band) =>
+  band >= 'T6'
+    ? `
+- This text may be well known. Anchor every question in specific sentences of THIS excerpt (a phrase, a detail, a line of reasoning, what one sentence does), never in the plot, characters, themes or views a reader could know from the book's or author's reputation. Someone who knows the book or author well but has not read this excerpt must not be able to pick the answer. Wrong choices should be things that are true of, or sound typical of, the book or author elsewhere, but are not what this excerpt says.`
+    : '';
+
 const QUESTION_RULES = (band) => `QUESTION RULES:
 - Use the FULL skill id exactly as listed, including the band, e.g. "${NODES.find((n) => n.band === band)?.id ?? 'details.key-details@T2'}".
 - Exactly 4 choices: 1 answer and exactly 3 wrong choices (never more, never fewer). Only exception: infer.said-or-figured has exactly 2 choices: "${SAID}" and "${FIGURED}" (the wrong one typed "plausible"), with the prompt "\\"<statement>\\" Did the story say this, or did we figure it out?".
@@ -284,15 +292,32 @@ const QUESTION_RULES = (band) => `QUESTION RULES:
 - Wrong choices must be fair: on-topic and plausible to someone who has NOT read the passage; at least 2 of the 3 can only be ruled out by reading the passage; no jokes, absurd or off-topic options.
 - All 4 choices match in length (within about a quarter in words), grammar and specificity. The answer must not be the longest or the most detailed, and must not be the only choice that reuses the passage's words: wrong choices may reuse passage words too.
 - For questions about evidence or quotes (details.cite-evidence and similar), all 4 choices are exact quotes from the passage of similar length.
-- Exactly one answer is defensible from the passage alone; no outside knowledge needed.
+- Exactly one answer is defensible from the passage alone; no outside knowledge needed.${ANCHOR(band)}
 - Words and sentences in the question and choices are no harder than the passage's level (${BAND_INFO[band].gradeLabel}): use the band's simple, everyday words.${LENGTH_CAP[band] ? `\n- Keep it short for a young reader: the question plus all 4 choices together are at most ${LENGTH_CAP[band]} words${band === 'T0' ? ', and each choice is 1 to 4 words' : ''}.` : ''}
 - "kind" is "stated" if the text says it, "inferred" if the reader has to work it out. "explain" is one short sentence pointing to the evidence.
 
 EXAMPLES:
 ${exampleFor(band)}`;
 
-function writerPrompt(p) {
+/** How to ask SAT-style formats on an unchanged real text. */
+const FORCE_HINTS = {
+  'details.cite-evidence': 'The prompt states a claim about the text; all 4 choices are exact quotations from it of similar length, and only one proves the claim.',
+  'structure.text-structure': 'Ask what one named sentence (quote its opening words) or section does in the text as a whole, e.g. "It introduces a claim that the rest of the text supports". Choices are parallel "It ..." phrases.',
+  'sentences.transitions': 'Quote a link word or phrase that opens or joins a sentence in the text (e.g. "However", "For this reason") and ask how it relates that sentence to the one before it; choices name relations (contrast, cause, example, addition, concession), worded in plain terms.',
+  'pov.author-purpose': 'Ask for the main purpose of the excerpt as a whole; choices are parallel verb-led phrases ("to argue that ...", "to describe ...").',
+  'pov.stated-vs-meant': 'Pick a line where the words and the meaning differ (irony, understatement, a polite remark that hides a criticism) and ask what the author or speaker really means or implies.',
+  'pov.author-vs-others': 'Ask whose view a statement is (the author\'s, or someone the author describes), or how the author\'s view differs from a view the text reports.',
+  'argument.claims-evidence': 'Ask which statement is the author\'s main claim, or which sentence the author offers as evidence or reasoning for a named claim.',
+  'argument.evaluate': 'State the author\'s claim or hypothesis from the text; choices are hypothetical findings or facts, and only one would most directly support (or weaken) it. The text must make clear which.',
+  'central.summary': 'Choices are one-sentence summaries of similar length; the right one covers the whole excerpt, wrong ones are too narrow, add opinions, or misstate it.',
+  'central.theme': 'Ask what big idea about life the excerpt explores, shown through what happens in it; choices are parallel general statements.',
+  'words.word-choice': 'Quote a word or phrase from the text and ask what it suggests or how it shapes the tone; or ask what the overall tone is.',
+};
+const hintFor = (id) => FORCE_HINTS[id.split('@')[0]];
+
+function writerPrompt(p, force) {
   if (p.pair) return pairWriterPrompt(p);
+  if (force?.length) return forcedWriterPrompt(p, force);
   const skills = NODES.filter((n) => n.band === p.band && !NO_WRITER_STRANDS.includes(n.strand)).map((n) => `- ${n.id}: ${n.name}. ${n.description}`).join('\n');
   return `Real text (public domain, ${p.title} by ${p.author}) for readers aged ${AGE[p.band]} (${BAND_INFO[p.band].gradeLabel}). Sentence ids are in brackets.
 
@@ -311,6 +336,33 @@ Reply with JSON only:
 {"screen":{"ok":true,"issues":[]},"skills":[{"skill":"<full id>","evidence":["s1"],"why":"..."}],"questions":[{"skill":"<full id>","prompt":"...","answer":"...","lures":[["text","type"],["text","type"],["text","type"]],"evidence":["s1"],"kind":"stated","explain":"..."}]}`;
 }
 
+/** A writer call aimed at named skills, for nodes the free choice rarely picks. */
+function forcedWriterPrompt(p, force) {
+  const skills = force.map((id) => NODES.find((n) => n.id === id)).filter(Boolean).map((n) => `- ${n.id}: ${n.name}. ${n.description} HOW: ${hintFor(n.id) ?? ''}`).join('\n');
+  return `Real text (public domain, ${p.title} by ${p.author}) for readers aged ${AGE[p.band]} (${BAND_INFO[p.band].gradeLabel}). Sentence ids are in brackets.
+
+TEXT:
+${textOf(p)}
+
+1. SCREEN: is this passage appropriate for readers aged ${AGE[p.band]}? Check violence and how graphic it is, slurs and racial or ethnic depictions, romance, and how frightening it is. Old-fashioned but harmless wording is fine.
+
+2. SKILLS: write questions ONLY on the target skills below, at most one per skill and at most 3 in all. Skip any target this passage does not clearly support with a natural, fair SAT-style question; returning fewer questions, or none, is fine. Give the sentence ids that hold the evidence.
+${skills}
+
+3. QUESTIONS: one per chosen skill.
+${QUESTION_RULES(p.band)}
+
+Reply with JSON only:
+{"screen":{"ok":true,"issues":[]},"skills":[{"skill":"<full id>","evidence":["s1"],"why":"..."}],"questions":[{"skill":"<full id>","prompt":"...","answer":"...","lures":[["text","type"],["text","type"],["text","type"]],"evidence":["s1"],"kind":"stated","explain":"..."}]}`;
+}
+
+/** What each compare.* node asks of a pair. */
+const PAIR_HINTS = {
+  'compare.across-genres': 'How the two kinds of text treat the same topic differently: what each includes, stresses or leaves out, and how its form (memoir, speech, essay, legal text, journal, novel) shapes that.',
+  'compare.cross-text': 'SAT Cross-Text Connections: quote or closely paraphrase a specific claim in one text and ask how the author of the other text would most likely respond to it, based only on what that other excerpt says.',
+  'compare.synthesis': 'SAT Rhetorical Synthesis: "A student wants to <goal: stress a difference / show a similarity / introduce Text B to a reader of Text A>, using both texts. Which choice most effectively does this?" Choices are single sentences a student might write; only one accurately uses both excerpts to meet the goal.',
+};
+
 function pairWriterPrompt(p) {
   const node = NODES.find((n) => n.id === p.node);
   return `Two real texts (public domain) for readers aged ${AGE[p.band]} (${BAND_INFO[p.band].gradeLabel}), paired for cross-text questions like the SAT's Cross-Text Connections. Why they pair: ${p.note ?? 'same topic'}. Sentence ids are in brackets (a- for Text A, b- for Text B).
@@ -319,7 +371,7 @@ ${textOf(p)}
 
 1. SCREEN: are both texts appropriate for readers aged ${AGE[p.band]}?
 
-2. QUESTIONS: up to 3 questions on the skill ${node.id} (${node.name}: ${node.description}). Each needs both texts: how they agree or differ, how the author of one would respond to the other, or how each treats the same idea. Evidence ids come from both texts.
+2. QUESTIONS: up to 3 questions on the skill ${node.id} (${node.name}: ${node.description}). ${PAIR_HINTS[node.id.split('@')[0]] ?? ''} Each needs both texts, and evidence ids come from both. Refer to the texts only as "Text A" and "Text B" (or "the author of Text A"): never name the authors or titles in the question or choices. Ask about the specific wording, details and reasoning of these two excerpts, not about the authors' well-known views or the documents' reputations: a reader who knows both authors well but has not read these excerpts must not be able to pick the answer.
 ${QUESTION_RULES(p.band)}
 
 Reply with JSON only:
@@ -345,10 +397,23 @@ Reply with JSON only:
 {"appropriate":true,"appropriateNote":"","questions":[{"n":1,"choice":"<exact choice>","evidence":["s1"],"oneAnswer":true,"levelOk":true,"skillOk":true,"lures":[{"choice":"<exact text>","obviousWithoutReading":false}],"note":""}]}`;
 }
 
+/** Names and titles that could let the no-passage check answer a pair question from reputation. */
+const PAIR_BY_ID = new Map();
+function maskNames(text, id) {
+  const p = PAIR_BY_ID.get(id);
+  if (!p) return text;
+  let out = text;
+  for (const [side, label] of [[p.pair.a, 'Text A'], [p.pair.b, 'Text B']]) {
+    const names = [side.title, side.author, ...String(side.author ?? '').split(/[\s,.]+/).filter((w) => w.length > 3 && /^[A-Z]/.test(w))].filter(Boolean);
+    for (const n of names.sort((x, y) => y.length - x.length)) out = out.split(n).join(label);
+  }
+  return out;
+}
+
 function noPassagePrompt(batch) {
   return `Without any text to read, answer each multiple-choice question as best you can from general knowledge, and say how confident you are (0 to 1). Some can't be answered without the text; then guess and give low confidence.
 
-${JSON.stringify(batch.map((b) => ({ id: b.id, prompt: b.q.prompt, choices: choicesOf(b.q) })), null, 1)}
+${JSON.stringify(batch.map((b) => ({ id: b.id, prompt: maskNames(b.q.prompt, b.w.id), choices: choicesOf(b.q).map((c) => maskNames(c, b.w.id)) })), null, 1)}
 
 Reply with JSON only: {"answers":[{"id":"...","choice":"<exact choice>","confidence":0.3}]}`;
 }
@@ -399,7 +464,7 @@ async function processPassage(p) {
     // The writer picks the skills, so it runs on the band's default.
     const m = stage('writer', p.band, []);
     // Kept exactly as generated (raw skill tags too), with the graph version they refer to.
-    w.writer = await claude(m, writerPrompt(p));
+    w.writer = await claude(m, writerPrompt(p, w.force));
     w.graphVersion = GRAPH_VERSION;
     w.models = { ...w.models, writer: m };
     save();
@@ -522,7 +587,8 @@ function collect() {
       for (const w of runs) verdicts(p, w).forEach((v, i) => {
         if (w.onlyPassed && !v.passed) return;
         // Map the raw tag onto the current graph (renames, splits, removals).
-        const mapped = mapTarget(v.q.skill, NODE_MAP, validNode, w.retag?.[i]?.target);
+        // Tags written against the current graph need no mapping (a split id like text-structure@T7 still exists).
+        const mapped = mapTarget(v.q.skill, w.graphVersion === GRAPH_VERSION ? {} : NODE_MAP, validNode, w.retag?.[i]?.target);
         if (!['same', 'renamed', 'retagged'].includes(mapped.status)) {
           v.passed = false;
           v.problems.push(mapped.problem);
@@ -654,7 +720,11 @@ function selection() {
   }
   const bands = opt('--bands', '').split(',').filter(Boolean);
   const limit = Number(opt('--limit', 1e9));
-  return bands.flatMap((b) => spread(ALL[b], Math.min(limit, ALL[b].length)));
+  const books = opt('--books') ? new RegExp(opt('--books'), 'i') : null;
+  return bands.flatMap((b) => {
+    const pool = ALL[b].filter((p) => !books || books.test(p.title));
+    return spread(pool, Math.min(limit, pool.length));
+  });
 }
 
 if (flag('--collect')) {
@@ -678,6 +748,29 @@ if (flag('--collect')) {
   }
   console.log(`${n} passages to redo`);
   args.push('--run');
+} else if (opt('--force-skill')) {
+  // Aim the writer at named skills the free choice rarely picks. The current run moves under
+  // previous (its passed items stay); the forced list is stored so an interrupted run resumes.
+  const force = opt('--force-skill').split(',');
+  const unknown = force.filter((id) => !validNode(id));
+  if (unknown.length) {
+    console.error(`unknown nodes: ${unknown.join(', ')}`);
+    process.exit(1);
+  }
+  let n = 0;
+  for (const p of selection()) {
+    const own = force.filter((id) => id.endsWith(`@${p.band}`));
+    if (!own.length) continue;
+    const file = workFile(p.id, p.band);
+    const w = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { id: p.id, band: p.band };
+    if (w.force && (!w.done || w.force.join() === own.join())) continue; // queued, or already run, for these skills
+    if (w.done && !w.writer?.screen?.ok) continue; // screened out
+    const { writer, review, noPassage, models, graphVersion, retag: _r, previous = [], force: _f } = w;
+    const prev = writer ? [...previous, { writer, review, noPassage, models, graphVersion }] : previous;
+    fs.writeFileSync(file, JSON.stringify({ id: p.id, band: p.band, force: own, previous: prev }, null, 1));
+    n++;
+  }
+  console.log(`${n} passages queued for ${force.join(', ')}`);
 } else if (flag('--retag')) {
   await retag(flag('--only-unmapped'));
   collect();
