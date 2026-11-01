@@ -91,6 +91,9 @@ for (const k of Object.keys(OVERRIDES)) if (OVERRIDES[k] === undefined) delete O
 const stage = (name, band, targets) => pick(name, band, targets, OVERRIDES);
 // Passages in flight; the call limiter below decides how many model calls run at once.
 const CONCURRENCY = Number(opt('--concurrency', 12));
+// --adversarial: rewrite wrong choices a no-passage reader sees through (see adversarialLures).
+const ADVERSARIAL = flag('--adversarial');
+const ADV_ROUNDS = Number(opt('--adv-rounds', 2));
 const LURES = {
   opposite: 'the reverse of the right answer',
   close: 'close in meaning to the right answer, but not what the text supports',
@@ -411,10 +414,10 @@ ${textOf(p)}
 QUESTIONS (answer each yourself from the text alone; the key is not shown):
 ${JSON.stringify(blind, null, 1)}
 
-${qs.some((q) => String(q.skill).startsWith('conventions.')) ? 'For grammar and usage questions be stricter still: mark oneAnswer false if any second choice is acceptable in any common variety of standard English, or if the right choice depends on a style rule rather than grammar.\n\n' : ''}For each question give: the exact text of the choice you pick; the sentence ids that prove it; whether exactly one choice is defensible; whether the question and choices suit this age's reading level; whether it really tests the named skill; and for every choice you did NOT pick, whether it is obviously wrong to someone who has not read the text (absurd, off-topic, a joke, or clearly a different kind of answer).
+${qs.some((q) => String(q.skill).startsWith('conventions.')) ? 'For grammar and usage questions be stricter still: mark oneAnswer false if any second choice is acceptable in any common variety of standard English, or if the right choice depends on a style rule rather than grammar.\n\n' : ''}For each question give: the exact text of the choice you pick; the sentence ids that prove it; whether exactly one choice is defensible; whether the question and choices suit this age's reading level; whether it really tests the named skill; and for every choice you did NOT pick, whether it is obviously wrong to someone who has not read the text (absurd, off-topic, a joke, or clearly a different kind of answer).${ADVERSARIAL ? ' Also say, for every choice you did NOT pick, whether a reader who has the text but reads it carelessly could plausibly pick it (a tempting misreading).' : ''}
 
 Reply with JSON only:
-{"appropriate":true,"appropriateNote":"","questions":[{"n":1,"choice":"<exact choice>","evidence":["s1"],"oneAnswer":true,"levelOk":true,"skillOk":true,"lures":[{"choice":"<exact text>","obviousWithoutReading":false}],"note":""}]}`;
+{"appropriate":true,"appropriateNote":"","questions":[{"n":1,"choice":"<exact choice>","evidence":["s1"],"oneAnswer":true,"levelOk":true,"skillOk":true,"lures":[{"choice":"<exact text>","obviousWithoutReading":false${ADVERSARIAL ? ',"temptingWithText":true' : ''}}],"note":""}]}`;
 }
 
 /** Names and titles that could let the no-passage check answer a pair question from reputation. */
@@ -430,12 +433,12 @@ function maskNames(text, id) {
   return out;
 }
 
-function noPassagePrompt(batch) {
+function noPassagePrompt(batch, reversed = false, basis = false) {
   return `Without any text to read, answer each multiple-choice question as best you can from general knowledge, and say how confident you are (0 to 1). Some can't be answered without the text; then guess and give low confidence.
 
-${JSON.stringify(batch.map((b) => ({ id: b.id, prompt: maskNames(b.q.prompt, b.w.id), choices: choicesOf(b.q).map((c) => maskNames(c, b.w.id)) })), null, 1)}
+${JSON.stringify(batch.map((b) => ({ id: b.id, prompt: maskNames(b.q.prompt, b.w.id), choices: (reversed ? [...choicesOf(b.q)].reverse() : choicesOf(b.q)).map((c) => maskNames(c, b.w.id)) })), null, 1)}
 
-Reply with JSON only: {"answers":[{"id":"...","choice":"<exact choice>","confidence":0.3}]}`;
+${basis ? 'Also give each answer\'s basis: "recall" if you recognise the passage or book it comes from and remember what it says, "knowledge" if general world knowledge or common sense decides it, "wording" if a clue in the question or choices gives it away, "guess" otherwise.\n\n' : ''}Reply with JSON only: {"answers":[{"id":"...","choice":"<exact choice>","confidence":0.3${basis ? ',"basis":"guess"' : ''}}]}`;
 }
 
 // ---------- code checks ----------
@@ -497,6 +500,9 @@ async function processPassage(p) {
     w.models = { ...w.models, writer: m };
     save();
   }
+  if (ADVERSARIAL && !p.pair && w.writer.screen?.ok && w.writer.questions?.length && !w.adv?.done) {
+    await adversarialLures(p, w, save);
+  }
   const qs = (w.writer.questions ?? []).slice(0, 3).map((q) => ({ ...q, skill: normSkill(q.skill, p.band) }));
   if (!w.writer.screen?.ok || !qs.length) {
     w.done = true;
@@ -528,18 +534,83 @@ const swapped = (p) => ({ ...p, pair: { a: p.pair.b, b: p.pair.a } });
 /** A choice with "Text A" and "Text B" exchanged. */
 const swapAB = (t) => (t ?? '').replace(/Text ([AB])/g, (_, x) => `Text ${x === 'A' ? 'B' : 'A'}`);
 
+// ---------- adversarial wrong choices ----------
+
+/**
+ * --adversarial: before review, a no-passage reader answers each question. Where it picks
+ * the key, the writer sees its pick and reason and rewrites the wrong choices to be more
+ * tempting without the text (question and answer unchanged). Up to ADV_ROUNDS rounds.
+ * The writer's first version is kept under adv.original.
+ */
+const rotate = (xs, k) => xs.map((_, i) => xs[(i + k) % xs.length]);
+
+function advCheckPrompt(qs) {
+  return `Without any text to read, answer each multiple-choice question as best you can, and say in one short sentence what made you pick it. Also give its basis: "recall" if you recognise this passage or book and remember what it says, "knowledge" if general world knowledge or common sense decides it, "wording" if a clue in the question or choices gives it away, "guess" otherwise.
+
+${JSON.stringify(qs.map((q, n) => ({ n: n + 1, prompt: q.prompt, choices: rotate(choicesOf(q), 1) })), null, 1)}
+
+Reply with JSON only: {"answers":[{"n":1,"choice":"<exact choice>","confidence":0.3,"basis":"guess","why":"..."}]}`;
+}
+
+function advRewritePrompt(p, items) {
+  return `Real text (public domain, ${p.title} by ${p.author}) for readers aged ${AGE[p.band]} (${BAND_INFO[p.band].gradeLabel}). Sentence ids are in brackets.
+
+TEXT:
+${textOf(p)}
+
+A reader who could NOT see the text still picked the right answer to each question below, for the reason given. Rewrite the 3 wrong choices of each question so that someone without the text would find at least one of them as likely as the answer, while each stays clearly wrong once you read the cited sentences. Remove the clue the reader used: match the answer's length, grammar, specificity, tone and how reasonable it sounds; give wrong choices the same kind of general appeal the answer has; if the answer is the only "sensible" or balanced view, make the wrong choices sensible and balanced too, but contradicted or unsupported by this excerpt. Do not change the question or the answer. Each wrong choice keeps a type from: ${Object.entries(LURES).filter(([k]) => !k.startsWith('thinks-')).map(([k, v]) => `${k} (${v})`).join('; ')}.
+
+${JSON.stringify(items.map(({ n, q, a }) => ({ n, prompt: q.prompt, answer: q.answer, wrong: q.lures, evidence: q.evidence, picked: a.choice, why: a.why })), null, 1)}
+
+Reply with JSON only: {"questions":[{"n":1,"lures":[["text","type"],["text","type"],["text","type"]]}]}`;
+}
+
+async function adversarialLures(p, w, save) {
+  w.adv ??= { original: structuredClone(w.writer.questions), rounds: [] };
+  const qs = () => w.writer.questions.slice(0, 3);
+  while (w.adv.rounds.length <= ADV_ROUNDS) {
+    const round = w.adv.rounds.length;
+    const skills = qs().map((q) => normSkill(q.skill, p.band));
+    const check = await claude(stage('blind', p.band, skills), advCheckPrompt(qs()));
+    const picked = qs()
+      .map((q, i) => ({ n: i + 1, i, q, a: (check.answers ?? []).find((x) => x.n === i + 1) }))
+      .filter((x) => x.a && same(x.a.choice) === same(x.q.answer));
+    const entry = { checks: (check.answers ?? []).map((a) => ({ n: a.n, choice: a.choice, confidence: a.confidence, basis: a.basis, why: a.why, key: same(a.choice) === same(qs()[a.n - 1]?.answer) })) };
+    w.adv.rounds.push(entry);
+    save();
+    // The last round only measures; rewrites stop when nothing is guessed.
+    if (!picked.length || round === ADV_ROUNDS) break;
+    const r = await claude(stage('writer', p.band, []), advRewritePrompt(p, picked));
+    entry.rewrote = [];
+    for (const x of r.questions ?? []) {
+      const it = picked.find((y) => y.n === x.n);
+      if (!it || !Array.isArray(x.lures) || x.lures.length !== 3) continue;
+      w.writer.questions[it.i] = { ...w.writer.questions[it.i], lures: x.lures };
+      entry.rewrote.push(x.n);
+    }
+    save();
+  }
+  w.adv.done = true;
+  save();
+}
+
 async function noPassageChecks(works) {
   const pending = [];
   for (const w of works) {
     // Pairs get the A/B-swap check instead.
-    if (!w.review || w.noPassage || w.id.startsWith('pair-')) continue;
-    (w.writer.questions ?? []).slice(0, 3).forEach((q, i) => pending.push({ w, id: `${w.id}#${i}`, q: { ...q, skill: normSkill(q.skill, w.band) } }));
+    if (!w.review || w.id.startsWith('pair-')) continue;
+    // Adversarial runs get a second sample with the choices in reverse order (an accuracy gate).
+    const samples = w.adv ? ['noPassage', 'noPassage2'] : ['noPassage'];
+    for (const key of samples) {
+      if (w[key]) continue;
+      (w.writer.questions ?? []).slice(0, 3).forEach((q, i) => pending.push({ w, key, id: `${w.id}#${i}`, q: { ...q, skill: normSkill(q.skill, w.band) } }));
+    }
   }
   // Batch questions that share a model and effort.
   const groups = new Map();
   for (const b of pending) {
     const m = stage('blind', b.w.band, [b.q.skill]);
-    const key = `${m.model}/${m.effort}`;
+    const key = `${m.model}/${m.effort}/${b.key}`;
     groups.set(key, [...(groups.get(key) ?? []), { ...b, m }]);
   }
   const batches = [];
@@ -547,15 +618,15 @@ async function noPassageChecks(works) {
   await Promise.all(batches.map(async (batch) => {
     let r;
     try {
-      r = await claude(batch[0].m, noPassagePrompt(batch));
+      r = await claude(batch[0].m, noPassagePrompt(batch, batch[0].key === 'noPassage2', !!batch[0].w.adv));
     } catch (e) {
       console.log(`  no-passage batch: ${String(e.message).slice(0, 100)}`);
       return;
     }
     for (const b of batch) {
       const a = (r.answers ?? []).find((x) => x.id === b.id);
-      b.w.noPassage ??= [];
-      b.w.noPassage.push({ id: b.id, choice: a?.choice, confidence: a?.confidence ?? 0, model: b.m });
+      b.w[b.key] ??= [];
+      b.w[b.key].push({ id: b.id, choice: a?.choice, confidence: a?.confidence ?? 0, ...(a?.basis ? { basis: a.basis } : {}), model: b.m });
     }
     for (const w of new Set(batch.map((b) => b.w))) fs.writeFileSync(workFile(w.id, w.band), JSON.stringify(w, null, 1));
   }));
@@ -607,7 +678,14 @@ function verdicts(p, w) {
       if (!gates.swap) problems.push(s ? 'key still picked with Text A and Text B swapped' : 'no A/B-swap check yet');
     } else {
       const np = (w.noPassage ?? []).find((x) => x.id === `${w.id}#${i}`);
-      gates.needsPassage = !np || !(same(np.choice) === same(q.answer) && np.confidence >= 0.6);
+      const np2 = (w.noPassage2 ?? []).find((x) => x.id === `${w.id}#${i}`);
+      if (w.adv) {
+        // Accuracy, not confidence: fails if the key is picked in both orders (or a sample is missing).
+        gates.needsPassage = !!np && !!np2 && !(same(np.choice) === same(q.answer) && same(np2.choice) === same(q.answer));
+      } else {
+        // Runs from before the accuracy gate keep the confidence rule until they are rerun.
+        gates.needsPassage = !np || !(same(np.choice) === same(q.answer) && np.confidence >= 0.6);
+      }
       if (!gates.needsPassage) problems.push('answerable without the passage');
     }
     if (r?.note) problems.push(`note: ${r.note}`);
@@ -806,12 +884,24 @@ if (flag('--collect')) {
     if (!w.done || !w.writer?.screen?.ok) continue;
     const failed = verdicts(p, w).some((v) => !v.passed && Object.entries(v.gates).some(([g, ok]) => !ok && (!gates.length || gates.includes(g))));
     if (!failed) continue;
-    const { writer, review, noPassage, models, graphVersion, retag: _r, previous = [] } = w;
-    fs.writeFileSync(file, JSON.stringify({ id: w.id, band: w.band, previous: [...previous, { writer, review, noPassage, models, graphVersion }] }, null, 1));
+    const { id: _i, band: _b, done: _d, force: _f, previous = [], ...run } = w;
+    fs.writeFileSync(file, JSON.stringify({ id: w.id, band: w.band, previous: [...previous, run] }, null, 1));
     n++;
   }
   console.log(`${n} passages to redo`);
   args.push('--run');
+} else if (flag('--rerun')) {
+  let n = 0;
+  for (const p of selection()) {
+    const file = workFile(p.id, p.band);
+    if (!fs.existsSync(file)) continue;
+    const w = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!w.done || w.rerun) continue; // not finished yet, or already rerun
+    const { id: _i, band: _b, done: _d, force: _f, previous = [], ...run } = w;
+    fs.writeFileSync(file, JSON.stringify({ id: p.id, band: p.band, rerun: true, previous: run.writer ? [...previous, run] : previous }, null, 1));
+    n++;
+  }
+  console.log(`${n} passages queued to rerun`);
 } else if (opt('--force-skill')) {
   // Aim the writer at named skills the free choice rarely picks. The current run moves under
   // previous (its passed items stay); the forced list is stored so an interrupted run resumes.
@@ -829,8 +919,8 @@ if (flag('--collect')) {
     const w = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { id: p.id, band: p.band };
     if (w.force && (!w.done || w.force.join() === own.join())) continue; // queued, or already run, for these skills
     if (w.done && !w.writer?.screen?.ok) continue; // screened out
-    const { writer, review, noPassage, models, graphVersion, retag: _r, previous = [], force: _f } = w;
-    const prev = writer ? [...previous, { writer, review, noPassage, models, graphVersion }] : previous;
+    const { id: _i, band: _b, done: _d, force: _f, previous = [], ...run } = w;
+    const prev = run.writer ? [...previous, run] : previous;
     fs.writeFileSync(file, JSON.stringify({ id: p.id, band: p.band, force: own, previous: prev }, null, 1));
     n++;
   }

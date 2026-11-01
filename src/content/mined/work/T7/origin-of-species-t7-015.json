@@ -1,11 +1,7 @@
 {
  "id": "origin-of-species-t7-015",
  "band": "T7",
- "force": [
-  "argument.claims-evidence@T7",
-  "argument.evaluate@T7",
-  "details.cite-evidence@T7"
- ],
+ "rerun": true,
  "previous": [
   {
    "writer": {
@@ -466,6 +462,235 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "In s1 the author claims the ants' trip was not a migration and gives the dead F. fusca bodies as his proof."
+     },
+     {
+      "skill": "argument.evaluate@T7",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "why": "In s3 the author claims the raided nest must have been close at hand, though in s2 he says he could not find it. A finding about where the nest really was would clearly support or weaken this claim."
+     },
+     {
+      "skill": "details.cite-evidence@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "In s2 the author directly says he could not find the raided nest, so one quotation clearly proves that he never saw where it was."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "prompt": "In the first sentence, the author says that what the ants were doing \"was not a migration.\" What evidence does he give for this claim?",
+      "answer": "The ants were carrying the dead bodies of F. fusca.",
+      "lures": [
+       [
+        "The ants were moving their own pupæ to a new nest.",
+        "opposite"
+       ],
+       [
+        "Several F. fusca were rushing about in great agitation.",
+        "word-match"
+       ],
+       [
+        "The returning file traveled about forty yards through heath.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says the ants carried dead F. fusca bodies, \"showing that it was not a migration.\""
+     },
+     {
+      "skill": "argument.evaluate@T7",
+      "prompt": "The author claims that the raided F. fusca nest \"must have been close at hand\" to the clump of heath. Which finding, if true, would most directly support this claim?",
+      "answer": "A damaged F. fusca nest was later found a few feet inside the heath.",
+      "lures": [
+       [
+        "The F. sanguinea nest was found to be about forty yards from the heath.",
+        "word-match"
+       ],
+       [
+        "The upset F. fusca ants had wandered over from a nest far across the field.",
+        "opposite"
+       ],
+       [
+        "F. sanguinea ants were seen carrying F. fusca pupæ on another evening.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "The author could not find the nest in the heath (s2) but believed it was nearby (s3), so finding a ruined nest just inside the heath would confirm his claim."
+     },
+     {
+      "skill": "details.cite-evidence@T7",
+      "prompt": "The author never actually saw where the raided nest was. Which quotation best shows that this is true?",
+      "answer": "but I was not able to find the desolated nest in the thick heath",
+      "lures": [
+       [
+        "The nest, however, must have been close at hand, for two or three individuals",
+        "close"
+       ],
+       [
+        "I traced the returning file burthened with booty, for about forty yards",
+        "word-match"
+       ],
+       [
+        "whence I saw the last individual of F. sanguinea emerge, carrying a pupa",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "In s2 the author says plainly that he could not find the desolated nest in the thick heath."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A short Darwin passage on slave-making ants. The content suits readers aged 16 to 18. The archaic 'burthened' and the 'pupæ' ligature are understandable in context.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The ants were carrying the dead bodies of F. fusca.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The returning file traveled about forty yards through heath.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Several F. fusca were rushing about in great agitation.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The ants were moving their own pupæ to a new nest.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The parenthetical in s1 links the dead F. fusca bodies directly to the claim. D works well as a lure because it describes what a migration would look like."
+     },
+     {
+      "n": 2,
+      "choice": "A damaged F. fusca nest was later found a few feet inside the heath.",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The upset F. fusca ants had wandered over from a nest far across the field.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "F. sanguinea ants were seen carrying F. fusca pupæ on another evening.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The F. sanguinea nest was found to be about forty yards from the heath.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Choice A states the opposite of the claim quoted in the prompt, so the prompt alone rules it out. Consider replacing it with a plausible but irrelevant finding, such as one about F. fusca agitation in general. The key is also fairly guessable without the passage."
+     },
+     {
+      "n": 3,
+      "choice": "but I was not able to find the desolated nest in the thick heath",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The nest, however, must have been close at hand, for two or three individuals",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "I traced the returning file burthened with booty, for about forty yards",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "whence I saw the last individual of F. sanguinea emerge, carrying a pupa",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Choice A's 'must have been' signals an inference, so it gives indirect support. C states the fact directly and is clearly the best answer, so one answer is still defensible under 'best shows'."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "origin-of-species-t7-015#0",
+     "choice": "The ants were carrying the dead bodies of F. fusca.",
+     "confidence": 0.5,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "origin-of-species-t7-015#1",
+     "choice": "A damaged F. fusca nest was later found a few feet inside the heath.",
+     "confidence": 0.9,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "origin-of-species-t7-015#2",
+     "choice": "but I was not able to find the desolated nest in the thick heath",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -475,69 +700,71 @@
   },
   "skills": [
    {
-    "skill": "argument.claims-evidence@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "In s1 the author claims the ants' trip was not a migration and gives the dead F. fusca bodies as his proof."
-   },
-   {
-    "skill": "argument.evaluate@T7",
+    "skill": "characters.sequence-cause@T7",
     "evidence": [
      "s2",
      "s3"
     ],
-    "why": "In s3 the author claims the raided nest must have been close at hand, though in s2 he says he could not find it. A finding about where the nest really was would clearly support or weaken this claim."
+    "why": "Sentence 3 gives a clear reason ('for...') why the narrator decided the hidden nest must be nearby, even though he could not find it."
    },
    {
-    "skill": "details.cite-evidence@T7",
+    "skill": "sentences.linking-words@T7",
     "evidence": [
-     "s2"
+     "s2",
+     "s3"
     ],
-    "why": "In s2 the author directly says he could not find the raided nest, so one quotation clearly proves that he never saw where it was."
+    "why": "'However' in s3 sets the narrator's conclusion that the nest was nearby against his failure to find it in s2."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "evidence": [
+     "s1",
+     "s3"
+    ],
+    "why": "The reader must work out why the lone F. fusca sat on the heath holding its own pupa: it had kept one of its young from the raiders."
    }
   ],
   "questions": [
    {
-    "skill": "argument.claims-evidence@T7",
-    "prompt": "In the first sentence, the author says that what the ants were doing \"was not a migration.\" What evidence does he give for this claim?",
-    "answer": "The ants were carrying the dead bodies of F. fusca.",
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the passage, why did the narrator believe the raided nest was close at hand?",
+    "answer": "A few F. fusca were rushing about in alarm nearby.",
     "lures": [
      [
-      "The ants were moving their own pupæ to a new nest.",
+      "He found the ruined nest hidden inside the heath.",
       "opposite"
      ],
      [
-      "Several F. fusca were rushing about in great agitation.",
-      "word-match"
+      "Dead F. fusca bodies lay scattered about nearby.",
+      "plausible"
      ],
      [
-      "The returning file traveled about forty yards through heath.",
-      "word-match"
+      "A few F. sanguinea were still fighting nearby.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s1"
+     "s3"
     ],
     "kind": "stated",
-    "explain": "Sentence 1 says the ants carried dead F. fusca bodies, \"showing that it was not a migration.\""
+    "explain": "Sentence 3 says the nest 'must have been close at hand, for' two or three F. fusca were rushing about in great agitation."
    },
    {
-    "skill": "argument.evaluate@T7",
-    "prompt": "The author claims that the raided F. fusca nest \"must have been close at hand\" to the clump of heath. Which finding, if true, would most directly support this claim?",
-    "answer": "A damaged F. fusca nest was later found a few feet inside the heath.",
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In sentence 3, the word \"however\" mainly shows that",
+    "answer": "the nest was likely near, even though the narrator could not find it",
     "lures": [
      [
-      "The F. sanguinea nest was found to be about forty yards from the heath.",
-      "word-match"
-     ],
-     [
-      "The upset F. fusca ants had wandered over from a nest far across the field.",
+      "the nest was likely far off, even though the raiders emerged from the heath nearby",
       "opposite"
      ],
      [
-      "F. sanguinea ants were seen carrying F. fusca pupæ on another evening.",
+      "the narrator found the nest, even though the heath around it was very thick",
       "plausible"
+     ],
+     [
+      "the nest was likely empty, even though the narrator could not look inside it",
+      "close"
      ]
     ],
     "evidence": [
@@ -545,31 +772,32 @@
      "s3"
     ],
     "kind": "inferred",
-    "explain": "The author could not find the nest in the heath (s2) but believed it was nearby (s3), so finding a ruined nest just inside the heath would confirm his claim."
+    "explain": "Sentence 2 says he could not find the nest; 'however' turns to the clues in sentence 3 showing it must still have been close."
    },
    {
-    "skill": "details.cite-evidence@T7",
-    "prompt": "The author never actually saw where the raided nest was. Which quotation best shows that this is true?",
-    "answer": "but I was not able to find the desolated nest in the thick heath",
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "The passage most strongly suggests that the F. fusca perched on the spray of heath was",
+    "answer": "holding on to one of its own young after the raid",
     "lures": [
      [
-      "The nest, however, must have been close at hand, for two or three individuals",
-      "close"
+      "carrying one of the stolen pupae back to the raiders' nest",
+      "other-character"
      ],
      [
-      "I traced the returning file burthened with booty, for about forty yards",
-      "word-match"
-     ],
-     [
-      "whence I saw the last individual of F. sanguinea emerge, carrying a pupa",
+      "standing guard over its home before the raid began",
       "plausible"
+     ],
+     [
+      "searching for one of its lost young after the raid",
+      "close"
      ]
     ],
     "evidence": [
-     "s2"
+     "s1",
+     "s3"
     ],
-    "kind": "stated",
-    "explain": "In s2 the author says plainly that he could not find the desolated nest in the thick heath."
+    "kind": "inferred",
+    "explain": "Sentence 1 shows the raiders taking pupae, and sentence 3 says this ant held 'its own pupa' above its 'ravaged home,' so it had kept one of its young."
    }
   ]
  },
@@ -584,38 +812,216 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "original": [
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the passage, why did the narrator believe the raided nest was close at hand?",
+    "answer": "A few F. fusca were rushing about in alarm nearby.",
+    "lures": [
+     [
+      "He found the empty nest hidden in the thick heath.",
+      "opposite"
+     ],
+     [
+      "The returning ants were carrying dead F. fusca.",
+      "word-match"
+     ],
+     [
+      "The F. sanguinea dropped pupae along the path.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 3 says the nest 'must have been close at hand, for' two or three F. fusca were rushing about in great agitation."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In sentence 3, the word \"however\" mainly shows that",
+    "answer": "the nest was likely near, even though the narrator could not find it",
+    "lures": [
+     [
+      "the nest was likely far off, since the narrator could not find it",
+      "opposite"
+     ],
+     [
+      "the narrator found the nest after he had stopped looking for it",
+      "plausible"
+     ],
+     [
+      "the F. fusca were calmer than the F. sanguinea had been",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 2 says he could not find the nest; 'however' turns to the clues in sentence 3 showing it must still have been close."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "The passage most strongly suggests that the F. fusca perched on the spray of heath was",
+    "answer": "holding on to one of its own young after the raid",
+    "lures": [
+     [
+      "carrying a pupa it had taken from the F. sanguinea",
+      "other-character"
+     ],
+     [
+      "guarding a new nest it had just finished building",
+      "plausible"
+     ],
+     [
+      "resting after helping the F. sanguinea carry pupae",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 1 shows the raiders taking pupae, and sentence 3 says this ant held 'its own pupa' above its 'ravaged home,' so it had kept one of its young."
+   }
+  ],
+  "rounds": [
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "A few F. fusca were rushing about in alarm nearby.",
+      "confidence": 0.85,
+      "basis": "recall",
+      "why": "In Darwin's account of slave-making ants in On the Origin of Species, he couldn't find the desolated nest but knew it was close because a few F. fusca were rushing about in great agitation.",
+      "key": true
+     },
+     {
+      "n": 2,
+      "choice": "the nest was likely near, even though the narrator could not find it",
+      "confidence": 0.75,
+      "basis": "recall",
+      "why": "Darwin says he could not find the nest, yet it must have been close at hand, so 'however' marks that contrast.",
+      "key": true
+     },
+     {
+      "n": 3,
+      "choice": "holding on to one of its own young after the raid",
+      "confidence": 0.85,
+      "basis": "recall",
+      "why": "Darwin describes one F. fusca perched motionless on a spray of heath with its own pupa in its mouth, like an image of despair over its ravaged home.",
+      "key": true
+     }
+    ],
+    "rewrote": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "A few F. fusca were rushing about in alarm nearby.",
+      "confidence": 0.9,
+      "basis": "recall",
+      "why": "In Darwin's Origin of Species, he reasons that the nest must have been close because two or three F. fusca were rushing about in great agitation.",
+      "key": true
+     },
+     {
+      "n": 2,
+      "choice": "the nest was likely near, even though the narrator could not find it",
+      "confidence": 0.9,
+      "basis": "recall",
+      "why": "Darwin says he could not find the ruined nest in the thick heath, but that it 'must, however, have been close at hand.'",
+      "key": true
+     },
+     {
+      "n": 3,
+      "choice": "holding on to one of its own young after the raid",
+      "confidence": 0.9,
+      "basis": "recall",
+      "why": "Darwin describes the ant sitting motionless with its own pupa in its mouth, 'an image of despair over its ravaged home.'",
+      "key": true
+     }
+    ],
+    "rewrote": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "A few F. fusca were rushing about in alarm nearby.",
+      "confidence": 0.9,
+      "basis": "recall",
+      "why": "I recognise this as Darwin's slave-making ants passage in Origin of Species, where two or three F. fusca rushing about in great agitation show the ravaged nest must be close.",
+      "key": true
+     },
+     {
+      "n": 2,
+      "choice": "the nest was likely near, even though the narrator could not find it",
+      "confidence": 0.9,
+      "basis": "recall",
+      "why": "Darwin says he could not find the desolated nest in the thick heath, but that the nest, however, must have been close at hand.",
+      "key": true
+     },
+     {
+      "n": 3,
+      "choice": "holding on to one of its own young after the raid",
+      "confidence": 0.9,
+      "basis": "recall",
+      "why": "Darwin describes one ant perched motionless with its own pupa in its mouth on a spray of heath, an image of despair over its ravaged home.",
+      "key": true
+     }
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "A short Darwin passage on slave-making ants. The content suits readers aged 16 to 18. The archaic 'burthened' and the 'pupæ' ligature are understandable in context.",
+  "appropriateNote": "Darwin's account of an ant raid on a neighbouring colony. The content is suitable for this age. 'Burthened' and 'pupæ' are old forms but clear from context.",
   "questions": [
    {
     "n": 1,
-    "choice": "The ants were carrying the dead bodies of F. fusca.",
+    "choice": "A few F. fusca were rushing about in alarm nearby.",
     "evidence": [
-     "s1"
+     "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The returning file traveled about forty yards through heath.",
-      "obviousWithoutReading": false
+      "choice": "He found the ruined nest hidden inside the heath.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Several F. fusca were rushing about in great agitation.",
-      "obviousWithoutReading": false
+      "choice": "Dead F. fusca bodies lay scattered about nearby.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The ants were moving their own pupæ to a new nest.",
-      "obviousWithoutReading": false
+      "choice": "A few F. sanguinea were still fighting nearby.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "The parenthetical in s1 links the dead F. fusca bodies directly to the claim. D works well as a lure because it describes what a migration would look like."
+    "note": "s3 gives the reason directly ('for two or three individuals of F. fusca were rushing about in the greatest agitation'). A contradicts s2, which says he could not find the nest. C misplaces the dead bodies from s1, where the raiders were carrying them into their own nest. D is not supported, since s2 says the last F. sanguinea had already emerged."
    },
    {
     "n": 2,
-    "choice": "A damaged F. fusca nest was later found a few feet inside the heath.",
+    "choice": "the nest was likely near, even though the narrator could not find it",
     "evidence": [
      "s2",
      "s3"
@@ -625,44 +1031,50 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The upset F. fusca ants had wandered over from a nest far across the field.",
-      "obviousWithoutReading": true
+      "choice": "the nest was likely empty, even though the narrator could not look inside it",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "F. sanguinea ants were seen carrying F. fusca pupæ on another evening.",
-      "obviousWithoutReading": false
+      "choice": "the narrator found the nest, even though the heath around it was very thick",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The F. sanguinea nest was found to be about forty yards from the heath.",
-      "obviousWithoutReading": false
+      "choice": "the nest was likely far off, even though the raiders emerged from the heath nearby",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "Choice A states the opposite of the claim quoted in the prompt, so the prompt alone rules it out. Consider replacing it with a plausible but irrelevant finding, such as one about F. fusca agitation in general. The key is also fairly guessable without the passage."
+    "note": "'However' sets the claim 'must have been close at hand' against s2's 'not able to find the desolated nest.' B may tempt readers because the home is 'ravaged', but 'however' is not used to make that point. C contradicts s2. D reverses the meaning of s3."
    },
    {
     "n": 3,
-    "choice": "but I was not able to find the desolated nest in the thick heath",
+    "choice": "holding on to one of its own young after the raid",
     "evidence": [
-     "s2"
+     "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "The nest, however, must have been close at hand, for two or three individuals",
-      "obviousWithoutReading": false
+      "choice": "searching for one of its lost young after the raid",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "I traced the returning file burthened with booty, for about forty yards",
-      "obviousWithoutReading": false
+      "choice": "carrying one of the stolen pupae back to the raiders' nest",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "whence I saw the last individual of F. sanguinea emerge, carrying a pupa",
-      "obviousWithoutReading": false
+      "choice": "standing guard over its home before the raid began",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "Choice A's 'must have been' signals an inference, so it gives indirect support. C states the fact directly and is clearly the best answer, so one answer is still defensible under 'best shows'."
+    "note": "Only one answer is defensible, but it is close to a restatement of s3 ('perched motionless with its own pupa in its mouth... over its ravaged home'). The only step is pupa = young, so this tests literal recall more than strongest inference. A stronger inference item could ask what the ant's behaviour suggests, for example that it saved one pupa from the raiders. C mixes up which species carried pupae. D gets the timing wrong, because the home is already 'ravaged'."
    }
   ]
  },
@@ -670,17 +1082,19 @@
  "noPassage": [
   {
    "id": "origin-of-species-t7-015#0",
-   "choice": "The ants were carrying the dead bodies of F. fusca.",
-   "confidence": 0.5,
+   "choice": "A few F. fusca were rushing about in alarm nearby.",
+   "confidence": 0.4,
+   "basis": "recall",
    "model": {
-    "model": "opus",
+    "model": "sonnet",
     "effort": "medium"
    }
   },
   {
    "id": "origin-of-species-t7-015#1",
-   "choice": "A damaged F. fusca nest was later found a few feet inside the heath.",
-   "confidence": 0.9,
+   "choice": "the nest was likely near, even though the narrator could not find it",
+   "confidence": 0.85,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
@@ -688,10 +1102,43 @@
   },
   {
    "id": "origin-of-species-t7-015#2",
-   "choice": "but I was not able to find the desolated nest in the thick heath",
-   "confidence": 0.9,
+   "choice": "holding on to one of its own young after the raid",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "origin-of-species-t7-015#0",
+   "choice": "A few F. fusca were rushing about in alarm nearby.",
+   "confidence": 0.3,
+   "basis": "guess",
    "model": {
     "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "origin-of-species-t7-015#1",
+   "choice": "the nest was likely near, even though the narrator could not find it",
+   "confidence": 0.7,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "origin-of-species-t7-015#2",
+   "choice": "holding on to one of its own young after the raid",
+   "confidence": 0.75,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
     "effort": "medium"
    }
   }

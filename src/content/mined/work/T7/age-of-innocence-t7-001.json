@@ -1,6 +1,192 @@
 {
  "id": "age-of-innocence-t7-001",
  "band": "T7",
+ "rerun": true,
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "infer.strongest-inference",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text says he felt less eager to champion the cousin than before, supporting an inference about his changed feelings."
+     },
+     {
+      "skill": "words.word-choice",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The quoted phrase 'see the thing through' is a figure of speech whose meaning readers must work out from tone."
+     },
+     {
+      "skill": "characters.interactions",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The tone of the club box causes him to perceive a mistake and affects his eagerness."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "infer.strongest-inference",
+      "prompt": "What does the passage most strongly suggest about him after the talk at the Opera?",
+      "answer": "He felt less willing to defend his betrothed's cousin.",
+      "lures": [
+       [
+        "He felt more eager than ever to defend the cousin.",
+        "opposite"
+       ],
+       [
+        "He decided to give up the whole matter completely.",
+        "close"
+       ],
+       [
+        "He felt sure the cousin was innocent.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says he 'felt less chivalrously eager to champion his betrothed's cousin than before.'"
+     },
+     {
+      "skill": "words.word-choice",
+      "prompt": "What does 'see the thing through' mean here?",
+      "answer": "To finish what he had started.",
+      "lures": [
+       [
+        "To look straight through an object.",
+        "literal"
+       ],
+       [
+        "To quit before the end.",
+        "opposite"
+       ],
+       [
+        "To watch the Opera again.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "He is 'more than ever determined' to carry the matter all the way to its end."
+     },
+     {
+      "skill": "characters.interactions",
+      "prompt": "What made him realize staying eager would be a grave mistake?",
+      "answer": "The tone of the club box.",
+      "lures": [
+       [
+        "His brief talk at the Opera.",
+        "other-character"
+       ],
+       [
+        "His betrothed's cousin's words.",
+        "plausible"
+       ],
+       [
+        "The text doesn't say.",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says 'From the tone of the club box he had perceived how grave a mistake that would be.'"
+     }
+    ]
+   },
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He felt less willing to defend his betrothed's cousin.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "note": "Directly paraphrases 'less chivalrously eager to champion his betrothed's cousin'; other options are contradicted or unsupported."
+     },
+     {
+      "n": 2,
+      "choice": "To finish what he had started.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "note": "'See the thing through' coupled with 'more than ever determined' confirms the meaning of carrying through to completion."
+     },
+     {
+      "n": 3,
+      "choice": "The tone of the club box.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "note": "'From the tone of the club box he had perceived how grave a mistake that would be' is explicit; the talk at the Opera is a separate detail."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "age-of-innocence-t7-001#1",
+     "choice": "To finish what he had started.",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "age-of-innocence-t7-001#2",
+     "choice": "The text doesn't say.",
+     "confidence": 0.2,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "age-of-innocence-t7-001#0",
+     "choice": "He felt less willing to defend his betrothed's cousin.",
+     "confidence": 0.5,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -8,102 +194,103 @@
   },
   "skills": [
    {
-    "skill": "infer.strongest-inference",
+    "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The text says he felt less eager to champion the cousin than before, supporting an inference about his changed feelings."
+    "why": "The passage is one long sentence with a 'though' clause that sets his firm plan against his weaker eagerness, which suits a paraphrase question."
    },
    {
-    "skill": "words.word-choice",
+    "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The quoted phrase 'see the thing through' is a figure of speech whose meaning readers must work out from tone."
+    "why": "'Champion' is used as a verb meaning to defend, not in its common sense of a winner."
    },
    {
-    "skill": "characters.interactions",
+    "skill": "characters.sequence-cause@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The tone of the club box causes him to perceive a mistake and affects his eagerness."
+    "why": "The sentence says the tone of the club box is what made him see that a step would be a grave mistake."
    }
   ],
   "questions": [
    {
-    "skill": "infer.strongest-inference",
-    "prompt": "What does the passage most strongly suggest about him after the talk at the Opera?",
-    "answer": "He felt less willing to defend his betrothed's cousin.",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what the sentence means?",
+    "answer": "He still planned to see it through, but he felt less eager to defend the cousin.",
     "lures": [
      [
-      "He felt more eager than ever to defend the cousin.",
+      "He felt less eager to see it through, but he still planned to defend the cousin.",
       "opposite"
      ],
      [
-      "He decided to give up the whole matter completely.",
+      "He still planned to see it through, but he felt less eager to talk to the cousin.",
       "close"
      ],
      [
-      "He felt sure the cousin was innocent.",
+      "He still planned to see it through, but he felt less sure the cousin wanted help.",
       "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "The text says he 'felt less chivalrously eager to champion his betrothed's cousin than before.'"
-   },
-   {
-    "skill": "words.word-choice",
-    "prompt": "What does 'see the thing through' mean here?",
-    "answer": "To finish what he had started.",
-    "lures": [
-     [
-      "To look straight through an object.",
-      "literal"
-     ],
-     [
-      "To quit before the end.",
-      "opposite"
-     ],
-     [
-      "To watch the Opera again.",
-      "word-match"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "He is 'more than ever determined' to carry the matter all the way to its end."
+    "explain": "The sentence says he was 'more than ever determined' to see it through but felt 'less chivalrously eager to champion' the cousin."
    },
    {
-    "skill": "characters.interactions",
-    "prompt": "What made him realize staying eager would be a grave mistake?",
-    "answer": "The tone of the club box.",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the sentence, \"champion\" most nearly means",
+    "answer": "speak up for",
     "lures": [
      [
-      "His brief talk at the Opera.",
-      "other-character"
+      "argue against",
+      "opposite"
      ],
      [
-      "His betrothed's cousin's words.",
+      "keep watch over",
+      "close"
+     ],
+     [
+      "win out over",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "He feels less 'chivalrously eager to champion' the cousin, meaning less eager to stand up for and defend her."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the sentence, what made him see that a certain step would be a grave mistake?",
+    "answer": "the tone he sensed in the club box",
+    "lures": [
+     [
+      "the brief talk he had at the Opera",
+      "word-match"
+     ],
+     [
+      "the advice he got from his betrothed",
       "plausible"
      ],
      [
-      "The text doesn't say.",
-      "not-in-text"
+      "the cool tone of his betrothed's note",
+      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says 'From the tone of the club box he had perceived how grave a mistake that would be.'"
+    "explain": "The sentence begins, 'From the tone of the club box he had perceived how grave a mistake that would be.'"
    }
   ]
  },
+ "graphVersion": 2,
  "models": {
   "writer": {
    "model": "opus",
@@ -114,42 +301,265 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what the sentence means?",
+    "answer": "He still planned to see it through, but he felt less eager to defend the cousin.",
+    "lures": [
+     [
+      "He still planned to see it through, and he felt more eager to defend the cousin.",
+      "opposite"
+     ],
+     [
+      "He gave up his plan, though he still felt eager to defend his betrothed's cousin.",
+      "close"
+     ],
+     [
+      "He decided to end his engagement, since he no longer cared about the cousin.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence says he was 'more than ever determined' to see it through but felt 'less chivalrously eager to champion' the cousin."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the sentence, \"champion\" most nearly means",
+    "answer": "speak up for",
+    "lures": [
+     [
+      "speak out against",
+      "opposite"
+     ],
+     [
+      "win a prize for",
+      "plausible"
+     ],
+     [
+      "keep watch over",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "He feels less 'chivalrously eager to champion' the cousin, meaning less eager to stand up for and defend her."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the sentence, what made him see that a certain step would be a grave mistake?",
+    "answer": "the tone he sensed in the club box",
+    "lures": [
+     [
+      "his short talk with someone at the Opera",
+      "word-match"
+     ],
+     [
+      "a warning given to him by his betrothed",
+      "plausible"
+     ],
+     [
+      "his strong wish to see the thing through",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence begins, 'From the tone of the club box he had perceived how grave a mistake that would be.'"
+   }
+  ],
+  "rounds": [
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "He still planned to see it through, but he felt less eager to defend the cousin.",
+      "confidence": 0.55,
+      "basis": "recall",
+      "why": "This seems to be The Age of Innocence, where Archer stays resolved to see the engagement announcement through but cools toward defending Madame Olenska.",
+      "key": true
+     },
+     {
+      "n": 2,
+      "choice": "speak up for",
+      "confidence": 0.85,
+      "basis": "knowledge",
+      "why": "To champion a person usually means to defend or speak up for them, which also fits the 'defend the cousin' idea in question 1.",
+      "key": true
+     },
+     {
+      "n": 3,
+      "choice": "his short talk with someone at the Opera",
+      "confidence": 0.4,
+      "basis": "recall",
+      "why": "I vaguely recall that Archer's brief talk with Madame Olenska in the Opera box changes his view, but I'm not certain of the exact wording.",
+      "key": false
+     }
+    ],
+    "rewrote": [
+     1,
+     2
+    ]
+   },
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "He still planned to see it through, but he felt less eager to defend the cousin.",
+      "confidence": 0.5,
+      "basis": "recall",
+      "why": "This seems to be Newland Archer in The Age of Innocence, who keeps his resolve but feels less eager to stand up for Ellen, his fiancée's cousin.",
+      "key": true
+     },
+     {
+      "n": 2,
+      "choice": "speak up for",
+      "confidence": 0.75,
+      "basis": "knowledge",
+      "why": "As a verb, \"champion\" a person usually means to defend or support them publicly.",
+      "key": true
+     },
+     {
+      "n": 3,
+      "choice": "the tone he sensed in the club box",
+      "confidence": 0.5,
+      "basis": "recall",
+      "why": "I recall the gossiping attitude of the men in the club box is what makes Archer rethink his move.",
+      "key": true
+     }
+    ],
+    "rewrote": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "He still planned to see it through, but he felt less eager to defend the cousin.",
+      "confidence": 0.45,
+      "basis": "wording",
+      "why": "Question 2 asks about \"champion,\" so the sentence probably mentions defending the cousin, and seeing it through fits a steady resolve.",
+      "key": true
+     },
+     {
+      "n": 2,
+      "choice": "speak up for",
+      "confidence": 0.85,
+      "basis": "knowledge",
+      "why": "As a verb, \"champion\" usually means to support or speak up for someone.",
+      "key": true
+     },
+     {
+      "n": 3,
+      "choice": "the tone he sensed in the club box",
+      "confidence": 0.35,
+      "basis": "recall",
+      "why": "This looks like The Age of Innocence, where the gossip in the club box at the opera shapes Archer's view, though I don't remember this exact sentence.",
+      "key": true
+     }
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "An excerpt from Edith Wharton's The Age of Innocence. The content and vocabulary (betrothed, chivalrously, club box) suit SAT readers aged 16 to 18.",
   "questions": [
    {
     "n": 1,
-    "choice": "He felt less willing to defend his betrothed's cousin.",
+    "choice": "He still planned to see it through, but he felt less eager to defend the cousin.",
     "evidence": [
      "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
-    "note": "Directly paraphrases 'less chivalrously eager to champion his betrothed's cousin'; other options are contradicted or unsupported."
+    "lures": [
+     {
+      "choice": "He felt less eager to see it through, but he still planned to defend the cousin.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He still planned to see it through, but he felt less sure the cousin wanted help.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He still planned to see it through, but he felt less eager to talk to the cousin.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The text says he was 'more than ever determined to \"see the thing through\"' but 'less chivalrously eager to champion' the cousin. Choice A reverses these two parts, so it is a good lure. Choice B misreads the reason for his reduced eagerness. Choice C swaps 'champion' for 'talk to', which the text does not support. Exactly one answer works."
    },
    {
     "n": 2,
-    "choice": "To finish what he had started.",
+    "choice": "speak up for",
     "evidence": [
      "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
-    "note": "'See the thing through' coupled with 'more than ever determined' confirms the meaning of carrying through to completion."
+    "lures": [
+     {
+      "choice": "win out over",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "argue against",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "keep watch over",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "Here 'champion' means to defend or support, which 'chivalrously' reinforces. 'Win out over' is a fitting lure based on the common 'winner' sense of the word. 'Argue against' is the opposite meaning and is ruled out by 'chivalrously eager'. 'Keep watch over' sounds protective but does not mean advocacy. This is a good test of multiple meanings."
    },
    {
     "n": 3,
-    "choice": "The tone of the club box.",
+    "choice": "the tone he sensed in the club box",
     "evidence": [
      "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
-    "note": "'From the tone of the club box he had perceived how grave a mistake that would be' is explicit; the talk at the Opera is a separate detail."
+    "lures": [
+     {
+      "choice": "the cool tone of his betrothed's note",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "the brief talk he had at the Opera",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "the advice he got from his betrothed",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The text says 'From the tone of the club box he had perceived how grave a mistake that would be.' The Opera talk is also mentioned in the sentence, but it explains his reduced eagerness, not his sense of the mistake. That makes it the strongest lure. The note and the advice from his betrothed do not appear in the text. Their only weakness is that a careless reader who notices 'betrothed' in the sentence might still be drawn to them. Exactly one answer works."
    }
   ]
  },
@@ -157,8 +567,9 @@
  "noPassage": [
   {
    "id": "age-of-innocence-t7-001#1",
-   "choice": "To finish what he had started.",
-   "confidence": 0.5,
+   "choice": "speak up for",
+   "confidence": 0.85,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -166,8 +577,9 @@
   },
   {
    "id": "age-of-innocence-t7-001#2",
-   "choice": "The text doesn't say.",
-   "confidence": 0.2,
+   "choice": "the brief talk he had at the Opera",
+   "confidence": 0.3,
+   "basis": "guess",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -175,8 +587,41 @@
   },
   {
    "id": "age-of-innocence-t7-001#0",
-   "choice": "He felt less willing to defend his betrothed's cousin.",
-   "confidence": 0.5,
+   "choice": "He still planned to see it through, but he felt less eager to defend the cousin.",
+   "confidence": 0.3,
+   "basis": "guess",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "age-of-innocence-t7-001#1",
+   "choice": "speak up for",
+   "confidence": 0.85,
+   "basis": "knowledge",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "age-of-innocence-t7-001#2",
+   "choice": "the brief talk he had at the Opera",
+   "confidence": 0.3,
+   "basis": "guess",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "age-of-innocence-t7-001#0",
+   "choice": "He still planned to see it through, but he felt less eager to defend the cousin.",
+   "confidence": 0.35,
+   "basis": "guess",
    "model": {
     "model": "opus",
     "effort": "medium"

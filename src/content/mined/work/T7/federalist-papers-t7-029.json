@@ -1,11 +1,7 @@
 {
  "id": "federalist-papers-t7-029",
  "band": "T7",
- "force": [
-  "argument.claims-evidence@T7",
-  "argument.evaluate@T7",
-  "details.cite-evidence@T7"
- ],
+ "rerun": true,
  "previous": [
   {
    "writer": {
@@ -243,6 +239,102 @@
      "graphVersion": 2
     }
    }
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.cite-evidence@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The single sentence has several distinct phrases, and only one shows the author's belief that he has already answered the objections. That supports a fair best-quote question. The excerpt is one transitional sentence with no claim backed by evidence and no claim or hypothesis to test, so claims-evidence and evaluate are skipped."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.cite-evidence@T7",
+      "prompt": "The author suggests that he believes he has already dealt with criticisms of how the Supreme Court is set up. Which quotation from the text best supports this claim?",
+      "answer": "\"and, I trust, removed the objections\"",
+      "lures": [
+       [
+        "\"I proceed to consider the propriety\"",
+        "word-match"
+       ],
+       [
+        "\"the power of constituting inferior courts\"",
+        "word-match"
+       ],
+       [
+        "\"the relations which will subsist between these\"",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The phrase \"I trust, removed the objections\" shows the author believes he has answered the criticisms of the Supreme Court's separate structure; the other quotations describe what he will discuss next."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "\"and, I trust, removed the objections\"",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "\"the power of constituting inferior courts\"",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "\"the relations which will subsist between these\"",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "\"I proceed to consider the propriety\"",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only the 'removed the objections' quotation shows the author believes he has already answered criticisms of the Supreme Court's organization. The other three quotations describe what he will discuss next (inferior courts and their relation to the Supreme Court). Minor concern: 'criticisms' in the prompt closely paraphrases 'objections', so a test-taker could match words without reading. Consider rewording, e.g. 'has already answered doubts about'. Optional: remove the '(2)' footnote marker from the displayed text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "federalist-papers-t7-029#0",
+     "choice": "\"and, I trust, removed the objections\"",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -252,29 +344,67 @@
   },
   "skills": [
    {
-    "skill": "details.cite-evidence@T7",
+    "skill": "structure.text-structure@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The single sentence has several distinct phrases, and only one shows the author's belief that he has already answered the objections. That supports a fair best-quote question. The excerpt is one transitional sentence with no claim backed by evidence and no claim or hypothesis to test, so claims-evidence and evaluate are skipped."
+    "why": "The sentence closes the discussion of the Supreme Court and introduces the next topic, inferior courts, so a question about its function is natural."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "It is one long, formal sentence that is worth restating in plain words."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "'Propriety' here means rightness or fitness, not its common meaning of good manners."
    }
   ],
   "questions": [
    {
-    "skill": "details.cite-evidence@T7",
-    "prompt": "The author suggests that he believes he has already dealt with criticisms of how the Supreme Court is set up. Which quotation from the text best supports this claim?",
-    "answer": "\"and, I trust, removed the objections\"",
+    "skill": "structure.text-structure@T7",
+    "prompt": "The sentence mainly serves to",
+    "answer": "finish one topic and introduce the next one",
     "lures": [
      [
-      "\"I proceed to consider the propriety\"",
-      "word-match"
+      "summarize one topic and dismiss the next one",
+      "close"
      ],
      [
-      "\"the power of constituting inferior courts\"",
-      "word-match"
+      "reject one plan and propose another one",
+      "plausible"
      ],
      [
-      "\"the relations which will subsist between these\"",
+      "start one topic and postpone the next one",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence says the author has finished with objections to the Supreme Court and will now 'proceed to consider' inferior courts."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what the sentence says?",
+    "answer": "After answering objections to the Supreme Court, the author turns to the lower courts.",
+    "lures": [
+     [
+      "After answering objections to the lower courts, the author turns to the Supreme Court.",
+      "opposite"
+     ],
+     [
+      "After raising objections to the Supreme Court, the author turns to the lower courts.",
+      "close"
+     ],
+     [
+      "After answering objections to the Supreme Court, the author turns to trial by jury.",
       "plausible"
      ]
     ],
@@ -282,7 +412,31 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The phrase \"I trust, removed the objections\" shows the author believes he has answered the criticisms of the Supreme Court's separate structure; the other quotations describe what he will discuss next."
+    "explain": "The author says he has 'removed the objections' about the Supreme Court and will now consider the power to set up 'inferior courts.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the sentence, \"propriety\" most nearly means",
+    "answer": "rightness",
+    "lures": [
+     [
+      "necessity",
+      "close"
+     ],
+     [
+      "legality",
+      "close"
+     ],
+     [
+      "ownership",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The author is weighing whether the power to create lower courts is proper or right, not discussing manners."
    }
   ]
  },
@@ -297,13 +451,186 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "original": [
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "The sentence mainly serves to",
+    "answer": "finish one topic and introduce the next one",
+    "lures": [
+     [
+      "sum up the evidence for an independent Supreme Court",
+      "word-match"
+     ],
+     [
+      "argue that lower courts should answer to Congress",
+      "plausible"
+     ],
+     [
+      "explain how lower courts will work under the Supreme Court",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence says the author has finished with objections to the Supreme Court and will now 'proceed to consider' inferior courts."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what the sentence says?",
+    "answer": "After answering objections to the Supreme Court, the author turns to the lower courts.",
+    "lures": [
+     [
+      "After answering objections to the lower courts, the author turns to the Supreme Court.",
+      "opposite"
+     ],
+     [
+      "After admitting flaws in the Supreme Court, the author suggests adding lower courts.",
+      "close"
+     ],
+     [
+      "After setting up the Supreme Court, the author goes on to create several lower courts.",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The author says he has 'removed the objections' about the Supreme Court and will now consider the power to set up 'inferior courts.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the sentence, \"propriety\" most nearly means",
+    "answer": "rightness",
+    "lures": [
+     [
+      "politeness",
+      "plausible"
+     ],
+     [
+      "ownership",
+      "plausible"
+     ],
+     [
+      "wrongness",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The author is weighing whether the power to create lower courts is proper or right, not discussing manners."
+   }
+  ],
+  "rounds": [
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "finish one topic and introduce the next one",
+      "confidence": 0.85,
+      "basis": "recall",
+      "why": "This looks like Hamilton's Federalist No. 81 sentence that wraps up objections about the Supreme Court and moves on to the inferior courts.",
+      "key": true
+     },
+     {
+      "n": 2,
+      "choice": "After answering objections to the Supreme Court, the author turns to the lower courts.",
+      "confidence": 0.85,
+      "basis": "recall",
+      "why": "Federalist No. 81 says that, having removed objections to the independent Supreme Court, it will next consider the power to create inferior tribunals.",
+      "key": true
+     },
+     {
+      "n": 3,
+      "choice": "rightness",
+      "confidence": 0.85,
+      "basis": "knowledge",
+      "why": "In 18th-century usage, the 'propriety' of a power means whether it is appropriate or right.",
+      "key": true
+     }
+    ],
+    "rewrote": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "finish one topic and introduce the next one",
+      "confidence": 0.85,
+      "basis": "recall",
+      "why": "This looks like the transition in Federalist No. 81, which closes the Supreme Court discussion and moves to the inferior courts.",
+      "key": true
+     },
+     {
+      "n": 2,
+      "choice": "After answering objections to the Supreme Court, the author turns to the lower courts.",
+      "confidence": 0.85,
+      "basis": "recall",
+      "why": "Hamilton says he has removed the objections to the Supreme Court's organization and now turns to the power to create inferior courts.",
+      "key": true
+     },
+     {
+      "n": 3,
+      "choice": "rightness",
+      "confidence": 0.75,
+      "basis": "recall",
+      "why": "There 'propriety' of the power to constitute inferior courts means its appropriateness or rightness, not its manners or strict legality.",
+      "key": true
+     }
+    ],
+    "rewrote": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "finish one topic and introduce the next one",
+      "confidence": 0.85,
+      "basis": "recall",
+      "why": "This looks like the transition in Federalist No. 81, where Hamilton finishes defending the Supreme Court and moves on to the inferior courts.",
+      "key": true
+     },
+     {
+      "n": 2,
+      "choice": "After answering objections to the Supreme Court, the author turns to the lower courts.",
+      "confidence": 0.85,
+      "basis": "recall",
+      "why": "In Federalist No. 81, Hamilton says he has removed objections to the Supreme Court's organization and will next consider creating inferior courts.",
+      "key": true
+     },
+     {
+      "n": 3,
+      "choice": "rightness",
+      "confidence": 0.8,
+      "basis": "knowledge",
+      "why": "In 18th-century usage, \"propriety\" of a power means its appropriateness or fitness, which is closest to rightness.",
+      "key": true
+     }
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "A single sentence from Federalist No. 81 (Hamilton). The diction is formal but suitable for SAT readers. The stray footnote marker \"(2)\" could be removed, but it does not affect any answer.",
   "questions": [
    {
     "n": 1,
-    "choice": "\"and, I trust, removed the objections\"",
+    "choice": "finish one topic and introduce the next one",
     "evidence": [
      "s1"
     ],
@@ -312,30 +639,142 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "\"the power of constituting inferior courts\"",
-      "obviousWithoutReading": false
+      "choice": "summarize one topic and dismiss the next one",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "\"the relations which will subsist between these\"",
-      "obviousWithoutReading": false
+      "choice": "start one topic and postpone the next one",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "\"I proceed to consider the propriety\"",
-      "obviousWithoutReading": false
+      "choice": "reject one plan and propose another one",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only the 'removed the objections' quotation shows the author believes he has already answered criticisms of the Supreme Court's organization. The other three quotations describe what he will discuss next (inferior courts and their relation to the Supreme Court). Minor concern: 'criticisms' in the prompt closely paraphrases 'objections', so a test-taker could match words without reading. Consider rewording, e.g. 'has already answered doubts about'. Optional: remove the '(2)' footnote marker from the displayed text."
+    "note": "\"Having now examined... removed the objections\" closes the Supreme Court topic, and \"I proceed to consider\" opens the inferior-courts topic. The first lure may tempt a careless reader because the first half fits, but nothing is dismissed. The third lure may tempt a reader who confuses removing objections with rejecting a plan."
+   },
+   {
+    "n": 2,
+    "choice": "After answering objections to the Supreme Court, the author turns to the lower courts.",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "After answering objections to the Supreme Court, the author turns to trial by jury.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "After answering objections to the lower courts, the author turns to the Supreme Court.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "After raising objections to the Supreme Court, the author turns to the lower courts.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "\"Inferior courts\" means lower courts. The reversed-order lure and the \"raising\" lure are good misreading traps. The jury lure is plausible-sounding but has no basis in the text."
+   },
+   {
+    "n": 3,
+    "choice": "rightness",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "legality",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "necessity",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "ownership",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "\"Propriety\" here means fitness or appropriateness, so \"rightness\" is best. \"Ownership\" is a real archaic sense (linked to proprietor/property), which suits the multiple-meaning skill. \"Legality\" is the closest lure, since the context is constitutional. However, the author is weighing whether the power is fitting, not whether it is lawful, so only one answer is defensible."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "federalist-papers-t7-029#0",
-   "choice": "\"and, I trust, removed the objections\"",
-   "confidence": 0.9,
+   "id": "federalist-papers-t7-029#2",
+   "choice": "rightness",
+   "confidence": 0.75,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-029#0",
+   "choice": "finish one topic and introduce the next one",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-029#1",
+   "choice": "After answering objections to the Supreme Court, the author turns to the lower courts.",
+   "confidence": 0.8,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "federalist-papers-t7-029#2",
+   "choice": "rightness",
+   "confidence": 0.8,
+   "basis": "knowledge",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-029#0",
+   "choice": "finish one topic and introduce the next one",
+   "confidence": 0.8,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-029#1",
+   "choice": "After answering objections to the Supreme Court, the author turns to the lower courts.",
+   "confidence": 0.8,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
     "effort": "medium"
    }
   }

@@ -1,6 +1,7 @@
 {
  "id": "persuasion-t7-006",
  "band": "T7",
+ "rerun": true,
  "previous": [
   {
    "writer": {
@@ -228,6 +229,234 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "Sentence 3 is long and tangled. A paraphrase question about it is natural and fair."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "why": "The text implies, without stating it, that both people play down their past acquaintance."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "'View' has several common meanings. Here it means aim or purpose."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states what the third sentence (\"He had inquired after her... when they were to meet\") means?",
+      "answer": "He asked about Anne only briefly, matching her own distant manner toward him.",
+      "lures": [
+       [
+        "He asked about Anne eagerly, hoping to be introduced to her very soon.",
+        "opposite"
+       ],
+       [
+        "Anne asked about him often, worried that he would no longer remember her.",
+        "plausible"
+       ],
+       [
+        "He asked friends to introduce him to Anne as a new acquaintance.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "He inquired 'slightly,' 'as might suit a former slight acquaintance,' and acknowledged only 'such as she had acknowledged.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the text, which choice is most strongly supported?",
+      "answer": "Both Anne and the man treat their past connection as a minor one.",
+      "lures": [
+       [
+        "The man is eager to renew his close friendship with Anne.",
+        "opposite"
+       ],
+       [
+        "Anne hopes the man will ask many more questions about her.",
+        "plausible"
+       ],
+       [
+        "The man no longer remembers that he ever knew Anne.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "He acts like 'a former slight acquaintance' and acknowledges only what 'she had acknowledged,' so both play the connection down."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the third sentence, \"view\" most nearly means",
+      "answer": "purpose",
+      "lures": [
+       [
+        "opinion",
+        "close"
+       ],
+       [
+        "sight",
+        "plausible"
+       ],
+       [
+        "scenery",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "He was 'actuated' by a view 'of escaping introduction,' so the word means an aim or purpose, not something seen or believed."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "This short Austen passage from Persuasion suits SAT readers. Its dense syntax and words like 'actuated' are fair at this level.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He asked about Anne only briefly, matching her own distant manner toward him.",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Anne asked about him often, worried that he would no longer remember her.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He asked friends to introduce him to Anne as a new acquaintance.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He asked about Anne eagerly, hoping to be introduced to her very soon.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Slightly' gives 'only briefly', and 'seeming to acknowledge such as she had acknowledged' gives 'matching her own distant manner'. Choice C reverses 'escaping introduction'. Choice A reverses who asked."
+     },
+     {
+      "n": 2,
+      "choice": "Both Anne and the man treat their past connection as a minor one.",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The man is eager to renew his close friendship with Anne.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The man no longer remembers that he ever knew Anne.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Anne hopes the man will ask many more questions about her.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'As might suit a former slight acquaintance' plus 'such as she had acknowledged' shows that both of them downplay the past tie. Choice C is ruled out because he 'inquired after her'. Choice A is ruled out by s2."
+     },
+     {
+      "n": 3,
+      "choice": "purpose",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "sight",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "scenery",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "opinion",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Actuated... by the same view of escaping introduction' means motivated by the same aim, so 'purpose' fits. 'Opinion' is the strongest trap, but you cannot be 'actuated by' an opinion 'of escaping'. 'Sight' and 'scenery' are near-synonyms of each other, so a test-wise student might rule out both. That is a minor weakness, not a fatal one."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "persuasion-t7-006#0",
+     "choice": "He asked about Anne eagerly, hoping to be introduced to her very soon.",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-006#2",
+     "choice": "opinion",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-006#1",
+     "choice": "Both Anne and the man treat their past connection as a minor one.",
+     "confidence": 0.75,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -241,97 +470,99 @@
     "evidence": [
      "s3"
     ],
-    "why": "Sentence 3 is long and tangled. A paraphrase question about it is natural and fair."
+    "why": "Sentence 3 is long and full of qualifying phrases, so readers can fairly be asked to restate its plain meaning."
    },
    {
     "skill": "infer.strongest-inference@T7",
     "evidence": [
+     "s1",
      "s2",
      "s3"
     ],
-    "why": "The text implies, without stating it, that both people play down their past acquaintance."
+    "why": "The passage implies, without saying directly, that both people are choosing to treat each other as near strangers."
    },
    {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s3"
     ],
-    "why": "'View' has several common meanings. Here it means aim or purpose."
+    "why": "'Actuated' has an older sense here, 'moved to act' or 'motivated', that differs from what students might guess."
    }
   ],
   "questions": [
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states what the third sentence (\"He had inquired after her... when they were to meet\") means?",
-    "answer": "He asked about Anne only briefly, matching her own distant manner toward him.",
+    "prompt": "Which choice best states what the third sentence (s3) means?",
+    "answer": "He asked about Anne only lightly, as a mere acquaintance might, perhaps to avoid being introduced to her.",
     "lures": [
      [
-      "He asked about Anne eagerly, hoping to be introduced to her very soon.",
+      "He asked about Anne eagerly, as a former close friend might, perhaps to arrange being introduced to her.",
       "opposite"
      ],
      [
-      "Anne asked about him often, worried that he would no longer remember her.",
-      "plausible"
+      "He asked about Anne only lightly, as a mere acquaintance might, perhaps to avoid being questioned about her.",
+      "close"
      ],
      [
-      "He asked friends to introduce him to Anne as a new acquaintance.",
-      "word-match"
+      "He asked about Anne only lightly, as a former friend might, perhaps to avoid being thought unkind to her.",
+      "plausible"
      ]
     ],
     "evidence": [
      "s3"
     ],
     "kind": "stated",
-    "explain": "He inquired 'slightly,' 'as might suit a former slight acquaintance,' and acknowledged only 'such as she had acknowledged.'"
+    "explain": "Sentence 3 says he asked 'slightly, as might suit a former slight acquaintance,' perhaps to escape 'introduction when they were to meet.'"
    },
    {
     "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the text, which choice is most strongly supported?",
-    "answer": "Both Anne and the man treat their past connection as a minor one.",
+    "prompt": "Which conclusion does the text most strongly support?",
+    "answer": "Both he and Anne seem willing to treat each other as near strangers.",
     "lures": [
      [
-      "The man is eager to renew his close friendship with Anne.",
+      "Both he and Anne seem eager to treat each other as old, dear friends.",
       "opposite"
      ],
      [
-      "Anne hopes the man will ask many more questions about her.",
+      "Both he and Anne seem willing to meet, though neither will speak first.",
       "plausible"
      ],
      [
-      "The man no longer remembers that he ever knew Anne.",
-      "plausible"
+      "Both he and Anne seem unwilling to hear any news of each other at all.",
+      "close"
      ]
     ],
     "evidence": [
+     "s1",
      "s2",
      "s3"
     ],
     "kind": "inferred",
-    "explain": "He acts like 'a former slight acquaintance' and acknowledges only what 'she had acknowledged,' so both play the connection down."
+    "explain": "He 'wished to avoid seeing her,' Anne 'understood it,' and he acknowledged only as much as 'she had acknowledged,' so both keep their distance."
    },
    {
     "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the third sentence, \"view\" most nearly means",
-    "answer": "purpose",
+    "prompt": "As used in the third sentence, the word \"actuated\" most nearly means",
+    "answer": "motivated",
     "lures": [
      [
-      "opinion",
-      "close"
+      "hindered",
+      "opposite"
      ],
      [
-      "sight",
+      "confused",
       "plausible"
      ],
      [
-      "scenery",
-      "plausible"
+      "enacted",
+      "word-match"
      ]
     ],
     "evidence": [
      "s3"
     ],
     "kind": "inferred",
-    "explain": "He was 'actuated' by a view 'of escaping introduction,' so the word means an aim or purpose, not something seen or believed."
+    "explain": "He was 'actuated...by the same view of escaping introduction,' meaning that wish is what moved him to act."
    }
   ]
  },
@@ -346,13 +577,188 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what the third sentence (s3) means?",
+    "answer": "He asked about Anne only lightly, as a mere acquaintance might, perhaps to avoid being introduced to her.",
+    "lures": [
+     [
+      "He asked about Anne eagerly and at length, hoping to be introduced to her as soon as he could.",
+      "opposite"
+     ],
+     [
+      "He asked about Anne only lightly because he had forgotten who she was and how they had met.",
+      "plausible"
+     ],
+     [
+      "He asked others about Anne in great detail, wanting to learn whether she still thought of him.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 3 says he asked 'slightly, as might suit a former slight acquaintance,' perhaps to escape 'introduction when they were to meet.'"
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Which conclusion does the text most strongly support?",
+    "answer": "Both he and Anne seem willing to treat each other as near strangers.",
+    "lures": [
+     [
+      "He is eager to meet Anne again and renew their old friendship.",
+      "opposite"
+     ],
+     [
+      "Anne is hurt and confused by his choice to stay away from her.",
+      "plausible"
+     ],
+     [
+      "Anne hopes they will be introduced at the next social gathering.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "He 'wished to avoid seeing her,' Anne 'understood it,' and he acknowledged only as much as 'she had acknowledged,' so both keep their distance."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the third sentence, the word \"actuated\" most nearly means",
+    "answer": "motivated",
+    "lures": [
+     [
+      "performed",
+      "plausible"
+     ],
+     [
+      "delayed",
+      "plausible"
+     ],
+     [
+      "embarrassed",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "He was 'actuated...by the same view of escaping introduction,' meaning that wish is what moved him to act."
+   }
+  ],
+  "rounds": [
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "He asked about Anne only lightly, as a mere acquaintance might, perhaps to avoid being introduced to her.",
+      "confidence": 0.85,
+      "basis": "recall",
+      "why": "This seems to be Persuasion, where Wentworth inquires after Anne 'slightly, as might suit a former slight acquaintance,' perhaps to escape an introduction.",
+      "key": true
+     },
+     {
+      "n": 2,
+      "choice": "Both he and Anne seem willing to treat each other as near strangers.",
+      "confidence": 0.75,
+      "basis": "recall",
+      "why": "The passage says he acknowledged their acquaintance only as Anne had, apparently with the same aim, so both keep their distance.",
+      "key": true
+     },
+     {
+      "n": 3,
+      "choice": "motivated",
+      "confidence": 0.85,
+      "basis": "knowledge",
+      "why": "'Actuated by' a view or purpose means moved or motivated by it.",
+      "key": true
+     }
+    ],
+    "rewrote": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "He asked about Anne only lightly, as a mere acquaintance might, perhaps to avoid being introduced to her.",
+      "confidence": 0.85,
+      "basis": "recall",
+      "why": "I recognise this as Austen's Persuasion, where Wentworth asks after Anne slightly, perhaps to escape an introduction.",
+      "key": true
+     },
+     {
+      "n": 2,
+      "choice": "Both he and Anne seem willing to treat each other as near strangers.",
+      "confidence": 0.8,
+      "basis": "recall",
+      "why": "In the passage he acknowledges only the same slight acquaintance Anne had acknowledged, so both are acting alike.",
+      "key": true
+     },
+     {
+      "n": 3,
+      "choice": "motivated",
+      "confidence": 0.9,
+      "basis": "knowledge",
+      "why": "\"Actuated by a view\" means driven or motivated by an aim.",
+      "key": true
+     }
+    ],
+    "rewrote": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "He asked about Anne only lightly, as a mere acquaintance might, perhaps to avoid being introduced to her.",
+      "confidence": 0.8,
+      "basis": "recall",
+      "why": "I recognise this as Austen's Persuasion, where Wentworth asks after Anne as 'a former slight acquaintance' to escape a formal introduction when they meet.",
+      "key": true
+     },
+     {
+      "n": 2,
+      "choice": "Both he and Anne seem willing to treat each other as near strangers.",
+      "confidence": 0.7,
+      "basis": "recall",
+      "why": "In this Persuasion passage, both Anne and Wentworth act as if they were only slightly acquainted.",
+      "key": true
+     },
+     {
+      "n": 3,
+      "choice": "motivated",
+      "confidence": 0.9,
+      "basis": "knowledge",
+      "why": "'Actuated by' a view means moved or motivated by it.",
+      "key": true
+     }
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "This short Austen passage from Persuasion suits SAT readers. Its dense syntax and words like 'actuated' are fair at this level.",
+  "appropriateNote": "Short passage from Austen's Persuasion about an awkward reunion of former acquaintances. The content suits readers aged 16 to 18. The long, clause-heavy third sentence is a fair SAT-level challenge.",
   "questions": [
    {
     "n": 1,
-    "choice": "He asked about Anne only briefly, matching her own distant manner toward him.",
+    "choice": "He asked about Anne only lightly, as a mere acquaintance might, perhaps to avoid being introduced to her.",
     "evidence": [
      "s3"
     ],
@@ -361,24 +767,28 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Anne asked about him often, worried that he would no longer remember her.",
-      "obviousWithoutReading": false
+      "choice": "He asked about Anne eagerly, as a former close friend might, perhaps to arrange being introduced to her.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "He asked friends to introduce him to Anne as a new acquaintance.",
-      "obviousWithoutReading": false
+      "choice": "He asked about Anne only lightly, as a former friend might, perhaps to avoid being thought unkind to her.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He asked about Anne eagerly, hoping to be introduced to her very soon.",
-      "obviousWithoutReading": false
+      "choice": "He asked about Anne only lightly, as a mere acquaintance might, perhaps to avoid being questioned about her.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "'Slightly' gives 'only briefly', and 'seeming to acknowledge such as she had acknowledged' gives 'matching her own distant manner'. Choice C reverses 'escaping introduction'. Choice A reverses who asked."
+    "note": "\"Slightly\" means lightly, \"former slight acquaintance\" means mere acquaintance, and \"escaping introduction\" means avoiding being introduced. Choice A reverses every element and is the odd one out among parallel choices, but a reader without the text would not see it as absurd. B and C each change only one element, so they make good close lures."
    },
    {
     "n": 2,
-    "choice": "Both Anne and the man treat their past connection as a minor one.",
+    "choice": "Both he and Anne seem willing to treat each other as near strangers.",
     "evidence": [
+     "s2",
      "s3"
     ],
     "oneAnswer": true,
@@ -386,23 +796,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The man is eager to renew his close friendship with Anne.",
-      "obviousWithoutReading": false
+      "choice": "Both he and Anne seem unwilling to hear any news of each other at all.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The man no longer remembers that he ever knew Anne.",
-      "obviousWithoutReading": false
+      "choice": "Both he and Anne seem willing to meet, though neither will speak first.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Anne hopes the man will ask many more questions about her.",
-      "obviousWithoutReading": false
+      "choice": "Both he and Anne seem eager to treat each other as old, dear friends.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "'As might suit a former slight acquaintance' plus 'such as she had acknowledged' shows that both of them downplay the past tie. Choice C is ruled out because he 'inquired after her'. Choice A is ruled out by s2."
+    "note": "In s3 he acknowledges only what she had acknowledged, a slight acquaintance, and both share the aim of escaping introduction. A is contradicted because he did inquire after her. B misreads \"when they were to meet\" as willingness to meet, but the text stresses avoidance. D is the opposite of the text."
    },
    {
     "n": 3,
-    "choice": "purpose",
+    "choice": "motivated",
     "evidence": [
      "s3"
     ],
@@ -411,46 +824,84 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "sight",
-      "obviousWithoutReading": false
+      "choice": "enacted",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "scenery",
-      "obviousWithoutReading": false
+      "choice": "hindered",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "opinion",
-      "obviousWithoutReading": false
+      "choice": "confused",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "'Actuated... by the same view of escaping introduction' means motivated by the same aim, so 'purpose' fits. 'Opinion' is the strongest trap, but you cannot be 'actuated by' an opinion 'of escaping'. 'Sight' and 'scenery' are near-synonyms of each other, so a test-wise student might rule out both. That is a minor weakness, not a fatal one."
+    "note": "\"Actuated ... by the same view\" means moved or motivated by the same aim. \"Enacted\" plays on the other sense of the word (to put into action or operate), which is a fair multiple-meaning lure. \"Hindered\" and \"confused\" do not fit the idea of acting from a motive."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "persuasion-t7-006#0",
-   "choice": "He asked about Anne eagerly, hoping to be introduced to her very soon.",
-   "confidence": 0.4,
+   "id": "persuasion-t7-006#2",
+   "choice": "motivated",
+   "confidence": 0.85,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
     "effort": "medium"
    }
   },
   {
-   "id": "persuasion-t7-006#2",
-   "choice": "opinion",
-   "confidence": 0.6,
+   "id": "persuasion-t7-006#0",
+   "choice": "He asked about Anne only lightly, as a mere acquaintance might, perhaps to avoid being introduced to her.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "medium"
    }
   },
   {
    "id": "persuasion-t7-006#1",
-   "choice": "Both Anne and the man treat their past connection as a minor one.",
+   "choice": "Both he and Anne seem willing to treat each other as near strangers.",
    "confidence": 0.75,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "persuasion-t7-006#2",
+   "choice": "motivated",
+   "confidence": 0.85,
+   "basis": "knowledge",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-006#0",
+   "choice": "He asked about Anne only lightly, as a mere acquaintance might, perhaps to avoid being introduced to her.",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-006#1",
+   "choice": "Both he and Anne seem willing to treat each other as near strangers.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"

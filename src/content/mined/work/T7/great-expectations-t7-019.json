@@ -1,6 +1,7 @@
 {
  "id": "great-expectations-t7-019",
  "band": "T7",
+ "rerun": true,
  "previous": [
   {
    "writer": {
@@ -459,6 +460,235 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The old man states directly how his son came to own the property: 'by little and little made out this elegant and beautiful property.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The narrator answers 'in pantomime,' and the old man calls himself 'hard of hearing,' so the reader can infer why the narrator uses gestures."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "'Pursued the old man' uses 'pursued' to mean 'continued speaking,' not its common meaning of 'chased.'"
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the old man, how did his son come to have the property?",
+      "answer": "He built it up little by little",
+      "lures": [
+       [
+        "He bought it all at one time",
+        "opposite"
+       ],
+       [
+        "He got it from a grateful client",
+        "plausible"
+       ],
+       [
+        "He won it in a case at law",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "The old man says his son 'by little and little made out this elegant and beautiful property.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the passage, why does the narrator most likely respond to the old man 'in pantomime'?",
+      "answer": "The old man has trouble hearing what is said",
+      "lures": [
+       [
+        "He is too surprised to find any words",
+        "close"
+       ],
+       [
+        "He wants to tease the old man quietly",
+        "plausible"
+       ],
+       [
+        "He does not want the son to overhear",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "The narrator acts out his astonishment in s1, and in s2 the old man explains that he is 'hard of hearing.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the phrase 'pursued the old man' in sentence 3, 'pursued' most nearly means",
+      "answer": "continued",
+      "lures": [
+       [
+        "chased",
+        "plausible"
+       ],
+       [
+        "followed",
+        "close"
+       ],
+       [
+        "sought",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "The old man is going on with his speech ('But returning to what you said'), so 'pursued' means he continued talking."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain excerpt (Dickens, Great Expectations) suits ages 16-18. The phrase 'made out this elegant and beautiful property' is archaic, but Q1 depends on 'by little and little,' which is clear enough.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He built it up little by little",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He got it from a grateful client",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He won it in a case at law",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He bought it all at one time",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'By little and little made out this... property' directly supports the key. 'Won it in a case at law' is a good lure because of 'went into the Law,' but the text does not support it."
+     },
+     {
+      "n": 2,
+      "choice": "The old man has trouble hearing what is said",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He does not want the son to overhear",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He is too surprised to find any words",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He wants to tease the old man quietly",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The old man's reply '—Yes, hard of hearing' right after the pantomime makes deafness the strongest inference. 'Too surprised to find any words' is a strong lure because s1 mentions astonishment, but astonishment is what the narrator acts out, not why he uses gestures. Consider rewording that choice so it is clearly weaker, e.g. 'He is too shocked to speak at all.'"
+     },
+     {
+      "n": 3,
+      "choice": "continued",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "followed",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "chased",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "sought",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Pursued' is used as a speech tag after 'But returning to what you said,' so it means 'continued.' The lures are all real meanings of 'pursue,' which makes this a good multiple-meaning item."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-019#1",
+     "choice": "The old man has trouble hearing what is said",
+     "confidence": 0.9,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-019#0",
+     "choice": "He built it up little by little",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-019#2",
+     "choice": "continued",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -468,101 +698,102 @@
   },
   "skills": [
    {
+    "skill": "infer.strongest-inference@T7",
+    "evidence": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "why": "The narrator only gestures, yet the old man answers 'what you said,' so the reader can infer he is replying to words never spoken."
+   },
+   {
     "skill": "details.key-details@T7",
     "evidence": [
      "s2"
     ],
-    "why": "The old man states directly how his son came to own the property: 'by little and little made out this elegant and beautiful property.'"
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "why": "The narrator answers 'in pantomime,' and the old man calls himself 'hard of hearing,' so the reader can infer why the narrator uses gestures."
+    "why": "The old man states plainly what his son did as his hearing began to fail."
    },
    {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
-     "s3"
+     "s2"
     ],
-    "why": "'Pursued the old man' uses 'pursued' to mean 'continued speaking,' not its common meaning of 'chased.'"
+    "why": "'Made out' has several common meanings, and only one fits the son gradually building the property."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the old man, how did his son come to have the property?",
-    "answer": "He built it up little by little",
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "The old man's words at the start of sentence 3 ('But returning to what you said') most strongly suggest that he",
+    "answer": "is replying to words the narrator never said aloud",
     "lures": [
      [
-      "He bought it all at one time",
+      "is replying to a question the narrator had asked him aloud",
       "opposite"
      ],
      [
-      "He got it from a grateful client",
+      "is replying to words the narrator had written down for him",
       "plausible"
      ],
      [
-      "He won it in a case at law",
+      "is replying to a remark his son had made to him earlier",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "The narrator expressed himself only 'in pantomime' (s1), so there was nothing the old man could be 'returning to' (s3)."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the old man, what happened as his hearing began to fail?",
+    "answer": "His son went into the law and took charge of him.",
+    "lures": [
+     [
+      "He sold his home and moved in with his son.",
+      "plausible"
+     ],
+     [
+      "He handed his own law work over to his son.",
       "word-match"
+     ],
+     [
+      "His son sent him away to be looked after.",
+      "opposite"
      ]
     ],
     "evidence": [
      "s2"
     ],
     "kind": "stated",
-    "explain": "The old man says his son 'by little and little made out this elegant and beautiful property.'"
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the passage, why does the narrator most likely respond to the old man 'in pantomime'?",
-    "answer": "The old man has trouble hearing what is said",
-    "lures": [
-     [
-      "He is too surprised to find any words",
-      "close"
-     ],
-     [
-      "He wants to tease the old man quietly",
-      "plausible"
-     ],
-     [
-      "He does not want the son to overhear",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "kind": "inferred",
-    "explain": "The narrator acts out his astonishment in s1, and in s2 the old man explains that he is 'hard of hearing.'"
+    "explain": "In s2 he says that with 'that infirmity coming upon me, my son he went into the Law, and he took charge of me.'"
    },
    {
     "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the phrase 'pursued the old man' in sentence 3, 'pursued' most nearly means",
-    "answer": "continued",
+    "prompt": "As used in sentence 2, 'made out' most nearly means",
+    "answer": "built up",
     "lures": [
      [
-      "chased",
+      "pretended",
       "plausible"
      ],
      [
-      "followed",
-      "close"
+      "barely saw",
+      "plausible"
      ],
      [
-      "sought",
+      "claimed",
       "plausible"
      ]
     ],
     "evidence": [
-     "s3"
+     "s2"
     ],
     "kind": "inferred",
-    "explain": "The old man is going on with his speech ('But returning to what you said'), so 'pursued' means he continued talking."
+    "explain": "The son 'by little and little made out this elegant and beautiful property,' meaning he slowly built it up."
    }
   ]
  },
@@ -577,40 +808,181 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "original": [
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "The old man's words at the start of sentence 3 ('But returning to what you said') most strongly suggest that he",
+    "answer": "is replying to words the narrator never said aloud",
+    "lures": [
+     [
+      "strongly disagrees with the narrator's opinion",
+      "opposite"
+     ],
+     [
+      "has misheard what his son once told him",
+      "other-character"
+     ],
+     [
+      "feels ashamed of being hard of hearing",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "The narrator expressed himself only 'in pantomime' (s1), so there was nothing the old man could be 'returning to' (s3)."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the old man, what happened as his hearing began to fail?",
+    "answer": "His son went into the law and took charge of him.",
+    "lures": [
+     [
+      "He sold his home and moved in with his son.",
+      "plausible"
+     ],
+     [
+      "He handed his own law work over to his son.",
+      "word-match"
+     ],
+     [
+      "His son sent him away to be looked after.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "In s2 he says that with 'that infirmity coming upon me, my son he went into the Law, and he took charge of me.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 2, 'made out' most nearly means",
+    "answer": "built up",
+    "lures": [
+     [
+      "pretended",
+      "plausible"
+     ],
+     [
+      "barely saw",
+      "plausible"
+     ],
+     [
+      "claimed",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "The son 'by little and little made out this elegant and beautiful property,' meaning he slowly built it up."
+   }
+  ],
+  "rounds": [
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "is replying to words the narrator never said aloud",
+      "confidence": 0.4,
+      "basis": "wording",
+      "why": "'Returning to what you said' from a deaf man hints that he is answering something he guessed or imagined rather than heard.",
+      "key": true
+     },
+     {
+      "n": 2,
+      "choice": "He handed his own law work over to his son.",
+      "confidence": 0.3,
+      "basis": "guess",
+      "why": "Failing hearing would plausibly force a lawyer to pass his practice to his son.",
+      "key": false
+     },
+     {
+      "n": 3,
+      "choice": "claimed",
+      "confidence": 0.25,
+      "basis": "guess",
+      "why": "'Made out' often means asserted or claimed, but without the sentence any of the senses could fit.",
+      "key": false
+     }
+    ],
+    "rewrote": [
+     1
+    ]
+   },
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "is replying to words the narrator had written down for him",
+      "confidence": 0.35,
+      "basis": "wording",
+      "why": "Question 2 says the old man's hearing was failing, so the narrator most likely wrote his remark down rather than speaking it.",
+      "key": false
+     },
+     {
+      "n": 2,
+      "choice": "He handed his own law work over to his son.",
+      "confidence": 0.3,
+      "basis": "guess",
+      "why": "Two choices mention law, which suggests the father was a lawyer who passed his work to his son once he could no longer hear.",
+      "key": false
+     },
+     {
+      "n": 3,
+      "choice": "barely saw",
+      "confidence": 0.3,
+      "basis": "guess",
+      "why": "'Made out' most often means managed to see something with difficulty, though 'claimed' is also possible without the text.",
+      "key": false
+     }
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain excerpt (Dickens, Great Expectations) suits ages 16-18. The phrase 'made out this elegant and beautiful property' is archaic, but Q1 depends on 'by little and little,' which is clear enough.",
+  "appropriateNote": "A short public-domain excerpt (Dickens, Great Expectations) with mild, age-appropriate content. Old wording such as 'by little and little' and 'went into the Law' is understandable for readers aged 16–18.",
   "questions": [
    {
     "n": 1,
-    "choice": "He built it up little by little",
+    "choice": "is replying to words the narrator never said aloud",
     "evidence": [
-     "s2"
+     "s1",
+     "s3"
     ],
-    "oneAnswer": true,
+    "oneAnswer": false,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "He got it from a grateful client",
-      "obviousWithoutReading": false
+      "choice": "is replying to a question the narrator had asked him aloud",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He won it in a case at law",
-      "obviousWithoutReading": false
+      "choice": "is replying to a remark his son had made to him earlier",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "He bought it all at one time",
-      "obviousWithoutReading": false
+      "choice": "is replying to words the narrator had written down for him",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
-    ],
-    "note": "'By little and little made out this... property' directly supports the key. 'Won it in a case at law' is a good lure because of 'went into the Law,' but the text does not support it."
+    ]
    },
    {
     "n": 2,
-    "choice": "The old man has trouble hearing what is said",
+    "choice": "His son went into the law and took charge of him.",
     "evidence": [
-     "s1",
      "s2"
     ],
     "oneAnswer": true,
@@ -618,44 +990,50 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He does not want the son to overhear",
-      "obviousWithoutReading": false
+      "choice": "His son sent him away to be looked after.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "He is too surprised to find any words",
-      "obviousWithoutReading": false
+      "choice": "He sold his home and moved in with his son.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "He wants to tease the old man quietly",
-      "obviousWithoutReading": false
+      "choice": "He handed his own law work over to his son.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The old man's reply '—Yes, hard of hearing' right after the pantomime makes deafness the strongest inference. 'Too surprised to find any words' is a strong lure because s1 mentions astonishment, but astonishment is what the narrator acts out, not why he uses gestures. Consider rewording that choice so it is clearly weaker, e.g. 'He is too shocked to speak at all.'"
+    "note": "The answer closely restates s2. Choice D is a plausible misreading of 'my son he went into the Law' as the father passing on his own legal practice."
    },
    {
     "n": 3,
-    "choice": "continued",
+    "choice": "built up",
     "evidence": [
-     "s3"
+     "s2"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "followed",
-      "obviousWithoutReading": false
+      "choice": "claimed",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "chased",
-      "obviousWithoutReading": false
+      "choice": "pretended",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "sought",
-      "obviousWithoutReading": false
+      "choice": "barely saw",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "'Pursued' is used as a speech tag after 'But returning to what you said,' so it means 'continued.' The lures are all real meanings of 'pursue,' which makes this a good multiple-meaning item."
+    "note": "A sound multiple-meaning item. 'By little and little' and the object 'this elegant and beautiful property' point to gradual building. 'Claimed' is a strong lure given the legal context, and 'pretended' is a common everyday sense of 'made out'."
    }
   ]
  },
@@ -663,17 +1041,9 @@
  "noPassage": [
   {
    "id": "great-expectations-t7-019#1",
-   "choice": "The old man has trouble hearing what is said",
-   "confidence": 0.9,
-   "model": {
-    "model": "opus",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "great-expectations-t7-019#0",
-   "choice": "He built it up little by little",
-   "confidence": 0.4,
+   "choice": "He handed his own law work over to his son.",
+   "confidence": 0.3,
+   "basis": "guess",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -681,10 +1051,53 @@
   },
   {
    "id": "great-expectations-t7-019#2",
-   "choice": "continued",
-   "confidence": 0.4,
+   "choice": "barely saw",
+   "confidence": 0.5,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-019#0",
+   "choice": "is replying to words the narrator never said aloud",
+   "confidence": 0.5,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "great-expectations-t7-019#1",
+   "choice": "His son went into the law and took charge of him.",
+   "confidence": 0.2,
+   "basis": "guess",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-019#2",
+   "choice": "barely saw",
+   "confidence": 0.55,
+   "basis": "knowledge",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-019#0",
+   "choice": "is replying to words the narrator never said aloud",
+   "confidence": 0.55,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
     "effort": "medium"
    }
   }

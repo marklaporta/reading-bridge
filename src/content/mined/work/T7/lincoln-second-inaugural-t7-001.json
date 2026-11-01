@@ -1,11 +1,7 @@
 {
  "id": "lincoln-second-inaugural-t7-001",
  "band": "T7",
- "force": [
-  "argument.claims-evidence@T7",
-  "argument.evaluate@T7",
-  "details.cite-evidence@T7"
- ],
+ "rerun": true,
  "previous": [
   {
    "writer": {
@@ -484,6 +480,170 @@
      "graphVersion": 2
     }
    }
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "evidence": [
+       "s1",
+       "s3"
+      ],
+      "why": "Lincoln claims in s1 that a long speech is less needed now, and in s3 he gives the reason: he has spoken publicly on every part of the war, so little new is left to say."
+     },
+     {
+      "skill": "details.cite-evidence@T7",
+      "evidence": [
+       "s4"
+      ],
+      "why": "s4 says that 'all else chiefly depends' on the progress of the army, so it clearly backs a claim that other matters hinge on the war."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "prompt": "In the passage, Lincoln claims there is less need for a long speech than at his first inauguration. Which reason does he offer for this claim?",
+      "answer": "He has already spoken publicly on every part of the war, so little new remains.",
+      "lures": [
+       [
+        "The war has now ended, so there is no longer any course of action to explain.",
+        "plausible"
+       ],
+       [
+        "He cannot predict what will happen next, so he chooses not to make promises.",
+        "word-match"
+       ],
+       [
+        "The army's progress has been disappointing, so he prefers to say as little as possible.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 3 says public statements have been made 'on every point and phase' of the war, so 'little that is new could be presented.'"
+     },
+     {
+      "skill": "details.cite-evidence@T7",
+      "prompt": "Lincoln suggests that the nation's other concerns depend on how the war goes. Which quotation best supports this claim?",
+      "answer": "\"The progress of our arms, upon which all else chiefly depends\"",
+      "lures": [
+       [
+        "\"which still absorbs the attention and engrosses the energies of the nation\"",
+        "close"
+       ],
+       [
+        "\"it is, I trust, reasonably satisfactory and encouraging to all\"",
+        "plausible"
+       ],
+       [
+        "\"a statement, somewhat in detail, of a course to be pursued\"",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 4 says 'all else chiefly depends' on the army's progress, which directly shows that other matters hinge on the war."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain opening of Lincoln's Second Inaugural Address (1865). The formal 19th-century diction suits SAT readers aged 16–18.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He has already spoken publicly on every part of the war, so little new remains.",
+      "evidence": [
+       "s1",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He cannot predict what will happen next, so he chooses not to make promises.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The army's progress has been disappointing, so he prefers to say as little as possible.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The war has now ended, so there is no longer any course of action to explain.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s3 gives the reason directly: public declarations have been made on 'every point and phase' of the war, so 'little that is new could be presented.' B draws on s5 but is not offered as the reason for a short speech. C contradicts s4 ('satisfactory and encouraging'). D contradicts s3 ('still absorbs'). The question names Lincoln, but the text does not, so the attribution comes from the question. This is acceptable for a famous speech."
+     },
+     {
+      "n": 2,
+      "choice": "\"The progress of our arms, upon which all else chiefly depends\"",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "\"a statement, somewhat in detail, of a course to be pursued\"",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "\"it is, I trust, reasonably satisfactory and encouraging to all\"",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "\"which still absorbs the attention and engrosses the energies of the nation\"",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only D states the dependence ('upon which all else chiefly depends'). C is a strong distractor: it shows the war dominates attention, not that other matters depend on it. Weakness: the prompt's 'depend on' echoes the word 'depends' in the key, so test-takers can match by wording. Consider rephrasing, e.g. 'the nation's other concerns hinge on the outcome of the war.'"
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "lincoln-second-inaugural-t7-001#1",
+     "choice": "\"The progress of our arms, upon which all else chiefly depends\"",
+     "confidence": 0.95,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "lincoln-second-inaugural-t7-001#0",
+     "choice": "He has already spoken publicly on every part of the war, so little new remains.",
+     "confidence": 0.93,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -493,38 +653,48 @@
   },
   "skills": [
    {
-    "skill": "argument.claims-evidence@T7",
+    "skill": "characters.sequence-cause@T7",
     "evidence": [
      "s1",
      "s3"
     ],
-    "why": "Lincoln claims in s1 that a long speech is less needed now, and in s3 he gives the reason: he has spoken publicly on every part of the war, so little new is left to say."
+    "why": "Sentence 3 gives the reason for the claim in sentence 1: so much has already been said publicly about the war that little new could be added, so a long speech is less needed."
    },
    {
-    "skill": "details.cite-evidence@T7",
+    "skill": "words.multiple-meaning@T7",
     "evidence": [
+     "s3",
      "s4"
     ],
-    "why": "s4 says that 'all else chiefly depends' on the progress of the army, so it clearly backs a claim that other matters hinge on the war."
+    "why": "'Arms' has several common meanings, and the 'great contest' in s3 and the talk of progress in s4 show it means military forces here."
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "evidence": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "why": "Sentence 2 explains why a longer, detailed speech fit the first inauguration. This sets up the contrast with 'Now' in sentence 3."
    }
   ],
   "questions": [
    {
-    "skill": "argument.claims-evidence@T7",
-    "prompt": "In the passage, Lincoln claims there is less need for a long speech than at his first inauguration. Which reason does he offer for this claim?",
-    "answer": "He has already spoken publicly on every part of the war, so little new remains.",
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the speaker, why is a long speech less needed now than at his first inauguration?",
+    "answer": "He has already spoken publicly about the war many times.",
     "lures": [
      [
-      "The war has now ended, so there is no longer any course of action to explain.",
-      "plausible"
-     ],
-     [
-      "He cannot predict what will happen next, so he chooses not to make promises.",
-      "word-match"
-     ],
-     [
-      "The army's progress has been disappointing, so he prefers to say as little as possible.",
+      "He has rarely had occasion to speak publicly about the war.",
       "opposite"
+     ],
+     [
+      "He has already sent written reports on the war to Congress.",
+      "close"
+     ],
+     [
+      "He feels the nation's grief over the war makes long speeches improper.",
+      "plausible"
      ]
     ],
     "evidence": [
@@ -532,31 +702,58 @@
      "s3"
     ],
     "kind": "stated",
-    "explain": "Sentence 3 says public statements have been made 'on every point and phase' of the war, so 'little that is new could be presented.'"
+    "explain": "Sentence 3 says public declarations have been 'constantly called forth' about the war for four years, so 'little that is new could be presented.'"
    },
    {
-    "skill": "details.cite-evidence@T7",
-    "prompt": "Lincoln suggests that the nation's other concerns depend on how the war goes. Which quotation best supports this claim?",
-    "answer": "\"The progress of our arms, upon which all else chiefly depends\"",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 4 ('The progress of our arms'), the word 'arms' most nearly means",
+    "answer": "military forces",
     "lures": [
      [
-      "\"which still absorbs the attention and engrosses the energies of the nation\"",
+      "weapons stockpiles",
       "close"
      ],
      [
-      "\"it is, I trust, reasonably satisfactory and encouraging to all\"",
+      "political alliances",
       "plausible"
      ],
      [
-      "\"a statement, somewhat in detail, of a course to be pursued\"",
-      "word-match"
+      "human limbs",
+      "literal"
      ]
     ],
     "evidence": [
+     "s3",
      "s4"
     ],
-    "kind": "stated",
-    "explain": "Sentence 4 says 'all else chiefly depends' on the army's progress, which directly shows that other matters hinge on the war."
+    "kind": "inferred",
+    "explain": "The 'great contest' in s3 is a war, and the 'progress of our arms' that 'all else chiefly depends' on refers to the armies' success."
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "Sentence 2 mainly serves to",
+    "answer": "describe why a longer speech suited the first inauguration",
+    "lures": [
+     [
+      "describe why a shorter speech suits the present occasion",
+      "close"
+     ],
+     [
+      "explain why the speaker's first plan of action had to change",
+      "plausible"
+     ],
+     [
+      "show why the public demanded a detailed policy statement then",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 2 begins with 'Then' and says a detailed statement 'seemed fitting and proper,' which contrasts with 'Now' in sentence 3."
    }
   ]
  },
@@ -571,13 +768,190 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "original": [
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the speaker, why is a long speech less needed now than at his first inauguration?",
+    "answer": "He has already spoken publicly about the war many times.",
+    "lures": [
+     [
+      "The war has ended, so there is little left to plan.",
+      "plausible"
+     ],
+     [
+      "The public already knows exactly what will happen next.",
+      "word-match"
+     ],
+     [
+      "His first speech already explained his whole plan in detail.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 3 says public declarations have been 'constantly called forth' about the war for four years, so 'little that is new could be presented.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 4 ('The progress of our arms'), the word 'arms' most nearly means",
+    "answer": "military forces",
+    "lures": [
+     [
+      "human limbs",
+      "literal"
+     ],
+     [
+      "government branches",
+      "close"
+     ],
+     [
+      "national emblems",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "The 'great contest' in s3 is a war, and the 'progress of our arms' that 'all else chiefly depends' on refers to the armies' success."
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "Sentence 2 mainly serves to",
+    "answer": "describe why a longer speech suited the first inauguration",
+    "lures": [
+     [
+      "list the detailed plans the speaker will follow next",
+      "word-match"
+     ],
+     [
+      "predict how the war will end for the nation",
+      "plausible"
+     ],
+     [
+      "explain why the speaker now has little new to say",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 2 begins with 'Then' and says a detailed statement 'seemed fitting and proper,' which contrasts with 'Now' in sentence 3."
+   }
+  ],
+  "rounds": [
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "He has already spoken publicly about the war many times.",
+      "confidence": 0.9,
+      "basis": "recall",
+      "why": "In Lincoln's Second Inaugural, he says public declarations about the contest have been constantly called forth, so little new could be presented.",
+      "key": true
+     },
+     {
+      "n": 2,
+      "choice": "military forces",
+      "confidence": 0.92,
+      "basis": "recall",
+      "why": "In this wartime address, 'the progress of our arms' refers to the Union armies' military progress.",
+      "key": true
+     },
+     {
+      "n": 3,
+      "choice": "describe why a longer speech suited the first inauguration",
+      "confidence": 0.85,
+      "basis": "recall",
+      "why": "The second sentence says that at the first inauguration a detailed statement of the course to be pursued seemed fitting.",
+      "key": true
+     }
+    ],
+    "rewrote": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "He has already spoken publicly about the war many times.",
+      "confidence": 0.95,
+      "basis": "recall",
+      "why": "This is Lincoln's Second Inaugural, which says public declarations have been constantly called forth on every phase of the contest, so little new could be presented.",
+      "key": true
+     },
+     {
+      "n": 2,
+      "choice": "military forces",
+      "confidence": 0.95,
+      "basis": "recall",
+      "why": "In Lincoln's address, 'the progress of our arms' refers to the Union's military progress in the war.",
+      "key": true
+     },
+     {
+      "n": 3,
+      "choice": "describe why a longer speech suited the first inauguration",
+      "confidence": 0.85,
+      "basis": "recall",
+      "why": "Sentence 2 says a detailed statement of the course to be pursued then seemed fitting and proper, which explains the longer first address.",
+      "key": true
+     }
+    ],
+    "rewrote": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "checks": [
+     {
+      "n": 1,
+      "choice": "He has already spoken publicly about the war many times.",
+      "confidence": 0.95,
+      "basis": "recall",
+      "why": "Lincoln's Second Inaugural says public declarations had been constantly called forth on every point of the contest, so little new could be said.",
+      "key": true
+     },
+     {
+      "n": 2,
+      "choice": "military forces",
+      "confidence": 0.95,
+      "basis": "recall",
+      "why": "'The progress of our arms' refers to the Union army's advance in the war.",
+      "key": true
+     },
+     {
+      "n": 3,
+      "choice": "describe why a longer speech suited the first inauguration",
+      "confidence": 0.9,
+      "basis": "recall",
+      "why": "Sentence 2 says that at the first inauguration a fairly detailed statement of the course to be pursued seemed fitting and proper.",
+      "key": true
+     }
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain opening of Lincoln's Second Inaugural Address (1865). The formal 19th-century diction suits SAT readers aged 16–18.",
+  "appropriateNote": "Public-domain text (Lincoln's Second Inaugural Address, opening paragraph). The formal 19th-century diction ('engrosses the energies', 'no prediction... is ventured') is demanding but within the range of SAT historical-document passages for readers aged 16-18.",
   "questions": [
    {
     "n": 1,
-    "choice": "He has already spoken publicly on every part of the war, so little new remains.",
+    "choice": "He has already spoken publicly about the war many times.",
     "evidence": [
      "s1",
      "s3"
@@ -587,24 +961,28 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He cannot predict what will happen next, so he chooses not to make promises.",
-      "obviousWithoutReading": false
+      "choice": "He has rarely had occasion to speak publicly about the war.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The army's progress has been disappointing, so he prefers to say as little as possible.",
-      "obviousWithoutReading": false
+      "choice": "He has already sent written reports on the war to Congress.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The war has now ended, so there is no longer any course of action to explain.",
-      "obviousWithoutReading": false
+      "choice": "He feels the nation's grief over the war makes long speeches improper.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "s3 gives the reason directly: public declarations have been made on 'every point and phase' of the war, so 'little that is new could be presented.' B draws on s5 but is not offered as the reason for a short speech. C contradicts s4 ('satisfactory and encouraging'). D contradicts s3 ('still absorbs'). The question names Lincoln, but the text does not, so the attribution comes from the question. This is acceptable for a famous speech."
+    "note": "s3 says public declarations have been 'constantly called forth on every point and phase' of the contest, so little new could be presented. The 'rarely' lure reverses this and could catch a reader who sees 'less occasion' in s1. The 'written reports' lure swaps 'public declarations' for a different medium and audience, which a skimmer might accept. Grief is never mentioned. The skill tag says 'characters', which fits a speech awkwardly, but the item does test cause."
    },
    {
     "n": 2,
-    "choice": "\"The progress of our arms, upon which all else chiefly depends\"",
+    "choice": "military forces",
     "evidence": [
+     "s3",
      "s4"
     ],
     "oneAnswer": true,
@@ -612,37 +990,113 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "\"a statement, somewhat in detail, of a course to be pursued\"",
-      "obviousWithoutReading": false
+      "choice": "weapons stockpiles",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "\"it is, I trust, reasonably satisfactory and encouraging to all\"",
-      "obviousWithoutReading": false
+      "choice": "human limbs",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "\"which still absorbs the attention and engrosses the energies of the nation\"",
-      "obviousWithoutReading": false
+      "choice": "political alliances",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "Only D states the dependence ('upon which all else chiefly depends'). C is a strong distractor: it shows the war dominates attention, not that other matters depend on it. Weakness: the prompt's 'depend on' echoes the word 'depends' in the key, so test-takers can match by wording. Consider rephrasing, e.g. 'the nation's other concerns hinge on the outcome of the war.'"
+    "note": "'The progress of our arms' in a 'great contest' that absorbs the nation (s3), with 'all else chiefly depends' on it, means the advance of the armies. 'Weapons stockpiles' is the closest lure because it is a real sense of 'arms', but stockpiles do not 'progress' in a war. 'Human limbs' is the literal-sense distractor typical of this item type and does not fit the quoted phrase. 'Political alliances' is unsupported."
+   },
+   {
+    "n": 3,
+    "choice": "describe why a longer speech suited the first inauguration",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "explain why the speaker's first plan of action had to change",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "describe why a shorter speech suits the present occasion",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "show why the public demanded a detailed policy statement then",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "'Then' in s2 points back to the first inaugural. It says a detailed statement of a course to be pursued 'seemed fitting and proper', which is the reason a longer address suited that occasion. The 'shorter speech' lure describes the role of s1 and s3, not s2, so a reader who blurs the sentences could pick it. The 'public demanded' lure overstates 'seemed fitting' and could tempt a careless reader. Nothing in the passage says the plan changed."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "lincoln-second-inaugural-t7-001#1",
-   "choice": "\"The progress of our arms, upon which all else chiefly depends\"",
-   "confidence": 0.95,
+   "id": "lincoln-second-inaugural-t7-001#0",
+   "choice": "He has already spoken publicly about the war many times.",
+   "confidence": 0.55,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
    }
   },
   {
+   "id": "lincoln-second-inaugural-t7-001#1",
+   "choice": "military forces",
+   "confidence": 0.9,
+   "basis": "knowledge",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "lincoln-second-inaugural-t7-001#2",
+   "choice": "describe why a longer speech suited the first inauguration",
+   "confidence": 0.75,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
    "id": "lincoln-second-inaugural-t7-001#0",
-   "choice": "He has already spoken publicly on every part of the war, so little new remains.",
-   "confidence": 0.93,
+   "choice": "He has rarely had occasion to speak publicly about the war.",
+   "confidence": 0.3,
+   "basis": "recall",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "lincoln-second-inaugural-t7-001#1",
+   "choice": "military forces",
+   "confidence": 0.85,
+   "basis": "knowledge",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "lincoln-second-inaugural-t7-001#2",
+   "choice": "describe why a longer speech suited the first inauguration",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
