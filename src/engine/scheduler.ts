@@ -56,6 +56,9 @@ export interface SessionContext {
   served: Set<string>;
   /** Target skills of the questions asked so far this session, most recent last. */
   targets?: string[];
+  /** Answers that count as reading (no rapid guesses, nothing under the reading floor), and how many were right. */
+  valid?: number;
+  validCorrect?: number;
 }
 
 export const NO_REPEAT_DAYS = 30;
@@ -104,27 +107,40 @@ interface Candidate {
   probe?: boolean;
 }
 
-/** Shift targets up when the session is going badly, a little down when it is easy. */
-/**
- * Shift targets up when she is struggling, a little down when it is easy. Two
- * signals: this session's accuracy, and her rolling accuracy over recent sessions
- * (a reader who often lands under 84% gets new work pitched nearer 0.83 from the
- * first question, and more reviews of what she knows, so sessions clear 80%).
- */
 /**
  * Easing for Alpha's XP gate (no XP for a session under 80%), session-local and
- * evidence-driven: only while this session's running accuracy puts the gate at risk
- * (under EASE.floor) are targets raised; at or above it nothing changes. A reader who
- * is passing is never eased. (EASE.mode 'none' turns it off, for comparison.)
+ * evidence-driven: only while this session's accuracy on valid answers (rapid
+ * guesses and answers under the reading floor left out) is under EASE.floor, the
+ * XP line itself, are targets raised, by (safe - accuracy) * gain up to maxShift,
+ * after at least minValid valid answers. At or above the line nothing is eased, so a
+ * reader who is passing is never eased; nothing carries over between sessions. Above
+ * 90% (after 5 answers) new work steps up a little. EASE.mode 'none' turns easing off
+ * (option A, for comparison). The rolling cross-session easing (option C) is gone.
  */
-export const EASE = { mode: 'session' as 'session' | 'none', floor: 0.83, safe: 0.86, gain: 2.5 };
+export const EASE = { mode: 'session' as 'session' | 'none', floor: 0.8, safe: 0.86, gain: 2.5, maxShift: 0.12, minValid: 3 };
 
 export function easing(ctx: SessionContext) {
-  if (ctx.answered < 3) return 0;
-  const acc = ctx.correct / ctx.answered;
-  if (EASE.mode === 'session' && acc < EASE.floor) return Math.min(0.12, (EASE.safe - acc) * EASE.gain);
-  if (acc > 0.9 && ctx.answered >= 5) return -0.03;
+  const answered = ctx.valid ?? ctx.answered;
+  const correct = ctx.validCorrect ?? ctx.correct;
+  if (answered < EASE.minValid) return 0;
+  const acc = correct / answered;
+  if (acc < EASE.floor) return EASE.mode === 'session' ? Math.min(EASE.maxShift, (EASE.safe - acc) * EASE.gain) : 0;
+  if (acc > 0.9 && answered >= 5) return -0.03;
   return 0;
+}
+
+/** Whether easing is on now (the session is under the XP line): a block planned on one side is re-planned on the other. */
+export const eased = (ctx: SessionContext) => easing(ctx) > 0;
+
+/**
+ * Easing and the placement drop pull the target in opposite directions; when both
+ * push the same way (the step-up above 90% and placement both lower it) they don't
+ * add up: the target moves no further than the larger of the two alone.
+ */
+export function adjustTarget(pTarget: number, shift: number, placing: number) {
+  const down = -placing;
+  const delta = Math.sign(shift) === Math.sign(down) ? (Math.abs(shift) > Math.abs(down) ? shift : down) : shift + down;
+  return Math.min(0.95, pTarget + delta);
 }
 
 export function candidates(state: LearnerState, bank: Bank, now: number, status = statuses(state.progress, state.estimates, bank, now)): Candidate[] {
@@ -278,11 +294,15 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
   };
   // Reading load grows gradually: the longest of her last few passages.
   const recentWords = (() => {
+    // The last RECENT_PASSAGES distinct passages (a passage's questions count once).
     const seen: number[] = [];
+    const passages = new Set<string>();
     for (const [id] of Object.entries(state.history).sort((a, b) => b[1] - a[1])) {
+      if (passages.size >= RECENT_PASSAGES) break;
       const pid = bank.byId.get(id)?.passageId;
       const w = pid ? bank.passages.get(pid)?.words : undefined;
-      if (w === undefined || seen.length >= RECENT_PASSAGES) continue;
+      if (!pid || w === undefined || passages.has(pid)) continue;
+      passages.add(pid);
       seen.push(w);
     }
     return seen.length ? Math.max(...seen) : undefined;
@@ -305,7 +325,7 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
     // While a skill is still uncertain, a slightly harder item tells us more, so a
     // strong reader places quickly; the target settles at 0.80 as the estimate firms up.
     const placing = c.mode === 'new' ? PLACEMENT_DROP * Math.max(0, Math.min(1, (estimate(state.estimates, c.node, now).variance - 0.8) / 2)) : 0;
-    const pT = Math.min(0.95, c.pTarget + shift - placing);
+    const pT = adjustTarget(c.pTarget, shift, placing);
     const pool = bank.byTarget.get(c.node) ?? [];
     for (const item of pool) {
       const source = sourceOf(item);

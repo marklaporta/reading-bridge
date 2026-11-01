@@ -3,7 +3,7 @@
 import { NODES } from '../../src/graph/graph';
 import { bank, BAND_B, guessRate, type Item } from '../../src/engine/items';
 import { emptyLearner, recordAnswer, type LearnerState } from '../../src/engine/learner';
-import { nextBlock, type SessionContext } from '../../src/engine/scheduler';
+import { eased, nextBlock, type SessionContext } from '../../src/engine/scheduler';
 import { makeRng, type Rng } from '../../src/engine/rng';
 import { sigma } from '../../src/engine/model';
 import { DAY } from '../../src/engine/srs';
@@ -54,14 +54,17 @@ export interface Served {
 /** Run `n` questions in one session starting at `now`, one question a minute. */
 export function runSession(l: Learner, state: LearnerState, n: number, now: number) {
   const b = bank();
-  const ctx: SessionContext = { answered: 0, correct: 0, strands: [], served: new Set(), targets: [] };
+  const ctx: SessionContext = { answered: 0, correct: 0, strands: [], served: new Set(), targets: [], valid: 0, validCorrect: 0 };
   const served: Served[] = [];
   let t = now;
   while (served.length < n) {
     const block = nextBlock(state, b, ctx, t);
     if (!block) break;
+    const blockEased = eased(ctx);
     for (const planned of block.items) {
       if (served.length >= n) break;
+      // Crossing the easing line re-plans the rest of the block (session.ts advance).
+      if (planned !== block.items[0] && eased(ctx) !== blockEased) break;
       const item = b.byId.get(planned.itemId)!;
       const correct = l.rng() < trueP(l, item);
       const r = recordAnswer(state, item, { correct, rapid: false, slow: false, now: t, probe: planned.probe }, b);
@@ -69,6 +72,8 @@ export function runSession(l: Learner, state: LearnerState, n: number, now: numb
       served.push({ item, mode: planned.mode, probe: planned.probe, source: planned.source, predicted: r.effect.predicted, correct, blame: r.effect.blame, at: t });
       ctx.answered++;
       if (correct) ctx.correct++;
+      ctx.valid!++;
+      if (correct) ctx.validCorrect!++;
       ctx.strands.push(item.strand);
       ctx.targets!.push(item.target);
       ctx.served.add(item.id);

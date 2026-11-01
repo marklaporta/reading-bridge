@@ -20,12 +20,6 @@ export interface LearnerState {
 /** How many recent answers the rolling accuracy looks at. */
 export const RECENT = 40;
 
-/** Accuracy over her recent answers across sessions, or undefined with too few. */
-export function rollingAccuracy(state: LearnerState) {
-  const r = state.recent ?? [];
-  return r.length >= 10 ? r.filter(Boolean).length / r.length : undefined;
-}
-
 export const emptyLearner = (): LearnerState => ({ estimates: {}, progress: {}, history: {}, remediation: emptyRemediation(), tipsShown: [], recent: [] });
 
 export interface AnswerInput {

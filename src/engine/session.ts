@@ -7,7 +7,7 @@ import { PRACTICE_ACTIVITY_ID, type ActivityRef, type CompletionMetrics, type Ti
 import { expectedSeconds, isRapid, rapidFloorSeconds, shouldNudge } from './expected-time';
 import { bank, type Bank, type Item } from './items';
 import { emptyLearner, recordAnswer, type LearnerState } from './learner';
-import { nextBlock, type Mode, type Planned, type SessionContext, type Source } from './scheduler';
+import { eased, nextBlock, type Mode, type Planned, type SessionContext, type Source } from './scheduler';
 import { DAY, dueBy, highestBandWorked, statuses, type Status } from './srs';
 import { sessionXp, type SessionXp } from './xp';
 
@@ -29,6 +29,8 @@ export interface AnswerRecord {
   at: number;
   /** Which fallback served it: fresh real text, a forgotten repeat, or AI-written. */
   source?: Source;
+  /** Counted as reading: not a rapid guess and not under the reading floor (easing and mastery use only these). */
+  valid?: boolean;
 }
 
 export interface BlockState {
@@ -38,6 +40,8 @@ export interface BlockState {
   /** Wrong picks on the current question (after the first one is recorded). */
   wrongPicks: number[];
   solved: boolean;
+  /** Whether easing was on when the block was planned: crossing the line re-plans the rest. */
+  eased?: boolean;
 }
 
 export interface SessionRecord {
@@ -89,6 +93,8 @@ export function contextOf(s: SessionRecord): SessionContext {
     lastNewBand: s.lastNewBand,
     lastNewB: s.lastNewB,
     served: new Set(s.answers.map((a) => a.itemId).concat(s.block ? s.block.items.map((p) => p.itemId) : [])),
+    valid: s.answers.filter((a) => a.valid ?? !a.rapid).length,
+    validCorrect: s.answers.filter((a) => (a.valid ?? !a.rapid) && a.correct).length,
   };
 }
 
@@ -98,9 +104,10 @@ function newRunId() {
 
 /** Plan the next passage; shows the tip for a node met for the first time. */
 function plan(app: AppState, s: SessionRecord, now: number, b: Bank): SessionRecord {
-  const block = nextBlock(app.learner, b, contextOf(s), now);
+  const ctx = contextOf(s);
+  const block = nextBlock(app.learner, b, ctx, now);
   if (!block) return { ...s, block: undefined };
-  return withTip(app, { ...s, block: { passageId: block.passageId, items: block.items, index: 0, wrongPicks: [], solved: false } }, b);
+  return withTip(app, { ...s, block: { passageId: block.passageId, items: block.items, index: 0, wrongPicks: [], solved: false, eased: eased(ctx) } }, b);
 }
 
 function withTip(app: AppState, s: SessionRecord, b: Bank): SessionRecord {
@@ -194,7 +201,7 @@ export function pick(app: AppState, choice: number, msSinceShown: number, now: n
     const r = recordAnswer(app.learner, item, { correct: right, rapid: rapid || underFloor, slow, now, probe: planned.probe }, b);
     const ev = r.effect.events;
     const remediated = r.state.remediation.episodes.flatMap((e) => e.weak.length ? e.weak : [e.node]);
-    const record: AnswerRecord = { itemId: item.id, target: item.target, band: item.band, mode: planned.mode, correct: right, rapid, ms: msSinceShown, expectedSeconds: expected, predicted: r.effect.predicted, at: now, source: planned.source };
+    const record: AnswerRecord = { itemId: item.id, target: item.target, band: item.band, mode: planned.mode, correct: right, rapid, ms: msSinceShown, expectedSeconds: expected, predicted: r.effect.predicted, at: now, source: planned.source, valid: !(rapid || underFloor) };
     xp = right && !rapid ? expected / 60 : 0;
     const ix = bandIndex(item.band);
     next = {
@@ -237,11 +244,14 @@ export function advance(app: AppState, now: number, b = bank()): { app: AppState
   const s = app.session!;
   if (timeUp(s)) return { app, done: true };
   const block = s.block;
-  if (block && block.index + 1 < block.items.length) {
+  // The session crossed the easing line since this block was planned: the rest of the
+  // block (not yet shown, so free to be chosen again) is planned afresh on the new side.
+  const crossed = block && block.eased !== undefined && eased(contextOf({ ...s, block: undefined })) !== block.eased;
+  if (block && block.index + 1 < block.items.length && !crossed) {
     const ns = withTip(app, { ...s, lastActiveAt: now, block: { ...block, index: block.index + 1, wrongPicks: [], solved: false } }, b);
     return { app: { ...app, session: ns }, done: false };
   }
-  const ns = plan(app, { ...s, lastActiveAt: now }, now, b);
+  const ns = plan(app, { ...s, lastActiveAt: now, block: undefined }, now, b);
   return { app: { ...app, session: ns }, done: !ns.block };
 }
 
