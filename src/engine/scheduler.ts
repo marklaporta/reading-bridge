@@ -9,7 +9,9 @@
 // the highest one she has reached (predicted 0.7 or more), offer one. A pass satisfies
 // that band's level node at once, which opens the band, so a strong reader climbs a
 // band in a question or two instead of working through the breadth below it first. A
-// missed probe waits a day before that band is probed again.
+// missed probe waits a day before that band is probed again. While the level node has
+// had only a few tries, the probe may also go by what its prerequisites predict, so one
+// early miss can't keep a band shut while she does well below it.
 import { BANDS, bandIndex, levelNode, NODE, stepsBack } from '../graph/graph';
 import type { Bank, Item } from './items';
 import type { LearnerState } from './learner';
@@ -55,6 +57,8 @@ const REAL_TEXT_BONUS = 0.3;
 export const PROBE_P = 0.7;
 const STRUGGLING = 0.04;
 const PROBE_PRIORITY = 2.5;
+/** Up to this many tries on a level node, a probe may also go by its prerequisites. */
+const SECOND_LOOK_TRIES = 3;
 
 interface Candidate {
   node: string;
@@ -99,6 +103,17 @@ export function candidates(state: LearnerState, bank: Bank, now: number, status 
   const probe = probeNode(state, bank, now);
   const probes: Candidate[] = probe && !paused.has(probe) ? [{ node: probe, mode: 'new', pTarget: 0.85, priority: PROBE_PRIORITY, probe: true }] : [];
   return [...out.values(), ...probes];
+}
+
+/**
+ * A probe's second look: with only a few tries on the level node (an early miss can
+ * sink its estimate), predict from what its prerequisites say now, as if unseen, so a
+ * day of strong work below can earn the band another probe.
+ */
+function probeSecondLook(state: LearnerState, item: Item, node: string, now: number) {
+  if ((state.progress[node]?.attemptsTarget ?? 0) > SECOND_LOOK_TRIES) return 0;
+  const { [node]: _, ...rest } = state.estimates;
+  return predict(rest, item, now);
 }
 
 /** The level node to probe now: at the band above the highest she has reached, if not yet open and not probed today. */
@@ -161,9 +176,10 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
     for (const item of bank.byTarget.get(c.node) ?? []) {
       if (!fresh(item, state, ctx, now)) continue;
       if (c.mode !== 'review' && ctx.lastNewBand !== undefined && Math.abs(bandIndex(item.band) - ctx.lastNewBand) > 1) continue;
-      const p = predict(state.estimates, item, now);
-      if (c.mode === 'new' && p < (relaxed ? 0.35 : 0.55)) continue;
-      if (c.probe && p < PROBE_P) continue;
+      // A probe goes by the better of its own estimate and its prerequisites' (see probeSecondLook).
+      const own = predict(state.estimates, item, now);
+      const p = c.probe ? Math.max(own, probeSecondLook(state, item, c.node, now)) : own;
+      if (c.probe ? p < PROBE_P : c.mode === 'new' && p < (relaxed ? 0.35 : 0.55)) continue;
       // Remediation is meant to be easy: never below the new-work floor in the strict pass.
       if (c.mode === 'remediation' && !relaxed && p < 0.55) continue;
       let score = c.priority - 8 * Math.abs(p - pT);

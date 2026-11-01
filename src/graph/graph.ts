@@ -8,7 +8,8 @@
 //   starts. Partial weights.
 // - level: understanding what a text at this band literally says (details.find-stated
 //   at T0 and T1, details.key-details from T2), the shared text-level factor that every
-//   skill at a band leans on.
+//   skill at a band leans on. Literal understanding in turn rests on the foundations:
+//   word meanings, who a pronoun means, linking words and long sentences.
 // Ids are stable, like the old lesson ids: never rename one once published. A change
 // to ids bumps GRAPH_VERSION and goes in scripts/mine/node-map.json.
 
@@ -84,71 +85,71 @@ interface StepDef {
 // never implied by the order steps are listed in.
 const STEPS: Record<Strand, StepDef[]> = {
   details: [
-    { key: 'find-stated', name: 'Find what the text says', description: 'Find an answer the text states in words.', tip: 'The answer is in the text. Find the words that tell you.', from: 'T0', to: 'T2', tier: 0 },
-    { key: 'key-details', name: 'Key details', description: 'Answer who, what, where, when or how from what the text says ("According to the text, ...").', tip: 'Find the part of the text that answers who, what, where, when or how.', from: 'T2', to: 'T7', tier: 1, needs: [['details.find-stated', 0.5]], sat: 'Central Ideas and Details' },
-    { key: 'across-paragraphs', name: 'Details across paragraphs', description: 'Join details from two parts of a longer text to answer one question.', tip: 'Some answers are in two places. Look in more than one paragraph.', from: 'T3', to: 'T5', tier: 2, needs: [['details.key-details', 0.5], ['sentences.who-or-what', 0.3]] },
-    { key: 'cite-evidence', name: 'Pick the best evidence', description: 'Choose the quotation from the text that best shows a claim about it is true.', tip: 'Pick the quote that proves the answer, not just one that mentions it.', from: 'T5', to: 'T7', tier: 3, needs: [['details.across-paragraphs', 0.5], ['infer.figure-out', 0.3]], sat: 'Command of Evidence: Textual' },
+    { key: 'find-stated', name: 'Find what the text says', description: 'Find an answer the text states in words.', tip: 'The answer is in the text. Find the words that tell you.', from: 'T0', to: 'T2', tier: 0, needs: [['words.same-meaning', 0.3], ['sentences.who-or-what', 0.3]] },
+    { key: 'key-details', name: 'Key details', description: 'Answer who, what, where, when or how from what the text says ("According to the text, ...").', tip: 'Find the part of the text that answers who, what, where, when or how.', from: 'T2', to: 'T7', tier: 1, needs: [['details.find-stated', 0.5], ['sentences.sentence-meaning', 0.3], ['sentences.who-or-what', 0.3], ['words.same-meaning', 0.3]], sat: 'Central Ideas and Details' },
+    { key: 'across-paragraphs', name: 'Details across paragraphs', description: 'Join details from two parts of a longer text to answer one question.', tip: 'Some answers are in two places. Look in more than one paragraph.', from: 'T3', to: 'T5', tier: 2, needs: [['details.key-details', 0.5], ['sentences.who-or-what', 0.3], ['sentences.linking-words', 0.3]] },
+    { key: 'cite-evidence', name: 'Pick the best evidence', description: 'Choose the quotation from the text that best shows a claim about it is true.', tip: 'Pick the quote that proves the answer, not just one that mentions it.', from: 'T5', to: 'T7', tier: 3, needs: [['details.across-paragraphs', 0.5], ['details.key-details', 0.4], ['infer.figure-out', 0.3], ['infer.strongest-inference', 0.3]], sat: 'Command of Evidence: Textual' },
   ],
   infer: [
     { key: 'feelings-from-actions', name: 'Feelings from actions', description: 'Work out a feeling from what someone does.', tip: 'The text won’t name the feeling. Look at what the person does.', from: 'T1', to: 'T2', tier: 0, needs: [['details.find-stated', 0.4], ['characters.who-feels', 0.3]] },
-    { key: 'said-or-figured', name: 'Said it or figured it out?', description: 'Tell what the text says from what we work out.', tip: 'If the text says it, pick “The story said it.” If we had to think, pick “We figured it out.”', from: 'T2', to: 'T3', tier: 1, needs: [['infer.feelings-from-actions', 0.5], ['pov.said-vs-true', 0.3]] },
-    { key: 'figure-out', name: 'Figure it out', description: 'Work out something the text does not say, from clues it gives.', tip: 'Use clues in the text to work out what it doesn’t say.', from: 'T2', to: 'T5', tier: 2, needs: [['infer.feelings-from-actions', 0.5], ['infer.said-or-figured', 0.3], ['details.key-details', 0.4]] },
+    { key: 'said-or-figured', name: 'Said it or figured it out?', description: 'Tell what the text says from what we work out.', tip: 'If the text says it, pick “The story said it.” If we had to think, pick “We figured it out.”', from: 'T2', to: 'T3', tier: 1, needs: [['infer.feelings-from-actions', 0.5], ['details.key-details', 0.4], ['pov.said-vs-true', 0.3]] },
+    { key: 'figure-out', name: 'Figure it out', description: 'Work out something the text does not say, from clues it gives.', tip: 'Use clues in the text to work out what it doesn’t say.', from: 'T2', to: 'T5', tier: 2, needs: [['infer.feelings-from-actions', 0.5], ['details.key-details', 0.4], ['infer.said-or-figured', 0.3], ['sentences.who-or-what', 0.3], ['sentences.linking-words', 0.3]] },
     { key: 'predict', name: 'Predict what happens', description: 'Use what you read to choose what most likely happens next.', tip: 'The text stops early. Use what you read to guess what happens next.', from: 'T2', to: 'T4', tier: 3, needs: [['infer.figure-out', 0.5], ['characters.sequence-cause', 0.3]] },
-    { key: 'strongest-inference', name: 'Best supported idea', description: 'Choose the conclusion the text supports most strongly, or the choice that most logically completes it.', tip: 'Several answers might be true. Pick the one the text supports best.', from: 'T5', to: 'T7', tier: 4, needs: [['infer.figure-out', 0.5], ['sentences.linking-words', 0.3]], sat: 'Inferences' },
+    { key: 'strongest-inference', name: 'Best supported idea', description: 'Choose the conclusion the text supports most strongly, or the choice that most logically completes it.', tip: 'Several answers might be true. Pick the one the text supports best.', from: 'T5', to: 'T7', tier: 4, needs: [['infer.figure-out', 0.5], ['details.key-details', 0.4], ['sentences.linking-words', 0.3], ['sentences.sentence-meaning', 0.3]], sat: 'Inferences' },
   ],
   central: [
     { key: 'retell', name: 'Retell', description: 'Choose the retelling that tells the main events in order.', tip: 'Think: what happened first, next and last?', from: 'T1', to: 'T2', tier: 0, needs: [['characters.sequence', 0.5]] },
     { key: 'central-message', name: 'The lesson of the story', description: 'Find the lesson or message a story teaches.', tip: 'Fables teach a lesson. What did the story teach?', from: 'T2', to: 'T3', tier: 1, needs: [['central.retell', 0.5], ['details.key-details', 0.4]] },
     { key: 'main-idea', name: 'Main idea', description: 'Find what a text, or one part of it, is mostly about (its main or central idea).', tip: 'Pick the answer that fits the WHOLE text, not just one part.', from: 'T2', to: 'T7', tier: 2, needs: [['details.key-details', 0.5]], sat: 'Central Ideas and Details' },
     { key: 'summary', name: 'Summarize', description: 'Pick the summary that covers the whole text without small details or opinions.', tip: 'A good summary tells the important parts and leaves out small details.', from: 'T4', to: 'T6', tier: 3, needs: [['central.main-idea', 0.5], ['details.across-paragraphs', 0.4]] },
-    { key: 'theme', name: 'Theme', description: 'Find the big idea about life a story or poem explores.', tip: 'A theme is a big idea about life, not just what happened.', from: 'T4', to: 'T7', tier: 4, needs: [['central.central-message', 0.5], ['characters.traits-motives', 0.3]] },
+    { key: 'theme', name: 'Theme', description: 'Find the big idea about life a story or poem explores.', tip: 'A theme is a big idea about life, not just what happened.', from: 'T4', to: 'T7', tier: 4, needs: [['central.central-message', 0.5], ['characters.traits-motives', 0.3], ['characters.interactions', 0.3], ['central.main-idea', 0.3]] },
   ],
   characters: [
-    { key: 'who-feels', name: 'Who feels what', description: 'Keep two people’s feelings apart.', tip: 'Two people feel different things. Check who the question asks about.', from: 'T0', to: 'T1', tier: 0 },
-    { key: 'sequence', name: 'What happened when', description: 'Put events in order: what happened first, before or after something else.', tip: 'Look for words like first, then, after and at last.', from: 'T1', to: 'T4', tier: 1 },
+    { key: 'who-feels', name: 'Who feels what', description: 'Keep two people’s feelings apart.', tip: 'Two people feel different things. Check who the question asks about.', from: 'T0', to: 'T1', tier: 0, needs: [['sentences.who-or-what', 0.3]] },
+    { key: 'sequence', name: 'What happened when', description: 'Put events in order: what happened first, before or after something else.', tip: 'Look for words like first, then, after and at last.', from: 'T1', to: 'T4', tier: 1, needs: [['sentences.linking-words', 0.3]] },
     // The id says sequence-cause for history; since v2 it is cause and effect only (order is `sequence`).
-    { key: 'sequence-cause', name: 'Why things happen', description: 'Find what caused something to happen, or what it led to.', tip: 'Look for words like because, so and that is why.', from: 'T2', to: 'T5', tier: 1, needs: [['characters.sequence', 0.4], ['sentences.linking-words', 0.4], ['infer.figure-out', 0.3]] },
+    { key: 'sequence-cause', name: 'Why things happen', description: 'Find what caused something to happen, or what it led to.', tip: 'Look for words like because, so and that is why.', from: 'T2', to: 'T7', tier: 1, needs: [['characters.sequence', 0.4], ['sentences.linking-words', 0.4], ['infer.figure-out', 0.3]] },
     { key: 'traits-motives', name: 'What characters are like', description: 'Tell what a character is like and what they want.', tip: 'What a character does shows what they are like and what they want.', from: 'T2', to: 'T4', tier: 2, needs: [['infer.figure-out', 0.4], ['infer.feelings-from-actions', 0.4]] },
     { key: 'interactions', name: 'How people and ideas change', description: 'Explain how characters, events and ideas affect each other.', tip: 'Ask how one person or event changes another.', from: 'T5', to: 'T7', tier: 3, needs: [['characters.traits-motives', 0.5], ['characters.sequence-cause', 0.4]] },
   ],
   words: [
-    { key: 'same-meaning', name: 'Words that mean the same', description: 'Match a word to one that means the same.', tip: '“Glad” means happy. Pick the word that means the same.', from: 'T0', to: 'T1', tier: 0 },
+    { key: 'same-meaning', name: 'Words that mean the same', description: 'Match a word to one that means the same.', tip: '“Glad” means happy. Pick the word that means the same.', from: 'T0', to: 'T7', tier: 0 },
     { key: 'word-parts', name: 'Word parts', description: 'Use a prefix, suffix or root (un-, re-, -ful, -less) to work out what a word means.', tip: 'Un- means not. -ful means full of. Break the word into parts.', from: 'T1', to: 'T4', tier: 1, needs: [['words.same-meaning', 0.4]] },
-    { key: 'non-literal', name: 'Phrases that don’t mean what they say', description: 'Work out what an idiom, simile or metaphor really means.', tip: 'Some phrases don’t mean what the words say. Read the next sentence for help.', from: 'T1', to: 'T6', tier: 1, needs: [['words.same-meaning', 0.4], ['words.context-clues', 0.3]] },
-    { key: 'context-clues', name: 'Clues to new words', description: 'Use the sentences around a new word to work out its meaning.', tip: 'Read the sentences around a new word. They tell you what it means.', from: 'T2', to: 'T5', tier: 2, needs: [['words.same-meaning', 0.4]] },
-    { key: 'multiple-meaning', name: 'Which meaning fits', description: 'Choose what a word with several meanings means as it is used in the text ("most nearly means").', tip: 'Many words have more than one meaning. Try each choice in the sentence.', from: 'T3', to: 'T7', tier: 2, needs: [['words.context-clues', 0.5]], sat: 'Words in Context' },
+    { key: 'non-literal', name: 'Phrases that don’t mean what they say', description: 'Work out what an idiom, simile or metaphor really means.', tip: 'Some phrases don’t mean what the words say. Read the next sentence for help.', from: 'T1', to: 'T6', tier: 1, needs: [['words.same-meaning', 0.4], ['words.context-clues', 0.3], ['infer.figure-out', 0.3], ['infer.strongest-inference', 0.3]] },
+    { key: 'context-clues', name: 'Clues to new words', description: 'Use the sentences around a new word to work out its meaning.', tip: 'Read the sentences around a new word. They tell you what it means.', from: 'T2', to: 'T5', tier: 2, needs: [['words.same-meaning', 0.4], ['sentences.sentence-meaning', 0.3]] },
+    { key: 'multiple-meaning', name: 'Which meaning fits', description: 'Choose what a word with several meanings means as it is used in the text ("most nearly means").', tip: 'Many words have more than one meaning. Try each choice in the sentence.', from: 'T3', to: 'T7', tier: 2, needs: [['words.context-clues', 0.5], ['sentences.sentence-meaning', 0.3]], sat: 'Words in Context' },
     { key: 'precise-word', name: 'The most precise word', description: 'Choose the word or phrase that completes a sentence most logically and precisely.', tip: 'Read the whole text first. Which word fits exactly what it is saying?', from: 'T5', to: 'T7', tier: 3, needs: [['words.multiple-meaning', 0.4], ['words.context-clues', 0.3], ['sentences.sentence-meaning', 0.3]], sat: 'Words in Context' },
-    { key: 'word-choice', name: 'Word choice and tone', description: 'Tell how an author’s words shape meaning and tone.', tip: 'Why did the author pick this word and not another?', from: 'T5', to: 'T7', tier: 3, needs: [['words.context-clues', 0.5], ['words.non-literal', 0.3]] },
+    { key: 'word-choice', name: 'Word choice and tone', description: 'Tell how an author’s words shape meaning and tone.', tip: 'Why did the author pick this word and not another?', from: 'T5', to: 'T7', tier: 3, needs: [['words.context-clues', 0.5], ['words.non-literal', 0.3], ['words.multiple-meaning', 0.3], ['pov.author-purpose', 0.3]] },
   ],
   sentences: [
-    { key: 'who-or-what', name: 'Who or what is it?', description: 'Tell who or what a word like he, it, they or "the animal" refers to.', tip: 'Words like he, she and it point back to someone named before. Find who.', from: 'T1', to: 'T4', tier: 0 },
-    { key: 'linking-words', name: 'Linking words', description: 'Tell what a word like because, but, so, although or however shows about two ideas.', tip: 'Because gives a reason. But shows a change. So shows what happened next.', from: 'T1', to: 'T5', tier: 1 },
-    { key: 'sentence-meaning', name: 'Long sentences', description: 'Choose the choice that says what a long or tricky sentence means.', tip: 'Find who did what. Then add the other parts back one at a time.', from: 'T2', to: 'T7', tier: 2, needs: [['sentences.who-or-what', 0.4], ['sentences.linking-words', 0.4]] },
+    { key: 'who-or-what', name: 'Who or what is it?', description: 'Tell who or what a word like he, it, they or "the animal" refers to.', tip: 'Words like he, she and it point back to someone named before. Find who.', from: 'T1', to: 'T4', tier: 0, needs: [['words.same-meaning', 0.3]] },
+    { key: 'linking-words', name: 'Linking words', description: 'Tell what a word like because, but, so, then, although or however shows about two ideas.', tip: 'Because gives a reason. But shows a change. Then shows what came next.', from: 'T1', to: 'T7', tier: 1, needs: [['words.same-meaning', 0.3]] },
+    { key: 'sentence-meaning', name: 'Long sentences', description: 'Choose the choice that says what a long or tricky sentence means.', tip: 'Find who did what. Then add the other parts back one at a time.', from: 'T2', to: 'T7', tier: 2, needs: [['sentences.who-or-what', 0.4], ['sentences.linking-words', 0.4], ['words.same-meaning', 0.3]] },
     { key: 'transitions', name: 'Choose the link', description: 'Choose the transition word or phrase that best links two sentences.', tip: 'Work out how the two sentences relate first: a reason, a contrast, an example or a result.', from: 'T5', to: 'T7', tier: 3, needs: [['sentences.linking-words', 0.5], ['sentences.sentence-meaning', 0.3]], sat: 'Transitions' },
   ],
   structure: [
-    { key: 'text-features', name: 'Headings and bold words', description: 'Use headings, bold words, a table of contents or a glossary in a fact text.', tip: 'Fact texts have helpers: headings, bold words and a glossary.', from: 'T2', to: 'T4', tier: 0 },
+    { key: 'text-features', name: 'Headings and bold words', description: 'Use headings, bold words, labels, a table of contents or a glossary in a fact text.', tip: 'Fact texts have helpers: headings, bold words, labels and a glossary.', from: 'T2', to: 'T6', tier: 0, needs: [['words.context-clues', 0.3], ['central.main-idea', 0.3]] },
     { key: 'story-parts', name: 'Story parts', description: 'Find the setting, the problem and how it ends.', tip: 'Every story has a place, a problem and an ending.', from: 'T2', to: 'T4', tier: 1, needs: [['characters.sequence', 0.4]] },
     { key: 'paragraph-roles', name: 'What each paragraph does', description: 'Tell what one paragraph is about and how it fits.', tip: 'Each paragraph has its own job. What is this one about?', from: 'T3', to: 'T5', tier: 2, needs: [['central.main-idea', 0.4]] },
-    { key: 'org-patterns', name: 'How a text is organized', description: 'Tell whether a text is organized by time order, comparison, cause and effect, or problem and solution.', tip: 'Look at how the parts connect: in order, alike and different, why, or a problem fixed.', from: 'T3', to: 'T6', tier: 2, needs: [['structure.paragraph-roles', 0.4], ['characters.sequence-cause', 0.3], ['sentences.linking-words', 0.3]] },
-    { key: 'text-structure', name: 'What a part does', description: 'Tell what a sentence or section does in the text as a whole ("the function of the underlined sentence").', tip: 'How does this part help the whole text?', from: 'T5', to: 'T7', tier: 3, needs: [['structure.paragraph-roles', 0.5], ['structure.org-patterns', 0.4]], sat: 'Text Structure and Purpose' },
+    { key: 'org-patterns', name: 'How a text is organized', description: 'Tell whether a text is organized by time order, comparison, cause and effect, or problem and solution.', tip: 'Look at how the parts connect: in order, alike and different, why, or a problem fixed.', from: 'T3', to: 'T6', tier: 2, needs: [['structure.paragraph-roles', 0.4], ['characters.sequence-cause', 0.3], ['sentences.linking-words', 0.3], ['central.main-idea', 0.3]] },
+    { key: 'text-structure', name: 'What a part does', description: 'Tell what a sentence or section does in the text as a whole ("the function of the underlined sentence").', tip: 'How does this part help the whole text?', from: 'T5', to: 'T7', tier: 3, needs: [['structure.paragraph-roles', 0.5], ['structure.org-patterns', 0.4], ['pov.author-purpose', 0.4], ['central.main-idea', 0.3]], sat: 'Text Structure and Purpose' },
   ],
   pov: [
-    { key: 'said-vs-true', name: 'Said or true?', description: 'Tell what someone says from what is true.', tip: '“Jill said Jack was happy” tells us what Jill said, not how Jack felt.', from: 'T0', to: 'T1', tier: 0 },
-    { key: 'who-is-telling', name: 'Who is telling the story', description: 'Tell whether a person in the story is telling it.', tip: 'If the story says “I,” a person in it is telling it.', from: 'T1', to: 'T3', tier: 1, needs: [['pov.said-vs-true', 0.5]] },
+    { key: 'said-vs-true', name: 'Said or true?', description: 'Tell what someone says from what is true.', tip: '“Jill said Jack was happy” tells us what Jill said, not how Jack felt.', from: 'T0', to: 'T1', tier: 0, needs: [['sentences.who-or-what', 0.3]] },
+    { key: 'who-is-telling', name: 'Who is telling the story', description: 'Tell whether a person in the story is telling it.', tip: 'If the story says “I,” a person in it is telling it.', from: 'T1', to: 'T3', tier: 1, needs: [['pov.said-vs-true', 0.5], ['sentences.who-or-what', 0.4]] },
     { key: 'fact-opinion', name: 'Facts and opinions', description: 'Tell a fact from what the author thinks.', tip: 'A fact can be checked. An opinion tells what someone thinks.', from: 'T2', to: 'T4', tier: 2, needs: [['details.key-details', 0.3], ['pov.said-vs-true', 0.3]] },
     { key: 'author-purpose', name: 'Why the author wrote it', description: 'Tell the main purpose of a text: what the author wants to tell, explain, show or persuade us of.', tip: 'Ask: why did the author write this? To tell a story, teach facts, or change your mind?', from: 'T2', to: 'T7', tier: 2, needs: [['central.main-idea', 0.4]], sat: 'Text Structure and Purpose' },
-    { key: 'author-vs-others', name: 'Author and other views', description: 'Tell the author’s view from other people’s, or a firsthand account from a secondhand one.', tip: 'Whose view is this: the author’s, or someone the author describes?', from: 'T4', to: 'T6', tier: 3, needs: [['pov.fact-opinion', 0.5], ['pov.who-is-telling', 0.3]] },
-    { key: 'stated-vs-meant', name: 'Said versus meant', description: 'Spot irony, sarcasm and what is meant but not said.', tip: 'Sometimes a writer means more than, or the opposite of, what the words say.', from: 'T5', to: 'T7', tier: 4, needs: [['pov.author-vs-others', 0.4], ['words.non-literal', 0.4], ['infer.figure-out', 0.3]] },
+    { key: 'author-vs-others', name: 'Author and other views', description: 'Tell the author’s view from other people’s, or a firsthand account from a secondhand one.', tip: 'Whose view is this: the author’s, or someone the author describes?', from: 'T4', to: 'T6', tier: 3, needs: [['pov.fact-opinion', 0.5], ['pov.author-purpose', 0.4], ['pov.who-is-telling', 0.3], ['argument.claims-evidence', 0.3]] },
+    { key: 'stated-vs-meant', name: 'Said versus meant', description: 'Spot irony, sarcasm and what is meant but not said.', tip: 'Sometimes a writer means more than, or the opposite of, what the words say.', from: 'T5', to: 'T7', tier: 4, needs: [['pov.author-vs-others', 0.4], ['words.non-literal', 0.4], ['words.word-choice', 0.4], ['infer.figure-out', 0.3], ['infer.strongest-inference', 0.3]] },
   ],
   visuals: [
     { key: 'pictures', name: 'Pictures and captions', description: 'Use a picture and its caption to understand a text.', tip: 'Pictures and captions add facts the words may not say.', from: 'T2', to: 'T4', tier: 0, needs: [['structure.text-features', 0.4]] },
-    { key: 'charts-maps', name: 'Charts and maps', description: 'Read a table, bar graph, chart or map that goes with a text.', tip: 'Read the title and labels first.', from: 'T3', to: 'T6', tier: 1, needs: [['visuals.pictures', 0.5]] },
+    { key: 'charts-maps', name: 'Charts and maps', description: 'Read a table, bar graph, chart or map that goes with a text.', tip: 'Read the title and labels first.', from: 'T3', to: 'T6', tier: 1, needs: [['visuals.pictures', 0.5], ['structure.text-features', 0.4]] },
     { key: 'quantitative', name: 'Data and text together', description: 'Choose the choice that uses data from a table or graph to complete or support a claim in a text.', tip: 'Check what the numbers measure before you decide.', from: 'T5', to: 'T7', tier: 2, needs: [['visuals.charts-maps', 0.5], ['argument.claims-evidence', 0.3]], sat: 'Command of Evidence: Quantitative' },
   ],
   argument: [
     { key: 'reasons', name: 'Reasons that support a point', description: 'Find a reason the author gives for a point.', tip: 'Look for why the author thinks so.', from: 'T2', to: 'T5', tier: 0, needs: [['details.key-details', 0.4], ['details.across-paragraphs', 0.3]] },
-    { key: 'claims-evidence', name: 'Claims and evidence', description: 'Find an author’s claim, and tell which statements are evidence for it.', tip: 'A claim needs evidence. Find what backs it up.', from: 'T5', to: 'T7', tier: 1, needs: [['argument.reasons', 0.5], ['pov.fact-opinion', 0.3]] },
+    { key: 'claims-evidence', name: 'Claims and evidence', description: 'Find an author’s claim, and tell which statements are evidence for it.', tip: 'A claim needs evidence. Find what backs it up.', from: 'T5', to: 'T7', tier: 1, needs: [['argument.reasons', 0.5], ['details.cite-evidence', 0.4], ['pov.fact-opinion', 0.3], ['pov.author-purpose', 0.3]] },
     { key: 'evaluate', name: 'Support or weaken', description: 'Choose the finding that would most directly support or weaken a claim or hypothesis.', tip: 'Ask: if this were true, would the claim be more likely, or less?', from: 'T6', to: 'T7', tier: 2, needs: [['argument.claims-evidence', 0.5], ['infer.strongest-inference', 0.4]], sat: 'Command of Evidence: Textual' },
   ],
   compare: [
@@ -193,6 +194,12 @@ export interface SkillNode {
 export const nodeId = (strand: Strand, step: string, band: Band) => `${strand}.${step}@${band}`;
 
 const LEVEL_WEIGHT = 0.3;
+/**
+ * The skills literal understanding is built from, and literal understanding itself:
+ * they get no level edge (literal understanding at a band rests on them, not the other
+ * way round).
+ */
+const FOUNDATIONS = new Set(['details.find-stated', 'details.key-details', 'words.same-meaning', 'sentences.who-or-what', 'sentences.linking-words', 'sentences.sentence-meaning']);
 export const GATE_WEIGHT = 0.4;
 /**
  * Whether literal understanding at a band gates every skill there. On, a strong reader
@@ -245,7 +252,7 @@ function buildNodes(available: Set<string>): SkillNode[] {
           if (at) add({ id: nodeId(need.strand, need.s.key, at), weight, kind: need.strand === strand ? 'step' : 'key', gate: weight >= GATE_WEIGHT });
         }
         const level = levelNode(band);
-        if (strand !== 'details' || (s.key !== 'find-stated' && s.key !== 'key-details')) {
+        if (!FOUNDATIONS.has(`${strand}.${s.key}`)) {
           if (!prereqs.some((p) => p.id === level)) add({ id: level, weight: LEVEL_WEIGHT, kind: 'level', gate: LEVEL_GATES });
         }
         out.push({

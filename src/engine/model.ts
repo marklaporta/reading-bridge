@@ -50,7 +50,7 @@ export function estimate(est: Estimates, id: string, now = 0, depth = 0): NodeEs
   let wsum = 0;
   let tsum = 0;
   let vsum = 0;
-  for (const p of node.prereqs) {
+  for (const p of node.prereqs.filter((q) => q.gate || q.kind === 'level')) {
     const pe = estimate(est, p.id, now, depth + 1);
     if (pe.variance >= PRIOR_VARIANCE) continue;
     const w = Math.max(p.weight, 0.3);
