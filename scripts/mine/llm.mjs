@@ -251,6 +251,12 @@ function loadPairs() {
   return out;
 }
 
+/**
+ * Strands the writer may not tag until their own generators exist: grammar and
+ * usage, and answering strategy aren't skills an ordinary reading question practises.
+ */
+const NO_WRITER_STRANDS = ['conventions', 'strategy'];
+
 const AGE = { T0: '6 to 7', T1: '6 to 8', T2: '7 to 8', T3: '8 to 9', T4: '9 to 11', T5: '11 to 14', T6: '14 to 16', T7: '16 to 18' };
 
 /** Two short good/bad examples per band group, so the writer sees what a fair wrong choice looks like. */
@@ -286,7 +292,7 @@ ${exampleFor(band)}`;
 
 function writerPrompt(p) {
   if (p.pair) return pairWriterPrompt(p);
-  const skills = NODES.filter((n) => n.band === p.band).map((n) => `- ${n.id}: ${n.name}. ${n.description}`).join('\n');
+  const skills = NODES.filter((n) => n.band === p.band && !NO_WRITER_STRANDS.includes(n.strand)).map((n) => `- ${n.id}: ${n.name}. ${n.description}`).join('\n');
   return `Real text (public domain, ${p.title} by ${p.author}) for readers aged ${AGE[p.band]} (${BAND_INFO[p.band].gradeLabel}). Sentence ids are in brackets.
 
 TEXT:

@@ -26,10 +26,13 @@ export const BUMPED_STRANDS = ['infer', 'argument', 'structure', 'pov', 'compare
 /** From T5 up, sentence-level skills (the sentences strand) also go one tier up. */
 export const BUMPED_FROM_T5 = ['sentences'];
 
-export const bumped = (target) => {
+/** Grammar and usage needs exactly one right answer: always the stronger reviewer tier. */
+export const REVIEWER_BUMPED = ['conventions'];
+
+export const bumped = (target, stage) => {
   const [id, band = ''] = String(target ?? '').split('@');
   const strand = id.split('.')[0];
-  return BUMPED_STRANDS.includes(strand) || (BUMPED_FROM_T5.includes(strand) && band >= 'T5');
+  return BUMPED_STRANDS.includes(strand) || (BUMPED_FROM_T5.includes(strand) && band >= 'T5') || (stage === 'reviewer' && REVIEWER_BUMPED.includes(strand));
 };
 const up = (model) => TIERS[Math.min(TIERS.length - 1, TIERS.indexOf(model) + 1)] ?? model;
 
@@ -39,7 +42,7 @@ const up = (model) => TIERS[Math.min(TIERS.length - 1, TIERS.indexOf(model) + 1)
  */
 export function pick(stage, band, targets = [], overrides = {}, paired = false) {
   const [model0, effort0] = (paired ? PAIRED : DEFAULTS[band])[stage];
-  const model = overrides[`${stage}Model`] ?? (targets.some(bumped) ? up(model0) : model0);
+  const model = overrides[`${stage}Model`] ?? (targets.some((t) => bumped(t, stage)) ? up(model0) : model0);
   const effort = overrides[`${stage}Effort`] ?? overrides.effort ?? effort0;
   return { model, effort };
 }
