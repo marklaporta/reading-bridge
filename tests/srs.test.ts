@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { bank, type Item } from '../src/engine/items';
 import type { Estimates } from '../src/engine/model';
-import { applyAnswer, DAY, dueReviews, statuses, type ProgressMap } from '../src/engine/srs';
+import { applyAnswer, DAY, dueReviews, satisfied, statuses, type ProgressMap } from '../src/engine/srs';
+import { gates, NODES } from '../src/graph/graph';
 
 const b = bank();
 const node = 'details.find-stated@T0';
@@ -105,5 +106,17 @@ describe('statuses', () => {
     expect(s['details.find-stated@T0']).toBe('frontier');
     expect(s['details.key-details@T3']).toBe('locked');
     expect(s['central.theme@T7']).toBe('locked');
+  });
+});
+
+describe('skills with no items yet ("coming later")', () => {
+  const bk = bank();
+  it('are never open themselves and never hold anything back', () => {
+    const st = statuses({}, {}, bk, 0);
+    for (const n of NODES) if (!n.available) expect(st[n.id], n.id).toBe('locked');
+    // An unavailable skill counts as satisfied as soon as its own gates are.
+    for (const n of NODES.filter((x) => !x.available && gates(x).length === 0)) expect(satisfied(n.id, {}, {}, bk, 0), n.id).toBe(true);
+    // Grammar and strategy have no items yet, and no skill that has items waits on them.
+    for (const n of NODES.filter((x) => x.available)) expect(gates(n).some((g) => /^(conventions|strategy)\./.test(g.id)), n.id).toBe(false);
   });
 });

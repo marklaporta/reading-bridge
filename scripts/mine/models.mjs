@@ -26,8 +26,9 @@ export const BUMPED_STRANDS = ['infer', 'argument', 'structure', 'pov', 'compare
 /** From T5 up, sentence-level skills (the sentences strand) also go one tier up. */
 export const BUMPED_FROM_T5 = ['sentences'];
 
-/** Grammar and usage needs exactly one right answer: always the stronger reviewer tier. */
+/** Grammar and usage needs exactly one right answer: its reviewer is always opus at high effort. */
 export const REVIEWER_BUMPED = ['conventions'];
+const STRICT_REVIEWER = ['opus', 'high'];
 
 export const bumped = (target, stage) => {
   const [id, band = ''] = String(target ?? '').split('@');
@@ -42,7 +43,8 @@ const up = (model) => TIERS[Math.min(TIERS.length - 1, TIERS.indexOf(model) + 1)
  */
 export function pick(stage, band, targets = [], overrides = {}, paired = false) {
   const [model0, effort0] = (paired ? PAIRED : DEFAULTS[band])[stage];
-  const model = overrides[`${stage}Model`] ?? (targets.some((t) => bumped(t, stage)) ? up(model0) : model0);
-  const effort = overrides[`${stage}Effort`] ?? overrides.effort ?? effort0;
+  const strict = stage === 'reviewer' && targets.some((t) => REVIEWER_BUMPED.includes(String(t).split('.')[0]));
+  const model = overrides[`${stage}Model`] ?? (strict ? STRICT_REVIEWER[0] : targets.some((t) => bumped(t, stage)) ? up(model0) : model0);
+  const effort = overrides[`${stage}Effort`] ?? overrides.effort ?? (strict ? STRICT_REVIEWER[1] : effort0);
   return { model, effort };
 }

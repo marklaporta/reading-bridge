@@ -339,7 +339,7 @@ ${textOf(p)}
 QUESTIONS (answer each yourself from the text alone; the key is not shown):
 ${JSON.stringify(blind, null, 1)}
 
-For each question give: the exact text of the choice you pick; the sentence ids that prove it; whether exactly one choice is defensible; whether the question and choices suit this age's reading level; whether it really tests the named skill; and for every choice you did NOT pick, whether it is obviously wrong to someone who has not read the text (absurd, off-topic, a joke, or clearly a different kind of answer).
+${qs.some((q) => String(q.skill).startsWith('conventions.')) ? 'For grammar and usage questions be stricter still: mark oneAnswer false if any second choice is acceptable in any common variety of standard English, or if the right choice depends on a style rule rather than grammar.\n\n' : ''}For each question give: the exact text of the choice you pick; the sentence ids that prove it; whether exactly one choice is defensible; whether the question and choices suit this age's reading level; whether it really tests the named skill; and for every choice you did NOT pick, whether it is obviously wrong to someone who has not read the text (absurd, off-topic, a joke, or clearly a different kind of answer).
 
 Reply with JSON only:
 {"appropriate":true,"appropriateNote":"","questions":[{"n":1,"choice":"<exact choice>","evidence":["s1"],"oneAnswer":true,"levelOk":true,"skillOk":true,"lures":[{"choice":"<exact text>","obviousWithoutReading":false}],"note":""}]}`;
