@@ -156,3 +156,9 @@ export function update(est: Estimates, item: Pick<Item, 'skills' | 'question'>, 
 export function standardP(est: Estimates, id: string, standardB: number, now = 0) {
   return 0.25 + 0.75 * sigma(estimate(est, id, now).theta - standardB);
 }
+
+/** The cautious side of standardP: ability taken `z` standard deviations below the estimate. */
+export function standardPLow(est: Estimates, id: string, standardB: number, now = 0, z = 1) {
+  const e = estimate(est, id, now);
+  return 0.25 + 0.75 * sigma(e.theta - z * Math.sqrt(e.variance) - standardB);
+}

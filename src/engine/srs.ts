@@ -1,11 +1,13 @@
 // Spaced repetition over graph nodes. A node goes locked -> frontier -> developing
 // -> reviewing -> confirmed:
-// - frontier: every prerequisite is satisfied (developed, or tested out: predicted
-//   success on its standard item is high and she has got one right), and the node's
-//   band is at most one above the highest band she has reached.
-// - developed (reviewing): predicted success on the node's standard item >= 0.9 and
-//   at least 3 right answers on at least 2 passages, counting items where the node is
-//   the target or a component with weight >= 0.5.
+// - frontier: every prerequisite is satisfied: developed, or tested out (enough
+//   evidence, below).
+// - enough evidence: at least 3 right answers on at least 2 passages, counting items
+//   where the node is the target or a component with weight >= 0.5, and the cautious
+//   estimate of success on its standard item (one standard deviation down) >= 0.75.
+//   Two right answers in a row is weak evidence with four choices (a guesser does it
+//   1 time in 16), so nothing changes status on less.
+// - developed (reviewing): enough evidence and predicted success >= 0.9.
 // - reviews at about 1 day, then the interval grows about 2.3x, scaled by the node's
 //   learning speed and by how early or late the review came. A miss halves the
 //   interval; two misses in a row send the node back to developing, and bring the
@@ -20,9 +22,9 @@
 // An item's encompassed nodes (the same skill on an easier text) take a right answer as
 // a review when due. Low-weight components give implicit review credit; a node that learns slowly
 // (speed < 1) only accepts reviews where it is the target.
-import { BANDS, bandIndex, DEPENDENTS, gates, NODE, NODES } from '../graph/graph';
+import { BANDS, bandIndex, DEPENDENTS, gates, levelNode, NODE, NODES } from '../graph/graph';
 import type { Bank, Item } from './items';
-import { standardP, type Estimates } from './model';
+import { standardP, standardPLow, type Estimates } from './model';
 
 export type Status = 'locked' | 'frontier' | 'developing' | 'reviewing' | 'confirmed';
 /** Stored status: 'seen' means only met as a component so far. */
@@ -68,6 +70,11 @@ const GROWTH = 2.3;
 export const PLACE_DEPTH = 3;
 /** Placement only where the model already expects it: predicted success on the node's standard item. */
 export const PLACE_P = TESTED_OUT_P;
+/** Evidence needed before a skill counts as developed or tested out (see the top). */
+export const EVIDENCE = { correct: 3, passages: 2, lowP: 0.75 };
+const enoughAnswers = (p: NodeProgress) => p.correct >= EVIDENCE.correct && p.passages.length >= EVIDENCE.passages;
+const enoughEvidence = (p: NodeProgress, estimates: Estimates, id: string, b: number, now: number) =>
+  enoughAnswers(p) && standardPLow(estimates, id, b, now) >= EVIDENCE.lowP;
 /** How early in its interval a review may come and still count as passed. */
 const EARLY = 0.25;
 /** A component takes a miss against its review only with at least this share of the blame. */
@@ -168,8 +175,8 @@ export function applyAnswer(
         p.correct++;
         if (!p.passages.includes(item.passageId)) p.passages.push(item.passageId);
       }
-      const sp = standardP(estimates, t.node, bank.standardB.get(t.node) ?? t.b, now);
-      if (sp >= DEVELOPED_P && p.correct >= 3 && p.passages.length >= 2) {
+      const sb = bank.standardB.get(t.node) ?? t.b;
+      if (standardP(estimates, t.node, sb, now) >= DEVELOPED_P && enoughEvidence(p, estimates, t.node, sb, now)) {
         if (p.status === 'seen') events.started.push(t.node);
         p.status = 'reviewing';
         p.developedAt = now;
@@ -225,8 +232,10 @@ export function applyAnswer(
   // band shows the same skill on easier texts is there. Below developed, those easier
   // nodes are marked developed (placed) with a first review in about a day; they are
   // confirmed only by spaced reviews, and lapse like any other. Same strand step only,
-  // down through full-weight band links, at most PLACE_DEPTH bands.
-  if (correct) {
+  // down through full-weight band links, at most PLACE_DEPTH bands, and only once the
+  // harder skill itself has enough right answers to go on.
+  const placer = out[item.target];
+  if (correct && placer && (placer.status === 'reviewing' || placer.status === 'confirmed' || enoughAnswers(placer))) {
     let at = item.target;
     for (let depth = 0; depth < PLACE_DEPTH; depth++) {
       const down = NODE[at]?.prereqs.find((q) => q.kind === 'band' && q.weight >= 1);
@@ -283,9 +292,11 @@ export function satisfied(id: string, progress: ProgressMap, estimates: Estimate
   const n = NODE[id];
   if (!n || depth > 10) return true;
   const p = progress[id];
-  if (p && (p.status === 'reviewing' || p.status === 'confirmed' || p.probePassed)) return true;
+  if (p && (p.status === 'reviewing' || p.status === 'confirmed')) return true;
   if (!n.available) return gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now, depth + 1));
-  return !!p && p.correct >= 1 && standardP(estimates, id, bank.standardB.get(id)!, now) >= TESTED_OUT_P;
+  // A passed placement probe skips ahead, but only on enough right answers.
+  if (p?.probePassed && enoughAnswers(p)) return true;
+  return !!p && enoughEvidence(p, estimates, id, bank.standardB.get(id)!, now);
 }
 
 /** Highest band index among satisfied nodes with items (-1 if none). */
@@ -307,8 +318,12 @@ export function statuses(progress: ProgressMap, estimates: Estimates, bank: Bank
       out[n.id] = p.status;
       continue;
     }
-    // No band ceiling: a skill opens when what it needs is there, whatever the band.
-    const open = n.available && gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now));
+    // No band ceiling: a skill opens when what it needs is there, whatever the band,
+    // and above T0 once she has shown literal understanding on the band below (some
+    // skills start at a higher band with no gate of their own).
+    const bi = bandIndex(n.band);
+    const below = bi > 0 ? levelNode(BANDS[bi - 1]) : undefined;
+    const open = n.available && gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now)) && (!below || satisfied(below, progress, estimates, bank, now));
     out[n.id] = open ? 'frontier' : 'locked';
   }
   return out;

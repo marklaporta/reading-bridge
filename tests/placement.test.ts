@@ -1,5 +1,6 @@
 // Placement: a right answer on a skill at a harder band develops the same skill on
-// easier texts (Math Academy's encompassings), confirmed later only by reviews.
+// easier texts (Math Academy's encompassings), confirmed later only by reviews, once
+// the harder skill itself has enough right answers (3, on 2 passages).
 import { describe, expect, it } from 'vitest';
 import { bank } from '../src/engine/items';
 import type { Estimates } from '../src/engine/model';
@@ -13,10 +14,24 @@ const high = (ids: string[]): Estimates => Object.fromEntries(ids.map((id) => [i
 
 describe('placement', () => {
   const chain = ['details.key-details@T3', 'details.key-details@T2', 'details.find-stated@T2', 'details.find-stated@T1', 'details.find-stated@T0'];
-  const item = b.byTarget.get('details.key-details@T3')![0];
+  const items = b.byTarget.get('details.key-details@T3')!;
+  const [first, second] = items.filter((i, k) => items.findIndex((j) => j.passageId === i.passageId) === k);
+  const item = items.find((i) => i.passageId !== first.passageId && i.passageId !== second.passageId)!;
+  // Two right answers on the harder skill already: the next one is the third.
+  const primed = (): ProgressMap => {
+    let p: ProgressMap = {};
+    for (const i of [first, second]) p = applyAnswer(p, i, true, T0, high(chain), b).progress;
+    return p;
+  };
+
+  it('places nothing on fewer than 3 right answers on 2 passages', () => {
+    const r = applyAnswer({}, first, true, T0, high(chain), b);
+    expect(Object.values(r.progress).some((p) => p.placedAt)).toBe(false);
+    expect(Object.values(applyAnswer(r.progress, second, true, T0, high(chain), b).progress).some((p) => p.placedAt)).toBe(false);
+  });
 
   it('a right answer places the same skill on easier texts, at most 3 bands down, with a first check in a day', () => {
-    const r = applyAnswer({}, item, true, T0, high(chain), b);
+    const r = applyAnswer(primed(), item, true, T0, high(chain), b);
     const placed = Object.entries(r.progress).filter(([, p]) => p.placedAt !== undefined).map(([id]) => id);
     expect(placed.length).toBeGreaterThan(0);
     for (const id of placed) {
@@ -34,11 +49,11 @@ describe('placement', () => {
 
   it('places nothing the model does not already expect, and nothing on a miss', () => {
     expect(Object.values(applyAnswer({}, item, true, T0, {}, b).progress).some((p) => p.placedAt)).toBe(false);
-    expect(Object.values(applyAnswer({}, item, false, T0, high(chain), b).progress).some((p) => p.placedAt)).toBe(false);
+    expect(Object.values(applyAnswer(primed(), item, false, T0, high(chain), b).progress).some((p) => p.placedAt)).toBe(false);
   });
 
   it('a placed skill that misses its checks goes back to developing, like any other', () => {
-    let progress: ProgressMap = applyAnswer({}, item, true, T0, high(chain), b).progress;
+    let progress: ProgressMap = applyAnswer(primed(), item, true, T0, high(chain), b).progress;
     const id = Object.keys(progress).find((k) => progress[k].placedAt !== undefined && k !== item.target)!;
     const own = b.byTarget.get(id)!;
     let t = progress[id].due;

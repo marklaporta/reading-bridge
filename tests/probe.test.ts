@@ -1,5 +1,6 @@
 // Placement probes: a key-details question one band above the highest band she has
-// reached, offered at a predicted 0.7 or more; a pass opens that band.
+// reached, offered at a predicted 0.7 or more; a pass opens that band once the level
+// node has 3 right answers on 2 passages.
 import { describe, expect, it } from 'vitest';
 import { levelNode, NODE } from '../src/graph/graph';
 import { bank } from '../src/engine/items';
@@ -28,8 +29,10 @@ describe('placement probe', () => {
         expect(v.item.target).toBe(levelNode(v.item.band));
         expect(['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'].indexOf(v.item.band)).toBe(reach + 1);
         expect(v.predicted).toBeGreaterThanOrEqual(PROBE_P - 1e-9);
-        // A pass opens the band at once.
-        if (v.correct) expect(satisfied(v.item.target, r.state.progress, r.state.estimates, b, r.end)).toBe(true);
+        // A pass opens the band, but only on enough right answers.
+        const p = r.state.progress[v.item.target];
+        if (v.correct && p.correct >= 3 && p.passages.length >= 2) expect(satisfied(v.item.target, r.state.progress, r.state.estimates, b, r.end)).toBe(true);
+        if (p.correct < 3 || p.passages.length < 2) expect(satisfied(v.item.target, r.state.progress, r.state.estimates, b, r.end)).toBe(false);
       }
       state = r.state;
       t = r.end;
@@ -39,9 +42,16 @@ describe('placement probe', () => {
 
   it('waits a day before probing a band again after a miss', () => {
     const l = makeLearner(4.5, 5);
-    let { state } = runDays(l, 1, 8, T0);
-    const now = T0 + DAY / 2;
-    const id = probeNode(state, b, now);
+    // Answer one question at a time until a probe is due.
+    let state = emptyLearner();
+    let now = T0;
+    let id: string | undefined;
+    for (let i = 0; i < 60 && !id; i++) {
+      const r = runSession(l, state, 1, now);
+      state = r.state;
+      now = r.end;
+      id = probeNode(state, b, now);
+    }
     expect(id).toBeDefined();
     const item = [...(b.byTarget.get(id!) ?? [])].sort((x, y) => predict(state.estimates, y, now) - predict(state.estimates, x, now))[0];
     state = recordAnswer(state, item, { correct: false, rapid: false, slow: false, now, probe: true }, b).state;
@@ -51,9 +61,10 @@ describe('placement probe', () => {
     expect(NODE[id!].step === 'find-stated' || NODE[id!].step === 'key-details').toBe(true);
   });
 
-  it('a strong reader reaches grade 3 texts in about 15 questions (median of 9 learners)', () => {
+  // About 9 before the evidence rule (2 right could open a band); a few more now.
+  it('a strong reader reaches grade 3 texts in about 25 questions (median of 9 learners)', () => {
     const firsts = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((s) => runDays(makeLearner(4.5, s * 101), 3, 20).served.findIndex((v) => v.item.band === 'T3'));
     for (const f of firsts) expect(f).toBeGreaterThanOrEqual(0);
-    expect(median(firsts)).toBeLessThanOrEqual(15);
+    expect(median(firsts)).toBeLessThanOrEqual(25);
   });
 });
