@@ -82,10 +82,12 @@ describe('expected time and XP', () => {
   });
 
   it('a fluent reader answering one-sentence items in 5 to 9 seconds is not flagged and earns XP', () => {
-    // A one-sentence item with one-word choices ("Jill was happy." How did Jill feel?).
-    // Real-text T0 items can have longer questions and choices, and their floor rises
-    // with the words, as it should; the next test covers those.
-    const item = b.byTarget.get('details.find-stated@T0')!.find((i) => i.origin === 'template')!;
+    // A one-sentence item with short choices: the shortest T0 question in the bank
+    // (templates or real text; templates retire once real text covers the skill).
+    // Longer T0 questions have a higher floor, as they should; the next test covers those.
+    const words = (t: string) => t.split(/\s+/).filter(Boolean).length;
+    const size = (i: (typeof b.items)[number]) => words(i.question.prompt) + i.question.choices.reduce((a, c) => a + words(c.text), 0) + words(i.question.sentences.map((x) => x.text).join(' '));
+    const item = [...b.byTarget.get('details.find-stated@T0')!].sort((x, y) => size(x) - size(y))[0];
     const floor = rapidFloorSeconds(item, false);
     expect(floor).toBeLessThan(5);
     const answers = [5, 6, 7, 8, 9, 5, 6, 7, 8, 9].map((secs) => at(true, secs, expectedSeconds(item, false), floor));

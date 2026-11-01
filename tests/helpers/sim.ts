@@ -107,7 +107,11 @@ export function remediationLoop(l: Learner, target: string, weak: string, seedEs
     // Normal practice also brings the weak skill back now and then (a review), which
     // is what lets the model tell a weak component from a weak target.
     const node = rt ?? (paused ? filler : i % 5 === 4 ? weak : target);
-    const pool = (b.byTarget.get(node) ?? []).filter((it) => !used.has(it.id) && (node !== target || it.skills.some((s) => s.node === weak)));
+    const all = (b.byTarget.get(node) ?? []).filter((it) => node !== target || it.skills.some((s) => s.node === weak));
+    // Real-text pools are finite: once a skill's items are used up, the loop reuses them
+    // (the simulated reader has no memory of particular questions).
+    const unused = all.filter((it) => !used.has(it.id));
+    const pool = unused.length ? unused : all;
     const item = pool[Math.floor(l.rng() * pool.length)];
     if (!item) break;
     used.add(item.id);

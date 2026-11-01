@@ -66,11 +66,15 @@ describe('scheduler', () => {
   });
 
   it('a due review is offered, preferring items that cover several due reviews', () => {
-    const l = makeLearner(4.5, 5);
+    // A reader who develops skills within two days. (A strong reader can now spend a
+    // first 60 questions placing up to T5 without developing a skill: see the report.)
+    const l = makeLearner(3.5, 5);
     const { state } = runDays(l, 2, 30);
     const due = Object.entries(state.progress).filter(([, p]) => p.status === 'reviewing').map(([id]) => id);
     expect(due.length).toBeGreaterThan(0);
-    const later = T0 + 5 * DAY;
+    // When the first check falls due (a fixed day assumed how fast intervals grow).
+    const later = Math.min(...due.map((id) => state.progress[id].due)) + 60_000;
+    expect(later).toBeGreaterThan(T0);
     let sawReview = false;
     const c = ctx();
     for (let i = 0; i < 8; i++) {

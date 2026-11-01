@@ -108,11 +108,15 @@ export function candidates(state: LearnerState, bank: Bank, now: number, status 
 /**
  * A probe's second look: with only a few tries on the level node (an early miss can
  * sink its estimate), predict from what its prerequisites say now, as if unseen, so a
- * day of strong work below can earn the band another probe.
+ * day of strong work below can earn the band another probe. The same goes for a
+ * gating prerequisite at the probe's own band with only a few tries (one unlucky miss
+ * there would otherwise hold the whole band shut through its prior).
  */
 function probeSecondLook(state: LearnerState, item: Item, node: string, now: number) {
-  if ((state.progress[node]?.attemptsTarget ?? 0) > SECOND_LOOK_TRIES) return 0;
-  const { [node]: _, ...rest } = state.estimates;
+  const few = (id: string) => (state.progress[id]?.attemptsTarget ?? 0) <= SECOND_LOOK_TRIES;
+  if (!few(node)) return 0;
+  const drop = new Set([node, ...NODE[node].prereqs.filter((q) => NODE[q.id]?.band === NODE[node].band && few(q.id)).map((q) => q.id)]);
+  const rest = Object.fromEntries(Object.entries(state.estimates).filter(([id]) => !drop.has(id)));
   return predict(rest, item, now);
 }
 
