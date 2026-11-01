@@ -1,7 +1,7 @@
 // Everything the engine knows about the learner, and the one function that applies
 // an answer to it: model update, review schedule, miss log and remediation.
 import type { Bank, Item } from './items';
-import { update, type Estimates } from './model';
+import { adoptPrior, update, type Estimates } from './model';
 import { afterAnswer, emptyRemediation, logAnswer, type RemediationState } from './remediation';
 import { applyAnswer, noEvents, type ProgressMap, type SrsEvents } from './srs';
 
@@ -45,7 +45,9 @@ export function recordAnswer(state: LearnerState, item: Item, input: AnswerInput
     return { state: { ...state, history }, effect: { predicted, blame, events: noEvents() } };
   }
   const evidence = input.slow && input.correct ? 0.7 : 1;
-  const { estimates, predicted, blame } = update(state.estimates, item, input.correct, input.now, evidence);
+  // A passed probe counts on its prerequisites' word as well as its own (model.adoptPrior).
+  const before = input.probe && input.correct ? adoptPrior(state.estimates, item.target, input.now) : state.estimates;
+  const { estimates, predicted, blame } = update(before, item, input.correct, input.now, evidence);
   const { progress, events } = applyAnswer(state.progress, item, input.correct, input.now, estimates, bank, input.probe, blame);
   const log = logAnswer(state.remediation.log, { itemId: item.id, correct: input.correct, predicted, blame, at: input.now }, item.skills);
   const remediation = afterAnswer({ ...state.remediation, log }, { target: item.target, correct: input.correct }, estimates, progress, bank, input.now, newId);

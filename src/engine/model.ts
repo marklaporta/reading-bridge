@@ -62,6 +62,22 @@ export function estimate(est: Estimates, id: string, now = 0, depth = 0): NodeEs
   return { theta: tsum / wsum, variance: Math.min(PRIOR_VARIANCE, vsum / wsum + 0.6), updatedAt: now };
 }
 
+/**
+ * After a passed placement probe: when what a node's prerequisites predict for it is
+ * higher than its own estimate (one early miss can sink it), pull its estimate toward
+ * the prerequisites' word, weighted by how sure each is. The probe was offered on that
+ * word and the pass bears it out.
+ */
+export function adoptPrior(est: Estimates, id: string, now: number): Estimates {
+  const { [id]: own, ...rest } = est;
+  if (!own) return est;
+  const prior = estimate(rest, id, now);
+  if (prior.theta <= own.theta) return est;
+  // Precision-weighted, so a well-measured node barely moves and a thinly measured one moves most.
+  const w = 1 / own.variance + 1 / prior.variance;
+  return { ...est, [id]: { theta: (own.theta / own.variance + prior.theta / prior.variance) / w, variance: own.variance, updatedAt: now } };
+}
+
 /** Chance the learner gets the item right (first try). */
 export function predict(est: Estimates, item: Pick<Item, 'skills' | 'question'>, now = 0): number {
   const g = guessRate(item as Item);
