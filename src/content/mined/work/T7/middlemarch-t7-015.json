@@ -1,6 +1,7 @@
 {
  "id": "middlemarch-t7-015",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -227,6 +228,232 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "Sentence 1 is long, with a dash-enclosed aside, so a question can ask what it means overall."
+     },
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text states outright that Mrs. Dagley had already had a misunderstanding with her husband since he came home."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The words 'overworked,' 'worn,' and 'pleasure had so entirely vanished' support a conclusion about her hard, joyless life."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main idea of sentence 1?",
+      "answer": "Mrs. Dagley, worn out by a joyless life, was already upset and expecting trouble.",
+      "lures": [
+       [
+        "Mrs. Dagley, tired from her work, still hoped that the day would go well.",
+        "opposite"
+       ],
+       [
+        "Mrs. Dagley was unhappy mainly because she had no good clothes for church.",
+        "too-narrow"
+       ],
+       [
+        "Mrs. Dagley's husband, worn out by work, came home expecting the worst from her.",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 1 describes her as overworked and without pleasure, and says she was in low spirits and expecting the worst."
+     },
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, what had happened since Mr. Dagley came home?",
+      "answer": "He and his wife had already had a misunderstanding.",
+      "lures": [
+       [
+        "He had asked his wife to get ready for church.",
+        "plausible"
+       ],
+       [
+        "He and his wife had agreed to avoid any argument.",
+        "opposite"
+       ],
+       [
+        "He had told his wife that he expected the worst.",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says she 'had already had a misunderstanding with her husband since he had come home.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the text, which choice best describes Mrs. Dagley's life?",
+      "answer": "It was full of hard work and gave her little joy.",
+      "lures": [
+       [
+        "It was busy but brought her many small pleasures.",
+        "opposite"
+       ],
+       [
+        "It was centered mainly on her duties at church.",
+        "word-match"
+       ],
+       [
+        "It was hard mostly because her husband was cruel.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "She is called 'overworked' and 'worn,' and pleasure had 'entirely vanished' from her life."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Mrs. Dagley, worn out by a joyless life, was already upset and expecting trouble.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Mrs. Dagley was unhappy mainly because she had no good clothes for church.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Mrs. Dagley, tired from her work, still hoped that the day would go well.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Mrs. Dagley's husband, worn out by work, came home expecting the worst from her.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The answer combines the joyless life, the low spirits, and her expecting the worst. Choice A is a good lure: the clothes are only one example of her lost pleasure, not the cause of her mood. Choice C gives her traits to her husband."
+     },
+     {
+      "n": 2,
+      "choice": "He and his wife had already had a misunderstanding.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He had told his wife that he expected the worst.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He had asked his wife to get ready for church.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He and his wife had agreed to avoid any argument.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The answer is stated directly in s1. Choice B gives her expectation to him. Choice C reuses the church detail."
+     },
+     {
+      "n": 3,
+      "choice": "It was full of hard work and gave her little joy.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "It was centered mainly on her duties at church.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It was hard mostly because her husband was cruel.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It was busy but brought her many small pleasures.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "There is exactly one defensible answer, but the key is a close paraphrase of 'Overworked' and 'pleasure had so entirely vanished.' That makes this a literal detail question, not a strongest-inference question at T7. To test inference, ask what the Sunday-clothes detail suggests about her, or what her expecting the worst suggests about the marriage. Choice C goes beyond the text: one misunderstanding does not show cruelty."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "middlemarch-t7-015#0",
+     "choice": "Mrs. Dagley, worn out by a joyless life, was already upset and expecting trouble.",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "middlemarch-t7-015#1",
+     "choice": "He and his wife had already had a misunderstanding.",
+     "confidence": 0.35,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "middlemarch-t7-015#2",
+     "choice": "It was full of hard work and gave her little joy.",
+     "confidence": 0.7,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -240,95 +467,97 @@
     "evidence": [
      "s1"
     ],
-    "why": "Sentence 1 is long, with a dash-enclosed aside, so a question can ask what it means overall."
+    "why": "The first sentence is long, with a dash-set aside, and can be restated as a simple point about Mrs. Dagley's weariness and dread."
    },
    {
-    "skill": "details.key-details@T7",
+    "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The text states outright that Mrs. Dagley had already had a misunderstanding with her husband since he came home."
+    "why": "'Worn' has several meanings (frayed cloth, worn clothing, tired out), and the context of overwork points to one."
    },
    {
-    "skill": "infer.strongest-inference@T7",
+    "skill": "sentences.linking-words@T7",
     "evidence": [
-     "s1"
+     "s1",
+     "s2"
     ],
-    "why": "The words 'overworked,' 'worn,' and 'pleasure had so entirely vanished' support a conclusion about her hard, joyless life."
+    "why": "'But' at the start of s2 sets the husband's quick reply against Mrs. Dagley's gloomy waiting in s1."
    }
   ],
   "questions": [
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main idea of sentence 1?",
-    "answer": "Mrs. Dagley, worn out by a joyless life, was already upset and expecting trouble.",
+    "prompt": "Which choice best states the main point of the first sentence?",
+    "answer": "Mrs. Dagley, worn down by a joyless life and a recent quarrel, expects bad news.",
     "lures": [
      [
-      "Mrs. Dagley, tired from her work, still hoped that the day would go well.",
-      "opposite"
+      "Mrs. Dagley owns no Sunday clothes that please her as she prepares for church.",
+      "true-irrelevant"
      ],
      [
-      "Mrs. Dagley was unhappy mainly because she had no good clothes for church.",
-      "too-narrow"
+      "Mrs. Dagley, worn down by a joyless life, hopes her husband brings good news.",
+      "half-right"
      ],
      [
-      "Mrs. Dagley's husband, worn out by work, came home expecting the worst from her.",
-      "other-character"
+      "Mrs. Dagley's low spirits caused the quarrel she had with her husband.",
+      "reversed"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "Sentence 1 describes her as overworked and without pleasure, and says she was in low spirits and expecting the worst."
+    "explain": "S1 says pleasure had vanished from her life, she had quarreled with her husband, and she was 'expecting the worst.'"
    },
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, what had happened since Mr. Dagley came home?",
-    "answer": "He and his wife had already had a misunderstanding.",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the first sentence, the word \"worn\" most nearly means",
+    "answer": "exhausted",
     "lures": [
      [
-      "He had asked his wife to get ready for church.",
-      "plausible"
+      "thin",
+      "true-irrelevant"
      ],
      [
-      "He and his wife had agreed to avoid any argument.",
-      "opposite"
+      "drowsy",
+      "scope"
      ],
      [
-      "He had told his wife that he expected the worst.",
-      "other-character"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 1 says she 'had already had a misunderstanding with her husband since he had come home.'"
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the text, which choice best describes Mrs. Dagley's life?",
-    "answer": "It was full of hard work and gave her little joy.",
-    "lures": [
-     [
-      "It was busy but brought her many small pleasures.",
-      "opposite"
-     ],
-     [
-      "It was centered mainly on her duties at church.",
-      "word-match"
-     ],
-     [
-      "It was hard mostly because her husband was cruel.",
-      "plausible"
+      "frayed",
+      "literal"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "She is called 'overworked' and 'worn,' and pleasure had 'entirely vanished' from her life."
+    "explain": "She is called 'overworked' and joyless, so 'worn' describes a woman tired out by hard work, not cloth or clothing."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In the second sentence, the word \"But\" mainly shows",
+    "answer": "a shift from Mrs. Dagley's dread to her husband speaking before she could.",
+    "lures": [
+     [
+      "a shift from Mrs. Dagley's dread to her relief at her husband's kindness.",
+      "half-right"
+     ],
+     [
+      "a shift from her husband's dread to Mrs. Dagley speaking before he could.",
+      "reversed"
+     ],
+     [
+      "that Mrs. Dagley's low spirits caused her husband to answer her kindly.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "S1 shows her waiting and 'expecting the worst'; 'But' turns to the husband, who 'was beforehand in answering,' meaning he spoke first."
    }
   ]
  },
@@ -343,38 +572,267 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "Mrs. Dagley, worn out by a joyless life, was already upset and expecting trouble.",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the first sentence?",
+    "answer": "Mrs. Dagley, worn down by a joyless life and a recent quarrel, expects bad news.",
+    "lures": [
+     [
+      "Mrs. Dagley, eager to go to church, is upset that her Sunday clothes are ruined.",
+      "word-match"
+     ],
+     [
+      "Mrs. Dagley, having made peace with her husband, feels hopeful about the day ahead.",
+      "opposite"
+     ],
+     [
+      "Mrs. Dagley, tired from a long day of work, worries about her husband's failing health.",
+      "plausible"
+     ]
+    ],
     "evidence": [
      "s1"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "inferred",
+    "explain": "S1 says pleasure had vanished from her life, she had quarreled with her husband, and she was 'expecting the worst.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the first sentence, the word \"worn\" most nearly means",
+    "answer": "exhausted",
     "lures": [
-     {
-      "choice": "Mrs. Dagley was unhappy mainly because she had no good clothes for church.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Mrs. Dagley, tired from her work, still hoped that the day would go well.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Mrs. Dagley's husband, worn out by work, came home expecting the worst from her.",
-      "obviousWithoutReading": false
-     }
+     [
+      "frayed",
+      "literal"
+     ],
+     [
+      "dressed",
+      "word-match"
+     ],
+     [
+      "elderly",
+      "plausible"
+     ]
     ],
-    "note": "The answer combines the joyless life, the low spirits, and her expecting the worst. Choice A is a good lure: the clothes are only one example of her lost pleasure, not the cause of her mood. Choice C gives her traits to her husband."
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "She is called 'overworked' and joyless, so 'worn' describes a woman tired out by hard work, not cloth or clothing."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In the second sentence, the word \"But\" mainly shows",
+    "answer": "a shift from Mrs. Dagley's dread to her husband speaking before she could.",
+    "lures": [
+     [
+      "that Mrs. Dagley's low spirits caused her husband to answer her kindly.",
+      "reversed"
+     ],
+     [
+      "that her husband shared her hope that the day would go better.",
+      "opposite"
+     ],
+     [
+      "a jump in time from that day to the next Sunday at church.",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "S1 shows her waiting and 'expecting the worst'; 'But' turns to the husband, who 'was beforehand in answering,' meaning he spoke first."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Mrs. Dagley owns no Sunday clothes that please her as she prepares for church.",
+       "true-irrelevant"
+      ],
+      [
+       "Mrs. Dagley, like every farm wife in the parish, has given up all hope.",
+       "scope"
+      ],
+      [
+       "Mrs. Dagley, worn down by a joyless life, hopes her husband brings good news.",
+       "half-right"
+      ],
+      [
+       "Mrs. Dagley's low spirits caused the quarrel she had with her husband.",
+       "reversed"
+      ],
+      [
+       "Mr. Dagley, worn down by hard work and a quarrel, expects the worst.",
+       "other-character"
+      ],
+      [
+       "Mrs. Dagley, resentful of her husband's drinking, plans to scold him at home.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "thin",
+       "true-irrelevant"
+      ],
+      [
+       "unadorned",
+       "true-irrelevant"
+      ],
+      [
+       "drowsy",
+       "scope"
+      ],
+      [
+       "wearying",
+       "reversed"
+      ],
+      [
+       "carried",
+       "literal"
+      ],
+      [
+       "bitter",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "that Mrs. Dagley had quarreled with her husband after he came home.",
+       "true-irrelevant"
+      ],
+      [
+       "a complete change in the novel's tone from gloom to light comedy.",
+       "scope"
+      ],
+      [
+       "a shift from Mrs. Dagley's dread to her relief at her husband's kindness.",
+       "half-right"
+      ],
+      [
+       "a shift from her husband's dread to Mrs. Dagley speaking before he could.",
+       "reversed"
+      ],
+      [
+       "that her husband had prepared an apology for their earlier misunderstanding.",
+       "plausible"
+      ],
+      [
+       "that her husband had answered questions asked of him at church.",
+       "word-match"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Mrs. Dagley's low spirits caused the quarrel she had with her husband.",
+     "Mrs. Dagley, worn down by a joyless life and a recent quarrel, expects bad news.",
+     "Mrs. Dagley, tired from a long day of work, worries about her husband's failing health.",
+     "Mrs. Dagley, eager to go to church, is upset that her Sunday clothes are ruined.",
+     "Mrs. Dagley, having made peace with her husband, feels hopeful about the day ahead.",
+     "Mrs. Dagley owns no Sunday clothes that please her as she prepares for church.",
+     "Mrs. Dagley, like every farm wife in the parish, has given up all hope.",
+     "Mrs. Dagley, worn down by a joyless life, hopes her husband brings good news.",
+     "Mrs. Dagley, resentful of her husband's drinking, plans to scold him at home.",
+     "Mr. Dagley, worn down by hard work and a quarrel, expects the worst."
+    ],
+    "probs": [
+     0.03,
+     0.8,
+     0.02,
+     0.02,
+     0.01,
+     0.04,
+     0.01,
+     0.03,
+     0.01,
+     0.03
+    ]
    },
    {
     "n": 2,
-    "choice": "He and his wife had already had a misunderstanding.",
+    "options": [
+     "thin",
+     "exhausted",
+     "bitter",
+     "drowsy",
+     "frayed",
+     "dressed",
+     "elderly",
+     "unadorned",
+     "wearying",
+     "carried"
+    ],
+    "probs": [
+     0.04,
+     0.82,
+     0.02,
+     0.02,
+     0.04,
+     0.01,
+     0.02,
+     0.01,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "a shift from her husband's dread to Mrs. Dagley speaking before he could.",
+     "a shift from Mrs. Dagley's dread to her husband speaking before she could.",
+     "a shift from Mrs. Dagley's dread to her relief at her husband's kindness.",
+     "that Mrs. Dagley's low spirits caused her husband to answer her kindly.",
+     "that Mrs. Dagley had quarreled with her husband after he came home.",
+     "that her husband had answered questions asked of him at church.",
+     "that her husband shared her hope that the day would go better.",
+     "that her husband had prepared an apology for their earlier misunderstanding.",
+     "a complete change in the novel's tone from gloom to light comedy.",
+     "a jump in time from that day to the next Sunday at church."
+    ],
+    "probs": [
+     0.04,
+     0.8,
+     0.04,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.01,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Excerpt from Middlemarch (George Eliot): an adult domestic scene with no objectionable content. The idiom \"was beforehand in answering\" (spoke first, anticipating her) is archaic but readers aged 16 to 18 can work it out from context.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Mrs. Dagley, worn down by a joyless life and a recent quarrel, expects bad news.",
     "evidence": [
      "s1"
     ],
@@ -383,62 +841,89 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He had told his wife that he expected the worst.",
-      "obviousWithoutReading": false
+      "choice": "Mrs. Dagley's low spirits caused the quarrel she had with her husband.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He had asked his wife to get ready for church.",
-      "obviousWithoutReading": false
+      "choice": "Mrs. Dagley owns no Sunday clothes that please her as she prepares for church.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He and his wife had agreed to avoid any argument.",
-      "obviousWithoutReading": false
+      "choice": "Mrs. Dagley, worn down by a joyless life, hopes her husband brings good news.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The answer is stated directly in s1. Choice B gives her expectation to him. Choice C reuses the church detail."
+    "note": "The key paraphrases \"expecting the worst\" as \"expects bad news.\" That is slightly narrower than the text, because she may be dreading his temper rather than news, but it is still clearly the best choice. Choice A reverses the cause: the text gives the quarrel and her low spirits side by side but never says one caused the other. Choice C is a true detail from a subordinate clause, not the main point. Choice D contradicts \"expecting the worst.\""
    },
    {
-    "n": 3,
-    "choice": "It was full of hard work and gave her little joy.",
+    "n": 2,
+    "choice": "exhausted",
     "evidence": [
      "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "It was centered mainly on her duties at church.",
-      "obviousWithoutReading": false
+      "choice": "thin",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It was hard mostly because her husband was cruel.",
-      "obviousWithoutReading": false
+      "choice": "drowsy",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "It was busy but brought her many small pleasures.",
-      "obviousWithoutReading": false
+      "choice": "frayed",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "There is exactly one defensible answer, but the key is a close paraphrase of 'Overworked' and 'pleasure had so entirely vanished.' That makes this a literal detail question, not a strongest-inference question at T7. To test inference, ask what the Sunday-clothes detail suggests about her, or what her expecting the worst suggests about the marriage. Choice C goes beyond the text: one misunderstanding does not show cruelty."
+    "note": "This is a good multiple-meaning item. \"Frayed\" is the fabric sense of \"worn,\" and the nearby mention of Sunday clothes makes it tempting. \"Thin\" is tempting because it sits right beside \"worn\" in the text, but it is a separate adjective. The surrounding words \"overworked\" and \"from whose life pleasure had... vanished\" support \"exhausted.\" \"Drowsy\" is too weak and is not suggested by the text."
+   },
+   {
+    "n": 3,
+    "choice": "a shift from Mrs. Dagley's dread to her husband speaking before she could.",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "a shift from her husband's dread to Mrs. Dagley speaking before he could.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "a shift from Mrs. Dagley's dread to her relief at her husband's kindness.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "that Mrs. Dagley's low spirits caused her husband to answer her kindly.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "\"Was beforehand in answering\" means the husband spoke first. Students must decode this archaic phrase, which is a fair challenge at this level. Choice A swaps the two people. Choice C invents relief and kindness that the text does not mention. Choice D invents both a cause and kindness, and it does not describe what \"But\" does, so it is unlikely to tempt a reader who has the text."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "middlemarch-t7-015#0",
-   "choice": "Mrs. Dagley, worn out by a joyless life, was already upset and expecting trouble.",
-   "confidence": 0.5,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
    "id": "middlemarch-t7-015#1",
-   "choice": "He and his wife had already had a misunderstanding.",
-   "confidence": 0.35,
+   "choice": "exhausted",
+   "confidence": 0.5,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -446,10 +931,53 @@
   },
   {
    "id": "middlemarch-t7-015#2",
-   "choice": "It was full of hard work and gave her little joy.",
-   "confidence": 0.7,
+   "choice": "a shift from Mrs. Dagley's dread to her husband speaking before she could.",
+   "confidence": 0.5,
+   "basis": "wording",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "middlemarch-t7-015#0",
+   "choice": "Mrs. Dagley, worn down by a joyless life and a recent quarrel, expects bad news.",
+   "confidence": 0.75,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "middlemarch-t7-015#0",
+   "choice": "Mrs. Dagley, worn down by a joyless life and a recent quarrel, expects bad news.",
+   "confidence": 0.45,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "middlemarch-t7-015#1",
+   "choice": "exhausted",
+   "confidence": 0.7,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "middlemarch-t7-015#2",
+   "choice": "a shift from Mrs. Dagley's dread to her relief at her husband's kindness.",
+   "confidence": 0.5,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

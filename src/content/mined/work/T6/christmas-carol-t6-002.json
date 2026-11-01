@@ -1,6 +1,7 @@
 {
  "id": "christmas-carol-t6-002",
  "band": "T6",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -464,58 +465,318 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": [
+      "Not a content concern: the excerpt seems to be missing a line between s4 and s5. The Ghost's question about what evidence Scrooge has beyond his senses is gone, so s4 and s5 seem to contradict each other. The questions below avoid s4 to s6.",
+      "The ghost scene is eerie, with mention of 'terror' and an 'infernal atmosphere', but it is only mildly frightening and suitable for ages 14 to 16. There is no violence, slurs or romance."
+     ]
+    },
+    "skills": [
+     {
+      "skill": "characters.sequence-cause@T6",
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "why": "s12 states directly why Scrooge makes jokes: to distract himself and hold down his terror."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "evidence": [
+       "s13"
+      ],
+      "why": "'Play the very deuce with him' is an idiom whose meaning (badly upset him) is clear from the context of the staring eyes and silence."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "evidence": [
+       "s14",
+       "s15"
+      ],
+      "why": "The moving hair and tassels on a motionless ghost support the conclusion that the ghost has its own strange atmosphere, which the reader must connect across two sentences."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.sequence-cause@T6",
+      "prompt": "According to the passage, why does Scrooge make jokes about the ghost?",
+      "answer": "to keep his own fear under control",
+      "lures": [
+       [
+        "to make the ghost angry so it leaves",
+        "plausible"
+       ],
+       [
+        "because he is in a cheerful, playful mood",
+        "opposite"
+       ],
+       [
+        "because he truly thinks it is spoiled food",
+        "reported"
+       ]
+      ],
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 12 says he tried to be smart to distract himself and keep down his terror."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "prompt": "Scrooge feels that sitting in silence and staring at the ghost's eyes would \"play... the very deuce with him.\" This phrase means the silence would",
+      "answer": "badly upset and unsettle him",
+      "lures": [
+       [
+        "make him play a game of cards",
+        "literal"
+       ],
+       [
+        "make him feel calm and rested",
+        "opposite"
+       ],
+       [
+        "make him bored and sleepy",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s13"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 13 links the phrase to staring at 'fixed glazed eyes', and sentence 12 shows Scrooge is already full of terror, so the phrase means it would upset him badly."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "The ghost's hair and tassels keep moving even though it sits perfectly still. This detail most strongly suggests that",
+      "answer": "the ghost carries its own strange air around with it",
+      "lures": [
+       [
+        "the fire is sending hot air across the whole room",
+        "plausible"
+       ],
+       [
+        "the ghost is restless and cannot keep its body still",
+        "opposite"
+       ],
+       [
+        "Scrooge can feel a hot wind blowing from the ghost",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s14",
+       "s15"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 14 mentions the ghost's 'atmosphere of its own', and sentence 15 says it sat motionless while its hair moved and that Scrooge could not feel this himself."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Content suits ages 14 to 16. The passage has a transcription error: [s4] and [s5] are two Scrooge replies in a row. The Ghost's question between them is missing (\"What evidence would you have of my reality beyond that of your senses?\"). Without it, \"I don't know\" and the Ghost's follow-up \"Why do you doubt your senses?\" lose their setup. Restore the line before use. None of the three questions depends on it.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "to keep his own fear under control",
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "because he truly thinks it is spoiled food",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "because he is in a cheerful, playful mood",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "to make the ghost angry so it leaves",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "[s12] states the cause directly: he joked \"as a means of distracting his own attention, and keeping down his terror.\" [s11] rules out a playful mood. The lures are plausible and well built."
+     },
+     {
+      "n": 2,
+      "choice": "badly upset and unsettle him",
+      "evidence": [
+       "s13",
+       "s12"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "make him feel calm and rested",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "make him play a game of cards",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "make him bored and sleepy",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only one answer is defensible. However, the prompt itself mentions staring silently at a ghost's eyes, so a reader can rule out \"calm and rested\" without the passage. \"Play a game of cards\" is a literal-reading trap that reads as a joke. The item can largely be answered from the prompt alone. Use lures that fit the frightening context, such as \"make him laugh out loud\" or \"make him angry at the ghost.\""
+     },
+     {
+      "n": 3,
+      "choice": "the ghost carries its own strange air around with it",
+      "evidence": [
+       "s14",
+       "s15"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "Scrooge can feel a hot wind blowing from the ghost",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the ghost is restless and cannot keep its body still",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "the fire is sending hot air across the whole room",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The answer is correct and the only defensible one. [s15] contradicts the hot-wind lure (\"Scrooge could not feel it himself\"). But [s14] states the conclusion outright (\"provided with an infernal atmosphere of its own\"), and [s15] says \"this was clearly the case.\" That makes this literal recall, not strongest-inference. The \"restless\" lure contradicts the prompt's own \"sits perfectly still.\" For a real inference item, ask what this detail suggests about how Scrooge feels, or why the narrator calls the atmosphere \"infernal.\""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "christmas-carol-t6-002#0",
+     "choice": "to keep his own fear under control",
+     "confidence": 0.75,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "christmas-carol-t6-002#1",
+     "choice": "badly upset and unsettle him",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "christmas-carol-t6-002#2",
+     "choice": "the ghost carries its own strange air around with it",
+     "confidence": 0.8,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
    "issues": [
-    "Not a content concern: the excerpt seems to be missing a line between s4 and s5. The Ghost's question about what evidence Scrooge has beyond his senses is gone, so s4 and s5 seem to contradict each other. The questions below avoid s4 to s6.",
-    "The ghost scene is eerie, with mention of 'terror' and an 'infernal atmosphere', but it is only mildly frightening and suitable for ages 14 to 16. There is no violence, slurs or romance."
+    "Text-integrity note, not a content concern: a line seems to be missing between s4 and s5. Scrooge says both \"I don't\" and \"I don't know\" in a row, so s5 answers a question that isn't in the excerpt. Restore the missing line or treat s4-s6 with care.",
+    "Content: the scene is mildly spooky (a ghost, 'fixed glazed eyes', 'infernal atmosphere') but has no violence, gore, slurs or romance. It is suitable for readers aged 14 to 16."
    ]
   },
   "skills": [
+   {
+    "skill": "sentences.sentence-meaning@T6",
+    "evidence": [
+     "s1"
+    ],
+    "why": "s1 is a long sentence with old-fashioned wording ('in a condition to take a chair', 'the necessity of an embarrassing explanation'). Restating it in plain words is a fair task."
+   },
    {
     "skill": "characters.sequence-cause@T6",
     "evidence": [
      "s11",
      "s12"
     ],
-    "why": "s12 states directly why Scrooge makes jokes: to distract himself and hold down his terror."
+    "why": "s12 says outright why Scrooge jokes: to distract himself and keep down his terror. This gives a clear cause, and it differs from the reason he gives the ghost in s7-s10."
    },
    {
     "skill": "words.non-literal@T6",
     "evidence": [
+     "s12",
      "s13"
     ],
-    "why": "'Play the very deuce with him' is an idiom whose meaning (badly upset him) is clear from the context of the staring eyes and silence."
-   },
-   {
-    "skill": "infer.strongest-inference@T6",
-    "evidence": [
-     "s14",
-     "s15"
-    ],
-    "why": "The moving hair and tassels on a motionless ghost support the conclusion that the ghost has its own strange atmosphere, which the reader must connect across two sentences."
+    "why": "'play... the very deuce with him' is an idiom that does not mean what it says. The terror described in s12 shows its real meaning."
    }
   ],
   "questions": [
    {
-    "skill": "characters.sequence-cause@T6",
-    "prompt": "According to the passage, why does Scrooge make jokes about the ghost?",
-    "answer": "to keep his own fear under control",
+    "skill": "sentences.sentence-meaning@T6",
+    "prompt": "The first sentence of the passage, beginning \"Scrooge asked the question,\" mostly means that",
+    "answer": "Scrooge was unsure a see-through ghost could sit and feared an awkward moment",
     "lures": [
      [
-      "to make the ghost angry so it leaves",
+      "the ghost was unsure it could sit and feared it would have to explain why",
+      "reversed"
+     ],
+     [
+      "Scrooge was unsure a see-through ghost could sit and hoped to watch it fall through",
+      "half-right"
+     ],
+     [
+      "Scrooge felt an awkward explanation was needed, which made him doubt the ghost could sit",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "s1 says Scrooge 'didn't know whether a ghost so transparent' could take a chair, and he worried that 'an embarrassing explanation' might follow."
+   },
+   {
+    "skill": "characters.sequence-cause@T6",
+    "prompt": "According to the text, why does Scrooge make jokes about the ghost?",
+    "answer": "to distract himself and keep his fear under control",
+    "lures": [
+     [
+      "to distract himself and make the ghost leave sooner",
+      "half-right"
+     ],
+     [
+      "to stop himself from staring at the ghost's eyes",
+      "scope"
+     ],
+     [
+      "to show the ghost that he was not at all afraid",
       "plausible"
-     ],
-     [
-      "because he is in a cheerful, playful mood",
-      "opposite"
-     ],
-     [
-      "because he truly thinks it is spoiled food",
-      "reported"
      ]
     ],
     "evidence": [
@@ -523,56 +784,32 @@
      "s12"
     ],
     "kind": "stated",
-    "explain": "Sentence 12 says he tried to be smart to distract himself and keep down his terror."
+    "explain": "s12 says he tried to be smart 'as a means of distracting his own attention, and keeping down his terror.'"
    },
    {
     "skill": "words.non-literal@T6",
-    "prompt": "Scrooge feels that sitting in silence and staring at the ghost's eyes would \"play... the very deuce with him.\" This phrase means the silence would",
-    "answer": "badly upset and unsettle him",
+    "prompt": "Scrooge feels that sitting in silence, staring at the ghost's eyes, \"would play... the very deuce with him.\" This phrase means the silence would",
+    "answer": "badly shake his nerves",
     "lures": [
      [
-      "make him play a game of cards",
-      "literal"
+      "cause him some mild unease",
+      "scope"
      ],
      [
-      "make him feel calm and rested",
-      "opposite"
+      "badly shake the ghost's nerves",
+      "reversed"
      ],
      [
-      "make him bored and sleepy",
-      "plausible"
+      "badly upset his stomach",
+      "half-right"
      ]
     ],
     "evidence": [
+     "s12",
      "s13"
     ],
     "kind": "inferred",
-    "explain": "Sentence 13 links the phrase to staring at 'fixed glazed eyes', and sentence 12 shows Scrooge is already full of terror, so the phrase means it would upset him badly."
-   },
-   {
-    "skill": "infer.strongest-inference@T6",
-    "prompt": "The ghost's hair and tassels keep moving even though it sits perfectly still. This detail most strongly suggests that",
-    "answer": "the ghost carries its own strange air around with it",
-    "lures": [
-     [
-      "the fire is sending hot air across the whole room",
-      "plausible"
-     ],
-     [
-      "the ghost is restless and cannot keep its body still",
-      "opposite"
-     ],
-     [
-      "Scrooge can feel a hot wind blowing from the ghost",
-      "opposite"
-     ]
-    ],
-    "evidence": [
-     "s14",
-     "s15"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 14 mentions the ghost's 'atmosphere of its own', and sentence 15 says it sat motionless while its hair moved and that Scrooge could not feel this himself."
+    "explain": "s12 shows that Scrooge is already full of terror and is trying to distract himself, so a silent stare would upset him badly."
    }
   ]
  },
@@ -587,15 +824,297 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T6",
+    "prompt": "The first sentence of the passage, beginning \"Scrooge asked the question,\" mostly means that",
+    "answer": "Scrooge was unsure a see-through ghost could sit and feared an awkward moment",
+    "lures": [
+     [
+      "Scrooge was sure the ghost could not sit and hoped to make it look foolish",
+      "close"
+     ],
+     [
+      "the ghost was unsure it could sit and feared it would have to explain why",
+      "reversed"
+     ],
+     [
+      "Scrooge wanted the ghost to sit closer to the fire so he could see it",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "s1 says Scrooge 'didn't know whether a ghost so transparent' could take a chair, and he worried that 'an embarrassing explanation' might follow."
+   },
+   {
+    "skill": "characters.sequence-cause@T6",
+    "prompt": "According to the text, why does Scrooge make jokes about the ghost?",
+    "answer": "to distract himself and keep his fear under control",
+    "lures": [
+     [
+      "to show the ghost that he was not at all afraid",
+      "plausible"
+     ],
+     [
+      "because he was in a playful, joking mood that night",
+      "opposite"
+     ],
+     [
+      "because an upset stomach had left him feeling silly",
+      "reported"
+     ]
+    ],
+    "evidence": [
+     "s11",
+     "s12"
+    ],
+    "kind": "stated",
+    "explain": "s12 says he tried to be smart 'as a means of distracting his own attention, and keeping down his terror.'"
+   },
+   {
+    "skill": "words.non-literal@T6",
+    "prompt": "Scrooge feels that sitting in silence, staring at the ghost's eyes, \"would play... the very deuce with him.\" This phrase means the silence would",
+    "answer": "badly shake his nerves",
+    "lures": [
+     [
+      "make him want to play cards",
+      "literal"
+     ],
+     [
+      "make the ghost grow angry",
+      "plausible"
+     ],
+     [
+      "help him grow calm again",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s12",
+     "s13"
+    ],
+    "kind": "inferred",
+    "explain": "s12 shows that Scrooge is already full of terror and is trying to distract himself, so a silent stare would upset him badly."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "the ghost sat down by the fireplace as though it were quite used to doing so",
+       "true-irrelevant"
+      ],
+      [
+       "Scrooge was nervous about everything the ghost did from the moment it appeared",
+       "scope"
+      ],
+      [
+       "Scrooge was unsure a see-through ghost could sit and hoped to watch it fall through",
+       "half-right"
+      ],
+      [
+       "Scrooge felt an awkward explanation was needed, which made him doubt the ghost could sit",
+       "reversed"
+      ],
+      [
+       "Scrooge was politely trying to make his unwelcome visitor feel at home by the fire",
+       "plausible"
+      ],
+      [
+       "Scrooge was unsure the ghost was real and feared he was losing his mind",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "because the ghost's hair stirred as if from an oven",
+       "true-irrelevant"
+      ],
+      [
+       "to stop himself from staring at the ghost's eyes",
+       "scope"
+      ],
+      [
+       "to distract himself and make the ghost leave sooner",
+       "half-right"
+      ],
+      [
+       "to distract the ghost and keep its anger under control",
+       "reversed"
+      ],
+      [
+       "because he truly believed the ghost was just bad food",
+       "reported"
+      ],
+      [
+       "because he liked to mock whatever he did not believe in",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "leave the ghost sitting motionless",
+       "true-irrelevant"
+      ],
+      [
+       "cause him some mild unease",
+       "scope"
+      ],
+      [
+       "badly upset his stomach",
+       "half-right"
+      ],
+      [
+       "badly shake the ghost's nerves",
+       "reversed"
+      ],
+      [
+       "summon the devil himself",
+       "literal"
+      ],
+      [
+       "make him look rude",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Scrooge was unsure a see-through ghost could sit and hoped to watch it fall through",
+     "Scrooge was unsure a see-through ghost could sit and feared an awkward moment",
+     "the ghost was unsure it could sit and feared it would have to explain why",
+     "Scrooge was sure the ghost could not sit and hoped to make it look foolish",
+     "Scrooge was unsure the ghost was real and feared he was losing his mind",
+     "the ghost sat down by the fireplace as though it were quite used to doing so",
+     "Scrooge was politely trying to make his unwelcome visitor feel at home by the fire",
+     "Scrooge felt an awkward explanation was needed, which made him doubt the ghost could sit",
+     "Scrooge was nervous about everything the ghost did from the moment it appeared",
+     "Scrooge wanted the ghost to sit closer to the fire so he could see it"
+    ],
+    "probs": [
+     0.04,
+     0.8,
+     0.04,
+     0.02,
+     0.02,
+     0.01,
+     0.02,
+     0.03,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "to stop himself from staring at the ghost's eyes",
+     "because he truly believed the ghost was just bad food",
+     "because he was in a playful, joking mood that night",
+     "to distract the ghost and keep its anger under control",
+     "because the ghost's hair stirred as if from an oven",
+     "because an upset stomach had left him feeling silly",
+     "to distract himself and make the ghost leave sooner",
+     "to distract himself and keep his fear under control",
+     "to show the ghost that he was not at all afraid",
+     "because he liked to mock whatever he did not believe in"
+    ],
+    "probs": [
+     0.02,
+     0.01,
+     0.01,
+     0.02,
+     0.01,
+     0.01,
+     0.05,
+     0.8,
+     0.05,
+     0.02
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "make him look rude",
+     "badly shake the ghost's nerves",
+     "make the ghost grow angry",
+     "badly shake his nerves",
+     "summon the devil himself",
+     "cause him some mild unease",
+     "badly upset his stomach",
+     "make him want to play cards",
+     "leave the ghost sitting motionless",
+     "help him grow calm again"
+    ],
+    "probs": [
+     0.02,
+     0.03,
+     0.01,
+     0.82,
+     0.02,
+     0.05,
+     0.02,
+     0.01,
+     0.01,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "Content suits ages 14 to 16. The passage has a transcription error: [s4] and [s5] are two Scrooge replies in a row. The Ghost's question between them is missing (\"What evidence would you have of my reality beyond that of your senses?\"). Without it, \"I don't know\" and the Ghost's follow-up \"Why do you doubt your senses?\" lose their setup. Restore the line before use. None of the three questions depends on it.",
+  "appropriate": false,
+  "appropriateNote": "The passage is missing a line between s4 and s5. In Dickens's original, the Ghost asks: \"What evidence would you have of my reality beyond that of your senses?\" Without it, Scrooge speaks twice in a row (\"I don't\" / \"I don't know\"), and the Ghost's \"Why do you doubt your senses?\" (s6) has no setup. The passage no longer matches the author's wording and would confuse readers. Restore the line before use. None of the three questions depends on s4 to s6, so the questions can stand once the text is fixed. The content itself suits ages 14 to 16.",
   "questions": [
    {
     "n": 1,
-    "choice": "to keep his own fear under control",
+    "choice": "Scrooge was unsure a see-through ghost could sit and feared an awkward moment",
     "evidence": [
-     "s11",
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Scrooge was unsure a see-through ghost could sit and hoped to watch it fall through",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "the ghost was unsure it could sit and feared it would have to explain why",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Scrooge felt an awkward explanation was needed, which made him doubt the ghost could sit",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Choice C misattributes the doubt because 'find himself' refers to the ghost. Choice D reverses cause and effect. Choice A adds a 'hope' that is not in the text but is not absurd. This is a good sentence-paraphrase item."
+   },
+   {
+    "n": 2,
+    "choice": "to distract himself and keep his fear under control",
+    "evidence": [
      "s12"
     ],
     "oneAnswer": true,
@@ -603,23 +1122,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "because he truly thinks it is spoiled food",
-      "obviousWithoutReading": false
+      "choice": "to stop himself from staring at the ghost's eyes",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "because he is in a cheerful, playful mood",
-      "obviousWithoutReading": false
+      "choice": "to distract himself and make the ghost leave sooner",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "to make the ghost angry so it leaves",
-      "obviousWithoutReading": false
+      "choice": "to show the ghost that he was not at all afraid",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "[s12] states the cause directly: he joked \"as a means of distracting his own attention, and keeping down his terror.\" [s11] rules out a playful mood. The lures are plausible and well built."
+    "note": "s12 states the reason directly ('as a means of distracting his own attention, and keeping down his terror'). Choice A draws on s13, but s13 is about avoiding sitting in silence, not avoiding staring, so it remains wrong. The text never mentions making the ghost leave (choice B). Choice D contradicts s11 and s12. 'According to the text' makes this a cause-from-text item, which fits the skill."
    },
    {
-    "n": 2,
-    "choice": "badly upset and unsettle him",
+    "n": 3,
+    "choice": "badly shake his nerves",
     "evidence": [
      "s13",
      "s12"
@@ -629,63 +1151,32 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "make him feel calm and rested",
-      "obviousWithoutReading": true
+      "choice": "badly shake the ghost's nerves",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "make him play a game of cards",
-      "obviousWithoutReading": true
+      "choice": "cause him some mild unease",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "make him bored and sleepy",
-      "obviousWithoutReading": false
+      "choice": "badly upset his stomach",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only one answer is defensible. However, the prompt itself mentions staring silently at a ghost's eyes, so a reader can rule out \"calm and rested\" without the passage. \"Play a game of cards\" is a literal-reading trap that reads as a joke. The item can largely be answered from the prompt alone. Use lures that fit the frightening context, such as \"make him laugh out loud\" or \"make him angry at the ghost.\""
-   },
-   {
-    "n": 3,
-    "choice": "the ghost carries its own strange air around with it",
-    "evidence": [
-     "s14",
-     "s15"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": false,
-    "lures": [
-     {
-      "choice": "Scrooge can feel a hot wind blowing from the ghost",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "the ghost is restless and cannot keep its body still",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "the fire is sending hot air across the whole room",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The answer is correct and the only defensible one. [s15] contradicts the hot-wind lure (\"Scrooge could not feel it himself\"). But [s14] states the conclusion outright (\"provided with an infernal atmosphere of its own\"), and [s15] says \"this was clearly the case.\" That makes this literal recall, not strongest-inference. The \"restless\" lure contradicts the prompt's own \"sits perfectly still.\" For a real inference item, ask what this detail suggests about how Scrooge feels, or why the narrator calls the atmosphere \"infernal.\""
+    "note": "'Play the very deuce with' is a strong idiom for serious harm, and here it means harm to Scrooge's composure. That fits the terror described in s12. Choice C gets the intensity wrong. Choice D literalizes the stomach talk in s8 and s9. Choice A misreads 'him'. The idiom is dated, but the item is decodable from context, so it is a fair non-literal test at this level."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "christmas-carol-t6-002#0",
-   "choice": "to keep his own fear under control",
-   "confidence": 0.75,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
    "id": "christmas-carol-t6-002#1",
-   "choice": "badly upset and unsettle him",
-   "confidence": 0.9,
+   "choice": "to distract himself and keep his fear under control",
+   "confidence": 0.6,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -693,10 +1184,53 @@
   },
   {
    "id": "christmas-carol-t6-002#2",
-   "choice": "the ghost carries its own strange air around with it",
-   "confidence": 0.8,
+   "choice": "badly shake his nerves",
+   "confidence": 0.85,
+   "basis": "knowledge",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "christmas-carol-t6-002#0",
+   "choice": "Scrooge was unsure a see-through ghost could sit and feared an awkward moment",
+   "confidence": 0.9,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "christmas-carol-t6-002#0",
+   "choice": "Scrooge was unsure a see-through ghost could sit and feared an awkward moment",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "christmas-carol-t6-002#1",
+   "choice": "to distract himself and keep his fear under control",
+   "confidence": 0.7,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "christmas-carol-t6-002#2",
+   "choice": "badly shake his nerves",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

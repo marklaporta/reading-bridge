@@ -1,6 +1,7 @@
 {
  "id": "great-expectations-t7-028",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -230,6 +231,239 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s4"
+      ],
+      "why": "The text states plainly what the narrator saw from the window: two men looking into the boat on the causeway."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s4"
+      ],
+      "why": "'Commanded' is used in its less common sense of 'overlooked' or 'gave a view of,' not 'ordered.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s3",
+       "s4",
+       "s5"
+      ],
+      "why": "The narrator's quiet watchfulness over his 'charge' and the men's narrow focus on the boat suggest he is uneasy about them, though he never says so."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, what did the narrator see when he looked out of the window?",
+      "answer": "two men looking into the boat on the causeway",
+      "lures": [
+       [
+        "two men walking down to the empty landing-place",
+        "opposite"
+       ],
+       [
+        "the inn's sign torn loose by the rising wind",
+        "word-match"
+       ],
+       [
+        "his companion asleep in the boat on the causeway",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 4 says he 'saw two men looking into her,' meaning the boat they had hauled up on the causeway."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in sentence 4, \"commanded\" most nearly means",
+      "answer": "overlooked",
+      "lures": [
+       [
+        "ordered",
+        "plausible"
+       ],
+       [
+        "guarded",
+        "close"
+       ],
+       [
+        "demanded",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "The window 'commanded the causeway,' so from it the narrator could see the boat; the window gave a view of the causeway."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the passage, the narrator most likely watches the two men because he",
+      "answer": "is uneasy about their close interest in his boat",
+      "lures": [
+       [
+        "hopes they will help him launch the boat",
+        "plausible"
+       ],
+       [
+        "expects them to stop and rest at the inn",
+        "plausible"
+       ],
+       [
+        "is eager to wake his companion and set off",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s4",
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "He rises softly so as not to wake his charge, and he notes that the men looked into the boat and 'at nothing else,' which suggests suspicion."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "two men looking into the boat on the causeway",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "two men walking down to the empty landing-place",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "his companion asleep in the boat on the causeway",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the inn's sign torn loose by the rising wind",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Each lure distorts a real detail: s5 says the men did not go to the landing-place, s3 places the sleeping charge indoors, and s2 says the sign was only creaking and banging. This makes them good distractors."
+     },
+     {
+      "n": 2,
+      "choice": "overlooked",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "demanded",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "ordered",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "guarded",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Here \"commanded\" means the window gave a view of the causeway, which is the classic positional sense of the word. 'Guarded' is the strongest lure because it echoes the military sense of commanding a position. But a window cannot guard anything, and the sentence goes on to describe what the narrator saw, so 'overlooked' is the only defensible answer."
+     },
+     {
+      "n": 3,
+      "choice": "is uneasy about their close interest in his boat",
+      "evidence": [
+       "s2",
+       "s3",
+       "s4",
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "is eager to wake his companion and set off",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "expects them to stop and rest at the inn",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "hopes they will help him launch the boat",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The narrator was already startled (s2) and rose softly so his charge would keep sleeping (s3), which rules out wanting to wake him. He notes that the men looked into the boat (s4) and 'looking at nothing else' then left across the marsh (s5). These details point to wariness about the men. Nothing supports the idea that they would rest at the inn or help launch the boat."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-028#0",
+     "choice": "two men looking into the boat on the causeway",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-028#1",
+     "choice": "overlooked",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-028#2",
+     "choice": "is uneasy about their close interest in his boat",
+     "confidence": 0.8,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -239,103 +473,101 @@
   },
   "skills": [
    {
-    "skill": "details.key-details@T7",
-    "evidence": [
-     "s4"
-    ],
-    "why": "The text states plainly what the narrator saw from the window: two men looking into the boat on the causeway."
-   },
-   {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s4"
     ],
-    "why": "'Commanded' is used in its less common sense of 'overlooked' or 'gave a view of,' not 'ordered.'"
+    "why": "In s4, 'commanded' is used in its less common sense of 'had a view over,' so a natural 'most nearly means' question exists."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "evidence": [
+     "s2"
+    ],
+    "why": "S2 directly gives the cause of the narrator being startled: the wind made the inn's sign creak and bang."
    },
    {
     "skill": "infer.strongest-inference@T7",
     "evidence": [
-     "s3",
      "s4",
      "s5"
     ],
-    "why": "The narrator's quiet watchfulness over his 'charge' and the men's narrow focus on the boat suggest he is uneasy about them, though he never says so."
+    "why": "S4 and s5 show the men looking into the boat, looking at nothing else, and then leaving without going to the landing-place, which supports a clear conclusion about their purpose."
    }
   ],
   "questions": [
-   {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, what did the narrator see when he looked out of the window?",
-    "answer": "two men looking into the boat on the causeway",
-    "lures": [
-     [
-      "two men walking down to the empty landing-place",
-      "opposite"
-     ],
-     [
-      "the inn's sign torn loose by the rising wind",
-      "word-match"
-     ],
-     [
-      "his companion asleep in the boat on the causeway",
-      "other-character"
-     ]
-    ],
-    "evidence": [
-     "s4"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 4 says he 'saw two men looking into her,' meaning the boat they had hauled up on the causeway."
-   },
    {
     "skill": "words.multiple-meaning@T7",
     "prompt": "As used in sentence 4, \"commanded\" most nearly means",
     "answer": "overlooked",
     "lures": [
      [
-      "ordered",
-      "plausible"
+      "ruled",
+      "scope"
      ],
      [
-      "guarded",
+      "discerned",
+      "true-irrelevant"
+     ],
+     [
+      "controlled",
       "close"
-     ],
-     [
-      "demanded",
-      "plausible"
      ]
     ],
     "evidence": [
      "s4"
     ],
     "kind": "inferred",
-    "explain": "The window 'commanded the causeway,' so from it the narrator could see the boat; the window gave a view of the causeway."
+    "explain": "The window gave the narrator a view of the causeway, where he could see the boat, so 'commanded' means it overlooked the causeway."
    },
    {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the passage, the narrator most likely watches the two men because he",
-    "answer": "is uneasy about their close interest in his boat",
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the passage, what startled the narrator when he woke?",
+    "answer": "the inn's sign creaking and banging in the wind",
     "lures": [
      [
-      "hopes they will help him launch the boat",
-      "plausible"
+      "the sight of two men looking into their boat",
+      "true-irrelevant"
      ],
      [
-      "expects them to stop and rest at the inn",
-      "plausible"
+      "the general sounds of a stormy night on the marsh",
+      "scope"
      ],
      [
-      "is eager to wake his companion and set off",
-      "opposite"
+      "two men talking loudly together beneath his window",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s3",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 2 says the wind had risen and the sign was creaking and banging, with noises that startled him."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on sentences 4 and 5, which conclusion about the two men is most strongly supported?",
+    "answer": "They had come to the causeway mainly to look at the boat.",
+    "lures": [
+     [
+      "They passed by under the window of the inn called the Ship.",
+      "true-irrelevant"
+     ],
+     [
+      "They reached the boat after first crossing the marsh from the Nore.",
+      "reversed"
+     ],
+     [
+      "They had come to the causeway intending to steal the boat that night.",
+      "close"
+     ]
+    ],
+    "evidence": [
      "s4",
      "s5"
     ],
     "kind": "inferred",
-    "explain": "He rises softly so as not to wake his charge, and he notes that the men looked into the boat and 'at nothing else,' which suggests suspicion."
+    "explain": "The men looked into the boat, looked at nothing else, and then walked off across the marsh without going to the landing-place, so the boat seems to have been their purpose."
    }
   ]
  },
@@ -350,37 +582,266 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "two men looking into the boat on the causeway",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 4, \"commanded\" most nearly means",
+    "answer": "overlooked",
+    "lures": [
+     [
+      "ordered",
+      "plausible"
+     ],
+     [
+      "controlled",
+      "close"
+     ],
+     [
+      "demanded",
+      "plausible"
+     ]
+    ],
     "evidence": [
      "s4"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "inferred",
+    "explain": "The window gave the narrator a view of the causeway, where he could see the boat, so 'commanded' means it overlooked the causeway."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the passage, what startled the narrator when he woke?",
+    "answer": "the inn's sign creaking and banging in the wind",
     "lures": [
-     {
-      "choice": "two men walking down to the empty landing-place",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "his companion asleep in the boat on the causeway",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "the inn's sign torn loose by the rising wind",
-      "obviousWithoutReading": false
-     }
+     [
+      "two men talking loudly together beneath his window",
+      "plausible"
+     ],
+     [
+      "his companion stirring and calling out in his sleep",
+      "opposite"
+     ],
+     [
+      "the light of the clouded moon on his face",
+      "word-match"
+     ]
     ],
-    "note": "Each lure distorts a real detail: s5 says the men did not go to the landing-place, s3 places the sleeping charge indoors, and s2 says the sign was only creaking and banging. This makes them good distractors."
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 2 says the wind had risen and the sign was creaking and banging, with noises that startled him."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on sentences 4 and 5, which conclusion about the two men is most strongly supported?",
+    "answer": "They had come to the causeway mainly to look at the boat.",
+    "lures": [
+     [
+      "They meant to take the boat out to sea toward the Nore.",
+      "word-match"
+     ],
+     [
+      "They were guests of the inn who had gone out for some air.",
+      "plausible"
+     ],
+     [
+      "They saw the narrator watching them from the inn's window.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s5"
+    ],
+    "kind": "inferred",
+    "explain": "The men looked into the boat, looked at nothing else, and then walked off across the marsh without going to the landing-place, so the boat seems to have been their purpose."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "discerned",
+       "true-irrelevant"
+      ],
+      [
+       "startled",
+       "true-irrelevant"
+      ],
+      [
+       "obeyed",
+       "reversed"
+      ],
+      [
+       "ruled",
+       "scope"
+      ],
+      [
+       "summoned",
+       "close"
+      ],
+      [
+       "guarded",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "the sight of two men looking into their boat",
+       "true-irrelevant"
+      ],
+      [
+       "the general sounds of a stormy night on the marsh",
+       "scope"
+      ],
+      [
+       "the inn's sign creaking until it tore loose and fell",
+       "half-right"
+      ],
+      [
+       "his companion, who had been startled awake by the sign",
+       "reversed"
+      ],
+      [
+       "the noise of boats knocking together at the landing-place",
+       "plausible"
+      ],
+      [
+       "a cold wind blowing in through his open window",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "They passed by under the window of the inn called the Ship.",
+       "true-irrelevant"
+      ],
+      [
+       "They looked into the boat and then went down to the landing-place.",
+       "half-right"
+      ],
+      [
+       "They reached the boat after first crossing the marsh from the Nore.",
+       "reversed"
+      ],
+      [
+       "They were searching every boat and building along the shore.",
+       "scope"
+      ],
+      [
+       "They were fishermen making sure the boat was safely moored.",
+       "plausible"
+      ],
+      [
+       "They had come to the causeway intending to steal the boat that night.",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "ruled",
+     "obeyed",
+     "controlled",
+     "demanded",
+     "startled",
+     "ordered",
+     "overlooked",
+     "summoned",
+     "discerned",
+     "guarded"
+    ],
+    "probs": [
+     0.04,
+     0.01,
+     0.08,
+     0.03,
+     0.01,
+     0.03,
+     0.72,
+     0.02,
+     0.03,
+     0.03
+    ]
    },
    {
     "n": 2,
+    "options": [
+     "the sight of two men looking into their boat",
+     "the general sounds of a stormy night on the marsh",
+     "the inn's sign creaking and banging in the wind",
+     "the noise of boats knocking together at the landing-place",
+     "his companion, who had been startled awake by the sign",
+     "a cold wind blowing in through his open window",
+     "the light of the clouded moon on his face",
+     "two men talking loudly together beneath his window",
+     "his companion stirring and calling out in his sleep",
+     "the inn's sign creaking until it tore loose and fell"
+    ],
+    "probs": [
+     0.12,
+     0.08,
+     0.6,
+     0.04,
+     0.02,
+     0.02,
+     0.02,
+     0.04,
+     0.02,
+     0.04
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "They looked into the boat and then went down to the landing-place.",
+     "They passed by under the window of the inn called the Ship.",
+     "They were guests of the inn who had gone out for some air.",
+     "They had come to the causeway intending to steal the boat that night.",
+     "They were fishermen making sure the boat was safely moored.",
+     "They saw the narrator watching them from the inn's window.",
+     "They were searching every boat and building along the shore.",
+     "They reached the boat after first crossing the marsh from the Nore.",
+     "They had come to the causeway mainly to look at the boat.",
+     "They meant to take the boat out to sea toward the Nore."
+    ],
+    "probs": [
+     0.03,
+     0.08,
+     0.03,
+     0.08,
+     0.03,
+     0.03,
+     0.03,
+     0.04,
+     0.6,
+     0.05
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Public-domain passage (Dickens, Great Expectations, ch. 54). Night setting with mild suspense. The vocabulary ('commanded,' 'discern,' 'causeway,' 'the Nore') suits ages 16–18.",
+  "questions": [
+   {
+    "n": 1,
     "choice": "overlooked",
     "evidence": [
      "s4"
@@ -390,47 +851,79 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "demanded",
-      "obviousWithoutReading": false
+      "choice": "ruled",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "ordered",
-      "obviousWithoutReading": false
+      "choice": "controlled",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "guarded",
-      "obviousWithoutReading": false
+      "choice": "discerned",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Here \"commanded\" means the window gave a view of the causeway, which is the classic positional sense of the word. 'Guarded' is the strongest lure because it echoes the military sense of commanding a position. But a window cannot guard anything, and the sentence goes on to describe what the narrator saw, so 'overlooked' is the only defensible answer."
+    "note": "Good multiple-meaning item. A window that 'commanded the causeway' gave a view over it, so 'overlooked' is the only fit. 'Ruled' and 'controlled' are the common senses of 'commanded' and work as lures. 'Discerned' is taken from s5 and is tempting, but a window cannot discern anything."
    },
    {
-    "n": 3,
-    "choice": "is uneasy about their close interest in his boat",
+    "n": 2,
+    "choice": "the inn's sign creaking and banging in the wind",
     "evidence": [
-     "s2",
-     "s3",
-     "s4",
-     "s5"
+     "s2"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "is eager to wake his companion and set off",
-      "obviousWithoutReading": false
+      "choice": "the sight of two men looking into their boat",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "expects them to stop and rest at the inn",
-      "obviousWithoutReading": false
+      "choice": "the general sounds of a stormy night on the marsh",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "hopes they will help him launch the boat",
-      "obviousWithoutReading": false
+      "choice": "two men talking loudly together beneath his window",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "The narrator was already startled (s2) and rose softly so his charge would keep sleeping (s3), which rules out wanting to wake him. He notes that the men looked into the boat (s4) and 'looking at nothing else' then left across the marsh (s5). These details point to wariness about the men. Nothing supports the idea that they would rest at the inn or help launch the boat."
+    "note": "S2 ties the startling noises to the sign. The men are seen only later, in s4, so choice A is a sequence lure. Choice B is a near-miss: the wind is mentioned, but the text names the sign as the source of the noise. The text calls the building 'the house (the Ship)', and 'inn' is a fair gloss. Choice D has no textual basis because no talking is mentioned. Minor issue: the item is listed under the sequence-cause skill, but it is mostly literal recall of s2."
+   },
+   {
+    "n": 3,
+    "choice": "They had come to the causeway mainly to look at the boat.",
+    "evidence": [
+     "s4",
+     "s5"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "They passed by under the window of the inn called the Ship.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "They had come to the causeway intending to steal the boat that night.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "They reached the boat after first crossing the marsh from the Nore.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Flaw: choice A is stated almost word for word in s5 ('passed by under the window'), with the inn's name taken from s2. A stated fact is 'strongly supported,' so a careful student can defend A as the best-supported conclusion. This creates two defensible answers and lets students bypass the inference skill. Fix: replace A with an unsupported claim, for example 'They were guests staying at the inn,' or reword the stem to 'which inference...'. Choice D is well supported by 'looking into her,' 'looking at nothing else,' and the fact that they left without going to the landing-place. Choice B overreaches, because they did not take the boat. Choice C reverses the direction of travel, since they went toward the Nore."
    }
   ]
  },
@@ -438,8 +931,9 @@
  "noPassage": [
   {
    "id": "great-expectations-t7-028#0",
-   "choice": "two men looking into the boat on the causeway",
-   "confidence": 0.6,
+   "choice": "controlled",
+   "confidence": 0.4,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -447,8 +941,9 @@
   },
   {
    "id": "great-expectations-t7-028#1",
-   "choice": "overlooked",
+   "choice": "the sight of two men looking into their boat",
    "confidence": 0.4,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -456,10 +951,43 @@
   },
   {
    "id": "great-expectations-t7-028#2",
-   "choice": "is uneasy about their close interest in his boat",
-   "confidence": 0.8,
+   "choice": "They had come to the causeway mainly to look at the boat.",
+   "confidence": 0.35,
+   "basis": "guess",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "great-expectations-t7-028#0",
+   "choice": "controlled",
+   "confidence": 0.5,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-028#1",
+   "choice": "the sight of two men looking into their boat",
+   "confidence": 0.4,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-028#2",
+   "choice": "They reached the boat after first crossing the marsh from the Nore.",
+   "confidence": 0.3,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

@@ -1,6 +1,7 @@
 {
  "id": "call-of-the-wild-t6-011",
  "band": "T6",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -229,6 +230,233 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T6",
+      "evidence": [
+       "s16"
+      ],
+      "why": "The text states exact distances and rest days, allowing a fair who/what/how-much question."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T6",
+      "evidence": [
+       "s11"
+      ],
+      "why": "Sentence 11 is a long, contrasting sentence whose meaning must be unpacked."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "evidence": [
+       "s17"
+      ],
+      "why": "The phrase 'on their last legs' is an idiom that does not mean what it literally says."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T6",
+      "prompt": "According to the text, how far had the dogs travelled in less than five months?",
+      "answer": "Twenty-five hundred miles",
+      "lures": [
+       [
+        "Eighteen hundred miles",
+        "word-match"
+       ],
+       [
+        "One hundred and forty miles",
+        "other-character"
+       ],
+       [
+        "One hundred and fifteen miles",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s16"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 16 says they had travelled twenty-five hundred miles in less than five months."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T6",
+      "prompt": "What does sentence [s11] mean?",
+      "answer": "Their exhaustion came from months of work, not a short hard burst.",
+      "lures": [
+       [
+        "Their exhaustion came from a short burst and would pass in hours.",
+        "opposite"
+       ],
+       [
+        "They were tired from heavy effort but would recover within hours.",
+        "close"
+       ],
+       [
+        "Their tiredness came from both brief effort and long months of work.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s11"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 11 contrasts quick-recovery tiredness with the lasting drain of months of toil, which is what caused their state."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "prompt": "In sentence [s17], what does \"on their last legs\" mean?",
+      "answer": "nearly worn out and unable to go on",
+      "lures": [
+       [
+        "standing on only their back legs",
+        "literal"
+       ],
+       [
+        "running faster than before",
+        "opposite"
+       ],
+       [
+        "resting their legs after the trip",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s17"
+      ],
+      "kind": "inferred",
+      "explain": "The surrounding text about exhaustion shows the idiom means they were almost too worn out to continue."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Twenty-five hundred miles",
+      "evidence": [
+       "s16"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Eighteen hundred miles",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "One hundred and fifteen miles",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "One hundred and forty miles",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "All distractors use numbers drawn from the text, so none are obvious without reading. Exactly one correct answer from s16."
+     },
+     {
+      "n": 2,
+      "choice": "Their exhaustion came from months of work, not a short hard burst.",
+      "evidence": [
+       "s11"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Their exhaustion came from a short burst and would pass in hours.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Their tiredness came from both brief effort and long months of work.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "They were tired from heavy effort but would recover within hours.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s11 explicitly contrasts brief/excessive effort with slow prolonged drainage; only the chosen paraphrase is defensible."
+     },
+     {
+      "n": 3,
+      "choice": "nearly worn out and unable to go on",
+      "evidence": [
+       "s17",
+       "s18"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "running faster than before",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "standing on only their back legs",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "resting their legs after the trip",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Tests the idiom; context (s17-s18) confirms near-collapse. Distractors are plausible literal misreadings, not obviously wrong."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "call-of-the-wild-t6-011#0",
+     "choice": "Twenty-five hundred miles",
+     "confidence": 0.55,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "call-of-the-wild-t6-011#1",
+     "choice": "Their exhaustion came from months of work, not a short hard burst.",
+     "confidence": 0.75,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "call-of-the-wild-t6-011#2",
+     "choice": "nearly worn out and unable to go on",
+     "confidence": 0.95,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -238,99 +466,105 @@
   },
   "skills": [
    {
-    "skill": "details.key-details@T6",
+    "skill": "characters.sequence-cause@T6",
     "evidence": [
+     "s15",
      "s16"
     ],
-    "why": "The text states exact distances and rest days, allowing a fair who/what/how-much question."
+    "why": "Sentence 15 says 'there was reason for it' and sentence 16 gives the cause: long travel with almost no rest."
+   },
+   {
+    "skill": "words.non-literal@T6",
+    "evidence": [
+     "s17",
+     "s12",
+     "s13"
+    ],
+    "why": "'On their last legs' is an idiom; the sentences around it show it means close to giving out."
    },
    {
     "skill": "sentences.sentence-meaning@T6",
     "evidence": [
      "s11"
     ],
-    "why": "Sentence 11 is a long, contrasting sentence whose meaning must be unpacked."
-   },
-   {
-    "skill": "words.non-literal@T6",
-    "evidence": [
-     "s17"
-    ],
-    "why": "The phrase 'on their last legs' is an idiom that does not mean what it literally says."
+    "why": "Sentence 11 is long and contrasts two kinds of tiredness, so it fits a paraphrase question."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T6",
-    "prompt": "According to the text, how far had the dogs travelled in less than five months?",
-    "answer": "Twenty-five hundred miles",
+    "skill": "characters.sequence-cause@T6",
+    "prompt": "According to the passage, why were the dogs so worn out when they reached Skaguay?",
+    "answer": "They had pulled the sled a very long way with very little rest.",
     "lures": [
      [
-      "Eighteen hundred miles",
-      "word-match"
+      "They had pulled the mail sled for thirty days from Dawson to Skaguay.",
+      "scope"
      ],
      [
-      "One hundred and forty miles",
-      "other-character"
+      "Buck had dropped from one hundred forty pounds to one hundred fifteen.",
+      "true-irrelevant"
      ],
      [
-      "One hundred and fifteen miles",
-      "other-character"
+      "They had pulled the sled at top speed over steep and icy mountain passes.",
+      "close"
      ]
     ],
     "evidence": [
+     "s15",
      "s16"
     ],
     "kind": "stated",
-    "explain": "Sentence 16 says they had travelled twenty-five hundred miles in less than five months."
+    "explain": "Sentence 16 says they went twenty-five hundred miles in under five months with only five days' rest in the last eighteen hundred."
+   },
+   {
+    "skill": "words.non-literal@T6",
+    "prompt": "In sentence 17, the phrase \"on their last legs\" suggests that the dogs",
+    "answer": "were close to giving out completely",
+    "lures": [
+     [
+      "were tired after a long day's run",
+      "scope"
+     ],
+     [
+      "were close to giving out from injuries",
+      "half-right"
+     ],
+     [
+      "were near the end of their long trip",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s17",
+     "s12",
+     "s13"
+    ],
+    "kind": "inferred",
+    "explain": "Sentences 12 and 13 say no strength was left, so 'on their last legs' means almost unable to go on."
    },
    {
     "skill": "sentences.sentence-meaning@T6",
-    "prompt": "What does sentence [s11] mean?",
-    "answer": "Their exhaustion came from months of work, not a short hard burst.",
+    "prompt": "Which choice best states what sentence 11 means?",
+    "answer": "Their tiredness came from months of hard work and would not pass quickly.",
     "lures": [
      [
-      "Their exhaustion came from a short burst and would pass in hours.",
+      "Their feet fell heavily on the trail, which doubled each day's fatigue for them.",
+      "true-irrelevant"
+     ],
+     [
+      "Their tiredness came from months of hard work and was mostly in their sore feet.",
+      "half-right"
+     ],
+     [
+      "Their tiredness came from one hard day and would pass in a few hours.",
       "opposite"
-     ],
-     [
-      "They were tired from heavy effort but would recover within hours.",
-      "close"
-     ],
-     [
-      "Their tiredness came from both brief effort and long months of work.",
-      "close"
      ]
     ],
     "evidence": [
      "s11"
     ],
-    "kind": "inferred",
-    "explain": "Sentence 11 contrasts quick-recovery tiredness with the lasting drain of months of toil, which is what caused their state."
-   },
-   {
-    "skill": "words.non-literal@T6",
-    "prompt": "In sentence [s17], what does \"on their last legs\" mean?",
-    "answer": "nearly worn out and unable to go on",
-    "lures": [
-     [
-      "standing on only their back legs",
-      "literal"
-     ],
-     [
-      "running faster than before",
-      "opposite"
-     ],
-     [
-      "resting their legs after the trip",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s17"
-    ],
-    "kind": "inferred",
-    "explain": "The surrounding text about exhaustion shows the idiom means they were almost too worn out to continue."
+    "kind": "stated",
+    "explain": "Sentence 11 says their tiredness came from months of toil, not from a short effort that heals in hours."
    }
   ]
  },
@@ -345,38 +579,330 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "characters.sequence-cause@T6",
+    "prompt": "According to the passage, why were the dogs so worn out when they reached Skaguay?",
+    "answer": "They had pulled the sled a very long way with very little rest.",
+    "lures": [
+     [
+      "They had run one short race at full speed that same morning.",
+      "opposite"
+     ],
+     [
+      "They had been sick with a fever for many days on the trail.",
+      "plausible"
+     ],
+     [
+      "Pike kept faking a hurt leg, which slowed the whole team down.",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s15",
+     "s16"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 16 says they went twenty-five hundred miles in under five months with only five days' rest in the last eighteen hundred."
+   },
+   {
+    "skill": "words.non-literal@T6",
+    "prompt": "In sentence 17, the phrase \"on their last legs\" suggests that the dogs",
+    "answer": "were close to giving out completely",
+    "lures": [
+     [
+      "were standing only on their back legs",
+      "literal"
+     ],
+     [
+      "had each hurt one of their legs",
+      "true-irrelevant"
+     ],
+     [
+      "were near the end of their long trip",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s17",
+     "s12",
+     "s13"
+    ],
+    "kind": "inferred",
+    "explain": "Sentences 12 and 13 say no strength was left, so 'on their last legs' means almost unable to go on."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T6",
+    "prompt": "Which choice best states what sentence 11 means?",
+    "answer": "Their tiredness came from months of hard work and would not pass quickly.",
+    "lures": [
+     [
+      "Their tiredness came from one hard day and would pass in a few hours.",
+      "opposite"
+     ],
+     [
+      "Their tiredness came from months of hard work but would pass overnight.",
+      "half-right"
+     ],
+     [
+      "Their tiredness came from their injuries and would take months to heal.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s11"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 11 says their tiredness came from months of toil, not from a short effort that heals in hours."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Buck had dropped from one hundred forty pounds to one hundred fifteen.",
+       "true-irrelevant"
+      ],
+      [
+       "They had pulled the sled a very long way but rested often along it.",
+       "half-right"
+      ],
+      [
+       "They had lost so much weight that even the light mail sled wore them out.",
+       "reversed"
+      ],
+      [
+       "They had pulled the mail sled for thirty days from Dawson to Skaguay.",
+       "scope"
+      ],
+      [
+       "They had been given too little food to eat on the cold northern trail.",
+       "plausible"
+      ],
+      [
+       "They had pulled the sled at top speed over steep and icy mountain passes.",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "had traveled twenty-five hundred miles",
+       "true-irrelevant"
+      ],
+      [
+       "were tired after a long day's run",
+       "scope"
+      ],
+      [
+       "were close to giving out from injuries",
+       "half-right"
+      ],
+      [
+       "were wearing out the drivers behind them",
+       "reversed"
+      ],
+      [
+       "had only a few working legs left",
+       "literal"
+      ],
+      [
+       "were getting too old for sled work",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "Their feet fell heavily on the trail, which doubled each day's fatigue for them.",
+       "true-irrelevant"
+      ],
+      [
+       "Their tiredness came only from the last thirty days between Dawson and Skaguay.",
+       "scope"
+      ],
+      [
+       "Their tiredness came from months of hard work and was mostly in their sore feet.",
+       "half-right"
+      ],
+      [
+       "Brief hard effort takes months to recover from, while long toil passes in hours.",
+       "reversed"
+      ],
+      [
+       "Their tiredness came from the bitter cold and would pass once spring arrived.",
+       "plausible"
+      ],
+      [
+       "Their tiredness came from too little food and would pass once they ate well.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "They had pulled the sled at top speed over steep and icy mountain passes.",
+     "They had lost so much weight that even the light mail sled wore them out.",
+     "They had pulled the sled a very long way with very little rest.",
+     "They had been sick with a fever for many days on the trail.",
+     "Pike kept faking a hurt leg, which slowed the whole team down.",
+     "They had run one short race at full speed that same morning.",
+     "Buck had dropped from one hundred forty pounds to one hundred fifteen.",
+     "They had been given too little food to eat on the cold northern trail.",
+     "They had pulled the sled a very long way but rested often along it.",
+     "They had pulled the mail sled for thirty days from Dawson to Skaguay."
+    ],
+    "probs": [
+     0.04,
+     0.03,
+     0.8,
+     0.01,
+     0.01,
+     0.01,
+     0.03,
+     0.02,
+     0.01,
+     0.04
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "were getting too old for sled work",
+     "were wearing out the drivers behind them",
+     "were close to giving out from injuries",
+     "had each hurt one of their legs",
+     "had traveled twenty-five hundred miles",
+     "had only a few working legs left",
+     "were tired after a long day's run",
+     "were near the end of their long trip",
+     "were standing only on their back legs",
+     "were close to giving out completely"
+    ],
+    "probs": [
+     0.01,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.01,
+     0.03,
+     0.06,
+     0.01,
+     0.82
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "Their feet fell heavily on the trail, which doubled each day's fatigue for them.",
+     "Their tiredness came from their injuries and would take months to heal.",
+     "Their tiredness came from months of hard work but would pass overnight.",
+     "Their tiredness came only from the last thirty days between Dawson and Skaguay.",
+     "Their tiredness came from too little food and would pass once they ate well.",
+     "Their tiredness came from one hard day and would pass in a few hours.",
+     "Their tiredness came from months of hard work and would not pass quickly.",
+     "Brief hard effort takes months to recover from, while long toil passes in hours.",
+     "Their tiredness came from the bitter cold and would pass once spring arrived.",
+     "Their tiredness came from months of hard work and was mostly in their sore feet."
+    ],
+    "probs": [
+     0.04,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.86,
+     0.01,
+     0.01,
+     0.03
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Public-domain excerpt (London, The Call of the Wild) describing exhausted, injured sled dogs. The hardship is described plainly, with nothing graphic. It suits ages 14–16, and the older wording ('malingerer', 'feigned', 'traces taut') is understandable in context.",
   "questions": [
    {
     "n": 1,
-    "choice": "Twenty-five hundred miles",
+    "choice": "They had pulled the sled a very long way with very little rest.",
     "evidence": [
-     "s16"
+     "s15",
+     "s16",
+     "s11"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Eighteen hundred miles",
-      "obviousWithoutReading": false
+      "choice": "They had pulled the sled at top speed over steep and icy mountain passes.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "One hundred and fifteen miles",
-      "obviousWithoutReading": false
+      "choice": "Buck had dropped from one hundred forty pounds to one hundred fifteen.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "One hundred and forty miles",
-      "obviousWithoutReading": false
+      "choice": "They had pulled the mail sled for thirty days from Dawson to Skaguay.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "All distractors use numbers drawn from the text, so none are obvious without reading. Exactly one correct answer from s16."
+    "note": "s15–s16 give the reason directly: 2,500 miles in under five months, with only five days' rest during the last 1,800 miles. D is a strong lure because s1 does state the thirty-day trip. The text, however, says the tiredness came from 'months of toil' (s11), not a single thirty-day run, so D is not the stated cause. C is a symptom of the exhaustion, not its cause, and it applies only to Buck. A is never mentioned, so a reader with the text would be unlikely to choose it."
    },
    {
     "n": 2,
-    "choice": "Their exhaustion came from months of work, not a short hard burst.",
+    "choice": "were close to giving out completely",
+    "evidence": [
+     "s17",
+     "s12",
+     "s13",
+     "s18"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "were close to giving out from injuries",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "were tired after a long day's run",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "were near the end of their long trip",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The idiom means near total collapse, which s12–s13 and s18 support ('no reserve strength', could barely keep the traces taut). A is a good lure because s5–s6 mention injuries, but s10 says nothing was wrong except dead tiredness. B contradicts s11. C is the tempting literal reading, since the dogs had just arrived."
+   },
+   {
+    "n": 3,
+    "choice": "Their tiredness came from months of hard work and would not pass quickly.",
     "evidence": [
      "s11"
     ],
@@ -385,45 +911,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Their exhaustion came from a short burst and would pass in hours.",
-      "obviousWithoutReading": false
+      "choice": "Their feet fell heavily on the trail, which doubled each day's fatigue for them.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Their tiredness came from both brief effort and long months of work.",
-      "obviousWithoutReading": false
+      "choice": "Their tiredness came from one hard day and would pass in a few hours.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "They were tired from heavy effort but would recover within hours.",
-      "obviousWithoutReading": false
+      "choice": "Their tiredness came from months of hard work and was mostly in their sore feet.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s11 explicitly contrasts brief/excessive effort with slow prolonged drainage; only the chosen paraphrase is defensible."
-   },
-   {
-    "n": 3,
-    "choice": "nearly worn out and unable to go on",
-    "evidence": [
-     "s17",
-     "s18"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "running faster than before",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "standing on only their back legs",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "resting their legs after the trip",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Tests the idiom; context (s17-s18) confirms near-collapse. Distractors are plausible literal misreadings, not obviously wrong."
+    "note": "s11 contrasts brief effort, from which recovery takes hours, with months of toil, from which recovery is slow, and says the dogs' tiredness was the second kind. A paraphrases s9, not s11. B restates the kind of tiredness s11 rules out, which can catch a reader who stops at the first clause. D begins correctly but adds a detail about the feet that s11 does not say, and s14 says every muscle and cell was tired."
    }
   ]
  },
@@ -431,8 +934,9 @@
  "noPassage": [
   {
    "id": "call-of-the-wild-t6-011#0",
-   "choice": "Twenty-five hundred miles",
-   "confidence": 0.55,
+   "choice": "They had pulled the sled a very long way with very little rest.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -440,8 +944,9 @@
   },
   {
    "id": "call-of-the-wild-t6-011#1",
-   "choice": "Their exhaustion came from months of work, not a short hard burst.",
+   "choice": "were close to giving out completely",
    "confidence": 0.75,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -449,10 +954,43 @@
   },
   {
    "id": "call-of-the-wild-t6-011#2",
-   "choice": "nearly worn out and unable to go on",
-   "confidence": 0.95,
+   "choice": "Their tiredness came from months of hard work and would not pass quickly.",
+   "confidence": 0.9,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "call-of-the-wild-t6-011#0",
+   "choice": "They had pulled the sled a very long way with very little rest.",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "call-of-the-wild-t6-011#1",
+   "choice": "were close to giving out completely",
+   "confidence": 0.7,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "call-of-the-wild-t6-011#2",
+   "choice": "Their tiredness came from months of hard work and would not pass quickly.",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

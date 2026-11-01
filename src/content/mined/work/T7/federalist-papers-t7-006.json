@@ -1,11 +1,7 @@
 {
  "id": "federalist-papers-t7-006",
  "band": "T7",
- "force": [
-  "argument.claims-evidence@T7",
-  "argument.evaluate@T7",
-  "details.cite-evidence@T7"
- ],
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -469,6 +465,167 @@
      "graphVersion": 2
     }
    }
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence states an objection and gives its reasoning: a disaffected state could obstruct the Union's laws, which would bring the matter to force."
+     },
+     {
+      "skill": "argument.evaluate@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The objection makes a clear prediction, that an unhappy state could block national laws and force a clash, so a hypothetical finding can directly support it."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "prompt": "According to the objection in the sentence, why might the plan still lead to the use of force?",
+      "answer": "An unhappy state could block national laws from being carried out.",
+      "lures": [
+       [
+        "The national government would refuse to obey its own laws.",
+        "other-character"
+       ],
+       [
+        "The opposite plan is already blamed for needing force.",
+        "word-match"
+       ],
+       [
+        "Every state would gladly accept the authority of the Union.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says a disaffected state 'could at any time obstruct the execution of its laws' and so 'bring the matter to the same issue of force.'"
+     },
+     {
+      "skill": "argument.evaluate@T7",
+      "prompt": "The sentence describes an objection: a state unhappy with the Union could block its laws and bring things to a use of force. Which finding, if true, would most directly support this objection?",
+      "answer": "An unhappy state blocked a national law from being carried out, and force followed.",
+      "lures": [
+       [
+        "A state that disliked a national law still allowed it to be carried out.",
+        "opposite"
+       ],
+       [
+        "A state wrote its own laws on matters the national government ignored.",
+        "plausible"
+       ],
+       [
+        "Many citizens of one state said they felt unhappy with the national government.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The objection predicts that a disaffected state would 'obstruct the execution of its laws' and lead to force, and only the answer shows both of these happening."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "An unhappy state could block national laws from being carried out.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The national government would refuse to obey its own laws.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The opposite plan is already blamed for needing force.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Every state would gladly accept the authority of the Union.",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "The key matches 'if any State should be disaffected… it could… obstruct the execution of its laws.' The third choice is a good distractor: it repeats a real detail from the sentence ('the opposite scheme is reproached'), but that detail describes the other plan and does not explain why this plan leads to force. The fourth choice contradicts the premise of the question. It gives no reason for force, so a test-taker can rule it out without reading. Consider replacing it with a plausible mechanism, such as 'States would compete with one another for national funds.'"
+     },
+     {
+      "n": 2,
+      "choice": "An unhappy state blocked a national law from being carried out, and force followed.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A state wrote its own laws on matters the national government ignored.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Many citizens of one state said they felt unhappy with the national government.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A state that disliked a national law still allowed it to be carried out.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Exactly one answer is defensible. The second choice shows discontent but no obstruction and no force. The fourth choice weakens the objection. The first choice does not involve blocking at all. Concern: the key repeats the stem's own paraphrase almost word for word ('unhappy', 'block', 'carried out', 'force'), so it can be found by word matching. Also, because the stem restates the objection in full, the item can be answered without reading s1. Suggestion: reword the key, for example 'When one state stopped federal officers from enforcing a tax law, the national government sent troops to compel compliance.' Also give one distractor some of that surface wording, for example a state that blocked a law, after which the dispute was settled peacefully in court."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "federalist-papers-t7-006#0",
+     "choice": "An unhappy state could block national laws from being carried out.",
+     "confidence": 0.8,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-006#1",
+     "choice": "An unhappy state blocked a national law from being carried out, and force followed.",
+     "confidence": 0.9,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -478,60 +635,91 @@
   },
   "skills": [
    {
-    "skill": "argument.claims-evidence@T7",
+    "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence states an objection and gives its reasoning: a disaffected state could obstruct the Union's laws, which would bring the matter to force."
+    "why": "The single sentence is long, uses old-fashioned wording and nested clauses, so restating its meaning plainly is a fair task."
    },
    {
-    "skill": "argument.evaluate@T7",
+    "skill": "structure.text-structure@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The objection makes a clear prediction, that an unhappy state could block national laws and force a clash, so a hypothetical finding can directly support it."
+    "why": "The opening 'it may perhaps be objected' shows the sentence raises a possible objection to the reasoning that came before it."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "'Issue' has several common meanings, and here it means outcome or result ('bring the matter to the same issue of force')."
    }
   ],
   "questions": [
    {
-    "skill": "argument.claims-evidence@T7",
-    "prompt": "According to the objection in the sentence, why might the plan still lead to the use of force?",
-    "answer": "An unhappy state could block national laws from being carried out.",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what the sentence means?",
+    "answer": "A critic might say a state opposed to the Union could block its laws and still make force necessary.",
     "lures": [
      [
-      "The national government would refuse to obey its own laws.",
-      "other-character"
+      "Hamilton insists that a state opposed to the Union could block its laws and still make force necessary.",
+      "reversed"
      ],
      [
-      "The opposite plan is already blamed for needing force.",
-      "word-match"
+      "A critic might say that the Union could block a state's laws and so make force necessary.",
+      "reversed"
      ],
      [
-      "Every state would gladly accept the authority of the Union.",
+      "A critic might say force used by the Union could turn a state against obeying its laws.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence says a 'disaffected' state could 'obstruct the execution of its laws' and bring things to 'the same issue of force.'"
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "The main function of the sentence is to",
+    "answer": "present a possible objection to the reasoning that came before it",
+    "lures": [
+     [
+      "describe how a disaffected state could obstruct the laws of the Union",
+      "true-irrelevant"
+     ],
+     [
+      "note that the opposite scheme is criticized for relying on force",
+      "true-irrelevant"
+     ],
+     [
+      "give evidence that supports the reasoning that came before it",
       "opposite"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "stated",
-    "explain": "The sentence says a disaffected state 'could at any time obstruct the execution of its laws' and so 'bring the matter to the same issue of force.'"
+    "kind": "inferred",
+    "explain": "The words 'To this reasoning it may perhaps be objected' show the sentence sets up a challenge to an earlier argument."
    },
    {
-    "skill": "argument.evaluate@T7",
-    "prompt": "The sentence describes an objection: a state unhappy with the Union could block its laws and bring things to a use of force. Which finding, if true, would most directly support this objection?",
-    "answer": "An unhappy state blocked a national law from being carried out, and force followed.",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the sentence, \"issue\" most nearly means",
+    "answer": "outcome",
     "lures": [
      [
-      "A state that disliked a national law still allowed it to be carried out.",
-      "opposite"
+      "matter",
+      "true-irrelevant"
      ],
      [
-      "A state wrote its own laws on matters the national government ignored.",
-      "plausible"
+      "cause",
+      "reversed"
      ],
      [
-      "Many citizens of one state said they felt unhappy with the national government.",
+      "problem",
       "close"
      ]
     ],
@@ -539,7 +727,7 @@
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The objection predicts that a disaffected state would 'obstruct the execution of its laws' and lead to force, and only the answer shows both of these happening."
+    "explain": "To 'bring the matter to the same issue of force' means it would end in the same result: the use of force."
    }
   ]
  },
@@ -554,38 +742,266 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "An unhappy state could block national laws from being carried out.",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what the sentence means?",
+    "answer": "A critic might say a state opposed to the Union could block its laws and still make force necessary.",
+    "lures": [
+     [
+      "A critic might say that a state opposed to the Union could block its laws, so states need more power.",
+      "half-right"
+     ],
+     [
+      "A critic might say that states unhappy with the Union should be free to leave it in peace.",
+      "plausible"
+     ],
+     [
+      "A critic might say that the Union could block a state's laws and so make force necessary.",
+      "reversed"
+     ]
+    ],
     "evidence": [
      "s1"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "inferred",
+    "explain": "The sentence says a 'disaffected' state could 'obstruct the execution of its laws' and bring things to 'the same issue of force.'"
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "The main function of the sentence is to",
+    "answer": "present a possible objection to the reasoning that came before it",
     "lures": [
-     {
-      "choice": "The national government would refuse to obey its own laws.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The opposite plan is already blamed for needing force.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Every state would gladly accept the authority of the Union.",
-      "obviousWithoutReading": true
-     }
+     [
+      "give evidence that supports the reasoning that came before it",
+      "opposite"
+     ],
+     [
+      "describe a real case in which a state blocked the Union's laws",
+      "plausible"
+     ],
+     [
+      "explain why the opposite scheme is the better plan",
+      "word-match"
+     ]
     ],
-    "note": "The key matches 'if any State should be disaffected… it could… obstruct the execution of its laws.' The third choice is a good distractor: it repeats a real detail from the sentence ('the opposite scheme is reproached'), but that detail describes the other plan and does not explain why this plan leads to force. The fourth choice contradicts the premise of the question. It gives no reason for force, so a test-taker can rule it out without reading. Consider replacing it with a plausible mechanism, such as 'States would compete with one another for national funds.'"
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The words 'To this reasoning it may perhaps be objected' show the sentence sets up a challenge to an earlier argument."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the sentence, \"issue\" most nearly means",
+    "answer": "outcome",
+    "lures": [
+     [
+      "problem",
+      "close"
+     ],
+     [
+      "topic",
+      "plausible"
+     ],
+     [
+      "printing",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "To 'bring the matter to the same issue of force' means it would end in the same result: the use of force."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "A critic might say a state opposed to the Union could block its laws, which proves force is never needed.",
+       "half-right"
+      ],
+      [
+       "Hamilton insists that a state opposed to the Union could block its laws and still make force necessary.",
+       "reversed"
+      ],
+      [
+       "A critic might say force used by the Union could turn a state against obeying its laws.",
+       "reversed"
+      ],
+      [
+       "A critic might say every state will one day refuse to obey any of the Union's laws.",
+       "scope"
+      ],
+      [
+       "A critic might say the opposite scheme is faulted for depending on force against the states.",
+       "true-irrelevant"
+      ],
+      [
+       "A critic might say a state opposed to the Union would rarely dare to block its laws.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "present a possible objection and then show that it is fully correct",
+       "half-right"
+      ],
+      [
+       "state the author's own doubt about the reasoning that came before it",
+       "reversed"
+      ],
+      [
+       "list every objection that might be raised against the new Constitution",
+       "scope"
+      ],
+      [
+       "describe how a disaffected state could obstruct the laws of the Union",
+       "true-irrelevant"
+      ],
+      [
+       "note that the opposite scheme is criticized for relying on force",
+       "true-irrelevant"
+      ],
+      [
+       "restate the reasoning that came before it in simpler terms",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "cause",
+       "reversed"
+      ],
+      [
+       "beginning",
+       "reversed"
+      ],
+      [
+       "matter",
+       "true-irrelevant"
+      ],
+      [
+       "event",
+       "scope"
+      ],
+      [
+       "complaint",
+       "plausible"
+      ],
+      [
+       "release",
+       "word-match"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "A critic might say that the Union could block a state's laws and so make force necessary.",
+     "A critic might say a state opposed to the Union could block its laws, which proves force is never needed.",
+     "A critic might say that a state opposed to the Union could block its laws, so states need more power.",
+     "Hamilton insists that a state opposed to the Union could block its laws and still make force necessary.",
+     "A critic might say a state opposed to the Union would rarely dare to block its laws.",
+     "A critic might say force used by the Union could turn a state against obeying its laws.",
+     "A critic might say every state will one day refuse to obey any of the Union's laws.",
+     "A critic might say a state opposed to the Union could block its laws and still make force necessary.",
+     "A critic might say the opposite scheme is faulted for depending on force against the states.",
+     "A critic might say that states unhappy with the Union should be free to leave it in peace."
+    ],
+    "probs": [
+     0.04,
+     0.01,
+     0.01,
+     0.05,
+     0.01,
+     0.02,
+     0.01,
+     0.82,
+     0.02,
+     0.01
+    ]
    },
    {
     "n": 2,
-    "choice": "An unhappy state blocked a national law from being carried out, and force followed.",
+    "options": [
+     "restate the reasoning that came before it in simpler terms",
+     "give evidence that supports the reasoning that came before it",
+     "note that the opposite scheme is criticized for relying on force",
+     "describe how a disaffected state could obstruct the laws of the Union",
+     "present a possible objection to the reasoning that came before it",
+     "explain why the opposite scheme is the better plan",
+     "describe a real case in which a state blocked the Union's laws",
+     "present a possible objection and then show that it is fully correct",
+     "state the author's own doubt about the reasoning that came before it",
+     "list every objection that might be raised against the new Constitution"
+    ],
+    "probs": [
+     0.03,
+     0.03,
+     0.04,
+     0.06,
+     0.78,
+     0.01,
+     0.01,
+     0.02,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "cause",
+     "event",
+     "topic",
+     "release",
+     "matter",
+     "complaint",
+     "beginning",
+     "outcome",
+     "problem",
+     "printing"
+    ],
+    "probs": [
+     0.04,
+     0.03,
+     0.04,
+     0.02,
+     0.15,
+     0.01,
+     0.01,
+     0.62,
+     0.07,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "An excerpt from Federalist No. 16 (Hamilton) on federal power and state resistance. The content suits ages 16-18, and the dense 18th-century syntax is typical of SAT founding-document passages.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "A critic might say a state opposed to the Union could block its laws and still make force necessary.",
     "evidence": [
      "s1"
     ],
@@ -594,28 +1010,98 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "A state wrote its own laws on matters the national government ignored.",
-      "obviousWithoutReading": false
+      "choice": "A critic might say that the Union could block a state's laws and so make force necessary.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Many citizens of one state said they felt unhappy with the national government.",
-      "obviousWithoutReading": false
+      "choice": "Hamilton insists that a state opposed to the Union could block its laws and still make force necessary.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "A state that disliked a national law still allowed it to be carried out.",
-      "obviousWithoutReading": false
+      "choice": "A critic might say force used by the Union could turn a state against obeying its laws.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Exactly one answer is defensible. The second choice shows discontent but no obstruction and no force. The fourth choice weakens the objection. The first choice does not involve blocking at all. Concern: the key repeats the stem's own paraphrase almost word for word ('unhappy', 'block', 'carried out', 'force'), so it can be found by word matching. Also, because the stem restates the objection in full, the item can be answered without reading s1. Suggestion: reword the key, for example 'When one state stopped federal officers from enforcing a tax law, the national government sent troops to compel compliance.' Also give one distractor some of that surface wording, for example a state that blocked a law, after which the dispute was settled peacefully in court."
+    "note": "\"It may perhaps be objected\" marks the content as a critic's view, which rules out B even though B's content matches. A reverses who blocks whose laws. C reverses cause and effect: in the text, the state's disaffection leads to force, not force to disaffection. All three lures are solid. One small issue: the text excerpt never names Hamilton, so B's wording depends on outside knowledge. It is still clearly wrong because of \"insists.\""
+   },
+   {
+    "n": 2,
+    "choice": "present a possible objection to the reasoning that came before it",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "give evidence that supports the reasoning that came before it",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "note that the opposite scheme is criticized for relying on force",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "describe how a disaffected state could obstruct the laws of the Union",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "\"To this reasoning it may perhaps be objected\" directly signals that the sentence raises an objection. B and C describe details inside the sentence rather than its main function, so they are good partial-truth lures. A reverses the sentence's relation to the earlier reasoning."
+   },
+   {
+    "n": 3,
+    "choice": "outcome",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "cause",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "matter",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "problem",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "\"Bring the matter to the same issue of force\" means to bring it to the same outcome or resolution, namely force. \"Matter\" is ruled out because the sentence already uses \"matter\" as the thing being brought to the issue. \"Problem\" is the strongest lure, since it matches the common modern sense of \"issue,\" but it does not fit \"bring... to.\" \"Cause\" reverses the logic. Consider replacing \"outcome\" with \"resolution\" or \"result\"? Not necessary: \"outcome\" is defensible as written."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
+   "id": "federalist-papers-t7-006#2",
+   "choice": "outcome",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
    "id": "federalist-papers-t7-006#0",
-   "choice": "An unhappy state could block national laws from being carried out.",
-   "confidence": 0.8,
+   "choice": "A critic might say a state opposed to the Union could block its laws and still make force necessary.",
+   "confidence": 0.85,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
@@ -623,10 +1109,43 @@
   },
   {
    "id": "federalist-papers-t7-006#1",
-   "choice": "An unhappy state blocked a national law from being carried out, and force followed.",
-   "confidence": 0.9,
+   "choice": "present a possible objection to the reasoning that came before it",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "federalist-papers-t7-006#0",
+   "choice": "A critic might say a state opposed to the Union could block its laws and still make force necessary.",
+   "confidence": 0.3,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-006#1",
+   "choice": "present a possible objection to the reasoning that came before it",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-006#2",
+   "choice": "outcome",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

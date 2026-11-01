@@ -1,6 +1,7 @@
 {
  "id": "us-constitution-t7-003",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -227,6 +228,232 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence states specific requirements (age, years of citizenship, residence) that support a direct 'according to the text' question."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence is long and formally worded with stacked negative clauses, so restating its meaning plainly is a fair task."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Attained to' has several possible senses, and the context of age shows it means 'reached'."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, how long must a person have been a citizen of the United States to be a Senator?",
+      "answer": "At least nine years",
+      "lures": [
+       [
+        "At least thirty years",
+        "word-match"
+       ],
+       [
+        "At least seven years",
+        "plausible"
+       ],
+       [
+        "At least five years",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says a Senator must have 'been nine Years a Citizen of the United States.'"
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main meaning of the sentence?",
+      "answer": "A Senator must be thirty, a citizen for nine years, and a resident of the state.",
+      "lures": [
+       [
+        "A Senator must be thirty, a citizen for nine years, and born in the state.",
+        "plausible"
+       ],
+       [
+        "A Senator must be thirty or a citizen for nine years, but need not live in the state.",
+        "opposite"
+       ],
+       [
+        "A Senator must be thirty and have lived in the state for nine years.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence joins three requirements with 'and': age thirty, nine years of citizenship, and being an 'Inhabitant' of the state when elected."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the text, \"attained to\" most nearly means",
+      "answer": "reached",
+      "lures": [
+       [
+        "earned",
+        "close"
+       ],
+       [
+        "sought",
+        "plausible"
+       ],
+       [
+        "proved",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "Because the phrase is followed by 'the Age of thirty Years,' it means a person has reached that age, not earned, sought, or proved it."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain constitutional text (Article I, Section 3) suitable for ages 16-18. The archaic phrasing ('attained to', 'Inhabitant') is standard SAT founding-document style and won't confuse this age group.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "At least nine years",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "At least seven years",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "At least five years",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "At least thirty years",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The text states the requirement directly. 'Seven years' is a good lure because it is the House requirement. 'Thirty years' is a good lure because it repeats the age figure from the same sentence."
+     },
+     {
+      "n": 2,
+      "choice": "A Senator must be thirty, a citizen for nine years, and a resident of the state.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A Senator must be thirty, a citizen for nine years, and born in the state.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A Senator must be thirty and have lived in the state for nine years.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A Senator must be thirty or a citizen for nine years, but need not live in the state.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Each lure distorts one part of the sentence: 'Inhabitant' becomes 'born in', the nine years shifts from citizenship to residence, or 'and' becomes 'or' and the residency rule is dropped. The correct choice paraphrases 'Inhabitant' as 'resident'. One small issue: the text requires residency only 'when elected', and the correct choice leaves that out. It is still clearly the best answer."
+     },
+     {
+      "n": 3,
+      "choice": "reached",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "earned",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "proved",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "sought",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "Only one answer fits, since an age is reached, not earned. 'Earned' is a strong lure because it is the other common sense of 'attain' (to attain a goal), so the item does test multiple meanings. However, 'proved' and 'sought' are not senses of 'attain' at all. A reader who knows the word can rule them out without the text. Consider replacing them with context-tempting alternatives that are real senses or near-synonyms of 'attain', such as 'achieved' (though that may be too close to correct), 'gained', or 'accomplished'."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "us-constitution-t7-003#0",
+     "choice": "At least nine years",
+     "confidence": 0.95,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "us-constitution-t7-003#1",
+     "choice": "A Senator must be thirty, a citizen for nine years, and a resident of the state.",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "us-constitution-t7-003#2",
+     "choice": "reached",
+     "confidence": 0.85,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -240,39 +467,39 @@
     "evidence": [
      "s1"
     ],
-    "why": "The sentence states specific requirements (age, years of citizenship, residence) that support a direct 'according to the text' question."
+    "why": "The sentence states exact requirements (age, years of citizenship, residence) that support a direct 'according to the text' question."
    },
    {
     "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence is long and formally worded with stacked negative clauses, so restating its meaning plainly is a fair task."
+    "why": "The passage is one long sentence with old-fashioned negative wording ('No person shall be... who shall not...'), so readers must restate it plainly."
    },
    {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "'Attained to' has several possible senses, and the context of age shows it means 'reached'."
+    "why": "'Inhabitant' must be read in context ('when elected, be an Inhabitant of that State') to mean a current resident rather than a native or citizen."
    }
   ],
   "questions": [
    {
     "skill": "details.key-details@T7",
-    "prompt": "According to the text, how long must a person have been a citizen of the United States to be a Senator?",
+    "prompt": "According to the text, how long must a person have been a citizen of the United States before becoming a Senator?",
     "answer": "At least nine years",
     "lures": [
      [
-      "At least thirty years",
-      "word-match"
+      "Exactly nine years",
+      "scope"
+     ],
+     [
+      "Nine years after being elected",
+      "reversed"
      ],
      [
       "At least seven years",
-      "plausible"
-     ],
-     [
-      "At least five years",
       "plausible"
      ]
     ],
@@ -280,55 +507,55 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says a Senator must have 'been nine Years a Citizen of the United States.'"
+    "explain": "The sentence says a Senator must have 'been nine Years a Citizen of the United States.'"
    },
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main meaning of the sentence?",
-    "answer": "A Senator must be thirty, a citizen for nine years, and a resident of the state.",
+    "prompt": "Which choice best states the meaning of the sentence?",
+    "answer": "A Senator must be at least thirty, a citizen for nine years, and live in his state when elected.",
     "lures": [
      [
-      "A Senator must be thirty, a citizen for nine years, and born in the state.",
+      "A Senator must be at least thirty, a citizen for nine years, and keep living in his state throughout his term.",
+      "half-right"
+     ],
+     [
+      "A Senator must be at least thirty, a citizen for nine years, and have lived in his state for nine years.",
+      "half-right"
+     ],
+     [
+      "A Senator must be at least thirty, born in the country, and live in his state when elected.",
       "plausible"
-     ],
-     [
-      "A Senator must be thirty or a citizen for nine years, but need not live in the state.",
-      "opposite"
-     ],
-     [
-      "A Senator must be thirty and have lived in the state for nine years.",
-      "close"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The sentence joins three requirements with 'and': age thirty, nine years of citizenship, and being an 'Inhabitant' of the state when elected."
+    "explain": "The sentence lists three rules: age thirty, nine years of citizenship, and living in the state at the time of election."
    },
    {
     "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the text, \"attained to\" most nearly means",
-    "answer": "reached",
+    "prompt": "As used in the text, \"Inhabitant\" most nearly means",
+    "answer": "resident",
     "lures": [
      [
-      "earned",
-      "close"
+      "lifelong resident",
+      "half-right"
      ],
      [
-      "sought",
-      "plausible"
+      "tenant",
+      "scope"
      ],
      [
-      "proved",
-      "plausible"
+      "citizen",
+      "word-match"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "Because the phrase is followed by 'the Age of thirty Years,' it means a person has reached that age, not earned, sought, or proved it."
+    "explain": "The phrase 'when elected, be an Inhabitant of that State' means the person must live in the state at that time, not be born there."
    }
   ]
  },
@@ -343,9 +570,262 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, how long must a person have been a citizen of the United States before becoming a Senator?",
+    "answer": "At least nine years",
+    "lures": [
+     [
+      "At least seven years",
+      "plausible"
+     ],
+     [
+      "At least thirty years",
+      "word-match"
+     ],
+     [
+      "At least fourteen years",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says a Senator must have 'been nine Years a Citizen of the United States.'"
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the meaning of the sentence?",
+    "answer": "A Senator must be at least thirty, a citizen for nine years, and live in his state when elected.",
+    "lures": [
+     [
+      "A Senator must be at least thirty and must have lived in his state for nine years.",
+      "half-right"
+     ],
+     [
+      "A Senator must be at least thirty, born in the country, and live in his state when elected.",
+      "plausible"
+     ],
+     [
+      "A Senator must be at least thirty, a citizen for nine years, and have been born in his state.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence lists three rules: age thirty, nine years of citizenship, and living in the state at the time of election."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, \"Inhabitant\" most nearly means",
+    "answer": "resident",
+    "lures": [
+     [
+      "native",
+      "close"
+     ],
+     [
+      "citizen",
+      "word-match"
+     ],
+     [
+      "voter",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The phrase 'when elected, be an Inhabitant of that State' means the person must live in the state at that time, not be born there."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Only on the day he is elected",
+       "true-irrelevant"
+      ],
+      [
+       "Exactly nine years",
+       "scope"
+      ],
+      [
+       "Nine years in his own state",
+       "half-right"
+      ],
+      [
+       "Nine years after being elected",
+       "reversed"
+      ],
+      [
+       "The text doesn't say",
+       "not-in-text"
+      ],
+      [
+       "At least twelve years",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "A Senator must be a citizen for thirty years, at least nine years old, and live in his state when elected.",
+       "reversed"
+      ],
+      [
+       "A Senator must be at least thirty, a citizen for nine years, and have lived in his state for nine years.",
+       "half-right"
+      ],
+      [
+       "A Senator must be at least thirty, a citizen for nine years, and keep living in his state throughout his term.",
+       "half-right"
+      ],
+      [
+       "Any citizen who is over thirty and lives in a state may serve as a Senator.",
+       "scope"
+      ],
+      [
+       "A Senator must be at least thirty, a citizen for nine years, and be chosen directly by his state's voters.",
+       "plausible"
+      ],
+      [
+       "A Senator must be older than thirty and have been a citizen for most of his adult life.",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "lifelong resident",
+       "half-right"
+      ],
+      [
+       "tenant",
+       "scope"
+      ],
+      [
+       "householder",
+       "scope"
+      ],
+      [
+       "representative",
+       "true-irrelevant"
+      ],
+      [
+       "visitor",
+       "opposite"
+      ],
+      [
+       "landowner",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "At least seven years",
+     "Nine years after being elected",
+     "The text doesn't say",
+     "Exactly nine years",
+     "At least fourteen years",
+     "At least nine years",
+     "At least thirty years",
+     "At least twelve years",
+     "Only on the day he is elected",
+     "Nine years in his own state"
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.02,
+     0.04,
+     0.01,
+     0.85,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "A Senator must be at least thirty, a citizen for nine years, and live in his state when elected.",
+     "A Senator must be at least thirty, born in the country, and live in his state when elected.",
+     "A Senator must be at least thirty, a citizen for nine years, and have lived in his state for nine years.",
+     "A Senator must be at least thirty, a citizen for nine years, and keep living in his state throughout his term.",
+     "A Senator must be at least thirty, a citizen for nine years, and be chosen directly by his state's voters.",
+     "A Senator must be a citizen for thirty years, at least nine years old, and live in his state when elected.",
+     "A Senator must be at least thirty, a citizen for nine years, and have been born in his state.",
+     "A Senator must be at least thirty and must have lived in his state for nine years.",
+     "A Senator must be older than thirty and have been a citizen for most of his adult life.",
+     "Any citizen who is over thirty and lives in a state may serve as a Senator."
+    ],
+    "probs": [
+     0.84,
+     0.02,
+     0.03,
+     0.04,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "landowner",
+     "citizen",
+     "voter",
+     "native",
+     "tenant",
+     "representative",
+     "lifelong resident",
+     "householder",
+     "visitor",
+     "resident"
+    ],
+    "probs": [
+     0.02,
+     0.06,
+     0.01,
+     0.02,
+     0.01,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.82
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain constitutional text (Article I, Section 3) suitable for ages 16-18. The archaic phrasing ('attained to', 'Inhabitant') is standard SAT founding-document style and won't confuse this age group.",
+  "appropriateNote": "Public-domain constitutional text (U.S. Constitution, Art. I, Sec. 3). Suitable for ages 16–18; the archaic phrasing ('attained to the Age', 'who shall not... be') is manageable for SAT-level readers.",
   "questions": [
    {
     "n": 1,
@@ -359,22 +839,25 @@
     "lures": [
      {
       "choice": "At least seven years",
-      "obviousWithoutReading": false
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "At least five years",
-      "obviousWithoutReading": false
+      "choice": "Nine years after being elected",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "At least thirty years",
-      "obviousWithoutReading": false
+      "choice": "Exactly nine years",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The text states the requirement directly. 'Seven years' is a good lure because it is the House requirement. 'Thirty years' is a good lure because it repeats the age figure from the same sentence."
+    "note": "'Been nine Years a Citizen' sets a minimum, so 'At least nine years' is the only defensible choice. 'Exactly nine years' is a good literal-reading lure. 'At least seven years' is the House requirement (Art. I, Sec. 2). It can catch readers who rely on outside knowledge, but nothing in this text supports it."
    },
    {
     "n": 2,
-    "choice": "A Senator must be thirty, a citizen for nine years, and a resident of the state.",
+    "choice": "A Senator must be at least thirty, a citizen for nine years, and live in his state when elected.",
     "evidence": [
      "s1"
     ],
@@ -383,44 +866,50 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "A Senator must be thirty, a citizen for nine years, and born in the state.",
-      "obviousWithoutReading": false
+      "choice": "A Senator must be at least thirty, born in the country, and live in his state when elected.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "A Senator must be thirty and have lived in the state for nine years.",
-      "obviousWithoutReading": false
+      "choice": "A Senator must be at least thirty, a citizen for nine years, and have lived in his state for nine years.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "A Senator must be thirty or a citizen for nine years, but need not live in the state.",
-      "obviousWithoutReading": false
+      "choice": "A Senator must be at least thirty, a citizen for nine years, and keep living in his state throughout his term.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Each lure distorts one part of the sentence: 'Inhabitant' becomes 'born in', the nine years shifts from citizenship to residence, or 'and' becomes 'or' and the residency rule is dropped. The correct choice paraphrases 'Inhabitant' as 'resident'. One small issue: the text requires residency only 'when elected', and the correct choice leaves that out. It is still clearly the best answer."
+    "note": "Strong item. Each lure distorts exactly one of the three conditions: birth instead of citizenship, nine years applied to residency, and residency extended past 'when elected'."
    },
    {
     "n": 3,
-    "choice": "reached",
+    "choice": "resident",
     "evidence": [
      "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "earned",
-      "obviousWithoutReading": false
+      "choice": "citizen",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "proved",
-      "obviousWithoutReading": true
+      "choice": "tenant",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "sought",
-      "obviousWithoutReading": true
+      "choice": "lifelong resident",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only one answer fits, since an age is reached, not earned. 'Earned' is a strong lure because it is the other common sense of 'attain' (to attain a goal), so the item does test multiple meanings. However, 'proved' and 'sought' are not senses of 'attain' at all. A reader who knows the word can rule them out without the text. Consider replacing them with context-tempting alternatives that are real senses or near-synonyms of 'attain', such as 'achieved' (though that may be too close to correct), 'gained', or 'accomplished'."
+    "note": "The answer is defensible because the text separates being a 'Citizen of the United States' from being an 'Inhabitant of that State', which rules out 'citizen'. However, 'inhabitant' has no real competing senses, so this is a plain vocabulary-in-context item, not a multiple-meaning item. To test the named skill, use a word with several senses, such as 'chosen' or 'attained'. Otherwise, relabel the skill."
    }
   ]
  },
@@ -430,15 +919,7 @@
    "id": "us-constitution-t7-003#0",
    "choice": "At least nine years",
    "confidence": 0.95,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "us-constitution-t7-003#1",
-   "choice": "A Senator must be thirty, a citizen for nine years, and a resident of the state.",
-   "confidence": 0.9,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -446,10 +927,53 @@
   },
   {
    "id": "us-constitution-t7-003#2",
-   "choice": "reached",
+   "choice": "resident",
    "confidence": 0.85,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "us-constitution-t7-003#1",
+   "choice": "A Senator must be at least thirty, a citizen for nine years, and live in his state when elected.",
+   "confidence": 0.95,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "us-constitution-t7-003#0",
+   "choice": "At least nine years",
+   "confidence": 0.95,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "us-constitution-t7-003#1",
+   "choice": "A Senator must be at least thirty, a citizen for nine years, and live in his state when elected.",
+   "confidence": 0.9,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "us-constitution-t7-003#2",
+   "choice": "resident",
+   "confidence": 0.85,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

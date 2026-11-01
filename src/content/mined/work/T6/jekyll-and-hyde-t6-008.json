@@ -1,6 +1,7 @@
 {
  "id": "jekyll-and-hyde-t6-008",
  "band": "T6",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -233,12 +234,262 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.cite-evidence@T6",
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "why": "Poole explains his certainty by pointing to twenty years of seeing his master every day, so one quotation clearly supports that claim."
+     },
+     {
+      "skill": "characters.interactions@T6",
+      "evidence": [
+       "s6",
+       "s7",
+       "s8"
+      ],
+      "why": "Poole's insistence that a murder was done leads Utterson to decide, despite his doubts, that he must break in the door."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "evidence": [
+       "s8",
+       "s9"
+      ],
+      "why": "Poole's exclamation \"that's talking!\" is an idiom of approval for Utterson's decision, not a comment on speech itself."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.cite-evidence@T6",
+      "prompt": "Poole's certainty comes from knowing his master closely for many years. Which quotation best supports this claim?",
+      "answer": "do you think I do not know my master after twenty years?",
+      "lures": [
+       [
+        "that thing in the mask was never Dr. Jekyll",
+        "close"
+       ],
+       [
+        "here he looked round him and began to whisper",
+        "plausible"
+       ],
+       [
+        "it is the belief of my heart that there was murder done",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "kind": "stated",
+      "explain": "In sentence 4, Poole bases his certainty on twenty years of knowing his master."
+     },
+     {
+      "skill": "characters.interactions@T6",
+      "prompt": "How does Poole's account of the masked figure affect Utterson?",
+      "answer": "It convinces him that he has a duty to break down the door.",
+      "lures": [
+       [
+        "It makes him decide to leave the whole matter to the police.",
+        "plausible"
+       ],
+       [
+        "It persuades him that Dr. Jekyll is certainly still alive.",
+        "opposite"
+       ],
+       [
+        "It makes him calmly certain that a murder has been done.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s6",
+       "s7",
+       "s8"
+      ],
+      "kind": "inferred",
+      "explain": "After Poole says there was murder done, Utterson says it is his duty to make certain and break in the door, though he is still puzzled."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "prompt": "In sentence 9, when Poole cries \"that's talking!\", he most nearly means",
+      "answer": "now you are saying what needs to be said",
+      "lures": [
+       [
+        "you have finally begun to speak out loud",
+        "literal"
+       ],
+       [
+        "you are only talking and not taking action",
+        "opposite"
+       ],
+       [
+        "that voice behind the door sounds like my master's",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s8",
+       "s9"
+      ],
+      "kind": "inferred",
+      "explain": "Poole says this right after Utterson decides to break in the door, so he is approving of that decision."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The excerpt is missing a line between s10 and s11. In the original, Utterson asks who is going to break in the door, and Poole answers \"Why, you and me, sir.\" Without that question, s11 (\"was the undaunted reply\") answers nothing, and s12 (\"That's very well said\") is confusing. Restore the missing line. Also, s9 and s10 split one sentence in the middle, which is odd but harmless. None of the three questions depends on s11 or s12.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "do you think I do not know my master after twenty years?",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "here he looked round him and began to whisper",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "that thing in the mask was never Dr. Jekyll",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "it is the belief of my heart that there was murder done",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The answer can be guessed without reading: 'many years' in the prompt matches 'twenty years' in only one choice. The 'whisper' lure is narration, not Poole's own words, and has nothing to do with knowing his master, so it is easy to reject. Consider rewording the claim (e.g., 'long familiarity with his master's daily habits') so it does not echo the key, or use s5 as a competing lure. Note that s5 also supports the claim but is not offered as a choice, so there is still one answer."
+     },
+     {
+      "n": 2,
+      "choice": "It convinces him that he has a duty to break down the door.",
+      "evidence": [
+       "s7",
+       "s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It makes him decide to leave the whole matter to the police.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It persuades him that Dr. Jekyll is certainly still alive.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It makes him calmly certain that a murder has been done.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The lures work well. 'Still alive' draws on the note in s8, but Utterson is only 'puzzled' by it, and the belief comes from the note, not from Poole. 'Calmly certain' of murder is contradicted by s7's conditional 'if you say that... make certain.'"
+     },
+     {
+      "n": 3,
+      "choice": "now you are saying what needs to be said",
+      "evidence": [
+       "s8",
+       "s9"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "you have finally begun to speak out loud",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "that voice behind the door sounds like my master's",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "you are only talking and not taking action",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The 'voice behind the door' lure is not a possible meaning of the phrase 'that's talking' and refers to nothing in this excerpt, so it is a weak distractor. Replace it with another figurative misreading (e.g., 'you are joking with me'). The 'only talking' lure is good because it reverses Poole's approval."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "jekyll-and-hyde-t6-008#0",
+     "choice": "do you think I do not know my master after twenty years?",
+     "confidence": 0.85,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "jekyll-and-hyde-t6-008#1",
+     "choice": "It convinces him that he has a duty to break down the door.",
+     "confidence": 0.55,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "jekyll-and-hyde-t6-008#2",
+     "choice": "now you are saying what needs to be said",
+     "confidence": 0.7,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ],
+   "retag": {
+    "0": {
+     "from": "details.cite-evidence@T6",
+     "target": "details.cite-evidence@T6",
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Mild suspense only: Poole suspects 'murder done', but nothing violent is described. 'Dwarf' is used in its old sense of a very short person, with no slur intended. Suitable for ages 14 to 16.",
+    "Note: the excerpt seems to skip a line between s10 and s11, so the 'undaunted reply' in s11 answers no question shown. No question relies on s9 to s12."
+   ]
   },
   "skills": [
    {
@@ -247,102 +498,98 @@
      "s4",
      "s5"
     ],
-    "why": "Poole explains his certainty by pointing to twenty years of seeing his master every day, so one quotation clearly supports that claim."
+    "why": "Poole backs his claim with a specific detail from years of daily sight: where his master's head reaches in the cabinet door."
    },
    {
-    "skill": "characters.interactions@T6",
+    "skill": "characters.sequence-cause@T6",
     "evidence": [
      "s6",
      "s7",
      "s8"
     ],
-    "why": "Poole's insistence that a murder was done leads Utterson to decide, despite his doubts, that he must break in the door."
+    "why": "Utterson says outright that Poole's claim is what makes breaking in his duty, which gives a clear cause and effect."
    },
    {
-    "skill": "words.non-literal@T6",
+    "skill": "sentences.sentence-meaning@T6",
     "evidence": [
-     "s8",
-     "s9"
+     "s8"
     ],
-    "why": "Poole's exclamation \"that's talking!\" is an idiom of approval for Utterson's decision, not a comment on speech itself."
+    "why": "Sentence 8 is long, with two 'much as' clauses that a reader must untangle to see that Utterson will act despite his doubts."
    }
   ],
   "questions": [
    {
     "skill": "details.cite-evidence@T6",
-    "prompt": "Poole's certainty comes from knowing his master closely for many years. Which quotation best supports this claim?",
-    "answer": "do you think I do not know my master after twenty years?",
+    "prompt": "Poole is sure the masked figure is not his master because he knows his master's height from years of seeing him. Which quotation best supports this?",
+    "answer": "“where his head comes to in the cabinet door, where I saw him every morning”",
     "lures": [
      [
-      "that thing in the mask was never Dr. Jekyll",
+      "“that thing was not my master, and there’s the truth”",
+      "true-irrelevant"
+     ],
+     [
+      "“it is the belief of my heart that there was murder done”",
+      "true-irrelevant"
+     ],
+     [
+      "“that thing in the mask was never Dr. Jekyll—God knows what it was”",
       "close"
-     ],
-     [
-      "here he looked round him and began to whisper",
-      "plausible"
-     ],
-     [
-      "it is the belief of my heart that there was murder done",
-      "word-match"
      ]
     ],
     "evidence": [
-     "s4",
      "s5"
     ],
-    "kind": "stated",
-    "explain": "In sentence 4, Poole bases his certainty on twenty years of knowing his master."
+    "kind": "inferred",
+    "explain": "In s5 Poole points to where his master's head reached in the door each morning, which shows he knows his height from daily sight."
    },
    {
-    "skill": "characters.interactions@T6",
-    "prompt": "How does Poole's account of the masked figure affect Utterson?",
-    "answer": "It convinces him that he has a duty to break down the door.",
+    "skill": "characters.sequence-cause@T6",
+    "prompt": "According to Utterson, what makes it his duty to break in the door?",
+    "answer": "Poole's firm claim that the masked figure was not his master",
     "lures": [
      [
-      "It makes him decide to leave the whole matter to the police.",
-      "plausible"
+      "his own belief that Poole's master had been murdered",
+      "reversed"
      ],
      [
-      "It persuades him that Dr. Jekyll is certainly still alive.",
-      "opposite"
+      "every strange thing that had happened in Dr. Jekyll's house",
+      "scope"
      ],
      [
-      "It makes him calmly certain that a murder has been done.",
-      "close"
+      "the note that seems to show his master is still alive",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
      "s6",
-     "s7",
-     "s8"
+     "s7"
     ],
-    "kind": "inferred",
-    "explain": "After Poole says there was murder done, Utterson says it is his duty to make certain and break in the door, though he is still puzzled."
+    "kind": "stated",
+    "explain": "In s7 Utterson says 'if you say that, it will become my duty', so Poole's claim in s6 is the cause."
    },
    {
-    "skill": "words.non-literal@T6",
-    "prompt": "In sentence 9, when Poole cries \"that's talking!\", he most nearly means",
-    "answer": "now you are saying what needs to be said",
+    "skill": "sentences.sentence-meaning@T6",
+    "prompt": "Which choice best states what Utterson means in sentence 8?",
+    "answer": "Though he wants to protect Jekyll and the note confuses him, he will break in.",
     "lures": [
      [
-      "you have finally begun to speak out loud",
-      "literal"
+      "Though Poole wants to protect Jekyll and the note confuses him, Poole will break in.",
+      "reversed"
      ],
      [
-      "you are only talking and not taking action",
-      "opposite"
+      "Because the note proves Jekyll is alive, he must break in to free him.",
+      "reversed"
      ],
      [
-      "that voice behind the door sounds like my master's",
-      "plausible"
+      "Though he wants to protect Jekyll, he will break in only if the note is false.",
+      "half-right"
      ]
     ],
     "evidence": [
-     "s8",
-     "s9"
+     "s8"
     ],
-    "kind": "inferred",
-    "explain": "Poole says this right after Utterson decides to break in the door, so he is approving of that decision."
+    "kind": "stated",
+    "explain": "The two 'much as' parts name his doubts, and the sentence ends with 'I shall consider it my duty to break in that door.'"
    }
   ]
  },
@@ -357,40 +604,298 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "details.cite-evidence@T6",
+    "prompt": "Poole is sure the masked figure is not his master because he knows his master's height from years of seeing him. Which quotation best supports this?",
+    "answer": "“where his head comes to in the cabinet door, where I saw him every morning”",
+    "lures": [
+     [
+      "“it is the belief of my heart that there was murder done”",
+      "true-irrelevant"
+     ],
+     [
+      "“that thing in the mask was never Dr. Jekyll—God knows what it was”",
+      "close"
+     ],
+     [
+      "“much as I am puzzled by this note which seems to prove him to be still alive”",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s5"
+    ],
+    "kind": "inferred",
+    "explain": "In s5 Poole points to where his master's head reached in the door each morning, which shows he knows his height from daily sight."
+   },
+   {
+    "skill": "characters.sequence-cause@T6",
+    "prompt": "According to Utterson, what makes it his duty to break in the door?",
+    "answer": "Poole's firm claim that the masked figure was not his master",
+    "lures": [
+     [
+      "the note that seems to show his master is still alive",
+      "true-irrelevant"
+     ],
+     [
+      "his strong wish to spare Dr. Jekyll's feelings from harm",
+      "opposite"
+     ],
+     [
+      "proof that Dr. Jekyll had changed into another person",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s7"
+    ],
+    "kind": "stated",
+    "explain": "In s7 Utterson says 'if you say that, it will become my duty', so Poole's claim in s6 is the cause."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T6",
+    "prompt": "Which choice best states what Utterson means in sentence 8?",
+    "answer": "Though he wants to protect Jekyll and the note confuses him, he will break in.",
+    "lures": [
+     [
+      "Since the note shows Jekyll is still alive, he sees no reason to break in.",
+      "opposite"
+     ],
+     [
+      "He wants to protect Jekyll's feelings, so he will wait for Jekyll to come out.",
+      "half-right"
+     ],
+     [
+      "Though the note confuses him, he will ask Poole to break in the door alone.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "The two 'much as' parts name his doubts, and the sentence ends with 'I shall consider it my duty to break in that door.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "“that thing was not my master, and there’s the truth”",
+       "true-irrelevant"
+      ],
+      [
+       "“if you say that, it will become my duty to make certain”",
+       "reversed"
+      ],
+      [
+       "“Much as I desire to spare your master’s feelings”",
+       "reversed"
+      ],
+      [
+       "“here he looked round him and began to whisper”",
+       "true-irrelevant"
+      ],
+      [
+       "“turning to a sort of mottled pallor”",
+       "word-match"
+      ],
+      [
+       "“I shall make it my business to see you are no loser”",
+       "other-character"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "Poole's firm claim that his master had fled the house in disguise",
+       "half-right"
+      ],
+      [
+       "his own belief that Poole's master had been murdered",
+       "reversed"
+      ],
+      [
+       "Poole's offer to help him break in the door himself",
+       "reversed"
+      ],
+      [
+       "every strange thing that had happened in Dr. Jekyll's house",
+       "scope"
+      ],
+      [
+       "Poole's frightened whisper as he looked around the room",
+       "true-irrelevant"
+      ],
+      [
+       "his promise to make sure that Poole would be no loser",
+       "true-irrelevant"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "Though he wants to protect Jekyll, he will break in only if the note is false.",
+       "half-right"
+      ],
+      [
+       "Though Poole wants to protect Jekyll and the note confuses him, Poole will break in.",
+       "reversed"
+      ],
+      [
+       "Because the note proves Jekyll is alive, he must break in to free him.",
+       "reversed"
+      ],
+      [
+       "He is puzzled by a note that seems to show Jekyll is still alive.",
+       "scope"
+      ],
+      [
+       "He believes Poole knows his master well after twenty years of service.",
+       "true-irrelevant"
+      ],
+      [
+       "He suspects Poole wrote the note to trick him into breaking the door.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "“Much as I desire to spare your master’s feelings”",
+     "“that thing was not my master, and there’s the truth”",
+     "“that thing in the mask was never Dr. Jekyll—God knows what it was”",
+     "“if you say that, it will become my duty to make certain”",
+     "“I shall make it my business to see you are no loser”",
+     "“it is the belief of my heart that there was murder done”",
+     "“here he looked round him and began to whisper”",
+     "“where his head comes to in the cabinet door, where I saw him every morning”",
+     "“much as I am puzzled by this note which seems to prove him to be still alive”",
+     "“turning to a sort of mottled pallor”"
+    ],
+    "probs": [
+     0.01,
+     0.06,
+     0.05,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.82,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "every strange thing that had happened in Dr. Jekyll's house",
+     "Poole's firm claim that the masked figure was not his master",
+     "Poole's offer to help him break in the door himself",
+     "proof that Dr. Jekyll had changed into another person",
+     "his own belief that Poole's master had been murdered",
+     "the note that seems to show his master is still alive",
+     "his promise to make sure that Poole would be no loser",
+     "Poole's firm claim that his master had fled the house in disguise",
+     "Poole's frightened whisper as he looked around the room",
+     "his strong wish to spare Dr. Jekyll's feelings from harm"
+    ],
+    "probs": [
+     0.04,
+     0.8,
+     0.02,
+     0.02,
+     0.04,
+     0.03,
+     0.01,
+     0.02,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "Though he wants to protect Jekyll, he will break in only if the note is false.",
+     "Since the note shows Jekyll is still alive, he sees no reason to break in.",
+     "Because the note proves Jekyll is alive, he must break in to free him.",
+     "Though Poole wants to protect Jekyll and the note confuses him, Poole will break in.",
+     "He wants to protect Jekyll's feelings, so he will wait for Jekyll to come out.",
+     "Though he wants to protect Jekyll and the note confuses him, he will break in.",
+     "Though the note confuses him, he will ask Poole to break in the door alone.",
+     "He believes Poole knows his master well after twenty years of service.",
+     "He is puzzled by a note that seems to show Jekyll is still alive.",
+     "He suspects Poole wrote the note to trick him into breaking the door."
+    ],
+    "probs": [
+     0.03,
+     0.02,
+     0.04,
+     0.04,
+     0.01,
+     0.8,
+     0.01,
+     0.01,
+     0.03,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The excerpt is missing a line between s10 and s11. In the original, Utterson asks who is going to break in the door, and Poole answers \"Why, you and me, sir.\" Without that question, s11 (\"was the undaunted reply\") answers nothing, and s12 (\"That's very well said\") is confusing. Restore the missing line. Also, s9 and s10 split one sentence in the middle, which is odd but harmless. None of the three questions depends on s11 or s12.",
+  "appropriateNote": "The excerpt from Dr Jekyll and Mr Hyde is suitable for ages 14–16. One line is missing between s10 and s11. In the original, Utterson asks who is going to break in the door, and Poole replies 'Why, you and me, sir.' Without that question, s11 answers nothing, and s12 ('That's very well said') has nothing to praise. Restore the line, or cut s11–s12 if they aren't needed. Also, s9 and s10 split one sentence ('…that's talking!' cried the butler) into two ids; consider merging them. None of the three questions depends on s11–s12, so the gap doesn't break any item.",
   "questions": [
    {
     "n": 1,
-    "choice": "do you think I do not know my master after twenty years?",
+    "choice": "“where his head comes to in the cabinet door, where I saw him every morning”",
     "evidence": [
-     "s4"
+     "s5"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "here he looked round him and began to whisper",
-      "obviousWithoutReading": true
+      "choice": "“that thing was not my master, and there’s the truth”",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "that thing in the mask was never Dr. Jekyll",
-      "obviousWithoutReading": false
+      "choice": "“that thing in the mask was never Dr. Jekyll—God knows what it was”",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "it is the belief of my heart that there was murder done",
-      "obviousWithoutReading": false
+      "choice": "“it is the belief of my heart that there was murder done”",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "The answer can be guessed without reading: 'many years' in the prompt matches 'twenty years' in only one choice. The 'whisper' lure is narration, not Poole's own words, and has nothing to do with knowing his master, so it is easy to reject. Consider rewording the claim (e.g., 'long familiarity with his master's daily habits') so it does not echo the key, or use s5 as a competing lure. Note that s5 also supports the claim but is not offered as a choice, so there is still one answer."
+    "note": "The answer is sound, but the prompt gives too much away. Because it names both 'height' and 'years of seeing him,' a reader can match the key to the prompt without the text. The three lures state Poole's conclusion rather than his reason, and none mentions height. To make the item test the text more, ask what Poole's certainty rests on without naming height, or offer s2 ('a tall, fine build of a man… more of a dwarf') as a competing height-related choice."
    },
    {
     "n": 2,
-    "choice": "It convinces him that he has a duty to break down the door.",
+    "choice": "Poole's firm claim that the masked figure was not his master",
     "evidence": [
      "s7",
+     "s6",
      "s8"
     ],
     "oneAnswer": true,
@@ -398,45 +903,50 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "It makes him decide to leave the whole matter to the police.",
-      "obviousWithoutReading": false
+      "choice": "every strange thing that had happened in Dr. Jekyll's house",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "It persuades him that Dr. Jekyll is certainly still alive.",
-      "obviousWithoutReading": false
+      "choice": "his own belief that Poole's master had been murdered",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It makes him calmly certain that a murder has been done.",
-      "obviousWithoutReading": false
+      "choice": "the note that seems to show his master is still alive",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The lures work well. 'Still alive' draws on the note in s8, but Utterson is only 'puzzled' by it, and the belief comes from the note, not from Poole. 'Calmly certain' of murder is contradicted by s7's conditional 'if you say that... make certain.'"
+    "note": "Strong item. In s7, 'if you say that' places the cause in Poole's claim. Choice C is a good lure because it gives Poole's murder belief to Utterson. Choice D is a good lure because the note is mentioned in s8 but actually points the other way. One small issue: in s7 'that' most directly refers to Poole's suspicion of murder, which ends s6, while the key paraphrases the 'not my master' part of the claim. Both are parts of the same claim, so this is acceptable. If you want an exact match, the key could read 'Poole's firm claim that the masked figure was not his master and that there had been murder.' Choice A is vague and weak as a distractor."
    },
    {
     "n": 3,
-    "choice": "now you are saying what needs to be said",
+    "choice": "Though he wants to protect Jekyll and the note confuses him, he will break in.",
     "evidence": [
-     "s8",
-     "s9"
+     "s8"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "you have finally begun to speak out loud",
-      "obviousWithoutReading": false
+      "choice": "Though he wants to protect Jekyll, he will break in only if the note is false.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "that voice behind the door sounds like my master's",
-      "obviousWithoutReading": true
+      "choice": "Because the note proves Jekyll is alive, he must break in to free him.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "you are only talking and not taking action",
-      "obviousWithoutReading": false
+      "choice": "Though Poole wants to protect Jekyll and the note confuses him, Poole will break in.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The 'voice behind the door' lure is not a possible meaning of the phrase 'that's talking' and refers to nothing in this excerpt, so it is a weak distractor. Replace it with another figurative misreading (e.g., 'you are joking with me'). The 'only talking' lure is good because it reverses Poole's approval."
+    "note": "The key correctly paraphrases the concessive structure 'Much as…, much as…, I shall…'. Choice A adds a condition the text doesn't contain. Choice B treats 'seems to prove' as 'proves' and invents a rescue motive. Choice C differs from the key only in its subject, so a test-wise reader will narrow the options to C and D. Choosing between them still requires knowing that Utterson is the speaker in s8, so the item works, but C mostly tests speaker tracking rather than sentence meaning. Consider replacing C with a lure that misreads 'much as' (for example, 'Because he wants to protect Jekyll, he will break in.'). 'Protect' is a fair gloss of 'spare your master's feelings.'"
    }
   ]
  },
@@ -444,8 +954,9 @@
  "noPassage": [
   {
    "id": "jekyll-and-hyde-t6-008#0",
-   "choice": "do you think I do not know my master after twenty years?",
-   "confidence": 0.85,
+   "choice": "“where his head comes to in the cabinet door, where I saw him every morning”",
+   "confidence": 0.9,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -453,8 +964,9 @@
   },
   {
    "id": "jekyll-and-hyde-t6-008#1",
-   "choice": "It convinces him that he has a duty to break down the door.",
-   "confidence": 0.55,
+   "choice": "Poole's firm claim that the masked figure was not his master",
+   "confidence": 0.45,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -462,23 +974,45 @@
   },
   {
    "id": "jekyll-and-hyde-t6-008#2",
-   "choice": "now you are saying what needs to be said",
-   "confidence": 0.7,
+   "choice": "Though he wants to protect Jekyll and the note confuses him, he will break in.",
+   "confidence": 0.88,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "medium"
    }
   }
  ],
- "retag": {
-  "0": {
-   "from": "details.cite-evidence@T6",
-   "target": "details.cite-evidence@T6",
+ "noPassage2": [
+  {
+   "id": "jekyll-and-hyde-t6-008#0",
+   "choice": "“where his head comes to in the cabinet door, where I saw him every morning”",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "haiku",
-    "effort": "low"
-   },
-   "graphVersion": 2
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "jekyll-and-hyde-t6-008#1",
+   "choice": "his own belief that Poole's master had been murdered",
+   "confidence": 0.45,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "jekyll-and-hyde-t6-008#2",
+   "choice": "Though he wants to protect Jekyll and the note confuses him, he will break in.",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
   }
- }
+ ]
 }

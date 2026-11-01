@@ -1,6 +1,7 @@
 {
  "id": "declaration-of-sentiments-t7-004",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -227,6 +228,243 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The passage is one long, formal sentence. Restating its meaning in plain terms is a natural, fair task."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Substantial' has several common meanings (large, wealthy, sturdy, real). Here, paired with 'true,' it means 'real.'"
+     },
+     {
+      "skill": "argument.claims-evidence@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The resolution states a claim (such laws have no validity) and gives a reason (they violate nature's precept, which is superior in obligation to any other)."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of the resolution?",
+      "answer": "Laws that harm women's true happiness should not be treated as binding.",
+      "lures": [
+       [
+        "Laws that harm women's happiness should be slowly revised by the courts.",
+        "close"
+       ],
+       [
+        "Women's happiness matters less than the duty to obey existing laws.",
+        "opposite"
+       ],
+       [
+        "Nature makes women happier than any law passed by people can.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The resolution says laws that conflict with woman's 'true and substantial happiness' are 'of no validity,' meaning they carry no binding force."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the text, \"substantial\" most nearly means",
+      "answer": "real",
+      "lures": [
+       [
+        "large",
+        "plausible"
+       ],
+       [
+        "wealthy",
+        "plausible"
+       ],
+       [
+        "sturdy",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "Paired with 'true,' 'substantial' describes happiness that is genuine and real, not large in size or amount."
+     },
+     {
+      "skill": "argument.claims-evidence@T7",
+      "prompt": "According to the resolution, why do laws that conflict with woman's happiness have no validity?",
+      "answer": "They go against nature's rule, which outranks every other duty.",
+      "lures": [
+       [
+        "They were passed without the consent of the women they govern.",
+        "plausible"
+       ],
+       [
+        "They conflict with other laws that carry a greater obligation.",
+        "word-match"
+       ],
+       [
+        "They rank above nature's rule, which binds only private life.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says such laws are 'contrary to the great precept of nature,' and that this precept is 'superior in obligation to any other.'"
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Laws that harm women's true happiness should not be treated as binding.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Laws that harm women's happiness should be slowly revised by the courts.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Women's happiness matters less than the duty to obey existing laws.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Nature makes women happier than any law passed by people can.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The text says conflicting laws are 'of no validity,' meaning not binding. Courts, slow revision, and comparing how happy nature or laws make women are not mentioned. B reverses the claim."
+     },
+     {
+      "n": 2,
+      "choice": "real",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "large",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "wealthy",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "sturdy",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Paired with 'true' ('true and substantial happiness'), the word means genuine or real. 'Large' is the strongest lure because 'substantial' often means considerable, but the pairing with 'true' points to genuineness. The key holds, though some test-takers may argue for 'large'."
+     },
+     {
+      "n": 3,
+      "choice": "They go against nature's rule, which outranks every other duty.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "They conflict with other laws that carry a greater obligation.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "They were passed without the consent of the women they govern.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "They rank above nature's rule, which binds only private life.",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "The text says such laws are 'contrary to the great precept of nature' and that nature's precept is 'superior in obligation to any other.' Lure D is self-defeating against the stem: laws that ranked above nature's rule would not lack validity. Consider rewriting it to something plausible but unsupported, such as 'They were not approved by a majority of voters.' Lure A is a good near-miss, because the text names nature's precept, not other human laws."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "declaration-of-sentiments-t7-004#0",
+     "choice": "Laws that harm women's true happiness should not be treated as binding.",
+     "confidence": 0.85,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "declaration-of-sentiments-t7-004#1",
+     "choice": "real",
+     "confidence": 0.7,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "declaration-of-sentiments-t7-004#2",
+     "choice": "They go against nature's rule, which outranks every other duty.",
+     "confidence": 0.88,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "retag": {
+    "2": {
+     "from": "argument.claims-evidence@T7",
+     "target": "argument.claims-evidence@T7",
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
@@ -240,95 +478,95 @@
     "evidence": [
      "s1"
     ],
-    "why": "The passage is one long, formal sentence. Restating its meaning in plain terms is a natural, fair task."
+    "why": "The single resolution is a long, formal sentence. A fair question can ask readers to restate its plain meaning."
    },
    {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "'Substantial' has several common meanings (large, wealthy, sturdy, real). Here, paired with 'true,' it means 'real.'"
+    "why": "'Validity' has several meanings. Here it clearly means binding legal force, so a fair 'most nearly means' question exists."
    },
    {
-    "skill": "argument.claims-evidence@T7",
+    "skill": "sentences.linking-words@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The resolution states a claim (such laws have no validity) and gives a reason (they violate nature's precept, which is superior in obligation to any other)."
+    "why": "The word 'for' links the claim that such laws have no validity to the reason given: nature's precept is 'superior in obligation to any other.'"
    }
   ],
   "questions": [
    {
     "skill": "sentences.sentence-meaning@T7",
     "prompt": "Which choice best states the main point of the resolution?",
-    "answer": "Laws that harm women's true happiness should not be treated as binding.",
+    "answer": "Laws that work against women's real happiness have no true authority.",
     "lures": [
      [
-      "Laws that harm women's happiness should be slowly revised by the courts.",
-      "close"
+      "The precept of nature is ranked above every other obligation.",
+      "true-irrelevant"
      ],
      [
-      "Women's happiness matters less than the duty to obey existing laws.",
-      "opposite"
+      "No human law has force unless nature itself plainly approves it.",
+      "scope"
      ],
      [
-      "Nature makes women happier than any law passed by people can.",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "The resolution says laws that conflict with woman's 'true and substantial happiness' are 'of no validity,' meaning they carry no binding force."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the text, \"substantial\" most nearly means",
-    "answer": "real",
-    "lures": [
-     [
-      "large",
-      "plausible"
-     ],
-     [
-      "wealthy",
-      "plausible"
-     ],
-     [
-      "sturdy",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "Paired with 'true,' 'substantial' describes happiness that is genuine and real, not large in size or amount."
-   },
-   {
-    "skill": "argument.claims-evidence@T7",
-    "prompt": "According to the resolution, why do laws that conflict with woman's happiness have no validity?",
-    "answer": "They go against nature's rule, which outranks every other duty.",
-    "lures": [
-     [
-      "They were passed without the consent of the women they govern.",
-      "plausible"
-     ],
-     [
-      "They conflict with other laws that carry a greater obligation.",
-      "word-match"
-     ],
-     [
-      "They rank above nature's rule, which binds only private life.",
-      "opposite"
+      "Laws that harm women's happiness lose authority once courts reject them.",
+      "half-right"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says such laws are 'contrary to the great precept of nature,' and that this precept is 'superior in obligation to any other.'"
+    "explain": "The resolution says laws that conflict with 'the true and substantial happiness of woman' are 'of no validity.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, the word 'validity' most nearly means",
+    "answer": "binding force",
+    "lures": [
+     [
+      "general importance",
+      "scope"
+     ],
+     [
+      "lawful wording",
+      "half-right"
+     ],
+     [
+      "sound logic",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Laws that are 'of no validity' do not have to be obeyed, because nature's precept is 'superior in obligation.'"
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In the resolution, the word 'for' mainly introduces",
+    "answer": "the reason such laws are said to have no validity",
+    "lures": [
+     [
+      "the reason every law everywhere must yield to nature's rule",
+      "scope"
+     ],
+     [
+      "the claim that such laws conflict with women's real happiness",
+      "true-irrelevant"
+     ],
+     [
+      "the effect that follows from such laws having no validity",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "After 'for,' the text explains why the laws lack validity: nature's precept is 'superior in obligation to any other.'"
    }
   ]
  },
@@ -343,63 +581,266 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "Laws that harm women's true happiness should not be treated as binding.",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the resolution?",
+    "answer": "Laws that work against women's real happiness have no true authority.",
+    "lures": [
+     [
+      "Laws drawn from nature should give way to the written laws of a nation.",
+      "opposite"
+     ],
+     [
+      "Women should gain the right to vote and hold office in every state.",
+      "plausible"
+     ],
+     [
+      "Laws that conflict with one another must be rewritten by lawmakers.",
+      "word-match"
+     ]
+    ],
     "evidence": [
      "s1"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "stated",
+    "explain": "The resolution says laws that conflict with 'the true and substantial happiness of woman' are 'of no validity.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, the word 'validity' most nearly means",
+    "answer": "binding force",
     "lures": [
-     {
-      "choice": "Laws that harm women's happiness should be slowly revised by the courts.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Women's happiness matters less than the duty to obey existing laws.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Nature makes women happier than any law passed by people can.",
-      "obviousWithoutReading": false
-     }
+     [
+      "factual accuracy",
+      "close"
+     ],
+     [
+      "sound logic",
+      "plausible"
+     ],
+     [
+      "public approval",
+      "plausible"
+     ]
     ],
-    "note": "The text says conflicting laws are 'of no validity,' meaning not binding. Courts, slow revision, and comparing how happy nature or laws make women are not mentioned. B reverses the claim."
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Laws that are 'of no validity' do not have to be obeyed, because nature's precept is 'superior in obligation.'"
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In the resolution, the word 'for' mainly introduces",
+    "answer": "the reason such laws are said to have no validity",
+    "lures": [
+     [
+      "a contrast between nature and the happiness of women",
+      "plausible"
+     ],
+     [
+      "a result that follows from people obeying these laws",
+      "reversed"
+     ],
+     [
+      "an example of one law that harms the rights of women",
+      "true-irrelevant"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "After 'for,' the text explains why the laws lack validity: nature's precept is 'superior in obligation to any other.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The precept of nature is ranked above every other obligation.",
+       "true-irrelevant"
+      ],
+      [
+       "No human law has force unless nature itself plainly approves it.",
+       "scope"
+      ],
+      [
+       "Laws that harm women's happiness lose authority once courts reject them.",
+       "half-right"
+      ],
+      [
+       "Nature's great precept draws its authority from the laws women obey.",
+       "reversed"
+      ],
+      [
+       "Laws that harm women's happiness stay binding until they are repealed.",
+       "opposite"
+      ],
+      [
+       "Women deserve an equal voice in the writing of all new laws.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "true happiness",
+       "true-irrelevant"
+      ],
+      [
+       "general importance",
+       "scope"
+      ],
+      [
+       "lawful wording",
+       "half-right"
+      ],
+      [
+       "women's duty",
+       "reversed"
+      ],
+      [
+       "basic fairness",
+       "close"
+      ],
+      [
+       "clear meaning",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "the claim that such laws conflict with women's real happiness",
+       "true-irrelevant"
+      ],
+      [
+       "the reason every law everywhere must yield to nature's rule",
+       "scope"
+      ],
+      [
+       "the reason such laws are said to need slow, careful reform",
+       "half-right"
+      ],
+      [
+       "the effect that follows from such laws having no validity",
+       "reversed"
+      ],
+      [
+       "a quotation naming the person who first wrote these resolutions",
+       "plausible"
+      ],
+      [
+       "a new precept that is superior in obligation to happiness",
+       "word-match"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Laws that harm women's happiness stay binding until they are repealed.",
+     "Laws that work against women's real happiness have no true authority.",
+     "No human law has force unless nature itself plainly approves it.",
+     "The precept of nature is ranked above every other obligation.",
+     "Nature's great precept draws its authority from the laws women obey.",
+     "Laws drawn from nature should give way to the written laws of a nation.",
+     "Women deserve an equal voice in the writing of all new laws.",
+     "Women should gain the right to vote and hold office in every state.",
+     "Laws that conflict with one another must be rewritten by lawmakers.",
+     "Laws that harm women's happiness lose authority once courts reject them."
+    ],
+    "probs": [
+     0.02,
+     0.82,
+     0.04,
+     0.04,
+     0.01,
+     0.01,
+     0.02,
+     0.01,
+     0.01,
+     0.02
+    ]
    },
    {
     "n": 2,
-    "choice": "real",
-    "evidence": [
-     "s1"
+    "options": [
+     "binding force",
+     "clear meaning",
+     "general importance",
+     "sound logic",
+     "true happiness",
+     "lawful wording",
+     "factual accuracy",
+     "public approval",
+     "women's duty",
+     "basic fairness"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "large",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "wealthy",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "sturdy",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Paired with 'true' ('true and substantial happiness'), the word means genuine or real. 'Large' is the strongest lure because 'substantial' often means considerable, but the pairing with 'true' points to genuineness. The key holds, though some test-takers may argue for 'large'."
+    "probs": [
+     0.8,
+     0.01,
+     0.03,
+     0.04,
+     0.01,
+     0.03,
+     0.03,
+     0.02,
+     0.01,
+     0.02
+    ]
    },
    {
     "n": 3,
-    "choice": "They go against nature's rule, which outranks every other duty.",
+    "options": [
+     "a contrast between nature and the happiness of women",
+     "the reason every law everywhere must yield to nature's rule",
+     "a new precept that is superior in obligation to happiness",
+     "an example of one law that harms the rights of women",
+     "the effect that follows from such laws having no validity",
+     "a quotation naming the person who first wrote these resolutions",
+     "the reason such laws are said to have no validity",
+     "the reason such laws are said to need slow, careful reform",
+     "the claim that such laws conflict with women's real happiness",
+     "a result that follows from people obeying these laws"
+    ],
+    "probs": [
+     0.01,
+     0.08,
+     0.02,
+     0.01,
+     0.03,
+     0.02,
+     0.75,
+     0.01,
+     0.05,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "A resolution from the 1848 Seneca Falls Declaration of Sentiments, a real public-domain text. Its civic and historical argument suits SAT readers aged 16 to 18. The formal 'Resolved, That...' style is standard for the genre and should not confuse readers this age.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Laws that work against women's real happiness have no true authority.",
     "evidence": [
      "s1"
     ],
@@ -408,61 +849,144 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "They conflict with other laws that carry a greater obligation.",
-      "obviousWithoutReading": false
+      "choice": "No human law has force unless nature itself plainly approves it.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "They were passed without the consent of the women they govern.",
-      "obviousWithoutReading": false
+      "choice": "The precept of nature is ranked above every other obligation.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "They rank above nature's rule, which binds only private life.",
-      "obviousWithoutReading": true
+      "choice": "Laws that harm women's happiness lose authority once courts reject them.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The text says such laws are 'contrary to the great precept of nature' and that nature's precept is 'superior in obligation to any other.' Lure D is self-defeating against the stem: laws that ranked above nature's rule would not lack validity. Consider rewriting it to something plausible but unsupported, such as 'They were not approved by a majority of voters.' Lure A is a good near-miss, because the text names nature's precept, not other human laws."
+    "note": "The key restates the main clause. The 'no human law' choice overgeneralizes: the resolution addresses only laws that conflict with women's happiness, and it does not require nature's positive approval. The 'precept of nature' choice is the supporting reason in the 'for' clause, not the main point. The courts choice adds a condition the text never states, since the text says such laws are void in themselves."
+   },
+   {
+    "n": 2,
+    "choice": "binding force",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "general importance",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "sound logic",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "lawful wording",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "This is a good multiple-meaning item. 'Sound logic' is the familiar sense of 'valid argument,' which makes it a strong lure. The context of laws being 'of no validity' because a higher obligation overrides them points to legal binding force. 'Lawful wording' could tempt a reader who is thinking about how laws are drafted."
+   },
+   {
+    "n": 3,
+    "choice": "the reason such laws are said to have no validity",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "the reason every law everywhere must yield to nature's rule",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "the effect that follows from such laws having no validity",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "the claim that such laws conflict with women's real happiness",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "'For' here means 'because.' The clause after it supports the preceding claim that such laws have no validity. The 'every law everywhere' choice is the closest lure, because the quoted clause does imply that nature's precept outranks all obligations. However, the clause is offered as support for the claim about 'such laws,' not as a reason for a broader conclusion, and the hyperbolic 'every law everywhere' marks it as wrong. The 'effect' choice reverses the cause-and-effect direction. The 'conflict' choice names a premise that appears before 'for,' not after it. One small wording point: 'this' in s1 refers back to 'the great precept of nature,' and a careful reader can resolve that reference."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "declaration-of-sentiments-t7-004#0",
-   "choice": "Laws that harm women's true happiness should not be treated as binding.",
-   "confidence": 0.85,
+   "id": "declaration-of-sentiments-t7-004#1",
+   "choice": "binding force",
+   "confidence": 0.5,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
    }
   },
   {
-   "id": "declaration-of-sentiments-t7-004#1",
-   "choice": "real",
-   "confidence": 0.7,
+   "id": "declaration-of-sentiments-t7-004#0",
+   "choice": "Laws that work against women's real happiness have no true authority.",
+   "confidence": 0.88,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "medium"
    }
   },
   {
    "id": "declaration-of-sentiments-t7-004#2",
-   "choice": "They go against nature's rule, which outranks every other duty.",
-   "confidence": 0.88,
+   "choice": "the reason such laws are said to have no validity",
+   "confidence": 0.85,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
    }
   }
  ],
- "retag": {
-  "2": {
-   "from": "argument.claims-evidence@T7",
-   "target": "argument.claims-evidence@T7",
+ "noPassage2": [
+  {
+   "id": "declaration-of-sentiments-t7-004#0",
+   "choice": "Laws that work against women's real happiness have no true authority.",
+   "confidence": 0.5,
+   "basis": "knowledge",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
-   },
-   "graphVersion": 2
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-004#1",
+   "choice": "binding force",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-004#2",
+   "choice": "the reason such laws are said to have no validity",
+   "confidence": 0.5,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
   }
- }
+ ]
 }

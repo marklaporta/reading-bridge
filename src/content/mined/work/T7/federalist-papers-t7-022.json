@@ -1,11 +1,7 @@
 {
  "id": "federalist-papers-t7-022",
  "band": "T7",
- "force": [
-  "argument.claims-evidence@T7",
-  "argument.evaluate@T7",
-  "details.cite-evidence@T7"
- ],
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -393,6 +389,167 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The single sentence states a clear claim that a reader can identify from among Hamilton-sounding alternatives."
+     },
+     {
+      "skill": "argument.evaluate@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence makes a cause-and-effect claim that hypothetical findings could clearly support or weaken."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "prompt": "Which choice best states the main claim of the text?",
+      "answer": "People who accept laws that excuse lawmakers will soon lose their freedom.",
+      "lures": [
+       [
+        "Lawmakers must sometimes be free from laws in order to protect liberty.",
+        "opposite"
+       ],
+       [
+        "A strong national government is the best way to protect the people's liberty.",
+        "plausible"
+       ],
+       [
+        "The people should obey every law, even one the legislature does not follow.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says that if people put up with a law that does not bind the legislature, they will put up with anything but liberty."
+     },
+     {
+      "skill": "argument.evaluate@T7",
+      "prompt": "The author claims that if people accept a law that binds them but not the lawmakers, they will go on to accept almost anything except liberty. Which finding, if true, would most directly support this claim?",
+      "answer": "Nations that let lawmakers exempt themselves from laws later lost many other freedoms.",
+      "lures": [
+       [
+        "Nations that let lawmakers exempt themselves from laws kept all their other freedoms.",
+        "opposite"
+       ],
+       [
+        "Nations whose lawmakers followed the same laws as citizens had larger legislatures.",
+        "plausible"
+       ],
+       [
+        "Citizens in many nations said they trusted lawmakers who passed very strict laws.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The claim links accepting laws that excuse lawmakers to later accepting the loss of liberty, so evidence of later lost freedoms supports it."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Single sentence from Federalist No. 57 (Madison). 'This spirit' has no stated referent in the excerpt; it means the vigilant, freedom-loving spirit of the American people. That is a minor gap, and neither question depends on it. The ironic phrase 'tolerate any thing but liberty' (accept everything except freedom, meaning they will accept tyranny) is demanding but suitable for SAT-level readers.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "People who accept laws that excuse lawmakers will soon lose their freedom.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Lawmakers must sometimes be free from laws in order to protect liberty.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The people should obey every law, even one the legislature does not follow.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A strong national government is the best way to protect the people's liberty.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key paraphrases s1: tolerating a law that binds the people but not the legislature prepares the people to accept 'any thing but liberty.' The word 'soon' slightly overstates the sentence, which gives no timeline, but the choice is still clearly the best. A and B invert the claim. C is off-topic because the sentence does not mention national government."
+     },
+     {
+      "n": 2,
+      "choice": "Nations that let lawmakers exempt themselves from laws later lost many other freedoms.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Nations whose lawmakers followed the same laws as citizens had larger legislatures.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Citizens in many nations said they trusted lawmakers who passed very strict laws.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Nations that let lawmakers exempt themselves from laws kept all their other freedoms.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "D directly matches the predicted result: lawmakers exempt themselves, and other freedoms are lost. C would weaken the claim. A concerns legislature size, which is irrelevant. B concerns trust and strict laws, which does not address exemptions. The prompt restates the claim, so the question can be answered without the passage. That is normal for this item type."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "federalist-papers-t7-022#0",
+     "choice": "People who accept laws that excuse lawmakers will soon lose their freedom.",
+     "confidence": 0.6,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-022#1",
+     "choice": "Nations that let lawmakers exempt themselves from laws later lost many other freedoms.",
+     "confidence": 0.92,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -402,68 +559,99 @@
   },
   "skills": [
    {
-    "skill": "argument.claims-evidence@T7",
+    "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The single sentence states a clear claim that a reader can identify from among Hamilton-sounding alternatives."
+    "why": "The passage is one long conditional sentence with old-fashioned wording ('so far debased', 'any thing but liberty') that readers must restate in plain terms."
    },
    {
-    "skill": "argument.evaluate@T7",
+    "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence makes a cause-and-effect claim that hypothetical findings could clearly support or weaken."
+    "why": "'Obligatory' has several common senses, and in 'a law not obligatory on the legislature' it means binding, which context makes clear."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The if-then sentence states a cause and result: tolerating a law that does not bind lawmakers leads people to accept anything except liberty."
    }
   ],
   "questions": [
    {
-    "skill": "argument.claims-evidence@T7",
-    "prompt": "Which choice best states the main claim of the text?",
-    "answer": "People who accept laws that excuse lawmakers will soon lose their freedom.",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the sentence?",
+    "answer": "If people accept laws that excuse lawmakers, they will accept anything except freedom.",
     "lures": [
      [
-      "Lawmakers must sometimes be free from laws in order to protect liberty.",
-      "opposite"
+      "Laws that excuse lawmakers are unfair because they treat officials and citizens differently.",
+      "scope"
      ],
      [
-      "A strong national government is the best way to protect the people's liberty.",
-      "plausible"
+      "If lawmakers accept laws that excuse the people, they will accept anything except freedom.",
+      "reversed"
      ],
      [
-      "The people should obey every law, even one the legislature does not follow.",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "The sentence says that if people put up with a law that does not bind the legislature, they will put up with anything but liberty."
-   },
-   {
-    "skill": "argument.evaluate@T7",
-    "prompt": "The author claims that if people accept a law that binds them but not the lawmakers, they will go on to accept almost anything except liberty. Which finding, if true, would most directly support this claim?",
-    "answer": "Nations that let lawmakers exempt themselves from laws later lost many other freedoms.",
-    "lures": [
-     [
-      "Nations that let lawmakers exempt themselves from laws kept all their other freedoms.",
-      "opposite"
-     ],
-     [
-      "Nations whose lawmakers followed the same laws as citizens had larger legislatures.",
-      "plausible"
-     ],
-     [
-      "Citizens in many nations said they trusted lawmakers who passed very strict laws.",
-      "plausible"
+      "If people accept laws that excuse lawmakers, they will lose all respect for those lawmakers.",
+      "half-right"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The claim links accepting laws that excuse lawmakers to later accepting the loss of liberty, so evidence of later lost freedoms supports it."
+    "explain": "The sentence warns that people who tolerate a law 'not obligatory on the legislature' will 'tolerate any thing but liberty.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, \"obligatory\" most nearly means",
+    "answer": "binding",
+    "lures": [
+     [
+      "customary",
+      "scope"
+     ],
+     [
+      "legislative",
+      "true-irrelevant"
+     ],
+     [
+      "indebted",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence contrasts a law that applies to both the legislature and the people with one that does not, so 'obligatory' means binding."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the sentence, what would lead the people to be \"prepared to tolerate any thing but liberty\"?",
+    "answer": "accepting a law that binds the people but not the lawmakers",
+    "lures": [
+     [
+      "accepting a law that binds the people and rewards the lawmakers",
+      "half-right"
+     ],
+     [
+      "accepting any law passed without the full consent of the people",
+      "scope"
+     ],
+     [
+      "accepting a law that binds the lawmakers but not the people",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says that tolerating 'a law not obligatory on the legislature, as well as on the people' would lead to this result."
    }
   ]
  },
@@ -478,38 +666,266 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "Single sentence from Federalist No. 57 (Madison). 'This spirit' has no stated referent in the excerpt; it means the vigilant, freedom-loving spirit of the American people. That is a minor gap, and neither question depends on it. The ironic phrase 'tolerate any thing but liberty' (accept everything except freedom, meaning they will accept tyranny) is demanding but suitable for SAT-level readers.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "People who accept laws that excuse lawmakers will soon lose their freedom.",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the sentence?",
+    "answer": "If people accept laws that excuse lawmakers, they will accept anything except freedom.",
+    "lures": [
+     [
+      "If people accept laws that excuse lawmakers, they will soon demand more freedom.",
+      "half-right"
+     ],
+     [
+      "If lawmakers ignore their own laws, the people will refuse to obey them.",
+      "reversed"
+     ],
+     [
+      "A strong national government is the surest way to keep the people free.",
+      "plausible"
+     ]
+    ],
     "evidence": [
      "s1"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "inferred",
+    "explain": "The sentence warns that people who tolerate a law 'not obligatory on the legislature' will 'tolerate any thing but liberty.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, \"obligatory\" most nearly means",
+    "answer": "binding",
     "lures": [
-     {
-      "choice": "Lawmakers must sometimes be free from laws in order to protect liberty.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The people should obey every law, even one the legislature does not follow.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "A strong national government is the best way to protect the people's liberty.",
-      "obviousWithoutReading": false
-     }
+     [
+      "pleasing",
+      "plausible"
+     ],
+     [
+      "optional",
+      "opposite"
+     ],
+     [
+      "familiar",
+      "plausible"
+     ]
     ],
-    "note": "The key paraphrases s1: tolerating a law that binds the people but not the legislature prepares the people to accept 'any thing but liberty.' The word 'soon' slightly overstates the sentence, which gives no timeline, but the choice is still clearly the best. A and B invert the claim. C is off-topic because the sentence does not mention national government."
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence contrasts a law that applies to both the legislature and the people with one that does not, so 'obligatory' means binding."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the sentence, what would lead the people to be \"prepared to tolerate any thing but liberty\"?",
+    "answer": "accepting a law that binds the people but not the lawmakers",
+    "lures": [
+     [
+      "accepting a law that binds the lawmakers and people alike",
+      "opposite"
+     ],
+     [
+      "keeping a central government too weak to enforce its laws",
+      "plausible"
+     ],
+     [
+      "demanding more liberty than the lawmakers are willing to give",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says that tolerating 'a law not obligatory on the legislature, as well as on the people' would lead to this result."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "If people accept laws that excuse lawmakers, they will lose all respect for those lawmakers.",
+       "half-right"
+      ],
+      [
+       "If lawmakers accept laws that excuse the people, they will accept anything except freedom.",
+       "reversed"
+      ],
+      [
+       "Laws that excuse lawmakers are unfair because they treat officials and citizens differently.",
+       "scope"
+      ],
+      [
+       "Any law the people dislike will eventually lead them to give up their freedom.",
+       "scope"
+      ],
+      [
+       "The sentence warns of a public spirit that might someday become debased.",
+       "true-irrelevant"
+      ],
+      [
+       "Lawmakers should face frequent elections so that the people can remove unfair ones.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "legislative",
+       "true-irrelevant"
+      ],
+      [
+       "customary",
+       "scope"
+      ],
+      [
+       "indebted",
+       "half-right"
+      ],
+      [
+       "favoring",
+       "reversed"
+      ],
+      [
+       "tolerable",
+       "word-match"
+      ],
+      [
+       "lasting",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "accepting a law that binds the lawmakers but not the people",
+       "reversed"
+      ],
+      [
+       "accepting a law that binds the people and rewards the lawmakers",
+       "half-right"
+      ],
+      [
+       "accepting any law passed without the full consent of the people",
+       "scope"
+      ],
+      [
+       "the hope that the public spirit will never be debased",
+       "true-irrelevant"
+      ],
+      [
+       "electing lawmakers who serve too long without facing review",
+       "plausible"
+      ],
+      [
+       "tolerating lawmakers who speak too freely about liberty",
+       "word-match"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "If people accept laws that excuse lawmakers, they will accept anything except freedom.",
+     "Any law the people dislike will eventually lead them to give up their freedom.",
+     "A strong national government is the surest way to keep the people free.",
+     "Laws that excuse lawmakers are unfair because they treat officials and citizens differently.",
+     "Lawmakers should face frequent elections so that the people can remove unfair ones.",
+     "If people accept laws that excuse lawmakers, they will soon demand more freedom.",
+     "If lawmakers accept laws that excuse the people, they will accept anything except freedom.",
+     "The sentence warns of a public spirit that might someday become debased.",
+     "If lawmakers ignore their own laws, the people will refuse to obey them.",
+     "If people accept laws that excuse lawmakers, they will lose all respect for those lawmakers."
+    ],
+    "probs": [
+     0.82,
+     0.02,
+     0.01,
+     0.05,
+     0.01,
+     0.01,
+     0.03,
+     0.02,
+     0.01,
+     0.02
+    ]
    },
    {
     "n": 2,
-    "choice": "Nations that let lawmakers exempt themselves from laws later lost many other freedoms.",
+    "options": [
+     "optional",
+     "customary",
+     "indebted",
+     "legislative",
+     "familiar",
+     "favoring",
+     "pleasing",
+     "binding",
+     "lasting",
+     "tolerable"
+    ],
+    "probs": [
+     0.01,
+     0.03,
+     0.02,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.86,
+     0.02,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "demanding more liberty than the lawmakers are willing to give",
+     "accepting a law that binds the people and rewards the lawmakers",
+     "accepting a law that binds the lawmakers and people alike",
+     "electing lawmakers who serve too long without facing review",
+     "the hope that the public spirit will never be debased",
+     "accepting a law that binds the people but not the lawmakers",
+     "tolerating lawmakers who speak too freely about liberty",
+     "keeping a central government too weak to enforce its laws",
+     "accepting any law passed without the full consent of the people",
+     "accepting a law that binds the lawmakers but not the people"
+    ],
+    "probs": [
+     0.01,
+     0.04,
+     0.01,
+     0.01,
+     0.01,
+     0.85,
+     0.01,
+     0.01,
+     0.03,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The text is a single public-domain sentence (Madison, Federalist No. 57) and suits SAT-level readers. The opening phrase \"this spirit\" refers to something earlier in the essay that is not included here. All three questions can still be answered without it.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "If people accept laws that excuse lawmakers, they will accept anything except freedom.",
     "evidence": [
      "s1"
     ],
@@ -518,39 +934,142 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Nations whose lawmakers followed the same laws as citizens had larger legislatures.",
-      "obviousWithoutReading": false
+      "choice": "Laws that excuse lawmakers are unfair because they treat officials and citizens differently.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Citizens in many nations said they trusted lawmakers who passed very strict laws.",
-      "obviousWithoutReading": false
+      "choice": "If lawmakers accept laws that excuse the people, they will accept anything except freedom.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Nations that let lawmakers exempt themselves from laws kept all their other freedoms.",
-      "obviousWithoutReading": false
+      "choice": "If people accept laws that excuse lawmakers, they will lose all respect for those lawmakers.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "D directly matches the predicted result: lawmakers exempt themselves, and other freedoms are lost. C would weaken the claim. A concerns legislature size, which is irrelevant. B concerns trust and strict laws, which does not address exemptions. The prompt restates the claim, so the question can be answered without the passage. That is normal for this item type."
+    "note": "The answer restates the condition (tolerating a law that does not bind the legislature) and the result (tolerating anything but liberty). The 'unfair' lure is a reasonable inference but not the sentence's main point, which is a warning about consequences."
+   },
+   {
+    "n": 2,
+    "choice": "binding",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "customary",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "indebted",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "legislative",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "\"Indebted\" tests a different sense of the word (as in 'obliged to someone'), which fits a multiple-meaning question well. \"Legislative\" tempts readers who borrow a nearby word from the sentence."
+   },
+   {
+    "n": 3,
+    "choice": "accepting a law that binds the people but not the lawmakers",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "accepting a law that binds the people and rewards the lawmakers",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "accepting any law passed without the full consent of the people",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "accepting a law that binds the lawmakers but not the people",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "This question tests cause and effect, even though the skill tag says 'characters' and the text has no characters. It also overlaps heavily with Q1: the correct answer here is the condition already stated in Q1's answer, and Q1's reversed-roles lure is reused. Consider replacing one of them."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
+   "id": "federalist-papers-t7-022#1",
+   "choice": "binding",
+   "confidence": 0.85,
+   "basis": "knowledge",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-022#2",
+   "choice": "accepting a law that binds the people but not the lawmakers",
+   "confidence": 0.5,
+   "basis": "recall",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
    "id": "federalist-papers-t7-022#0",
-   "choice": "People who accept laws that excuse lawmakers will soon lose their freedom.",
-   "confidence": 0.6,
+   "choice": "If people accept laws that excuse lawmakers, they will accept anything except freedom.",
+   "confidence": 0.9,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "federalist-papers-t7-022#0",
+   "choice": "If people accept laws that excuse lawmakers, they will accept anything except freedom.",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   },
   {
    "id": "federalist-papers-t7-022#1",
-   "choice": "Nations that let lawmakers exempt themselves from laws later lost many other freedoms.",
-   "confidence": 0.92,
+   "choice": "binding",
+   "confidence": 0.9,
+   "basis": "knowledge",
    "model": {
-    "model": "opus",
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-022#2",
+   "choice": "accepting a law that binds the people but not the lawmakers",
+   "confidence": 0.65,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

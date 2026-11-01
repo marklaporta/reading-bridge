@@ -1,11 +1,7 @@
 {
  "id": "on-liberty-t7-004",
  "band": "T7",
- "force": [
-  "argument.claims-evidence@T7",
-  "argument.evaluate@T7",
-  "details.cite-evidence@T7"
- ],
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -467,6 +463,233 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence 2 states the author's main claim about what true freedom is, and the other sentences support or extend it."
+     },
+     {
+      "skill": "argument.evaluate@T7",
+      "evidence": [
+       "s4"
+      ],
+      "why": "Sentence 4 makes a clear, testable claim that people gain more from letting each other choose how to live than from forcing a way of life, so a hypothetical finding can directly weaken it."
+     },
+     {
+      "skill": "details.cite-evidence@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence 2 contains a specific phrase showing that freedom is limited by not harming others' freedom, and the other sentences offer similar-length quotes that do not prove this."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "prompt": "Which statement best expresses the author's main claim in the passage?",
+      "answer": "True freedom means pursuing one's own good without harming others.",
+      "lures": [
+       [
+        "Only a democratic government can truly protect people's freedom.",
+        "opposite"
+       ],
+       [
+        "Open debate is the best way to find out what is true.",
+        "plausible"
+       ],
+       [
+        "People should take careful charge of their own bodily health.",
+        "too-narrow"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 says the only real freedom is pursuing our own good in our own way, as long as we don't stop others from doing the same."
+     },
+     {
+      "skill": "argument.evaluate@T7",
+      "prompt": "The author claims that people gain more by letting each other live as they see fit than by forcing everyone to live as others think best. Which finding, if true, would most directly weaken this claim?",
+      "answer": "Towns that strictly controlled how residents lived were found to thrive more than other towns.",
+      "lures": [
+       [
+        "Towns that let residents choose how to live were found to thrive more than other towns.",
+        "opposite"
+       ],
+       [
+        "Towns with elected leaders were found to give residents more freedom than other towns.",
+        "plausible"
+       ],
+       [
+        "Residents of strictly controlled towns were found to complain more about rules than others.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 4 claims people gain more from freedom than from being forced to live as others think best, so finding that forced living works better would weaken it."
+     },
+     {
+      "skill": "details.cite-evidence@T7",
+      "prompt": "The author believes a person's freedom has a limit: it must not take away other people's freedom. Which quotation best supports this claim?",
+      "answer": "\"so long as we do not attempt to deprive others of theirs\"",
+      "lures": [
+       [
+        "\"Each is the proper guardian of his own health\"",
+        "word-match"
+       ],
+       [
+        "\"none is completely free in which they do not exist absolute and unqualified\"",
+        "opposite"
+       ],
+       [
+        "\"than by compelling each to live as seems good to the rest\"",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 limits freedom to cases where we do not try to deprive others of their own freedom."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "True freedom means pursuing one's own good without harming others.",
+      "evidence": [
+       "s2",
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Open debate is the best way to find out what is true.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "People should take careful charge of their own bodily health.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Only a democratic government can truly protect people's freedom.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Key paraphrases s2. 'Without harming others' is a slightly loose rendering of 'deprive others of theirs, or impede their efforts' but is clearly the intended reading. The health lure is too narrow (s3, and s3 is not limited to bodily health). The democracy lure is contradicted by s1 ('whatever may be its form of government')."
+     },
+     {
+      "n": 2,
+      "choice": "Towns that strictly controlled how residents lived were found to thrive more than other towns.",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Residents of strictly controlled towns were found to complain more about rules than others.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Towns that let residents choose how to live were found to thrive more than other towns.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Towns with elected leaders were found to give residents more freedom than other towns.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Because the prompt restates the claim, the item can be answered without the passage. This is standard for weaken items, so it is acceptable. The second choice strengthens the claim rather than weakening it. Complaints about rules do not bear on overall gain. Elected leaders is irrelevant to the comparison in the claim."
+     },
+     {
+      "n": 3,
+      "choice": "\"so long as we do not attempt to deprive others of theirs\"",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "\"than by compelling each to live as seems good to the rest\"",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "\"none is completely free in which they do not exist absolute and unqualified\"",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "\"Each is the proper guardian of his own health\"",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key directly states the limit on freedom. The other quotations come from s4, s1 and s3 and do not express a limit tied to others' freedom. The key echoes the prompt's wording ('take away other people's freedom' ~ 'deprive others of theirs'), which makes it somewhat easy, but it is still sound."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "on-liberty-t7-004#2",
+     "choice": "\"so long as we do not attempt to deprive others of theirs\"",
+     "confidence": 0.8,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "on-liberty-t7-004#0",
+     "choice": "True freedom means pursuing one's own good without harming others.",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "on-liberty-t7-004#1",
+     "choice": "Towns that strictly controlled how residents lived were found to thrive more than other towns.",
+     "confidence": 0.93,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -476,67 +699,45 @@
   },
   "skills": [
    {
-    "skill": "argument.claims-evidence@T7",
-    "evidence": [
-     "s2"
-    ],
-    "why": "Sentence 2 states the author's main claim about what true freedom is, and the other sentences support or extend it."
-   },
-   {
-    "skill": "argument.evaluate@T7",
+    "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s4"
     ],
-    "why": "Sentence 4 makes a clear, testable claim that people gain more from letting each other choose how to live than from forcing a way of life, so a hypothetical finding can directly weaken it."
+    "why": "In sentence 4, 'suffering' is used in its older sense of 'allowing', not its common sense of feeling pain, and the contrast with 'compelling' makes the meaning clear."
    },
    {
-    "skill": "details.cite-evidence@T7",
+    "skill": "sentences.sentence-meaning@T7",
     "evidence": [
-     "s2"
+     "s1"
     ],
-    "why": "Sentence 2 contains a specific phrase showing that freedom is limited by not harming others' freedom, and the other sentences offer similar-length quotes that do not prove this."
+    "why": "Sentence 1 is long and tricky: it separates being 'free' (liberties respected on the whole) from being 'completely free' (liberties absolute), and it adds a clause saying the form of government does not matter."
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "evidence": [
+     "s4",
+     "s2",
+     "s3"
+    ],
+    "why": "Sentence 4 has a clear job: it gives a reason (everyone gains) for the view of freedom set out in sentences 2 and 3."
    }
   ],
   "questions": [
    {
-    "skill": "argument.claims-evidence@T7",
-    "prompt": "Which statement best expresses the author's main claim in the passage?",
-    "answer": "True freedom means pursuing one's own good without harming others.",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 4, \"suffering\" most nearly means",
+    "answer": "allowing",
     "lures": [
      [
-      "Only a democratic government can truly protect people's freedom.",
-      "opposite"
+      "encouraging",
+      "scope"
      ],
      [
-      "Open debate is the best way to find out what is true.",
-      "plausible"
+      "guarding",
+      "true-irrelevant"
      ],
      [
-      "People should take careful charge of their own bodily health.",
-      "too-narrow"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 2 says the only real freedom is pursuing our own good in our own way, as long as we don't stop others from doing the same."
-   },
-   {
-    "skill": "argument.evaluate@T7",
-    "prompt": "The author claims that people gain more by letting each other live as they see fit than by forcing everyone to live as others think best. Which finding, if true, would most directly weaken this claim?",
-    "answer": "Towns that strictly controlled how residents lived were found to thrive more than other towns.",
-    "lures": [
-     [
-      "Towns that let residents choose how to live were found to thrive more than other towns.",
-      "opposite"
-     ],
-     [
-      "Towns with elected leaders were found to give residents more freedom than other towns.",
-      "plausible"
-     ],
-     [
-      "Residents of strictly controlled towns were found to complain more about rules than others.",
+      "enduring",
       "close"
      ]
     ],
@@ -544,31 +745,56 @@
      "s4"
     ],
     "kind": "inferred",
-    "explain": "Sentence 4 claims people gain more from freedom than from being forced to live as others think best, so finding that forced living works better would weaken it."
+    "explain": "Sentence 4 contrasts 'suffering each other to live' as they like with 'compelling' them, so 'suffering' means allowing."
    },
    {
-    "skill": "details.cite-evidence@T7",
-    "prompt": "The author believes a person's freedom has a limit: it must not take away other people's freedom. Which quotation best supports this claim?",
-    "answer": "\"so long as we do not attempt to deprive others of theirs\"",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what sentence 1 means?",
+    "answer": "A society must mostly respect these liberties to be free, and fully respect them to be completely free.",
     "lures": [
      [
-      "\"Each is the proper guardian of his own health\"",
-      "word-match"
+      "A society must respect every liberty without exception before it can be called free in any degree.",
+      "scope"
      ],
      [
-      "\"none is completely free in which they do not exist absolute and unqualified\"",
-      "opposite"
+      "A society must mostly respect these liberties to be free, though no society can ever be completely free.",
+      "half-right"
      ],
      [
-      "\"than by compelling each to live as seems good to the rest\"",
-      "close"
+      "A society that mostly respects these liberties is already completely free in every possible way.",
+      "half-right"
      ]
     ],
     "evidence": [
-     "s2"
+     "s1"
     ],
     "kind": "stated",
-    "explain": "Sentence 2 limits freedom to cases where we do not try to deprive others of their own freedom."
+    "explain": "Sentence 1 says a society is free if these liberties are respected 'on the whole' and completely free only if they are 'absolute and unqualified', 'whatever may be its form of government.'"
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "What is the main function of sentence 4 in the passage?",
+    "answer": "It gives a reason that letting people live their own way benefits everyone.",
+    "lures": [
+     [
+      "It gives a reason that letting people live their own way benefits only those who choose it.",
+      "half-right"
+     ],
+     [
+      "It defines the only freedom worth the name as pursuing one's own good in one's own way.",
+      "true-irrelevant"
+     ],
+     [
+      "It summarizes the author's whole argument for freedom of thought and open discussion.",
+      "scope"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 4 says mankind are 'greater gainers' by letting each person live as seems good to themselves, which gives a reason for the freedom described in sentence 2."
    }
   ]
  },
@@ -583,39 +809,267 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "True freedom means pursuing one's own good without harming others.",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 4, \"suffering\" most nearly means",
+    "answer": "allowing",
+    "lures": [
+     [
+      "observing",
+      "close"
+     ],
+     [
+      "pitying",
+      "plausible"
+     ],
+     [
+      "forcing",
+      "opposite"
+     ]
+    ],
     "evidence": [
-     "s2",
      "s4"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "inferred",
+    "explain": "Sentence 4 contrasts 'suffering each other to live' as they like with 'compelling' them, so 'suffering' means allowing."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what sentence 1 means?",
+    "answer": "A society must mostly respect these liberties to be free, and fully respect them to be completely free.",
     "lures": [
-     {
-      "choice": "Open debate is the best way to find out what is true.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "People should take careful charge of their own bodily health.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Only a democratic government can truly protect people's freedom.",
-      "obviousWithoutReading": false
-     }
+     [
+      "A society is free only when it has the right form of government, no matter what liberties it allows.",
+      "opposite"
+     ],
+     [
+      "A society that mostly respects these liberties is already completely free in every possible way.",
+      "half-right"
+     ],
+     [
+      "A society must first become completely free before it can begin to respect these liberties.",
+      "reversed"
+     ]
     ],
-    "note": "Key paraphrases s2. 'Without harming others' is a slightly loose rendering of 'deprive others of theirs, or impede their efforts' but is clearly the intended reading. The health lure is too narrow (s3, and s3 is not limited to bodily health). The democracy lure is contradicted by s1 ('whatever may be its form of government')."
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 1 says a society is free if these liberties are respected 'on the whole' and completely free only if they are 'absolute and unqualified', 'whatever may be its form of government.'"
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "What is the main function of sentence 4 in the passage?",
+    "answer": "It gives a reason that letting people live their own way benefits everyone.",
+    "lures": [
+     [
+      "It states the limit that people must not stop others from seeking their good.",
+      "true-irrelevant"
+     ],
+     [
+      "It argues that people gain most when the majority decides how each should live.",
+      "opposite"
+     ],
+     [
+      "It describes the form of government a truly free society must have.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 4 says mankind are 'greater gainers' by letting each person live as seems good to themselves, which gives a reason for the freedom described in sentence 2."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "guarding",
+       "true-irrelevant"
+      ],
+      [
+       "pursuing",
+       "true-irrelevant"
+      ],
+      [
+       "encouraging",
+       "scope"
+      ],
+      [
+       "obeying",
+       "reversed"
+      ],
+      [
+       "enduring",
+       "close"
+      ],
+      [
+       "harming",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "A society must mostly respect these liberties to be free, but its form of government matters even more.",
+       "half-right"
+      ],
+      [
+       "A society must mostly respect these liberties to be free, though no society can ever be completely free.",
+       "half-right"
+      ],
+      [
+       "A society must respect every liberty without exception before it can be called free in any degree.",
+       "scope"
+      ],
+      [
+       "Each person is the proper guardian of his own health, whether of the body, the mind, or the spirit.",
+       "true-irrelevant"
+      ],
+      [
+       "People should pursue their own good in their own way, so long as they do not stop others from doing so.",
+       "true-irrelevant"
+      ],
+      [
+       "A society should balance these liberties against order, respecting them only as far as is safe.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "It defines the only freedom worth the name as pursuing one's own good in one's own way.",
+       "true-irrelevant"
+      ],
+      [
+       "It claims that each person is the proper guardian of his own bodily and mental health.",
+       "true-irrelevant"
+      ],
+      [
+       "It summarizes the author's whole argument for freedom of thought and open discussion.",
+       "scope"
+      ],
+      [
+       "It explains why people should be free to make choices about their own bodily health.",
+       "scope"
+      ],
+      [
+       "It gives a reason that letting people live their own way benefits only those who choose it.",
+       "half-right"
+      ],
+      [
+       "It shows that people's freedom results from society's gains rather than producing them.",
+       "reversed"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "harming",
+     "observing",
+     "encouraging",
+     "obeying",
+     "enduring",
+     "pursuing",
+     "allowing",
+     "forcing",
+     "guarding",
+     "pitying"
+    ],
+    "probs": [
+     0.01,
+     0.01,
+     0.03,
+     0.01,
+     0.08,
+     0.01,
+     0.82,
+     0.01,
+     0.01,
+     0.01
+    ]
    },
    {
     "n": 2,
-    "choice": "Towns that strictly controlled how residents lived were found to thrive more than other towns.",
+    "options": [
+     "Each person is the proper guardian of his own health, whether of the body, the mind, or the spirit.",
+     "A society must mostly respect these liberties to be free, though no society can ever be completely free.",
+     "A society must respect every liberty without exception before it can be called free in any degree.",
+     "A society is free only when it has the right form of government, no matter what liberties it allows.",
+     "People should pursue their own good in their own way, so long as they do not stop others from doing so.",
+     "A society must mostly respect these liberties to be free, and fully respect them to be completely free.",
+     "A society should balance these liberties against order, respecting them only as far as is safe.",
+     "A society must first become completely free before it can begin to respect these liberties.",
+     "A society that mostly respects these liberties is already completely free in every possible way.",
+     "A society must mostly respect these liberties to be free, but its form of government matters even more."
+    ],
+    "probs": [
+     0.01,
+     0.03,
+     0.04,
+     0.01,
+     0.02,
+     0.82,
+     0.02,
+     0.01,
+     0.02,
+     0.02
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "It gives a reason that letting people live their own way benefits everyone.",
+     "It defines the only freedom worth the name as pursuing one's own good in one's own way.",
+     "It summarizes the author's whole argument for freedom of thought and open discussion.",
+     "It claims that each person is the proper guardian of his own bodily and mental health.",
+     "It describes the form of government a truly free society must have.",
+     "It explains why people should be free to make choices about their own bodily health.",
+     "It states the limit that people must not stop others from seeking their good.",
+     "It gives a reason that letting people live their own way benefits only those who choose it.",
+     "It shows that people's freedom results from society's gains rather than producing them.",
+     "It argues that people gain most when the majority decides how each should live."
+    ],
+    "probs": [
+     0.8,
+     0.03,
+     0.03,
+     0.02,
+     0.01,
+     0.02,
+     0.02,
+     0.04,
+     0.01,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Public-domain excerpt from Mill's On Liberty. The content and the 19th-century style suit SAT readers. One small gap: \"these liberties\" in s1 points back to text that isn't included. The questions don't depend on that earlier text, so this doesn't break them.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "allowing",
     "evidence": [
      "s4"
     ],
@@ -624,73 +1078,142 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Residents of strictly controlled towns were found to complain more about rules than others.",
-      "obviousWithoutReading": false
+      "choice": "encouraging",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Towns that let residents choose how to live were found to thrive more than other towns.",
-      "obviousWithoutReading": false
+      "choice": "enduring",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Towns with elected leaders were found to give residents more freedom than other towns.",
-      "obviousWithoutReading": false
+      "choice": "guarding",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Because the prompt restates the claim, the item can be answered without the passage. This is standard for weaken items, so it is acceptable. The second choice strengthens the claim rather than weakening it. Complaints about rules do not bear on overall gain. Elected leaders is irrelevant to the comparison in the claim."
+    "note": "A strong multiple-meaning item. \"Suffering each other to live\" contrasts with \"compelling each to live,\" so it must mean allowing. \"Enduring\" is the modern sense and the main lure. \"Guarding\" borrows \"guardian\" from s3. \"Encouraging\" is a near miss: the text means permitting, not promoting."
    },
    {
-    "n": 3,
-    "choice": "\"so long as we do not attempt to deprive others of theirs\"",
+    "n": 2,
+    "choice": "A society must mostly respect these liberties to be free, and fully respect them to be completely free.",
     "evidence": [
-     "s2"
+     "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "\"than by compelling each to live as seems good to the rest\"",
-      "obviousWithoutReading": false
+      "choice": "A society must mostly respect these liberties to be free, though no society can ever be completely free.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "\"none is completely free in which they do not exist absolute and unqualified\"",
-      "obviousWithoutReading": false
+      "choice": "A society must respect every liberty without exception before it can be called free in any degree.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "\"Each is the proper guardian of his own health\"",
-      "obviousWithoutReading": false
+      "choice": "A society that mostly respects these liberties is already completely free in every possible way.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key directly states the limit on freedom. The other quotations come from s4, s1 and s3 and do not express a limit tied to others' freedom. The key echoes the prompt's wording ('take away other people's freedom' ~ 'deprive others of theirs'), which makes it somewhat easy, but it is still sound."
+    "note": "The answer matches s1's two-part structure: \"on the whole\" respect gives a free society, and \"absolute and unqualified\" respect gives a completely free one. Each wrong choice misreads one clause. A misreads \"none is completely free\" as saying no society ever can be. B merges the two thresholds. D drops the second condition. The wording \"in every possible way\" in D is a bit extreme, but D is still a plausible misreading."
+   },
+   {
+    "n": 3,
+    "choice": "It gives a reason that letting people live their own way benefits everyone.",
+    "evidence": [
+     "s4"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "It defines the only freedom worth the name as pursuing one's own good in one's own way.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "It summarizes the author's whole argument for freedom of thought and open discussion.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "It gives a reason that letting people live their own way benefits only those who choose it.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "S4 says \"Mankind are greater gainers,\" which is a benefit to everyone. B accurately describes s2, so it is a good misattribution lure. C is wrong because the excerpt is about living one's own way, not thought and discussion. A test-savvy student might still be drawn to it because s4 sounds like a summing-up. D contradicts \"Mankind.\" Because A and D mirror each other, a test-wise guesser can narrow the choices to these two. That is a slight cueing weakness, but it doesn't reveal which one is correct."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "on-liberty-t7-004#2",
-   "choice": "\"so long as we do not attempt to deprive others of theirs\"",
-   "confidence": 0.8,
+   "id": "on-liberty-t7-004#0",
+   "choice": "allowing",
+   "confidence": 0.5,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
    }
   },
   {
-   "id": "on-liberty-t7-004#0",
-   "choice": "True freedom means pursuing one's own good without harming others.",
+   "id": "on-liberty-t7-004#1",
+   "choice": "A society must mostly respect these liberties to be free, and fully respect them to be completely free.",
    "confidence": 0.85,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
    }
   },
   {
-   "id": "on-liberty-t7-004#1",
-   "choice": "Towns that strictly controlled how residents lived were found to thrive more than other towns.",
-   "confidence": 0.93,
+   "id": "on-liberty-t7-004#2",
+   "choice": "It gives a reason that letting people live their own way benefits everyone.",
+   "confidence": 0.5,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "on-liberty-t7-004#0",
+   "choice": "enduring",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "on-liberty-t7-004#1",
+   "choice": "A society must mostly respect these liberties to be free, and fully respect them to be completely free.",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "on-liberty-t7-004#2",
+   "choice": "It gives a reason that letting people live their own way benefits everyone.",
+   "confidence": 0.5,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

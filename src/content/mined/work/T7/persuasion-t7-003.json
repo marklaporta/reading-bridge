@@ -1,6 +1,7 @@
 {
  "id": "persuasion-t7-003",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -227,6 +228,232 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence states plainly where Mrs Croft was when the events took place, so a fair 'according to the text' question exists."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "A long sentence with semicolons and an inverted passive clause ('never admitted ... to the smallest knowledge of it') is well suited to a paraphrase question."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence implies, without stating it outright, that the people who knew about the events kept them private."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, where was Mrs Croft while the events took place?",
+      "answer": "abroad with her husband on a foreign station",
+      "lures": [
+       [
+        "at school along with her sister Mary",
+        "other-character"
+       ],
+       [
+        "at home in England with her family",
+        "opposite"
+       ],
+       [
+        "traveling abroad on her own for her health",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says Mrs Croft 'had then been out of England, accompanying her husband on a foreign station.'"
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of the sentence?",
+      "answer": "Neither woman was present for the events, and both were later kept from learning of them.",
+      "lures": [
+       [
+        "Both women witnessed the events directly but afterward chose never to speak of them to anyone.",
+        "opposite"
+       ],
+       [
+        "Mrs Croft was away during the events, but Mary later learned of them from her family.",
+        "close"
+       ],
+       [
+        "Both women were absent, and their own pride kept them from asking about the events later.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Mrs Croft was out of England and Mary was at school, and the 'pride of some, and the delicacy of others' kept them from 'the smallest knowledge of it afterwards.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "The sentence most strongly suggests that the events it refers to were",
+      "answer": "kept private by those who knew about them",
+      "lures": [
+       [
+        "widely discussed among the family members afterward",
+        "opposite"
+       ],
+       [
+        "unknown even to the people who took part",
+        "plausible"
+       ],
+       [
+        "shared with Mary once she had left school",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "Because 'the pride of some, and the delicacy of others' kept even close relatives from any knowledge of it, those who knew must have kept it private."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "This is a short excerpt from Austen's Persuasion. Out of context, 'her own sister, Mary' reads as Mrs Croft's sister, but it actually means the heroine Anne's sister. None of the keys depends on this, though Q1's first lure repeats the misreading. 'Foreign station' is old-fashioned, but the context makes it clear enough for this age.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "abroad with her husband on a foreign station",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "at school along with her sister Mary",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "traveling abroad on her own for her health",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "at home in England with her family",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key nearly copies the text's wording ('accompanying her husband on a foreign station'), so this tests matching more than understanding. Consider paraphrasing it, e.g. 'overseas, where her husband was posted.'"
+     },
+     {
+      "n": 2,
+      "choice": "Neither woman was present for the events, and both were later kept from learning of them.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Both women were absent, and their own pride kept them from asking about the events later.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Both women witnessed the events directly but afterward chose never to speak of them to anyone.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Mrs Croft was away during the events, but Mary later learned of them from her family.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key is the best choice, but 'both' goes slightly beyond the text. The clause 'never admitted ... to the smallest knowledge of it afterwards' follows the clause about Mary after a semicolon, so a strict reader could apply it to Mary alone. Suggested fix: 'Neither woman was present for the events, and afterward they were kept from learning of them.' The other lures are clearly contradicted: the pride was 'of some' (other people), the women were absent, and they were never admitted 'to the smallest knowledge.'"
+     },
+     {
+      "n": 3,
+      "choice": "kept private by those who knew about them",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "widely discussed among the family members afterward",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "shared with Mary once she had left school",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "unknown even to the people who took part",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "The phrase 'never admitted by the pride of some, and the delicacy of others' firmly supports the key. The last lure contradicts itself (people who took part would know about the events), so it can be ruled out without reading. Replace it with something plausible, such as 'regretted by everyone involved.'"
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "persuasion-t7-003#0",
+     "choice": "abroad with her husband on a foreign station",
+     "confidence": 0.35,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-003#1",
+     "choice": "Neither woman was present for the events, and both were later kept from learning of them.",
+     "confidence": 0.2,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-003#2",
+     "choice": "kept private by those who knew about them",
+     "confidence": 0.8,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -240,87 +467,87 @@
     "evidence": [
      "s1"
     ],
-    "why": "The sentence states plainly where Mrs Croft was when the events took place, so a fair 'according to the text' question exists."
+    "why": "The sentence states plainly where Mrs Croft and Mary each were while the events took place."
    },
    {
     "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "A long sentence with semicolons and an inverted passive clause ('never admitted ... to the smallest knowledge of it') is well suited to a paraphrase question."
+    "why": "The passage is one long sentence with several clauses and a passive ending, so restating its meaning is a fair challenge."
    },
    {
-    "skill": "infer.strongest-inference@T7",
+    "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence implies, without stating it outright, that the people who knew about the events kept them private."
+    "why": "'Station' has several common meanings, and only the context of a husband's work abroad shows it means a posting."
    }
   ],
   "questions": [
    {
     "skill": "details.key-details@T7",
-    "prompt": "According to the text, where was Mrs Croft while the events took place?",
-    "answer": "abroad with her husband on a foreign station",
+    "prompt": "According to the text, where was Mrs Croft while it all occurred?",
+    "answer": "abroad with her husband at his foreign post",
     "lures": [
      [
-      "at school along with her sister Mary",
-      "other-character"
+      "somewhere away from home, like others in the family",
+      "scope"
      ],
      [
-      "at home in England with her family",
-      "opposite"
+      "absent, just as her sister Mary was absent then",
+      "true-irrelevant"
      ],
      [
-      "traveling abroad on her own for her health",
-      "plausible"
+      "at sea aboard her husband's ship during a long voyage",
+      "close"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says Mrs Croft 'had then been out of England, accompanying her husband on a foreign station.'"
+    "explain": "The sentence says Mrs Croft was 'out of England, accompanying her husband on a foreign station.'"
    },
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main point of the sentence?",
-    "answer": "Neither woman was present for the events, and both were later kept from learning of them.",
+    "prompt": "Which choice best states what the sentence means?",
+    "answer": "Mrs Croft and Mary were both away then, and Mary was never told about it later.",
     "lures": [
      [
-      "Both women witnessed the events directly but afterward chose never to speak of them to anyone.",
-      "opposite"
+      "Mrs Croft's husband was then serving at a naval station outside England.",
+      "true-irrelevant"
      ],
      [
-      "Mrs Croft was away during the events, but Mary later learned of them from her family.",
+      "Mrs Croft and Mary were both away then, but both heard the whole story later.",
+      "half-right"
+     ],
+     [
+      "Mrs Croft and Mary were both away then, and Mary learned only a little later.",
       "close"
-     ],
-     [
-      "Both women were absent, and their own pride kept them from asking about the events later.",
-      "word-match"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "Mrs Croft was out of England and Mary was at school, and the 'pride of some, and the delicacy of others' kept them from 'the smallest knowledge of it afterwards.'"
+    "explain": "Mrs Croft was out of England and Mary was at school, and Mary was 'never admitted... to the smallest knowledge of it afterwards.'"
    },
    {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "The sentence most strongly suggests that the events it refers to were",
-    "answer": "kept private by those who knew about them",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, \"station\" most nearly means",
+    "answer": "posting",
     "lures": [
      [
-      "widely discussed among the family members afterward",
-      "opposite"
+      "region",
+      "scope"
      ],
      [
-      "unknown even to the people who took part",
-      "plausible"
+      "colony",
+      "scope"
      ],
      [
-      "shared with Mary once she had left school",
+      "rank",
       "close"
      ]
     ],
@@ -328,7 +555,7 @@
      "s1"
     ],
     "kind": "inferred",
-    "explain": "Because 'the pride of some, and the delicacy of others' kept even close relatives from any knowledge of it, those who knew must have kept it private."
+    "explain": "Mrs Croft went 'out of England, accompanying her husband on a foreign station,' so the word means a place where he was sent to work."
    }
   ]
  },
@@ -343,63 +570,294 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "This is a short excerpt from Austen's Persuasion. Out of context, 'her own sister, Mary' reads as Mrs Croft's sister, but it actually means the heroine Anne's sister. None of the keys depends on this, though Q1's first lure repeats the misreading. 'Foreign station' is old-fashioned, but the context makes it clear enough for this age.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "abroad with her husband on a foreign station",
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, where was Mrs Croft while it all occurred?",
+    "answer": "abroad with her husband at his foreign post",
+    "lures": [
+     [
+      "away at school, far from the news",
+      "other-character"
+     ],
+     [
+      "at home in England with her family",
+      "opposite"
+     ],
+     [
+      "staying with relatives in the country",
+      "plausible"
+     ]
+    ],
     "evidence": [
      "s1"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "stated",
+    "explain": "The sentence says Mrs Croft was 'out of England, accompanying her husband on a foreign station.'"
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what the sentence means?",
+    "answer": "Mrs Croft and Mary were both away then, and Mary was never told about it later.",
     "lures": [
-     {
-      "choice": "at school along with her sister Mary",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "traveling abroad on her own for her health",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "at home in England with her family",
-      "obviousWithoutReading": false
-     }
+     [
+      "Mrs Croft and Mary were both away then, but both heard the whole story later.",
+      "half-right"
+     ],
+     [
+      "Mary saw it all happen, while Mrs Croft only heard about it from abroad.",
+      "opposite"
+     ],
+     [
+      "Mrs Croft and Mary chose to stay away because of their pride and delicacy.",
+      "word-match"
+     ]
     ],
-    "note": "The key nearly copies the text's wording ('accompanying her husband on a foreign station'), so this tests matching more than understanding. Consider paraphrasing it, e.g. 'overseas, where her husband was posted.'"
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Mrs Croft was out of England and Mary was at school, and Mary was 'never admitted... to the smallest knowledge of it afterwards.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, \"station\" most nearly means",
+    "answer": "posting",
+    "lures": [
+     [
+      "rank",
+      "close"
+     ],
+     [
+      "stop",
+      "plausible"
+     ],
+     [
+      "depot",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Mrs Croft went 'out of England, accompanying her husband on a foreign station,' so the word means a place where he was sent to work."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "out of England, but travelling alone for her health",
+       "half-right"
+      ],
+      [
+       "in England, while her husband served at a foreign station",
+       "reversed"
+      ],
+      [
+       "somewhere away from home, like others in the family",
+       "scope"
+      ],
+      [
+       "absent, just as her sister Mary was absent then",
+       "true-irrelevant"
+      ],
+      [
+       "at sea aboard her husband's ship during a long voyage",
+       "close"
+      ],
+      [
+       "kept apart by the pride of some and delicacy of others",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "Mrs Croft and Mary were both away then, and Mrs Croft heard of it by letter.",
+       "half-right"
+      ],
+      [
+       "Mrs Croft and Mary were never told, because of their own pride and delicacy.",
+       "reversed"
+      ],
+      [
+       "No one in either family ever learned anything about what had happened.",
+       "scope"
+      ],
+      [
+       "Mrs Croft's husband was then serving at a naval station outside England.",
+       "true-irrelevant"
+      ],
+      [
+       "Mrs Croft and Mary were both away then, and Mary learned only a little later.",
+       "close"
+      ],
+      [
+       "The family deliberately sent Mary off to school so she would miss the events.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "school",
+       "true-irrelevant"
+      ],
+      [
+       "region",
+       "scope"
+      ],
+      [
+       "colony",
+       "scope"
+      ],
+      [
+       "harbor",
+       "scope"
+      ],
+      [
+       "ship",
+       "close"
+      ],
+      [
+       "voyage",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "out of England, but travelling alone for her health",
+     "at sea aboard her husband's ship during a long voyage",
+     "absent, just as her sister Mary was absent then",
+     "somewhere away from home, like others in the family",
+     "in England, while her husband served at a foreign station",
+     "abroad with her husband at his foreign post",
+     "kept apart by the pride of some and delicacy of others",
+     "away at school, far from the news",
+     "staying with relatives in the country",
+     "at home in England with her family"
+    ],
+    "probs": [
+     0.02,
+     0.06,
+     0.04,
+     0.04,
+     0.03,
+     0.72,
+     0.03,
+     0.02,
+     0.02,
+     0.02
+    ]
    },
    {
     "n": 2,
-    "choice": "Neither woman was present for the events, and both were later kept from learning of them.",
-    "evidence": [
-     "s1"
+    "options": [
+     "Mary saw it all happen, while Mrs Croft only heard about it from abroad.",
+     "Mrs Croft and Mary were both away then, but both heard the whole story later.",
+     "Mrs Croft and Mary were never told, because of their own pride and delicacy.",
+     "Mrs Croft and Mary were both away then, and Mary learned only a little later.",
+     "Mrs Croft and Mary were both away then, and Mrs Croft heard of it by letter.",
+     "Mrs Croft and Mary were both away then, and Mary was never told about it later.",
+     "No one in either family ever learned anything about what had happened.",
+     "The family deliberately sent Mary off to school so she would miss the events.",
+     "Mrs Croft and Mary chose to stay away because of their pride and delicacy.",
+     "Mrs Croft's husband was then serving at a naval station outside England."
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Both women were absent, and their own pride kept them from asking about the events later.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Both women witnessed the events directly but afterward chose never to speak of them to anyone.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Mrs Croft was away during the events, but Mary later learned of them from her family.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The key is the best choice, but 'both' goes slightly beyond the text. The clause 'never admitted ... to the smallest knowledge of it afterwards' follows the clause about Mary after a semicolon, so a strict reader could apply it to Mary alone. Suggested fix: 'Neither woman was present for the events, and afterward they were kept from learning of them.' The other lures are clearly contradicted: the pride was 'of some' (other people), the women were absent, and they were never admitted 'to the smallest knowledge.'"
+    "probs": [
+     0.02,
+     0.04,
+     0.04,
+     0.06,
+     0.03,
+     0.68,
+     0.02,
+     0.02,
+     0.03,
+     0.06
+    ]
    },
    {
     "n": 3,
-    "choice": "kept private by those who knew about them",
+    "options": [
+     "rank",
+     "ship",
+     "stop",
+     "depot",
+     "colony",
+     "harbor",
+     "region",
+     "school",
+     "voyage",
+     "posting"
+    ],
+    "probs": [
+     0.03,
+     0.02,
+     0.01,
+     0.01,
+     0.03,
+     0.02,
+     0.04,
+     0.01,
+     0.01,
+     0.82
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Public-domain passage from Austen's Persuasion. The style is formal but readable for ages 16-18. 'Foreign station' may need inference, which is reasonable at SAT level.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "abroad with her husband at his foreign post",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "at sea aboard her husband's ship during a long voyage",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "absent, just as her sister Mary was absent then",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "somewhere away from home, like others in the family",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The 'absent, just as her sister Mary was absent then' choice is literally true: Mrs Croft was out of England and Mary was at school. 'Somewhere away from home, like others in the family' is also arguably true. Neither names a place, so the question's 'where' favors the key, but a strict reader could defend the 'absent' choice. Revise both so they are actually false (e.g., 'at home in England, caring for her sister Mary'; 'at school with her sister Mary'). The 'at sea' lure is good: plausible, but the text says 'foreign station,' not a voyage."
+   },
+   {
+    "n": 2,
+    "choice": "Mrs Croft and Mary were both away then, and Mary was never told about it later.",
     "evidence": [
      "s1"
     ],
@@ -408,19 +866,50 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "widely discussed among the family members afterward",
-      "obviousWithoutReading": false
+      "choice": "Mrs Croft and Mary were both away then, but both heard the whole story later.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "shared with Mary once she had left school",
-      "obviousWithoutReading": false
+      "choice": "Mrs Croft and Mary were both away then, and Mary learned only a little later.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "unknown even to the people who took part",
-      "obviousWithoutReading": true
+      "choice": "Mrs Croft's husband was then serving at a naval station outside England.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The phrase 'never admitted by the pride of some, and the delicacy of others' firmly supports the key. The last lure contradicts itself (people who took part would know about the events), so it can be ruled out without reading. Replace it with something plausible, such as 'regretted by everyone involved.'"
+    "note": "The key matches 'never admitted ... to the smallest knowledge of it afterwards.' The 'learned only a little later' lure misreads 'the smallest knowledge' and works well. The last lure is a partial detail and adds 'naval,' which the text does not state. It fails as a statement of the whole sentence's meaning, but it is mostly accurate. Consider making it clearly incomplete without being nearly true, e.g., keep it detail-only but drop 'naval' so it doesn't look like a fact check. Minor: the 'never admitted' clause may also cover Mrs Croft, but the key is still the only full and accurate choice."
+   },
+   {
+    "n": 3,
+    "choice": "posting",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "rank",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "colony",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "region",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "A good multiple-meaning item. 'Rank' tests the social-station sense. 'Region' and 'colony' are plausible place senses, but 'accompanying her husband on a foreign station' means his assigned post."
    }
   ]
  },
@@ -428,17 +917,9 @@
  "noPassage": [
   {
    "id": "persuasion-t7-003#0",
-   "choice": "abroad with her husband on a foreign station",
-   "confidence": 0.35,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "persuasion-t7-003#1",
-   "choice": "Neither woman was present for the events, and both were later kept from learning of them.",
-   "confidence": 0.2,
+   "choice": "abroad with her husband at his foreign post",
+   "confidence": 0.25,
+   "basis": "guess",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -446,10 +927,53 @@
   },
   {
    "id": "persuasion-t7-003#2",
-   "choice": "kept private by those who knew about them",
+   "choice": "posting",
+   "confidence": 0.4,
+   "basis": "wording",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-003#1",
+   "choice": "Mrs Croft and Mary were both away then, and Mary was never told about it later.",
    "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "persuasion-t7-003#0",
+   "choice": "somewhere away from home, like others in the family",
+   "confidence": 0.3,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-003#1",
+   "choice": "Mrs Croft and Mary were both away then, and Mary learned only a little later.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-003#2",
+   "choice": "posting",
+   "confidence": 0.7,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

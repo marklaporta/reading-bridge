@@ -1,11 +1,7 @@
 {
  "id": "us-constitution-t7-005",
  "band": "T7",
- "force": [
-  "argument.claims-evidence@T7",
-  "argument.evaluate@T7",
-  "details.cite-evidence@T7"
- ],
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -458,6 +454,23 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   }
   }
  ],
  "writer": {
@@ -465,15 +478,521 @@
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The passage is one long, formal rule with several conditions, so readers can be asked to restate it in plain words."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence gives a specific time limit that can be asked about directly."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The word 'sitting' has several everyday meanings, but here it means meeting to do official business."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the sentence?",
+    "answer": "During a session, one house needs the other house's approval to stop meeting for over three days or to move.",
+    "lures": [
+     [
+      "During a session, one house needs the other house's approval to stop meeting for over three days, but it may move freely.",
+      "half-right"
+     ],
+     [
+      "During a session, each house must get the other house's approval for any decision about its own meetings.",
+      "scope"
+     ],
+     [
+      "During a session, one house needs the President's approval to stop meeting for over three days or to move.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says neither house may adjourn for more than three days, or to another place, 'without the Consent of the other.'"
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, during a session of Congress, for how long may one house adjourn without the other house's consent?",
+    "answer": "Up to three days",
+    "lures": [
+     [
+      "Up to three days, in any place it chooses",
+      "half-right"
+     ],
+     [
+      "At least three days",
+      "reversed"
+     ],
+     [
+      "Up to ten days",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text says neither house may adjourn 'for more than three days' without the other's consent."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, 'sitting' most nearly means",
+    "answer": "meeting for business",
+    "lures": [
+     [
+      "meeting without the other house",
+      "half-right"
+     ],
+     [
+      "adjourning for three days",
+      "true-irrelevant"
+     ],
+     [
+      "resting in a chair",
+      "literal"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The 'Place' where 'the two Houses shall be sitting' is where Congress holds its meetings, so 'sitting' means meeting to do business."
+   }
+  ]
  },
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "opus",
    "effort": "high"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "high"
   }
  },
- "done": true
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the sentence?",
+    "answer": "During a session, one house needs the other house's approval to stop meeting for over three days or to move.",
+    "lures": [
+     [
+      "During a session, one house needs the President's approval to stop meeting for over three days or to move.",
+      "plausible"
+     ],
+     [
+      "During a session, either house may stop meeting for as long as it likes, as long as it stays in the same place.",
+      "half-right"
+     ],
+     [
+      "During a session, neither house may ever stop meeting for over three days or move, even with approval.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says neither house may adjourn for more than three days, or to another place, 'without the Consent of the other.'"
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, during a session of Congress, for how long may one house adjourn without the other house's consent?",
+    "answer": "Up to three days",
+    "lures": [
+     [
+      "Up to ten days",
+      "plausible"
+     ],
+     [
+      "Up to one day",
+      "plausible"
+     ],
+     [
+      "Up to three weeks",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text says neither house may adjourn 'for more than three days' without the other's consent."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, 'sitting' most nearly means",
+    "answer": "meeting for business",
+    "lures": [
+     [
+      "resting in a chair",
+      "literal"
+     ],
+     [
+      "posing for a picture",
+      "plausible"
+     ],
+     [
+      "waiting without acting",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The 'Place' where 'the two Houses shall be sitting' is where Congress holds its meetings, so 'sitting' means meeting to do business."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "During a session, one house needs the other house's approval to stop meeting for over three days, but it may move freely.",
+       "half-right"
+      ],
+      [
+       "During a session, one house needs the other house's approval to keep meeting for over three days in the same place.",
+       "reversed"
+      ],
+      [
+       "During a session, each house must get the other house's approval for any decision about its own meetings.",
+       "scope"
+      ],
+      [
+       "During a session, the Senate needs the House's approval to stop meeting for over three days or to move.",
+       "scope"
+      ],
+      [
+       "During a session, the two houses of Congress carry out their business while sitting in the same place.",
+       "true-irrelevant"
+      ],
+      [
+       "Between sessions, one house needs the other house's approval to stop meeting for over three days or to move.",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "Up to three days, in any place it chooses",
+       "half-right"
+      ],
+      [
+       "At least three days",
+       "reversed"
+      ],
+      [
+       "Up to the end of the session",
+       "scope"
+      ],
+      [
+       "Only in the place where both houses sit",
+       "true-irrelevant"
+      ],
+      [
+       "Only with the other house's consent",
+       "true-irrelevant"
+      ],
+      [
+       "Up to two weeks",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "adjourning for three days",
+       "true-irrelevant"
+      ],
+      [
+       "voting on laws",
+       "scope"
+      ],
+      [
+       "meeting without the other house",
+       "half-right"
+      ],
+      [
+       "recessing from business",
+       "reversed"
+      ],
+      [
+       "giving consent to adjourn",
+       "true-irrelevant"
+      ],
+      [
+       "gathering socially",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "During a session, one house needs the other house's approval to keep meeting for over three days in the same place.",
+     "During a session, each house must get the other house's approval for any decision about its own meetings.",
+     "Between sessions, one house needs the other house's approval to stop meeting for over three days or to move.",
+     "During a session, one house needs the President's approval to stop meeting for over three days or to move.",
+     "During a session, one house needs the other house's approval to stop meeting for over three days, but it may move freely.",
+     "During a session, one house needs the other house's approval to stop meeting for over three days or to move.",
+     "During a session, the two houses of Congress carry out their business while sitting in the same place.",
+     "During a session, neither house may ever stop meeting for over three days or move, even with approval.",
+     "During a session, either house may stop meeting for as long as it likes, as long as it stays in the same place.",
+     "During a session, the Senate needs the House's approval to stop meeting for over three days or to move."
+    ],
+    "probs": [
+     0.02,
+     0.03,
+     0.03,
+     0.03,
+     0.04,
+     0.75,
+     0.03,
+     0.02,
+     0.02,
+     0.03
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "Up to one day",
+     "Up to the end of the session",
+     "Up to ten days",
+     "Only in the place where both houses sit",
+     "Up to three days",
+     "Up to three weeks",
+     "Only with the other house's consent",
+     "Up to two weeks",
+     "At least three days",
+     "Up to three days, in any place it chooses"
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.03,
+     0.02,
+     0.75,
+     0.02,
+     0.03,
+     0.02,
+     0.03,
+     0.06
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "resting in a chair",
+     "meeting without the other house",
+     "adjourning for three days",
+     "gathering socially",
+     "waiting without acting",
+     "recessing from business",
+     "meeting for business",
+     "posing for a picture",
+     "voting on laws",
+     "giving consent to adjourn"
+    ],
+    "probs": [
+     0.03,
+     0.04,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.8,
+     0.01,
+     0.02,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "During a session, one house needs the other house's approval to stop meeting for over three days or to move.",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "During a session, each house must get the other house's approval for any decision about its own meetings.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "During a session, one house needs the President's approval to stop meeting for over three days or to move.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "During a session, one house needs the other house's approval to stop meeting for over three days, but it may move freely.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The sentence requires consent for both a long adjournment and a move to another place. A overgeneralizes to all meeting decisions. B names the President, who is not in the text. C drops the place restriction."
+   },
+   {
+    "n": 2,
+    "choice": "Up to three days",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Up to ten days",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "At least three days",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Up to three days, in any place it chooses",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Consent is required only for adjournments of more than three days, so up to three days needs no consent. D is wrong because a move to another place still requires consent. C reverses the limit."
+   },
+   {
+    "n": 3,
+    "choice": "meeting for business",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "resting in a chair",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "meeting without the other house",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "adjourning for three days",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "'The two Houses shall be sitting' means the place where Congress is in session. A is the everyday meaning and serves as the multiple-meaning lure. B contradicts 'the two Houses.' C is the opposite of being in session."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "us-constitution-t7-005#1",
+   "choice": "Up to three days",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "us-constitution-t7-005#2",
+   "choice": "meeting for business",
+   "confidence": 0.8,
+   "basis": "knowledge",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "us-constitution-t7-005#0",
+   "choice": "During a session, one house needs the other house's approval to stop meeting for over three days or to move.",
+   "confidence": 0.95,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "us-constitution-t7-005#0",
+   "choice": "During a session, one house needs the other house's approval to stop meeting for over three days or to move.",
+   "confidence": 0.9,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "us-constitution-t7-005#1",
+   "choice": "Up to three days",
+   "confidence": 0.8,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "us-constitution-t7-005#2",
+   "choice": "meeting for business",
+   "confidence": 0.85,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  }
+ ]
 }

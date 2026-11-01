@@ -473,5 +473,373 @@
     }
    }
   }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "skills": [
+   {
+    "skill": "structure.text-structure@T7",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "why": "The second sentence clearly does a single job. It gives the author's judgment on the rule quoted in the first sentence."
+   },
+   {
+    "skill": "pov.author-purpose@T7",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "why": "The excerpt has one clear aim: to show that a quoted rule in the plan is unnecessary because the office already gives that right."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "What is the main function of the second sentence (\"This I consider as a mere redundancy...\") in the text as a whole?",
+    "answer": "It gives the author's view that the quoted rule is unneeded.",
+    "lures": [
+     [
+      "It calls the quoted rule redundant and urges that it be struck from the plan.",
+      "half-right"
+     ],
+     [
+      "It quotes the rule letting the President seek written opinions from officers.",
+      "true-irrelevant"
+     ],
+     [
+      "It suggests the quoted rule is useful but will rarely be put to use.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence s2 calls the quoted rule \"a mere redundancy\" because the right \"would result of itself from the office.\""
+   },
+   {
+    "skill": "pov.author-purpose@T7",
+    "prompt": "The main purpose of the text is to",
+    "answer": "show that one rule in the plan is not truly needed",
+    "lures": [
+     [
+      "show that one rule is not needed and should be dropped",
+      "half-right"
+     ],
+     [
+      "quote a clause about written opinions from department heads",
+      "true-irrelevant"
+     ],
+     [
+      "show that many rules in the plan are not truly needed",
+      "scope"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "The author quotes a rule in s1 and then, in s2, calls it a redundancy because the office already gives that right."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "opus",
+   "effort": "high"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "high"
+  }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "What is the main function of the second sentence (\"This I consider as a mere redundancy...\") in the text as a whole?",
+    "answer": "It gives the author's view that the quoted rule is unneeded.",
+    "lures": [
+     [
+      "It lists the duties of each executive department's principal officer.",
+      "word-match"
+     ],
+     [
+      "It warns that the quoted rule gives the President too much power.",
+      "plausible"
+     ],
+     [
+      "It argues that the quoted rule is essential to the whole plan.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence s2 calls the quoted rule \"a mere redundancy\" because the right \"would result of itself from the office.\""
+   },
+   {
+    "skill": "pov.author-purpose@T7",
+    "prompt": "The main purpose of the text is to",
+    "answer": "show that one rule in the plan is not truly needed",
+    "lures": [
+     [
+      "defend the President's power to remove heads of departments",
+      "plausible"
+     ],
+     [
+      "explain how department heads should put their opinions in writing",
+      "word-match"
+     ],
+     [
+      "argue that the President needs this rule to get advice",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "The author quotes a rule in s1 and then, in s2, calls it a redundancy because the office already gives that right."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "It quotes the rule letting the President seek written opinions from officers.",
+       "true-irrelevant"
+      ],
+      [
+       "It gives the author's view that the whole plan is full of needless rules.",
+       "scope"
+      ],
+      [
+       "It calls the quoted rule redundant and urges that it be struck from the plan.",
+       "half-right"
+      ],
+      [
+       "It gives the department heads' view that the quoted rule is unneeded.",
+       "reversed"
+      ],
+      [
+       "It explains why the President must consult officers before acting.",
+       "plausible"
+      ],
+      [
+       "It suggests the quoted rule is useful but will rarely be put to use.",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "quote a clause about written opinions from department heads",
+       "true-irrelevant"
+      ],
+      [
+       "show that many rules in the plan are not truly needed",
+       "scope"
+      ],
+      [
+       "show that one rule is not needed and should be dropped",
+       "half-right"
+      ],
+      [
+       "show that the President's office itself results from this rule",
+       "reversed"
+      ],
+      [
+       "warn that department heads may refuse to advise the President",
+       "plausible"
+      ],
+      [
+       "show that one rule in the plan is poorly worded",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "It quotes the rule letting the President seek written opinions from officers.",
+     "It warns that the quoted rule gives the President too much power.",
+     "It gives the author's view that the quoted rule is unneeded.",
+     "It lists the duties of each executive department's principal officer.",
+     "It gives the department heads' view that the quoted rule is unneeded.",
+     "It calls the quoted rule redundant and urges that it be struck from the plan.",
+     "It explains why the President must consult officers before acting.",
+     "It suggests the quoted rule is useful but will rarely be put to use.",
+     "It gives the author's view that the whole plan is full of needless rules.",
+     "It argues that the quoted rule is essential to the whole plan."
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.8,
+     0.01,
+     0.02,
+     0.07,
+     0.01,
+     0.03,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "quote a clause about written opinions from department heads",
+     "show that one rule in the plan is not truly needed",
+     "explain how department heads should put their opinions in writing",
+     "show that one rule is not needed and should be dropped",
+     "defend the President's power to remove heads of departments",
+     "show that many rules in the plan are not truly needed",
+     "argue that the President needs this rule to get advice",
+     "show that one rule in the plan is poorly worded",
+     "show that the President's office itself results from this rule",
+     "warn that department heads may refuse to advise the President"
+    ],
+    "probs": [
+     0.04,
+     0.72,
+     0.01,
+     0.12,
+     0.01,
+     0.03,
+     0.02,
+     0.02,
+     0.02,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Short public-domain passage on executive power. It suits readers aged 16 to 18. The phrase 'would result of itself from the office' is archaic but readable at SAT level. Possible transcription issue: the standard text of the clause ends 'their respective offices', not 'officers'. Please check it against the source.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "It gives the author's view that the quoted rule is unneeded.",
+    "evidence": [
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "It quotes the rule letting the President seek written opinions from officers.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "It calls the quoted rule redundant and urges that it be struck from the plan.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "It suggests the quoted rule is useful but will rarely be put to use.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The key is clear. s2 calls the rule 'a mere redundancy' because the right comes 'of itself from the office'. The first lure describes s1, not s2. The second lure adds a call to strike the rule, which the text never makes. The third lure conflicts with 'redundancy' and is unlikely to tempt anyone who has read the text."
+   },
+   {
+    "n": 2,
+    "choice": "show that one rule in the plan is not truly needed",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "quote a clause about written opinions from department heads",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "show that one rule is not needed and should be dropped",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "show that many rules in the plan are not truly needed",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The key is defensible. The quotation in s1 only sets up the judgment in s2. The first lure stops at the quotation. The second lure overreaches, since the author never proposes removing the rule. The third lure overgeneralizes, since only one rule is discussed. Problem: with a two-sentence text, this question and Q1 test nearly the same point. Their keys and lures match almost word for word ('unneeded' versus 'should be dropped'). Consider replacing one of them or using a longer excerpt."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "federalist-papers-t7-027#0",
+   "choice": "It gives the author's view that the quoted rule is unneeded.",
+   "confidence": 0.8,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-027#1",
+   "choice": "show that one rule in the plan is not truly needed",
+   "confidence": 0.75,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "federalist-papers-t7-027#0",
+   "choice": "It gives the author's view that the quoted rule is unneeded.",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-027#1",
+   "choice": "show that one rule in the plan is not truly needed",
+   "confidence": 0.55,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  }
  ]
 }

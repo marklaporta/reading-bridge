@@ -1,6 +1,7 @@
 {
  "id": "pride-and-prejudice-t7-024",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -231,6 +232,235 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "Sentence 1 is long and complex, and it contrasts what others could guess with what Elizabeth privately knows."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "Together the two sentences support the inference that Elizabeth's feelings for Darcy make Lydia's disgrace harder for her to bear."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Tolerably' is used in its older sense of 'reasonably' or 'fairly', not its sense of 'patiently enduring'."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of the first sentence?",
+      "answer": "Her sadness could be blamed on the family, but she knew Darcy deepened it.",
+      "lures": [
+       [
+        "Others guessed Darcy caused her sadness, but she blamed only her family's trouble.",
+        "opposite"
+       ],
+       [
+        "She invented the family trouble as an excuse to hide her feelings for Darcy.",
+        "word-match"
+       ],
+       [
+        "Her family's trouble made her forget Darcy, so she slept better than before.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The family's state 'rendered any other excuse... unnecessary,' yet Elizabeth knew she could have 'borne the dread... better' had she known nothing of Darcy."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the passage, what can most reasonably be inferred about Elizabeth?",
+      "answer": "Her feelings for Darcy make Lydia's disgrace harder for her to bear.",
+      "lures": [
+       [
+        "Her worry about Darcy has replaced her worry about Lydia's disgrace.",
+        "close"
+       ],
+       [
+        "She has told her family that she misses Darcy and cannot sleep.",
+        "plausible"
+       ],
+       [
+        "She is unsure of her own feelings and cannot explain her sadness.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "She knows that without Darcy she could have borne Lydia's 'infamy somewhat better' and lost fewer nights of sleep."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the first sentence, \"tolerably\" most nearly means",
+      "answer": "reasonably",
+      "lures": [
+       [
+        "patiently",
+        "plausible"
+       ],
+       [
+        "barely",
+        "close"
+       ],
+       [
+        "forgivingly",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "Elizabeth is 'tolerably well acquainted with her own feelings,' meaning she understands them reasonably well, as shown by her clear awareness of Darcy's effect on her."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Her sadness could be blamed on the family, but she knew Darcy deepened it.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Her family's trouble made her forget Darcy, so she slept better than before.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Others guessed Darcy caused her sadness, but she blamed only her family's trouble.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She invented the family trouble as an excuse to hide her feelings for Darcy.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s1 says the family's trouble made any other excuse unnecessary, so nobody could guess the real cause. But she knew that, without Darcy, she could have borne Lydia's disgrace better. The first lure is contradicted by s2. The second lure is wrong because s1 says nothing could be conjectured. The third lure is wrong because the trouble is real, not invented."
+     },
+     {
+      "n": 2,
+      "choice": "Her feelings for Darcy make Lydia's disgrace harder for her to bear.",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "She has told her family that she misses Darcy and cannot sleep.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Her worry about Darcy has replaced her worry about Lydia's disgrace.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She is unsure of her own feelings and cannot explain her sadness.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s1 says she could have borne Lydia's infamy better had she known nothing of Darcy, and s2 says it cost her one sleepless night in two. The first lure is wrong because her feelings stay hidden. The second lure is wrong because Darcy adds to her dread of Lydia's disgrace rather than replacing it. The third lure contradicts 'tolerably well acquainted with her own feelings.'"
+     },
+     {
+      "n": 3,
+      "choice": "reasonably",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "barely",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "patiently",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "forgivingly",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Tolerably well acquainted' means fairly or reasonably well. The phrase 'perfectly aware' that follows confirms she knows her feelings, which rules out 'barely' even though 'barely' is a strong lure based on the modern sense of 'tolerable.' 'Patiently' and 'forgivingly' are good lures because they borrow from the related verb 'tolerate.' This is a sound multiple-meaning item."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pride-and-prejudice-t7-024#0",
+     "choice": "Her sadness could be blamed on the family, but she knew Darcy deepened it.",
+     "confidence": 0.55,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "pride-and-prejudice-t7-024#2",
+     "choice": "reasonably",
+     "confidence": 0.8,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "pride-and-prejudice-t7-024#1",
+     "choice": "Her feelings for Darcy make Lydia's disgrace harder for her to bear.",
+     "confidence": 0.75,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -240,11 +470,11 @@
   },
   "skills": [
    {
-    "skill": "sentences.sentence-meaning@T7",
+    "skill": "characters.sequence-cause@T7",
     "evidence": [
      "s1"
     ],
-    "why": "Sentence 1 is long and complex, and it contrasts what others could guess with what Elizabeth privately knows."
+    "why": "The first clause explains why no one could guess the other cause of Elizabeth's low spirits: the family's trouble already accounted for them."
    },
    {
     "skill": "infer.strongest-inference@T7",
@@ -252,57 +482,57 @@
      "s1",
      "s2"
     ],
-    "why": "Together the two sentences support the inference that Elizabeth's feelings for Darcy make Lydia's disgrace harder for her to bear."
+    "why": "Without saying so directly, the passage shows that Elizabeth's feelings about Darcy make her worry over Lydia harder to bear."
    },
    {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "'Tolerably' is used in its older sense of 'reasonably' or 'fairly', not its sense of 'patiently enduring'."
+    "why": "'Borne' has several meanings (carried, given birth to, endured), and only 'endured' fits 'borne the dread.'"
    }
   ],
   "questions": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main point of the first sentence?",
-    "answer": "Her sadness could be blamed on the family, but she knew Darcy deepened it.",
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the passage, why could no one fairly guess at another reason for Elizabeth's low spirits?",
+    "answer": "The family's troubles already gave a reason for her sadness.",
     "lures": [
      [
-      "Others guessed Darcy caused her sadness, but she blamed only her family's trouble.",
-      "opposite"
+      "The whole family was unhappy, so no one's feelings drew notice.",
+      "scope"
      ],
      [
-      "She invented the family trouble as an excuse to hide her feelings for Darcy.",
-      "word-match"
+      "The family's troubles explained her sadness, so she confided in no one.",
+      "half-right"
      ],
      [
-      "Her family's trouble made her forget Darcy, so she slept better than before.",
+      "Elizabeth hid her sadness well from everyone around her.",
       "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "inferred",
-    "explain": "The family's state 'rendered any other excuse... unnecessary,' yet Elizabeth knew she could have 'borne the dread... better' had she known nothing of Darcy."
+    "kind": "stated",
+    "explain": "Sentence 1 says the family's unhappy state made any other excuse for her low spirits unnecessary, so nothing could be guessed from them."
    },
    {
     "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the passage, what can most reasonably be inferred about Elizabeth?",
-    "answer": "Her feelings for Darcy make Lydia's disgrace harder for her to bear.",
+    "prompt": "Which conclusion about Elizabeth is most strongly supported by the passage?",
+    "answer": "Her thoughts of Darcy make her family's trouble harder to bear.",
     "lures": [
      [
-      "Her worry about Darcy has replaced her worry about Lydia's disgrace.",
-      "close"
+      "Her thoughts of Darcy make every part of her life harder to bear.",
+      "scope"
      ],
      [
-      "She has told her family that she misses Darcy and cannot sleep.",
-      "plausible"
+      "Her thoughts of Darcy are the only cause of her sleepless nights.",
+      "scope"
      ],
      [
-      "She is unsure of her own feelings and cannot explain her sadness.",
-      "opposite"
+      "Her family's trouble makes her thoughts of Darcy easier to bear.",
+      "reversed"
      ]
     ],
     "evidence": [
@@ -310,31 +540,31 @@
      "s2"
     ],
     "kind": "inferred",
-    "explain": "She knows that without Darcy she could have borne Lydia's 'infamy somewhat better' and lost fewer nights of sleep."
+    "explain": "She knows she could have borne the dread better if she had known nothing of Darcy, and that this would have spared her half her sleepless nights."
    },
    {
     "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the first sentence, \"tolerably\" most nearly means",
-    "answer": "reasonably",
+    "prompt": "As used in the first sentence, \"borne\" most nearly means",
+    "answer": "endured",
     "lures": [
      [
-      "patiently",
-      "plausible"
+      "hidden",
+      "true-irrelevant"
      ],
      [
-      "barely",
-      "close"
+      "explained",
+      "true-irrelevant"
      ],
      [
-      "forgivingly",
-      "plausible"
+      "supported",
+      "literal"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "Elizabeth is 'tolerably well acquainted with her own feelings,' meaning she understands them reasonably well, as shown by her clear awareness of Darcy's effect on her."
+    "explain": "In 'could have borne the dread of Lydia's infamy somewhat better,' Elizabeth is putting up with a painful fear, so 'borne' means endured."
    }
   ]
  },
@@ -349,13 +579,267 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the passage, why could no one fairly guess at another reason for Elizabeth's low spirits?",
+    "answer": "The family's troubles already gave a reason for her sadness.",
+    "lures": [
+     [
+      "Elizabeth hid her sadness well from everyone around her.",
+      "plausible"
+     ],
+     [
+      "Elizabeth herself did not yet understand her own feelings.",
+      "opposite"
+     ],
+     [
+      "Her sleepless nights already gave a reason for her sadness.",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 1 says the family's unhappy state made any other excuse for her low spirits unnecessary, so nothing could be guessed from them."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Which conclusion about Elizabeth is most strongly supported by the passage?",
+    "answer": "Her thoughts of Darcy make her family's trouble harder to bear.",
+    "lures": [
+     [
+      "She has told her family how she feels about Darcy.",
+      "plausible"
+     ],
+     [
+      "She is unsure whether she has any feelings for Darcy.",
+      "opposite"
+     ],
+     [
+      "She sleeps badly only because she fears for Lydia's future.",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "She knows she could have borne the dread better if she had known nothing of Darcy, and that this would have spared her half her sleepless nights."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the first sentence, \"borne\" most nearly means",
+    "answer": "endured",
+    "lures": [
+     [
+      "carried",
+      "literal"
+     ],
+     [
+      "produced",
+      "plausible"
+     ],
+     [
+      "shown",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "In 'could have borne the dread of Lydia's infamy somewhat better,' Elizabeth is putting up with a painful fear, so 'borne' means endured."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Elizabeth was well acquainted with her own feelings by this time.",
+       "true-irrelevant"
+      ],
+      [
+       "The whole family was unhappy, so no one's feelings drew notice.",
+       "scope"
+      ],
+      [
+       "The family's troubles explained her sadness, so she confided in no one.",
+       "half-right"
+      ],
+      [
+       "Her sadness gave the family a reason for their own troubles.",
+       "reversed"
+      ],
+      [
+       "Lydia's disgrace was kept a secret from those outside the family.",
+       "plausible"
+      ],
+      [
+       "Elizabeth was tolerably well acquainted with the family's unhappy state.",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "Her thoughts of Darcy are the only cause of her sleepless nights.",
+       "scope"
+      ],
+      [
+       "Her thoughts of Darcy make every part of her life harder to bear.",
+       "scope"
+      ],
+      [
+       "Her thoughts of Darcy trouble her, though Lydia's disgrace does not.",
+       "half-right"
+      ],
+      [
+       "Her family's trouble makes her thoughts of Darcy easier to bear.",
+       "reversed"
+      ],
+      [
+       "She expects Darcy to help undo the harm of Lydia's disgrace.",
+       "plausible"
+      ],
+      [
+       "Forgetting Darcy would make no difference to her sleepless nights.",
+       "opposite"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "hidden",
+       "true-irrelevant"
+      ],
+      [
+       "explained",
+       "true-irrelevant"
+      ],
+      [
+       "understood",
+       "true-irrelevant"
+      ],
+      [
+       "caused",
+       "reversed"
+      ],
+      [
+       "supported",
+       "literal"
+      ],
+      [
+       "delivered",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Elizabeth was tolerably well acquainted with the family's unhappy state.",
+     "Her sleepless nights already gave a reason for her sadness.",
+     "The whole family was unhappy, so no one's feelings drew notice.",
+     "The family's troubles explained her sadness, so she confided in no one.",
+     "Her sadness gave the family a reason for their own troubles.",
+     "Lydia's disgrace was kept a secret from those outside the family.",
+     "The family's troubles already gave a reason for her sadness.",
+     "Elizabeth hid her sadness well from everyone around her.",
+     "Elizabeth herself did not yet understand her own feelings.",
+     "Elizabeth was well acquainted with her own feelings by this time."
+    ],
+    "probs": [
+     0.03,
+     0.03,
+     0.08,
+     0.06,
+     0.02,
+     0.04,
+     0.65,
+     0.04,
+     0.02,
+     0.03
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "She is unsure whether she has any feelings for Darcy.",
+     "She has told her family how she feels about Darcy.",
+     "She expects Darcy to help undo the harm of Lydia's disgrace.",
+     "She sleeps badly only because she fears for Lydia's future.",
+     "Forgetting Darcy would make no difference to her sleepless nights.",
+     "Her thoughts of Darcy make every part of her life harder to bear.",
+     "Her thoughts of Darcy trouble her, though Lydia's disgrace does not.",
+     "Her family's trouble makes her thoughts of Darcy easier to bear.",
+     "Her thoughts of Darcy make her family's trouble harder to bear.",
+     "Her thoughts of Darcy are the only cause of her sleepless nights."
+    ],
+    "probs": [
+     0.02,
+     0.01,
+     0.03,
+     0.02,
+     0.02,
+     0.05,
+     0.01,
+     0.03,
+     0.78,
+     0.03
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "shown",
+     "caused",
+     "hidden",
+     "endured",
+     "delivered",
+     "understood",
+     "supported",
+     "explained",
+     "produced",
+     "carried"
+    ],
+    "probs": [
+     0.01,
+     0.01,
+     0.01,
+     0.88,
+     0.01,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Austen's long first sentence and words like 'conjectured' and 'infamy' are demanding but suit SAT readers aged 16 to 18. The content (family scandal, private feelings) is suitable.",
   "questions": [
    {
     "n": 1,
-    "choice": "Her sadness could be blamed on the family, but she knew Darcy deepened it.",
+    "choice": "The family's troubles already gave a reason for her sadness.",
     "evidence": [
      "s1"
     ],
@@ -364,23 +848,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Her family's trouble made her forget Darcy, so she slept better than before.",
-      "obviousWithoutReading": false
+      "choice": "The whole family was unhappy, so no one's feelings drew notice.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Others guessed Darcy caused her sadness, but she blamed only her family's trouble.",
-      "obviousWithoutReading": false
+      "choice": "The family's troubles explained her sadness, so she confided in no one.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "She invented the family trouble as an excuse to hide her feelings for Darcy.",
-      "obviousWithoutReading": false
+      "choice": "Elizabeth hid her sadness well from everyone around her.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s1 says the family's trouble made any other excuse unnecessary, so nobody could guess the real cause. But she knew that, without Darcy, she could have borne Lydia's disgrace better. The first lure is contradicted by s2. The second lure is wrong because s1 says nothing could be conjectured. The third lure is wrong because the trouble is real, not invented."
+    "note": "s1 says the family's 'unhappy state' made any other excuse for her low spirits unnecessary, which supports the key. Lure A misreads the cause as the family's general unhappiness hiding everyone's feelings. Lure B starts correctly but adds that she confided in no one, which the text never says. Lure D assumes concealment the text does not state. Each lure is wrong for a clear reason."
    },
    {
     "n": 2,
-    "choice": "Her feelings for Darcy make Lydia's disgrace harder for her to bear.",
+    "choice": "Her thoughts of Darcy make her family's trouble harder to bear.",
     "evidence": [
      "s1",
      "s2"
@@ -390,23 +877,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "She has told her family that she misses Darcy and cannot sleep.",
-      "obviousWithoutReading": false
+      "choice": "Her thoughts of Darcy make every part of her life harder to bear.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Her worry about Darcy has replaced her worry about Lydia's disgrace.",
-      "obviousWithoutReading": false
+      "choice": "Her family's trouble makes her thoughts of Darcy easier to bear.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "She is unsure of her own feelings and cannot explain her sadness.",
-      "obviousWithoutReading": false
+      "choice": "Her thoughts of Darcy are the only cause of her sleepless nights.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s1 says she could have borne Lydia's infamy better had she known nothing of Darcy, and s2 says it cost her one sleepless night in two. The first lure is wrong because her feelings stay hidden. The second lure is wrong because Darcy adds to her dread of Lydia's disgrace rather than replacing it. The third lure contradicts 'tolerably well acquainted with her own feelings.'"
+    "note": "s1 says that without Darcy she could have borne the dread of Lydia's infamy somewhat better, which supports the key. Lure A overgeneralizes to every part of her life. Lure B reverses the relationship. Lure D overstates: s2 says knowing Darcy cost her only one sleepless night out of two, so Lydia's trouble still causes the rest."
    },
    {
     "n": 3,
-    "choice": "reasonably",
+    "choice": "endured",
     "evidence": [
      "s1"
     ],
@@ -415,19 +905,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "barely",
-      "obviousWithoutReading": false
+      "choice": "hidden",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "patiently",
-      "obviousWithoutReading": false
+      "choice": "supported",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "forgivingly",
-      "obviousWithoutReading": false
+      "choice": "explained",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "'Tolerably well acquainted' means fairly or reasonably well. The phrase 'perfectly aware' that follows confirms she knows her feelings, which rules out 'barely' even though 'barely' is a strong lure based on the modern sense of 'tolerable.' 'Patiently' and 'forgivingly' are good lures because they borrow from the related verb 'tolerate.' This is a sound multiple-meaning item."
+    "note": "'Borne the dread' means endured or tolerated it. 'Supported' is the intended multiple-meaning lure (to bear a weight) and is the strongest distractor, but it does not fit dread. 'Hidden' may tempt readers who link it to the idea of concealing her spirits. 'Explained' echoes 'excuse' but makes no sense in the sentence."
    }
   ]
  },
@@ -435,8 +928,9 @@
  "noPassage": [
   {
    "id": "pride-and-prejudice-t7-024#0",
-   "choice": "Her sadness could be blamed on the family, but she knew Darcy deepened it.",
-   "confidence": 0.55,
+   "choice": "The family's troubles already gave a reason for her sadness.",
+   "confidence": 0.6,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -444,8 +938,9 @@
   },
   {
    "id": "pride-and-prejudice-t7-024#2",
-   "choice": "reasonably",
-   "confidence": 0.8,
+   "choice": "endured",
+   "confidence": 0.75,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -453,10 +948,43 @@
   },
   {
    "id": "pride-and-prejudice-t7-024#1",
-   "choice": "Her feelings for Darcy make Lydia's disgrace harder for her to bear.",
-   "confidence": 0.75,
+   "choice": "Her thoughts of Darcy make her family's trouble harder to bear.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "pride-and-prejudice-t7-024#0",
+   "choice": "The family's troubles already gave a reason for her sadness.",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "pride-and-prejudice-t7-024#1",
+   "choice": "Her thoughts of Darcy make her family's trouble harder to bear.",
+   "confidence": 0.5,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "pride-and-prejudice-t7-024#2",
+   "choice": "endured",
+   "confidence": 0.85,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

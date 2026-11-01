@@ -1,11 +1,7 @@
 {
  "id": "on-liberty-t7-011",
  "band": "T7",
- "force": [
-  "argument.claims-evidence@T7",
-  "argument.evaluate@T7",
-  "details.cite-evidence@T7"
- ],
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -467,6 +463,170 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The excerpt states one clear claim: what mainly concerns the individual belongs to the individual, and what mainly concerns society belongs to society."
+     },
+     {
+      "skill": "details.cite-evidence@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The two sentences split into short quotations of similar length, and only one names society's share."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "prompt": "Which choice best states the main claim of the text?",
+      "answer": "Each person should control what mostly concerns them, and society what mostly concerns it.",
+      "lures": [
+       [
+        "Society may limit a person's actions only when those actions cause harm to others.",
+        "close"
+       ],
+       [
+        "Society should guide each person's choices, since the community's interests always come first.",
+        "opposite"
+       ],
+       [
+        "People should be free to express any opinion, no matter how unpopular it may be.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 gives the part of life that mainly interests the individual to the individual, and the part that mainly interests society to society."
+     },
+     {
+      "skill": "details.cite-evidence@T7",
+      "prompt": "The author believes that society should have a say over the parts of life that mainly matter to society. Which quotation from the text best supports this claim?",
+      "answer": "to society, the part which chiefly interests society",
+      "lures": [
+       [
+        "To individuality should belong the part of life",
+        "word-match"
+       ],
+       [
+        "in which it is chiefly the individual that is interested",
+        "other-character"
+       ],
+       [
+        "Each will receive its proper share",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Only this part of sentence 2 names society and gives it the part of life that mainly interests it."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain excerpt (Mill, On Liberty, ch. 4). The 19th-century wording is formal but readable for SAT-age readers.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Each person should control what mostly concerns them, and society what mostly concerns it.",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Society may limit a person's actions only when those actions cause harm to others.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Society should guide each person's choices, since the community's interests always come first.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "People should be free to express any opinion, no matter how unpopular it may be.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Strong lures. Choice A is Mill's harm principle, a view he holds elsewhere, but this excerpt never mentions harm, so it is not defensible from the text. Choice B contradicts the even split in s2. Choice D (free speech) is off the excerpt's topic but is a plausible Mill idea. Exactly one answer is defensible."
+     },
+     {
+      "n": 2,
+      "choice": "to society, the part which chiefly interests society",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "in which it is chiefly the individual that is interested",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Each will receive its proper share",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "To individuality should belong the part of life",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "The answer is correct and unique, but the item is too easy. The prompt's claim paraphrases the key almost word for word ('parts of life that mainly matter to society' vs. 'the part which chiefly interests society'), so a reader can match on the word 'society' without understanding the text. Choices A and C are about the individual, not society, so the prompt alone rules them out. Only B is a real distractor. Suggested fix: reword the claim so it shares less vocabulary with the key, and add a distractor that mentions society but doesn't support the claim."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "on-liberty-t7-011#1",
+     "choice": "to society, the part which chiefly interests society",
+     "confidence": 0.85,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "on-liberty-t7-011#0",
+     "choice": "Each person should control what mostly concerns them, and society what mostly concerns it.",
+     "confidence": 0.72,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -476,70 +636,101 @@
   },
   "skills": [
    {
-    "skill": "argument.claims-evidence@T7",
+    "skill": "sentences.sentence-meaning@T7",
+    "evidence": [
+     "s2"
+    ],
+    "why": "Sentence 2 is long and formal; a question can ask readers to restate how it divides life between the individual and society."
+   },
+   {
+    "skill": "central.main-idea@T7",
     "evidence": [
      "s1",
      "s2"
     ],
-    "why": "The excerpt states one clear claim: what mainly concerns the individual belongs to the individual, and what mainly concerns society belongs to society."
+    "why": "Both sentences make one clear point: each part of life belongs to whichever side it chiefly concerns."
    },
    {
-    "skill": "details.cite-evidence@T7",
+    "skill": "words.multiple-meaning@T7",
     "evidence": [
-     "s2"
+     "s1"
     ],
-    "why": "The two sentences split into short quotations of similar length, and only one names society's share."
+    "why": "'Proper' has several meanings. In 'proper share' it means fitting or rightful, and the context of each side getting what concerns it shows this."
    }
   ],
   "questions": [
    {
-    "skill": "argument.claims-evidence@T7",
-    "prompt": "Which choice best states the main claim of the text?",
-    "answer": "Each person should control what mostly concerns them, and society what mostly concerns it.",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what sentence 2 means?",
+    "answer": "Matters mainly affecting a person belong to that person; matters mainly affecting society belong to society.",
     "lures": [
      [
-      "Society may limit a person's actions only when those actions cause harm to others.",
+      "Matters mainly affecting a person belong to that person; matters touching others must be settled by law.",
+      "half-right"
+     ],
+     [
+      "Matters mainly affecting society belong to society; personal matters should still be guided by society.",
+      "half-right"
+     ],
+     [
+      "Persons and society should share equally in deciding each matter that touches them both.",
       "close"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 2 gives individuality the part of life that chiefly interests the individual, and gives society the part that chiefly interests society."
+   },
+   {
+    "skill": "central.main-idea@T7",
+    "prompt": "Which choice best states the main idea of the passage?",
+    "answer": "Each part of life belongs to the person or society, whichever it mainly concerns.",
+    "lures": [
+     [
+      "Society should decide which parts of life a person is allowed to control alone.",
+      "reversed"
      ],
      [
-      "Society should guide each person's choices, since the community's interests always come first.",
-      "opposite"
+      "Matters that mainly concern society should be governed by society and its rules.",
+      "scope"
      ],
      [
-      "People should be free to express any opinion, no matter how unpopular it may be.",
-      "plausible"
+      "Each part of life should be shared equally between the person and society.",
+      "close"
      ]
     ],
     "evidence": [
      "s1",
      "s2"
     ],
-    "kind": "stated",
-    "explain": "Sentence 2 gives the part of life that mainly interests the individual to the individual, and the part that mainly interests society to society."
+    "kind": "inferred",
+    "explain": "Sentence 1 says each side gets its share when it has what concerns it, and sentence 2 splits life between the individual and society on that basis."
    },
    {
-    "skill": "details.cite-evidence@T7",
-    "prompt": "The author believes that society should have a say over the parts of life that mainly matter to society. Which quotation from the text best supports this claim?",
-    "answer": "to society, the part which chiefly interests society",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 1, \"proper\" most nearly means",
+    "answer": "fitting",
     "lures": [
      [
-      "To individuality should belong the part of life",
-      "word-match"
+      "equal",
+      "true-irrelevant"
      ],
      [
-      "in which it is chiefly the individual that is interested",
-      "other-character"
+      "exact",
+      "scope"
      ],
      [
-      "Each will receive its proper share",
+      "lawful",
       "close"
      ]
     ],
     "evidence": [
-     "s2"
+     "s1"
     ],
-    "kind": "stated",
-    "explain": "Only this part of sentence 2 names society and gives it the part of life that mainly interests it."
+    "kind": "inferred",
+    "explain": "Each side's 'proper share' is the part that 'more particularly concerns it', so 'proper' means the share that rightly fits it."
    }
   ]
  },
@@ -554,13 +745,295 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what sentence 2 means?",
+    "answer": "Matters mainly affecting a person belong to that person; matters mainly affecting society belong to society.",
+    "lures": [
+     [
+      "Society should decide most matters, since almost every choice a person makes affects others.",
+      "plausible"
+     ],
+     [
+      "A person should decide every matter, since society has no right to limit personal choices at all.",
+      "scope"
+     ],
+     [
+      "Persons and society should share equally in deciding each matter that touches them both.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 2 gives individuality the part of life that chiefly interests the individual, and gives society the part that chiefly interests society."
+   },
+   {
+    "skill": "central.main-idea@T7",
+    "prompt": "Which choice best states the main idea of the passage?",
+    "answer": "Each part of life belongs to the person or society, whichever it mainly concerns.",
+    "lures": [
+     [
+      "Each part of life should be shared equally between the person and society.",
+      "close"
+     ],
+     [
+      "A person should be left completely alone by society in every single part of life.",
+      "scope"
+     ],
+     [
+      "Strong individuality matters more to human progress than respect for old customs.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 1 says each side gets its share when it has what concerns it, and sentence 2 splits life between the individual and society on that basis."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 1, \"proper\" most nearly means",
+    "answer": "fitting",
+    "lures": [
+     [
+      "polite",
+      "plausible"
+     ],
+     [
+      "formal",
+      "close"
+     ],
+     [
+      "modest",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Each side's 'proper share' is the part that 'more particularly concerns it', so 'proper' means the share that rightly fits it."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Matters mainly affecting a person belong to that person; matters touching others must be settled by law.",
+       "half-right"
+      ],
+      [
+       "Matters mainly affecting society belong to society; personal matters should still be guided by society.",
+       "half-right"
+      ],
+      [
+       "Society decides which matters mainly affect a person, and the person may act only within those limits.",
+       "reversed"
+      ],
+      [
+       "Only a person's private thoughts and beliefs belong to that person, never the actions that person takes.",
+       "scope"
+      ],
+      [
+       "Individuality is one of the chief elements of human well-being and deserves to be encouraged.",
+       "true-irrelevant"
+      ],
+      [
+       "A person's freedom should depend on how wisely that person is likely to use it in daily life.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "Each part of life belongs to the person or society, whichever has more power over it.",
+       "half-right"
+      ],
+      [
+       "Society should decide which parts of life a person is allowed to control alone.",
+       "reversed"
+      ],
+      [
+       "Matters that mainly concern society should be governed by society and its rules.",
+       "scope"
+      ],
+      [
+       "Every conflict between people and their government can be settled by one simple rule.",
+       "scope"
+      ],
+      [
+       "Free thought and open discussion are the surest ways for people to find the truth.",
+       "true-irrelevant"
+      ],
+      [
+       "Society protects individuality best by teaching people to follow shared customs.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "equal",
+       "true-irrelevant"
+      ],
+      [
+       "private",
+       "true-irrelevant"
+      ],
+      [
+       "complete",
+       "scope"
+      ],
+      [
+       "exact",
+       "scope"
+      ],
+      [
+       "respectable",
+       "plausible"
+      ],
+      [
+       "lawful",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Matters mainly affecting society belong to society; personal matters should still be guided by society.",
+     "Society decides which matters mainly affect a person, and the person may act only within those limits.",
+     "Matters mainly affecting a person belong to that person; matters mainly affecting society belong to society.",
+     "Persons and society should share equally in deciding each matter that touches them both.",
+     "Society should decide most matters, since almost every choice a person makes affects others.",
+     "Only a person's private thoughts and beliefs belong to that person, never the actions that person takes.",
+     "A person should decide every matter, since society has no right to limit personal choices at all.",
+     "Matters mainly affecting a person belong to that person; matters touching others must be settled by law.",
+     "Individuality is one of the chief elements of human well-being and deserves to be encouraged.",
+     "A person's freedom should depend on how wisely that person is likely to use it in daily life."
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.84,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.05,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "Every conflict between people and their government can be settled by one simple rule.",
+     "Matters that mainly concern society should be governed by society and its rules.",
+     "Each part of life should be shared equally between the person and society.",
+     "Strong individuality matters more to human progress than respect for old customs.",
+     "Each part of life belongs to the person or society, whichever has more power over it.",
+     "Free thought and open discussion are the surest ways for people to find the truth.",
+     "Society protects individuality best by teaching people to follow shared customs.",
+     "Society should decide which parts of life a person is allowed to control alone.",
+     "Each part of life belongs to the person or society, whichever it mainly concerns.",
+     "A person should be left completely alone by society in every single part of life."
+    ],
+    "probs": [
+     0.01,
+     0.03,
+     0.03,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.03,
+     0.83,
+     0.02
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "equal",
+     "exact",
+     "formal",
+     "lawful",
+     "modest",
+     "polite",
+     "respectable",
+     "fitting",
+     "private",
+     "complete"
+    ],
+    "probs": [
+     0.06,
+     0.03,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.02,
+     0.8,
+     0.01,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain excerpt (Mill, On Liberty, ch. 4). The 19th-century wording is formal but readable for SAT-age readers.",
+  "appropriateNote": "Public-domain passage from Mill's On Liberty on dividing life between the individual and society. The content is suitable, and the old wording is readable at ages 16 to 18.",
   "questions": [
    {
     "n": 1,
-    "choice": "Each person should control what mostly concerns them, and society what mostly concerns it.",
+    "choice": "Matters mainly affecting a person belong to that person; matters mainly affecting society belong to society.",
+    "evidence": [
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Matters mainly affecting society belong to society; personal matters should still be guided by society.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Persons and society should share equally in deciding each matter that touches them both.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Matters mainly affecting a person belong to that person; matters touching others must be settled by law.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The key accurately paraphrases both halves of s2. A keeps the second half right but contradicts the first. C misreads 'share' in s1 as equal division. D adds 'law', which the text never mentions. All three are plausible half-right distractors."
+   },
+   {
+    "n": 2,
+    "choice": "Each part of life belongs to the person or society, whichever it mainly concerns.",
     "evidence": [
      "s1",
      "s2"
@@ -570,24 +1043,28 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Society may limit a person's actions only when those actions cause harm to others.",
-      "obviousWithoutReading": false
+      "choice": "Matters that mainly concern society should be governed by society and its rules.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Society should guide each person's choices, since the community's interests always come first.",
-      "obviousWithoutReading": false
+      "choice": "Each part of life should be shared equally between the person and society.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "People should be free to express any opinion, no matter how unpopular it may be.",
-      "obviousWithoutReading": false
+      "choice": "Society should decide which parts of life a person is allowed to control alone.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "Strong lures. Choice A is Mill's harm principle, a view he holds elsewhere, but this excerpt never mentions harm, so it is not defensible from the text. Choice B contradicts the even split in s2. Choice D (free speech) is off the excerpt's topic but is a plausible Mill idea. Exactly one answer is defensible."
+    "note": "A is true but covers only half of the idea, which makes it a good 'too narrow' distractor. B misreads 'proper share' as an equal share. C gives society a power the passage never grants it, so careful readers will reject it. The passage is only two sentences, so this main-idea item overlaps heavily with Q1, but it remains valid."
    },
    {
-    "n": 2,
-    "choice": "to society, the part which chiefly interests society",
+    "n": 3,
+    "choice": "fitting",
     "evidence": [
+     "s1",
      "s2"
     ],
     "oneAnswer": true,
@@ -595,19 +1072,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "in which it is chiefly the individual that is interested",
-      "obviousWithoutReading": true
+      "choice": "equal",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Each will receive its proper share",
-      "obviousWithoutReading": false
+      "choice": "exact",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "To individuality should belong the part of life",
-      "obviousWithoutReading": true
+      "choice": "lawful",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "The answer is correct and unique, but the item is too easy. The prompt's claim paraphrases the key almost word for word ('parts of life that mainly matter to society' vs. 'the part which chiefly interests society'), so a reader can match on the word 'society' without understanding the text. Choices A and C are about the individual, not society, so the prompt alone rules them out. Only B is a real distractor. Suggested fix: reword the claim so it shares less vocabulary with the key, and add a distractor that mentions society but doesn't support the claim."
+    "note": "'Proper share' means the appropriate share, the one that rightly belongs to each. Mill may also intend the older sense 'its own', and 'fitting' is the best available match for that too. 'Equal' draws on the common phrase 'fair share' and on readers who take 'share' to mean an even split. 'Exact' is a common modern sense ('the proper amount'). 'Lawful' is a plausible general sense of the word but has little support here. The item tests a multiple-meaning word properly."
    }
   ]
  },
@@ -615,8 +1095,19 @@
  "noPassage": [
   {
    "id": "on-liberty-t7-011#1",
-   "choice": "to society, the part which chiefly interests society",
-   "confidence": 0.85,
+   "choice": "Each part of life belongs to the person or society, whichever it mainly concerns.",
+   "confidence": 0.8,
+   "basis": "recall",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "on-liberty-t7-011#2",
+   "choice": "fitting",
+   "confidence": 0.7,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -624,10 +1115,43 @@
   },
   {
    "id": "on-liberty-t7-011#0",
-   "choice": "Each person should control what mostly concerns them, and society what mostly concerns it.",
-   "confidence": 0.72,
+   "choice": "Matters mainly affecting a person belong to that person; matters mainly affecting society belong to society.",
+   "confidence": 0.9,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "on-liberty-t7-011#0",
+   "choice": "Matters mainly affecting a person belong to that person; matters mainly affecting society belong to society.",
+   "confidence": 0.8,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "on-liberty-t7-011#1",
+   "choice": "Each part of life belongs to the person or society, whichever it mainly concerns.",
+   "confidence": 0.7,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "on-liberty-t7-011#2",
+   "choice": "fitting",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

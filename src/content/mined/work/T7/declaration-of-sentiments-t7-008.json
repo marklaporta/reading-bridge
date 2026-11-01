@@ -1,11 +1,7 @@
 {
  "id": "declaration-of-sentiments-t7-008",
  "band": "T7",
- "force": [
-  "argument.claims-evidence@T7",
-  "argument.evaluate@T7",
-  "details.cite-evidence@T7"
- ],
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -469,6 +465,167 @@
      "graphVersion": 2
     }
    }
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence makes a claim (it is man's duty to encourage woman to speak and teach in religious assemblies) and gives a reason for it (man already grants woman moral superiority)."
+     },
+     {
+      "skill": "argument.evaluate@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The argument rests on the premise that men grant women moral superiority, so a finding that men denied this would most directly weaken it."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "prompt": "According to the resolution, what is the main reason men have a duty to encourage women to speak and teach in religious assemblies?",
+      "answer": "men already grant that women are morally superior",
+      "lures": [
+       [
+        "men are smarter and so should lead the meetings",
+        "reported"
+       ],
+       [
+        "women and men have equal minds in every way",
+        "plausible"
+       ],
+       [
+        "women have more chances than men to teach",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The resolution says that because man 'does accord to woman moral superiority,' it is 'his duty' to encourage her to speak and teach."
+     },
+     {
+      "skill": "argument.evaluate@T7",
+      "prompt": "The resolution argues that men should encourage women to speak in religious assemblies because men believe women are morally superior. Which finding, if true, would most directly weaken this argument?",
+      "answer": "Most men of that time denied that women were morally better",
+      "lures": [
+       [
+        "Most men of that time openly praised women as morally better than men",
+        "opposite"
+       ],
+       [
+        "Most men of that time said that they were smarter than women",
+        "word-match"
+       ],
+       [
+        "Many women of that time wanted to speak and teach in churches",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The argument depends on men granting women 'moral superiority,' so evidence that men denied this would remove its main reason."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The passage is a resolution from the 1848 Seneca Falls Declaration of Sentiments. Its subject and its wording ('inasmuch as', 'pre-eminently', 'accord') suit readers aged 16-18.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "men already grant that women are morally superior",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "men are smarter and so should lead the meetings",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "women have more chances than men to teach",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "women and men have equal minds in every way",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The answer comes straight from 'inasmuch as man... does accord to woman moral superiority, it is pre-eminently his duty...'. 'Women have more chances' is a good lure because it misreads 'as she has an opportunity'. 'Equal minds' is wrong because the text concedes that men claim intellectual superiority. 'Men are smarter and so should lead' contradicts the conclusion stated in the prompt, so a reader can reject it without the text. Consider replacing it with a lure about men's claim to intellectual superiority that does not openly oppose women speaking."
+     },
+     {
+      "n": 2,
+      "choice": "Most men of that time denied that women were morally better",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Most men of that time said that they were smarter than women",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Most men of that time openly praised women as morally better than men",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Many women of that time wanted to speak and teach in churches",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The argument depends on the premise that men 'accord to woman moral superiority'. A finding that men denied this removes that premise. 'Smarter' matches what the text says men claim, so it does not weaken the argument. 'Openly praised' strengthens the argument. 'Women wanted to speak' does not affect the premise. The weakness of the item is that the prompt restates the whole argument, so it can be answered without reading s1. Consider removing the paraphrase so readers must find the premise themselves. The 'openly praised' lure is the exact reverse of the key and is easy to spot."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "declaration-of-sentiments-t7-008#0",
+     "choice": "men already grant that women are morally superior",
+     "confidence": 0.9,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "declaration-of-sentiments-t7-008#1",
+     "choice": "Most men of that time denied that women were morally better",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -478,60 +635,67 @@
   },
   "skills": [
    {
-    "skill": "argument.claims-evidence@T7",
+    "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence makes a claim (it is man's duty to encourage woman to speak and teach in religious assemblies) and gives a reason for it (man already grants woman moral superiority)."
+    "why": "The passage is one long, formal sentence with an 'inasmuch as' clause, so restating its plain meaning makes a fair question."
    },
    {
-    "skill": "argument.evaluate@T7",
+    "skill": "sentences.linking-words@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The argument rests on the premise that men grant women moral superiority, so a finding that men denied this would most directly weaken it."
+    "why": "'Inasmuch as' introduces the reason (men grant women moral superiority) for the conclusion (men's duty to encourage women to speak)."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "'Accord' has several meanings, such as agreement, harmony, or grant. Here it means 'grant' or 'give,' which context makes clear."
    }
   ],
   "questions": [
    {
-    "skill": "argument.claims-evidence@T7",
-    "prompt": "According to the resolution, what is the main reason men have a duty to encourage women to speak and teach in religious assemblies?",
-    "answer": "men already grant that women are morally superior",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the sentence?",
+    "answer": "Since men see women as morally better, men should urge women to speak at religious meetings.",
     "lures": [
      [
-      "men are smarter and so should lead the meetings",
-      "reported"
+      "Men claim to be smarter than women, while they admit that women are morally better.",
+      "true-irrelevant"
      ],
      [
-      "women and men have equal minds in every way",
-      "plausible"
+      "Since men see women as morally better, men should urge women to lead in every public setting.",
+      "scope"
      ],
      [
-      "women have more chances than men to teach",
-      "word-match"
+      "Since men see women as morally better, men should stop claiming to be smarter than women.",
+      "half-right"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The resolution says that because man 'does accord to woman moral superiority,' it is 'his duty' to encourage her to speak and teach."
+    "explain": "The sentence says that because man grants woman 'moral superiority,' it is 'his duty to encourage her to speak and teach' in religious assemblies."
    },
    {
-    "skill": "argument.evaluate@T7",
-    "prompt": "The resolution argues that men should encourage women to speak in religious assemblies because men believe women are morally superior. Which finding, if true, would most directly weaken this argument?",
-    "answer": "Most men of that time denied that women were morally better",
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In the sentence, the phrase \"inasmuch as\" mainly shows that",
+    "answer": "men's view of women as morally better is the reason for men's duty",
     "lures": [
      [
-      "Most men of that time openly praised women as morally better than men",
-      "opposite"
+      "men's duty is the reason for their view of women as morally better",
+      "reversed"
      ],
      [
-      "Most men of that time said that they were smarter than women",
-      "word-match"
+      "men claim to be smarter than women while calling women morally better",
+      "true-irrelevant"
      ],
      [
-      "Many women of that time wanted to speak and teach in churches",
+      "men's view of women as morally better came before their duty in time",
       "plausible"
      ]
     ],
@@ -539,7 +703,31 @@
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The argument depends on men granting women 'moral superiority,' so evidence that men denied this would remove its main reason."
+    "explain": "'Inasmuch as' means 'because,' so the moral superiority men grant women is the reason given for the duty that follows."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the sentence, \"accord\" most nearly means",
+    "answer": "grant",
+    "lures": [
+     [
+      "claim",
+      "true-irrelevant"
+     ],
+     [
+      "encourage",
+      "true-irrelevant"
+     ],
+     [
+      "agree",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Man 'does accord to woman moral superiority,' meaning he gives or grants it to her, just as he claims intellectual superiority for himself."
    }
   ]
  },
@@ -554,38 +742,266 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "The passage is a resolution from the 1848 Seneca Falls Declaration of Sentiments. Its subject and its wording ('inasmuch as', 'pre-eminently', 'accord') suit readers aged 16-18.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "men already grant that women are morally superior",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the sentence?",
+    "answer": "Since men see women as morally better, men should urge women to speak at religious meetings.",
+    "lures": [
+     [
+      "Since women see men as smarter, women should let men do the speaking at religious meetings.",
+      "reversed"
+     ],
+     [
+      "Since men see women as morally better, women should keep quiet at religious meetings.",
+      "half-right"
+     ],
+     [
+      "Since women are just as smart as men, women should have the right to vote in elections.",
+      "plausible"
+     ]
+    ],
     "evidence": [
      "s1"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "stated",
+    "explain": "The sentence says that because man grants woman 'moral superiority,' it is 'his duty to encourage her to speak and teach' in religious assemblies."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In the sentence, the phrase \"inasmuch as\" mainly shows that",
+    "answer": "men's view of women as morally better is the reason for men's duty",
     "lures": [
-     {
-      "choice": "men are smarter and so should lead the meetings",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "women have more chances than men to teach",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "women and men have equal minds in every way",
-      "obviousWithoutReading": false
-     }
+     [
+      "men's view of women as morally better goes against men's duty",
+      "opposite"
+     ],
+     [
+      "men's duty is the reason for their view of women as morally better",
+      "reversed"
+     ],
+     [
+      "men's view of women as morally better came before their duty in time",
+      "plausible"
+     ]
     ],
-    "note": "The answer comes straight from 'inasmuch as man... does accord to woman moral superiority, it is pre-eminently his duty...'. 'Women have more chances' is a good lure because it misreads 'as she has an opportunity'. 'Equal minds' is wrong because the text concedes that men claim intellectual superiority. 'Men are smarter and so should lead' contradicts the conclusion stated in the prompt, so a reader can reject it without the text. Consider replacing it with a lure about men's claim to intellectual superiority that does not openly oppose women speaking."
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "'Inasmuch as' means 'because,' so the moral superiority men grant women is the reason given for the duty that follows."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the sentence, \"accord\" most nearly means",
+    "answer": "grant",
+    "lures": [
+     [
+      "agree",
+      "close"
+     ],
+     [
+      "deny",
+      "opposite"
+     ],
+     [
+      "match",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Man 'does accord to woman moral superiority,' meaning he gives or grants it to her, just as he claims intellectual superiority for himself."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Men claim to be smarter than women, while they admit that women are morally better.",
+       "true-irrelevant"
+      ],
+      [
+       "Since men see women as morally better, men should urge women to lead in every public setting.",
+       "scope"
+      ],
+      [
+       "Since men see women as morally better, women should be required to teach at every religious meeting.",
+       "half-right"
+      ],
+      [
+       "Since women see themselves as morally better, women should urge one another to speak at religious meetings.",
+       "reversed"
+      ],
+      [
+       "Since men see women as morally better, men should stop claiming to be smarter than women.",
+       "half-right"
+      ],
+      [
+       "Since men see women as morally better, men should urge women to lead only women's prayer groups.",
+       "scope"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "men claim to be smarter than women while calling women morally better",
+       "true-irrelevant"
+      ],
+      [
+       "men's view of women as morally better is the reason women must speak",
+       "half-right"
+      ],
+      [
+       "men's views of women are the reason for all of men's public duties",
+       "scope"
+      ],
+      [
+       "women's view of themselves as morally better is the reason for men's duty",
+       "reversed"
+      ],
+      [
+       "men's view of women as morally better is in addition to men's duty",
+       "close"
+      ],
+      [
+       "men's claim of greater intellect is the reason for men's duty",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "claim",
+       "true-irrelevant"
+      ],
+      [
+       "encourage",
+       "true-irrelevant"
+      ],
+      [
+       "receive",
+       "reversed"
+      ],
+      [
+       "reward",
+       "scope"
+      ],
+      [
+       "settle",
+       "plausible"
+      ],
+      [
+       "lend",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Since men see women as morally better, men should urge women to speak at religious meetings.",
+     "Men claim to be smarter than women, while they admit that women are morally better.",
+     "Since men see women as morally better, women should be required to teach at every religious meeting.",
+     "Since men see women as morally better, men should urge women to lead only women's prayer groups.",
+     "Since men see women as morally better, men should urge women to lead in every public setting.",
+     "Since women see men as smarter, women should let men do the speaking at religious meetings.",
+     "Since men see women as morally better, men should stop claiming to be smarter than women.",
+     "Since men see women as morally better, women should keep quiet at religious meetings.",
+     "Since women are just as smart as men, women should have the right to vote in elections.",
+     "Since women see themselves as morally better, women should urge one another to speak at religious meetings."
+    ],
+    "probs": [
+     0.72,
+     0.05,
+     0.03,
+     0.03,
+     0.04,
+     0.02,
+     0.04,
+     0.03,
+     0.02,
+     0.02
+    ]
    },
    {
     "n": 2,
-    "choice": "Most men of that time denied that women were morally better",
+    "options": [
+     "men's view of women as morally better goes against men's duty",
+     "men's view of women as morally better is in addition to men's duty",
+     "women's view of themselves as morally better is the reason for men's duty",
+     "men's duty is the reason for their view of women as morally better",
+     "men's views of women are the reason for all of men's public duties",
+     "men claim to be smarter than women while calling women morally better",
+     "men's view of women as morally better came before their duty in time",
+     "men's view of women as morally better is the reason for men's duty",
+     "men's claim of greater intellect is the reason for men's duty",
+     "men's view of women as morally better is the reason women must speak"
+    ],
+    "probs": [
+     0.02,
+     0.03,
+     0.02,
+     0.03,
+     0.03,
+     0.03,
+     0.03,
+     0.75,
+     0.03,
+     0.03
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "deny",
+     "lend",
+     "encourage",
+     "agree",
+     "claim",
+     "grant",
+     "match",
+     "receive",
+     "reward",
+     "settle"
+    ],
+    "probs": [
+     0.01,
+     0.06,
+     0.03,
+     0.06,
+     0.03,
+     0.72,
+     0.02,
+     0.01,
+     0.03,
+     0.03
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "This is a public-domain resolution from the 1848 Seneca Falls Declaration of Sentiments. The topic suits ages 16-18, and the formal style matches SAT historical-document passages.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Since men see women as morally better, men should urge women to speak at religious meetings.",
     "evidence": [
      "s1"
     ],
@@ -594,28 +1010,98 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Most men of that time said that they were smarter than women",
-      "obviousWithoutReading": false
+      "choice": "Men claim to be smarter than women, while they admit that women are morally better.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Most men of that time openly praised women as morally better than men",
-      "obviousWithoutReading": true
+      "choice": "Since men see women as morally better, men should urge women to lead in every public setting.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Many women of that time wanted to speak and teach in churches",
-      "obviousWithoutReading": false
+      "choice": "Since men see women as morally better, men should stop claiming to be smarter than women.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The argument depends on the premise that men 'accord to woman moral superiority'. A finding that men denied this removes that premise. 'Smarter' matches what the text says men claim, so it does not weaken the argument. 'Openly praised' strengthens the argument. 'Women wanted to speak' does not affect the premise. The weakness of the item is that the prompt restates the whole argument, so it can be answered without reading s1. Consider removing the paraphrase so readers must find the premise themselves. The 'openly praised' lure is the exact reverse of the key and is easy to spot."
+    "note": "The main clause is the duty to encourage women to speak and teach in religious assemblies. Choice B restates only the background clause and leaves out the resolution. Choice C stretches 'all religious assemblies' to every public setting. Choice D invents a demand that the text never makes, since it only notes the men's claim. Each lure is distinct and fair."
+   },
+   {
+    "n": 2,
+    "choice": "men's view of women as morally better is the reason for men's duty",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "men's duty is the reason for their view of women as morally better",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "men claim to be smarter than women while calling women morally better",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "men's view of women as morally better came before their duty in time",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "'Inasmuch as' means 'since' or 'because' and introduces the reason for the duty. Choice A reverses cause and effect. Choice B describes the content of the 'while' clause, not the job 'inasmuch as' does. Choice C confuses a cause with a time sequence. These are good lures for a linking-word skill."
+   },
+   {
+    "n": 3,
+    "choice": "grant",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "encourage",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "agree",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "claim",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Here 'accord to woman moral superiority' means to give or grant it to her. 'Agree' is the other common meaning ('accord with'), which makes it a fitting multiple-meaning lure. 'Encourage' and 'claim' both echo words elsewhere in the sentence ('encourage her', 'claiming'), so careless readers may pick them. Only 'grant' fits the transitive use with a direct object and the preposition 'to'."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
+   "id": "declaration-of-sentiments-t7-008#2",
+   "choice": "grant",
+   "confidence": 0.5,
+   "basis": "recall",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
    "id": "declaration-of-sentiments-t7-008#0",
-   "choice": "men already grant that women are morally superior",
+   "choice": "Since men see women as morally better, men should urge women to speak at religious meetings.",
    "confidence": 0.9,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
@@ -623,10 +1109,43 @@
   },
   {
    "id": "declaration-of-sentiments-t7-008#1",
-   "choice": "Most men of that time denied that women were morally better",
-   "confidence": 0.85,
+   "choice": "men's view of women as morally better is the reason for men's duty",
+   "confidence": 0.88,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "declaration-of-sentiments-t7-008#0",
+   "choice": "Men claim to be smarter than women, while they admit that women are morally better.",
+   "confidence": 0.6,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-008#1",
+   "choice": "men's view of women as morally better is the reason for men's duty",
+   "confidence": 0.8,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-008#2",
+   "choice": "grant",
+   "confidence": 0.85,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

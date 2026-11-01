@@ -1,6 +1,235 @@
 {
  "id": "great-expectations-t7-018",
  "band": "T7",
+ "rerun": "full1",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The text states plainly where he alighted to walk to the forge."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "'alighted' has several meanings; the text fixes it as getting down from the coach."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "Consolation plus funeral supports that someone near Joe has died."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, where did the narrator get off to walk to the forge?",
+      "answer": "At the Blue Boar",
+      "lures": [
+       [
+        "At the forge",
+        "word-match"
+       ],
+       [
+        "At the funeral",
+        "plausible"
+       ],
+       [
+        "At Joe's house",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence s2 says he alighted at the Blue Boar in good time to walk over to the forge."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the text, \"alighted\" most nearly means",
+      "answer": "stepped down",
+      "lures": [
+       [
+        "burst into flame",
+        "literal"
+       ],
+       [
+        "stayed aboard",
+        "opposite"
+       ],
+       [
+        "settled softly",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "He alighted so he could walk over to the forge, so the word means he got down from the coach."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "The text most strongly supports which conclusion?",
+      "answer": "Someone close to Joe has died",
+      "lures": [
+       [
+        "The narrator had quarreled with Joe",
+        "plausible"
+       ],
+       [
+        "The narrator lived at the Blue Boar",
+        "word-match"
+       ],
+       [
+        "Joe was planning a happy wedding",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "He writes to offer Joe consolation and promises to come to the funeral, pointing to a death near Joe."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Short passage (Great Expectations excerpt) works well for SAT-age readers; questions are clear and text-based.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "At the Blue Boar",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "At Joe's house",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "At the funeral",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "At the forge",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Directly stated: alighted at the Blue Boar to walk over to the forge."
+     },
+     {
+      "n": 2,
+      "choice": "stepped down",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "stayed aboard",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "settled softly",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "burst into flame",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Context (alighted...to walk over) shows disembarking; other meanings of 'alight' serve as valid distractors for the skill."
+     },
+     {
+      "n": 3,
+      "choice": "Someone close to Joe has died",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The narrator lived at the Blue Boar",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Joe was planning a happy wedding",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The narrator had quarreled with Joe",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Consolation and coming to the funeral support a death; other options contradict the text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-018#0",
+     "choice": "At the Blue Boar",
+     "confidence": 0.35,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-018#1",
+     "choice": "stepped down",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-018#2",
+     "choice": "Someone close to Joe has died",
+     "confidence": 0.4,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -8,43 +237,67 @@
   },
   "skills": [
    {
+    "skill": "words.multiple-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The phrase 'glanced at' has a literal meaning (looked at quickly) and a figurative one (briefly mentioned), and the context shows the figurative meaning."
+   },
+   {
     "skill": "details.key-details@T7",
     "evidence": [
      "s2"
     ],
-    "why": "The text states plainly where he alighted to walk to the forge."
+    "why": "Sentence s2 states plainly where the narrator got off before walking to the forge."
    },
    {
-    "skill": "words.multiple-meaning@T7",
-    "evidence": [
-     "s2"
-    ],
-    "why": "'alighted' has several meanings; the text fixes it as getting down from the coach."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
+    "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "Consolation plus funeral supports that someone near Joe has died."
+    "why": "Sentence s1 is long and layered, with a participle phrase and an older style, so a fair paraphrase question can be asked about it."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, where did the narrator get off to walk to the forge?",
-    "answer": "At the Blue Boar",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the first sentence, the phrase \"glanced at\" most nearly means",
+    "answer": "briefly mentioned",
     "lures": [
      [
-      "At the forge",
-      "word-match"
+      "mentioned to Joe",
+      "scope"
      ],
      [
-      "At the funeral",
-      "plausible"
+      "noticed in Joe",
+      "reversed"
      ],
      [
-      "At Joe's house",
+      "quickly looked at",
+      "literal"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The narrator refers to a 'state of mind I have glanced at,' meaning one he has touched on briefly in his telling, not something he looked at with his eyes."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, where did the narrator get off before walking to the forge?",
+    "answer": "at the Blue Boar",
+    "lures": [
+     [
+      "at the Blue Boar, late at night",
+      "half-right"
+     ],
+     [
+      "in the nearby town",
+      "scope"
+     ],
+     [
+      "at Pumblechook's shop",
       "plausible"
      ]
     ],
@@ -52,55 +305,31 @@
      "s2"
     ],
     "kind": "stated",
-    "explain": "Sentence s2 says he alighted at the Blue Boar in good time to walk over to the forge."
+    "explain": "Sentence s2 says he 'alighted at the Blue Boar in good time to walk over to the forge.'"
    },
    {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the text, \"alighted\" most nearly means",
-    "answer": "stepped down",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what the first sentence (s1) means?",
+    "answer": "After writing to comfort Joe and promise to come, the narrator spent the days before the funeral in an odd mood.",
     "lures": [
      [
-      "burst into flame",
-      "literal"
+      "After Joe wrote to comfort him and ask him to come, the narrator spent the days before the funeral in an odd mood.",
+      "reversed"
      ],
      [
-      "stayed aboard",
-      "opposite"
+      "The narrator went down early in the morning and stopped at the Blue Boar in good time to walk over to the forge.",
+      "true-irrelevant"
      ],
      [
-      "settled softly",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "inferred",
-    "explain": "He alighted so he could walk over to the forge, so the word means he got down from the coach."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "The text most strongly supports which conclusion?",
-    "answer": "Someone close to Joe has died",
-    "lures": [
-     [
-      "The narrator had quarreled with Joe",
+      "Before writing to Joe, the narrator spent several days in an odd mood, unsure whether he should come at all.",
       "plausible"
-     ],
-     [
-      "The narrator lived at the Blue Boar",
-      "word-match"
-     ],
-     [
-      "Joe was planning a happy wedding",
-      "opposite"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "inferred",
-    "explain": "He writes to offer Joe consolation and promises to come to the funeral, pointing to a death near Joe."
+    "kind": "stated",
+    "explain": "Sentence s1 says the narrator wrote to Joe 'to offer him consolation' and to promise to come, then 'passed the intermediate days in the curious state of mind.'"
    }
   ]
  },
@@ -115,63 +344,266 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "Short passage (Great Expectations excerpt) works well for SAT-age readers; questions are clear and text-based.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "At the Blue Boar",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the first sentence, the phrase \"glanced at\" most nearly means",
+    "answer": "briefly mentioned",
+    "lures": [
+     [
+      "quickly looked at",
+      "literal"
+     ],
+     [
+      "turned away from",
+      "plausible"
+     ],
+     [
+      "fully described",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The narrator refers to a 'state of mind I have glanced at,' meaning one he has touched on briefly in his telling, not something he looked at with his eyes."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, where did the narrator get off before walking to the forge?",
+    "answer": "at the Blue Boar",
+    "lures": [
+     [
+      "at the village churchyard",
+      "plausible"
+     ],
+     [
+      "at Miss Havisham's house",
+      "plausible"
+     ],
+     [
+      "at the forge itself",
+      "word-match"
+     ]
+    ],
     "evidence": [
      "s2"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "stated",
+    "explain": "Sentence s2 says he 'alighted at the Blue Boar in good time to walk over to the forge.'"
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what the first sentence (s1) means?",
+    "answer": "After writing to comfort Joe and promise to come, the narrator spent the days before the funeral in an odd mood.",
     "lures": [
-     {
-      "choice": "At Joe's house",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "At the funeral",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "At the forge",
-      "obviousWithoutReading": false
-     }
+     [
+      "After Joe wrote to comfort him and ask him to come, the narrator spent the days before the funeral in an odd mood.",
+      "reversed"
+     ],
+     [
+      "After writing to comfort Joe and promise to come, the narrator spent the days before the funeral calmly at work.",
+      "half-right"
+     ],
+     [
+      "Before writing to Joe, the narrator spent several days in an odd mood, unsure whether he should come at all.",
+      "plausible"
+     ]
     ],
-    "note": "Directly stated: alighted at the Blue Boar to walk over to the forge."
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s1 says the narrator wrote to Joe 'to offer him consolation' and to promise to come, then 'passed the intermediate days in the curious state of mind.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "offered as consolation",
+       "true-irrelevant"
+      ],
+      [
+       "mentioned to Joe",
+       "scope"
+      ],
+      [
+       "briefly avoided",
+       "half-right"
+      ],
+      [
+       "noticed in Joe",
+       "reversed"
+      ],
+      [
+       "nervously dreaded",
+       "plausible"
+      ],
+      [
+       "curiously examined",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "early in the morning",
+       "true-irrelevant"
+      ],
+      [
+       "in the nearby town",
+       "scope"
+      ],
+      [
+       "at the Blue Boar, late at night",
+       "half-right"
+      ],
+      [
+       "at the forge, then walked to the inn",
+       "reversed"
+      ],
+      [
+       "at Pumblechook's shop",
+       "plausible"
+      ],
+      [
+       "at the funeral",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "The narrator went down early in the morning and stopped at the Blue Boar in good time to walk over to the forge.",
+       "true-irrelevant"
+      ],
+      [
+       "The narrator explains how his feelings about Joe and his old home kept shifting over the course of his life.",
+       "scope"
+      ],
+      [
+       "After writing to comfort Joe and promise to come, the narrator spent the days before the funeral planning what to say.",
+       "half-right"
+      ],
+      [
+       "Because he was in an odd mood for several days, the narrator wrote to comfort Joe and promised to come to the funeral.",
+       "reversed"
+      ],
+      [
+       "After writing to comfort Joe, the narrator decided he was too busy in London to attend the funeral after all.",
+       "opposite"
+      ],
+      [
+       "After writing to comfort Joe and promise to come, the narrator spent the days before the funeral in deep, open grief.",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "briefly avoided",
+     "fully described",
+     "noticed in Joe",
+     "quickly looked at",
+     "curiously examined",
+     "briefly mentioned",
+     "nervously dreaded",
+     "turned away from",
+     "offered as consolation",
+     "mentioned to Joe"
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.03,
+     0.12,
+     0.04,
+     0.65,
+     0.02,
+     0.02,
+     0.02,
+     0.06
+    ]
    },
    {
     "n": 2,
-    "choice": "stepped down",
-    "evidence": [
-     "s2"
+    "options": [
+     "at the Blue Boar",
+     "at the village churchyard",
+     "at the funeral",
+     "at Pumblechook's shop",
+     "at the forge itself",
+     "at the forge, then walked to the inn",
+     "in the nearby town",
+     "early in the morning",
+     "at the Blue Boar, late at night",
+     "at Miss Havisham's house"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "stayed aboard",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "settled softly",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "burst into flame",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Context (alighted...to walk over) shows disembarking; other meanings of 'alight' serve as valid distractors for the skill."
+    "probs": [
+     0.8,
+     0.02,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.03,
+     0.02,
+     0.06,
+     0.01
+    ]
    },
    {
     "n": 3,
-    "choice": "Someone close to Joe has died",
+    "options": [
+     "Before writing to Joe, the narrator spent several days in an odd mood, unsure whether he should come at all.",
+     "After writing to comfort Joe, the narrator decided he was too busy in London to attend the funeral after all.",
+     "After writing to comfort Joe and promise to come, the narrator spent the days before the funeral in an odd mood.",
+     "The narrator went down early in the morning and stopped at the Blue Boar in good time to walk over to the forge.",
+     "After writing to comfort Joe and promise to come, the narrator spent the days before the funeral in deep, open grief.",
+     "After writing to comfort Joe and promise to come, the narrator spent the days before the funeral planning what to say.",
+     "After Joe wrote to comfort him and ask him to come, the narrator spent the days before the funeral in an odd mood.",
+     "Because he was in an odd mood for several days, the narrator wrote to comfort Joe and promised to come to the funeral.",
+     "The narrator explains how his feelings about Joe and his old home kept shifting over the course of his life.",
+     "After writing to comfort Joe and promise to come, the narrator spent the days before the funeral calmly at work."
+    ],
+    "probs": [
+     0.03,
+     0.01,
+     0.82,
+     0.02,
+     0.02,
+     0.02,
+     0.05,
+     0.02,
+     0.005,
+     0.005
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Short public-domain excerpt (Great Expectations). The content, a funeral and a journey, suits readers aged 16-18. The archaic wording ('alighted', 'glanced at' meaning 'mentioned') is a fair challenge at SAT level.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "briefly mentioned",
     "evidence": [
      "s1"
     ],
@@ -180,19 +612,78 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The narrator lived at the Blue Boar",
-      "obviousWithoutReading": false
+      "choice": "noticed in Joe",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Joe was planning a happy wedding",
-      "obviousWithoutReading": false
+      "choice": "quickly looked at",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The narrator had quarreled with Joe",
-      "obviousWithoutReading": false
+      "choice": "mentioned to Joe",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Consolation and coming to the funeral support a death; other options contradict the text."
+    "note": "'The curious state of mind I have glanced at' is the narrator pointing back to his own earlier narration, so 'briefly mentioned' is the figurative sense. 'Quickly looked at' is the literal-meaning lure, which suits a multiple-meaning item. 'Mentioned to Joe' is somewhat weaker: a careless reader might link it to the letter, but nothing says the letter mentioned his state of mind, and 'I have glanced at' refers to the narration itself. Readers do need to infer an earlier mention that the excerpt does not show, but the present perfect 'I have glanced at' supports that inference."
+   },
+   {
+    "n": 2,
+    "choice": "at the Blue Boar",
+    "evidence": [
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "at Pumblechook's shop",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "in the nearby town",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "at the Blue Boar, late at night",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "s2 states this directly: 'alighted at the Blue Boar'. 'Late at night' contradicts 'early in the morning', which makes it a good careless-reader lure. 'In the nearby town' is unsupported, since no town is named, but it is not strictly contradicted. A reader who knows the novel might argue the Blue Boar is in the town, so a sharper distractor would help. 'Pumblechook's shop' brings in a name that is absent from the text, so it is unsupported but not tempting from the excerpt alone. The item is easy for SAT level, though acceptable as a key-detail check."
+   },
+   {
+    "n": 3,
+    "choice": "After writing to comfort Joe and promise to come, the narrator spent the days before the funeral in an odd mood.",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Before writing to Joe, the narrator spent several days in an odd mood, unsure whether he should come at all.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "The narrator went down early in the morning and stopped at the Blue Boar in good time to walk over to the forge.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "After Joe wrote to comfort him and ask him to come, the narrator spent the days before the funeral in an odd mood.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The participial phrase 'Having written...' puts the letter first and the 'intermediate days' after it. Choice A reverses that order and adds doubt the text contradicts ('assure him that I would come'). Choice D reverses who wrote and who comforted. Choice C accurately paraphrases s2, not s1, so it is a wrong-sentence lure. It is true to the text, but the prompt specifies s1, so it is clearly wrong. All distractors are well built."
    }
   ]
  },
@@ -200,8 +691,9 @@
  "noPassage": [
   {
    "id": "great-expectations-t7-018#0",
-   "choice": "At the Blue Boar",
-   "confidence": 0.35,
+   "choice": "quickly looked at",
+   "confidence": 0.6,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -209,8 +701,9 @@
   },
   {
    "id": "great-expectations-t7-018#1",
-   "choice": "stepped down",
-   "confidence": 0.5,
+   "choice": "in the nearby town",
+   "confidence": 0.3,
+   "basis": "guess",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -218,10 +711,43 @@
   },
   {
    "id": "great-expectations-t7-018#2",
-   "choice": "Someone close to Joe has died",
-   "confidence": 0.4,
+   "choice": "After writing to comfort Joe and promise to come, the narrator spent the days before the funeral in an odd mood.",
+   "confidence": 0.75,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "great-expectations-t7-018#0",
+   "choice": "quickly looked at",
+   "confidence": 0.5,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-018#1",
+   "choice": "at the Blue Boar",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-018#2",
+   "choice": "After writing to comfort Joe and promise to come, the narrator spent the days before the funeral in an odd mood.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

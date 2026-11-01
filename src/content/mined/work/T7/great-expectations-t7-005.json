@@ -1,6 +1,7 @@
 {
  "id": "great-expectations-t7-005",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -227,6 +228,232 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The passage is one long sentence with an opening clause and the idiom 'out of his mind', so restating its meaning is a fair task."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Pass' has several common meanings, and only 'situation' fits in 'even at this pass'."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Persisted in addressing me' implies that Joe should have spoken to the woman instead of the narrator."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the meaning of the sentence?",
+      "answer": "Amazed by the strange woman and room, Joe kept talking to the narrator.",
+      "lures": [
+       [
+        "Unimpressed by the strange woman and room, Joe stopped talking to the narrator.",
+        "opposite"
+       ],
+       [
+        "Truly gone mad from the strange room, Joe spoke wildly to the woman.",
+        "literal"
+       ],
+       [
+        "Frightened by the strange woman, Joe refused to say anything at all.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says the 'wonder awakened in him' by her figure and the room made Joe keep 'addressing me'."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the text, \"pass\" most nearly means",
+      "answer": "situation",
+      "lures": [
+       [
+        "pathway",
+        "plausible"
+       ],
+       [
+        "ticket",
+        "plausible"
+       ],
+       [
+        "success",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "'Even at this pass' refers to the odd situation Joe is in, standing before the strange woman in the strange room."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "The text most strongly suggests that Joe",
+      "answer": "kept talking to the narrator instead of to the woman",
+      "lures": [
+       [
+        "felt calm and at ease in the woman's strange room",
+        "opposite"
+       ],
+       [
+        "had visited the strange room many times before this",
+        "plausible"
+       ],
+       [
+        "had truly gone mad and could no longer speak clearly",
+        "literal"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "'Persisted in addressing me' shows that Joe kept speaking to the narrator when he was expected to speak to the woman."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A one-sentence excerpt from Great Expectations. \"Even at this pass\" is old-fashioned, but Q2 tests that phrase directly, so it is a fair target.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Amazed by the strange woman and room, Joe kept talking to the narrator.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Unimpressed by the strange woman and room, Joe stopped talking to the narrator.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Frightened by the strange woman, Joe refused to say anything at all.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Truly gone mad from the strange room, Joe spoke wildly to the woman.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Wonder awakened in him' supports 'amazed', and 'persisted in addressing me' supports 'kept talking to the narrator'. The 'truly gone mad' lure works because 'As if he were... out of his mind' means he was not actually mad."
+     },
+     {
+      "n": 2,
+      "choice": "situation",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "ticket",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "success",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "pathway",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'At this pass' means at this point or in this situation. 'Pathway' (as in a mountain pass) is the strongest lure. 'Ticket' and 'success' are also real meanings of 'pass', so all the lures suit a multiple-meaning question."
+     },
+     {
+      "n": 3,
+      "choice": "kept talking to the narrator instead of to the woman",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "had visited the strange room many times before this",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "felt calm and at ease in the woman's strange room",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "had truly gone mad and could no longer speak clearly",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Even at this pass, persisted in addressing me' implies he should have been speaking to her, so the answer is defensible. However, the answer is close to a literal restatement and gives only a light inference. It also overlaps heavily with Q1's key, so a student who gets Q1 gets Q3 almost for free. Consider an answer that needs more inference, such as Joe being too awed or flustered to speak to the woman directly. Two lures are contradicted by the text: 'wonder' rules out prior visits and calm, and 'as if' rules out true madness."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-005#0",
+     "choice": "Amazed by the strange woman and room, Joe kept talking to the narrator.",
+     "confidence": 0.45,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-005#1",
+     "choice": "situation",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-005#2",
+     "choice": "kept talking to the narrator instead of to the woman",
+     "confidence": 0.9,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -240,63 +467,87 @@
     "evidence": [
      "s1"
     ],
-    "why": "The passage is one long sentence with an opening clause and the idiom 'out of his mind', so restating its meaning is a fair task."
+    "why": "The single long sentence uses an 'as if' comparison and an inverted, clause-heavy structure that is worth restating plainly."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence links Joe's behavior, his persisting in addressing the narrator, to the wonder awakened in him by the woman's strange figure and the strange room."
    },
    {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "'Pass' has several common meanings, and only 'situation' fits in 'even at this pass'."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "'Persisted in addressing me' implies that Joe should have spoken to the woman instead of the narrator."
+    "why": "'Pass' has several common meanings, but in 'even at this pass' it means a situation or point, which only context reveals."
    }
   ],
   "questions": [
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the meaning of the sentence?",
-    "answer": "Amazed by the strange woman and room, Joe kept talking to the narrator.",
+    "prompt": "Which choice best states what the sentence means?",
+    "answer": "Joe was so amazed by the woman and the room that he kept speaking to the narrator.",
     "lures": [
      [
-      "Unimpressed by the strange woman and room, Joe stopped talking to the narrator.",
-      "opposite"
+      "The narrator was so amazed by the woman and the room that he kept speaking to Joe.",
+      "reversed"
      ],
      [
-      "Truly gone mad from the strange room, Joe spoke wildly to the woman.",
-      "literal"
+      "Joe was so amazed by the woman and the room that he kept speaking to the woman.",
+      "half-right"
      ],
      [
-      "Frightened by the strange woman, Joe refused to say anything at all.",
-      "plausible"
+      "Joe said he was out of his mind with wonder, so he kept speaking to the narrator.",
+      "reported"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "stated",
-    "explain": "The sentence says the 'wonder awakened in him' by her figure and the room made Joe keep 'addressing me'."
+    "kind": "inferred",
+    "explain": "The sentence says Joe acted 'as if' out of his mind with wonder at 'her strange figure and the strange room' and 'persisted in addressing me.'"
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "Based on the sentence, what most likely led Joe to keep speaking to the narrator?",
+    "answer": "his wonder at the woman's strange look and the strange room",
+    "lures": [
+     [
+      "his insistence on addressing the narrator even at this point",
+      "true-irrelevant"
+     ],
+     [
+      "his wonder at the woman's strange look and his fear of the narrator",
+      "half-right"
+     ],
+     [
+      "his wonder at the strange room, though not at the woman herself",
+      "scope"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence ties Joe's persisting to 'the wonder awakened in him by her strange figure and the strange room.'"
    },
    {
     "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the text, \"pass\" most nearly means",
+    "prompt": "As used in the sentence, \"pass\" most nearly means",
     "answer": "situation",
     "lures": [
      [
-      "pathway",
-      "plausible"
+      "state of mind",
+      "scope"
      ],
      [
-      "ticket",
-      "plausible"
+      "wonder",
+      "true-irrelevant"
      ],
      [
-      "success",
+      "route",
       "plausible"
      ]
     ],
@@ -304,31 +555,7 @@
      "s1"
     ],
     "kind": "inferred",
-    "explain": "'Even at this pass' refers to the odd situation Joe is in, standing before the strange woman in the strange room."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "The text most strongly suggests that Joe",
-    "answer": "kept talking to the narrator instead of to the woman",
-    "lures": [
-     [
-      "felt calm and at ease in the woman's strange room",
-      "opposite"
-     ],
-     [
-      "had visited the strange room many times before this",
-      "plausible"
-     ],
-     [
-      "had truly gone mad and could no longer speak clearly",
-      "literal"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "'Persisted in addressing me' shows that Joe kept speaking to the narrator when he was expected to speak to the woman."
+    "explain": "'Even at this pass' refers to the strange situation Joe is in, not a road, a permit, or approval."
    }
   ]
  },
@@ -343,13 +570,266 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what the sentence means?",
+    "answer": "Joe was so amazed by the woman and the room that he kept speaking to the narrator.",
+    "lures": [
+     [
+      "Joe was so frightened by the woman and the room that he stopped speaking to anyone.",
+      "opposite"
+     ],
+     [
+      "The narrator was so amazed by the woman and the room that he kept speaking to Joe.",
+      "reversed"
+     ],
+     [
+      "Joe had truly gone mad in the strange room, so the woman spoke to the narrator instead.",
+      "literal"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence says Joe acted 'as if' out of his mind with wonder at 'her strange figure and the strange room' and 'persisted in addressing me.'"
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "Based on the sentence, what most likely led Joe to keep speaking to the narrator?",
+    "answer": "his wonder at the woman's strange look and the strange room",
+    "lures": [
+     [
+      "his anger at the cold and rude way the woman treated him",
+      "plausible"
+     ],
+     [
+      "his wish to calm the narrator, who was afraid of the room",
+      "plausible"
+     ],
+     [
+      "the narrator's own wonder at the woman and the strange room",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence ties Joe's persisting to 'the wonder awakened in him by her strange figure and the strange room.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the sentence, \"pass\" most nearly means",
+    "answer": "situation",
+    "lures": [
+     [
+      "route",
+      "plausible"
+     ],
+     [
+      "permit",
+      "plausible"
+     ],
+     [
+      "approval",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "'Even at this pass' refers to the strange situation Joe is in, not a road, a permit, or approval."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Joe was so amazed by the woman and the room that he kept speaking to the woman.",
+       "half-right"
+      ],
+      [
+       "Joe kept speaking to the narrator, and this made the narrator amazed by the woman and the room.",
+       "reversed"
+      ],
+      [
+       "Joe and the narrator were so amazed by the woman and the room that both kept on talking.",
+       "scope"
+      ],
+      [
+       "The woman had a strange figure, and the room in which she sat was strange as well.",
+       "true-irrelevant"
+      ],
+      [
+       "Joe said he was out of his mind with wonder, so he kept speaking to the narrator.",
+       "reported"
+      ],
+      [
+       "Joe was so uneasy with the woman and the room that he kept speaking very politely.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "his wonder at the woman's strange look and his fear of the narrator",
+       "half-right"
+      ],
+      [
+       "the woman's wonder at Joe's strange look in the strange room",
+       "reversed"
+      ],
+      [
+       "his wonder at the strange room, though not at the woman herself",
+       "scope"
+      ],
+      [
+       "his insistence on addressing the narrator even at this point",
+       "true-irrelevant"
+      ],
+      [
+       "his shyness about speaking directly to a rich and grand lady",
+       "plausible"
+      ],
+      [
+       "his having truly gone out of his mind inside the strange room",
+       "literal"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "wonder",
+       "true-irrelevant"
+      ],
+      [
+       "room",
+       "true-irrelevant"
+      ],
+      [
+       "state of mind",
+       "scope"
+      ],
+      [
+       "address",
+       "true-irrelevant"
+      ],
+      [
+       "doorway",
+       "plausible"
+      ],
+      [
+       "refusal",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Joe said he was out of his mind with wonder, so he kept speaking to the narrator.",
+     "Joe was so frightened by the woman and the room that he stopped speaking to anyone.",
+     "Joe and the narrator were so amazed by the woman and the room that both kept on talking.",
+     "Joe was so amazed by the woman and the room that he kept speaking to the narrator.",
+     "The woman had a strange figure, and the room in which she sat was strange as well.",
+     "The narrator was so amazed by the woman and the room that he kept speaking to Joe.",
+     "Joe was so amazed by the woman and the room that he kept speaking to the woman.",
+     "Joe was so uneasy with the woman and the room that he kept speaking very politely.",
+     "Joe kept speaking to the narrator, and this made the narrator amazed by the woman and the room.",
+     "Joe had truly gone mad in the strange room, so the woman spoke to the narrator instead."
+    ],
+    "probs": [
+     0.06,
+     0.01,
+     0.02,
+     0.82,
+     0.01,
+     0.03,
+     0.02,
+     0.01,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "his anger at the cold and rude way the woman treated him",
+     "the woman's wonder at Joe's strange look in the strange room",
+     "his wonder at the woman's strange look and the strange room",
+     "his wonder at the woman's strange look and his fear of the narrator",
+     "his having truly gone out of his mind inside the strange room",
+     "his wonder at the strange room, though not at the woman herself",
+     "his insistence on addressing the narrator even at this point",
+     "the narrator's own wonder at the woman and the strange room",
+     "his shyness about speaking directly to a rich and grand lady",
+     "his wish to calm the narrator, who was afraid of the room"
+    ],
+    "probs": [
+     0.01,
+     0.01,
+     0.85,
+     0.02,
+     0.02,
+     0.02,
+     0.03,
+     0.01,
+     0.02,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "room",
+     "state of mind",
+     "route",
+     "refusal",
+     "permit",
+     "wonder",
+     "doorway",
+     "approval",
+     "address",
+     "situation"
+    ],
+    "probs": [
+     0.01,
+     0.08,
+     0.03,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.82
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "A one-sentence excerpt from Great Expectations. \"Even at this pass\" is old-fashioned, but Q2 tests that phrase directly, so it is a fair target.",
+  "appropriateNote": "A single sentence from Great Expectations: Joe, overwhelmed by Miss Havisham and her room, keeps speaking to Pip. The content is suitable and the wording is fine for ages 16–18.",
   "questions": [
    {
     "n": 1,
-    "choice": "Amazed by the strange woman and room, Joe kept talking to the narrator.",
+    "choice": "Joe was so amazed by the woman and the room that he kept speaking to the narrator.",
     "evidence": [
      "s1"
     ],
@@ -358,22 +838,53 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Unimpressed by the strange woman and room, Joe stopped talking to the narrator.",
-      "obviousWithoutReading": false
+      "choice": "Joe said he was out of his mind with wonder, so he kept speaking to the narrator.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Frightened by the strange woman, Joe refused to say anything at all.",
-      "obviousWithoutReading": false
+      "choice": "The narrator was so amazed by the woman and the room that he kept speaking to Joe.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Truly gone mad from the strange room, Joe spoke wildly to the woman.",
-      "obviousWithoutReading": false
+      "choice": "Joe was so amazed by the woman and the room that he kept speaking to the woman.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "'Wonder awakened in him' supports 'amazed', and 'persisted in addressing me' supports 'kept talking to the narrator'. The 'truly gone mad' lure works because 'As if he were... out of his mind' means he was not actually mad."
+    "note": "A good set of lures. Choice A turns the narrator's 'as if' comparison into something Joe actually says. Choice C reverses who speaks to whom. Choice D changes who Joe is speaking to; 'addressing me' rules it out."
    },
    {
     "n": 2,
+    "choice": "his wonder at the woman's strange look and the strange room",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "his wonder at the woman's strange look and his fear of the narrator",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "his wonder at the strange room, though not at the woman herself",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "his insistence on addressing the narrator even at this point",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Choice D is circular because it restates the effect (that Joe kept addressing the narrator) as its own cause. Its wording echoes 'persisted in addressing me', which could tempt careless readers. A savvy test-taker may notice it is a different kind of answer, but it is not absurd. Choice B adds 'fear', which the text does not support. Choice C contradicts 'her strange figure'. The wonder is stated as real ('the wonder awakened in him'); 'as if' only qualifies how intense it was, so A is defensible."
+   },
+   {
+    "n": 3,
     "choice": "situation",
     "evidence": [
      "s1"
@@ -383,62 +894,32 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "ticket",
-      "obviousWithoutReading": false
+      "choice": "state of mind",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "success",
-      "obviousWithoutReading": false
+      "choice": "route",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "pathway",
-      "obviousWithoutReading": false
+      "choice": "wonder",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "'At this pass' means at this point or in this situation. 'Pathway' (as in a mountain pass) is the strongest lure. 'Ticket' and 'success' are also real meanings of 'pass', so all the lures suit a multiple-meaning question."
-   },
-   {
-    "n": 3,
-    "choice": "kept talking to the narrator instead of to the woman",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "had visited the strange room many times before this",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "felt calm and at ease in the woman's strange room",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "had truly gone mad and could no longer speak clearly",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "'Even at this pass, persisted in addressing me' implies he should have been speaking to her, so the answer is defensible. However, the answer is close to a literal restatement and gives only a light inference. It also overlaps heavily with Q1's key, so a student who gets Q1 gets Q3 almost for free. Consider an answer that needs more inference, such as Joe being too awed or flustered to speak to the woman directly. Two lures are contradicted by the text: 'wonder' rules out prior visits and calm, and 'as if' rules out true madness."
+    "note": "'At this pass' is an idiom meaning 'at this juncture' or 'in this situation', a good multiple-meaning target for SAT. 'Route' is the common meaning of the word. 'State of mind' and 'wonder' borrow from nearby phrases ('out of his mind', 'the wonder'). The idiom is old-fashioned but appropriate to test at this level."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "great-expectations-t7-005#0",
-   "choice": "Amazed by the strange woman and room, Joe kept talking to the narrator.",
-   "confidence": 0.45,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
    "id": "great-expectations-t7-005#1",
-   "choice": "situation",
-   "confidence": 0.6,
+   "choice": "his wonder at the woman's strange look and the strange room",
+   "confidence": 0.5,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -446,10 +927,53 @@
   },
   {
    "id": "great-expectations-t7-005#2",
-   "choice": "kept talking to the narrator instead of to the woman",
-   "confidence": 0.9,
+   "choice": "situation",
+   "confidence": 0.4,
+   "basis": "knowledge",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-005#0",
+   "choice": "Joe was so amazed by the woman and the room that he kept speaking to the narrator.",
+   "confidence": 0.85,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "great-expectations-t7-005#0",
+   "choice": "Joe was so amazed by the woman and the room that he kept speaking to the narrator.",
+   "confidence": 0.5,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-005#1",
+   "choice": "his wonder at the woman's strange look and the strange room",
+   "confidence": 0.4,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-005#2",
+   "choice": "situation",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

@@ -1,6 +1,7 @@
 {
  "id": "great-expectations-t7-014",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -228,6 +229,238 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The first sentence is long and uses a 'neither...nor' structure plus a conditional, so restating its meaning makes a fair question."
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The figurative phrase 'heaped coals of fire on my head' does not mean what it literally says, and the narrator's self-blame helps explain it."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The narrator, looking back, blames himself, which supports an inference about his present regret."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "In the first sentence, the narrator mainly suggests that",
+      "answer": "his own coldness toward Joe caused the strain between them",
+      "lures": [
+       [
+        "Joe's impatience was the main cause of their trouble",
+        "opposite"
+       ],
+       [
+        "he understood at the time that the fault was his own",
+        "close"
+       ],
+       [
+        "Joe lacked the good sense and feeling to be easy",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The narrator says the trouble 'was all my fault' and that Joe would have been easier if he had been easier with Joe."
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "prompt": "As used in the passage, the phrase \"heaped coals of fire on my head\" most nearly suggests that Joe",
+      "answer": "answered the narrator's bad temper with kindness that shamed him",
+      "lures": [
+       [
+        "physically hurt the narrator during a heated argument",
+        "literal"
+       ],
+       [
+        "openly scolded the narrator for his bad temper",
+        "plausible"
+       ],
+       [
+        "made the narrator angrier by mocking his moods",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "The narrator blames only himself and says Joe acted while the narrator was 'out of temper,' so the phrase means Joe's goodness made him feel guilty."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "The passage most strongly suggests that the narrator, looking back, feels",
+      "answer": "regret about how he treated Joe",
+      "lures": [
+       [
+        "proud that he stood up to Joe",
+        "opposite"
+       ],
+       [
+        "confused about why Joe disliked him",
+        "plausible"
+       ],
+       [
+        "angry that Joe never understood him",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "He admits he lacked 'good sense' and 'good feeling' and calls the trouble 'all my fault,' which shows regret."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A short public-domain excerpt from Dickens's Great Expectations about the narrator's regret over how he treated Joe. Suitable for ages 16-18. The style is formal but clear enough for this age.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "his own coldness toward Joe caused the strain between them",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Joe's impatience was the main cause of their trouble",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "he understood at the time that the fault was his own",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Joe lacked the good sense and feeling to be easy",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s1 says 'this was all my fault' and 'if I had been easier with Joe, Joe would have been easier with me,' so the narrator's own coldness caused the strain. 'He understood at the time' is contradicted by 'I had neither the good sense nor the good feeling to know.' The Joe-blaming choices reverse the narrator's own blame. 'Coldness' is a fair paraphrase of not being 'easier,' and s2 ('impatient,' 'out of temper') supports it."
+     },
+     {
+      "n": 2,
+      "choice": "answered the narrator's bad temper with kindness that shamed him",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "made the narrator angrier by mocking his moods",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "physically hurt the narrator during a heated argument",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "openly scolded the narrator for his bad temper",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The answer depends partly on knowing the biblical idiom (returning good for ill so the wrongdoer feels shame). The context does rule out the alternatives: the narrator calls the trouble 'all my fault,' and that only makes sense if Joe responded well. Mocking or scolding would put some blame on Joe. The literal 'physically hurt' reading is a trap for readers who don't know the idiom, but it is not absurd. One weakness: s1's 'Joe would have been easier with me' could hint that Joe was not easy with him, which might pull weaker readers toward 'scolded.' Consider keying the reviewer note to the self-blame logic, or adding the following sentence of the novel for clearer context."
+     },
+     {
+      "n": 3,
+      "choice": "regret about how he treated Joe",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "confused about why Joe disliked him",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "angry that Joe never understood him",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "proud that he stood up to Joe",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Looking back, the narrator admits he lacked 'good sense' and 'good feeling' and that the fault was 'all my fault,' which clearly shows regret. Nothing suggests Joe disliked him, so 'confused' fails. Anger at Joe and pride in standing up to him both contradict his self-blame. All three wrong choices are plausible-sounding emotions, so none is obvious without reading."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-014#0",
+     "choice": "his own coldness toward Joe caused the strain between them",
+     "confidence": 0.35,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-014#1",
+     "choice": "answered the narrator's bad temper with kindness that shamed him",
+     "confidence": 0.85,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-014#2",
+     "choice": "regret about how he treated Joe",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -237,19 +470,18 @@
   },
   "skills": [
    {
+    "skill": "words.multiple-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "'Easier' has several common meanings (simpler, slower, gentler), and the phrase 'easier with Joe' shows which one fits."
+   },
+   {
     "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The first sentence is long and uses a 'neither...nor' structure plus a conditional, so restating its meaning makes a fair question."
-   },
-   {
-    "skill": "words.word-choice@T7",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "why": "The figurative phrase 'heaped coals of fire on my head' does not mean what it literally says, and the narrator's self-blame helps explain it."
+    "why": "Sentence 1 is long and built on a hypothetical 'if...would have' clause, so a reader can be asked to restate it."
    },
    {
     "skill": "infer.strongest-inference@T7",
@@ -257,74 +489,73 @@
      "s1",
      "s2"
     ],
-    "why": "The narrator, looking back, blames himself, which supports an inference about his present regret."
+    "why": "The past-tense self-judgment ('I had neither the good sense...to know') implies a narrator who sees his past more clearly now."
    }
   ],
   "questions": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "In the first sentence, the narrator mainly suggests that",
-    "answer": "his own coldness toward Joe caused the strain between them",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 1, \"easier\" most nearly means",
+    "answer": "gentler",
     "lures": [
      [
-      "Joe's impatience was the main cause of their trouble",
-      "opposite"
+      "more comfortable",
+      "scope"
      ],
      [
-      "he understood at the time that the fault was his own",
-      "close"
+      "freer",
+      "scope"
      ],
      [
-      "Joe lacked the good sense and feeling to be easy",
-      "other-character"
+      "simpler",
+      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The narrator says the trouble 'was all my fault' and that Joe would have been easier if he had been easier with Joe."
+    "explain": "'Easier with Joe' describes how the narrator treated Joe, so it means gentler in manner, not less difficult."
    },
    {
-    "skill": "words.word-choice@T7",
-    "prompt": "As used in the passage, the phrase \"heaped coals of fire on my head\" most nearly suggests that Joe",
-    "answer": "answered the narrator's bad temper with kindness that shamed him",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of sentence 1?",
+    "answer": "Had the narrator treated Joe more gently, Joe would have done the same.",
     "lures": [
      [
-      "physically hurt the narrator during a heated argument",
-      "literal"
+      "The narrator lacked the good sense to see that he was at fault.",
+      "scope"
      ],
      [
-      "openly scolded the narrator for his bad temper",
-      "plausible"
+      "Had the narrator treated Joe more gently, Joe would have scolded him less.",
+      "half-right"
      ],
      [
-      "made the narrator angrier by mocking his moods",
-      "plausible"
+      "Had Joe treated the narrator more gently, the narrator would have done the same.",
+      "reversed"
      ]
     ],
     "evidence": [
-     "s1",
-     "s2"
+     "s1"
     ],
-    "kind": "inferred",
-    "explain": "The narrator blames only himself and says Joe acted while the narrator was 'out of temper,' so the phrase means Joe's goodness made him feel guilty."
+    "kind": "stated",
+    "explain": "Sentence 1 says 'if I had been easier with Joe, Joe would have been easier with me.'"
    },
    {
     "skill": "infer.strongest-inference@T7",
-    "prompt": "The passage most strongly suggests that the narrator, looking back, feels",
-    "answer": "regret about how he treated Joe",
+    "prompt": "Based on the passage, which choice is most strongly supported about the narrator?",
+    "answer": "He is looking back on this time from a later, wiser point.",
     "lures": [
      [
-      "proud that he stood up to Joe",
-      "opposite"
+      "He now sees his own fault, though he thinks Joe was harsh in return.",
+      "half-right"
      ],
      [
-      "confused about why Joe disliked him",
-      "plausible"
+      "He regrets nearly every choice he made throughout his youth.",
+      "scope"
      ],
      [
-      "angry that Joe never understood him",
+      "He hopes to win back Joe's trust by setting down this account.",
       "plausible"
      ]
     ],
@@ -333,7 +564,7 @@
      "s2"
     ],
     "kind": "inferred",
-    "explain": "He admits he lacked 'good sense' and 'good feeling' and calls the trouble 'all my fault,' which shows regret."
+    "explain": "He says he lacked 'the good sense' to know it was his fault, which shows he understands it only now."
    }
   ]
  },
@@ -348,13 +579,267 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 1, \"easier\" most nearly means",
+    "answer": "gentler",
+    "lures": [
+     [
+      "simpler",
+      "plausible"
+     ],
+     [
+      "slower",
+      "plausible"
+     ],
+     [
+      "lazier",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "'Easier with Joe' describes how the narrator treated Joe, so it means gentler in manner, not less difficult."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of sentence 1?",
+    "answer": "Had the narrator treated Joe more gently, Joe would have done the same.",
+    "lures": [
+     [
+      "Had Joe treated the narrator more gently, the narrator would have done the same.",
+      "reversed"
+     ],
+     [
+      "The narrator knew the trouble was his fault but chose to ignore it.",
+      "half-right"
+     ],
+     [
+      "Joe was too easygoing to notice the narrator's moods or bad behavior.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 1 says 'if I had been easier with Joe, Joe would have been easier with me.'"
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on the passage, which choice is most strongly supported about the narrator?",
+    "answer": "He is looking back on this time from a later, wiser point.",
+    "lures": [
+     [
+      "He still believes that Joe was to blame for their trouble.",
+      "opposite"
+     ],
+     [
+      "He grew impatient only after Joe lost his temper first.",
+      "reversed"
+     ],
+     [
+      "He wishes that Joe had been much stricter with him.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "He says he lacked 'the good sense' to know it was his fault, which shows he understands it only now."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "wiser",
+       "true-irrelevant"
+      ],
+      [
+       "more grateful",
+       "true-irrelevant"
+      ],
+      [
+       "more comfortable",
+       "scope"
+      ],
+      [
+       "freer",
+       "scope"
+      ],
+      [
+       "plainer",
+       "plausible"
+      ],
+      [
+       "quicker",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "Had the narrator treated Joe more gently, Joe would have scolded him less.",
+       "half-right"
+      ],
+      [
+       "The narrator grew impatient with Joe and lost his temper with him.",
+       "true-irrelevant"
+      ],
+      [
+       "Joe answered the narrator's coldness by heaping coals of fire on him.",
+       "true-irrelevant"
+      ],
+      [
+       "Kind treatment between people is nearly always returned in kind.",
+       "scope"
+      ],
+      [
+       "The narrator lacked the good sense to see that he was at fault.",
+       "scope"
+      ],
+      [
+       "Joe saw that the trouble was his fault and tried to be easier.",
+       "reversed"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "He is looking back on this time and still feels he was in the right.",
+       "half-right"
+      ],
+      [
+       "He now sees his own fault, though he thinks Joe was harsh in return.",
+       "half-right"
+      ],
+      [
+       "He regrets nearly every choice he made throughout his youth.",
+       "scope"
+      ],
+      [
+       "He thinks Joe never saw that the trouble was Joe's own fault.",
+       "reversed"
+      ],
+      [
+       "He is describing his feelings at the very moment they occur.",
+       "opposite"
+      ],
+      [
+       "He hopes to win back Joe's trust by setting down this account.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "freer",
+     "wiser",
+     "lazier",
+     "slower",
+     "more grateful",
+     "simpler",
+     "more comfortable",
+     "plainer",
+     "gentler",
+     "quicker"
+    ],
+    "probs": [
+     0.04,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.03,
+     0.5,
+     0.01,
+     0.36,
+     0.02
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "Joe saw that the trouble was his fault and tried to be easier.",
+     "The narrator lacked the good sense to see that he was at fault.",
+     "The narrator knew the trouble was his fault but chose to ignore it.",
+     "Joe was too easygoing to notice the narrator's moods or bad behavior.",
+     "Had Joe treated the narrator more gently, the narrator would have done the same.",
+     "Joe answered the narrator's coldness by heaping coals of fire on him.",
+     "Kind treatment between people is nearly always returned in kind.",
+     "Had the narrator treated Joe more gently, Joe would have scolded him less.",
+     "The narrator grew impatient with Joe and lost his temper with him.",
+     "Had the narrator treated Joe more gently, Joe would have done the same."
+    ],
+    "probs": [
+     0.01,
+     0.25,
+     0.03,
+     0.01,
+     0.03,
+     0.01,
+     0.03,
+     0.08,
+     0.01,
+     0.54
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "He thinks Joe never saw that the trouble was Joe's own fault.",
+     "He wishes that Joe had been much stricter with him.",
+     "He still believes that Joe was to blame for their trouble.",
+     "He regrets nearly every choice he made throughout his youth.",
+     "He grew impatient only after Joe lost his temper first.",
+     "He hopes to win back Joe's trust by setting down this account.",
+     "He is describing his feelings at the very moment they occur.",
+     "He is looking back on this time from a later, wiser point.",
+     "He is looking back on this time and still feels he was in the right.",
+     "He now sees his own fault, though he thinks Joe was harsh in return."
+    ],
+    "probs": [
+     0.01,
+     0.01,
+     0.01,
+     0.02,
+     0.01,
+     0.03,
+     0.01,
+     0.82,
+     0.01,
+     0.07
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "A short public-domain excerpt from Dickens's Great Expectations about the narrator's regret over how he treated Joe. Suitable for ages 16-18. The style is formal but clear enough for this age.",
+  "appropriateNote": "A short public-domain excerpt from Dickens's Great Expectations. The content is suitable for 16–18-year-olds. The biblical idiom \"heaped coals of fire on my head\" (repaying unkindness with kindness) may be unfamiliar, but sentence 2 gives enough context.",
   "questions": [
    {
     "n": 1,
-    "choice": "his own coldness toward Joe caused the strain between them",
+    "choice": "gentler",
     "evidence": [
      "s1"
     ],
@@ -363,71 +848,78 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Joe's impatience was the main cause of their trouble",
-      "obviousWithoutReading": false
+      "choice": "freer",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "he understood at the time that the fault was his own",
-      "obviousWithoutReading": false
+      "choice": "simpler",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Joe lacked the good sense and feeling to be easy",
-      "obviousWithoutReading": false
+      "choice": "more comfortable",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s1 says 'this was all my fault' and 'if I had been easier with Joe, Joe would have been easier with me,' so the narrator's own coldness caused the strain. 'He understood at the time' is contradicted by 'I had neither the good sense nor the good feeling to know.' The Joe-blaming choices reverse the narrator's own blame. 'Coldness' is a fair paraphrase of not being 'easier,' and s2 ('impatient,' 'out of temper') supports it."
+    "note": "\"Easy with\" someone means lenient or gentle toward them, so \"gentler\" fits both clauses. \"More comfortable\" (at ease) is the main lure, but it fits \"Joe would have been easier with me\" less well and does not match the contrast with \"impatient\" and \"out of temper\" in s2."
    },
    {
     "n": 2,
-    "choice": "answered the narrator's bad temper with kindness that shamed him",
+    "choice": "The narrator lacked the good sense to see that he was at fault.",
     "evidence": [
-     "s1",
-     "s2"
+     "s1"
     ],
-    "oneAnswer": true,
+    "oneAnswer": false,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "made the narrator angrier by mocking his moods",
-      "obviousWithoutReading": false
+      "choice": "Had Joe treated the narrator more gently, the narrator would have done the same.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "physically hurt the narrator during a heated argument",
-      "obviousWithoutReading": false
+      "choice": "Had the narrator treated Joe more gently, Joe would have scolded him less.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "openly scolded the narrator for his bad temper",
-      "obviousWithoutReading": false
+      "choice": "Had the narrator treated Joe more gently, Joe would have done the same.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The answer depends partly on knowing the biblical idiom (returning good for ill so the wrongdoer feels shame). The context does rule out the alternatives: the narrator calls the trouble 'all my fault,' and that only makes sense if Joe responded well. Mocking or scolding would put some blame on Joe. The literal 'physically hurt' reading is a trap for readers who don't know the idiom, but it is not absurd. One weakness: s1's 'Joe would have been easier with me' could hint that Joe was not easy with him, which might pull weaker readers toward 'scolded.' Consider keying the reviewer note to the self-blame logic, or adding the following sentence of the novel for clearer context."
+    "note": "Two choices are defensible. The main clause of s1 says the narrator lacked the sense and feeling to know he was at fault (choice A). The subordinate clause states the reciprocal conditional (choice D). The key is probably D, with B as the reversal and C as the distortion. But A paraphrases the grammatical main point of the sentence, so a strong student could justify it. A also leaves out \"good feeling\" and the conditional, and D leaves out the narrator's self-blame. Fix: either rewrite A so it is clearly wrong (for example, have it say Joe was at fault) or change the prompt to ask what the narrator says would have happened if he had been easier with Joe. C is unsupported, since nothing suggests Joe scolded; s2 suggests the reverse."
    },
    {
     "n": 3,
-    "choice": "regret about how he treated Joe",
+    "choice": "He is looking back on this time from a later, wiser point.",
     "evidence": [
-     "s1",
-     "s2"
+     "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "confused about why Joe disliked him",
-      "obviousWithoutReading": false
+      "choice": "He regrets nearly every choice he made throughout his youth.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "angry that Joe never understood him",
-      "obviousWithoutReading": false
+      "choice": "He hopes to win back Joe's trust by setting down this account.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "proud that he stood up to Joe",
-      "obviousWithoutReading": false
+      "choice": "He now sees his own fault, though he thinks Joe was harsh in return.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Looking back, the narrator admits he lacked 'good sense' and 'good feeling' and that the fault was 'all my fault,' which clearly shows regret. Nothing suggests Joe disliked him, so 'confused' fails. Anger at Joe and pride in standing up to him both contradict his self-blame. All three wrong choices are plausible-sounding emotions, so none is obvious without reading."
+    "note": "\"I had neither the good sense... to know that this was all my fault\" shows that the narrator now sees what he did not see then, which is a retrospective and wiser view. A overgeneralizes from one episode. B has no support. D starts correctly but is contradicted by s2: \"heaped coals of fire\" means Joe answered unkindness with kindness, not harshness. D is tempting for readers who misread the idiom as punishment."
    }
   ]
  },
@@ -435,8 +927,9 @@
  "noPassage": [
   {
    "id": "great-expectations-t7-014#0",
-   "choice": "his own coldness toward Joe caused the strain between them",
-   "confidence": 0.35,
+   "choice": "more comfortable",
+   "confidence": 0.4,
+   "basis": "guess",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -444,19 +937,53 @@
   },
   {
    "id": "great-expectations-t7-014#1",
-   "choice": "answered the narrator's bad temper with kindness that shamed him",
-   "confidence": 0.85,
+   "choice": "Had the narrator treated Joe more gently, Joe would have done the same.",
+   "confidence": 0.6,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "medium"
    }
   },
   {
    "id": "great-expectations-t7-014#2",
-   "choice": "regret about how he treated Joe",
-   "confidence": 0.85,
+   "choice": "He is looking back on this time from a later, wiser point.",
+   "confidence": 0.7,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "great-expectations-t7-014#0",
+   "choice": "more comfortable",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-014#1",
+   "choice": "Had the narrator treated Joe more gently, Joe would have scolded him less.",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-014#2",
+   "choice": "He is looking back on this time from a later, wiser point.",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

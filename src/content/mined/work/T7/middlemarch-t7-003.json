@@ -1,108 +1,340 @@
 {
  "id": "middlemarch-t7-003",
  "band": "T7",
+ "rerun": "full1",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s4"
+      ],
+      "why": "The text states plainly that Mr. Standish was an old lawyer."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s4"
+      ],
+      "why": "The long closing clause explains that his habitual oath signalled his social standing."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "why": "'Fine' has several meanings; here it describes an attractive, impressive woman."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, what was Mr. Standish's profession?",
+      "answer": "He was an old lawyer.",
+      "lures": [
+       [
+        "He was a member of the landed gentry.",
+        "word-match"
+       ],
+       [
+        "He was a parish clergyman.",
+        "plausible"
+       ],
+       [
+        "He was a dining-room steward.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "stated",
+      "explain": "Sentence s4 calls him 'Mr. Standish, the old lawyer.'"
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "What does the text mean when it says Standish used the oath 'as a sort of armorial bearings, stamping the speech of a man who held a good position'?",
+      "answer": "His swearing marked him as a man of high social standing.",
+      "lures": [
+       [
+        "His swearing proved he had studied law for many years.",
+        "word-match"
+       ],
+       [
+        "His swearing showed he was ashamed of his humble origins.",
+        "plausible"
+       ],
+       [
+        "His swearing offended the gentry gathered around him.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "An armorial bearing is a coat of arms, so the oath 'stamped' his speech as that of a man of good position."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As it is used in s2 and s3, \"fine\" most nearly means",
+      "answer": "handsome",
+      "lures": [
+       [
+        "delicate",
+        "close"
+       ],
+       [
+        "slender",
+        "plausible"
+       ],
+       [
+        "ordinary",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Calling her 'an uncommonly fine woman' praises her striking, impressive appearance."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He was an old lawyer.",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He was a parish clergyman.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He was a dining-room steward.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He was a member of the landed gentry.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Text states plainly he was 'the old lawyer'; the landed-gentry lure is defensibly wrong since he only 'became landed himself' through his work, his profession being law."
+     },
+     {
+      "n": 2,
+      "choice": "His swearing marked him as a man of high social standing.",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "His swearing offended the gentry gathered around him.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "His swearing proved he had studied law for many years.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "His swearing showed he was ashamed of his humble origins.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Armorial bearings = a mark of status; the phrase 'speech of a man who held a good position' confirms it."
+     },
+     {
+      "n": 3,
+      "choice": "handsome",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "delicate",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "ordinary",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "slender",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'A fine woman' used admiringly means handsome/good-looking; 'ordinary' contradicts the praising tone but is not absurd on its face."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "middlemarch-t7-003#0",
+     "choice": "He was an old lawyer.",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "middlemarch-t7-003#1",
+     "choice": "His swearing marked him as a man of high social standing.",
+     "confidence": 0.55,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "middlemarch-t7-003#2",
+     "choice": "handsome",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ]
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "One mild period oath (\"by God!\" in s3), used here only as a mark of the speaker's manner. There is no violence, slurs, romance or frightening content."
+   ]
   },
   "skills": [
-   {
-    "skill": "details.key-details@T7",
-    "evidence": [
-     "s4"
-    ],
-    "why": "The text states plainly that Mr. Standish was an old lawyer."
-   },
    {
     "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s4"
     ],
-    "why": "The long closing clause explains that his habitual oath signalled his social standing."
+    "why": "Sentence 4 is long and tricky, and its clause about becoming 'landed himself' can be restated in plain words."
    },
    {
-    "skill": "words.multiple-meaning@T7",
+    "skill": "pov.stated-vs-meant@T7",
     "evidence": [
-     "s2",
-     "s3"
+     "s4"
     ],
-    "why": "'Fine' has several meanings; here it describes an attractive, impressive woman."
+    "why": "The narrator describes Mr. Standish with quiet irony, poking fun at his pride in his rank without saying so directly."
+   },
+   {
+    "skill": "words.word-choice@T7",
+    "evidence": [
+     "s4"
+    ],
+    "why": "The phrase 'a sort of armorial bearings' is a precise image that shapes how readers see Standish's oath."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, what was Mr. Standish's profession?",
-    "answer": "He was an old lawyer.",
-    "lures": [
-     [
-      "He was a member of the landed gentry.",
-      "word-match"
-     ],
-     [
-      "He was a parish clergyman.",
-      "plausible"
-     ],
-     [
-      "He was a dining-room steward.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s4"
-    ],
-    "kind": "stated",
-    "explain": "Sentence s4 calls him 'Mr. Standish, the old lawyer.'"
-   },
-   {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "What does the text mean when it says Standish used the oath 'as a sort of armorial bearings, stamping the speech of a man who held a good position'?",
-    "answer": "His swearing marked him as a man of high social standing.",
+    "prompt": "Which choice best states what the passage means when it says Mr. Standish 'had been so long concerned with the landed gentry that he had become landed himself' (sentence 4)?",
+    "answer": "After years of working for landowners, he came to own land too.",
     "lures": [
      [
-      "His swearing proved he had studied law for many years.",
-      "word-match"
+      "After years of hard work, he became a wealthy and successful man.",
+      "scope"
      ],
      [
-      "His swearing showed he was ashamed of his humble origins.",
-      "plausible"
+      "After years of owning land, he began working for landowners.",
+      "reversed"
      ],
      [
-      "His swearing offended the gentry gathered around him.",
-      "opposite"
+      "After years of working for landowners, he came to act like one too.",
+      "close"
      ]
     ],
     "evidence": [
      "s4"
     ],
     "kind": "inferred",
-    "explain": "An armorial bearing is a coat of arms, so the oath 'stamped' his speech as that of a man of good position."
+    "explain": "Sentence 4 says his long work with the land-owning class led to him becoming 'landed,' or owning land, himself."
    },
    {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As it is used in s2 and s3, \"fine\" most nearly means",
-    "answer": "handsome",
+    "skill": "pov.stated-vs-meant@T7",
+    "prompt": "The narrator's description of Mr. Standish in sentence 4 is best described as",
+    "answer": "gently mocking his pride in his social rank",
     "lures": [
      [
-      "delicate",
+      "gently mocking his habit of flattering young women",
+      "half-right"
+     ],
+     [
+      "closely recording his loud praise of Miss Brooke",
+      "true-irrelevant"
+     ],
+     [
+      "plainly stating facts about his social rank",
       "close"
-     ],
-     [
-      "slender",
-      "plausible"
-     ],
-     [
-      "ordinary",
-      "opposite"
      ]
     ],
     "evidence": [
-     "s2",
-     "s3"
+     "s4"
     ],
     "kind": "inferred",
-    "explain": "Calling her 'an uncommonly fine woman' praises her striking, impressive appearance."
+    "explain": "Calling his oath 'a sort of armorial bearings' that marks 'a man who held a good position' pokes quiet fun at his self-importance."
+   },
+   {
+    "skill": "words.word-choice@T7",
+    "prompt": "The phrase 'a sort of armorial bearings' (sentence 4) mainly suggests that Mr. Standish's oath",
+    "answer": "works like a badge that marks him as an important man",
+    "lures": [
+     [
+      "is spoken in a deep voice as he praises Miss Brooke",
+      "true-irrelevant"
+     ],
+     [
+      "works like a badge that marks Miss Brooke as an important woman",
+      "reversed"
+     ],
+     [
+      "shows that he has long been concerned with the landed gentry",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 4 says the oath served as 'armorial bearings, stamping the speech of a man who held a good position,' so it is a sign of his status."
    }
   ]
  },
@@ -117,38 +349,266 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "He was an old lawyer.",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what the passage means when it says Mr. Standish 'had been so long concerned with the landed gentry that he had become landed himself' (sentence 4)?",
+    "answer": "After years of working for landowners, he came to own land too.",
+    "lures": [
+     [
+      "After years of owning land, he began working for landowners.",
+      "reversed"
+     ],
+     [
+      "After years of working for landowners, he grew tired of them.",
+      "plausible"
+     ],
+     [
+      "After years of traveling, he finally settled down in the country.",
+      "literal"
+     ]
+    ],
     "evidence": [
      "s4"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "inferred",
+    "explain": "Sentence 4 says his long work with the land-owning class led to him becoming 'landed,' or owning land, himself."
+   },
+   {
+    "skill": "pov.stated-vs-meant@T7",
+    "prompt": "The narrator's description of Mr. Standish in sentence 4 is best described as",
+    "answer": "gently mocking his pride in his social rank",
     "lures": [
-     {
-      "choice": "He was a parish clergyman.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He was a dining-room steward.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He was a member of the landed gentry.",
-      "obviousWithoutReading": false
-     }
+     [
+      "openly admiring his great skill as a lawyer",
+      "opposite"
+     ],
+     [
+      "harshly condemning his rude and coarse language",
+      "close"
+     ],
+     [
+      "quietly pitying his loneliness in old age",
+      "plausible"
+     ]
     ],
-    "note": "Text states plainly he was 'the old lawyer'; the landed-gentry lure is defensibly wrong since he only 'became landed himself' through his work, his profession being law."
+    "evidence": [
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "Calling his oath 'a sort of armorial bearings' that marks 'a man who held a good position' pokes quiet fun at his self-importance."
+   },
+   {
+    "skill": "words.word-choice@T7",
+    "prompt": "The phrase 'a sort of armorial bearings' (sentence 4) mainly suggests that Mr. Standish's oath",
+    "answer": "works like a badge that marks him as an important man",
+    "lures": [
+     [
+      "shows that he once fought as a soldier in battle",
+      "literal"
+     ],
+     [
+      "reveals that he is a deeply religious man at heart",
+      "word-match"
+     ],
+     [
+      "is meant to honor Miss Brooke's noble family",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 4 says the oath served as 'armorial bearings, stamping the speech of a man who held a good position,' so it is a sign of his status."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "After years of working for landowners, he came to act like one too.",
+       "close"
+      ],
+      [
+       "After years of practice, he swore his oaths in a deep-mouthed way.",
+       "true-irrelevant"
+      ],
+      [
+       "After years of hard work, he became a wealthy and successful man.",
+       "scope"
+      ],
+      [
+       "After years of working for landowners, he married into their family.",
+       "half-right"
+      ],
+      [
+       "After years of working for him, the landowners came to own his firm.",
+       "reversed"
+      ],
+      [
+       "After years of sailing at sea, he finally landed safely on shore.",
+       "literal"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "closely recording his loud praise of Miss Brooke",
+       "true-irrelevant"
+      ],
+      [
+       "gently mocking the manners of all the dinner guests",
+       "scope"
+      ],
+      [
+       "gently mocking his habit of flattering young women",
+       "half-right"
+      ],
+      [
+       "gently mocking Miss Brooke's pride in her social rank",
+       "reversed"
+      ],
+      [
+       "plainly stating facts about his social rank",
+       "close"
+      ],
+      [
+       "warmly honoring his long service to the county",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "is spoken in a deep voice as he praises Miss Brooke",
+       "true-irrelevant"
+      ],
+      [
+       "works like a badge that marks every lawyer in England",
+       "scope"
+      ],
+      [
+       "works like a badge that he earned by winning in court",
+       "half-right"
+      ],
+      [
+       "works like a badge that marks Miss Brooke as an important woman",
+       "reversed"
+      ],
+      [
+       "is painted on a shield that hangs above his front door",
+       "literal"
+      ],
+      [
+       "shows that he has long been concerned with the landed gentry",
+       "word-match"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "After years of working for landowners, he grew tired of them.",
+     "After years of practice, he swore his oaths in a deep-mouthed way.",
+     "After years of traveling, he finally settled down in the country.",
+     "After years of working for landowners, he came to own land too.",
+     "After years of hard work, he became a wealthy and successful man.",
+     "After years of working for landowners, he married into their family.",
+     "After years of working for landowners, he came to act like one too.",
+     "After years of sailing at sea, he finally landed safely on shore.",
+     "After years of working for him, the landowners came to own his firm.",
+     "After years of owning land, he began working for landowners."
+    ],
+    "probs": [
+     0.02,
+     0.01,
+     0.02,
+     0.7,
+     0.03,
+     0.01,
+     0.17,
+     0.01,
+     0.01,
+     0.02
+    ]
    },
    {
     "n": 2,
-    "choice": "His swearing marked him as a man of high social standing.",
+    "options": [
+     "warmly honoring his long service to the county",
+     "openly admiring his great skill as a lawyer",
+     "gently mocking his habit of flattering young women",
+     "gently mocking Miss Brooke's pride in her social rank",
+     "quietly pitying his loneliness in old age",
+     "harshly condemning his rude and coarse language",
+     "gently mocking his pride in his social rank",
+     "closely recording his loud praise of Miss Brooke",
+     "plainly stating facts about his social rank",
+     "gently mocking the manners of all the dinner guests"
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.07,
+     0.02,
+     0.01,
+     0.02,
+     0.7,
+     0.02,
+     0.1,
+     0.02
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "works like a badge that he earned by winning in court",
+     "works like a badge that marks him as an important man",
+     "is meant to honor Miss Brooke's noble family",
+     "shows that he has long been concerned with the landed gentry",
+     "is spoken in a deep voice as he praises Miss Brooke",
+     "works like a badge that marks Miss Brooke as an important woman",
+     "is painted on a shield that hangs above his front door",
+     "reveals that he is a deeply religious man at heart",
+     "shows that he once fought as a soldier in battle",
+     "works like a badge that marks every lawyer in England"
+    ],
+    "probs": [
+     0.02,
+     0.8,
+     0.02,
+     0.05,
+     0.03,
+     0.03,
+     0.01,
+     0.01,
+     0.01,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Public-domain literary excerpt (Middlemarch) with mild satire of a lawyer and an oath ('by God'). It suits SAT readers aged 16-18.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "After years of working for landowners, he came to own land too.",
     "evidence": [
      "s4"
     ],
@@ -157,74 +617,142 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "His swearing offended the gentry gathered around him.",
-      "obviousWithoutReading": false
+      "choice": "After years of hard work, he became a wealthy and successful man.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "His swearing proved he had studied law for many years.",
-      "obviousWithoutReading": false
+      "choice": "After years of working for landowners, he came to act like one too.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "His swearing showed he was ashamed of his humble origins.",
-      "obviousWithoutReading": false
+      "choice": "After years of owning land, he began working for landowners.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Armorial bearings = a mark of status; the phrase 'speech of a man who held a good position' confirms it."
+    "note": "'Landed' means owning land, so the literal sense is that he acquired land. The 'act like one' lure is the strongest distractor because the oath shows him behaving like gentry, but it is not what 'become landed' states. The 'wealthy and successful' choice is too vague and drops the link to the landed gentry. The last choice reverses the order of events."
    },
    {
-    "n": 3,
-    "choice": "handsome",
+    "n": 2,
+    "choice": "gently mocking his pride in his social rank",
     "evidence": [
-     "s2",
-     "s3"
+     "s4"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "delicate",
-      "obviousWithoutReading": false
+      "choice": "gently mocking his habit of flattering young women",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "ordinary",
-      "obviousWithoutReading": false
+      "choice": "closely recording his loud praise of Miss Brooke",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "slender",
-      "obviousWithoutReading": false
+      "choice": "plainly stating facts about his social rank",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "'A fine woman' used admiringly means handsome/good-looking; 'ordinary' contradicts the praising tone but is not absurd on its face."
+    "note": "The irony lies in treating his oath as 'armorial bearings' that stamp the speech of 'a man who held a good position.' The narrator mocks his display of status, not his gallantry. The 'plainly stating' choice is a good literal-reading lure. The 'loud praise' choice confuses his quoted speech in s2-s3 with the narrator's description in s4."
+   },
+   {
+    "n": 3,
+    "choice": "works like a badge that marks him as an important man",
+    "evidence": [
+     "s4"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "shows that he has long been concerned with the landed gentry",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "is spoken in a deep voice as he praises Miss Brooke",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "works like a badge that marks Miss Brooke as an important woman",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The text states the oath was used 'as a sort of armorial bearings, stamping the speech of a man who held a good position.' The badge marks Standish, not Miss Brooke. The 'landed gentry' and 'deep voice' choices draw on true details from s4 but do not explain what the metaphor suggests. Readers may not know the word 'armorial,' but the context makes its meaning recoverable."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "middlemarch-t7-003#0",
-   "choice": "He was an old lawyer.",
-   "confidence": 0.4,
+   "id": "middlemarch-t7-003#2",
+   "choice": "works like a badge that marks him as an important man",
+   "confidence": 0.3,
+   "basis": "guess",
    "model": {
     "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "middlemarch-t7-003#0",
+   "choice": "After years of working for landowners, he came to own land too.",
+   "confidence": 0.6,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
     "effort": "medium"
    }
   },
   {
    "id": "middlemarch-t7-003#1",
-   "choice": "His swearing marked him as a man of high social standing.",
-   "confidence": 0.55,
+   "choice": "gently mocking his pride in his social rank",
+   "confidence": 0.5,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "middlemarch-t7-003#0",
+   "choice": "After years of working for landowners, he came to act like one too.",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "middlemarch-t7-003#1",
+   "choice": "gently mocking his pride in his social rank",
+   "confidence": 0.55,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   },
   {
    "id": "middlemarch-t7-003#2",
-   "choice": "handsome",
-   "confidence": 0.3,
+   "choice": "works like a badge that marks him as an important man",
+   "confidence": 0.6,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "medium"
    }
   }

@@ -1,6 +1,7 @@
 {
  "id": "origin-of-species-t7-020",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -236,6 +237,249 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The first sentence is long and complex, and its core claim can be restated plainly: species are linked by small differences back to common ancestors."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "why": "Reading s2 and s3 together supports the conclusion that a vast number of transitional species once lived."
+     },
+     {
+      "skill": "structure.text-structure@T7",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "why": "The final sentence has a clear job: it affirms that the forms described in s2 really existed."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of the first sentence?",
+      "answer": "Species are connected by small steps that lead back to shared ancestors",
+      "lures": [
+       [
+        "Living species differ sharply from the extinct species that came before them",
+        "opposite"
+       ],
+       [
+        "Species are connected by small steps, but only within the same genus",
+        "close"
+       ],
+       [
+        "Most parent-species survive today alongside the species descended from them",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The first sentence says species are linked by differences no greater than those between varieties, converging back to the common ancestor of each great class."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the passage, Darwin's theory of natural selection most strongly implies that",
+      "answer": "a vast number of in-between species once existed on Earth",
+      "lures": [
+       [
+        "only a few transitional species ever lived between groups",
+        "opposite"
+       ],
+       [
+        "most transitional species are still living on Earth today",
+        "plausible"
+       ],
+       [
+        "the common ancestor of each class can now be identified",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "The second sentence calls the number of transitional links 'inconceivably great,' and the third says such links 'have lived upon this earth.'"
+     },
+     {
+      "skill": "structure.text-structure@T7",
+      "prompt": "Which choice best describes the function of the third sentence in the passage?",
+      "answer": "It affirms that the many linking forms must truly have existed",
+      "lures": [
+       [
+        "It raises doubt about whether the theory is true at all",
+        "opposite"
+       ],
+       [
+        "It names a specific transitional species found in the fossil record",
+        "plausible"
+       ],
+       [
+        "It explains why most of the parent-species have now died out",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "With 'assuredly,' the third sentence confirms that the countless intermediate links described in the second sentence really lived."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "This is a short public-domain excerpt from Darwin's On the Origin of Species and suits readers aged 16 to 18. Archaic forms such as 'if this theory be true' and 'such have lived' are understandable at this level.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Species are connected by small steps that lead back to shared ancestors",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Species are connected by small steps, but only within the same genus",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Living species differ sharply from the extinct species that came before them",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Most parent-species survive today alongside the species descended from them",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The answer captures both parts of s1: the differences are small, like those between varieties, and the chain converges back to the common ancestor of each great class. The 'only within the same genus' choice is wrong because s1 goes on past the parent-species of each genus to more ancient species. The last choice contradicts 'now generally extinct'."
+     },
+     {
+      "n": 2,
+      "choice": "a vast number of in-between species once existed on Earth",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "only a few transitional species ever lived between groups",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "most transitional species are still living on Earth today",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the common ancestor of each class can now be identified",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only one answer is defensible, but it mostly restates s2 ('must have been inconceivably great') and s3 ('such have lived upon this earth'). It tests literal comprehension rather than drawing an unstated inference, so it does not really fit 'strongest-inference'. Also, the prompt says 'Darwin's theory', but the passage never names Darwin; it only says 'the theory of natural selection'. Change the prompt to 'the theory of natural selection, as described in the passage,' so readers don't need outside knowledge."
+     },
+     {
+      "n": 3,
+      "choice": "It affirms that the many linking forms must truly have existed",
+      "evidence": [
+       "s3",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It names a specific transitional species found in the fossil record",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It raises doubt about whether the theory is true at all",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It explains why most of the parent-species have now died out",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Assuredly' marks s3 as an affirmation, so the 'raises doubt' choice is a fair lure that plays on the conditional 'if this theory be true'. The key leaves out that the claim is conditional. Wording like 'It affirms that, if the theory is true, the many linking forms must have existed' would be more exact, but the current key is still the only defensible choice."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "origin-of-species-t7-020#0",
+     "choice": "Species are connected by small steps that lead back to shared ancestors",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "origin-of-species-t7-020#1",
+     "choice": "a vast number of in-between species once existed on Earth",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "origin-of-species-t7-020#2",
+     "choice": "It affirms that the many linking forms must truly have existed",
+     "confidence": 0.65,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "retag": {
+    "2": {
+     "from": "structure.text-structure@T7",
+     "target": "structure.text-structure@T7",
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
@@ -249,15 +493,7 @@
     "evidence": [
      "s1"
     ],
-    "why": "The first sentence is long and complex, and its core claim can be restated plainly: species are linked by small differences back to common ancestors."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "evidence": [
-     "s2",
-     "s3"
-    ],
-    "why": "Reading s2 and s3 together supports the conclusion that a vast number of transitional species once lived."
+    "why": "Sentence 1 is long and complex, linking living species to extinct parent species and then to common ancestors, so it suits a paraphrase question."
    },
    {
     "skill": "structure.text-structure@T7",
@@ -265,74 +501,57 @@
      "s2",
      "s3"
     ],
-    "why": "The final sentence has a clear job: it affirms that the forms described in s2 really existed."
+    "why": "Sentence 3 does a clear job: after sentence 2 calls the number of links inconceivably great, it insists that such links really lived."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "why": "'So that' opens sentence 2 and marks its claim as a result of the step-by-step chain in sentence 1."
    }
   ],
   "questions": [
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main point of the first sentence?",
-    "answer": "Species are connected by small steps that lead back to shared ancestors",
+    "prompt": "Which choice best states the main idea of the first sentence of the passage?",
+    "answer": "Each species is tied by small differences to older species, and these lines meet in shared ancestors.",
     "lures": [
      [
-      "Living species differ sharply from the extinct species that came before them",
-      "opposite"
+      "All living things on earth descend from one single ancestor that lived very long ago.",
+      "scope"
      ],
      [
-      "Species are connected by small steps, but only within the same genus",
-      "close"
+      "The number of in-between forms linking living and extinct species must have been enormous.",
+      "true-irrelevant"
      ],
      [
-      "Most parent-species survive today alongside the species descended from them",
-      "opposite"
+      "Living species differ from the parent species of their genus only as much as varieties do.",
+      "too-narrow"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The first sentence says species are linked by differences no greater than those between varieties, converging back to the common ancestor of each great class."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the passage, Darwin's theory of natural selection most strongly implies that",
-    "answer": "a vast number of in-between species once existed on Earth",
-    "lures": [
-     [
-      "only a few transitional species ever lived between groups",
-      "opposite"
-     ],
-     [
-      "most transitional species are still living on Earth today",
-      "plausible"
-     ],
-     [
-      "the common ancestor of each class can now be identified",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s2",
-     "s3"
-    ],
-    "kind": "inferred",
-    "explain": "The second sentence calls the number of transitional links 'inconceivably great,' and the third says such links 'have lived upon this earth.'"
+    "explain": "Sentence 1 says species differ by small steps from parent species, which are 'now generally extinct,' and the steps go back to 'the common ancestor of each great class.'"
    },
    {
     "skill": "structure.text-structure@T7",
-    "prompt": "Which choice best describes the function of the third sentence in the passage?",
-    "answer": "It affirms that the many linking forms must truly have existed",
+    "prompt": "What is the main function of the third sentence (\"But assuredly ... upon this earth\") in the passage?",
+    "answer": "It insists that the huge number of in-between forms described must truly have existed.",
     "lures": [
      [
-      "It raises doubt about whether the theory is true at all",
-      "opposite"
+      "It argues that because in-between forms existed, the theory itself must be true.",
+      "reversed"
      ],
      [
-      "It names a specific transitional species found in the fossil record",
-      "plausible"
+      "It restates the claim that each large group traces back to one common ancestor.",
+      "true-irrelevant"
      ],
      [
-      "It explains why most of the parent-species have now died out",
+      "It points to fossils of in-between forms as proof that the theory is true.",
       "plausible"
      ]
     ],
@@ -341,7 +560,32 @@
      "s3"
     ],
     "kind": "inferred",
-    "explain": "With 'assuredly,' the third sentence confirms that the countless intermediate links described in the second sentence really lived."
+    "explain": "After sentence 2 calls the number of links 'inconceivably great,' sentence 3 says that if the theory is true, 'such have lived upon this earth.'"
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In the passage, the phrase \"So that\" at the start of sentence 2 mainly shows that the idea in sentence 2",
+    "answer": "is a result of the step-by-step links described in sentence 1",
+    "lures": [
+     [
+      "explains the cause of the step-by-step links described in sentence 1",
+      "reversed"
+     ],
+     [
+      "is the evidence on which the step-by-step links in sentence 1 are based",
+      "reversed"
+     ],
+     [
+      "gives one specific example of the step-by-step links described in sentence 1",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 1 describes small steps going back and back. 'So that' introduces what follows from this: the number of links 'must have been inconceivably great.'"
    }
   ]
  },
@@ -356,13 +600,268 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main idea of the first sentence of the passage?",
+    "answer": "Each species is tied by small differences to older species, and these lines meet in shared ancestors.",
+    "lures": [
+     [
+      "Each species is tied by small differences to older species, but those older species are still alive today.",
+      "half-right"
+     ],
+     [
+      "Each species formed separately from older species, and the differences between them have always been very large.",
+      "opposite"
+     ],
+     [
+      "Each species changes quickly into new forms, so varieties seen today will soon become separate species.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 1 says species differ by small steps from parent species, which are 'now generally extinct,' and the steps go back to 'the common ancestor of each great class.'"
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "What is the main function of the third sentence (\"But assuredly ... upon this earth\") in the passage?",
+    "answer": "It insists that the huge number of in-between forms described must truly have existed.",
+    "lures": [
+     [
+      "It points to fossils of in-between forms as proof that the theory is true.",
+      "plausible"
+     ],
+     [
+      "It explains how the parent species of each group came to die out over time.",
+      "word-match"
+     ],
+     [
+      "It restates the claim that each large group traces back to one common ancestor.",
+      "true-irrelevant"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "After sentence 2 calls the number of links 'inconceivably great,' sentence 3 says that if the theory is true, 'such have lived upon this earth.'"
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In the passage, the phrase \"So that\" at the start of sentence 2 mainly shows that the idea in sentence 2",
+    "answer": "is a result of the step-by-step links described in sentence 1",
+    "lures": [
+     [
+      "stands in contrast to the step-by-step links described in sentence 1",
+      "opposite"
+     ],
+     [
+      "gives one specific example of the step-by-step links described in sentence 1",
+      "close"
+     ],
+     [
+      "explains the cause of the step-by-step links described in sentence 1",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 1 describes small steps going back and back. 'So that' introduces what follows from this: the number of links 'must have been inconceivably great.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The number of in-between forms linking living and extinct species must have been enormous.",
+       "true-irrelevant"
+      ],
+      [
+       "All living things on earth descend from one single ancestor that lived very long ago.",
+       "scope"
+      ],
+      [
+       "Each species is tied by small differences to older species, and these lines never meet in one ancestor.",
+       "half-right"
+      ],
+      [
+       "Common ancestors arose from today's species, which slowly merged together into fewer and fewer groups.",
+       "reversed"
+      ],
+      [
+       "Living species differ from the parent species of their genus only as much as varieties do.",
+       "too-narrow"
+      ],
+      [
+       "Species are linked mainly by where they live, so nearby forms tend to share recent ancestors.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "It insists that the theory of natural selection has now been proven beyond any doubt.",
+       "scope"
+      ],
+      [
+       "It insists that in-between forms existed, though far fewer than the passage first suggested.",
+       "half-right"
+      ],
+      [
+       "It argues that because in-between forms existed, the theory itself must be true.",
+       "reversed"
+      ],
+      [
+       "It notes that species differ from one another only as much as present-day varieties do.",
+       "true-irrelevant"
+      ],
+      [
+       "It raises doubt about whether so many in-between forms could ever have lived.",
+       "opposite"
+      ],
+      [
+       "It suggests that many of the in-between forms are still living somewhere on this earth.",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "is the evidence on which the step-by-step links in sentence 1 are based",
+       "reversed"
+      ],
+      [
+       "sums up the whole theory of natural selection as presented in the book",
+       "scope"
+      ],
+      [
+       "is a result of the step-by-step links in sentence 1, though it casts doubt on them",
+       "half-right"
+      ],
+      [
+       "repeats that most parent species in sentence 1 are now extinct",
+       "true-irrelevant"
+      ],
+      [
+       "has no logical connection to the step-by-step links in sentence 1",
+       "opposite"
+      ],
+      [
+       "is a possible but unlikely outcome of the links described in sentence 1",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Species are linked mainly by where they live, so nearby forms tend to share recent ancestors.",
+     "The number of in-between forms linking living and extinct species must have been enormous.",
+     "All living things on earth descend from one single ancestor that lived very long ago.",
+     "Common ancestors arose from today's species, which slowly merged together into fewer and fewer groups.",
+     "Each species is tied by small differences to older species, but those older species are still alive today.",
+     "Each species changes quickly into new forms, so varieties seen today will soon become separate species.",
+     "Living species differ from the parent species of their genus only as much as varieties do.",
+     "Each species is tied by small differences to older species, and these lines meet in shared ancestors.",
+     "Each species formed separately from older species, and the differences between them have always been very large.",
+     "Each species is tied by small differences to older species, and these lines never meet in one ancestor."
+    ],
+    "probs": [
+     0.01,
+     0.03,
+     0.04,
+     0.01,
+     0.02,
+     0.01,
+     0.06,
+     0.8,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "It insists that in-between forms existed, though far fewer than the passage first suggested.",
+     "It argues that because in-between forms existed, the theory itself must be true.",
+     "It raises doubt about whether so many in-between forms could ever have lived.",
+     "It insists that the huge number of in-between forms described must truly have existed.",
+     "It restates the claim that each large group traces back to one common ancestor.",
+     "It suggests that many of the in-between forms are still living somewhere on this earth.",
+     "It explains how the parent species of each group came to die out over time.",
+     "It insists that the theory of natural selection has now been proven beyond any doubt.",
+     "It notes that species differ from one another only as much as present-day varieties do.",
+     "It points to fossils of in-between forms as proof that the theory is true."
+    ],
+    "probs": [
+     0.01,
+     0.06,
+     0.02,
+     0.82,
+     0.02,
+     0.01,
+     0.01,
+     0.02,
+     0.01,
+     0.02
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "stands in contrast to the step-by-step links described in sentence 1",
+     "explains the cause of the step-by-step links described in sentence 1",
+     "has no logical connection to the step-by-step links in sentence 1",
+     "repeats that most parent species in sentence 1 are now extinct",
+     "gives one specific example of the step-by-step links described in sentence 1",
+     "is a result of the step-by-step links described in sentence 1",
+     "is the evidence on which the step-by-step links in sentence 1 are based",
+     "sums up the whole theory of natural selection as presented in the book",
+     "is a result of the step-by-step links in sentence 1, though it casts doubt on them",
+     "is a possible but unlikely outcome of the links described in sentence 1"
+    ],
+    "probs": [
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.02,
+     0.85,
+     0.02,
+     0.02,
+     0.02,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "This is a short public-domain excerpt from Darwin's On the Origin of Species and suits readers aged 16 to 18. Archaic forms such as 'if this theory be true' and 'such have lived' are understandable at this level.",
+  "appropriateNote": "Public-domain scientific prose (Darwin) suits SAT readers aged 16 to 18. The long first sentence and 'if this theory be true' are demanding but normal for SAT passages.",
   "questions": [
    {
     "n": 1,
-    "choice": "Species are connected by small steps that lead back to shared ancestors",
+    "choice": "Each species is tied by small differences to older species, and these lines meet in shared ancestors.",
     "evidence": [
      "s1"
     ],
@@ -371,51 +870,57 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Species are connected by small steps, but only within the same genus",
-      "obviousWithoutReading": false
+      "choice": "The number of in-between forms linking living and extinct species must have been enormous.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Living species differ sharply from the extinct species that came before them",
-      "obviousWithoutReading": false
+      "choice": "All living things on earth descend from one single ancestor that lived very long ago.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Most parent-species survive today alongside the species descended from them",
-      "obviousWithoutReading": false
+      "choice": "Living species differ from the parent species of their genus only as much as varieties do.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The answer captures both parts of s1: the differences are small, like those between varieties, and the chain converges back to the common ancestor of each great class. The 'only within the same genus' choice is wrong because s1 goes on past the parent-species of each genus to more ancient species. The last choice contradicts 'now generally extinct'."
+    "note": "The first lure states the idea of s2, not s1. The second overstates the text: s1 says each great class has a common ancestor, not that all life has one single ancestor. The third is a partial detail that also slightly misreads s1, since the small differences describe the connecting steps, not the total gap. Only the keyed choice covers the whole sentence."
    },
    {
     "n": 2,
-    "choice": "a vast number of in-between species once existed on Earth",
+    "choice": "It insists that the huge number of in-between forms described must truly have existed.",
     "evidence": [
      "s2",
      "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "only a few transitional species ever lived between groups",
-      "obviousWithoutReading": false
+      "choice": "It argues that because in-between forms existed, the theory itself must be true.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "most transitional species are still living on Earth today",
-      "obviousWithoutReading": false
+      "choice": "It restates the claim that each large group traces back to one common ancestor.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "the common ancestor of each class can now be identified",
-      "obviousWithoutReading": false
+      "choice": "It points to fossils of in-between forms as proof that the theory is true.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only one answer is defensible, but it mostly restates s2 ('must have been inconceivably great') and s3 ('such have lived upon this earth'). It tests literal comprehension rather than drawing an unstated inference, so it does not really fit 'strongest-inference'. Also, the prompt says 'Darwin's theory', but the passage never names Darwin; it only says 'the theory of natural selection'. Change the prompt to 'the theory of natural selection, as described in the passage,' so readers don't need outside knowledge."
+    "note": "The first lure reverses the conditional: s3 says that if the theory is true, then such forms lived. Fossils are never mentioned in the passage, but a reader drawing on outside knowledge could pick that choice. The 'one common ancestor' choice ignores 'such,' which refers back to the links in s2."
    },
    {
     "n": 3,
-    "choice": "It affirms that the many linking forms must truly have existed",
+    "choice": "is a result of the step-by-step links described in sentence 1",
     "evidence": [
-     "s3",
+     "s1",
      "s2"
     ],
     "oneAnswer": true,
@@ -423,19 +928,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "It names a specific transitional species found in the fossil record",
-      "obviousWithoutReading": false
+      "choice": "explains the cause of the step-by-step links described in sentence 1",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It raises doubt about whether the theory is true at all",
-      "obviousWithoutReading": false
+      "choice": "gives one specific example of the step-by-step links described in sentence 1",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "It explains why most of the parent-species have now died out",
-      "obviousWithoutReading": false
+      "choice": "is the evidence on which the step-by-step links in sentence 1 are based",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "'Assuredly' marks s3 as an affirmation, so the 'raises doubt' choice is a fair lure that plays on the conditional 'if this theory be true'. The key leaves out that the claim is conditional. Wording like 'It affirms that, if the theory is true, the many linking forms must have existed' would be more exact, but the current key is still the only defensible choice."
+    "note": "'So that' marks a consequence: the great number of links follows from the chain described in s1. The cause and evidence choices reverse this direction. S2 makes a general claim about quantity, not a specific example."
    }
   ]
  },
@@ -443,17 +951,19 @@
  "noPassage": [
   {
    "id": "origin-of-species-t7-020#0",
-   "choice": "Species are connected by small steps that lead back to shared ancestors",
-   "confidence": 0.5,
+   "choice": "Each species is tied by small differences to older species, and these lines meet in shared ancestors.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "medium"
    }
   },
   {
    "id": "origin-of-species-t7-020#1",
-   "choice": "a vast number of in-between species once existed on Earth",
-   "confidence": 0.85,
+   "choice": "It insists that the huge number of in-between forms described must truly have existed.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
@@ -461,23 +971,45 @@
   },
   {
    "id": "origin-of-species-t7-020#2",
-   "choice": "It affirms that the many linking forms must truly have existed",
-   "confidence": 0.65,
+   "choice": "is a result of the step-by-step links described in sentence 1",
+   "confidence": 0.85,
+   "basis": "knowledge",
    "model": {
     "model": "opus",
     "effort": "medium"
    }
   }
  ],
- "retag": {
-  "2": {
-   "from": "structure.text-structure@T7",
-   "target": "structure.text-structure@T7",
+ "noPassage2": [
+  {
+   "id": "origin-of-species-t7-020#0",
+   "choice": "Each species is tied by small differences to older species, and these lines meet in shared ancestors.",
+   "confidence": 0.5,
+   "basis": "knowledge",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
-   },
-   "graphVersion": 2
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "origin-of-species-t7-020#1",
+   "choice": "It insists that the huge number of in-between forms described must truly have existed.",
+   "confidence": 0.5,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "origin-of-species-t7-020#2",
+   "choice": "is a result of the step-by-step links described in sentence 1",
+   "confidence": 0.7,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
   }
- }
+ ]
 }

@@ -1,6 +1,7 @@
 {
  "id": "jacob-s-room-t7-006",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -227,6 +228,238 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Mrs. Flanders says outright that Jacob is after his butterflies as usual."
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The word 'irritably' shows Mrs. Flanders's annoyance with Jacob's habit without stating it directly."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "Mrs. Flanders's sudden afterthought about cricket suggests she is not certain where Jacob is."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, what is Jacob doing?",
+      "answer": "hunting for butterflies, as he usually does",
+      "lures": [
+       [
+        "reading the letter the Captain has brought",
+        "word-match"
+       ],
+       [
+        "visiting the Captain at his own house",
+        "plausible"
+       ],
+       [
+        "writing a reply to the Captain's letter",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Mrs. Flanders says, \"Jacob is after his butterflies as usual.\""
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "prompt": "As used in the text, the word \"irritably\" mainly suggests that Mrs. Flanders",
+      "answer": "is annoyed that Jacob is off with his hobby",
+      "lures": [
+       [
+        "is proud of Jacob's interest in the natural world",
+        "opposite"
+       ],
+       [
+        "is angry with the Captain for his visit",
+        "other-character"
+       ],
+       [
+        "is worried that Jacob has gone missing",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "She speaks 'irritably' just as she mentions Jacob chasing butterflies 'as usual,' which shows annoyance at his habit."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the text, it can most reasonably be inferred that Mrs. Flanders",
+      "answer": "is not entirely sure where Jacob is",
+      "lures": [
+       [
+        "knows for certain that Jacob is playing cricket",
+        "close"
+       ],
+       [
+        "wants the Captain to take his letter back",
+        "plausible"
+       ],
+       [
+        "has already shown Jacob the Captain's letter",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "After saying Jacob is after butterflies, a 'sudden afterthought' about cricket makes her reconsider, so she is unsure where he is."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A short public-domain passage with no sensitive content. The style is mildly dated, but a 16 to 18-year-old reader can follow it.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "hunting for butterflies, as he usually does",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "reading the letter the Captain has brought",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "visiting the Captain at his own house",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "writing a reply to the Captain's letter",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only this choice is supported, but the prompt treats it as fact. The text only has Mrs. Flanders claim it, and her afterthought about cricket casts doubt on it. Q3's key depends on exactly that doubt, so the two questions conflict. Revise the prompt to 'According to Mrs. Flanders, what is Jacob doing?'"
+     },
+     {
+      "n": 2,
+      "choice": "is annoyed that Jacob is off with his hobby",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "is worried that Jacob has gone missing",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "is angry with the Captain for his visit",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "is proud of Jacob's interest in the natural world",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "is annoyed that Jacob is off with his hobby",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key simply restates the dictionary meaning ('annoyed'), so the question tests vocabulary rather than word choice in context. Anyone who knows 'irritably' can rule out 'worried' and 'proud' without reading the passage, leaving only the Captain lure. Better: ask what 'irritably' together with 'as usual' suggests about her attitude, and use lures that share the annoyed tone but have a different target or reason."
+     },
+     {
+      "n": 3,
+      "choice": "is not entirely sure where Jacob is",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "knows for certain that Jacob is playing cricket",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "wants the Captain to take his letter back",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "has already shown Jacob the Captain's letter",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Supported by her stating 'butterflies as usual' and then having a 'sudden afterthought' about cricket. s1 ('to show Jacob') contradicts the 'already shown' lure. The absolute wording 'knows for certain' is a mild test-taking giveaway but acceptable."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "jacob-s-room-t7-006#0",
+     "choice": "hunting for butterflies, as he usually does",
+     "confidence": 0.35,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "jacob-s-room-t7-006#1",
+     "choice": "is annoyed that Jacob is off with his hobby",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "jacob-s-room-t7-006#2",
+     "choice": "is not entirely sure where Jacob is",
+     "confidence": 0.7,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -240,40 +473,39 @@
     "evidence": [
      "s2"
     ],
-    "why": "Mrs. Flanders says outright that Jacob is after his butterflies as usual."
+    "why": "Mrs. Flanders states outright what Jacob is doing, so a fair 'according to the text' question exists."
    },
    {
     "skill": "words.word-choice@T7",
     "evidence": [
      "s2"
     ],
-    "why": "The word 'irritably' shows Mrs. Flanders's annoyance with Jacob's habit without stating it directly."
+    "why": "The word 'irritably' shows Mrs. Flanders's attitude toward Jacob's habit of being off with his butterflies."
    },
    {
     "skill": "infer.strongest-inference@T7",
     "evidence": [
-     "s1",
      "s2"
     ],
-    "why": "Mrs. Flanders's sudden afterthought about cricket suggests she is not certain where Jacob is."
+    "why": "Her 'sudden afterthought' about cricket suggests she has realized Jacob may be busy with cricket instead."
    }
   ],
   "questions": [
    {
     "skill": "details.key-details@T7",
-    "prompt": "According to the text, what is Jacob doing?",
+    "prompt": "According to the text, what does Mrs. Flanders say Jacob is doing?",
     "answer": "hunting for butterflies, as he usually does",
     "lures": [
      [
-      "reading the letter the Captain has brought",
-      "word-match"
+      "spending his free time somewhere outdoors",
+      "scope"
      ],
      [
-      "visiting the Captain at his own house",
-      "plausible"
+      "hunting for butterflies, though he rarely does",
+      "half-right"
      ],
      [
-      "writing a reply to the Captain's letter",
+      "getting ready for the start of cricket",
       "word-match"
      ]
     ],
@@ -285,52 +517,51 @@
    },
    {
     "skill": "words.word-choice@T7",
-    "prompt": "As used in the text, the word \"irritably\" mainly suggests that Mrs. Flanders",
-    "answer": "is annoyed that Jacob is off with his hobby",
+    "prompt": "In the second sentence, the word \"irritably\" mainly shows that Mrs. Flanders",
+    "answer": "is annoyed that Jacob is off on his usual hobby",
     "lures": [
      [
-      "is proud of Jacob's interest in the natural world",
-      "opposite"
+      "is in a bad mood about everything that day",
+      "scope"
      ],
      [
-      "is angry with the Captain for his visit",
-      "other-character"
+      "is annoyed that Jacob has started playing cricket",
+      "half-right"
      ],
      [
-      "is worried that Jacob has gone missing",
-      "plausible"
+      "is disappointed that Jacob cares only about insects",
+      "close"
      ]
     ],
     "evidence": [
      "s2"
     ],
     "kind": "inferred",
-    "explain": "She speaks 'irritably' just as she mentions Jacob chasing butterflies 'as usual,' which shows annoyance at his habit."
+    "explain": "She speaks \"irritably\" while saying Jacob is after his butterflies \"as usual,\" so her annoyance is about his habit; \"clumsily\" describes the Captain, not her feeling."
    },
    {
     "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the text, it can most reasonably be inferred that Mrs. Flanders",
-    "answer": "is not entirely sure where Jacob is",
+    "prompt": "Mrs. Flanders's \"sudden afterthought\" about cricket most strongly suggests that she",
+    "answer": "thinks Jacob might be busy with cricket instead",
     "lures": [
      [
-      "knows for certain that Jacob is playing cricket",
-      "close"
+      "has many things on her mind as a busy mother",
+      "scope"
      ],
      [
-      "wants the Captain to take his letter back",
+      "remembers cricket and plans to watch Jacob play",
+      "half-right"
+     ],
+     [
+      "regrets being so sharp about Jacob's hobby",
       "plausible"
-     ],
-     [
-      "has already shown Jacob the Captain's letter",
-      "opposite"
      ]
     ],
     "evidence": [
-     "s1",
      "s2"
     ],
     "kind": "inferred",
-    "explain": "After saying Jacob is after butterflies, a 'sudden afterthought' about cricket makes her reconsider, so she is unsure where he is."
+    "explain": "Right after saying Jacob is after butterflies, she is surprised by the thought that \"Cricket begins this week,\" which suggests he may be at cricket instead."
    }
   ]
  },
@@ -345,9 +576,262 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, what does Mrs. Flanders say Jacob is doing?",
+    "answer": "hunting for butterflies, as he usually does",
+    "lures": [
+     [
+      "getting ready for the start of cricket",
+      "word-match"
+     ],
+     [
+      "reading the letter the Captain brought him",
+      "plausible"
+     ],
+     [
+      "out on a long walk with the Captain",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Mrs. Flanders says, \"Jacob is after his butterflies as usual.\""
+   },
+   {
+    "skill": "words.word-choice@T7",
+    "prompt": "In the second sentence, the word \"irritably\" mainly shows that Mrs. Flanders",
+    "answer": "is annoyed that Jacob is off on his usual hobby",
+    "lures": [
+     [
+      "is frightened because she does not know where Jacob is",
+      "plausible"
+     ],
+     [
+      "is pleased that Jacob has a hobby he enjoys",
+      "opposite"
+     ],
+     [
+      "is annoyed at how clumsy the Captain is being",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "She speaks \"irritably\" while saying Jacob is after his butterflies \"as usual,\" so her annoyance is about his habit; \"clumsily\" describes the Captain, not her feeling."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Mrs. Flanders's \"sudden afterthought\" about cricket most strongly suggests that she",
+    "answer": "thinks Jacob might be busy with cricket instead",
+    "lures": [
+     [
+      "is certain Jacob is out with his butterflies",
+      "opposite"
+     ],
+     [
+      "wants Jacob to stop collecting butterflies now",
+      "plausible"
+     ],
+     [
+      "worries that the Captain will miss the cricket",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Right after saying Jacob is after butterflies, she is surprised by the thought that \"Cricket begins this week,\" which suggests he may be at cricket instead."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "hunting for butterflies, though he rarely does",
+       "half-right"
+      ],
+      [
+       "spending his free time somewhere outdoors",
+       "scope"
+      ],
+      [
+       "leaving a letter for the Captain to read",
+       "reversed"
+      ],
+      [
+       "being left a letter by the Captain",
+       "true-irrelevant"
+      ],
+      [
+       "putting a letter back into its envelope",
+       "other-character"
+      ],
+      [
+       "studying hard for his exams at Cambridge",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "is annoyed that Jacob has started playing cricket",
+       "half-right"
+      ],
+      [
+       "has upset Jacob by keeping him from his hobby",
+       "reversed"
+      ],
+      [
+       "is in a bad mood about everything that day",
+       "scope"
+      ],
+      [
+       "is speaking to the Captain about her son Jacob",
+       "true-irrelevant"
+      ],
+      [
+       "is disappointed that Jacob cares only about insects",
+       "close"
+      ],
+      [
+       "is surprised by a sudden thought about cricket",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "remembers cricket and plans to watch Jacob play",
+       "half-right"
+      ],
+      [
+       "thinks the Captain might be busy with cricket instead",
+       "reversed"
+      ],
+      [
+       "has many things on her mind as a busy mother",
+       "scope"
+      ],
+      [
+       "speaks about Jacob's hobby in an irritable tone",
+       "true-irrelevant"
+      ],
+      [
+       "plans to show Jacob the Captain's letter later",
+       "other-character"
+      ],
+      [
+       "regrets being so sharp about Jacob's hobby",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "reading the letter the Captain brought him",
+     "getting ready for the start of cricket",
+     "studying hard for his exams at Cambridge",
+     "leaving a letter for the Captain to read",
+     "putting a letter back into its envelope",
+     "being left a letter by the Captain",
+     "hunting for butterflies, as he usually does",
+     "spending his free time somewhere outdoors",
+     "hunting for butterflies, though he rarely does",
+     "out on a long walk with the Captain"
+    ],
+    "probs": [
+     0.02,
+     0.04,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.8,
+     0.05,
+     0.03,
+     0.02
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "is annoyed at how clumsy the Captain is being",
+     "is speaking to the Captain about her son Jacob",
+     "is annoyed that Jacob is off on his usual hobby",
+     "is pleased that Jacob has a hobby he enjoys",
+     "is disappointed that Jacob cares only about insects",
+     "is surprised by a sudden thought about cricket",
+     "has upset Jacob by keeping him from his hobby",
+     "is annoyed that Jacob has started playing cricket",
+     "is frightened because she does not know where Jacob is",
+     "is in a bad mood about everything that day"
+    ],
+    "probs": [
+     0.05,
+     0.03,
+     0.68,
+     0.01,
+     0.08,
+     0.04,
+     0.01,
+     0.03,
+     0.03,
+     0.04
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "thinks the Captain might be busy with cricket instead",
+     "thinks Jacob might be busy with cricket instead",
+     "plans to show Jacob the Captain's letter later",
+     "is certain Jacob is out with his butterflies",
+     "speaks about Jacob's hobby in an irritable tone",
+     "has many things on her mind as a busy mother",
+     "remembers cricket and plans to watch Jacob play",
+     "worries that the Captain will miss the cricket",
+     "wants Jacob to stop collecting butterflies now",
+     "regrets being so sharp about Jacob's hobby"
+    ],
+    "probs": [
+     0.03,
+     0.62,
+     0.02,
+     0.04,
+     0.02,
+     0.12,
+     0.06,
+     0.02,
+     0.02,
+     0.05
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "A short public-domain passage with no sensitive content. The style is mildly dated, but a 16 to 18-year-old reader can follow it.",
+  "appropriateNote": "Short public-domain passage with no age-inappropriate content. The wording ('after his butterflies', 'cricket') is clear enough for readers aged 16 to 18.",
   "questions": [
    {
     "n": 1,
@@ -355,57 +839,31 @@
     "evidence": [
      "s2"
     ],
-    "oneAnswer": true,
+    "oneAnswer": false,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "reading the letter the Captain has brought",
-      "obviousWithoutReading": false
+      "choice": "getting ready for the start of cricket",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "visiting the Captain at his own house",
-      "obviousWithoutReading": false
+      "choice": "spending his free time somewhere outdoors",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "writing a reply to the Captain's letter",
-      "obviousWithoutReading": false
+      "choice": "hunting for butterflies, though he rarely does",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only this choice is supported, but the prompt treats it as fact. The text only has Mrs. Flanders claim it, and her afterthought about cricket casts doubt on it. Q3's key depends on exactly that doubt, so the two questions conflict. Revise the prompt to 'According to Mrs. Flanders, what is Jacob doing?'"
+    "note": "The key is clearly best: 'Jacob is after his butterflies as usual.' The problem is C. Butterfly-hunting normally happens outdoors and in free time, so a strict student can argue that C is a true, if vague, restatement. Replace C with something clearly false, such as 'reading in his room upstairs'. A second problem: B and D are near-twins that differ only in 'as usual' versus 'rarely'. That pairing tells a test-wise student the answer is one of those two, so reword D to break the parallel. A works as a lure because Mrs. Flanders mentions cricket right afterward."
    },
    {
     "n": 2,
-    "choice": "is annoyed that Jacob is off with his hobby",
-    "evidence": [
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": false,
-    "lures": [
-     {
-      "choice": "is worried that Jacob has gone missing",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "is angry with the Captain for his visit",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "is proud of Jacob's interest in the natural world",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "is annoyed that Jacob is off with his hobby",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The key simply restates the dictionary meaning ('annoyed'), so the question tests vocabulary rather than word choice in context. Anyone who knows 'irritably' can rule out 'worried' and 'proud' without reading the passage, leaving only the Captain lure. Better: ask what 'irritably' together with 'as usual' suggests about her attitude, and use lures that share the annoyed tone but have a different target or reason."
-   },
-   {
-    "n": 3,
-    "choice": "is not entirely sure where Jacob is",
+    "choice": "is annoyed that Jacob is off on his usual hobby",
     "evidence": [
      "s2"
     ],
@@ -414,19 +872,50 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "knows for certain that Jacob is playing cricket",
-      "obviousWithoutReading": false
+      "choice": "is disappointed that Jacob cares only about insects",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "wants the Captain to take his letter back",
-      "obviousWithoutReading": false
+      "choice": "is annoyed that Jacob has started playing cricket",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "has already shown Jacob the Captain's letter",
-      "obviousWithoutReading": false
+      "choice": "is in a bad mood about everything that day",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "Supported by her stating 'butterflies as usual' and then having a 'sudden afterthought' about cricket. s1 ('to show Jacob') contradicts the 'already shown' lure. The absolute wording 'knows for certain' is a mild test-taking giveaway but acceptable."
+    "note": "'Irritably' is attached to her remark about Jacob being 'after his butterflies as usual', which supports A. B goes too far ('disappointed', 'only'). C misreads the timeline: cricket only 'begins this week' and comes up as an afterthought. D overgeneralizes, and its 'everything' may tip off test-wise students. Small point: the irritation could partly be aimed at the Captain or at the situation, but 'mainly' keeps A defensible as the best answer."
+   },
+   {
+    "n": 3,
+    "choice": "thinks Jacob might be busy with cricket instead",
+    "evidence": [
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "has many things on her mind as a busy mother",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "remembers cricket and plans to watch Jacob play",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "regrets being so sharp about Jacob's hobby",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The afterthought corrects her first claim ('as usual'): cricket starting this week means Jacob may be at cricket rather than chasing butterflies. That makes A the strongest inference. B is a vague inference the text doesn't support. C adds a plan the text never mentions. D misreads 'surprised' as remorse. Optional tightening: change A to 'realizes Jacob may be at cricket rather than after butterflies', which links it more clearly to the correction."
    }
   ]
  },
@@ -436,6 +925,7 @@
    "id": "jacob-s-room-t7-006#0",
    "choice": "hunting for butterflies, as he usually does",
    "confidence": 0.35,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -443,8 +933,9 @@
   },
   {
    "id": "jacob-s-room-t7-006#1",
-   "choice": "is annoyed that Jacob is off with his hobby",
-   "confidence": 0.5,
+   "choice": "is annoyed that Jacob is off on his usual hobby",
+   "confidence": 0.4,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -452,10 +943,43 @@
   },
   {
    "id": "jacob-s-room-t7-006#2",
-   "choice": "is not entirely sure where Jacob is",
-   "confidence": 0.7,
+   "choice": "thinks Jacob might be busy with cricket instead",
+   "confidence": 0.3,
+   "basis": "guess",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "jacob-s-room-t7-006#0",
+   "choice": "hunting for butterflies, as he usually does",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "jacob-s-room-t7-006#1",
+   "choice": "is annoyed that Jacob is off on his usual hobby",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "jacob-s-room-t7-006#2",
+   "choice": "remembers cricket and plans to watch Jacob play",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

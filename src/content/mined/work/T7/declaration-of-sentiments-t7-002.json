@@ -1,11 +1,7 @@
 {
  "id": "declaration-of-sentiments-t7-002",
  "band": "T7",
- "force": [
-  "structure.text-structure@T7",
-  "sentences.transitions@T7",
-  "pov.author-purpose@T7"
- ],
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -684,6 +680,91 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "pov.author-purpose@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The single sentence has a clear purpose: it complains that the government taxes a single woman with property while giving her no rights."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "pov.author-purpose@T7",
+      "prompt": "The main purpose of the excerpt is to",
+      "answer": "criticize a government that taxes women yet denies them rights",
+      "lures": [
+       [
+        "argue that married women should be allowed to own property",
+        "word-match"
+       ],
+       [
+        "argue that single women owe taxes to a fair government",
+        "opposite"
+       ],
+       [
+        "protest that women are kept out of colleges and professions",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence says the government taxes a single woman with property even after taking away her rights, and notices her only when it can profit."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A one-sentence excerpt from the 1848 Declaration of Sentiments, a public-domain historical text that suits SAT readers. The phrase 'if single, and the owner of property' is set off between commas and the sentence is long, but SAT readers can follow it. The 'he' with no stated antecedent is part of the original text (it means man in general); it can puzzle a reader at first, but it does not block the answer.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "criticize a government that taxes women yet denies them rights",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "argue that married women should be allowed to own property",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "argue that single women owe taxes to a fair government",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "protest that women are kept out of colleges and professions",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key is clearly supported. The sentence complains that women are deprived of rights yet taxed by a government that 'recognizes her only when her property can be made profitable to it.' Lure 2 is the strongest distractor because the sentence mentions married women's lost rights, but that is only background; the sentence's point is the unfair taxing of single women who own property. Lure 3 reverses the author's critical tone. Lure 4 is about education and work, which the excerpt never mentions; this complaint appears elsewhere in the full Declaration, so it is a fair distractor and not absurd. With a single-sentence excerpt, 'main purpose' is close to 'main point,' but it still works as an author-purpose item."
+     }
+    ]
+   }
   }
  ],
  "writer": {
@@ -693,29 +774,67 @@
   },
   "skills": [
    {
-    "skill": "pov.author-purpose@T7",
+    "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The single sentence has a clear purpose: it complains that the government taxes a single woman with property while giving her no rights."
+    "why": "The passage is one long sentence with an opening clause and conditions that make it hard to follow, so restating it is a fair task."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "'Recognizes' has several meanings, and the context shows it means 'takes notice of' rather than 'identifies by sight' or 'officially approves.'"
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence suggests, without saying directly, that the government cares about a single woman only for the money her property brings in."
    }
   ],
   "questions": [
    {
-    "skill": "pov.author-purpose@T7",
-    "prompt": "The main purpose of the excerpt is to",
-    "answer": "criticize a government that taxes women yet denies them rights",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the sentence in the text?",
+    "answer": "A single woman who owns property must pay taxes to a government that otherwise ignores her.",
     "lures": [
      [
-      "argue that married women should be allowed to own property",
-      "word-match"
+      "All women must pay taxes to a government that refuses to treat them as full citizens.",
+      "scope"
      ],
      [
-      "argue that single women owe taxes to a fair government",
-      "opposite"
+      "A married woman has been deprived of all her rights by the men who govern her.",
+      "true-irrelevant"
      ],
      [
-      "protest that women are kept out of colleges and professions",
+      "A single woman's property becomes useful to the government only through the taxes it collects.",
+      "too-narrow"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says that 'if single, and the owner of property,' she is taxed by a government that 'recognizes her only when her property can be made profitable to it.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, the word \"recognizes\" most nearly means",
+    "answer": "pays attention to",
+    "lures": [
+     [
+      "treats as a full citizen",
+      "scope"
+     ],
+     [
+      "collects taxes from",
+      "true-irrelevant"
+     ],
+     [
+      "officially approves of",
       "plausible"
      ]
     ],
@@ -723,7 +842,31 @@
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The sentence says the government taxes a single woman with property even after taking away her rights, and notices her only when it can profit."
+    "explain": "The government 'recognizes her only when her property can be made profitable,' which means it pays attention to her only at those times."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on the text, the government's interest in a single woman is mainly",
+    "answer": "financial, tied to the taxes her property can provide",
+    "lures": [
+     [
+      "financial, tied to the wages she earns from her own work",
+      "half-right"
+     ],
+     [
+      "restrictive, tied to the rights it has already taken from her",
+      "true-irrelevant"
+     ],
+     [
+      "legal, tied to protecting the property she owns",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The government taxes her and 'recognizes her only when her property can be made profitable to it,' so its interest is in money."
    }
   ]
  },
@@ -738,13 +881,266 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the sentence in the text?",
+    "answer": "A single woman who owns property must pay taxes to a government that otherwise ignores her.",
+    "lures": [
+     [
+      "A single woman who owns property is excused from taxes because the government ignores her.",
+      "opposite"
+     ],
+     [
+      "A single woman who owns property must pay taxes, which gives her a voice in the government.",
+      "half-right"
+     ],
+     [
+      "A married woman must hand her property to the government once it becomes profitable.",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says that 'if single, and the owner of property,' she is taxed by a government that 'recognizes her only when her property can be made profitable to it.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, the word \"recognizes\" most nearly means",
+    "answer": "pays attention to",
+    "lures": [
+     [
+      "identifies by sight",
+      "literal"
+     ],
+     [
+      "gives credit to",
+      "close"
+     ],
+     [
+      "officially approves of",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The government 'recognizes her only when her property can be made profitable,' which means it pays attention to her only at those times."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on the text, the government's interest in a single woman is mainly",
+    "answer": "financial, tied to the taxes her property can provide",
+    "lures": [
+     [
+      "political, tied to the vote she is able to cast",
+      "plausible"
+     ],
+     [
+      "personal, tied to her rights as a married woman",
+      "word-match"
+     ],
+     [
+      "legal, tied to protecting the property she owns",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The government taxes her and 'recognizes her only when her property can be made profitable to it,' so its interest is in money."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "A married woman has been deprived of all her rights by the men who govern her.",
+       "true-irrelevant"
+      ],
+      [
+       "All women must pay taxes to a government that refuses to treat them as full citizens.",
+       "scope"
+      ],
+      [
+       "A single woman who owns property must pay taxes, but only in years when her property earns a profit.",
+       "half-right"
+      ],
+      [
+       "A single woman who owns property refuses to support a government that otherwise ignores her.",
+       "reversed"
+      ],
+      [
+       "A single woman's property becomes useful to the government only through the taxes it collects.",
+       "too-narrow"
+      ],
+      [
+       "A single woman who owns property pays lower taxes than a man because the government ignores her.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "admits the truth of",
+       "close"
+      ],
+      [
+       "notices and then protects",
+       "half-right"
+      ],
+      [
+       "treats as a full citizen",
+       "scope"
+      ],
+      [
+       "collects taxes from",
+       "true-irrelevant"
+      ],
+      [
+       "is noticed by",
+       "reversed"
+      ],
+      [
+       "greets with respect",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "restrictive, tied to the rights it has already taken from her",
+       "true-irrelevant"
+      ],
+      [
+       "financial, tied to the wealth of every woman in the nation",
+       "scope"
+      ],
+      [
+       "financial, tied to the wages she earns from her own work",
+       "half-right"
+      ],
+      [
+       "financial, tied to the profit she shares with her husband",
+       "half-right"
+      ],
+      [
+       "supportive, tied to the money it can provide for her",
+       "reversed"
+      ],
+      [
+       "social, tied to her standing in the local community",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "A single woman who owns property pays lower taxes than a man because the government ignores her.",
+     "A single woman who owns property must pay taxes to a government that otherwise ignores her.",
+     "A single woman's property becomes useful to the government only through the taxes it collects.",
+     "A single woman who owns property must pay taxes, but only in years when her property earns a profit.",
+     "A single woman who owns property refuses to support a government that otherwise ignores her.",
+     "A married woman has been deprived of all her rights by the men who govern her.",
+     "A single woman who owns property is excused from taxes because the government ignores her.",
+     "A single woman who owns property must pay taxes, which gives her a voice in the government.",
+     "A married woman must hand her property to the government once it becomes profitable.",
+     "All women must pay taxes to a government that refuses to treat them as full citizens."
+    ],
+    "probs": [
+     0.02,
+     0.68,
+     0.1,
+     0.02,
+     0.03,
+     0.04,
+     0.01,
+     0.03,
+     0.01,
+     0.06
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "treats as a full citizen",
+     "notices and then protects",
+     "admits the truth of",
+     "greets with respect",
+     "collects taxes from",
+     "gives credit to",
+     "officially approves of",
+     "is noticed by",
+     "pays attention to",
+     "identifies by sight"
+    ],
+    "probs": [
+     0.14,
+     0.05,
+     0.02,
+     0.02,
+     0.06,
+     0.02,
+     0.08,
+     0.03,
+     0.55,
+     0.03
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "financial, tied to the wealth of every woman in the nation",
+     "legal, tied to protecting the property she owns",
+     "financial, tied to the profit she shares with her husband",
+     "social, tied to her standing in the local community",
+     "political, tied to the vote she is able to cast",
+     "restrictive, tied to the rights it has already taken from her",
+     "personal, tied to her rights as a married woman",
+     "financial, tied to the wages she earns from her own work",
+     "supportive, tied to the money it can provide for her",
+     "financial, tied to the taxes her property can provide"
+    ],
+    "probs": [
+     0.03,
+     0.04,
+     0.02,
+     0.01,
+     0.01,
+     0.03,
+     0.01,
+     0.05,
+     0.01,
+     0.79
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "A one-sentence excerpt from the 1848 Declaration of Sentiments, a public-domain historical text that suits SAT readers. The phrase 'if single, and the owner of property' is set off between commas and the sentence is long, but SAT readers can follow it. The 'he' with no stated antecedent is part of the original text (it means man in general); it can puzzle a reader at first, but it does not block the answer.",
+  "appropriateNote": "This is a public-domain passage from the 1848 Declaration of Sentiments. It is suitable for SAT-level readers. The pronoun \"he\" (man) has no antecedent in this one-sentence excerpt, and the clause \"if single, and the owner of property\" is compressed. A reader this age can still follow the meaning, though a short context note could help.",
   "questions": [
    {
     "n": 1,
-    "choice": "criticize a government that taxes women yet denies them rights",
+    "choice": "A single woman who owns property must pay taxes to a government that otherwise ignores her.",
     "evidence": [
      "s1"
     ],
@@ -753,21 +1149,144 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "argue that married women should be allowed to own property",
-      "obviousWithoutReading": false
+      "choice": "A single woman's property becomes useful to the government only through the taxes it collects.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "argue that single women owe taxes to a fair government",
-      "obviousWithoutReading": false
+      "choice": "A married woman has been deprived of all her rights by the men who govern her.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "protest that women are kept out of colleges and professions",
-      "obviousWithoutReading": false
+      "choice": "All women must pay taxes to a government that refuses to treat them as full citizens.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key is clearly supported. The sentence complains that women are deprived of rights yet taxed by a government that 'recognizes her only when her property can be made profitable to it.' Lure 2 is the strongest distractor because the sentence mentions married women's lost rights, but that is only background; the sentence's point is the unfair taxing of single women who own property. Lure 3 reverses the author's critical tone. Lure 4 is about education and work, which the excerpt never mentions; this complaint appears elsewhere in the full Declaration, so it is a fair distractor and not absurd. With a single-sentence excerpt, 'main purpose' is close to 'main point,' but it still works as an author-purpose item."
+    "note": "A captures the main clause: a property-owning single woman is taxed to support a government that recognizes her only for profit. B is a detail and drops the main idea that she is taxed while otherwise unrecognized. C restates only the opening subordinate phrase. D overgeneralizes to all women and adds 'full citizens', which the text does not say."
+   },
+   {
+    "n": 2,
+    "choice": "pays attention to",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "treats as a full citizen",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "collects taxes from",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
+     },
+     {
+      "choice": "officially approves of",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Here 'recognizes' means acknowledges or takes notice of her. 'Pays attention to' is the closest choice, though it is slightly informal; 'acknowledges' or 'takes notice of' would make the key stronger. 'Treats as a full citizen' does not fit, because even when the government taxes her it does not grant her full status. 'Collects taxes from' borrows the context but is not a sense of the word. 'Officially approves of' is a real sense of the word that does not fit here, which makes it a good multiple-meaning distractor."
+   },
+   {
+    "n": 3,
+    "choice": "financial, tied to the taxes her property can provide",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "legal, tied to protecting the property she owns",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "restrictive, tied to the rights it has already taken from her",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "financial, tied to the wages she earns from her own work",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The text says the government recognizes her 'only when her property can be made profitable to it', so its interest is financial and comes through taxes on her property. The text mentions property, not wages. The inference is close to a paraphrase, so it is fairly easy for the T7 skill tag, but it is still valid."
    }
   ]
  },
- "done": true
+ "done": true,
+ "noPassage": [
+  {
+   "id": "declaration-of-sentiments-t7-002#1",
+   "choice": "treats as a full citizen",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-002#0",
+   "choice": "A single woman who owns property must pay taxes to a government that otherwise ignores her.",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-002#2",
+   "choice": "financial, tied to the taxes her property can provide",
+   "confidence": 0.9,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "declaration-of-sentiments-t7-002#0",
+   "choice": "A single woman who owns property must pay taxes to a government that otherwise ignores her.",
+   "confidence": 0.5,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-002#1",
+   "choice": "pays attention to",
+   "confidence": 0.5,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-002#2",
+   "choice": "financial, tied to the taxes her property can provide",
+   "confidence": 0.7,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  }
+ ]
 }

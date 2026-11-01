@@ -1,11 +1,7 @@
 {
  "id": "us-constitution-t7-008",
  "band": "T7",
- "force": [
-  "argument.claims-evidence@T7",
-  "argument.evaluate@T7",
-  "details.cite-evidence@T7"
- ],
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -461,6 +457,103 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.cite-evidence@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence s2 bans direct taxes but makes an exception, so a reader can be asked which exact phrase shows the condition under which such a tax is allowed."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.cite-evidence@T7",
+      "prompt": "The passage says that a direct tax may be allowed, but only if it follows a certain rule. Which quotation best supports this claim?",
+      "answer": "\"unless in Proportion to the Census or Enumeration\"",
+      "lures": [
+       [
+        "\"No Capitation, or other direct, Tax shall be laid\"",
+        "close"
+       ],
+       [
+        "\"No Bill of Attainder or ex post facto Law\"",
+        "other-character"
+       ],
+       [
+        "\"herein before directed to be taken\"",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "In s2, the word \"unless\" sets the rule: a direct tax is allowed only if it is in proportion to the census."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "\"unless in Proportion to the Census or Enumeration\"",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "\"No Bill of Attainder or ex post facto Law\"",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "\"herein before directed to be taken\"",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "\"No Capitation, or other direct, Tax shall be laid\"",
+        "obviousWithoutReading": false
+       }
+      ],
+      " note": "",
+      "note": "Only the 'unless' clause states the condition under which a direct tax is allowed. Choice D is about direct taxes but gives only the ban, not the rule. Choice B is a fragment about when the census was ordered, not the condition. Choice A is about a different topic and never mentions taxes, so it can be ruled out without reading. Test-wiseness risk: the prompt's 'only if it follows a certain rule' points straight at the one choice containing 'unless,' so a student could guess the key without the passage. Consider rewording the claim to avoid the conditional cue, or giving a distractor a conditional word too, such as a plausible 'unless'/'except' phrase that is not in the text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "us-constitution-t7-008#0",
+     "choice": "\"unless in Proportion to the Census or Enumeration\"",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -470,37 +563,99 @@
   },
   "skills": [
    {
-    "skill": "details.cite-evidence@T7",
+    "skill": "details.key-details@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "s1 directly names the kinds of laws that may not be passed, which supports a fair 'according to the text' question."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s2"
     ],
-    "why": "Sentence s2 bans direct taxes but makes an exception, so a reader can be asked which exact phrase shows the condition under which such a tax is allowed."
+    "why": "'laid' has several everyday meanings, and in s2 it clearly means imposed or charged."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "evidence": [
+     "s2"
+    ],
+    "why": "s2 is a long, old-fashioned sentence whose meaning (direct taxes must follow the census count) can be restated plainly."
    }
   ],
   "questions": [
    {
-    "skill": "details.cite-evidence@T7",
-    "prompt": "The passage says that a direct tax may be allowed, but only if it follows a certain rule. Which quotation best supports this claim?",
-    "answer": "\"unless in Proportion to the Census or Enumeration\"",
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, which of these may NOT be passed?",
+    "answer": "any ex post facto law at all",
     "lures": [
      [
-      "\"No Capitation, or other direct, Tax shall be laid\"",
-      "close"
+      "an ex post facto law in wartime only",
+      "scope"
      ],
      [
-      "\"No Bill of Attainder or ex post facto Law\"",
-      "other-character"
+      "a bill of attainder unless census-based",
+      "half-right"
      ],
      [
-      "\"herein before directed to be taken\"",
-      "word-match"
+      "a tax on goods sent from a state",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 1 says that no ex post facto law shall be passed."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the second sentence, the word \"laid\" most nearly means",
+    "answer": "imposed",
+    "lures": [
+     [
+      "collected",
+      "scope"
+     ],
+     [
+      "counted",
+      "true-irrelevant"
+     ],
+     [
+      "placed",
+      "literal"
      ]
     ],
     "evidence": [
      "s2"
     ],
-    "kind": "stated",
-    "explain": "In s2, the word \"unless\" sets the rule: a direct tax is allowed only if it is in proportion to the census."
+    "kind": "inferred",
+    "explain": "In sentence 2, a tax is 'laid' on people, which means it is imposed or charged, not physically set down."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the meaning of the second sentence?",
+    "answer": "Direct taxes must be divided in line with the population count.",
+    "lures": [
+     [
+      "Direct taxes must be divided by population, except head taxes.",
+      "half-right"
+     ],
+     [
+      "All taxes of any kind must follow the population count.",
+      "scope"
+     ],
+     [
+      "Direct taxes must charge the same amount to every person.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 2 allows direct taxes only 'in Proportion to the Census,' meaning they must follow the population count."
    }
   ]
  },
@@ -515,13 +670,294 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, which of these may NOT be passed?",
+    "answer": "any ex post facto law at all",
+    "lures": [
+     [
+      "a direct tax set by the census",
+      "word-match"
+     ],
+     [
+      "a law calling for a new census",
+      "plausible"
+     ],
+     [
+      "a tax on goods sent from a state",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 1 says that no ex post facto law shall be passed."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the second sentence, the word \"laid\" most nearly means",
+    "answer": "imposed",
+    "lures": [
+     [
+      "placed",
+      "literal"
+     ],
+     [
+      "produced",
+      "plausible"
+     ],
+     [
+      "proposed",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "In sentence 2, a tax is 'laid' on people, which means it is imposed or charged, not physically set down."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the meaning of the second sentence?",
+    "answer": "Direct taxes must be divided in line with the population count.",
+    "lures": [
+     [
+      "Direct taxes must charge the same amount to every person.",
+      "close"
+     ],
+     [
+      "Direct taxes must be gathered before the census is taken.",
+      "reversed"
+     ],
+     [
+      "Direct taxes may never be laid, whatever the census shows.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 2 allows direct taxes only 'in Proportion to the Census,' meaning they must follow the population count."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "the census directed earlier in the text",
+       "true-irrelevant"
+      ],
+      [
+       "an ex post facto law in wartime only",
+       "scope"
+      ],
+      [
+       "a bill of attainder unless census-based",
+       "half-right"
+      ],
+      [
+       "a census set in proportion to taxes",
+       "reversed"
+      ],
+      [
+       "a law taxing goods from abroad",
+       "plausible"
+      ],
+      [
+       "a law limiting freedom of the press",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "counted",
+       "true-irrelevant"
+      ],
+      [
+       "collected",
+       "scope"
+      ],
+      [
+       "set aside",
+       "half-right"
+      ],
+      [
+       "lifted",
+       "reversed"
+      ],
+      [
+       "rested",
+       "literal"
+      ],
+      [
+       "postponed",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "Laws may not punish acts done before they were passed.",
+       "true-irrelevant"
+      ],
+      [
+       "All taxes of any kind must follow the population count.",
+       "scope"
+      ],
+      [
+       "Direct taxes must follow a census that each state takes itself.",
+       "half-right"
+      ],
+      [
+       "The population count must be adjusted to match direct taxes.",
+       "reversed"
+      ],
+      [
+       "Direct taxes must be divided by population, except head taxes.",
+       "half-right"
+      ],
+      [
+       "Direct taxes must be approved by a vote of every state.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "any ex post facto law at all",
+     "a law limiting freedom of the press",
+     "a law taxing goods from abroad",
+     "a tax on goods sent from a state",
+     "a law calling for a new census",
+     "the census directed earlier in the text",
+     "an ex post facto law in wartime only",
+     "a direct tax set by the census",
+     "a bill of attainder unless census-based",
+     "a census set in proportion to taxes"
+    ],
+    "probs": [
+     0.72,
+     0.02,
+     0.02,
+     0.15,
+     0.01,
+     0.01,
+     0.03,
+     0.01,
+     0.02,
+     0.01
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "counted",
+     "collected",
+     "postponed",
+     "lifted",
+     "placed",
+     "rested",
+     "imposed",
+     "set aside",
+     "produced",
+     "proposed"
+    ],
+    "probs": [
+     0.01,
+     0.08,
+     0.01,
+     0.01,
+     0.03,
+     0.01,
+     0.82,
+     0.01,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "Direct taxes must be gathered before the census is taken.",
+     "Direct taxes may never be laid, whatever the census shows.",
+     "All taxes of any kind must follow the population count.",
+     "Direct taxes must be approved by a vote of every state.",
+     "Direct taxes must charge the same amount to every person.",
+     "Direct taxes must follow a census that each state takes itself.",
+     "Direct taxes must be divided by population, except head taxes.",
+     "The population count must be adjusted to match direct taxes.",
+     "Direct taxes must be divided in line with the population count.",
+     "Laws may not punish acts done before they were passed."
+    ],
+    "probs": [
+     0.01,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.01,
+     0.04,
+     0.01,
+     0.86,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "This public-domain text, Article I, Section 9 of the U.S. Constitution, suits SAT readers. Words such as 'Capitation,' 'Enumeration,' 'Bill of Attainder,' and 'ex post facto' are hard but typical of SAT founding-document passages.",
   "questions": [
    {
     "n": 1,
-    "choice": "\"unless in Proportion to the Census or Enumeration\"",
+    "choice": "any ex post facto law at all",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "a tax on goods sent from a state",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "an ex post facto law in wartime only",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "a bill of attainder unless census-based",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "s1 bans ex post facto laws with no exception. The choice 'a bill of attainder unless census-based' wrongly attaches s2's census condition to s1. The export-tax lure comes from the next clause of the Constitution, which is not in this excerpt. Readers who know that clause might find it plausible, but the excerpt does not support it, so it does not compete as an answer."
+   },
+   {
+    "n": 2,
+    "choice": "imposed",
     "evidence": [
      "s2"
     ],
@@ -530,20 +966,50 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "\"No Bill of Attainder or ex post facto Law\"",
-      "obviousWithoutReading": true
+      "choice": "counted",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "\"herein before directed to be taken\"",
-      "obviousWithoutReading": false
+      "choice": "collected",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "\"No Capitation, or other direct, Tax shall be laid\"",
-      "obviousWithoutReading": false
+      "choice": "placed",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    " note": "",
-    "note": "Only the 'unless' clause states the condition under which a direct tax is allowed. Choice D is about direct taxes but gives only the ban, not the rule. Choice B is a fragment about when the census was ordered, not the condition. Choice A is about a different topic and never mentions taxes, so it can be ruled out without reading. Test-wiseness risk: the prompt's 'only if it follows a certain rule' points straight at the one choice containing 'unless,' so a student could guess the key without the passage. Consider rewording the claim to avoid the conditional cue, or giving a distractor a conditional word too, such as a plausible 'unless'/'except' phrase that is not in the text."
+    "note": "'Laid' here means 'imposed' in the legal sense of placing a tax on people. 'Placed' is the common literal meaning, which makes it a good multiple-meaning distractor. 'Collected' is close in meaning but names a later step, after the tax is imposed. 'Counted' borrows from the census idea in the same sentence."
+   },
+   {
+    "n": 3,
+    "choice": "Direct taxes must be divided in line with the population count.",
+    "evidence": [
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "All taxes of any kind must follow the population count.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Direct taxes must charge the same amount to every person.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Direct taxes must be divided by population, except head taxes.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "s2 limits only capitation and other direct taxes, and requires them to be apportioned by the census. 'All taxes of any kind' overgeneralizes the rule. 'Same amount to every person' confuses a capitation (head tax) with the apportionment rule. 'Except head taxes' reverses the text, since capitations are expressly included; this lure tempts readers who do not know what 'Capitation' means."
    }
   ]
  },
@@ -551,10 +1017,63 @@
  "noPassage": [
   {
    "id": "us-constitution-t7-008#0",
-   "choice": "\"unless in Proportion to the Census or Enumeration\"",
+   "choice": "any ex post facto law at all",
    "confidence": 0.9,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "us-constitution-t7-008#1",
+   "choice": "imposed",
+   "confidence": 0.8,
+   "basis": "knowledge",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "us-constitution-t7-008#2",
+   "choice": "Direct taxes must be divided in line with the population count.",
+   "confidence": 0.9,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "us-constitution-t7-008#0",
+   "choice": "any ex post facto law at all",
+   "confidence": 0.5,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "us-constitution-t7-008#1",
+   "choice": "imposed",
+   "confidence": 0.85,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "us-constitution-t7-008#2",
+   "choice": "Direct taxes must be divided in line with the population count.",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

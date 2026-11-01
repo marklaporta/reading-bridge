@@ -1,6 +1,7 @@
 {
  "id": "middlemarch-t7-004",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -231,6 +232,237 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1",
+       "s3"
+      ],
+      "why": "Fred's blush (s1) is explained only indirectly by his awareness that he spoke too confidently about his prospects (s3), so readers must infer his embarrassment."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "Sentence 3 is long, uses a parenthetical aside and an old-fashioned phrase ('future means of paying present debts'), so restating it is a natural task."
+     },
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The text states outright how Fred talked about getting Featherstone's land: as a future means of paying present debts."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the text, Fred most likely blushes because he",
+      "answer": "feels uneasy about how boldly he has spoken of his hopes",
+      "lures": [
+       [
+        "has secretly borrowed money by promising away Featherstone's land",
+        "opposite"
+       ],
+       [
+        "is angry that someone has questioned his honesty about money",
+        "plausible"
+       ],
+       [
+        "is embarrassed that he forgot exactly what he had said",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 2 says he had not borrowed that way, but sentence 3 shows he knows he spoke with too much confidence about the land, which explains the blush."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best restates the third sentence of the text (\"But he was conscious ... present debts\")?",
+      "answer": "Fred realized he had boasted about using land he hoped to receive to pay debts.",
+      "lures": [
+       [
+        "Fred realized he had already sold Featherstone's land in order to pay his debts.",
+        "close"
+       ],
+       [
+        "Fred remembered clearly that he had never mentioned Featherstone's land to anyone.",
+        "opposite"
+       ],
+       [
+        "Fred believed Featherstone would soon lend him money to cover his current debts.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 3 says Fred knew he had spoken with confidence about his prospect of getting the land as a future means of paying present debts."
+     },
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, how had Fred spoken about getting Featherstone's land?",
+      "answer": "as a future way of paying his present debts",
+      "lures": [
+       [
+        "as security for money he had already borrowed",
+        "opposite"
+       ],
+       [
+        "as a future home where he might settle down",
+        "plausible"
+       ],
+       [
+        "as a gift he meant to share with his family",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 3 says he spoke of the land 'as a future means of paying present debts,' and sentence 2 says he had not borrowed money that way."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Short excerpt from Middlemarch with mild content suited to readers aged 16-18. The phrase 'in that way' in s2 refers to something said before the excerpt, but readers can work out from s3 that it means borrowing on the strength of the expected land.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "feels uneasy about how boldly he has spoken of his hopes",
+      "evidence": [
+       "s1",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "is angry that someone has questioned his honesty about money",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "has secretly borrowed money by promising away Featherstone's land",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "is embarrassed that he forgot exactly what he had said",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s2 rules out B. s3 shows the blush comes from being aware of his confident talk about his prospects. C is a fair partial-detail lure: 'perhaps with more than he exactly remembered' is only a hedge, and it is not the cause of the blush. D is the only defensible answer."
+     },
+     {
+      "n": 2,
+      "choice": "Fred realized he had boasted about using land he hoped to receive to pay debts.",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Fred believed Featherstone would soon lend him money to cover his current debts.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Fred remembered clearly that he had never mentioned Featherstone's land to anyone.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Fred realized he had already sold Featherstone's land in order to pay his debts.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Boasted' is a slightly strong paraphrase of 'spoken with some confidence', but it is defensible, and no other choice comes close. B contradicts s3. D contradicts 'prospect' and 'future means'."
+     },
+     {
+      "n": 3,
+      "choice": "as a future way of paying his present debts",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "as security for money he had already borrowed",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "as a future home where he might settle down",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "as a gift he meant to share with his family",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key nearly copies s3 ('a future means of paying present debts'), so the question is easy and can be answered by word matching. B is a good lure that s2 rules out. The question overlaps heavily with Q2: Q2's correct choice gives this answer away. Consider dropping one or changing the focus of Q3."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "middlemarch-t7-004#1",
+     "choice": "Fred realized he had boasted about using land he hoped to receive to pay debts.",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "middlemarch-t7-004#2",
+     "choice": "as a future way of paying his present debts",
+     "confidence": 0.7,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "middlemarch-t7-004#0",
+     "choice": "feels uneasy about how boldly he has spoken of his hopes",
+     "confidence": 0.45,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -245,98 +477,98 @@
      "s1",
      "s3"
     ],
-    "why": "Fred's blush (s1) is explained only indirectly by his awareness that he spoke too confidently about his prospects (s3), so readers must infer his embarrassment."
+    "why": "The text never says why Fred blushes, but sentence 3 lets readers infer it from his memory of speaking confidently about the land."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "why": "'But' turns from what Fred did not do (borrow that way) to what he did do (speak confidently about the land)."
    },
    {
     "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s3"
     ],
-    "why": "Sentence 3 is long, uses a parenthetical aside and an old-fashioned phrase ('future means of paying present debts'), so restating it is a natural task."
-   },
-   {
-    "skill": "details.key-details@T7",
-    "evidence": [
-     "s3"
-    ],
-    "why": "The text states outright how Fred talked about getting Featherstone's land: as a future means of paying present debts."
+    "why": "Sentence 3 is long and has a parenthetical aside, so restating it is a fair task."
    }
   ],
   "questions": [
    {
     "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the text, Fred most likely blushes because he",
-    "answer": "feels uneasy about how boldly he has spoken of his hopes",
+    "prompt": "Based on the passage, Fred most likely blushes because he",
+    "answer": "remembers speaking confidently about land paying his debts",
     "lures": [
      [
-      "has secretly borrowed money by promising away Featherstone's land",
+      "knows he never borrowed money in that particular way",
+      "true-irrelevant"
+     ],
+     [
+      "remembers speaking confidently about land he already owns",
+      "half-right"
+     ],
+     [
+      "has borrowed money by promising Featherstone's future land",
       "opposite"
-     ],
-     [
-      "is angry that someone has questioned his honesty about money",
-      "plausible"
-     ],
-     [
-      "is embarrassed that he forgot exactly what he had said",
-      "word-match"
      ]
     ],
     "evidence": [
      "s1",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 3 says he was 'conscious of having spoken with some confidence' about the land as a way to pay debts, which explains his blush."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "The word 'But' at the start of sentence 3 mainly signals a shift from",
+    "answer": "what Fred did not do to what he did do",
+    "lures": [
+     [
+      "what Fred did do to what he did not do",
+      "reversed"
+     ],
+     [
+      "Fred's present debts to his future means of paying",
+      "true-irrelevant"
+     ],
+     [
+      "what Fred had done to his reasons for doing it",
+      "opposite"
+     ]
+    ],
+    "evidence": [
      "s2",
      "s3"
     ],
     "kind": "inferred",
-    "explain": "Sentence 2 says he had not borrowed that way, but sentence 3 shows he knows he spoke with too much confidence about the land, which explains the blush."
+    "explain": "Sentence 2 says Fred had not borrowed money that way, and 'But' turns to what he had done: spoken confidently about the land."
    },
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best restates the third sentence of the text (\"But he was conscious ... present debts\")?",
-    "answer": "Fred realized he had boasted about using land he hoped to receive to pay debts.",
+    "prompt": "Which choice best restates sentence 3?",
+    "answer": "Fred knew he had spoken too boldly about using hoped-for land to pay his debts.",
     "lures": [
      [
-      "Fred realized he had already sold Featherstone's land in order to pay his debts.",
-      "close"
+      "Fred knew he had spoken too boldly about using his debts to buy the land.",
+      "reversed"
      ],
      [
-      "Fred remembered clearly that he had never mentioned Featherstone's land to anyone.",
+      "Fred knew that others had spoken too boldly about giving him land to pay his debts.",
+      "reversed"
+     ],
+     [
+      "Fred clearly remembered every bold promise he had made about paying his debts with land.",
       "opposite"
-     ],
-     [
-      "Fred believed Featherstone would soon lend him money to cover his current debts.",
-      "plausible"
      ]
     ],
     "evidence": [
-     "s3"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 3 says Fred knew he had spoken with confidence about his prospect of getting the land as a future means of paying present debts."
-   },
-   {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, how had Fred spoken about getting Featherstone's land?",
-    "answer": "as a future way of paying his present debts",
-    "lures": [
-     [
-      "as security for money he had already borrowed",
-      "opposite"
-     ],
-     [
-      "as a future home where he might settle down",
-      "plausible"
-     ],
-     [
-      "as a gift he meant to share with his family",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s2",
      "s3"
     ],
     "kind": "stated",
-    "explain": "Sentence 3 says he spoke of the land 'as a future means of paying present debts,' and sentence 2 says he had not borrowed money that way."
+    "explain": "Sentence 3 says Fred spoke 'with some confidence' about his 'prospect of getting' the land as 'a future means of paying present debts.'"
    }
   ]
  },
@@ -351,64 +583,327 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "Short excerpt from Middlemarch with mild content suited to readers aged 16-18. The phrase 'in that way' in s2 refers to something said before the excerpt, but readers can work out from s3 that it means borrowing on the strength of the expected land.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "feels uneasy about how boldly he has spoken of his hopes",
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on the passage, Fred most likely blushes because he",
+    "answer": "remembers speaking confidently about land paying his debts",
+    "lures": [
+     [
+      "has borrowed money by promising Featherstone's future land",
+      "opposite"
+     ],
+     [
+      "has just learned that he will not inherit the land",
+      "plausible"
+     ],
+     [
+      "remembers the excellent reasons he gave for borrowing money",
+      "word-match"
+     ]
+    ],
     "evidence": [
      "s1",
      "s3"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "inferred",
+    "explain": "Sentence 3 says he was 'conscious of having spoken with some confidence' about the land as a way to pay debts, which explains his blush."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "The word 'But' at the start of sentence 3 mainly signals a shift from",
+    "answer": "what Fred did not do to what he did do",
     "lures": [
-     {
-      "choice": "is angry that someone has questioned his honesty about money",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "has secretly borrowed money by promising away Featherstone's land",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "is embarrassed that he forgot exactly what he had said",
-      "obviousWithoutReading": false
-     }
+     [
+      "why Fred blushed to how others reacted to it",
+      "plausible"
+     ],
+     [
+      "what Fred had done to his reasons for doing it",
+      "opposite"
+     ],
+     [
+      "a claim Fred makes to the truth the narrator reveals",
+      "plausible"
+     ]
     ],
-    "note": "s2 rules out B. s3 shows the blush comes from being aware of his confident talk about his prospects. C is a fair partial-detail lure: 'perhaps with more than he exactly remembered' is only a hedge, and it is not the cause of the blush. D is the only defensible answer."
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 2 says Fred had not borrowed money that way, and 'But' turns to what he had done: spoken confidently about the land."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best restates sentence 3?",
+    "answer": "Fred knew he had spoken too boldly about using hoped-for land to pay his debts.",
+    "lures": [
+     [
+      "Fred knew that others had spoken too boldly about giving him land to pay his debts.",
+      "reversed"
+     ],
+     [
+      "Fred clearly remembered every bold promise he had made about paying his debts with land.",
+      "opposite"
+     ],
+     [
+      "Fred knew he had spoken boldly about the land and planned to sell it right away.",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 3 says Fred spoke 'with some confidence' about his 'prospect of getting' the land as 'a future means of paying present debts.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "knows he never borrowed money in that particular way",
+       "true-irrelevant"
+      ],
+      [
+       "regrets nearly everything he has ever said about money",
+       "scope"
+      ],
+      [
+       "remembers speaking confidently about land he already owns",
+       "half-right"
+      ],
+      [
+       "remembers Featherstone speaking confidently about leaving him land",
+       "reversed"
+      ],
+      [
+       "is ashamed of the money he has lost gambling",
+       "plausible"
+      ],
+      [
+       "fears his debts will soon be discovered by others",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "Fred's present debts to his future means of paying",
+       "true-irrelevant"
+      ],
+      [
+       "one kind of borrowing to every kind of borrowing",
+       "scope"
+      ],
+      [
+       "what Fred did not do to what others did",
+       "half-right"
+      ],
+      [
+       "what Fred did do to what he did not do",
+       "reversed"
+      ],
+      [
+       "Fred's view of himself to Featherstone's view of him",
+       "other-character"
+      ],
+      [
+       "the narrator's mocking tone to a sympathetic one",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "Fred knew he had never borrowed money by pledging the land as payment.",
+       "true-irrelevant"
+      ],
+      [
+       "Fred knew he often spoke too boldly about everything connected with his future.",
+       "scope"
+      ],
+      [
+       "Fred knew he had spoken boldly about the land, but he felt no regret.",
+       "half-right"
+      ],
+      [
+       "Fred knew he had spoken too boldly about using his debts to buy the land.",
+       "reversed"
+      ],
+      [
+       "Fred knew he had spoken hopefully about land he would certainly inherit.",
+       "close"
+      ],
+      [
+       "Fred knew Featherstone had promised in writing to leave him the land.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "remembers speaking confidently about land he already owns",
+     "knows he never borrowed money in that particular way",
+     "has borrowed money by promising Featherstone's future land",
+     "has just learned that he will not inherit the land",
+     "remembers the excellent reasons he gave for borrowing money",
+     "remembers Featherstone speaking confidently about leaving him land",
+     "regrets nearly everything he has ever said about money",
+     "remembers speaking confidently about land paying his debts",
+     "is ashamed of the money he has lost gambling",
+     "fears his debts will soon be discovered by others"
+    ],
+    "probs": [
+     0.04,
+     0.06,
+     0.12,
+     0.02,
+     0.02,
+     0.04,
+     0.02,
+     0.62,
+     0.02,
+     0.04
+    ]
    },
    {
     "n": 2,
-    "choice": "Fred realized he had boasted about using land he hoped to receive to pay debts.",
-    "evidence": [
-     "s3"
+    "options": [
+     "Fred's present debts to his future means of paying",
+     "what Fred did do to what he did not do",
+     "one kind of borrowing to every kind of borrowing",
+     "why Fred blushed to how others reacted to it",
+     "what Fred did not do to what others did",
+     "the narrator's mocking tone to a sympathetic one",
+     "what Fred had done to his reasons for doing it",
+     "Fred's view of himself to Featherstone's view of him",
+     "what Fred did not do to what he did do",
+     "a claim Fred makes to the truth the narrator reveals"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Fred believed Featherstone would soon lend him money to cover his current debts.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Fred remembered clearly that he had never mentioned Featherstone's land to anyone.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Fred realized he had already sold Featherstone's land in order to pay his debts.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "'Boasted' is a slightly strong paraphrase of 'spoken with some confidence', but it is defensible, and no other choice comes close. B contradicts s3. D contradicts 'prospect' and 'future means'."
+    "probs": [
+     0.04,
+     0.06,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.04,
+     0.02,
+     0.72,
+     0.04
+    ]
    },
    {
     "n": 3,
-    "choice": "as a future way of paying his present debts",
+    "options": [
+     "Fred knew he had spoken too boldly about using his debts to buy the land.",
+     "Fred knew that others had spoken too boldly about giving him land to pay his debts.",
+     "Fred knew he had spoken too boldly about using hoped-for land to pay his debts.",
+     "Fred clearly remembered every bold promise he had made about paying his debts with land.",
+     "Fred knew he had spoken hopefully about land he would certainly inherit.",
+     "Fred knew he had never borrowed money by pledging the land as payment.",
+     "Fred knew he had spoken boldly about the land, but he felt no regret.",
+     "Fred knew Featherstone had promised in writing to leave him the land.",
+     "Fred knew he had spoken boldly about the land and planned to sell it right away.",
+     "Fred knew he often spoke too boldly about everything connected with his future."
+    ],
+    "probs": [
+     0.05,
+     0.03,
+     0.74,
+     0.04,
+     0.04,
+     0.02,
+     0.02,
+     0.02,
+     0.01,
+     0.03
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The excerpt from Middlemarch suits readers aged 16 to 18. 'Prospect' and 'present debts' are clear in context. The parenthetical needs careful reading but is age-appropriate.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "remembers speaking confidently about land paying his debts",
+    "evidence": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "remembers speaking confidently about land he already owns",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "knows he never borrowed money in that particular way",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "has borrowed money by promising Featherstone's future land",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The 'But' in s3 shows that the blush comes from the confident talk in s3, not from the denial in s2. Choice 2 is true but is not the cause of the blush. Choice 3 contradicts s2. Choice 1 ignores 'prospect': Fred hopes to get the land but does not own it."
+   },
+   {
+    "n": 2,
+    "choice": "what Fred did not do to what he did do",
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Fred's present debts to his future means of paying",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "what Fred did do to what he did not do",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "what Fred had done to his reasons for doing it",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "S2 says what Fred did not do (borrow in that way), and s3 says what he did do (speak confidently). Choice 2 is the exact reverse, a strong trap for careless readers. Choice 3 picks up the word 'reasons' from s2. Choice 1 borrows wording from inside s3 but does not describe the shift that 'But' signals."
+   },
+   {
+    "n": 3,
+    "choice": "Fred knew he had spoken too boldly about using hoped-for land to pay his debts.",
     "evidence": [
      "s3"
     ],
@@ -417,48 +912,86 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "as security for money he had already borrowed",
-      "obviousWithoutReading": false
+      "choice": "Fred knew he had spoken too boldly about using his debts to buy the land.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "as a future home where he might settle down",
-      "obviousWithoutReading": false
+      "choice": "Fred knew that others had spoken too boldly about giving him land to pay his debts.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "as a gift he meant to share with his family",
-      "obviousWithoutReading": false
+      "choice": "Fred clearly remembered every bold promise he had made about paying his debts with land.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key nearly copies s3 ('a future means of paying present debts'), so the question is easy and can be answered by word matching. B is a good lure that s2 rules out. The question overlaps heavily with Q2: Q2's correct choice gives this answer away. Consider dropping one or changing the focus of Q3."
+    "note": "'Too boldly' is a fair paraphrase of 'some confidence (perhaps with more than he exactly remembered)', given the blush. Choice 1 reverses land and debts. Choice 2 credits the speaking to others. Choice 4 contradicts the parenthetical, though its absolute 'every' gives a slight clue."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "middlemarch-t7-004#1",
-   "choice": "Fred realized he had boasted about using land he hoped to receive to pay debts.",
+   "id": "middlemarch-t7-004#0",
+   "choice": "remembers speaking confidently about land paying his debts",
    "confidence": 0.6,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "middlemarch-t7-004#1",
+   "choice": "what Fred did not do to what he did do",
+   "confidence": 0.6,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
     "effort": "medium"
    }
   },
   {
    "id": "middlemarch-t7-004#2",
-   "choice": "as a future way of paying his present debts",
-   "confidence": 0.7,
+   "choice": "Fred knew he had spoken too boldly about using hoped-for land to pay his debts.",
+   "confidence": 0.6,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "middlemarch-t7-004#0",
+   "choice": "remembers speaking confidently about land paying his debts",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   },
   {
-   "id": "middlemarch-t7-004#0",
-   "choice": "feels uneasy about how boldly he has spoken of his hopes",
-   "confidence": 0.45,
+   "id": "middlemarch-t7-004#1",
+   "choice": "what Fred did not do to what he did do",
+   "confidence": 0.35,
+   "basis": "guess",
    "model": {
-    "model": "opus",
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "middlemarch-t7-004#2",
+   "choice": "Fred knew he had spoken too boldly about using hoped-for land to pay his debts.",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

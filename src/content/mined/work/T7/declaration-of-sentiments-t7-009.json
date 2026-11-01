@@ -1,11 +1,7 @@
 {
  "id": "declaration-of-sentiments-t7-009",
  "band": "T7",
- "force": [
-  "structure.text-structure@T7",
-  "sentences.transitions@T7",
-  "pov.author-purpose@T7"
- ],
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -458,6 +454,91 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "pov.author-purpose@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The single resolution makes one clear claim, that men and women should meet the same moral standards and face equal penalties, so a main-purpose question fits."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "pov.author-purpose@T7",
+      "prompt": "The main purpose of the text is to",
+      "answer": "argue that men and women should be held to the same standards of behavior",
+      "lures": [
+       [
+        "demand that women be given the right to vote in public elections",
+        "plausible"
+       ],
+       [
+        "argue that women should be judged more strictly than men for wrongdoing",
+        "opposite"
+       ],
+       [
+        "describe the polite and refined behavior that society expects from women",
+        "too-narrow"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The resolution says the virtue required of women should also be required of men, and the same wrongs should be punished equally in both."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "argue that men and women should be held to the same standards of behavior",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "demand that women be given the right to vote in public elections",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "argue that women should be judged more strictly than men for wrongdoing",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "describe the polite and refined behavior that society expects from women",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only C is defensible. s1 asks that the virtue required of women 'should also be required of man' and that transgressions be punished 'with equal severity on both man and woman'. A (voting) is a plausible women's-rights topic but this sentence does not mention it. B reverses the text's call for equal severity. D is a close lure because women's expected behavior is mentioned, but only as the standard to apply to men; the text argues rather than describes. 'Visited with equal severity' is somewhat dated but readers aged 16 to 18 can work it out from context. The question directly tests author's purpose."
+     }
+    ]
+   }
   }
  ],
  "writer": {
@@ -467,37 +548,99 @@
   },
   "skills": [
    {
-    "skill": "pov.author-purpose@T7",
+    "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The single resolution makes one clear claim, that men and women should meet the same moral standards and face equal penalties, so a main-purpose question fits."
+    "why": "The passage is one long, formal sentence. Its meaning (one equal standard of conduct and punishment for both sexes) can be fairly restated in plain words."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "'Visited' has several common meanings, and here it means punished or imposed, which only the context shows."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence names the specific qualities that are currently required of women, so a 'According to the text' question has a clear answer."
    }
   ],
   "questions": [
    {
-    "skill": "pov.author-purpose@T7",
-    "prompt": "The main purpose of the text is to",
-    "answer": "argue that men and women should be held to the same standards of behavior",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the meaning of the sentence?",
+    "answer": "Men should meet the same standards of behavior as women and face equal blame for wrongdoing.",
     "lures": [
      [
-      "demand that women be given the right to vote in public elections",
-      "plausible"
+      "Men should be expected to show the same delicacy and refinement in their manners that women display.",
+      "scope"
      ],
      [
-      "argue that women should be judged more strictly than men for wrongdoing",
-      "opposite"
+      "Society currently expects women to show virtue, delicacy, and refinement in their everyday social conduct.",
+      "true-irrelevant"
      ],
      [
-      "describe the polite and refined behavior that society expects from women",
-      "too-narrow"
+      "Men and women should be treated exactly alike in every area of law, work, education, and public life.",
+      "scope"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The resolution says the virtue required of women should also be required of men, and the same wrongs should be punished equally in both."
+    "explain": "The sentence says the virtue required of woman 'should also be required of man' and that wrongs should be punished 'with equal severity on both.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, \"visited\" most nearly means",
+    "answer": "punished",
+    "lures": [
+     [
+      "judged",
+      "scope"
+     ],
+     [
+      "regulated",
+      "scope"
+     ],
+     [
+      "called upon",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Transgressions 'visited with equal severity' means wrongs that are punished equally harshly."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, which qualities are required of women in the social state?",
+    "answer": "virtue, delicacy, and refinement of behavior",
+    "lures": [
+     [
+      "virtue, delicacy, and submission to men",
+      "half-right"
+     ],
+     [
+      "the same virtue and refinement required of men",
+      "reversed"
+     ],
+     [
+      "obedience, modesty, and loyalty to husbands",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence names 'virtue, delicacy, and refinement of behavior' as what 'is required of woman in the social state.'"
    }
   ]
  },
@@ -512,13 +655,266 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the meaning of the sentence?",
+    "answer": "Men should meet the same standards of behavior as women and face equal blame for wrongdoing.",
+    "lures": [
+     [
+      "Women should be held to the stricter standards of good behavior that society expects of men.",
+      "reversed"
+     ],
+     [
+      "Women should be given the same right to vote and hold office that men already enjoy.",
+      "plausible"
+     ],
+     [
+      "Men and women should both act with more refinement in social settings than they currently do.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence says the virtue required of woman 'should also be required of man' and that wrongs should be punished 'with equal severity on both.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, \"visited\" most nearly means",
+    "answer": "punished",
+    "lures": [
+     [
+      "called upon",
+      "plausible"
+     ],
+     [
+      "inspected",
+      "close"
+     ],
+     [
+      "excused",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Transgressions 'visited with equal severity' means wrongs that are punished equally harshly."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, which qualities are required of women in the social state?",
+    "answer": "virtue, delicacy, and refinement of behavior",
+    "lures": [
+     [
+      "obedience, modesty, and loyalty to husbands",
+      "plausible"
+     ],
+     [
+      "independence, education, and a voice in law",
+      "plausible"
+     ],
+     [
+      "equal severity in judging their transgressions",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence names 'virtue, delicacy, and refinement of behavior' as what 'is required of woman in the social state.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Men should meet the same standards of behavior as women, but women deserve gentler punishment for wrongdoing.",
+       "half-right"
+      ],
+      [
+       "Men and women should be treated exactly alike in every area of law, work, education, and public life.",
+       "scope"
+      ],
+      [
+       "Women should be punished as severely as men already are when they commit the same kinds of wrongdoing.",
+       "reversed"
+      ],
+      [
+       "Society currently expects women to show virtue, delicacy, and refinement in their everyday social conduct.",
+       "true-irrelevant"
+      ],
+      [
+       "Men should be expected to show the same delicacy and refinement in their manners that women display.",
+       "scope"
+      ],
+      [
+       "Men and women have different natures, so they should be held to different standards of conduct.",
+       "opposite"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "required",
+       "true-irrelevant"
+      ],
+      [
+       "judged",
+       "scope"
+      ],
+      [
+       "regulated",
+       "scope"
+      ],
+      [
+       "committed",
+       "reversed"
+      ],
+      [
+       "rewarded",
+       "opposite"
+      ],
+      [
+       "toured",
+       "literal"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "virtue, delicacy, and submission to men",
+       "half-right"
+      ],
+      [
+       "the same virtue and refinement required of men",
+       "reversed"
+      ],
+      [
+       "good conduct in every part of public and private life",
+       "scope"
+      ],
+      [
+       "virtue alone, above every other social quality",
+       "scope"
+      ],
+      [
+       "piety, patience, and devotion to the home",
+       "plausible"
+      ],
+      [
+       "boldness, ambition, and freedom of conduct",
+       "opposite"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Men and women have different natures, so they should be held to different standards of conduct.",
+     "Men should be expected to show the same delicacy and refinement in their manners that women display.",
+     "Society currently expects women to show virtue, delicacy, and refinement in their everyday social conduct.",
+     "Women should be held to the stricter standards of good behavior that society expects of men.",
+     "Women should be given the same right to vote and hold office that men already enjoy.",
+     "Men should meet the same standards of behavior as women and face equal blame for wrongdoing.",
+     "Men and women should be treated exactly alike in every area of law, work, education, and public life.",
+     "Men should meet the same standards of behavior as women, but women deserve gentler punishment for wrongdoing.",
+     "Women should be punished as severely as men already are when they commit the same kinds of wrongdoing.",
+     "Men and women should both act with more refinement in social settings than they currently do."
+    ],
+    "probs": [
+     0.01,
+     0.08,
+     0.05,
+     0.02,
+     0.01,
+     0.75,
+     0.03,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "judged",
+     "toured",
+     "called upon",
+     "committed",
+     "punished",
+     "excused",
+     "inspected",
+     "regulated",
+     "required",
+     "rewarded"
+    ],
+    "probs": [
+     0.06,
+     0.01,
+     0.01,
+     0.01,
+     0.85,
+     0.01,
+     0.01,
+     0.02,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "independence, education, and a voice in law",
+     "boldness, ambition, and freedom of conduct",
+     "virtue, delicacy, and refinement of behavior",
+     "virtue, delicacy, and submission to men",
+     "good conduct in every part of public and private life",
+     "obedience, modesty, and loyalty to husbands",
+     "piety, patience, and devotion to the home",
+     "virtue alone, above every other social quality",
+     "equal severity in judging their transgressions",
+     "the same virtue and refinement required of men"
+    ],
+    "probs": [
+     0.01,
+     0.01,
+     0.85,
+     0.05,
+     0.01,
+     0.02,
+     0.02,
+     0.01,
+     0.01,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "This is a public-domain resolution (Seneca Falls, 1848) on equal moral standards for men and women. Its subject and its formal, slightly archaic wording suit readers aged 16-18.",
   "questions": [
    {
     "n": 1,
-    "choice": "argue that men and women should be held to the same standards of behavior",
+    "choice": "Men should meet the same standards of behavior as women and face equal blame for wrongdoing.",
     "evidence": [
      "s1"
     ],
@@ -527,21 +923,144 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "demand that women be given the right to vote in public elections",
-      "obviousWithoutReading": false
+      "choice": "Men should be expected to show the same delicacy and refinement in their manners that women display.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "argue that women should be judged more strictly than men for wrongdoing",
-      "obviousWithoutReading": false
+      "choice": "Society currently expects women to show virtue, delicacy, and refinement in their everyday social conduct.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "describe the polite and refined behavior that society expects from women",
-      "obviousWithoutReading": false
+      "choice": "Men and women should be treated exactly alike in every area of law, work, education, and public life.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only C is defensible. s1 asks that the virtue required of women 'should also be required of man' and that transgressions be punished 'with equal severity on both man and woman'. A (voting) is a plausible women's-rights topic but this sentence does not mention it. B reverses the text's call for equal severity. D is a close lure because women's expected behavior is mentioned, but only as the standard to apply to men; the text argues rather than describes. 'Visited with equal severity' is somewhat dated but readers aged 16 to 18 can work it out from context. The question directly tests author's purpose."
+    "note": "C covers both clauses: equal standards and equal severity for transgressions. A is accurate but covers only the first clause, and it drops 'virtue,' so it is incomplete. B restates a premise the sentence assumes, not what the sentence proposes. D overgeneralizes far beyond social conduct and transgressions. These are well-built lures."
+   },
+   {
+    "n": 2,
+    "choice": "punished",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "judged",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "called upon",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "regulated",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "'Visited ... on' means inflicted as a penalty, so 'punished' is correct. 'Called upon' is the everyday sense of the word and a good multiple-meaning lure. 'Judged' is the strongest distractor, because 'judged with equal severity' sounds close. It is still weaker, since it does not fit 'visited ... on both man and woman,' which means penalties are imposed on people. It is acceptable, but consider swapping 'judged' for a clearly wrong option such as 'examined' if you want to avoid any argument."
+   },
+   {
+    "n": 3,
+    "choice": "virtue, delicacy, and refinement of behavior",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "virtue, delicacy, and submission to men",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "obedience, modesty, and loyalty to husbands",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "the same virtue and refinement required of men",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "This is direct retrieval with a verbatim answer. It is valid for key details, but easy for SAT-level readers. B shares two of three terms, so it catches skimmers. D reverses the direction of the comparison and is a good careless-reading lure. C sounds historically plausible, but nothing in the text supports it."
    }
   ]
  },
- "done": true
+ "done": true,
+ "noPassage": [
+  {
+   "id": "declaration-of-sentiments-t7-009#1",
+   "choice": "punished",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-009#2",
+   "choice": "virtue, delicacy, and refinement of behavior",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-009#0",
+   "choice": "Men should meet the same standards of behavior as women and face equal blame for wrongdoing.",
+   "confidence": 0.88,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "declaration-of-sentiments-t7-009#0",
+   "choice": "Men should meet the same standards of behavior as women and face equal blame for wrongdoing.",
+   "confidence": 0.8,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-009#1",
+   "choice": "punished",
+   "confidence": 0.85,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-009#2",
+   "choice": "virtue, delicacy, and refinement of behavior",
+   "confidence": 0.9,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  }
+ ]
 }

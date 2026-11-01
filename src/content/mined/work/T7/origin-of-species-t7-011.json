@@ -475,5 +475,374 @@
     }
    }
   }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "skills": [
+   {
+    "skill": "structure.text-structure@T7",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "why": "The first sentence predicts the reader's doubts, and the second sentence then responds to them, so the first sentence has a clear job in the passage."
+   },
+   {
+    "skill": "pov.author-purpose@T7",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "why": "Together the two sentences admit that the theory faces problems and claim those problems are not fatal, which gives the excerpt a clear overall purpose."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "What does the first sentence (\"Long before having arrived at this part of my work...\") mainly do in the text as a whole?",
+    "answer": "It predicts that the reader has already noticed many problems with the theory.",
+    "lures": [
+     [
+      "It predicts that the reader has noticed problems that the author cannot answer.",
+      "half-right"
+     ],
+     [
+      "It admits that some problems still leave the author deeply shaken.",
+      "true-irrelevant"
+     ],
+     [
+      "It warns that the reader will meet many problems in the chapters to come.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 1 says a crowd of difficulties will already have occurred to the reader, which sets up the author's reply in sentence 2."
+   },
+   {
+    "skill": "pov.author-purpose@T7",
+    "prompt": "The main purpose of the text is to",
+    "answer": "acknowledge problems with his theory while maintaining that they do not defeat it",
+    "lures": [
+     [
+      "describe how deeply certain difficulties still stagger him whenever he reflects on them",
+      "true-irrelevant"
+     ],
+     [
+      "defend his theory of natural selection against every objection ever raised by scientists",
+      "scope"
+     ],
+     [
+      "present evidence that species change slowly over long periods of time",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "The author admits that some difficulties are grave but says most are only apparent and the real ones are not fatal to his theory."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "opus",
+   "effort": "high"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "high"
+  }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "What does the first sentence (\"Long before having arrived at this part of my work...\") mainly do in the text as a whole?",
+    "answer": "It predicts that the reader has already noticed many problems with the theory.",
+    "lures": [
+     [
+      "It admits that some problems still leave the author deeply shaken.",
+      "true-irrelevant"
+     ],
+     [
+      "It sums up the evidence the author has presented in earlier chapters.",
+      "plausible"
+     ],
+     [
+      "It claims that the reader's doubts prove the theory is mistaken.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 1 says a crowd of difficulties will already have occurred to the reader, which sets up the author's reply in sentence 2."
+   },
+   {
+    "skill": "pov.author-purpose@T7",
+    "prompt": "The main purpose of the text is to",
+    "answer": "acknowledge problems with his theory while maintaining that they do not defeat it",
+    "lures": [
+     [
+      "present evidence that species change slowly over long periods of time",
+      "plausible"
+     ],
+     [
+      "confess that serious problems have forced him to give up his theory",
+      "half-right"
+     ],
+     [
+      "explain why readers tend to misjudge the difficulties in scientific arguments",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "The author admits that some difficulties are grave but says most are only apparent and the real ones are not fatal to his theory."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "It argues that most of the difficulties are only apparent, not real.",
+       "true-irrelevant"
+      ],
+      [
+       "It predicts that readers have noticed problems with every scientific theory.",
+       "scope"
+      ],
+      [
+       "It predicts that the reader has noticed problems that the author cannot answer.",
+       "half-right"
+      ],
+      [
+       "It reports that critics raised these problems before the author noticed them.",
+       "reversed"
+      ],
+      [
+       "It warns that the reader will meet many problems in the chapters to come.",
+       "close"
+      ],
+      [
+       "It introduces new evidence drawn from the author's travels around the world.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "describe how deeply certain difficulties still stagger him whenever he reflects on them",
+       "true-irrelevant"
+      ],
+      [
+       "defend his theory of natural selection against every objection ever raised by scientists",
+       "scope"
+      ],
+      [
+       "acknowledge problems with his theory while admitting that some of them are fatal to it",
+       "half-right"
+      ],
+      [
+       "argue that the very gravity of the difficulties proves that his theory must be correct",
+       "reversed"
+      ],
+      [
+       "dismiss the difficulties with his theory as imaginary concerns that deserve no attention",
+       "close"
+      ],
+      [
+       "compare his theory with the competing view that each species was separately created",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "It warns that the reader will meet many problems in the chapters to come.",
+     "It predicts that readers have noticed problems with every scientific theory.",
+     "It introduces new evidence drawn from the author's travels around the world.",
+     "It argues that most of the difficulties are only apparent, not real.",
+     "It claims that the reader's doubts prove the theory is mistaken.",
+     "It predicts that the reader has noticed problems that the author cannot answer.",
+     "It admits that some problems still leave the author deeply shaken.",
+     "It reports that critics raised these problems before the author noticed them.",
+     "It predicts that the reader has already noticed many problems with the theory.",
+     "It sums up the evidence the author has presented in earlier chapters."
+    ],
+    "probs": [
+     0.06,
+     0.02,
+     0.01,
+     0.03,
+     0.01,
+     0.05,
+     0.04,
+     0.02,
+     0.74,
+     0.02
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "confess that serious problems have forced him to give up his theory",
+     "explain why readers tend to misjudge the difficulties in scientific arguments",
+     "describe how deeply certain difficulties still stagger him whenever he reflects on them",
+     "present evidence that species change slowly over long periods of time",
+     "compare his theory with the competing view that each species was separately created",
+     "dismiss the difficulties with his theory as imaginary concerns that deserve no attention",
+     "defend his theory of natural selection against every objection ever raised by scientists",
+     "acknowledge problems with his theory while admitting that some of them are fatal to it",
+     "argue that the very gravity of the difficulties proves that his theory must be correct",
+     "acknowledge problems with his theory while maintaining that they do not defeat it"
+    ],
+    "probs": [
+     0.01,
+     0.02,
+     0.04,
+     0.03,
+     0.02,
+     0.01,
+     0.03,
+     0.03,
+     0.02,
+     0.79
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Public-domain passage from Darwin's On the Origin of Species, Chapter VI ('Difficulties on Theory'). The 19th-century phrasing ('Long before having arrived at', 'staggered') is fine for SAT-level readers.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "It predicts that the reader has already noticed many problems with the theory.",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "It warns that the reader will meet many problems in the chapters to come.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "It predicts that the reader has noticed problems that the author cannot answer.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "It admits that some problems still leave the author deeply shaken.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The key is defensible because 'will have occurred' (future perfect) means the difficulties have already occurred to the reader by this point. s2 ties them to 'my theory'. Lure A misreads the tense as forward-looking. Lure B contradicts s2, which says most difficulties are only apparent and none are fatal. Lure C describes s2, not s1. The question asks about a sentence's role, so it fits a text-structure skill, though the function is close to a paraphrase. Wording it as 'sets up the discussion that follows' would test structure more strongly."
+   },
+   {
+    "n": 2,
+    "choice": "acknowledge problems with his theory while maintaining that they do not defeat it",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "describe how deeply certain difficulties still stagger him whenever he reflects on them",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "present evidence that species change slowly over long periods of time",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "defend his theory of natural selection against every objection ever raised by scientists",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The key matches both halves of s2: it concedes grave difficulties and says they are 'not fatal'. Lure A is too narrow; it takes one clause of s2 as the whole purpose. Lure B is off-topic, since the passage presents no evidence; it only tempts a reader who brings outside knowledge of Darwin. Lure C's absolute wording ('every objection ever raised') gives it away to a test-savvy reader. It also names 'natural selection', which the text never mentions, so it relies on outside knowledge. It contradicts the text's admission that some difficulties are real. Minor issue: choices use 'him' and 'his', but neither the prompt nor the passage names the author. Consider 'the author's theory'."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "origin-of-species-t7-011#0",
+   "choice": "It predicts that the reader has already noticed many problems with the theory.",
+   "confidence": 0.8,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "origin-of-species-t7-011#1",
+   "choice": "acknowledge problems with his theory while maintaining that they do not defeat it",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "origin-of-species-t7-011#0",
+   "choice": "It predicts that the reader has already noticed many problems with the theory.",
+   "confidence": 0.8,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "origin-of-species-t7-011#1",
+   "choice": "acknowledge problems with his theory while maintaining that they do not defeat it",
+   "confidence": 0.7,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  }
  ]
 }

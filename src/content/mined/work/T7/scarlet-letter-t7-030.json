@@ -1,6 +1,7 @@
 {
  "id": "scarlet-letter-t7-030",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -227,6 +228,167 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The single long, formal sentence ('when time sufficed... more than one account') can be paraphrased fairly."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Account' has several common meanings, and context shows it means a description or version of events."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main meaning of the sentence?",
+      "answer": "Once people had time to think, they gave differing versions of what happened.",
+      "lures": [
+       [
+        "Right after the event, everyone agreed exactly on what had happened there.",
+        "opposite"
+       ],
+       [
+        "After many days, the people had mostly forgotten what happened on the scaffold.",
+        "plausible"
+       ],
+       [
+        "Several witnesses kept careful written records of the scene as it unfolded.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "After time 'sufficed' for people to 'arrange their thoughts,' there was 'more than one account' of the scene, meaning differing versions."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the text, \"account\" most nearly means",
+      "answer": "description",
+      "lures": [
+       [
+        "importance",
+        "plausible"
+       ],
+       [
+        "bill",
+        "plausible"
+       ],
+       [
+        "reason",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "An account 'of what had been witnessed' is a description of the event."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Once people had time to think, they gave differing versions of what happened.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Right after the event, everyone agreed exactly on what had happened there.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "After many days, the people had mostly forgotten what happened on the scaffold.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Several witnesses kept careful written records of the scene as it unfolded.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "\"After many days, when time sufficed... to arrange their thoughts\" matches \"once people had time to think,\" and \"more than one account\" matches \"differing versions.\" Choice A gets the timing and the agreement wrong. Choice C reverses the meaning, since people remembered and gave accounts. Choice D adds written records made during the event, which the text never mentions."
+     },
+     {
+      "n": 2,
+      "choice": "description",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "bill",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "reason",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "importance",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "\"More than one account of what had been witnessed\" means more than one version or description of the scene. Each wrong choice is a real meaning of \"account\": a bill (a charge), a reason (\"on account of\"), and importance (\"of no account\"). These are good distractors for a multiple-meaning question."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "scarlet-letter-t7-030#0",
+     "choice": "Once people had time to think, they gave differing versions of what happened.",
+     "confidence": 0.55,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "scarlet-letter-t7-030#1",
+     "choice": "description",
+     "confidence": 0.7,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -236,68 +398,99 @@
   },
   "skills": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The single long, formal sentence ('when time sufficed... more than one account') can be paraphrased fairly."
-   },
-   {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "'Account' has several common meanings, and context shows it means a description or version of events."
+    "why": "The word 'account' has several meanings (bill, reason, importance, report). Here context shows it means a report of what was witnessed."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence states when the differing accounts appeared: after many days, once people had time to arrange their thoughts."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "'More than one account' implies the witnesses did not agree on what they saw, though the text never says this directly."
    }
   ],
   "questions": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main meaning of the sentence?",
-    "answer": "Once people had time to think, they gave differing versions of what happened.",
-    "lures": [
-     [
-      "Right after the event, everyone agreed exactly on what had happened there.",
-      "opposite"
-     ],
-     [
-      "After many days, the people had mostly forgotten what happened on the scaffold.",
-      "plausible"
-     ],
-     [
-      "Several witnesses kept careful written records of the scene as it unfolded.",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "After time 'sufficed' for people to 'arrange their thoughts,' there was 'more than one account' of the scene, meaning differing versions."
-   },
-   {
     "skill": "words.multiple-meaning@T7",
     "prompt": "As used in the text, \"account\" most nearly means",
-    "answer": "description",
+    "answer": "report",
     "lures": [
      [
-      "importance",
-      "plausible"
+      "history",
+      "scope"
      ],
      [
-      "bill",
-      "plausible"
+      "thought",
+      "true-irrelevant"
      ],
      [
-      "reason",
-      "plausible"
+      "scene",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "An account 'of what had been witnessed' is a description of the event."
+    "explain": "An 'account of what had been witnessed' is a report or description of events people saw."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, when was there more than one account of the scene?",
+    "answer": "after many days, once people had sorted out their thoughts",
+    "lures": [
+     [
+      "after many days, once the minister explained what happened",
+      "half-right"
+     ],
+     [
+      "as soon as people had witnessed the scene on the scaffold",
+      "true-irrelevant"
+     ],
+     [
+      "right away, while people still stood near the scaffold",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says 'After many days, when time sufficed for the people to arrange their thoughts.'"
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "The text most strongly suggests that the people who saw the scene",
+    "answer": "did not all agree about what they had seen",
+    "lures": [
+     [
+      "split into exactly two groups telling two stories",
+      "scope"
+     ],
+     [
+      "did not all agree, and most of them lied about it",
+      "half-right"
+     ],
+     [
+      "disagreed at first but in time settled on one story",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Saying there was 'more than one account' of what was witnessed shows the people disagreed about it."
    }
   ]
  },
@@ -312,38 +505,266 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "Once people had time to think, they gave differing versions of what happened.",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, \"account\" most nearly means",
+    "answer": "report",
+    "lures": [
+     [
+      "bill",
+      "plausible"
+     ],
+     [
+      "reason",
+      "close"
+     ],
+     [
+      "value",
+      "plausible"
+     ]
+    ],
     "evidence": [
      "s1"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "inferred",
+    "explain": "An 'account of what had been witnessed' is a report or description of events people saw."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, when was there more than one account of the scene?",
+    "answer": "after many days, once people had sorted out their thoughts",
     "lures": [
-     {
-      "choice": "Right after the event, everyone agreed exactly on what had happened there.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "After many days, the people had mostly forgotten what happened on the scaffold.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Several witnesses kept careful written records of the scene as it unfolded.",
-      "obviousWithoutReading": false
-     }
+     [
+      "right away, while people still stood near the scaffold",
+      "opposite"
+     ],
+     [
+      "on that same night, before anyone had gone home",
+      "plausible"
+     ],
+     [
+      "after many years, once the scaffold was torn down",
+      "half-right"
+     ]
     ],
-    "note": "\"After many days, when time sufficed... to arrange their thoughts\" matches \"once people had time to think,\" and \"more than one account\" matches \"differing versions.\" Choice A gets the timing and the agreement wrong. Choice C reverses the meaning, since people remembered and gave accounts. Choice D adds written records made during the event, which the text never mentions."
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says 'After many days, when time sufficed for the people to arrange their thoughts.'"
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "The text most strongly suggests that the people who saw the scene",
+    "answer": "did not all agree about what they had seen",
+    "lures": [
+     [
+      "all saw the same mark on the minister's chest",
+      "plausible"
+     ],
+     [
+      "agreed right away that nothing strange had happened",
+      "opposite"
+     ],
+     [
+      "soon forgot the scene and spoke of other matters",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Saying there was 'more than one account' of what was witnessed shows the people disagreed about it."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "thought",
+       "true-irrelevant"
+      ],
+      [
+       "scene",
+       "true-irrelevant"
+      ],
+      [
+       "history",
+       "scope"
+      ],
+      [
+       "witness",
+       "reversed"
+      ],
+      [
+       "tally",
+       "close"
+      ],
+      [
+       "credit",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "after many days, once everyone had agreed on one story",
+       "half-right"
+      ],
+      [
+       "before people had any time to arrange their thoughts",
+       "reversed"
+      ],
+      [
+       "as soon as people had witnessed the scene on the scaffold",
+       "true-irrelevant"
+      ],
+      [
+       "after a few hours, once some people had calmed down",
+       "close"
+      ],
+      [
+       "after many days, once the minister explained what happened",
+       "half-right"
+      ],
+      [
+       "after the next Sabbath, once the minister had preached",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "disagreed about nearly everything that happened in the town",
+       "scope"
+      ],
+      [
+       "split into exactly two groups telling two stories",
+       "scope"
+      ],
+      [
+       "did not all agree, and most of them lied about it",
+       "half-right"
+      ],
+      [
+       "disagreed at first but in time settled on one story",
+       "reversed"
+      ],
+      [
+       "were too afraid to speak openly about what they saw",
+       "plausible"
+      ],
+      [
+       "all blamed Hester for what had happened that day",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "bill",
+     "history",
+     "scene",
+     "tally",
+     "value",
+     "credit",
+     "witness",
+     "reason",
+     "report",
+     "thought"
+    ],
+    "probs": [
+     0.02,
+     0.08,
+     0.03,
+     0.02,
+     0.01,
+     0.01,
+     0.03,
+     0.02,
+     0.75,
+     0.03
+    ]
    },
    {
     "n": 2,
-    "choice": "description",
+    "options": [
+     "after the next Sabbath, once the minister had preached",
+     "after many days, once the minister explained what happened",
+     "after many years, once the scaffold was torn down",
+     "as soon as people had witnessed the scene on the scaffold",
+     "after many days, once everyone had agreed on one story",
+     "before people had any time to arrange their thoughts",
+     "after many days, once people had sorted out their thoughts",
+     "after a few hours, once some people had calmed down",
+     "right away, while people still stood near the scaffold",
+     "on that same night, before anyone had gone home"
+    ],
+    "probs": [
+     0.02,
+     0.04,
+     0.02,
+     0.03,
+     0.02,
+     0.02,
+     0.8,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "were too afraid to speak openly about what they saw",
+     "agreed right away that nothing strange had happened",
+     "did not all agree about what they had seen",
+     "did not all agree, and most of them lied about it",
+     "disagreed at first but in time settled on one story",
+     "disagreed about nearly everything that happened in the town",
+     "all saw the same mark on the minister's chest",
+     "split into exactly two groups telling two stories",
+     "soon forgot the scene and spoke of other matters",
+     "all blamed Hester for what had happened that day"
+    ],
+    "probs": [
+     0.03,
+     0.01,
+     0.82,
+     0.03,
+     0.03,
+     0.01,
+     0.01,
+     0.03,
+     0.01,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "A single public-domain sentence (Hawthorne, The Scarlet Letter, ch. 24) with mild, age-appropriate content. Its style is formal but should not confuse a 16-18 reader.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "report",
     "evidence": [
      "s1"
     ],
@@ -352,19 +773,78 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "bill",
-      "obviousWithoutReading": false
+      "choice": "history",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "reason",
-      "obviousWithoutReading": false
+      "choice": "scene",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "importance",
-      "obviousWithoutReading": false
+      "choice": "thought",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "\"More than one account of what had been witnessed\" means more than one version or description of the scene. Each wrong choice is a real meaning of \"account\": a bill (a charge), a reason (\"on account of\"), and importance (\"of no account\"). These are good distractors for a multiple-meaning question."
+    "note": "The text describes accounts of what was witnessed, so 'report' is the best fit. 'History' is a near-synonym but doesn't fit as well, because these are eyewitness versions, not a chronicle. 'Scene' and 'thought' are tempting only because they appear in the sentence."
+   },
+   {
+    "n": 2,
+    "choice": "after many days, once people had sorted out their thoughts",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "after many days, once the minister explained what happened",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "as soon as people had witnessed the scene on the scaffold",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "right away, while people still stood near the scaffold",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The answer paraphrases 'when time sufficed for the people to arrange their thoughts.' The 'minister' option keeps the correct time phrase but adds a cause the text never gives. The two 'immediately' options contradict 'after many days.' Those two distractors are close in meaning, though each is still clearly wrong."
+   },
+   {
+    "n": 3,
+    "choice": "did not all agree about what they had seen",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "did not all agree, and most of them lied about it",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "disagreed at first but in time settled on one story",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "split into exactly two groups telling two stories",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "'More than one account' supports disagreement and nothing more. The lying option adds an unsupported claim. The 'settled on one story' option reverses the timeline: the different versions came after time passed. 'Exactly two' over-reads 'more than one.'"
    }
   ]
  },
@@ -372,8 +852,9 @@
  "noPassage": [
   {
    "id": "scarlet-letter-t7-030#0",
-   "choice": "Once people had time to think, they gave differing versions of what happened.",
-   "confidence": 0.55,
+   "choice": "report",
+   "confidence": 0.7,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -381,10 +862,53 @@
   },
   {
    "id": "scarlet-letter-t7-030#1",
-   "choice": "description",
-   "confidence": 0.7,
+   "choice": "after many days, once people had sorted out their thoughts",
+   "confidence": 0.6,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "scarlet-letter-t7-030#2",
+   "choice": "did not all agree about what they had seen",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "scarlet-letter-t7-030#0",
+   "choice": "report",
+   "confidence": 0.7,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "scarlet-letter-t7-030#1",
+   "choice": "right away, while people still stood near the scaffold",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "scarlet-letter-t7-030#2",
+   "choice": "did not all agree about what they had seen",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

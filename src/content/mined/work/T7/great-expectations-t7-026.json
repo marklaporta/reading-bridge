@@ -1,108 +1,340 @@
 {
  "id": "great-expectations-t7-026",
  "band": "T7",
+ "rerun": "full1",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The text states plainly how the victim was found: throttled."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The final sentence is long and tricky, contrasting what is doubtful with what is certain."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "why": "The victim was the stronger woman yet ended up throttled, supporting an inference about the accused."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, what happened to the victim?",
+      "answer": "She had been throttled.",
+      "lures": [
+       [
+        "She had started the struggle.",
+        "plausible"
+       ],
+       [
+        "She was the weaker woman.",
+        "opposite"
+       ],
+       [
+        "She was defended by Jaggers.",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "The text says \"the victim was found throttled.\""
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best restates the meaning of the last sentence (s3)?",
+      "answer": "It is unclear how the fight began, but clear the victim was strangled.",
+      "lures": [
+       [
+        "It is clear how the fight began, but unclear how it ended.",
+        "opposite"
+       ],
+       [
+        "It is doubtful whether the victim was really throttled at all.",
+        "close"
+       ],
+       [
+        "The fight was fair until one woman was finally throttled.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says who began it may be doubtful, but how it ended is not doubtful, for she was throttled."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "The text most strongly suggests that",
+      "answer": "the woman on trial overcame a larger, stronger opponent.",
+      "lures": [
+       [
+        "the woman on trial was weaker and lost the fight.",
+        "opposite"
+       ],
+       [
+        "Mr. Jaggers lost the case despite his strong defence.",
+        "plausible"
+       ],
+       [
+        "the struggle in the barn was clearly a fair fight.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "The victim was \"another and a stronger woman\" yet was found throttled, so the accused defeated a stronger person."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "She had been throttled.",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "She was the weaker woman.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She had started the struggle.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She was defended by Jaggers.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s3 states the victim was found throttled; other choices misattribute details to her."
+     },
+     {
+      "n": 2,
+      "choice": "It is unclear how the fight began, but clear the victim was strangled.",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It is doubtful whether the victim was really throttled at all.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The fight was fair until one woman was finally throttled.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It is clear how the fight began, but unclear how it ended.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s3 says how it began may be doubtful but the throttling is certain; the correct choice reverses the two distractors."
+     },
+     {
+      "n": 3,
+      "choice": "the woman on trial overcame a larger, stronger opponent.",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "the struggle in the barn was clearly a fair fight.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the woman on trial was weaker and lost the fight.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Mr. Jaggers lost the case despite his strong defence.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The victim was 'another and a stronger woman' yet was throttled, so the accused defeated a stronger opponent."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-026#0",
+     "choice": "She had been throttled.",
+     "confidence": 0.35,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-026#1",
+     "choice": "It is unclear how the fight began, but clear the victim was strangled.",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-026#2",
+     "choice": "the woman on trial overcame a larger, stronger opponent.",
+     "confidence": 0.5,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Mild, non-graphic violence: a woman was strangled ('throttled') after a fight, and another woman was tried for it. The passage gives no gory detail, so it suits readers aged 16 to 18."
+   ]
   },
   "skills": [
    {
     "skill": "details.key-details@T7",
     "evidence": [
-     "s3"
+     "s1"
     ],
-    "why": "The text states plainly how the victim was found: throttled."
+    "why": "Sentence 1 states plainly how Mr. Jaggers's name first became known to Provis."
    },
    {
     "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s3"
     ],
-    "why": "The final sentence is long and tricky, contrasting what is doubtful with what is certain."
+    "why": "Sentence 3 is long and balanced. It sets what is doubtful against what is certain, so restating it is a fair test."
    },
    {
-    "skill": "infer.strongest-inference@T7",
+    "skill": "sentences.linking-words@T7",
     "evidence": [
-     "s2",
      "s3"
     ],
-    "why": "The victim was the stronger woman yet ended up throttled, supporting an inference about the accused."
+    "why": "In sentence 3, 'for' means 'because', an older use. It introduces the reason the fight's ending is not doubtful."
    }
   ],
   "questions": [
    {
     "skill": "details.key-details@T7",
-    "prompt": "According to the text, what happened to the victim?",
-    "answer": "She had been throttled.",
+    "prompt": "According to Herbert, how did Mr. Jaggers's name first become known to Provis?",
+    "answer": "He heard of how Jaggers defended the woman at her trial",
     "lures": [
      [
-      "She had started the struggle.",
-      "plausible"
+      "He heard of how Jaggers defended the woman and lost her case",
+      "half-right"
      ],
      [
-      "She was the weaker woman.",
-      "opposite"
+      "He heard of how Jaggers defended many people at their trials",
+      "scope"
      ],
      [
-      "She was defended by Jaggers.",
+      "He heard of how Jaggers defended the victim at the trial",
       "other-character"
      ]
     ],
     "evidence": [
-     "s3"
+     "s1"
     ],
     "kind": "stated",
-    "explain": "The text says \"the victim was found throttled.\""
+    "explain": "Sentence 1 says the reputation of Jaggers's defence of the woman first made his name known to Provis."
    },
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best restates the meaning of the last sentence (s3)?",
-    "answer": "It is unclear how the fight began, but clear the victim was strangled.",
+    "prompt": "Which choice best states the main point of sentence 3?",
+    "answer": "How the fight started is unclear, but its deadly result is not.",
     "lures": [
      [
-      "It is clear how the fight began, but unclear how it ended.",
-      "opposite"
+      "How the fight started is unclear, and so is how the victim died.",
+      "half-right"
      ],
      [
-      "It is doubtful whether the victim was really throttled at all.",
-      "close"
+      "No one can say for certain which woman began the struggle.",
+      "scope"
      ],
      [
-      "The fight was fair until one woman was finally throttled.",
-      "plausible"
+      "How the fight started is unclear, but the woman was clearly guilty.",
+      "half-right"
      ]
     ],
     "evidence": [
-     "s3"
-    ],
-    "kind": "stated",
-    "explain": "The sentence says who began it may be doubtful, but how it ended is not doubtful, for she was throttled."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "The text most strongly suggests that",
-    "answer": "the woman on trial overcame a larger, stronger opponent.",
-    "lures": [
-     [
-      "the woman on trial was weaker and lost the fight.",
-      "opposite"
-     ],
-     [
-      "Mr. Jaggers lost the case despite his strong defence.",
-      "plausible"
-     ],
-     [
-      "the struggle in the barn was clearly a fair fight.",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s2",
      "s3"
     ],
     "kind": "inferred",
-    "explain": "The victim was \"another and a stronger woman\" yet was found throttled, so the accused defeated a stronger person."
+    "explain": "Sentence 3 says who began the fight 'may be doubtful' but how it ended 'is certainly not doubtful.'"
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In sentence 3, the word 'for' in 'for the victim was found throttled' mainly shows that the words after it",
+    "answer": "give the reason the ending is not in doubt",
+    "lures": [
+     [
+      "give the reason for everything Herbert has said",
+      "scope"
+     ],
+     [
+      "give the reason the ending was doubted at trial",
+      "half-right"
+     ],
+     [
+      "set the ending against how the fight began",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "Here 'for' means 'because': the ending is certain because the victim was found strangled."
    }
   ]
  },
@@ -117,65 +349,295 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "She had been throttled.",
+    "skill": "details.key-details@T7",
+    "prompt": "According to Herbert, how did Mr. Jaggers's name first become known to Provis?",
+    "answer": "He heard of how Jaggers defended the woman at her trial",
+    "lures": [
+     [
+      "He heard of how Jaggers argued against the woman at trial",
+      "opposite"
+     ],
+     [
+      "He was the one who found the victim in the barn",
+      "word-match"
+     ],
+     [
+      "He watched Jaggers win his very first case in court",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 1 says the reputation of Jaggers's defence of the woman first made his name known to Provis."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of sentence 3?",
+    "answer": "How the fight started is unclear, but its deadly result is not.",
+    "lures": [
+     [
+      "Everyone agrees who started the fight, but no one knows how it ended.",
+      "reversed"
+     ],
+     [
+      "How the fight started is unclear, and so is how the victim died.",
+      "half-right"
+     ],
+     [
+      "The fight was clearly unfair, and the victim's death was an accident.",
+      "plausible"
+     ]
+    ],
     "evidence": [
      "s3"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "inferred",
+    "explain": "Sentence 3 says who began the fight 'may be doubtful' but how it ended 'is certainly not doubtful.'"
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In sentence 3, the word 'for' in 'for the victim was found throttled' mainly shows that the words after it",
+    "answer": "give the reason the ending is not in doubt",
     "lures": [
-     {
-      "choice": "She was the weaker woman.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "She had started the struggle.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "She was defended by Jaggers.",
-      "obviousWithoutReading": false
-     }
+     [
+      "explain what the struggle in the barn was for",
+      "literal"
+     ],
+     [
+      "add a new fact that is unrelated to the trial",
+      "plausible"
+     ],
+     [
+      "set the ending against how the fight began",
+      "close"
+     ]
     ],
-    "note": "s3 states the victim was found throttled; other choices misattribute details to her."
+    "evidence": [
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "Here 'for' means 'because': the ending is certain because the victim was found strangled."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He learned that the fight had taken place inside a barn",
+       "true-irrelevant"
+      ],
+      [
+       "He heard of how Jaggers defended many people at their trials",
+       "scope"
+      ],
+      [
+       "He heard of how Jaggers defended the woman and lost her case",
+       "half-right"
+      ],
+      [
+       "Jaggers first heard of Provis through the woman's famous trial",
+       "reversed"
+      ],
+      [
+       "He heard of how Jaggers defended the victim at the trial",
+       "other-character"
+      ],
+      [
+       "He met Jaggers when they were both young men in London",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "The victim was a stronger woman than the one who was tried.",
+       "true-irrelevant"
+      ],
+      [
+       "No one can say for certain which woman began the struggle.",
+       "scope"
+      ],
+      [
+       "How the fight started is unclear, but the woman was clearly guilty.",
+       "half-right"
+      ],
+      [
+       "The victim's death makes it clear which woman started the fight.",
+       "reversed"
+      ],
+      [
+       "The struggle in the barn was a fair one for both women.",
+       "word-match"
+      ],
+      [
+       "Herbert doubts the woman was strong enough to kill the victim.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "show that the victim was the stronger woman",
+       "true-irrelevant"
+      ],
+      [
+       "give the reason for everything Herbert has said",
+       "scope"
+      ],
+      [
+       "give the reason the ending was doubted at trial",
+       "half-right"
+      ],
+      [
+       "state what follows from the ending being certain",
+       "reversed"
+      ],
+      [
+       "give one example of how the fight ended",
+       "close"
+      ],
+      [
+       "name the person who found the victim throttled",
+       "word-match"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He heard of how Jaggers defended the woman at her trial",
+     "He was the one who found the victim in the barn",
+     "He heard of how Jaggers defended the woman and lost her case",
+     "Jaggers first heard of Provis through the woman's famous trial",
+     "He learned that the fight had taken place inside a barn",
+     "He watched Jaggers win his very first case in court",
+     "He heard of how Jaggers defended the victim at the trial",
+     "He met Jaggers when they were both young men in London",
+     "He heard of how Jaggers argued against the woman at trial",
+     "He heard of how Jaggers defended many people at their trials"
+    ],
+    "probs": [
+     0.86,
+     0.005,
+     0.03,
+     0.02,
+     0.005,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.02
+    ]
    },
    {
     "n": 2,
-    "choice": "It is unclear how the fight began, but clear the victim was strangled.",
-    "evidence": [
-     "s3"
+    "options": [
+     "How the fight started is unclear, but the woman was clearly guilty.",
+     "How the fight started is unclear, but its deadly result is not.",
+     "Everyone agrees who started the fight, but no one knows how it ended.",
+     "No one can say for certain which woman began the struggle.",
+     "Herbert doubts the woman was strong enough to kill the victim.",
+     "The struggle in the barn was a fair one for both women.",
+     "How the fight started is unclear, and so is how the victim died.",
+     "The victim's death makes it clear which woman started the fight.",
+     "The fight was clearly unfair, and the victim's death was an accident.",
+     "The victim was a stronger woman than the one who was tried."
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "It is doubtful whether the victim was really throttled at all.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The fight was fair until one woman was finally throttled.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "It is clear how the fight began, but unclear how it ended.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "s3 says how it began may be doubtful but the throttling is certain; the correct choice reverses the two distractors."
+    "probs": [
+     0.03,
+     0.85,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.01
+    ]
    },
    {
     "n": 3,
-    "choice": "the woman on trial overcame a larger, stronger opponent.",
+    "options": [
+     "give the reason the ending was doubted at trial",
+     "give one example of how the fight ended",
+     "state what follows from the ending being certain",
+     "show that the victim was the stronger woman",
+     "give the reason for everything Herbert has said",
+     "add a new fact that is unrelated to the trial",
+     "explain what the struggle in the barn was for",
+     "give the reason the ending is not in doubt",
+     "set the ending against how the fight began",
+     "name the person who found the victim throttled"
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.02,
+     0.01,
+     0.03,
+     0.005,
+     0.01,
+     0.85,
+     0.025,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The passage refers to a violent death (a woman 'found throttled') in restrained, non-graphic language. That suits SAT readers aged 16 to 18. Dickens's style ('merited quite so terrible a name', 'throttled') is within reach for this age.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "He heard of how Jaggers defended the woman at her trial",
     "evidence": [
-     "s2",
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "He heard of how Jaggers defended the woman and lost her case",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "He heard of how Jaggers defended the victim at the trial",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He heard of how Jaggers defended many people at their trials",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "s1 says she was tried, Jaggers defended her, and 'the reputation of that defence' first made his name known to Provis. The outcome of the trial is never stated, so 'lost her case' is unsupported. Only one defence is mentioned, so 'many people' is unsupported. 'The victim' misreads who was on trial: s2 shows the victim was the other woman, who died. Note that B and D are not tempting because they add claims the text lacks. They mainly test attention to unsupported additions rather than misreading."
+   },
+   {
+    "n": 2,
+    "choice": "How the fight started is unclear, but its deadly result is not.",
+    "evidence": [
      "s3"
     ],
     "oneAnswer": true,
@@ -183,19 +645,50 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "the struggle in the barn was clearly a fair fight.",
-      "obviousWithoutReading": false
+      "choice": "How the fight started is unclear, but the woman was clearly guilty.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "the woman on trial was weaker and lost the fight.",
-      "obviousWithoutReading": false
+      "choice": "No one can say for certain which woman began the struggle.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Mr. Jaggers lost the case despite his strong defence.",
-      "obviousWithoutReading": false
+      "choice": "How the fight started is unclear, and so is how the victim died.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "The victim was 'another and a stronger woman' yet was throttled, so the accused defeated a stronger opponent."
+    "note": "s3 contrasts what is doubtful (who began it, how fair it was) with what is certain (it ended with the victim throttled). Choice A turns 'how it ended' into a verdict of guilt that Herbert never gives; s1 even softens the charge. Choice C is true but covers only the first half of the sentence, so it is not the main point. Choice D contradicts 'certainly not doubtful'."
+   },
+   {
+    "n": 3,
+    "choice": "give the reason the ending is not in doubt",
+    "evidence": [
+     "s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "give the reason the ending was doubted at trial",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "give the reason for everything Herbert has said",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "set the ending against how the fight began",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Here 'for' means 'because'. It explains why 'how it ended is certainly not doubtful': the victim was found throttled. Choice D describes the job of 'but' earlier in the sentence, so a careless reader could attach it to the wrong linking word. Choice A reverses the claim. Choice B is far too broad."
    }
   ]
  },
@@ -203,8 +696,9 @@
  "noPassage": [
   {
    "id": "great-expectations-t7-026#0",
-   "choice": "She had been throttled.",
-   "confidence": 0.35,
+   "choice": "He heard of how Jaggers defended the woman at her trial",
+   "confidence": 0.4,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -212,19 +706,53 @@
   },
   {
    "id": "great-expectations-t7-026#1",
-   "choice": "It is unclear how the fight began, but clear the victim was strangled.",
-   "confidence": 0.4,
+   "choice": "How the fight started is unclear, but its deadly result is not.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "medium"
    }
   },
   {
    "id": "great-expectations-t7-026#2",
-   "choice": "the woman on trial overcame a larger, stronger opponent.",
-   "confidence": 0.5,
+   "choice": "give the reason the ending is not in doubt",
+   "confidence": 0.75,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "great-expectations-t7-026#0",
+   "choice": "He heard of how Jaggers defended the woman at her trial",
+   "confidence": 0.6,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-026#1",
+   "choice": "How the fight started is unclear, but its deadly result is not.",
+   "confidence": 0.7,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-026#2",
+   "choice": "give the reason the ending is not in doubt",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

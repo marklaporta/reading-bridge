@@ -1,6 +1,7 @@
 {
  "id": "great-expectations-t7-024",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -227,6 +228,235 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence 2 is long and has nested clauses; a reader must work out that the narrator never expected to feel this troubled about parting from the man."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "'Heavy' in 'my heart could ever be as heavy' means sorrowful, not physically weighty."
+     },
+     {
+      "skill": "characters.interactions@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The narrator compares the first night of the man's return with now, which shows how his feelings toward the man have changed."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the meaning of sentence 2?",
+      "answer": "The narrator never expected he would feel so troubled about leaving this man.",
+      "lures": [
+       [
+        "The narrator is glad that he can finally leave this man behind for good.",
+        "opposite"
+       ],
+       [
+        "The narrator worries that this man will follow him down the dark stairs.",
+        "plausible"
+       ],
+       [
+        "The narrator wishes that this man had never come back on that first night.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "The narrator says he 'little supposed' his heart could be 'as heavy and anxious at parting from him as it was now.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in sentence 2, \"heavy\" most nearly means",
+      "answer": "sorrowful",
+      "lures": [
+       [
+        "massive",
+        "literal"
+       ],
+       [
+        "drowsy",
+        "plausible"
+       ],
+       [
+        "important",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "The heart is called 'heavy and anxious' at parting, which describes sadness, not physical weight."
+     },
+     {
+      "skill": "characters.interactions@T7",
+      "prompt": "Based on the passage, how has the narrator's attitude toward the man changed since the night of his return?",
+      "answer": "He has come to care deeply about the man and his safety.",
+      "lures": [
+       [
+        "He has come to fear the man and now wants to avoid him.",
+        "opposite"
+       ],
+       [
+        "He has stopped trusting the man and keeps a close watch on him.",
+        "plausible"
+       ],
+       [
+        "He has begun to depend on the man to light his way home.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "In sentence 2 the narrator says that, unlike on the first night, he now feels heavy and anxious at leaving the man, which shows new concern for him."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Short, clear excerpt from Great Expectations. The wording is old-fashioned ('little supposed') but fine for readers aged 16 to 18. Small issue: the choices call the narrator 'he/him', but the excerpt never gives the narrator's gender. This does not create ambiguity.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The narrator never expected he would feel so troubled about leaving this man.",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The narrator is glad that he can finally leave this man behind for good.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The narrator worries that this man will follow him down the dark stairs.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The narrator wishes that this man had never come back on that first night.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Little supposed my heart could ever be as heavy and anxious' maps directly to 'never expected he would feel so troubled.' The wrong choices misread the tone (glad, wishes he never came) or misread the stair image (follow him down). Consider using 'the narrator' instead of 'he', since the text does not state the narrator's gender."
+     },
+     {
+      "n": 2,
+      "choice": "sorrowful",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "massive",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "drowsy",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "important",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Heavy' sits next to 'heart' and 'anxious', which supports the emotional sense 'sorrowful.' 'Massive' (literal weight), 'drowsy' (heavy eyes), and 'important' (heavy topic) are real alternate meanings and work well as multiple-meaning distractors."
+     },
+     {
+      "n": 3,
+      "choice": "He has come to care deeply about the man and his safety.",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He has stopped trusting the man and keeps a close watch on him.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He has come to fear the man and now wants to avoid him.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He has begun to depend on the man to light his way home.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s2 shows the change: then, the narrator never imagined feeling 'heavy and anxious' at parting; now he does. 'Anxious' plus s1 ('thought it best that he should stay in his own rooms') supports concern for the man's safety, though 'safety' is a mild inference. The last wrong choice twists the literal light-holding detail and adds 'home', which the text does not support. The skill tag fits only loosely: this question is more about change in attitude toward another character than about interactions, but it is acceptable as a relationship question."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-024#0",
+     "choice": "The narrator never expected he would feel so troubled about leaving this man.",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-024#1",
+     "choice": "sorrowful",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-024#2",
+     "choice": "He has come to care deeply about the man and his safety.",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -236,93 +466,93 @@
   },
   "skills": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "evidence": [
-     "s2"
-    ],
-    "why": "Sentence 2 is long and has nested clauses; a reader must work out that the narrator never expected to feel this troubled about parting from the man."
-   },
-   {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s2"
     ],
-    "why": "'Heavy' in 'my heart could ever be as heavy' means sorrowful, not physically weighty."
+    "why": "In 'little supposed' the word 'supposed' means imagined, not its other common sense of required, so it suits a 'most nearly means' question."
    },
    {
-    "skill": "characters.interactions@T7",
+    "skill": "sentences.sentence-meaning@T7",
+    "evidence": [
+     "s2"
+    ],
+    "why": "The long second sentence compares past and present feelings with a tricky clause ('when I little supposed'), so readers can be asked to restate its point."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
     "evidence": [
      "s1",
      "s2"
     ],
-    "why": "The narrator compares the first night of the man's return with now, which shows how his feelings toward the man have changed."
+    "why": "The phrase 'our positions were reversed' lets readers work out from s1 how the two men stood on the first night."
    }
   ],
   "questions": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the meaning of sentence 2?",
-    "answer": "The narrator never expected he would feel so troubled about leaving this man.",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the second sentence, the word \"supposed\" most nearly means",
+    "answer": "imagined",
     "lures": [
      [
-      "The narrator is glad that he can finally leave this man behind for good.",
-      "opposite"
+      "doubted",
+      "reversed"
      ],
      [
-      "The narrator worries that this man will follow him down the dark stairs.",
+      "recalled",
+      "true-irrelevant"
+     ],
+     [
+      "intended",
       "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "The narrator 'little supposed' his heart could be so heavy, meaning he hardly imagined it could happen."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the second sentence?",
+    "answer": "He is sadder to leave the man now than he once thought he could be.",
+    "lures": [
+     [
+      "He and his companion leave the man on the landing holding a light.",
+      "true-irrelevant"
      ],
      [
-      "The narrator wishes that this man had never come back on that first night.",
-      "word-match"
+      "He is sadder to leave the man now, though he felt the same that first night.",
+      "half-right"
+     ],
+     [
+      "He was sadder to part from the man that first night than he is now.",
+      "reversed"
      ]
     ],
     "evidence": [
      "s2"
     ],
     "kind": "stated",
-    "explain": "The narrator says he 'little supposed' his heart could be 'as heavy and anxious at parting from him as it was now.'"
+    "explain": "The sentence says he 'little supposed' his heart could be 'as heavy and anxious at parting from him as it was now.'"
    },
    {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in sentence 2, \"heavy\" most nearly means",
-    "answer": "sorrowful",
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on the text, what most likely happened on \"the first night of his return\"?",
+    "answer": "The narrator stood at the top while the man came up the stairs.",
     "lures": [
      [
-      "massive",
-      "literal"
+      "The man waited at the top while the narrator climbed the stairs.",
+      "reversed"
      ],
      [
-      "drowsy",
+      "The narrator stood at the top and then led the man back down.",
+      "half-right"
+     ],
+     [
+      "The narrator lit the man's way as he left the rooms for the night.",
       "plausible"
-     ],
-     [
-      "important",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "inferred",
-    "explain": "The heart is called 'heavy and anxious' at parting, which describes sadness, not physical weight."
-   },
-   {
-    "skill": "characters.interactions@T7",
-    "prompt": "Based on the passage, how has the narrator's attitude toward the man changed since the night of his return?",
-    "answer": "He has come to care deeply about the man and his safety.",
-    "lures": [
-     [
-      "He has come to fear the man and now wants to avoid him.",
-      "opposite"
-     ],
-     [
-      "He has stopped trusting the man and keeps a close watch on him.",
-      "plausible"
-     ],
-     [
-      "He has begun to depend on the man to light his way home.",
-      "word-match"
      ]
     ],
     "evidence": [
@@ -330,7 +560,7 @@
      "s2"
     ],
     "kind": "inferred",
-    "explain": "In sentence 2 the narrator says that, unlike on the first night, he now feels heavy and anxious at leaving the man, which shows new concern for him."
+    "explain": "Now the man stands above holding the light as the narrator goes down, and s2 says their positions were then 'reversed.'"
    }
   ]
  },
@@ -345,38 +575,267 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "Short, clear excerpt from Great Expectations. The wording is old-fashioned ('little supposed') but fine for readers aged 16 to 18. Small issue: the choices call the narrator 'he/him', but the excerpt never gives the narrator's gender. This does not create ambiguity.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "The narrator never expected he would feel so troubled about leaving this man.",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the second sentence, the word \"supposed\" most nearly means",
+    "answer": "imagined",
+    "lures": [
+     [
+      "required",
+      "plausible"
+     ],
+     [
+      "pretended",
+      "close"
+     ],
+     [
+      "admitted",
+      "plausible"
+     ]
+    ],
     "evidence": [
      "s2"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "inferred",
+    "explain": "The narrator 'little supposed' his heart could be so heavy, meaning he hardly imagined it could happen."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the second sentence?",
+    "answer": "He is sadder to leave the man now than he once thought he could be.",
     "lures": [
-     {
-      "choice": "The narrator is glad that he can finally leave this man behind for good.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The narrator worries that this man will follow him down the dark stairs.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The narrator wishes that this man had never come back on that first night.",
-      "obviousWithoutReading": false
-     }
+     [
+      "He is as glad to leave the man now as he was on that first night.",
+      "opposite"
+     ],
+     [
+      "He fears the man will be angry that he must stay alone in his rooms.",
+      "plausible"
+     ],
+     [
+      "He wishes he could again hold the light as he did on that first night.",
+      "word-match"
+     ]
     ],
-    "note": "'Little supposed my heart could ever be as heavy and anxious' maps directly to 'never expected he would feel so troubled.' The wrong choices misread the tone (glad, wishes he never came) or misread the stair image (follow him down). Consider using 'the narrator' instead of 'he', since the text does not state the narrator's gender."
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says he 'little supposed' his heart could be 'as heavy and anxious at parting from him as it was now.'"
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on the text, what most likely happened on \"the first night of his return\"?",
+    "answer": "The narrator stood at the top while the man came up the stairs.",
+    "lures": [
+     [
+      "The man stood at the top and lit the narrator's way down.",
+      "true-irrelevant"
+     ],
+     [
+      "The narrator and the man said a sad goodbye on the landing.",
+      "opposite"
+     ],
+     [
+      "The man refused to stay in his rooms and left the narrator.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Now the man stands above holding the light as the narrator goes down, and s2 says their positions were then 'reversed.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "recalled",
+       "true-irrelevant"
+      ],
+      [
+       "reversed",
+       "true-irrelevant"
+      ],
+      [
+       "allowed",
+       "scope"
+      ],
+      [
+       "doubted",
+       "reversed"
+      ],
+      [
+       "intended",
+       "plausible"
+      ],
+      [
+       "proposed",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "He and his companion leave the man on the landing holding a light.",
+       "true-irrelevant"
+      ],
+      [
+       "He is sadder to leave the man now, though he felt the same that first night.",
+       "half-right"
+      ],
+      [
+       "The man is sadder to see him leave now than he ever thought he could be.",
+       "reversed"
+      ],
+      [
+       "He was sadder to part from the man that first night than he is now.",
+       "reversed"
+      ],
+      [
+       "He always feels sad whenever he must part from any friend at night.",
+       "scope"
+      ],
+      [
+       "He regrets that they decided the man should stay in his own rooms.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "The man waited at the top while the narrator climbed the stairs.",
+       "reversed"
+      ],
+      [
+       "The narrator stood at the top and then led the man back down.",
+       "half-right"
+      ],
+      [
+       "The man was left on the landing outside his own door overnight.",
+       "true-irrelevant"
+      ],
+      [
+       "The narrator and a friend agreed the man should stay in his rooms.",
+       "true-irrelevant"
+      ],
+      [
+       "The two men met somewhere in the building for the first time.",
+       "scope"
+      ],
+      [
+       "The narrator lit the man's way as he left the rooms for the night.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "intended",
+     "doubted",
+     "pretended",
+     "allowed",
+     "proposed",
+     "admitted",
+     "imagined",
+     "recalled",
+     "required",
+     "reversed"
+    ],
+    "probs": [
+     0.04,
+     0.03,
+     0.02,
+     0.01,
+     0.03,
+     0.02,
+     0.8,
+     0.02,
+     0.01,
+     0.02
+    ]
    },
    {
     "n": 2,
-    "choice": "sorrowful",
+    "options": [
+     "He fears the man will be angry that he must stay alone in his rooms.",
+     "He and his companion leave the man on the landing holding a light.",
+     "He wishes he could again hold the light as he did on that first night.",
+     "He is as glad to leave the man now as he was on that first night.",
+     "He was sadder to part from the man that first night than he is now.",
+     "He is sadder to leave the man now than he once thought he could be.",
+     "The man is sadder to see him leave now than he ever thought he could be.",
+     "He always feels sad whenever he must part from any friend at night.",
+     "He is sadder to leave the man now, though he felt the same that first night.",
+     "He regrets that they decided the man should stay in his own rooms."
+    ],
+    "probs": [
+     0.02,
+     0.06,
+     0.01,
+     0.02,
+     0.04,
+     0.75,
+     0.03,
+     0.01,
+     0.04,
+     0.02
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "The narrator and the man said a sad goodbye on the landing.",
+     "The narrator stood at the top and then led the man back down.",
+     "The man was left on the landing outside his own door overnight.",
+     "The narrator and a friend agreed the man should stay in his rooms.",
+     "The man waited at the top while the narrator climbed the stairs.",
+     "The man stood at the top and lit the narrator's way down.",
+     "The narrator stood at the top while the man came up the stairs.",
+     "The man refused to stay in his rooms and left the narrator.",
+     "The narrator lit the man's way as he left the rooms for the night.",
+     "The two men met somewhere in the building for the first time."
+    ],
+    "probs": [
+     0.03,
+     0.04,
+     0.01,
+     0.03,
+     0.04,
+     0.03,
+     0.6,
+     0.01,
+     0.18,
+     0.03
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Public-domain excerpt (Dickens, Great Expectations). The tone is reflective and the wording, though older, is clear enough for readers aged 16 to 18.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "imagined",
     "evidence": [
      "s2"
     ],
@@ -385,23 +844,54 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "massive",
-      "obviousWithoutReading": false
+      "choice": "intended",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "drowsy",
-      "obviousWithoutReading": false
+      "choice": "doubted",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "important",
-      "obviousWithoutReading": false
+      "choice": "recalled",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "'Heavy' sits next to 'heart' and 'anxious', which supports the emotional sense 'sorrowful.' 'Massive' (literal weight), 'drowsy' (heavy eyes), and 'important' (heavy topic) are real alternate meanings and work well as multiple-meaning distractors."
+    "note": "'Little supposed' means 'hardly imagined.' 'Doubted' tempts readers who take in the whole phrase's negative sense, but putting it in place of 'supposed' reverses the meaning. 'Recalled' tempts because the narrator is looking back. 'Intended' does not fit the context."
+   },
+   {
+    "n": 2,
+    "choice": "He is sadder to leave the man now than he once thought he could be.",
+    "evidence": [
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "He and his companion leave the man on the landing holding a light.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He was sadder to part from the man that first night than he is now.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He is sadder to leave the man now, though he felt the same that first night.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "A summarizes the first sentence, not the second. B reverses the comparison. D contradicts 'little supposed,' because on the first night he could not have imagined feeling this way. All three lures are well built."
    },
    {
     "n": 3,
-    "choice": "He has come to care deeply about the man and his safety.",
+    "choice": "The narrator stood at the top while the man came up the stairs.",
     "evidence": [
      "s1",
      "s2"
@@ -411,19 +901,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He has stopped trusting the man and keeps a close watch on him.",
-      "obviousWithoutReading": false
+      "choice": "The narrator stood at the top and then led the man back down.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "He has come to fear the man and now wants to avoid him.",
-      "obviousWithoutReading": false
+      "choice": "The man waited at the top while the narrator climbed the stairs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He has begun to depend on the man to light his way home.",
-      "obviousWithoutReading": false
+      "choice": "The narrator lit the man's way as he left the rooms for the night.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s2 shows the change: then, the narrator never imagined feeling 'heavy and anxious' at parting; now he does. 'Anxious' plus s1 ('thought it best that he should stay in his own rooms') supports concern for the man's safety, though 'safety' is a mild inference. The last wrong choice twists the literal light-holding detail and adds 'home', which the text does not support. The skill tag fits only loosely: this question is more about change in attitude toward another character than about interactions, but it is acceptable as a relationship question."
+    "note": "'Positions reversed' puts the narrator at the top, and 'his return' points to the man arriving, so C is the strongest inference. D is a close competitor: it is a full mirror of the current scene, and only the word 'return' rules it out. It is defensible as the weaker 'most likely' answer, but consider rewording D so it is more clearly unsupported, for example by having the narrator follow the man down. B keeps the positions as they are now instead of reversing them, which makes it a good lure."
    }
   ]
  },
@@ -431,8 +924,9 @@
  "noPassage": [
   {
    "id": "great-expectations-t7-024#0",
-   "choice": "The narrator never expected he would feel so troubled about leaving this man.",
-   "confidence": 0.4,
+   "choice": "imagined",
+   "confidence": 0.5,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -440,19 +934,53 @@
   },
   {
    "id": "great-expectations-t7-024#1",
-   "choice": "sorrowful",
-   "confidence": 0.5,
+   "choice": "He is sadder to leave the man now than he once thought he could be.",
+   "confidence": 0.7,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "medium"
    }
   },
   {
    "id": "great-expectations-t7-024#2",
-   "choice": "He has come to care deeply about the man and his safety.",
-   "confidence": 0.6,
+   "choice": "The narrator stood at the top while the man came up the stairs.",
+   "confidence": 0.75,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "great-expectations-t7-024#0",
+   "choice": "imagined",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-024#1",
+   "choice": "He is sadder to leave the man now than he once thought he could be.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-024#2",
+   "choice": "The narrator lit the man's way as he left the rooms for the night.",
+   "confidence": 0.5,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

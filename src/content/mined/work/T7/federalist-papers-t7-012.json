@@ -1,11 +1,7 @@
 {
  "id": "federalist-papers-t7-012",
  "band": "T7",
- "force": [
-  "argument.claims-evidence@T7",
-  "argument.evaluate@T7",
-  "details.cite-evidence@T7"
- ],
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -232,6 +228,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence makes a claim: the power to raise money must be part of the power to meet the nation's needs. It also gives a stated reason: revenue is the essential engine for meeting those needs."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "prompt": "The author claims that the power to raise money must be part of the power to provide for the nation's needs. What reason does the sentence give for this claim?",
+      "answer": "Money is the main tool for meeting the nation's needs.",
+      "lures": [
+       [
+        "Money is one helpful tool among many for meeting those needs.",
+        "close"
+       ],
+       [
+        "The states cannot be trusted to raise enough money themselves.",
+        "plausible"
+       ],
+       [
+        "The nation's needs change too often to be listed ahead.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence opens with its reason: \"revenue is the essential engine\" by which the means of meeting national needs must be obtained."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Money is the main tool for meeting the nation's needs.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The nation's needs change too often to be listed ahead.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The states cannot be trusted to raise enough money themselves.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Money is one helpful tool among many for meeting those needs.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The sentence's reason comes in its 'As...' clause: revenue is 'the essential engine' for meeting national needs, so the first choice paraphrases it. The second and third choices are plausible Federalist-style arguments, but this sentence never states them. The fourth choice weakens 'essential' into 'one helpful tool among many', so it misreads the stated reason. 'Main tool' is a slightly soft paraphrase of 'essential engine' (it means necessary, not just primary), but it is still the only defensible answer."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "federalist-papers-t7-012#0",
+     "choice": "Money is the main tool for meeting the nation's needs.",
+     "confidence": 0.65,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -241,37 +333,99 @@
   },
   "skills": [
    {
-    "skill": "argument.claims-evidence@T7",
+    "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence makes a claim: the power to raise money must be part of the power to meet the nation's needs. It also gives a stated reason: revenue is the essential engine for meeting those needs."
+    "why": "The passage is one long sentence with old-fashioned wording. Its meaning can be restated plainly: since revenue meets national needs, the power to meet those needs includes full power to raise revenue."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "'Article' has several common meanings (essay, legal clause, item). Here 'that article' refers back to revenue, so only one meaning fits."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The opening 'As' could signal a comparison or time, but here it means 'because'. It gives the reason for the claim that follows."
    }
   ],
   "questions": [
    {
-    "skill": "argument.claims-evidence@T7",
-    "prompt": "The author claims that the power to raise money must be part of the power to provide for the nation's needs. What reason does the sentence give for this claim?",
-    "answer": "Money is the main tool for meeting the nation's needs.",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of sentence s1?",
+    "answer": "Since money is how national needs are met, the power to meet them must include full power to raise money.",
     "lures": [
      [
-      "Money is one helpful tool among many for meeting those needs.",
-      "close"
+      "Since the power to raise money is complete, the power to meet national needs must follow from it.",
+      "reversed"
      ],
      [
-      "The states cannot be trusted to raise enough money themselves.",
-      "plausible"
+      "Revenue is the essential means by which the nation's pressing needs are paid for.",
+      "true-irrelevant"
      ],
      [
-      "The nation's needs change too often to be listed ahead.",
-      "plausible"
+      "Any power a government holds must include every possible means of using it fully.",
+      "scope"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "stated",
-    "explain": "The sentence opens with its reason: \"revenue is the essential engine\" by which the means of meeting national needs must be obtained."
+    "kind": "inferred",
+    "explain": "The sentence calls revenue the 'essential engine' for meeting national needs, so the power to provide for those needs must include raising revenue 'in its full extent'."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in s1, the word \"article\" in the phrase \"procuring that article in its full extent\" most nearly means",
+    "answer": "resource",
+    "lures": [
+     [
+      "power",
+      "true-irrelevant"
+     ],
+     [
+      "need",
+      "reversed"
+     ],
+     [
+      "provision",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "'That article' points back to revenue, a resource that must be procured, not a piece of writing or part of a law."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In s1, the word \"As\" at the start of the sentence mainly introduces",
+    "answer": "a reason that leads to the sentence's conclusion",
+    "lures": [
+     [
+      "a conclusion drawn from the reason that follows",
+      "reversed"
+     ],
+     [
+      "the reason behind every power in the Constitution",
+      "scope"
+     ],
+     [
+      "a comparison between revenue and national needs",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "'As' means 'because' here: the fact that revenue meets national needs is the reason the power to raise it 'must necessarily' be included."
    }
   ]
  },
@@ -286,13 +440,266 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of sentence s1?",
+    "answer": "Since money is how national needs are met, the power to meet them must include full power to raise money.",
+    "lures": [
+     [
+      "Since money is how national needs are met, the power to raise that money should be shared with the states.",
+      "half-right"
+     ],
+     [
+      "Since the power to raise money is complete, the nation must find new needs on which to spend it.",
+      "reversed"
+     ],
+     [
+      "Since national needs change so often, the power to raise money should be given only in emergencies.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence calls revenue the 'essential engine' for meeting national needs, so the power to provide for those needs must include raising revenue 'in its full extent'."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in s1, the word \"article\" in the phrase \"procuring that article in its full extent\" most nearly means",
+    "answer": "resource",
+    "lures": [
+     [
+      "essay",
+      "plausible"
+     ],
+     [
+      "clause",
+      "plausible"
+     ],
+     [
+      "condition",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "'That article' points back to revenue, a resource that must be procured, not a piece of writing or part of a law."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In s1, the word \"As\" at the start of the sentence mainly introduces",
+    "answer": "a reason that leads to the sentence's conclusion",
+    "lures": [
+     [
+      "a comparison between revenue and national needs",
+      "word-match"
+     ],
+     [
+      "two events that happen at the same moment",
+      "plausible"
+     ],
+     [
+      "a contrast with the point that comes after",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "'As' means 'because' here: the fact that revenue meets national needs is the reason the power to raise it 'must necessarily' be included."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Since the power to raise money is complete, the power to meet national needs must follow from it.",
+       "reversed"
+      ],
+      [
+       "Since money is how national needs are met, the power to raise it must be limited to fixed yearly sums.",
+       "half-right"
+      ],
+      [
+       "Revenue is the essential means by which the nation's pressing needs are paid for.",
+       "true-irrelevant"
+      ],
+      [
+       "Any power a government holds must include every possible means of using it fully.",
+       "scope"
+      ],
+      [
+       "Since money is how national needs are met, the nation should spend only what it raises each year.",
+       "half-right"
+      ],
+      [
+       "A strong national army is the most urgent need that taxes must be raised to pay for.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "provision",
+       "close"
+      ],
+      [
+       "power",
+       "true-irrelevant"
+      ],
+      [
+       "extent",
+       "true-irrelevant"
+      ],
+      [
+       "need",
+       "reversed"
+      ],
+      [
+       "tariff",
+       "scope"
+      ],
+      [
+       "statement",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "a conclusion drawn from the reason that follows",
+       "reversed"
+      ],
+      [
+       "a reason that weakens the sentence's conclusion",
+       "half-right"
+      ],
+      [
+       "the reason behind every power in the Constitution",
+       "scope"
+      ],
+      [
+       "the metaphor of revenue as an engine",
+       "true-irrelevant"
+      ],
+      [
+       "an example taken from earlier history",
+       "plausible"
+      ],
+      [
+       "an assumption the author sets out to prove",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Since money is how national needs are met, the power to meet them must include full power to raise money.",
+     "Since money is how national needs are met, the power to raise it must be limited to fixed yearly sums.",
+     "Since money is how national needs are met, the nation should spend only what it raises each year.",
+     "Since the power to raise money is complete, the nation must find new needs on which to spend it.",
+     "Since the power to raise money is complete, the power to meet national needs must follow from it.",
+     "Any power a government holds must include every possible means of using it fully.",
+     "Since money is how national needs are met, the power to raise that money should be shared with the states.",
+     "Revenue is the essential means by which the nation's pressing needs are paid for.",
+     "A strong national army is the most urgent need that taxes must be raised to pay for.",
+     "Since national needs change so often, the power to raise money should be given only in emergencies."
+    ],
+    "probs": [
+     0.82,
+     0.01,
+     0.02,
+     0.01,
+     0.05,
+     0.02,
+     0.01,
+     0.05,
+     0.005,
+     0.005
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "need",
+     "essay",
+     "power",
+     "clause",
+     "extent",
+     "statement",
+     "tariff",
+     "condition",
+     "provision",
+     "resource"
+    ],
+    "probs": [
+     0.06,
+     0.005,
+     0.08,
+     0.01,
+     0.005,
+     0.005,
+     0.03,
+     0.005,
+     0.03,
+     0.77
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "an example taken from earlier history",
+     "a contrast with the point that comes after",
+     "the metaphor of revenue as an engine",
+     "a reason that leads to the sentence's conclusion",
+     "the reason behind every power in the Constitution",
+     "two events that happen at the same moment",
+     "a comparison between revenue and national needs",
+     "a reason that weakens the sentence's conclusion",
+     "an assumption the author sets out to prove",
+     "a conclusion drawn from the reason that follows"
+    ],
+    "probs": [
+     0.01,
+     0.01,
+     0.02,
+     0.85,
+     0.02,
+     0.02,
+     0.02,
+     0.01,
+     0.02,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Public-domain passage (Federalist No. 30) on government taxing power. The 18th-century diction is dense but fits SAT-level readers.",
   "questions": [
    {
     "n": 1,
-    "choice": "Money is the main tool for meeting the nation's needs.",
+    "choice": "Since money is how national needs are met, the power to meet them must include full power to raise money.",
     "evidence": [
      "s1"
     ],
@@ -301,30 +708,142 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The nation's needs change too often to be listed ahead.",
-      "obviousWithoutReading": false
+      "choice": "Since the power to raise money is complete, the power to meet national needs must follow from it.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The states cannot be trusted to raise enough money themselves.",
-      "obviousWithoutReading": false
+      "choice": "Any power a government holds must include every possible means of using it fully.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Money is one helpful tool among many for meeting those needs.",
-      "obviousWithoutReading": false
+      "choice": "Revenue is the essential means by which the nation's pressing needs are paid for.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The sentence's reason comes in its 'As...' clause: revenue is 'the essential engine' for meeting national needs, so the first choice paraphrases it. The second and third choices are plausible Federalist-style arguments, but this sentence never states them. The fourth choice weakens 'essential' into 'one helpful tool among many', so it misreads the stated reason. 'Main tool' is a slightly soft paraphrase of 'essential engine' (it means necessary, not just primary), but it is still the only defensible answer."
+    "note": "The key states both the premise and the conclusion in the right direction. The first lure reverses the logic. The second overgeneralizes from revenue to all powers. The third gives only the 'As' premise, not the main claim. All three are good lures."
+   },
+   {
+    "n": 2,
+    "choice": "resource",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "need",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "power",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "provision",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "'That article' points back to revenue, a thing or commodity, so 'resource' fits best. 'Need' confuses the article with the exigencies. 'Power' comes from the nearby 'the power of procuring'. 'Provision' echoes 'providing' and could be read as 'supply,' but in the singular it means the act of providing or a clause, so it is weaker. The lure is acceptable."
+   },
+   {
+    "n": 3,
+    "choice": "a reason that leads to the sentence's conclusion",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "the reason behind every power in the Constitution",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "a comparison between revenue and national needs",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "a conclusion drawn from the reason that follows",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "'As' here means 'since' and introduces the premise. The comparison lure works because 'as' often signals comparison. The conclusion lure reverses the roles of premise and conclusion. The 'every power in the Constitution' lure overreaches: the Constitution is never mentioned and the claim is absolute, so it is weak, though not absurd."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
+   "id": "federalist-papers-t7-012#1",
+   "choice": "resource",
+   "confidence": 0.3,
+   "basis": "guess",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
    "id": "federalist-papers-t7-012#0",
-   "choice": "Money is the main tool for meeting the nation's needs.",
-   "confidence": 0.65,
+   "choice": "Since money is how national needs are met, the power to meet them must include full power to raise money.",
+   "confidence": 0.9,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-012#2",
+   "choice": "a reason that leads to the sentence's conclusion",
+   "confidence": 0.9,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "federalist-papers-t7-012#0",
+   "choice": "Since money is how national needs are met, the power to meet them must include full power to raise money.",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-012#1",
+   "choice": "resource",
+   "confidence": 0.45,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-012#2",
+   "choice": "a reason that leads to the sentence's conclusion",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

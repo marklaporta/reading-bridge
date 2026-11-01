@@ -1,11 +1,7 @@
 {
  "id": "declaration-of-sentiments-t7-012",
  "band": "T7",
- "force": [
-  "structure.text-structure@T7",
-  "sentences.transitions@T7",
-  "pov.author-purpose@T7"
- ],
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -458,6 +454,91 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "pov.author-purpose@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The single resolution has a clear persuasive purpose: it calls on both men and women to work for women's equal roles in the pulpit and in trades, professions, and commerce."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "pov.author-purpose@T7",
+      "prompt": "The main purpose of the text is to",
+      "answer": "urge men and women to work for women's equality in church and jobs",
+      "lures": [
+       [
+        "demand that women be given the right to vote in every election",
+        "plausible"
+       ],
+       [
+        "argue that women alone must lead the struggle for their own rights",
+        "opposite"
+       ],
+       [
+        "describe the jobs women already held in trades, professions, and commerce",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence says success depends on the efforts of 'both men and women' to end men's hold on the pulpit and win women equal places in trades, professions, and commerce."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "urge men and women to work for women's equality in church and jobs",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "argue that women alone must lead the struggle for their own rights",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "demand that women be given the right to vote in every election",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "describe the jobs women already held in trades, professions, and commerce",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key is well supported. s1 calls for 'efforts of both men and women' to overthrow 'the monopoly of the pulpit' (church) and to secure equal participation in 'trades, professions, and commerce' (jobs). The second choice contradicts 'both men and women.' The third choice brings in voting, which the text never mentions. The fourth choice confuses a call to secure future equality with a description of the present. All three wrong choices are plausible distractors."
+     }
+    ]
+   }
   }
  ],
  "writer": {
@@ -467,37 +548,99 @@
   },
   "skills": [
    {
-    "skill": "pov.author-purpose@T7",
+    "skill": "details.key-details@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The single resolution has a clear persuasive purpose: it calls on both men and women to work for women's equal roles in the pulpit and in trades, professions, and commerce."
+    "why": "The resolution states outright whose efforts the cause's success depends on."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "'Securing' has several meanings, and only one fits 'securing to woman an equal participation.'"
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The passage is one long, formal sentence whose meaning can be restated in plain words."
    }
   ],
   "questions": [
    {
-    "skill": "pov.author-purpose@T7",
-    "prompt": "The main purpose of the text is to",
-    "answer": "urge men and women to work for women's equality in church and jobs",
+    "skill": "details.key-details@T7",
+    "prompt": "According to the resolution, the speedy success of the cause depends on the efforts of",
+    "answer": "both men and women working together",
     "lures": [
      [
-      "demand that women be given the right to vote in every election",
+      "both men and women, though mostly men",
+      "half-right"
+     ],
+     [
+      "women in the various trades and professions",
+      "scope"
+     ],
+     [
+      "occasional help from friendly men and women",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says success depends on 'the zealous and untiring efforts of both men and women.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, the word \"securing\" most nearly means",
+    "answer": "obtaining",
+    "lures": [
+     [
+      "requesting",
+      "scope"
+     ],
+     [
+      "overthrowing",
+      "true-irrelevant"
+     ],
+     [
+      "fastening",
       "plausible"
-     ],
-     [
-      "argue that women alone must lead the struggle for their own rights",
-      "opposite"
-     ],
-     [
-      "describe the jobs women already held in trades, professions, and commerce",
-      "word-match"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The sentence says success depends on the efforts of 'both men and women' to end men's hold on the pulpit and win women equal places in trades, professions, and commerce."
+    "explain": "Women do not yet have equal participation, so 'securing' it for them means gaining or obtaining it."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the resolution?",
+    "answer": "Men and women must both strive to give women equal roles in church and work.",
+    "lures": [
+     [
+      "Men and women must both work to end men's control over the church's pulpit.",
+      "scope"
+     ],
+     [
+      "All people must work together to build equality in every part of society.",
+      "scope"
+     ],
+     [
+      "Men and women must both strive, but only for women's equal place in business.",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The resolution calls on both sexes to end men's hold on the pulpit and to win women equal participation in trades, professions, and commerce."
    }
   ]
  },
@@ -512,13 +655,266 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the resolution, the speedy success of the cause depends on the efforts of",
+    "answer": "both men and women working together",
+    "lures": [
+     [
+      "women acting on their own, without men",
+      "opposite"
+     ],
+     [
+      "religious leaders who preach from the pulpit",
+      "word-match"
+     ],
+     [
+      "lawmakers who can change the voting laws",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says success depends on 'the zealous and untiring efforts of both men and women.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, the word \"securing\" most nearly means",
+    "answer": "obtaining",
+    "lures": [
+     [
+      "fastening",
+      "plausible"
+     ],
+     [
+      "guarding",
+      "close"
+     ],
+     [
+      "pledging",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Women do not yet have equal participation, so 'securing' it for them means gaining or obtaining it."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the resolution?",
+    "answer": "Men and women must both strive to give women equal roles in church and work.",
+    "lures": [
+     [
+      "Women alone must work hard to win the vote and equal rights under the law.",
+      "plausible"
+     ],
+     [
+      "Men and women must both work hard, but the church should stay in men's hands.",
+      "half-right"
+     ],
+     [
+      "Women will soon gain equal places in trade on their own, so little effort is needed.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The resolution calls on both sexes to end men's hold on the pulpit and to win women equal participation in trades, professions, and commerce."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "women's equal share in trade and commerce",
+       "reversed"
+      ],
+      [
+       "women in the various trades and professions",
+       "scope"
+      ],
+      [
+       "both men and women, though mostly men",
+       "half-right"
+      ],
+      [
+       "an end to the pulpit's monopoly on preaching",
+       "true-irrelevant"
+      ],
+      [
+       "occasional help from friendly men and women",
+       "close"
+      ],
+      [
+       "the speeches of educated reformers",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "overthrowing",
+       "true-irrelevant"
+      ],
+      [
+       "laboring",
+       "true-irrelevant"
+      ],
+      [
+       "requesting",
+       "scope"
+      ],
+      [
+       "yielding",
+       "reversed"
+      ],
+      [
+       "anchoring",
+       "literal"
+      ],
+      [
+       "calming",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "Men have long controlled the pulpit and kept women from preaching in church.",
+       "true-irrelevant"
+      ],
+      [
+       "Men and women must both work to end men's control over the church's pulpit.",
+       "scope"
+      ],
+      [
+       "Men and women must both strive, but only for women's equal place in business.",
+       "half-right"
+      ],
+      [
+       "Women's success in trades and professions will win men's support for the cause.",
+       "reversed"
+      ],
+      [
+       "All people must work together to build equality in every part of society.",
+       "scope"
+      ],
+      [
+       "Men and women must both vote to guarantee women equal rights within marriage.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "lawmakers who can change the voting laws",
+     "religious leaders who preach from the pulpit",
+     "both men and women, though mostly men",
+     "women acting on their own, without men",
+     "women in the various trades and professions",
+     "both men and women working together",
+     "the speeches of educated reformers",
+     "occasional help from friendly men and women",
+     "women's equal share in trade and commerce",
+     "an end to the pulpit's monopoly on preaching"
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.05,
+     0.02,
+     0.04,
+     0.78,
+     0.01,
+     0.03,
+     0.02,
+     0.01
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "requesting",
+     "overthrowing",
+     "obtaining",
+     "pledging",
+     "yielding",
+     "laboring",
+     "anchoring",
+     "fastening",
+     "guarding",
+     "calming"
+    ],
+    "probs": [
+     0.04,
+     0.01,
+     0.85,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "Women's success in trades and professions will win men's support for the cause.",
+     "Men and women must both strive, but only for women's equal place in business.",
+     "Men and women must both vote to guarantee women equal rights within marriage.",
+     "Women alone must work hard to win the vote and equal rights under the law.",
+     "All people must work together to build equality in every part of society.",
+     "Men and women must both work to end men's control over the church's pulpit.",
+     "Men and women must both strive to give women equal roles in church and work.",
+     "Women will soon gain equal places in trade on their own, so little effort is needed.",
+     "Men and women must both work hard, but the church should stay in men's hands.",
+     "Men have long controlled the pulpit and kept women from preaching in church."
+    ],
+    "probs": [
+     0.03,
+     0.04,
+     0.02,
+     0.02,
+     0.05,
+     0.06,
+     0.72,
+     0.02,
+     0.02,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "This is a public-domain resolution from the Seneca Falls Convention (1848) on women's rights. The topic and language suit readers aged 16 to 18. 'Monopoly of the pulpit' is somewhat archaic, but SAT-level readers can work it out from context.",
   "questions": [
    {
     "n": 1,
-    "choice": "urge men and women to work for women's equality in church and jobs",
+    "choice": "both men and women working together",
     "evidence": [
      "s1"
     ],
@@ -527,21 +923,144 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "argue that women alone must lead the struggle for their own rights",
-      "obviousWithoutReading": false
+      "choice": "both men and women, though mostly men",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "demand that women be given the right to vote in every election",
-      "obviousWithoutReading": false
+      "choice": "women in the various trades and professions",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "describe the jobs women already held in trades, professions, and commerce",
-      "obviousWithoutReading": false
+      "choice": "occasional help from friendly men and women",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "The key is well supported. s1 calls for 'efforts of both men and women' to overthrow 'the monopoly of the pulpit' (church) and to secure equal participation in 'trades, professions, and commerce' (jobs). The second choice contradicts 'both men and women.' The third choice brings in voting, which the text never mentions. The fourth choice confuses a call to secure future equality with a description of the present. All three wrong choices are plausible distractors."
+    "note": "The text says 'efforts of both men and women.' 'Working together' is a mild paraphrase, but it is fair. The 'mostly men' qualifier has no support in the text. 'Women in the various trades' reuses a later phrase that names a goal, not the people whose efforts are needed. 'Occasional' contradicts 'zealous and untiring.' The item is easy for SAT level but acceptable."
+   },
+   {
+    "n": 2,
+    "choice": "obtaining",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "requesting",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "overthrowing",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "fastening",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "'Securing to woman an equal participation' means obtaining or guaranteeing it for her. 'Fastening' is the other common meaning of the word, which makes it a good multiple-meaning distractor. 'Overthrowing' borrows the parallel 'overthrow' from the same sentence, so a careless reader might pick it. 'Requesting' is too weak for the sense of the text."
+   },
+   {
+    "n": 3,
+    "choice": "Men and women must both strive to give women equal roles in church and work.",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Men and women must both strive, but only for women's equal place in business.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "All people must work together to build equality in every part of society.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Men and women must both work to end men's control over the church's pulpit.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The resolution names two goals: ending the monopoly of the pulpit and gaining equal participation in trades, professions, and commerce. Only choice 4 covers both. Choices 1 and 3 each cover only half, and choice 1's 'only' makes it plainly wrong. Choice 2 overgeneralizes to 'all people' and 'every part of society.' One small issue: choice 3 reads 'men's' into 'monopoly,' which is a fair inference, but the 'church' in choice 4 rests on the same inference. That is acceptable."
    }
   ]
  },
- "done": true
+ "done": true,
+ "noPassage": [
+  {
+   "id": "declaration-of-sentiments-t7-012#1",
+   "choice": "obtaining",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-012#0",
+   "choice": "both men and women working together",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-012#2",
+   "choice": "Men and women must both strive to give women equal roles in church and work.",
+   "confidence": 0.88,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "declaration-of-sentiments-t7-012#0",
+   "choice": "both men and women working together",
+   "confidence": 0.6,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-012#1",
+   "choice": "obtaining",
+   "confidence": 0.9,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-012#2",
+   "choice": "Men and women must both strive to give women equal roles in church and work.",
+   "confidence": 0.6,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  }
+ ]
 }

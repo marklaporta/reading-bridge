@@ -1,6 +1,7 @@
 {
  "id": "origin-of-species-t7-023",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -231,6 +232,246 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The first sentence is long and complex, with older phrasing, so a paraphrase question fits it well."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The word 'people' is used as a verb meaning 'populate', which is different from its common use as a noun."
+     },
+     {
+      "skill": "structure.text-structure@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The second sentence opens with 'Hence' and draws a conclusion from the process described in the first."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of the first sentence?",
+      "answer": "Widespread, often-varying species produce related descendants that gradually replace weaker groups.",
+      "lures": [
+       [
+        "Weaker species slowly adapt until they push aside the dominant forms of life.",
+        "opposite"
+       ],
+       [
+        "Dominant species spread unchanged, so their descendants match them exactly over time.",
+        "close"
+       ],
+       [
+        "Groups of species compete mainly for food, and the largest groups always win.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The first sentence says dominant, often-varying forms fill the world with 'allied, but modified, descendants' that take the places of 'inferior' groups."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the first sentence, the word \"people\" most nearly means",
+      "answer": "populate",
+      "lures": [
+       [
+        "govern",
+        "plausible"
+       ],
+       [
+        "divide",
+        "plausible"
+       ],
+       [
+        "abandon",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "To 'people the world with... descendants' means to fill the world with them as inhabitants."
+     },
+     {
+      "skill": "structure.text-structure@T7",
+      "prompt": "Which choice best describes the function of the second sentence in the passage?",
+      "answer": "It states a conclusion drawn from the process the first sentence describes.",
+      "lures": [
+       [
+        "It offers a specific example that challenges the first sentence's claim.",
+        "opposite"
+       ],
+       [
+        "It introduces a new topic unrelated to how species spread over time.",
+        "plausible"
+       ],
+       [
+        "It repeats the first sentence's claim that dominant forms vary most often.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "The word 'Hence' signals that the second sentence draws a result, apparently simultaneous change, from the spreading described in the first."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain Darwin passage; the dense 19th-century scientific prose is typical of SAT passages. The word 'productions' (meaning living species) is archaic, but no question depends on it.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Widespread, often-varying species produce related descendants that gradually replace weaker groups.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Dominant species spread unchanged, so their descendants match them exactly over time.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Weaker species slowly adapt until they push aside the dominant forms of life.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Groups of species compete mainly for food, and the largest groups always win.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key paraphrases s1: 'dominant forms... oftenest vary', 'allied, but modified, descendants', and 'taking the places of... their inferiors', with 'in the long run' rendered as 'gradually'. 'Widespread' slightly simplifies 'spreading of the dominant forms' but is still accurate. B contradicts 'modified', C reverses who replaces whom, and D adds 'food' and 'always', which the text never says."
+     },
+     {
+      "n": 2,
+      "choice": "populate",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "divide",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "govern",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "abandon",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Tend to people the world with... descendants' uses 'people' as a verb meaning populate. This properly tests the less common verb sense of a familiar noun. None of the distractors fits 'with... descendants'."
+     },
+     {
+      "n": 3,
+      "choice": "It states a conclusion drawn from the process the first sentence describes.",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It introduces a new topic unrelated to how species spread over time.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It repeats the first sentence's claim that dominant forms vary most often.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It offers a specific example that challenges the first sentence's claim.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Hence' signals that s2 is a consequence of the replacement process described in s1. B ('unrelated') is a common, weak lure but not absurd. C and D misdescribe s2, which neither restates the claim about variation nor gives a counterexample."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "origin-of-species-t7-023#0",
+     "choice": "Widespread, often-varying species produce related descendants that gradually replace weaker groups.",
+     "confidence": 0.7,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "origin-of-species-t7-023#1",
+     "choice": "populate",
+     "confidence": 0.85,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "origin-of-species-t7-023#2",
+     "choice": "It states a conclusion drawn from the process the first sentence describes.",
+     "confidence": 0.6,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "retag": {
+    "2": {
+     "from": "structure.text-structure@T7",
+     "target": "structure.text-structure@T7",
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
@@ -240,101 +481,101 @@
   },
   "skills": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The first sentence is long and complex, with older phrasing, so a paraphrase question fits it well."
-   },
-   {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The word 'people' is used as a verb meaning 'populate', which is different from its common use as a noun."
+    "why": "In s1, 'people' is used as a verb ('to people the world'), a less common meaning that context makes clear."
    },
    {
-    "skill": "structure.text-structure@T7",
+    "skill": "sentences.linking-words@T7",
     "evidence": [
      "s1",
      "s2"
     ],
-    "why": "The second sentence opens with 'Hence' and draws a conclusion from the process described in the first."
+    "why": "'Hence' at the start of s2 shows that s2 is a result of the process in s1."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "S1 is a long, complex sentence about how widespread, varying groups produce changed descendants that replace weaker groups. It can be fairly paraphrased."
    }
   ],
   "questions": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main point of the first sentence?",
-    "answer": "Widespread, often-varying species produce related descendants that gradually replace weaker groups.",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 1, \"people\" most nearly means",
+    "answer": "fill with living things",
     "lures": [
      [
-      "Weaker species slowly adapt until they push aside the dominant forms of life.",
-      "opposite"
+      "replace weaker groups",
+      "true-irrelevant"
      ],
      [
-      "Dominant species spread unchanged, so their descendants match them exactly over time.",
+      "fill with human settlers",
+      "scope"
+     ],
+     [
+      "clear of all rivals",
       "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The spreading forms fill the world with their descendants, so 'to people the world' means to fill it with living things."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In sentence 2, the word \"Hence\" shows that the idea in that sentence",
+    "answer": "follows as a result of the process in sentence 1",
+    "lures": [
+     [
+      "concerns how the world's productions look after long intervals",
+      "true-irrelevant"
      ],
      [
-      "Groups of species compete mainly for food, and the largest groups always win.",
+      "is the cause of the process described in sentence 1",
+      "reversed"
+     ],
+     [
+      "offers one example of the process described in sentence 1",
       "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "'Hence' means 'as a result', so the apparent worldwide change in s2 comes from the spreading and replacing described in s1."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the meaning of sentence 1?",
+    "answer": "Widespread groups that often vary slowly fill the world with changed descendants that replace weaker groups.",
+    "lures": [
+     [
+      "Weaker groups that often vary slowly fill the world with changed descendants that replace widespread groups.",
+      "reversed"
+     ],
+     [
+      "Widespread plant species that often vary slowly fill a single region with changed descendants.",
+      "scope"
+     ],
+     [
+      "Widespread groups that often vary slowly fill the world with changed descendants that mix with weaker groups.",
+      "close"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The first sentence says dominant, often-varying forms fill the world with 'allied, but modified, descendants' that take the places of 'inferior' groups."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the first sentence, the word \"people\" most nearly means",
-    "answer": "populate",
-    "lures": [
-     [
-      "govern",
-      "plausible"
-     ],
-     [
-      "divide",
-      "plausible"
-     ],
-     [
-      "abandon",
-      "opposite"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "To 'people the world with... descendants' means to fill the world with them as inhabitants."
-   },
-   {
-    "skill": "structure.text-structure@T7",
-    "prompt": "Which choice best describes the function of the second sentence in the passage?",
-    "answer": "It states a conclusion drawn from the process the first sentence describes.",
-    "lures": [
-     [
-      "It offers a specific example that challenges the first sentence's claim.",
-      "opposite"
-     ],
-     [
-      "It introduces a new topic unrelated to how species spread over time.",
-      "plausible"
-     ],
-     [
-      "It repeats the first sentence's claim that dominant forms vary most often.",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "kind": "inferred",
-    "explain": "The word 'Hence' signals that the second sentence draws a result, apparently simultaneous change, from the spreading described in the first."
+    "explain": "S1 says the dominant forms, which vary most, people the world with modified descendants that take the places of their 'inferiors'."
    }
   ]
  },
@@ -349,38 +590,267 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "Public-domain Darwin passage; the dense 19th-century scientific prose is typical of SAT passages. The word 'productions' (meaning living species) is archaic, but no question depends on it.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "Widespread, often-varying species produce related descendants that gradually replace weaker groups.",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 1, \"people\" most nearly means",
+    "answer": "fill with living things",
+    "lures": [
+     [
+      "rule over by force",
+      "plausible"
+     ],
+     [
+      "clear of all rivals",
+      "close"
+     ],
+     [
+      "make more human",
+      "literal"
+     ]
+    ],
     "evidence": [
      "s1"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "inferred",
+    "explain": "The spreading forms fill the world with their descendants, so 'to people the world' means to fill it with living things."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In sentence 2, the word \"Hence\" shows that the idea in that sentence",
+    "answer": "follows as a result of the process in sentence 1",
     "lures": [
-     {
-      "choice": "Dominant species spread unchanged, so their descendants match them exactly over time.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Weaker species slowly adapt until they push aside the dominant forms of life.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Groups of species compete mainly for food, and the largest groups always win.",
-      "obviousWithoutReading": false
-     }
+     [
+      "contrasts with the process described in sentence 1",
+      "opposite"
+     ],
+     [
+      "is the cause of the process described in sentence 1",
+      "reversed"
+     ],
+     [
+      "happened long before the process in sentence 1",
+      "plausible"
+     ]
     ],
-    "note": "The key paraphrases s1: 'dominant forms... oftenest vary', 'allied, but modified, descendants', and 'taking the places of... their inferiors', with 'in the long run' rendered as 'gradually'. 'Widespread' slightly simplifies 'spreading of the dominant forms' but is still accurate. B contradicts 'modified', C reverses who replaces whom, and D adds 'food' and 'always', which the text never says."
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "'Hence' means 'as a result', so the apparent worldwide change in s2 comes from the spreading and replacing described in s1."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the meaning of sentence 1?",
+    "answer": "Widespread groups that often vary slowly fill the world with changed descendants that replace weaker groups.",
+    "lures": [
+     [
+      "Weaker groups that often vary slowly fill the world with changed descendants that replace widespread groups.",
+      "reversed"
+     ],
+     [
+      "Widespread groups that often vary slowly fill the world, but their changed descendants soon die out.",
+      "half-right"
+     ],
+     [
+      "Widespread groups that often vary slowly fill the world with changed descendants that mix with weaker groups.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "S1 says the dominant forms, which vary most, people the world with modified descendants that take the places of their 'inferiors'."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "replace weaker groups",
+       "true-irrelevant"
+      ],
+      [
+       "change all at once",
+       "true-irrelevant"
+      ],
+      [
+       "fill with human settlers",
+       "scope"
+      ],
+      [
+       "fill with unchanging forms",
+       "half-right"
+      ],
+      [
+       "group into allied kinds",
+       "word-match"
+      ],
+      [
+       "empty of living things",
+       "opposite"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "concerns how the world's productions look after long intervals",
+       "true-irrelevant"
+      ],
+      [
+       "follows as a result of every change ever seen in nature",
+       "scope"
+      ],
+      [
+       "follows from sentence 1 but casts doubt on its main claim",
+       "half-right"
+      ],
+      [
+       "is the evidence on which the claim in sentence 1 is based",
+       "reversed"
+      ],
+      [
+       "offers one example of the process described in sentence 1",
+       "plausible"
+      ],
+      [
+       "restates the process in sentence 1 in simpler words",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "After long intervals, the world's living things appear to have changed all at the same time.",
+       "true-irrelevant"
+      ],
+      [
+       "Widespread plant species that often vary slowly fill a single region with changed descendants.",
+       "scope"
+      ],
+      [
+       "All living groups slowly fill the world with changed descendants that replace one another.",
+       "scope"
+      ],
+      [
+       "Widespread groups that often vary slowly fill the world with descendants exactly like their parents.",
+       "half-right"
+      ],
+      [
+       "Weaker groups die out first, which allows widespread groups to vary and spread across the world.",
+       "reversed"
+      ],
+      [
+       "Groups that vary often spread widely because breeders favor and protect their changed descendants.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "make more human",
+     "fill with unchanging forms",
+     "change all at once",
+     "fill with living things",
+     "empty of living things",
+     "fill with human settlers",
+     "group into allied kinds",
+     "replace weaker groups",
+     "clear of all rivals",
+     "rule over by force"
+    ],
+    "probs": [
+     0.01,
+     0.02,
+     0.01,
+     0.8,
+     0.01,
+     0.05,
+     0.01,
+     0.06,
+     0.02,
+     0.01
+    ]
    },
    {
     "n": 2,
-    "choice": "populate",
+    "options": [
+     "follows as a result of every change ever seen in nature",
+     "offers one example of the process described in sentence 1",
+     "contrasts with the process described in sentence 1",
+     "happened long before the process in sentence 1",
+     "follows from sentence 1 but casts doubt on its main claim",
+     "concerns how the world's productions look after long intervals",
+     "follows as a result of the process in sentence 1",
+     "is the cause of the process described in sentence 1",
+     "is the evidence on which the claim in sentence 1 is based",
+     "restates the process in sentence 1 in simpler words"
+    ],
+    "probs": [
+     0.02,
+     0.04,
+     0.03,
+     0.01,
+     0.02,
+     0.04,
+     0.78,
+     0.02,
+     0.02,
+     0.02
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "Widespread groups that often vary slowly fill the world with changed descendants that mix with weaker groups.",
+     "Widespread groups that often vary slowly fill the world with descendants exactly like their parents.",
+     "Weaker groups die out first, which allows widespread groups to vary and spread across the world.",
+     "Widespread plant species that often vary slowly fill a single region with changed descendants.",
+     "Widespread groups that often vary slowly fill the world with changed descendants that replace weaker groups.",
+     "After long intervals, the world's living things appear to have changed all at the same time.",
+     "Widespread groups that often vary slowly fill the world, but their changed descendants soon die out.",
+     "Weaker groups that often vary slowly fill the world with changed descendants that replace widespread groups.",
+     "Groups that vary often spread widely because breeders favor and protect their changed descendants.",
+     "All living groups slowly fill the world with changed descendants that replace one another."
+    ],
+    "probs": [
+     0.04,
+     0.01,
+     0.03,
+     0.03,
+     0.78,
+     0.02,
+     0.01,
+     0.03,
+     0.02,
+     0.03
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Public-domain Darwin excerpt (Origin of Species) on succession of species. The content and the 19th-century style are suitable for SAT-level readers aged 16 to 18.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "fill with living things",
     "evidence": [
      "s1"
     ],
@@ -389,23 +859,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "divide",
-      "obviousWithoutReading": false
+      "choice": "fill with human settlers",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "govern",
-      "obviousWithoutReading": false
+      "choice": "replace weaker groups",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "abandon",
-      "obviousWithoutReading": false
+      "choice": "clear of all rivals",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "'Tend to people the world with... descendants' uses 'people' as a verb meaning populate. This properly tests the less common verb sense of a familiar noun. None of the distractors fits 'with... descendants'."
+    "note": "Good multiple-meaning item. 'Replace weaker groups' draws on the second half of s1 ('taking the places'), but that is what the descendants do afterward, not what 'people' means. 'Clear of all rivals' is also too absolute given 'generally succeed.'"
    },
    {
-    "n": 3,
-    "choice": "It states a conclusion drawn from the process the first sentence describes.",
+    "n": 2,
+    "choice": "follows as a result of the process in sentence 1",
     "evidence": [
      "s1",
      "s2"
@@ -415,19 +888,50 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "It introduces a new topic unrelated to how species spread over time.",
-      "obviousWithoutReading": false
+      "choice": "offers one example of the process described in sentence 1",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It repeats the first sentence's claim that dominant forms vary most often.",
-      "obviousWithoutReading": false
+      "choice": "concerns how the world's productions look after long intervals",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
      },
      {
-      "choice": "It offers a specific example that challenges the first sentence's claim.",
-      "obviousWithoutReading": false
+      "choice": "is the cause of the process described in sentence 1",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "'Hence' signals that s2 is a consequence of the replacement process described in s1. B ('unrelated') is a common, weak lure but not absurd. C and D misdescribe s2, which neither restates the claim about variation nor gives a counterexample."
+    "note": "Choice B is a weak distractor. It accurately summarizes the content of s2 but says nothing about the logical relationship that 'Hence' signals, so it does not answer the stem. Test-savvy readers can reject it as the wrong kind of answer, while careless readers may pick it because it is true. Suggest replacing it with a relationship-type distractor such as 'contrasts with the process described in sentence 1.'"
+   },
+   {
+    "n": 3,
+    "choice": "Widespread groups that often vary slowly fill the world with changed descendants that replace weaker groups.",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Widespread groups that often vary slowly fill the world with changed descendants that mix with weaker groups.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Widespread plant species that often vary slowly fill a single region with changed descendants.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Weaker groups that often vary slowly fill the world with changed descendants that replace widespread groups.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Sound item. 'Slowly' fairly renders 'in the long run.' The key drops 'dominant' and 'generally,' but no distractor exploits those omissions. Choice B differs from the key in two obvious ways ('plant species,' 'single region'), so it is less tempting than the others."
    }
   ]
  },
@@ -435,8 +939,9 @@
  "noPassage": [
   {
    "id": "origin-of-species-t7-023#0",
-   "choice": "Widespread, often-varying species produce related descendants that gradually replace weaker groups.",
-   "confidence": 0.7,
+   "choice": "fill with living things",
+   "confidence": 0.6,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -444,32 +949,55 @@
   },
   {
    "id": "origin-of-species-t7-023#1",
-   "choice": "populate",
+   "choice": "follows as a result of the process in sentence 1",
    "confidence": 0.85,
+   "basis": "knowledge",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "medium"
    }
   },
   {
    "id": "origin-of-species-t7-023#2",
-   "choice": "It states a conclusion drawn from the process the first sentence describes.",
-   "confidence": 0.6,
+   "choice": "Widespread groups that often vary slowly fill the world with changed descendants that replace weaker groups.",
+   "confidence": 0.75,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
    }
   }
  ],
- "retag": {
-  "2": {
-   "from": "structure.text-structure@T7",
-   "target": "structure.text-structure@T7",
+ "noPassage2": [
+  {
+   "id": "origin-of-species-t7-023#0",
+   "choice": "fill with living things",
+   "confidence": 0.8,
+   "basis": "knowledge",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
-   },
-   "graphVersion": 2
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "origin-of-species-t7-023#1",
+   "choice": "follows as a result of the process in sentence 1",
+   "confidence": 0.75,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "origin-of-species-t7-023#2",
+   "choice": "Widespread groups that often vary slowly fill the world with changed descendants that replace weaker groups.",
+   "confidence": 0.75,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
   }
- }
+ ]
 }

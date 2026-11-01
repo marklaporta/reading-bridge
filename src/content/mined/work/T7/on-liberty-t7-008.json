@@ -1,11 +1,7 @@
 {
  "id": "on-liberty-t7-008",
  "band": "T7",
- "force": [
-  "argument.claims-evidence@T7",
-  "argument.evaluate@T7",
-  "details.cite-evidence@T7"
- ],
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -243,6 +239,23 @@
      "graphVersion": 2
     }
    }
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   }
   }
  ],
  "writer": {
@@ -250,15 +263,521 @@
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "structure.text-structure@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence clearly works as a signal that the author is about to sum up points he has already made ('which we will now briefly recapitulate')."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "'Grounds' has several meanings, and here it clearly means reasons, which a reader can work out from context."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The parenthetical states outright that all of mankind's other well-being depends on mental well-being."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "The sentence mainly serves to",
+    "answer": "signal that the author will now sum up points already made",
+    "lures": [
+     [
+      "stress that mental well-being underlies all other kinds of well-being",
+      "true-irrelevant"
+     ],
+     [
+      "summarize the entire argument of the book from its beginning",
+      "scope"
+     ],
+     [
+      "announce that the author will now expand on points already made",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The words 'we have now recognised' and 'we will now briefly recapitulate' show the author is about to summarize earlier points."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the sentence, \"grounds\" most nearly means",
+    "answer": "reasons",
+    "lures": [
+     [
+      "examples",
+      "scope"
+     ],
+     [
+      "excuses",
+      "half-right"
+     ],
+     [
+      "topics",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The author says freedom of opinion is necessary 'on four distinct grounds,' meaning for four separate reasons he will sum up."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the sentence, what depends on the mental well-being of mankind?",
+    "answer": "all other kinds of human well-being",
+    "lures": [
+     [
+      "freedom of opinion and of its expression",
+      "reversed"
+     ],
+     [
+      "all other well-being, but only in free nations",
+      "half-right"
+     ],
+     [
+      "the four distinct grounds already given",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The parenthetical says mental well-being is that 'on which all their other well-being depends.'"
+   }
+  ]
  },
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "opus",
    "effort": "high"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "high"
   }
  },
- "done": true
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "The sentence mainly serves to",
+    "answer": "signal that the author will now sum up points already made",
+    "lures": [
+     [
+      "introduce a new argument the author has not yet made",
+      "opposite"
+     ],
+     [
+      "describe an example of a person punished for an opinion",
+      "plausible"
+     ],
+     [
+      "explain why mental well-being matters more than freedom",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The words 'we have now recognised' and 'we will now briefly recapitulate' show the author is about to summarize earlier points."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the sentence, \"grounds\" most nearly means",
+    "answer": "reasons",
+    "lures": [
+     [
+      "topics",
+      "close"
+     ],
+     [
+      "regions",
+      "plausible"
+     ],
+     [
+      "charges",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The author says freedom of opinion is necessary 'on four distinct grounds,' meaning for four separate reasons he will sum up."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the sentence, what depends on the mental well-being of mankind?",
+    "answer": "all other kinds of human well-being",
+    "lures": [
+     [
+      "freedom of opinion and of its expression",
+      "reversed"
+     ],
+     [
+      "the four distinct grounds already given",
+      "word-match"
+     ],
+     [
+      "the progress of society and its laws",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The parenthetical says mental well-being is that 'on which all their other well-being depends.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "stress that mental well-being underlies all other kinds of well-being",
+       "true-irrelevant"
+      ],
+      [
+       "summarize the entire argument of the book from its beginning",
+       "scope"
+      ],
+      [
+       "signal a summary of earlier points and then reject one of them",
+       "half-right"
+      ],
+      [
+       "argue that freedom of opinion depends on mental well-being",
+       "reversed"
+      ],
+      [
+       "concede that the four grounds are not all equally strong",
+       "plausible"
+      ],
+      [
+       "announce that the author will now expand on points already made",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "opinions",
+       "true-irrelevant"
+      ],
+      [
+       "examples",
+       "scope"
+      ],
+      [
+       "excuses",
+       "half-right"
+      ],
+      [
+       "objections",
+       "reversed"
+      ],
+      [
+       "fields",
+       "plausible"
+      ],
+      [
+       "soils",
+       "literal"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "the brief recapitulation the author promises",
+       "true-irrelevant"
+      ],
+      [
+       "only the moral well-being of thinkers",
+       "scope"
+      ],
+      [
+       "all other well-being, but only in free nations",
+       "half-right"
+      ],
+      [
+       "nothing, since it rests on physical well-being",
+       "reversed"
+      ],
+      [
+       "the stability of government and public order",
+       "plausible"
+      ],
+      [
+       "most forms of material comfort and wealth",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "summarize the entire argument of the book from its beginning",
+     "stress that mental well-being underlies all other kinds of well-being",
+     "argue that freedom of opinion depends on mental well-being",
+     "concede that the four grounds are not all equally strong",
+     "signal that the author will now sum up points already made",
+     "introduce a new argument the author has not yet made",
+     "describe an example of a person punished for an opinion",
+     "announce that the author will now expand on points already made",
+     "signal a summary of earlier points and then reject one of them",
+     "explain why mental well-being matters more than freedom"
+    ],
+    "probs": [
+     0.03,
+     0.08,
+     0.03,
+     0.01,
+     0.7,
+     0.02,
+     0.01,
+     0.08,
+     0.02,
+     0.02
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "charges",
+     "soils",
+     "reasons",
+     "regions",
+     "fields",
+     "topics",
+     "objections",
+     "examples",
+     "excuses",
+     "opinions"
+    ],
+    "probs": [
+     0.01,
+     0.005,
+     0.92,
+     0.005,
+     0.01,
+     0.01,
+     0.01,
+     0.015,
+     0.01,
+     0.005
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "the stability of government and public order",
+     "the four distinct grounds already given",
+     "most forms of material comfort and wealth",
+     "the brief recapitulation the author promises",
+     "the progress of society and its laws",
+     "all other well-being, but only in free nations",
+     "only the moral well-being of thinkers",
+     "nothing, since it rests on physical well-being",
+     "freedom of opinion and of its expression",
+     "all other kinds of human well-being"
+    ],
+    "probs": [
+     0.01,
+     0.02,
+     0.01,
+     0.005,
+     0.01,
+     0.02,
+     0.01,
+     0.005,
+     0.08,
+     0.83
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "signal that the author will now sum up points already made",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "summarize the entire argument of the book from its beginning",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "stress that mental well-being underlies all other kinds of well-being",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "announce that the author will now expand on points already made",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "'Recapitulate' and 'briefly' together rule out 'expand on.' The sentence only announces a summary and does not give one. It covers four grounds, not the whole book. The point about well-being sits in a parenthetical aside, so it is not the sentence's main purpose. 'Recapitulate' is a demanding word, but it is fair at SAT level."
+   },
+   {
+    "n": 2,
+    "choice": "reasons",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "topics",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "examples",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "excuses",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The necessity is 'recognised ... on four distinct grounds,' which means on four justifications, so 'reasons' is the only fit. 'Topics' is the closest wrong choice but does not fit 'recognised the necessity on.' 'Excuses' has the wrong connotation."
+   },
+   {
+    "n": 3,
+    "choice": "all other kinds of human well-being",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "the four distinct grounds already given",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "all other well-being, but only in free nations",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "freedom of opinion and of its expression",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The parenthetical says all other well-being depends on mental well-being. A careless reader may reverse the relation and pick freedom of opinion, which mental well-being needs rather than supports. The 'free nations' qualifier is not in the text."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "on-liberty-t7-008#1",
+   "choice": "reasons",
+   "confidence": 0.85,
+   "basis": "wording",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "on-liberty-t7-008#2",
+   "choice": "all other kinds of human well-being",
+   "confidence": 0.7,
+   "basis": "recall",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "on-liberty-t7-008#0",
+   "choice": "signal that the author will now sum up points already made",
+   "confidence": 0.75,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "on-liberty-t7-008#0",
+   "choice": "stress that mental well-being underlies all other kinds of well-being",
+   "confidence": 0.6,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "on-liberty-t7-008#1",
+   "choice": "reasons",
+   "confidence": 0.9,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "on-liberty-t7-008#2",
+   "choice": "all other kinds of human well-being",
+   "confidence": 0.8,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  }
+ ]
 }

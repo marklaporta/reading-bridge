@@ -1,6 +1,7 @@
 {
  "id": "age-of-innocence-t7-002",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -227,6 +228,235 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The first sentence is long and uses hard words like 'compunctious' and 'uncritical', so restating its meaning is a natural and fair task."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "'Force' has several common meanings, and in 'the force of his mandate' it means strength or weight, not violence or troops."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The text never states it, but 'exaggerated admiration' and his habit of questioning his mandate together show that he values his authority while doubting how real it is."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the meaning of the first sentence (s1)?",
+      "answer": "Archer loves his mother and sister gently, partly because he quietly enjoys their admiration.",
+      "lures": [
+       [
+        "Archer loves his mother and sister but often criticizes them for praising him too much.",
+        "opposite"
+       ],
+       [
+        "Archer's mother and sister respect him, though they secretly resent his authority at home.",
+        "plausible"
+       ],
+       [
+        "Archer's mother and sister revere him so much that they never truly love one another.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence says his love is tender and 'uncritical' and comes partly from his 'secret satisfaction' in their admiration."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the second sentence (s2), \"force\" most nearly means",
+      "answer": "strength",
+      "lures": [
+       [
+        "violence",
+        "plausible"
+       ],
+       [
+        "pressure",
+        "close"
+       ],
+       [
+        "troops",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Questioning 'the force of his mandate' means doubting how strong or real his authority actually is."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the passage, which choice best describes Archer's view of his authority at home?",
+      "answer": "He values it but suspects it is less real than his family believes.",
+      "lures": [
+       [
+        "He finds it a burden and wishes his family would rely on him less.",
+        "plausible"
+       ],
+       [
+        "He believes it is complete and never doubts that it is deserved.",
+        "opposite"
+       ],
+       [
+        "He thinks a man's authority should come from his sense of humour.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "He thinks respected authority is 'a good thing', yet he knows their admiration is 'exaggerated', and his humour makes him 'question the force of his mandate.'"
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Archer loves his mother and sister gently, partly because he quietly enjoys their admiration.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Archer's mother and sister revere him so much that they never truly love one another.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Archer loves his mother and sister but often criticizes them for praising him too much.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Archer's mother and sister respect him, though they secretly resent his authority at home.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Key paraphrases 'tenderness made ... uncritical ... by his secret satisfaction in it.' It drops the 'compunctious' (guilty) shade but is still clearly the only defensible choice. A contradicts 'adored each other.' B contradicts 'uncritical.' D's resentment is unsupported."
+     },
+     {
+      "n": 2,
+      "choice": "strength",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "troops",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "violence",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "pressure",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Force of his mandate' means the strength or validity of his authority. The lures are real alternate senses of 'force,' which suits a multiple-meaning item. 'Pressure' is the nearest rival but does not fit questioning a mandate's force."
+     },
+     {
+      "n": 3,
+      "choice": "He values it but suspects it is less real than his family believes.",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He thinks a man's authority should come from his sense of humour.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He finds it a burden and wishes his family would rely on him less.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He believes it is complete and never doubts that it is deserved.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Supported by 'thought it a good thing ... to have his authority respected,' 'question the force of his mandate,' and 'exaggerated admiration.' A misuses the humour detail. B contradicts his satisfaction. D contradicts 'question.'"
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "age-of-innocence-t7-002#0",
+     "choice": "Archer loves his mother and sister gently, partly because he quietly enjoys their admiration.",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "age-of-innocence-t7-002#1",
+     "choice": "strength",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "age-of-innocence-t7-002#2",
+     "choice": "He values it but suspects it is less real than his family believes.",
+     "confidence": 0.5,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -240,97 +470,95 @@
     "evidence": [
      "s1"
     ],
-    "why": "The first sentence is long and uses hard words like 'compunctious' and 'uncritical', so restating its meaning is a natural and fair task."
+    "why": "The first sentence is long and uses hard words ('compunctious and uncritical'), so a question asking for a plain restatement is natural and fair."
    },
    {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s2"
     ],
-    "why": "'Force' has several common meanings, and in 'the force of his mandate' it means strength or weight, not violence or troops."
+    "why": "'Force' has several common meanings, and in 'the force of his mandate' it means strength or power, not violence or a group."
    },
    {
     "skill": "infer.strongest-inference@T7",
     "evidence": [
-     "s1",
      "s2"
     ],
-    "why": "The text never states it, but 'exaggerated admiration' and his habit of questioning his mandate together show that he values his authority while doubting how real it is."
+    "why": "The second sentence implies Archer likes his authority at home but half doubts how real it is, without saying so directly."
    }
   ],
   "questions": [
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the meaning of the first sentence (s1)?",
-    "answer": "Archer loves his mother and sister gently, partly because he quietly enjoys their admiration.",
+    "prompt": "Which choice best states the main meaning of the first sentence?",
+    "answer": "Archer's love for his mother and sister is softened by their great admiration for him.",
     "lures": [
      [
-      "Archer loves his mother and sister but often criticizes them for praising him too much.",
-      "opposite"
+      "The members of Archer's household feel deep and lasting affection for one another.",
+      "scope"
      ],
      [
-      "Archer's mother and sister respect him, though they secretly resent his authority at home.",
+      "Archer loves his mother and sister tenderly, but he quietly resents their admiration.",
+      "half-right"
+     ],
+     [
+      "Archer feels uneasy about his family's praise and wishes they would admire him less.",
       "plausible"
-     ],
-     [
-      "Archer's mother and sister revere him so much that they never truly love one another.",
-      "word-match"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "inferred",
-    "explain": "The sentence says his love is tender and 'uncritical' and comes partly from his 'secret satisfaction' in their admiration."
+    "kind": "stated",
+    "explain": "Sentence s1 says Archer loves them with a tenderness made 'uncritical' by their 'exaggerated admiration' of him."
    },
    {
     "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the second sentence (s2), \"force\" most nearly means",
+    "prompt": "As used in the second sentence, the word 'force' in 'the force of his mandate' most nearly means",
     "answer": "strength",
     "lures": [
      [
-      "violence",
-      "plausible"
+      "respect",
+      "true-irrelevant"
      ],
      [
       "pressure",
-      "close"
+      "scope"
      ],
      [
-      "troops",
-      "plausible"
+      "momentum",
+      "literal"
      ]
     ],
     "evidence": [
      "s2"
     ],
     "kind": "inferred",
-    "explain": "Questioning 'the force of his mandate' means doubting how strong or real his authority actually is."
+    "explain": "Archer's sense of humour makes him question how strong or real his authority at home is, so 'force' means strength."
    },
    {
     "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the passage, which choice best describes Archer's view of his authority at home?",
-    "answer": "He values it but suspects it is less real than his family believes.",
+    "prompt": "Based on the second sentence, Archer most likely views his authority at home with",
+    "answer": "approval, mixed with some doubt about how real it is",
     "lures": [
      [
-      "He finds it a burden and wishes his family would rely on him less.",
-      "plausible"
+      "amusement, since he thinks he holds no real authority",
+      "half-right"
      ],
      [
-      "He believes it is complete and never doubts that it is deserved.",
+      "approval, mixed with guilt about how harshly he uses it",
+      "half-right"
+     ],
+     [
+      "full confidence that it is earned and fully complete",
       "opposite"
-     ],
-     [
-      "He thinks a man's authority should come from his sense of humour.",
-      "word-match"
      ]
     ],
     "evidence": [
-     "s1",
      "s2"
     ],
     "kind": "inferred",
-    "explain": "He thinks respected authority is 'a good thing', yet he knows their admiration is 'exaggerated', and his humour makes him 'question the force of his mandate.'"
+    "explain": "Sentence s2 says he thinks respected authority is 'a good thing,' but his humour sometimes makes him 'question the force of his mandate.'"
    }
   ]
  },
@@ -345,13 +573,266 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main meaning of the first sentence?",
+    "answer": "Archer's love for his mother and sister is softened by their great admiration for him.",
+    "lures": [
+     [
+      "Archer's mother and sister are softened toward him by his great admiration for them.",
+      "reversed"
+     ],
+     [
+      "Archer judges his mother and sister harshly because they admire him far too much.",
+      "opposite"
+     ],
+     [
+      "The mother and daughter adore each other, but they find Archer hard to please.",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s1 says Archer loves them with a tenderness made 'uncritical' by their 'exaggerated admiration' of him."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the second sentence, the word 'force' in 'the force of his mandate' most nearly means",
+    "answer": "strength",
+    "lures": [
+     [
+      "effort",
+      "close"
+     ],
+     [
+      "violence",
+      "plausible"
+     ],
+     [
+      "group",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Archer's sense of humour makes him question how strong or real his authority at home is, so 'force' means strength."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on the second sentence, Archer most likely views his authority at home with",
+    "answer": "approval, mixed with some doubt about how real it is",
+    "lures": [
+     [
+      "full confidence that it is earned and fully complete",
+      "opposite"
+     ],
+     [
+      "open anger that his family does not respect it",
+      "plausible"
+     ],
+     [
+      "amusement, since he thinks he holds no real authority",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence s2 says he thinks respected authority is 'a good thing,' but his humour sometimes makes him 'question the force of his mandate.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Archer thinks it a good thing for a man to have his authority respected at home.",
+       "true-irrelevant"
+      ],
+      [
+       "The members of Archer's household feel deep and lasting affection for one another.",
+       "scope"
+      ],
+      [
+       "Archer loves his mother and sister tenderly, but he quietly resents their admiration.",
+       "half-right"
+      ],
+      [
+       "Archer's tender love for his mother and sister causes their great admiration for him.",
+       "reversed"
+      ],
+      [
+       "The mother and daughter adore each other, and they quietly criticize Archer's rule.",
+       "half-right"
+      ],
+      [
+       "Archer feels uneasy about his family's praise and wishes they would admire him less.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "humour",
+       "true-irrelevant"
+      ],
+      [
+       "respect",
+       "true-irrelevant"
+      ],
+      [
+       "pressure",
+       "scope"
+      ],
+      [
+       "obedience",
+       "reversed"
+      ],
+      [
+       "momentum",
+       "literal"
+      ],
+      [
+       "duty",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "approval, mixed with guilt about how harshly he uses it",
+       "half-right"
+      ],
+      [
+       "doubt, since his mother and sister question his right to rule",
+       "reversed"
+      ],
+      [
+       "approval of men's authority in every area of public life",
+       "scope"
+      ],
+      [
+       "tenderness, since his mother and sister adore each other deeply",
+       "true-irrelevant"
+      ],
+      [
+       "embarrassment, wishing his family would treat him as an equal",
+       "plausible"
+      ],
+      [
+       "approval, mixed with fear that his family will soon rebel",
+       "half-right"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Archer judges his mother and sister harshly because they admire him far too much.",
+     "Archer feels uneasy about his family's praise and wishes they would admire him less.",
+     "Archer loves his mother and sister tenderly, but he quietly resents their admiration.",
+     "Archer's love for his mother and sister is softened by their great admiration for him.",
+     "The members of Archer's household feel deep and lasting affection for one another.",
+     "Archer thinks it a good thing for a man to have his authority respected at home.",
+     "Archer's mother and sister are softened toward him by his great admiration for them.",
+     "The mother and daughter adore each other, but they find Archer hard to please.",
+     "The mother and daughter adore each other, and they quietly criticize Archer's rule.",
+     "Archer's tender love for his mother and sister causes their great admiration for him."
+    ],
+    "probs": [
+     0.02,
+     0.06,
+     0.08,
+     0.6,
+     0.1,
+     0.04,
+     0.03,
+     0.02,
+     0.02,
+     0.03
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "duty",
+     "group",
+     "respect",
+     "effort",
+     "humour",
+     "obedience",
+     "violence",
+     "strength",
+     "pressure",
+     "momentum"
+    ],
+    "probs": [
+     0.03,
+     0.01,
+     0.05,
+     0.02,
+     0.01,
+     0.03,
+     0.01,
+     0.75,
+     0.05,
+     0.04
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "approval, mixed with guilt about how harshly he uses it",
+     "doubt, since his mother and sister question his right to rule",
+     "approval, mixed with fear that his family will soon rebel",
+     "approval of men's authority in every area of public life",
+     "open anger that his family does not respect it",
+     "embarrassment, wishing his family would treat him as an equal",
+     "tenderness, since his mother and sister adore each other deeply",
+     "amusement, since he thinks he holds no real authority",
+     "full confidence that it is earned and fully complete",
+     "approval, mixed with some doubt about how real it is"
+    ],
+    "probs": [
+     0.04,
+     0.03,
+     0.02,
+     0.02,
+     0.01,
+     0.02,
+     0.01,
+     0.05,
+     0.04,
+     0.76
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "An Edith Wharton passage about family affection and domestic authority. It suits readers aged 16 to 18. 'Compunctious' and 'mandate' are hard words but fair at SAT level.",
   "questions": [
    {
     "n": 1,
-    "choice": "Archer loves his mother and sister gently, partly because he quietly enjoys their admiration.",
+    "choice": "Archer's love for his mother and sister is softened by their great admiration for him.",
     "evidence": [
      "s1"
     ],
@@ -360,19 +841,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Archer's mother and sister revere him so much that they never truly love one another.",
-      "obviousWithoutReading": false
+      "choice": "Archer feels uneasy about his family's praise and wishes they would admire him less.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Archer loves his mother and sister but often criticizes them for praising him too much.",
-      "obviousWithoutReading": false
+      "choice": "Archer loves his mother and sister tenderly, but he quietly resents their admiration.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Archer's mother and sister respect him, though they secretly resent his authority at home.",
-      "obviousWithoutReading": false
+      "choice": "The members of Archer's household feel deep and lasting affection for one another.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Key paraphrases 'tenderness made ... uncritical ... by his secret satisfaction in it.' It drops the 'compunctious' (guilty) shade but is still clearly the only defensible choice. A contradicts 'adored each other.' B contradicts 'uncritical.' D's resentment is unsupported."
+    "note": "The key fits: their admiration makes his tenderness 'uncritical.' Choice A could tempt a reader who misreads 'compunctious' (guilty), but s1 says he takes 'secret satisfaction' in the praise, so wishing for less admiration is wrong. Choice B could tempt a reader who reads 'secret' as hidden resentment, but s1 says the secret feeling is satisfaction. Choice D is the closest competitor: s1 does describe mutual affection. However, it leaves out the sentence's real point, which is how the admiration shapes Archer's love, and 'lasting' is not in the text. It is defensible as a summary but clearly weaker than C. Consider making D more obviously partial, for example by dropping 'deep and lasting' and adding something unsupported. The key also leaves out the guilt in 'compunctious,' which is acceptable for a main-meaning question."
    },
    {
     "n": 2,
@@ -385,25 +869,27 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "troops",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "violence",
-      "obviousWithoutReading": false
+      "choice": "respect",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
       "choice": "pressure",
-      "obviousWithoutReading": false
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "momentum",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "'Force of his mandate' means the strength or validity of his authority. The lures are real alternate senses of 'force,' which suits a multiple-meaning item. 'Pressure' is the nearest rival but does not fit questioning a mandate's force."
+    "note": "In s2, 'force of his mandate' means how strong or real his authority is, so 'strength' is right. 'Respect' tempts because 'respected' appears earlier in the same sentence, but the force belongs to the mandate itself, not to how others treat it. 'Pressure' is a real sense of 'force' that a hasty reader might pick. 'Momentum' does not fit this context. This is a good multiple-meaning item."
    },
    {
     "n": 3,
-    "choice": "He values it but suspects it is less real than his family believes.",
+    "choice": "approval, mixed with some doubt about how real it is",
     "evidence": [
-     "s1",
      "s2"
     ],
     "oneAnswer": true,
@@ -411,37 +897,32 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He thinks a man's authority should come from his sense of humour.",
-      "obviousWithoutReading": false
+      "choice": "approval, mixed with guilt about how harshly he uses it",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He finds it a burden and wishes his family would rely on him less.",
-      "obviousWithoutReading": false
+      "choice": "amusement, since he thinks he holds no real authority",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He believes it is complete and never doubts that it is deserved.",
-      "obviousWithoutReading": false
+      "choice": "full confidence that it is earned and fully complete",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "Supported by 'thought it a good thing ... to have his authority respected,' 'question the force of his mandate,' and 'exaggerated admiration.' A misuses the humour detail. B contradicts his satisfaction. D contradicts 'question.'"
+    "note": "S2 shows approval ('a good thing for a man to have his authority respected') and occasional doubt ('sometimes made him question the force of his mandate'). Choice A tempts because 'compunctious' in s1 implies guilt, but nothing in the passage says he uses his authority harshly. Choice B tempts because of 'sense of humour,' but it overstates: he only 'sometimes' questions his authority and does not deny he has any. Choice C is contradicted by 'question.' Its wording 'earned and fully complete' is awkward and might be smoothed, for example to 'complete confidence that his authority is fully deserved.'"
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "age-of-innocence-t7-002#0",
-   "choice": "Archer loves his mother and sister gently, partly because he quietly enjoys their admiration.",
-   "confidence": 0.6,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
    "id": "age-of-innocence-t7-002#1",
    "choice": "strength",
-   "confidence": 0.4,
+   "confidence": 0.3,
+   "basis": "guess",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -449,10 +930,53 @@
   },
   {
    "id": "age-of-innocence-t7-002#2",
-   "choice": "He values it but suspects it is less real than his family believes.",
-   "confidence": 0.5,
+   "choice": "approval, mixed with some doubt about how real it is",
+   "confidence": 0.45,
+   "basis": "guess",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "age-of-innocence-t7-002#0",
+   "choice": "Archer feels uneasy about his family's praise and wishes they would admire him less.",
+   "confidence": 0.3,
+   "basis": "guess",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "age-of-innocence-t7-002#0",
+   "choice": "The members of Archer's household feel deep and lasting affection for one another.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "age-of-innocence-t7-002#1",
+   "choice": "strength",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "age-of-innocence-t7-002#2",
+   "choice": "approval, mixed with some doubt about how real it is",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

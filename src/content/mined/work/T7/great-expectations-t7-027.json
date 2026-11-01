@@ -1,6 +1,7 @@
 {
  "id": "great-expectations-t7-027",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -234,108 +235,337 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The speaker says outright what he will do with the listener's body, so a 'according to the text' question works."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence 2 is long, broken up by dashes and uses a double negative, so a question can fairly ask what it means as a whole."
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The repeated 'a rag of you... a bone of you' phrasing builds a threatening tone and stresses total destruction, which suits a question about word choice."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, what does the speaker say he will do with the listener's body?",
+      "answer": "put it in the kiln",
+      "lures": [
+       [
+        "carry it to the river",
+        "plausible"
+       ],
+       [
+        "leave it in plain view",
+        "opposite"
+       ],
+       [
+        "bury it under the table",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "In sentence 2 the speaker says, \"I'll put your body in the kiln.\""
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the meaning of sentence 2 (\"I'll put your body in the kiln... they shall never know nothing\")?",
+      "answer": "The speaker will destroy the body so no one ever learns what happened.",
+      "lures": [
+       [
+        "The speaker will hide the body, but people will soon guess the truth.",
+        "opposite"
+       ],
+       [
+        "The speaker will tell people a false story about where the body went.",
+        "plausible"
+       ],
+       [
+        "The speaker does not care what people think of him for doing this.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Putting the body in the kiln means it will be burned, and 'they shall never know nothing' means no one will find out what happened."
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "prompt": "The phrase \"I won't have a rag of you, I won't have a bone of you, left on earth\" mainly serves to",
+      "answer": "stress that the speaker plans to leave no trace of the listener",
+      "lures": [
+       [
+        "show that the speaker pities the listener's torn and ragged clothes",
+        "literal"
+       ],
+       [
+        "suggest that the speaker is only joking to frighten the listener",
+        "opposite"
+       ],
+       [
+        "suggest that the speaker plans to steal everything the listener owns",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "Saying that not even 'a rag' or 'a bone' will be 'left on earth' stresses that the listener will be wiped out completely, which creates a threatening tone."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "This is a passage from Dickens's Great Expectations in which Orlick threatens Pip. The threat of murder is grim but suits SAT readers aged 16 to 18. The double negative \"never know nothing\" is the author's own dialect wording and is clear in context.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "put it in the kiln",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "leave it in plain view",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "bury it under the table",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "carry it to the river",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Sentence 2 states the answer directly. This is a simple recall item, but that fits the key-details skill."
+     },
+     {
+      "n": 2,
+      "choice": "The speaker will destroy the body so no one ever learns what happened.",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The speaker will hide the body, but people will soon guess the truth.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The speaker does not care what people think of him for doing this.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The speaker will tell people a false story about where the body went.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Choice B is a good near-miss. In \"let people suppose what they may of you,\" the suspicion falls on the listener, not the speaker, so B misreads that clause. The prompt quotes the end of the sentence (\"they shall never know nothing\"), which gives a small hint toward the key, but the item still works."
+     },
+     {
+      "n": 3,
+      "choice": "stress that the speaker plans to leave no trace of the listener",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "suggest that the speaker is only joking to frighten the listener",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "show that the speaker pities the listener's torn and ragged clothes",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "suggest that the speaker plans to steal everything the listener owns",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The \"pities\" choice takes \"rag\" too literally, and its tone clashes with the quoted threat, so a reader can rule it out without the passage. Consider replacing it with a more plausible lure, such as one saying the speaker means to hide the listener away rather than destroy him."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-027#0",
+     "choice": "put it in the kiln",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-027#1",
+     "choice": "The speaker will destroy the body so no one ever learns what happened.",
+     "confidence": 0.85,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-027#2",
+     "choice": "stress that the speaker plans to leave no trace of the listener",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "A speaker threatens to kill the listener and burn the body in a kiln. It is menacing but not graphic: no injury is shown, and it is a spoken threat in classic literature. Suitable for ages 16 to 18."
+   ]
   },
   "skills": [
    {
-    "skill": "details.key-details@T7",
-    "evidence": [
-     "s2"
-    ],
-    "why": "The speaker says outright what he will do with the listener's body, so a 'according to the text' question works."
-   },
-   {
     "skill": "sentences.sentence-meaning@T7",
     "evidence": [
-     "s2"
+     "s1"
     ],
-    "why": "Sentence 2 is long, broken up by dashes and uses a double negative, so a question can fairly ask what it means as a whole."
+    "why": "The figurative claim that not 'a rag' or 'a bone' will be left on earth supports a fair question on what the sentence actually means."
    },
    {
     "skill": "words.word-choice@T7",
     "evidence": [
-     "s1"
+     "s2"
     ],
-    "why": "The repeated 'a rag of you... a bone of you' phrasing builds a threatening tone and stresses total destruction, which suits a question about word choice."
+    "why": "The boast 'I'd carry two such to it, on my shoulders' is a deliberate word choice that shapes the threat's meaning and tone."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "evidence": [
+     "s2"
+    ],
+    "why": "From 'let people suppose what they may' and 'they shall never know,' readers can infer that the speaker means to keep the crime hidden."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, what does the speaker say he will do with the listener's body?",
-    "answer": "put it in the kiln",
-    "lures": [
-     [
-      "carry it to the river",
-      "plausible"
-     ],
-     [
-      "leave it in plain view",
-      "opposite"
-     ],
-     [
-      "bury it under the table",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "In sentence 2 the speaker says, \"I'll put your body in the kiln.\""
-   },
-   {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the meaning of sentence 2 (\"I'll put your body in the kiln... they shall never know nothing\")?",
-    "answer": "The speaker will destroy the body so no one ever learns what happened.",
+    "prompt": "In sentence 1, when the speaker says he won't have 'a rag of you' or 'a bone of you' left on earth, he most nearly means that he plans to",
+    "answer": "leave no trace at all of the listener's body",
     "lures": [
      [
-      "The speaker will hide the body, but people will soon guess the truth.",
-      "opposite"
+      "leave no trace of the body but let people know why",
+      "half-right"
      ],
      [
-      "The speaker will tell people a false story about where the body went.",
-      "plausible"
+      "make sure the listener leaves no trace of him",
+      "reversed"
      ],
      [
-      "The speaker does not care what people think of him for doing this.",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "inferred",
-    "explain": "Putting the body in the kiln means it will be burned, and 'they shall never know nothing' means no one will find out what happened."
-   },
-   {
-    "skill": "words.word-choice@T7",
-    "prompt": "The phrase \"I won't have a rag of you, I won't have a bone of you, left on earth\" mainly serves to",
-    "answer": "stress that the speaker plans to leave no trace of the listener",
-    "lures": [
-     [
-      "show that the speaker pities the listener's torn and ragged clothes",
+      "strip the listener of his clothes and belongings",
       "literal"
-     ],
-     [
-      "suggest that the speaker is only joking to frighten the listener",
-      "opposite"
-     ],
-     [
-      "suggest that the speaker plans to steal everything the listener owns",
-      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "Saying that not even 'a rag' or 'a bone' will be 'left on earth' stresses that the listener will be wiped out completely, which creates a threatening tone."
+    "explain": "Naming even a rag and a bone says that nothing of the listener will remain, and s2 explains this through the kiln."
+   },
+   {
+    "skill": "words.word-choice@T7",
+    "prompt": "In sentence 2, the speaker's words 'I'd carry two such to it, on my shoulders' mainly serve to",
+    "answer": "stress how easily he could carry out his threat",
+    "lures": [
+     [
+      "explain that the body will be put in a kiln",
+      "true-irrelevant"
+     ],
+     [
+      "stress that he is stronger than any other man",
+      "scope"
+     ],
+     [
+      "stress how heavy the listener's body would be",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Saying he could carry two bodies on his shoulders is a boast of strength that makes the threat feel easy for him to carry out."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on sentence 2, which conclusion about the speaker's plan is most strongly supported?",
+    "answer": "He intends to hide the crime so it is never discovered.",
+    "lures": [
+     [
+      "He intends to hide every crime he has ever done.",
+      "scope"
+     ],
+     [
+      "He intends to hide the crime but boast of it later.",
+      "half-right"
+     ],
+     [
+      "He is sure people will never suspect anything at all.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "'Let people suppose what they may of you, they shall never know nothing' shows he means for no one to learn what happened."
    }
   ]
  },
@@ -350,63 +580,266 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "This is a passage from Dickens's Great Expectations in which Orlick threatens Pip. The threat of murder is grim but suits SAT readers aged 16 to 18. The double negative \"never know nothing\" is the author's own dialect wording and is clear in context.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "put it in the kiln",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "In sentence 1, when the speaker says he won't have 'a rag of you' or 'a bone of you' left on earth, he most nearly means that he plans to",
+    "answer": "leave no trace at all of the listener's body",
+    "lures": [
+     [
+      "strip the listener of his clothes and belongings",
+      "literal"
+     ],
+     [
+      "drive the listener far away from his home",
+      "plausible"
+     ],
+     [
+      "make other people think badly of the listener",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Naming even a rag and a bone says that nothing of the listener will remain, and s2 explains this through the kiln."
+   },
+   {
+    "skill": "words.word-choice@T7",
+    "prompt": "In sentence 2, the speaker's words 'I'd carry two such to it, on my shoulders' mainly serve to",
+    "answer": "stress how easily he could carry out his threat",
+    "lures": [
+     [
+      "hint that the speaker has a partner in the crime",
+      "word-match"
+     ],
+     [
+      "show that the speaker is weary of heavy labor",
+      "plausible"
+     ],
+     [
+      "suggest that the speaker regrets what he plans",
+      "opposite"
+     ]
+    ],
     "evidence": [
      "s2"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "inferred",
+    "explain": "Saying he could carry two bodies on his shoulders is a boast of strength that makes the threat feel easy for him to carry out."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on sentence 2, which conclusion about the speaker's plan is most strongly supported?",
+    "answer": "He intends to hide the crime so it is never discovered.",
     "lures": [
-     {
-      "choice": "leave it in plain view",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "bury it under the table",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "carry it to the river",
-      "obviousWithoutReading": false
-     }
+     [
+      "He expects people to figure out the truth quickly.",
+      "opposite"
+     ],
+     [
+      "He wants others to see the listener's fate as a warning.",
+      "plausible"
+     ],
+     [
+      "He plans to make others blame someone else for it.",
+      "close"
+     ]
     ],
-    "note": "Sentence 2 states the answer directly. This is a simple recall item, but that fits the key-details skill."
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "'Let people suppose what they may of you, they shall never know nothing' shows he means for no one to learn what happened."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "fold his arms on the table while he speaks",
+       "true-irrelevant"
+      ],
+      [
+       "destroy everything the listener has ever owned",
+       "scope"
+      ],
+      [
+       "leave no trace of the body but let people know why",
+       "half-right"
+      ],
+      [
+       "make sure the listener leaves no trace of him",
+       "reversed"
+      ],
+      [
+       "tear the listener's clothing into small rags",
+       "literal"
+      ],
+      [
+       "bury the listener's remains out on the marshes",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "explain that the body will be put in a kiln",
+       "true-irrelevant"
+      ],
+      [
+       "stress that he is stronger than any other man",
+       "scope"
+      ],
+      [
+       "stress his strength while admitting he fears capture",
+       "half-right"
+      ],
+      [
+       "stress how easily the listener could overpower him",
+       "reversed"
+      ],
+      [
+       "show that he has already carried two bodies there",
+       "literal"
+      ],
+      [
+       "stress how heavy the listener's body would be",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "He folds his arms on the table again as he speaks.",
+       "true-irrelevant"
+      ],
+      [
+       "He intends to hide every crime he has ever done.",
+       "scope"
+      ],
+      [
+       "He intends to hide the crime but boast of it later.",
+       "half-right"
+      ],
+      [
+       "He fears the listener will hide a crime from others.",
+       "reversed"
+      ],
+      [
+       "He is sure people will never suspect anything at all.",
+       "close"
+      ],
+      [
+       "He means to carry two people to the kiln that night.",
+       "word-match"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "drive the listener far away from his home",
+     "fold his arms on the table while he speaks",
+     "leave no trace at all of the listener's body",
+     "strip the listener of his clothes and belongings",
+     "make other people think badly of the listener",
+     "make sure the listener leaves no trace of him",
+     "leave no trace of the body but let people know why",
+     "tear the listener's clothing into small rags",
+     "bury the listener's remains out on the marshes",
+     "destroy everything the listener has ever owned"
+    ],
+    "probs": [
+     0.02,
+     0.01,
+     0.82,
+     0.03,
+     0.01,
+     0.02,
+     0.04,
+     0.02,
+     0.02,
+     0.01
+    ]
    },
    {
     "n": 2,
-    "choice": "The speaker will destroy the body so no one ever learns what happened.",
-    "evidence": [
-     "s2"
+    "options": [
+     "stress how heavy the listener's body would be",
+     "stress how easily he could carry out his threat",
+     "suggest that the speaker regrets what he plans",
+     "stress his strength while admitting he fears capture",
+     "show that the speaker is weary of heavy labor",
+     "hint that the speaker has a partner in the crime",
+     "show that he has already carried two bodies there",
+     "explain that the body will be put in a kiln",
+     "stress that he is stronger than any other man",
+     "stress how easily the listener could overpower him"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "The speaker will hide the body, but people will soon guess the truth.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The speaker does not care what people think of him for doing this.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The speaker will tell people a false story about where the body went.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Choice B is a good near-miss. In \"let people suppose what they may of you,\" the suspicion falls on the listener, not the speaker, so B misreads that clause. The prompt quotes the end of the sentence (\"they shall never know nothing\"), which gives a small hint toward the key, but the item still works."
+    "probs": [
+     0.04,
+     0.78,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.03,
+     0.04,
+     0.04,
+     0.01
+    ]
    },
    {
     "n": 3,
-    "choice": "stress that the speaker plans to leave no trace of the listener",
+    "options": [
+     "He plans to make others blame someone else for it.",
+     "He intends to hide the crime but boast of it later.",
+     "He is sure people will never suspect anything at all.",
+     "He wants others to see the listener's fate as a warning.",
+     "He intends to hide the crime so it is never discovered.",
+     "He expects people to figure out the truth quickly.",
+     "He intends to hide every crime he has ever done.",
+     "He folds his arms on the table again as he speaks.",
+     "He fears the listener will hide a crime from others.",
+     "He means to carry two people to the kiln that night."
+    ],
+    "probs": [
+     0.03,
+     0.02,
+     0.07,
+     0.02,
+     0.79,
+     0.01,
+     0.02,
+     0.01,
+     0.01,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "This is a murder threat from Great Expectations (Orlick to Pip), describing burning a body in a kiln. It is menacing but not graphic, and suits readers aged 16 to 18. The dialect double negative 'never know nothing' is clear in context and shouldn't confuse this age group.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "leave no trace at all of the listener's body",
     "evidence": [
      "s1",
      "s2"
@@ -416,48 +849,142 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "suggest that the speaker is only joking to frighten the listener",
-      "obviousWithoutReading": false
+      "choice": "strip the listener of his clothes and belongings",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "show that the speaker pities the listener's torn and ragged clothes",
-      "obviousWithoutReading": true
+      "choice": "make sure the listener leaves no trace of him",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "suggest that the speaker plans to steal everything the listener owns",
-      "obviousWithoutReading": false
+      "choice": "leave no trace of the body but let people know why",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The \"pities\" choice takes \"rag\" too literally, and its tone clashes with the quoted threat, so a reader can rule it out without the passage. Consider replacing it with a more plausible lure, such as one saying the speaker means to hide the listener away rather than destroy him."
+    "note": "'A rag of you, a bone of you' is a figure of speech for total destruction, and s2 (the kiln) confirms it. The 'strip clothes' lure is a literal reading of 'rag.' The 'listener leaves no trace of him' lure reverses who is acting. The 'let people know why' lure is contradicted by 'they shall never know nothing' in s2."
+   },
+   {
+    "n": 2,
+    "choice": "stress how easily he could carry out his threat",
+    "evidence": [
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "stress how heavy the listener's body would be",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "explain that the body will be put in a kiln",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "stress that he is stronger than any other man",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Saying he could carry two bodies like the listener's stresses how easily he could do it. 'How heavy' gets the point backwards. 'Kiln' describes the clause just before the phrase, not the phrase itself. 'Stronger than any other man' overstates the claim: he compares the load to the listener's body, not himself to other men."
+   },
+   {
+    "n": 3,
+    "choice": "He intends to hide the crime so it is never discovered.",
+    "evidence": [
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "He intends to hide the crime but boast of it later.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "He is sure people will never suspect anything at all.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He intends to hide every crime he has ever done.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "'Let people suppose what they may of you, they shall never know nothing' shows he plans to hide the crime for good. It also directly rules out the 'never suspect anything' choice, since he grants that people may suppose things; that makes it a good, tempting lure. Nothing in the text supports boasting. The 'every crime' choice overgeneralizes and is weak, though not absurd."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "great-expectations-t7-027#0",
-   "choice": "put it in the kiln",
-   "confidence": 0.9,
+   "id": "great-expectations-t7-027#1",
+   "choice": "stress how easily he could carry out his threat",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
    }
   },
   {
-   "id": "great-expectations-t7-027#1",
-   "choice": "The speaker will destroy the body so no one ever learns what happened.",
-   "confidence": 0.85,
+   "id": "great-expectations-t7-027#0",
+   "choice": "leave no trace at all of the listener's body",
+   "confidence": 0.75,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "medium"
    }
   },
   {
    "id": "great-expectations-t7-027#2",
-   "choice": "stress that the speaker plans to leave no trace of the listener",
-   "confidence": 0.9,
+   "choice": "He intends to hide the crime so it is never discovered.",
+   "confidence": 0.6,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "great-expectations-t7-027#0",
+   "choice": "leave no trace at all of the listener's body",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-027#1",
+   "choice": "stress how easily he could carry out his threat",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-027#2",
+   "choice": "He intends to hide the crime so it is never discovered.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

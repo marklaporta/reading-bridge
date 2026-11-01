@@ -1,11 +1,7 @@
 {
  "id": "declaration-of-independence-t7-001",
  "band": "T7",
- "force": [
-  "argument.claims-evidence@T7",
-  "argument.evaluate@T7",
-  "details.cite-evidence@T7"
- ],
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -458,6 +454,167 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence makes a claim (a people that separates should declare its causes) and gives a reason for it (a decent respect to the opinions of mankind requires it)."
+     },
+     {
+      "skill": "details.cite-evidence@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence has several distinct phrases, and only one shows that the people's right to stand apart comes from a higher authority."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "prompt": "In sentence 1, what reason does the author give for why a people breaking away from another should state its causes?",
+      "answer": "out of respect for what the rest of mankind thinks",
+      "lures": [
+       [
+        "because the laws of nature force them to explain",
+        "word-match"
+       ],
+       [
+        "because the other nation demands to hear the reasons",
+        "plausible"
+       ],
+       [
+        "because the king has broken his promises to them",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says that \"a decent respect to the opinions of mankind requires\" that they declare the causes."
+     },
+     {
+      "skill": "details.cite-evidence@T7",
+      "prompt": "The author suggests that the people's right to stand apart comes from a power higher than any government. Which quotation best supports this claim?",
+      "answer": "\"to which the Laws of Nature and of Nature’s God entitle them\"",
+      "lures": [
+       [
+        "\"to dissolve the political bands which have connected them with another\"",
+        "word-match"
+       ],
+       [
+        "\"a decent respect to the opinions of mankind requires that they\"",
+        "close"
+       ],
+       [
+        "\"they should declare the causes which impel them to the separation\"",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Only this phrase names a higher source, the Laws of Nature and Nature's God, as what entitles the people to their separate and equal station."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "out of respect for what the rest of mankind thinks",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "because the king has broken his promises to them",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "because the laws of nature force them to explain",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "because the other nation demands to hear the reasons",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The answer paraphrases 'a decent respect to the opinions of mankind requires.' The 'laws of nature' lure is a good one: it misreads what Nature's laws do in the sentence. They entitle the people to equal station; they do not require an explanation. The 'king' lure is drawn from the wider Declaration and is not in s1."
+     },
+     {
+      "n": 2,
+      "choice": "\"to which the Laws of Nature and of Nature’s God entitle them\"",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "\"to dissolve the political bands which have connected them with another\"",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "\"a decent respect to the opinions of mankind requires that they\"",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "\"they should declare the causes which impel them to the separation\"",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only this quote names a source of entitlement above government. A minor weakness: the prompt's phrase 'power higher than any government' points straight to 'Nature’s God' by keyword, so a test-taker could pick it without reading. Consider rewording the claim, e.g. 'the people's right comes from something other than human law,' so the match is less direct. The other quotes are real lines from the sentence and work as distractors."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "declaration-of-independence-t7-001#0",
+     "choice": "out of respect for what the rest of mankind thinks",
+     "confidence": 0.95,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "declaration-of-independence-t7-001#1",
+     "choice": "\"to which the Laws of Nature and of Nature’s God entitle them\"",
+     "confidence": 0.92,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -467,68 +624,99 @@
   },
   "skills": [
    {
-    "skill": "argument.claims-evidence@T7",
+    "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence makes a claim (a people that separates should declare its causes) and gives a reason for it (a decent respect to the opinions of mankind requires it)."
+    "why": "The passage is one long, formal sentence. Its core meaning can be paraphrased plainly: a people who separate should explain why."
    },
    {
-    "skill": "details.cite-evidence@T7",
+    "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence has several distinct phrases, and only one shows that the people's right to stand apart comes from a higher authority."
+    "why": "'Station' has several common meanings. In 'separate and equal station' it clearly means rank or standing."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence directly says what requires a separating people to declare their causes: a decent respect to the opinions of mankind."
    }
   ],
   "questions": [
    {
-    "skill": "argument.claims-evidence@T7",
-    "prompt": "In sentence 1, what reason does the author give for why a people breaking away from another should state its causes?",
-    "answer": "out of respect for what the rest of mankind thinks",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the sentence?",
+    "answer": "A people who break away from another should explain their reasons to the world.",
     "lures": [
      [
-      "because the laws of nature force them to explain",
-      "word-match"
+      "Separation from another people sometimes becomes necessary in the course of human events.",
+      "true-irrelevant"
      ],
      [
-      "because the other nation demands to hear the reasons",
-      "plausible"
+      "A people who break away from another should explain their reasons to the ruler they leave.",
+      "half-right"
      ],
      [
-      "because the king has broken his promises to them",
-      "plausible"
+      "A people who break away from another must first get the world's approval.",
+      "close"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "Sentence 1 says that \"a decent respect to the opinions of mankind requires\" that they declare the causes."
+    "explain": "The sentence ends by saying that respect for mankind's opinions 'requires that they should declare the causes' of the separation."
    },
    {
-    "skill": "details.cite-evidence@T7",
-    "prompt": "The author suggests that the people's right to stand apart comes from a power higher than any government. Which quotation best supports this claim?",
-    "answer": "\"to which the Laws of Nature and of Nature’s God entitle them\"",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the sentence, \"station\" most nearly means",
+    "answer": "rank",
     "lures": [
      [
-      "\"to dissolve the political bands which have connected them with another\"",
-      "word-match"
+      "location",
+      "scope"
      ],
      [
-      "\"a decent respect to the opinions of mankind requires that they\"",
+      "territory",
+      "true-irrelevant"
+     ],
+     [
+      "assignment",
       "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "A 'separate and equal station' among 'the Powers of the earth' is a standing or rank among nations."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the sentence, what requires a people who separate to declare their causes?",
+    "answer": "a decent respect for the opinions of mankind",
+    "lures": [
+     [
+      "mankind's decent respect for the separating people",
+      "reversed"
      ],
      [
-      "\"they should declare the causes which impel them to the separation\"",
-      "plausible"
+      "a decent respect for the laws of other nations",
+      "half-right"
+     ],
+     [
+      "the Laws of Nature and of Nature's God",
+      "word-match"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "Only this phrase names a higher source, the Laws of Nature and Nature's God, as what entitles the people to their separate and equal station."
+    "explain": "The sentence says 'a decent respect to the opinions of mankind requires that they should declare the causes.'"
    }
   ]
  },
@@ -543,13 +731,266 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the sentence?",
+    "answer": "A people who break away from another should explain their reasons to the world.",
+    "lures": [
+     [
+      "A people should never break the political ties that join them to another nation.",
+      "opposite"
+     ],
+     [
+      "A people who break away from another must first get the world's approval.",
+      "close"
+     ],
+     [
+      "Every nation holds an equal place on earth because nature gives them equal laws.",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence ends by saying that respect for mankind's opinions 'requires that they should declare the causes' of the separation."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the sentence, \"station\" most nearly means",
+    "answer": "rank",
+    "lures": [
+     [
+      "stop",
+      "plausible"
+     ],
+     [
+      "headquarters",
+      "plausible"
+     ],
+     [
+      "assignment",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "A 'separate and equal station' among 'the Powers of the earth' is a standing or rank among nations."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the sentence, what requires a people who separate to declare their causes?",
+    "answer": "a decent respect for the opinions of mankind",
+    "lures": [
+     [
+      "the Laws of Nature and of Nature's God",
+      "word-match"
+     ],
+     [
+      "the long list of wrongs done by the king",
+      "plausible"
+     ],
+     [
+      "the need to win support from foreign powers",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says 'a decent respect to the opinions of mankind requires that they should declare the causes.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Separation from another people sometimes becomes necessary in the course of human events.",
+       "true-irrelevant"
+      ],
+      [
+       "Every nation should always explain each of its political actions to the rest of the world.",
+       "scope"
+      ],
+      [
+       "A people who break away from another should explain their reasons to the ruler they leave.",
+       "half-right"
+      ],
+      [
+       "A decent respect for the opinions of mankind requires a people to separate from another.",
+       "reversed"
+      ],
+      [
+       "A people who break away from another should prepare to defend themselves by force.",
+       "plausible"
+      ],
+      [
+       "Political bands connect one people to another among the powers of the earth.",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "territory",
+       "true-irrelevant"
+      ],
+      [
+       "location",
+       "scope"
+      ],
+      [
+       "settlement",
+       "true-irrelevant"
+      ],
+      [
+       "dependence",
+       "reversed"
+      ],
+      [
+       "base",
+       "plausible"
+      ],
+      [
+       "depot",
+       "literal"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "mankind's decent respect for the separating people",
+       "reversed"
+      ],
+      [
+       "a decent respect for the laws of other nations",
+       "half-right"
+      ],
+      [
+       "the necessity of dissolving their political bands",
+       "true-irrelevant"
+      ],
+      [
+       "a respect for the opinions of their own leaders",
+       "scope"
+      ],
+      [
+       "a formal treaty signed with the other nation",
+       "plausible"
+      ],
+      [
+       "the Course of human events among the Powers",
+       "word-match"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Political bands connect one people to another among the powers of the earth.",
+     "A people who break away from another should explain their reasons to the ruler they leave.",
+     "A people who break away from another should explain their reasons to the world.",
+     "A decent respect for the opinions of mankind requires a people to separate from another.",
+     "Every nation should always explain each of its political actions to the rest of the world.",
+     "A people should never break the political ties that join them to another nation.",
+     "Every nation holds an equal place on earth because nature gives them equal laws.",
+     "A people who break away from another must first get the world's approval.",
+     "A people who break away from another should prepare to defend themselves by force.",
+     "Separation from another people sometimes becomes necessary in the course of human events."
+    ],
+    "probs": [
+     0.02,
+     0.06,
+     0.72,
+     0.03,
+     0.02,
+     0.01,
+     0.02,
+     0.04,
+     0.01,
+     0.07
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "base",
+     "rank",
+     "stop",
+     "dependence",
+     "depot",
+     "settlement",
+     "territory",
+     "assignment",
+     "location",
+     "headquarters"
+    ],
+    "probs": [
+     0.02,
+     0.8,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.02,
+     0.04,
+     0.06,
+     0.02
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "the Laws of Nature and of Nature's God",
+     "a formal treaty signed with the other nation",
+     "mankind's decent respect for the separating people",
+     "the need to win support from foreign powers",
+     "the Course of human events among the Powers",
+     "a respect for the opinions of their own leaders",
+     "the long list of wrongs done by the king",
+     "the necessity of dissolving their political bands",
+     "a decent respect for the opinions of mankind",
+     "a decent respect for the laws of other nations"
+    ],
+    "probs": [
+     0.03,
+     0.01,
+     0.03,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.03,
+     0.82,
+     0.03
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
   "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "out of respect for what the rest of mankind thinks",
+    "choice": "A people who break away from another should explain their reasons to the world.",
     "evidence": [
      "s1"
     ],
@@ -558,23 +999,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "because the king has broken his promises to them",
-      "obviousWithoutReading": false
+      "choice": "A people who break away from another should explain their reasons to the ruler they leave.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "because the laws of nature force them to explain",
-      "obviousWithoutReading": false
+      "choice": "A people who break away from another must first get the world's approval.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "because the other nation demands to hear the reasons",
-      "obviousWithoutReading": false
+      "choice": "Separation from another people sometimes becomes necessary in the course of human events.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The answer paraphrases 'a decent respect to the opinions of mankind requires.' The 'laws of nature' lure is a good one: it misreads what Nature's laws do in the sentence. They entitle the people to equal station; they do not require an explanation. The 'king' lure is drawn from the wider Declaration and is not in s1."
+    "note": "The main clause is 'a decent respect to the opinions of mankind requires that they should declare the causes.' 'Mankind' means the world, not the ruler they leave. D restates only the opening 'When...' clause, which sets a condition and is not the main point. C turns 'respect to the opinions' into 'must get approval,' which goes beyond the text."
    },
    {
     "n": 2,
-    "choice": "\"to which the Laws of Nature and of Nature’s God entitle them\"",
+    "choice": "rank",
     "evidence": [
      "s1"
     ],
@@ -583,39 +1027,114 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "\"to dissolve the political bands which have connected them with another\"",
-      "obviousWithoutReading": false
+      "choice": "territory",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "\"a decent respect to the opinions of mankind requires that they\"",
-      "obviousWithoutReading": false
+      "choice": "assignment",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "\"they should declare the causes which impel them to the separation\"",
-      "obviousWithoutReading": false
+      "choice": "location",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only this quote names a source of entitlement above government. A minor weakness: the prompt's phrase 'power higher than any government' points straight to 'Nature’s God' by keyword, so a test-taker could pick it without reading. Consider rewording the claim, e.g. 'the people's right comes from something other than human law,' so the match is less direct. The other quotes are real lines from the sentence and work as distractors."
+    "note": "'The separate and equal station... among the Powers of the earth' means a standing or rank among nations. 'Equal' supports rank. 'Location' and 'territory' tempt readers who take 'among the Powers of the earth' as a physical place. 'Assignment' is a real meaning of the word but has no support in this context."
+   },
+   {
+    "n": 3,
+    "choice": "a decent respect for the opinions of mankind",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "the Laws of Nature and of Nature's God",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "mankind's decent respect for the separating people",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "a decent respect for the laws of other nations",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The text says 'a decent respect to the opinions of mankind requires that they should declare the causes.' A is in the sentence, but those laws 'entitle' the people to equal station; they do not require the declaration. B reverses who respects whom. D mixes up 'Laws' and 'Powers of the earth.' The key's 'respect for' paraphrases the original 'respect to,' which is acceptable."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
+   "id": "declaration-of-independence-t7-001#1",
+   "choice": "rank",
+   "confidence": 0.55,
+   "basis": "recall",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-independence-t7-001#2",
+   "choice": "a decent respect for the opinions of mankind",
+   "confidence": 0.9,
+   "basis": "recall",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
    "id": "declaration-of-independence-t7-001#0",
-   "choice": "out of respect for what the rest of mankind thinks",
-   "confidence": 0.95,
+   "choice": "A people who break away from another should explain their reasons to the world.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "declaration-of-independence-t7-001#0",
+   "choice": "A people who break away from another should explain their reasons to the world.",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   },
   {
    "id": "declaration-of-independence-t7-001#1",
-   "choice": "\"to which the Laws of Nature and of Nature’s God entitle them\"",
-   "confidence": 0.92,
+   "choice": "rank",
+   "confidence": 0.9,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-independence-t7-001#2",
+   "choice": "a decent respect for the opinions of mankind",
+   "confidence": 0.95,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

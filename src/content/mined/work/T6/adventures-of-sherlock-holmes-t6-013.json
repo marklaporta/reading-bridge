@@ -1,6 +1,7 @@
 {
  "id": "adventures-of-sherlock-holmes-t6-013",
  "band": "T6",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -238,6 +239,233 @@
     }
    },
    "graphVersion": 1
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T6",
+      "evidence": [
+       "s5"
+      ],
+      "why": "The text states plainly that Peterson brought both the hat and goose to Holmes on Christmas morning."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "evidence": [
+       "s7"
+      ],
+      "why": "The phrase 'fulfil the ultimate destiny of a goose' is a figurative way of saying it was eaten."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T6",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The long sentence about thousands of Bakers can be restated simply as why returning the hat is hard."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T6",
+      "prompt": "According to the text, what did Peterson bring round to Holmes on Christmas morning?",
+      "answer": "Both the hat and the goose",
+      "lures": [
+       [
+        "Only the battered old hat",
+        "too-narrow"
+       ],
+       [
+        "A card tied to the bird's leg",
+        "word-match"
+       ],
+       [
+        "A short note from Henry Baker",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s5"
+      ],
+      "kind": "stated",
+      "explain": "Sentence s5 says Peterson brought round both hat and goose on Christmas morning."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "prompt": "In s7, \"to fulfil the ultimate destiny of a goose\" most nearly means",
+      "answer": "to be cooked and eaten",
+      "lures": [
+       [
+        "to be returned to its owner",
+        "plausible"
+       ],
+       [
+        "to be sold at the market",
+        "plausible"
+       ],
+       [
+        "to fly back to the wild",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s7"
+      ],
+      "kind": "inferred",
+      "explain": "The goose shows signs it should be eaten soon (s6), so its 'ultimate destiny' is being eaten."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T6",
+      "prompt": "What does s3 mainly say about returning the hat?",
+      "answer": "So many people share the name that returning it is hard.",
+      "lures": [
+       [
+        "The hat is too damaged to belong to anyone.",
+        "plausible"
+       ],
+       [
+        "No one in the city is named Henry Baker.",
+        "opposite"
+       ],
+       [
+        "Peterson refuses to return the lost hat.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "S3 explains that with thousands of Bakers and hundreds of Henry Bakers, restoring the hat to the owner is not easy."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Both the hat and the goose",
+      "evidence": [
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A card tied to the bird's leg",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A short note from Henry Baker",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Only the battered old hat",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s5 directly states Peterson brought both hat and goose."
+     },
+     {
+      "n": 2,
+      "choice": "to be cooked and eaten",
+      "evidence": [
+       "s6",
+       "s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "to fly back to the wild",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "to be sold at the market",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "to be returned to its owner",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s6 notes it should be eaten without delay; s7's figurative phrase refers to being eaten."
+     },
+     {
+      "n": 3,
+      "choice": "So many people share the name that returning it is hard.",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The hat is too damaged to belong to anyone.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Peterson refuses to return the lost hat.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "No one in the city is named Henry Baker.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s3 states there are thousands of Bakers and hundreds of Henry Bakers, making restoration hard."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "adventures-of-sherlock-holmes-t6-013#2",
+     "choice": "So many people share the name that returning it is hard.",
+     "confidence": 0.7,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "adventures-of-sherlock-holmes-t6-013#0",
+     "choice": "Both the hat and the goose",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "adventures-of-sherlock-holmes-t6-013#1",
+     "choice": "to be cooked and eaten",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -247,99 +475,102 @@
   },
   "skills": [
    {
-    "skill": "details.key-details@T6",
+    "skill": "characters.sequence-cause@T6",
     "evidence": [
-     "s5"
+     "s6"
     ],
-    "why": "The text states plainly that Peterson brought both the hat and goose to Holmes on Christmas morning."
+    "why": "Sentence 6 gives a clear cause for why the goose was eaten instead of kept."
    },
    {
     "skill": "words.non-literal@T6",
     "evidence": [
      "s7"
     ],
-    "why": "The phrase 'fulfil the ultimate destiny of a goose' is a figurative way of saying it was eaten."
+    "why": "'Fulfil the ultimate destiny of a goose' is a playful phrase that really means the goose will be eaten."
    },
    {
     "skill": "sentences.sentence-meaning@T6",
     "evidence": [
+     "s2",
      "s3"
     ],
-    "why": "The long sentence about thousands of Bakers can be restated simply as why returning the hat is hard."
+    "why": "Sentences 2 and 3 form one long, tricky sentence: real clues exist, but too many people share the name to find the owner."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T6",
-    "prompt": "According to the text, what did Peterson bring round to Holmes on Christmas morning?",
-    "answer": "Both the hat and the goose",
+    "skill": "characters.sequence-cause@T6",
+    "prompt": "According to sentence 6, why was the goose eaten instead of being kept?",
+    "answer": "It would not keep much longer without spoiling.",
     "lures": [
      [
-      "Only the battered old hat",
-      "too-narrow"
+      "The slight frost had caused it to begin spoiling quickly.",
+      "reversed"
      ],
      [
-      "A card tied to the bird's leg",
-      "word-match"
+      "It would spoil soon, so Holmes cooked and ate it himself.",
+      "half-right"
      ],
      [
-      "A short note from Henry Baker",
+      "Nobody had answered the advertisement to claim it in time.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s5"
+     "s6"
     ],
     "kind": "stated",
-    "explain": "Sentence s5 says Peterson brought round both hat and goose on Christmas morning."
+    "explain": "Sentence 6 says there were signs, in spite of the slight frost, that it should be eaten without unnecessary delay."
    },
    {
     "skill": "words.non-literal@T6",
-    "prompt": "In s7, \"to fulfil the ultimate destiny of a goose\" most nearly means",
-    "answer": "to be cooked and eaten",
+    "prompt": "In sentence 7, the phrase 'fulfil the ultimate destiny of a goose' most likely means that the goose will",
+    "answer": "be cooked and eaten as a meal",
     "lures": [
      [
-      "to be returned to its owner",
-      "plausible"
+      "be used up in some way or another",
+      "scope"
      ],
      [
-      "to be sold at the market",
-      "plausible"
+      "be cooked and eaten by its true owner",
+      "half-right"
      ],
      [
-      "to fly back to the wild",
-      "opposite"
+      "be eaten by Holmes while Peterson keeps the hat",
+      "reversed"
      ]
     ],
     "evidence": [
+     "s6",
      "s7"
     ],
     "kind": "inferred",
-    "explain": "The goose shows signs it should be eaten soon (s6), so its 'ultimate destiny' is being eaten."
+    "explain": "Sentence 6 says the goose had to be eaten soon, so its 'destiny' in sentence 7 is to be eaten."
    },
    {
     "skill": "sentences.sentence-meaning@T6",
-    "prompt": "What does s3 mainly say about returning the hat?",
-    "answer": "So many people share the name that returning it is hard.",
+    "prompt": "Which choice best states the meaning of sentences 2 and 3 together?",
+    "answer": "The name and initials are real clues, but too many people share that name.",
     "lures": [
      [
-      "The hat is too damaged to belong to anyone.",
-      "plausible"
+      "A card was tied to the bird's leg, and the hat had initials.",
+      "true-irrelevant"
      ],
      [
-      "No one in the city is named Henry Baker.",
-      "opposite"
+      "The name and initials are real clues, but the hat's lining is unreadable.",
+      "half-right"
      ],
      [
-      "Peterson refuses to return the lost hat.",
-      "plausible"
+      "Some hundreds of men named Henry Baker live in the city.",
+      "too-narrow"
      ]
     ],
     "evidence": [
+     "s2",
      "s3"
     ],
-    "kind": "inferred",
-    "explain": "S3 explains that with thousands of Bakers and hundreds of Henry Bakers, restoring the hat to the owner is not easy."
+    "kind": "stated",
+    "explain": "The sentence names the card and the initials as clues, then says thousands of Bakers make it hard to return the property."
    }
   ]
  },
@@ -354,38 +585,296 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "characters.sequence-cause@T6",
+    "prompt": "According to sentence 6, why was the goose eaten instead of being kept?",
+    "answer": "It would not keep much longer without spoiling.",
+    "lures": [
+     [
+      "The heavy frost had already made it unsafe.",
+      "opposite"
+     ],
+     [
+      "The speaker planned to serve it for his dinner.",
+      "other-character"
+     ],
+     [
+      "Its owner had sent word that it was unwanted.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 6 says there were signs, in spite of the slight frost, that it should be eaten without unnecessary delay."
+   },
+   {
+    "skill": "words.non-literal@T6",
+    "prompt": "In sentence 7, the phrase 'fulfil the ultimate destiny of a goose' most likely means that the goose will",
+    "answer": "be cooked and eaten as a meal",
+    "lures": [
+     [
+      "be handed back to its true owner",
+      "plausible"
+     ],
+     [
+      "be kept as evidence in the case",
+      "other-character"
+     ],
+     [
+      "be set free to live out its days",
+      "literal"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s7"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 6 says the goose had to be eaten soon, so its 'destiny' in sentence 7 is to be eaten."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T6",
+    "prompt": "Which choice best states the meaning of sentences 2 and 3 together?",
+    "answer": "The name and initials are real clues, but too many people share that name.",
+    "lures": [
+     [
+      "The name and initials are real clues, so the owner should be easy to find.",
+      "half-right"
+     ],
+     [
+      "The card and the hat show different names, so the clues do not agree.",
+      "opposite"
+     ],
+     [
+      "The card shows the goose was meant for a woman rather than the hat's owner.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "The sentence names the card and the initials as clues, then says thousands of Bakers make it hard to return the property."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Peterson had brought it round to him on Christmas morning.",
+       "true-irrelevant"
+      ],
+      [
+       "Food of any kind should never be kept for very long.",
+       "scope"
+      ],
+      [
+       "It would spoil soon, so Holmes cooked and ate it himself.",
+       "half-right"
+      ],
+      [
+       "The slight frost had caused it to begin spoiling quickly.",
+       "reversed"
+      ],
+      [
+       "Nobody had answered the advertisement to claim it in time.",
+       "plausible"
+      ],
+      [
+       "Its finder had a fair right to it as lost property.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "be carried off by the man who found it",
+       "true-irrelevant"
+      ],
+      [
+       "be used up in some way or another",
+       "scope"
+      ],
+      [
+       "be cooked and eaten by its true owner",
+       "half-right"
+      ],
+      [
+       "be eaten by Holmes while Peterson keeps the hat",
+       "reversed"
+      ],
+      [
+       "meet a fate that was written in the stars",
+       "literal"
+      ],
+      [
+       "be sold off at the Christmas market",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "A card was tied to the bird's leg, and the hat had initials.",
+       "true-irrelevant"
+      ],
+      [
+       "Lost property in a large city can never be returned to anyone at all.",
+       "scope"
+      ],
+      [
+       "The name and initials are real clues, but the hat's lining is unreadable.",
+       "half-right"
+      ],
+      [
+       "The initials are on the card, and the full name is inside the hat.",
+       "reversed"
+      ],
+      [
+       "Some hundreds of men named Henry Baker live in the city.",
+       "too-narrow"
+      ],
+      [
+       "The clues suggest the owner left them behind on purpose to be found.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Nobody had answered the advertisement to claim it in time.",
+     "Its owner had sent word that it was unwanted.",
+     "The heavy frost had already made it unsafe.",
+     "The speaker planned to serve it for his dinner.",
+     "Food of any kind should never be kept for very long.",
+     "The slight frost had caused it to begin spoiling quickly.",
+     "It would not keep much longer without spoiling.",
+     "Peterson had brought it round to him on Christmas morning.",
+     "It would spoil soon, so Holmes cooked and ate it himself.",
+     "Its finder had a fair right to it as lost property."
+    ],
+    "probs": [
+     0.04,
+     0.01,
+     0.02,
+     0.02,
+     0.02,
+     0.07,
+     0.72,
+     0.02,
+     0.06,
+     0.02
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "be set free to live out its days",
+     "be eaten by Holmes while Peterson keeps the hat",
+     "be cooked and eaten as a meal",
+     "be cooked and eaten by its true owner",
+     "be handed back to its true owner",
+     "meet a fate that was written in the stars",
+     "be used up in some way or another",
+     "be sold off at the Christmas market",
+     "be carried off by the man who found it",
+     "be kept as evidence in the case"
+    ],
+    "probs": [
+     0.01,
+     0.03,
+     0.85,
+     0.03,
+     0.01,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "The card shows the goose was meant for a woman rather than the hat's owner.",
+     "Some hundreds of men named Henry Baker live in the city.",
+     "The name and initials are real clues, but too many people share that name.",
+     "The clues suggest the owner left them behind on purpose to be found.",
+     "The name and initials are real clues, so the owner should be easy to find.",
+     "A card was tied to the bird's leg, and the hat had initials.",
+     "Lost property in a large city can never be returned to anyone at all.",
+     "The card and the hat show different names, so the clues do not agree.",
+     "The initials are on the card, and the full name is inside the hat.",
+     "The name and initials are real clues, but the hat's lining is unreadable."
+    ],
+    "probs": [
+     0.02,
+     0.06,
+     0.78,
+     0.01,
+     0.01,
+     0.06,
+     0.01,
+     0.01,
+     0.02,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The content suits ages 14 to 16 (Doyle, 'The Blue Carbuncle'). There are excerpt problems. (1) The source's one-word replies are missing after s8 ('No.') and after s11 ('Precisely.'), so the dialogue jumps confusingly. (2) The s2/s3 boundary splits one sentence in the middle, after 'H. B.', which looks like a sentence-splitting error. (3) Holmes is never named in the excerpt, yet choices in Q1 and Q2 refer to 'Holmes'. Readers have to infer that the speaker of s5 to s7 is Holmes.",
   "questions": [
    {
     "n": 1,
-    "choice": "Both the hat and the goose",
+    "choice": "It would not keep much longer without spoiling.",
     "evidence": [
-     "s5"
+     "s6"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "A card tied to the bird's leg",
-      "obviousWithoutReading": false
+      "choice": "Nobody had answered the advertisement to claim it in time.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "A short note from Henry Baker",
-      "obviousWithoutReading": false
+      "choice": "The slight frost had caused it to begin spoiling quickly.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Only the battered old hat",
-      "obviousWithoutReading": false
+      "choice": "It would spoil soon, so Holmes cooked and ate it himself.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s5 directly states Peterson brought both hat and goose."
+    "note": "The lures are good. The frost choice reverses 'in spite of the slight frost', where frost would slow spoiling. The advertisement choice draws on s8, but s6 gives no such reason, and the excerpt never answers whether he advertised. The last choice contradicts s7: the finder (Peterson) carried the goose off, not the speaker. 'Holmes' is not named in the excerpt."
    },
    {
     "n": 2,
-    "choice": "to be cooked and eaten",
+    "choice": "be cooked and eaten as a meal",
     "evidence": [
      "s6",
      "s7"
@@ -395,24 +884,28 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "to fly back to the wild",
-      "obviousWithoutReading": false
+      "choice": "be eaten by Holmes while Peterson keeps the hat",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "to be sold at the market",
-      "obviousWithoutReading": false
+      "choice": "be cooked and eaten by its true owner",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "to be returned to its owner",
-      "obviousWithoutReading": false
+      "choice": "be used up in some way or another",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "s6 notes it should be eaten without delay; s7's figurative phrase refers to being eaten."
+    "note": "The first lure swaps the roles in s7: the finder takes the goose and the speaker keeps the hat. The 'true owner' lure contradicts s7, which says the owner is unknown and the finder carried it off. 'Used up in some way or another' is weak. It is too vague to be wrong in a strict sense, since eating is a way of using something up, but the more specific choice is clearly the best reading. Consider replacing it with a sharper wrong meaning, for example 'be returned to the man who lost it'. Some readers may also answer from general knowledge of what geese are for, without reading."
    },
    {
     "n": 3,
-    "choice": "So many people share the name that returning it is hard.",
+    "choice": "The name and initials are real clues, but too many people share that name.",
     "evidence": [
+     "s2",
      "s3"
     ],
     "oneAnswer": true,
@@ -420,37 +913,32 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The hat is too damaged to belong to anyone.",
-      "obviousWithoutReading": false
+      "choice": "Some hundreds of men named Henry Baker live in the city.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Peterson refuses to return the lost hat.",
-      "obviousWithoutReading": false
+      "choice": "A card was tied to the bird's leg, and the hat had initials.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "No one in the city is named Henry Baker.",
-      "obviousWithoutReading": false
+      "choice": "The name and initials are real clues, but the hat's lining is unreadable.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s3 states there are thousands of Bakers and hundreds of Henry Bakers, making restoration hard."
+    "note": "Two lures are true but partial details: the hundreds of Henry Bakers, and the card plus initials. Each leaves out the contrast that makes up the main point, so the key is still the only 'best' meaning. The 'unreadable' lure contradicts 'legible' and will catch readers who don't know the word. The question works around the mid-sentence s2/s3 split by asking about both sentences together."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "adventures-of-sherlock-holmes-t6-013#2",
-   "choice": "So many people share the name that returning it is hard.",
-   "confidence": 0.7,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
    "id": "adventures-of-sherlock-holmes-t6-013#0",
-   "choice": "Both the hat and the goose",
-   "confidence": 0.6,
+   "choice": "It would not keep much longer without spoiling.",
+   "confidence": 0.5,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -458,10 +946,53 @@
   },
   {
    "id": "adventures-of-sherlock-holmes-t6-013#1",
-   "choice": "to be cooked and eaten",
-   "confidence": 0.9,
+   "choice": "be cooked and eaten as a meal",
+   "confidence": 0.6,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "adventures-of-sherlock-holmes-t6-013#2",
+   "choice": "The name and initials are real clues, but too many people share that name.",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "adventures-of-sherlock-holmes-t6-013#0",
+   "choice": "It would not keep much longer without spoiling.",
+   "confidence": 0.6,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "adventures-of-sherlock-holmes-t6-013#1",
+   "choice": "be cooked and eaten as a meal",
+   "confidence": 0.5,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "adventures-of-sherlock-holmes-t6-013#2",
+   "choice": "The name and initials are real clues, but too many people share that name.",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

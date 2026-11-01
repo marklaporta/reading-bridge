@@ -1,6 +1,7 @@
 {
  "id": "persuasion-t7-024",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -231,6 +232,235 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "Sentence s1 is long and tricky, with an inverted, interrupted structure that readers must untangle."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "Wentworth's 'reserved yet hurried' farewell and his wish to get home fast suggest feelings the passage never states."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Consumed' has several meanings; here it means time was spent, not eaten or destroyed."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states what the first sentence (s1) of the passage means?",
+      "answer": "After a brief delay she could not avoid, she was free to turn and found Captain Wentworth saying a stiff, rushed goodbye.",
+      "lures": [
+       [
+        "After a long delay she chose to allow, she turned and found Captain Wentworth greeting her with warm, relaxed delight.",
+        "opposite"
+       ],
+       [
+        "After a brief delay she could not avoid, she turned and found Captain Wentworth inviting her to walk home with him.",
+        "plausible"
+       ],
+       [
+        "After a brief delay she could not avoid, she turned and gave Captain Wentworth a stiff, rushed goodbye of her own.",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence s1 says a few minutes were 'inevitably consumed' and that Wentworth then approached her 'in a reserved yet hurried sort of farewell.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the passage, Captain Wentworth's farewell most strongly suggests that he",
+      "answer": "is eager to leave and is holding back his feelings.",
+      "lures": [
+       [
+        "is calm and in no hurry to end the evening.",
+        "opposite"
+       ],
+       [
+        "is too angry with her to speak to her at all.",
+        "close"
+       ],
+       [
+        "is planning to spend the rest of the night with friends.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "His farewell is 'reserved yet hurried,' and he says he 'should get home as fast as he could.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in s1, the word \"consumed\" most nearly means",
+      "answer": "spent",
+      "lures": [
+       [
+        "eaten",
+        "plausible"
+       ],
+       [
+        "destroyed",
+        "plausible"
+       ],
+       [
+        "absorbed",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "In s1, 'a few minutes ... were inevitably consumed' means the minutes were spent or used up."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A short, real Austen passage (Persuasion) with suitable content. The phrase 'when her own mistress again' is old-fashioned, but Q1 paraphrases it, so it works as a test of reading for this age.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "After a brief delay she could not avoid, she was free to turn and found Captain Wentworth saying a stiff, rushed goodbye.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "After a brief delay she could not avoid, she turned and gave Captain Wentworth a stiff, rushed goodbye of her own.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "After a brief delay she could not avoid, she turned and found Captain Wentworth inviting her to walk home with him.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "After a long delay she chose to allow, she turned and found Captain Wentworth greeting her with warm, relaxed delight.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key matches 'as few as possible... inevitably' (brief, unavoidable), 'her own mistress again' (free), and 'reserved yet hurried sort of farewell' (stiff, rushed goodbye from him). B swaps who says goodbye. C invents an invitation. D reverses every detail."
+     },
+     {
+      "n": 2,
+      "choice": "is eager to leave and is holding back his feelings.",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "is too angry with her to speak to her at all.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "is planning to spend the rest of the night with friends.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "is calm and in no hurry to end the evening.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Hurried' and 'get home as fast as he could' support 'eager to leave'. 'Reserved' supports 'holding back his feelings'. B is contradicted because he does speak to her, and nothing shows anger. C is contradicted because he is going home. D is the opposite of 'hurried'. This is a fair inference that stays close to the text."
+     },
+     {
+      "n": 3,
+      "choice": "spent",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "eaten",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "destroyed",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "absorbed",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Spent' is the intended and best answer. However, 'absorbed' has a common sense meaning 'used up or taken up', as in 'the task absorbed the afternoon', and in that sense it fits 'a few minutes... were inevitably consumed'. A strong student could defend it. Replace 'absorbed' with a lure that only carries the wrong sense, such as 'engrossed' (the 'consumed by jealousy' sense) or 'devoured'. 'Eaten' and 'destroyed' are good multiple-meaning lures as written."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "persuasion-t7-024#0",
+     "choice": "After a brief delay she could not avoid, she was free to turn and found Captain Wentworth saying a stiff, rushed goodbye.",
+     "confidence": 0.35,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-024#2",
+     "choice": "absorbed",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-024#1",
+     "choice": "is eager to leave and is holding back his feelings.",
+     "confidence": 0.7,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -240,101 +470,101 @@
   },
   "skills": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "Sentence s1 is long and tricky, with an inverted, interrupted structure that readers must untangle."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "why": "Wentworth's 'reserved yet hurried' farewell and his wish to get home fast suggest feelings the passage never states."
-   },
-   {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "'Consumed' has several meanings; here it means time was spent, not eaten or destroyed."
+    "why": "The phrase 'her own mistress' uses 'mistress' in an older sense that means being in control of oneself, which suits a 'most nearly means' question."
+   },
+   {
+    "skill": "words.word-choice@T7",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "why": "The pairing 'reserved yet hurried' and the rushed reported words in s2 show how word choice shapes the tense tone of the farewell."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "Sentence s1 is long, with several clauses that delay the main action, so readers can be asked to restate what it says."
    }
   ],
   "questions": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states what the first sentence (s1) of the passage means?",
-    "answer": "After a brief delay she could not avoid, she was free to turn and found Captain Wentworth saying a stiff, rushed goodbye.",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 1, the phrase \"her own mistress\" most nearly means",
+    "answer": "in control of herself again",
     "lures": [
      [
-      "After a long delay she chose to allow, she turned and found Captain Wentworth greeting her with warm, relaxed delight.",
-      "opposite"
+      "in control again and ready to leave",
+      "half-right"
      ],
      [
-      "After a brief delay she could not avoid, she turned and found Captain Wentworth inviting her to walk home with him.",
+      "calm and composed at every moment",
+      "scope"
+     ],
+     [
+      "free to go wherever she liked",
       "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The phrase is followed by \"able to turn and look as she had done before,\" which shows she has regained control of herself."
+   },
+   {
+    "skill": "words.word-choice@T7",
+    "prompt": "The phrase \"a reserved yet hurried sort of farewell\" in sentence 1 mainly suggests that Captain Wentworth",
+    "answer": "kept his feelings back while also rushing to go",
+    "lures": [
+     [
+      "held back his feelings but meant to stay late",
+      "half-right"
      ],
      [
-      "After a brief delay she could not avoid, she turned and gave Captain Wentworth a stiff, rushed goodbye of her own.",
-      "other-character"
+      "behaved politely, as anyone does when leaving",
+      "scope"
+     ],
+     [
+      "was shy and unsure of what to say to her",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "\"Reserved\" means holding back, and \"hurried\" matches his wish to \"get home as fast as he could\" in sentence 2."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what happens in sentence 1?",
+    "answer": "After a brief delay, she turned and found Wentworth quickly saying goodbye.",
+    "lures": [
+     [
+      "Wentworth said he must wish her good night and get home fast.",
+      "true-irrelevant"
+     ],
+     [
+      "After a brief delay, Wentworth turned and found her quickly saying goodbye.",
+      "reversed"
+     ],
+     [
+      "After a brief delay, she turned and found Wentworth asking her to stay.",
+      "half-right"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "Sentence s1 says a few minutes were 'inevitably consumed' and that Wentworth then approached her 'in a reserved yet hurried sort of farewell.'"
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the passage, Captain Wentworth's farewell most strongly suggests that he",
-    "answer": "is eager to leave and is holding back his feelings.",
-    "lures": [
-     [
-      "is calm and in no hurry to end the evening.",
-      "opposite"
-     ],
-     [
-      "is too angry with her to speak to her at all.",
-      "close"
-     ],
-     [
-      "is planning to spend the rest of the night with friends.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "kind": "inferred",
-    "explain": "His farewell is 'reserved yet hurried,' and he says he 'should get home as fast as he could.'"
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in s1, the word \"consumed\" most nearly means",
-    "answer": "spent",
-    "lures": [
-     [
-      "eaten",
-      "plausible"
-     ],
-     [
-      "destroyed",
-      "plausible"
-     ],
-     [
-      "absorbed",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "In s1, 'a few minutes ... were inevitably consumed' means the minutes were spent or used up."
+    "explain": "Sentence 1 says a few minutes passed, \"as few as possible,\" and then Wentworth approached her with a \"hurried sort of farewell.\""
    }
   ]
  },
@@ -349,13 +579,267 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 1, the phrase \"her own mistress\" most nearly means",
+    "answer": "in control of herself again",
+    "lures": [
+     [
+      "the woman in charge of her",
+      "literal"
+     ],
+     [
+      "free to go wherever she liked",
+      "plausible"
+     ],
+     [
+      "left alone by everyone nearby",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The phrase is followed by \"able to turn and look as she had done before,\" which shows she has regained control of herself."
+   },
+   {
+    "skill": "words.word-choice@T7",
+    "prompt": "The phrase \"a reserved yet hurried sort of farewell\" in sentence 1 mainly suggests that Captain Wentworth",
+    "answer": "kept his feelings back while also rushing to go",
+    "lures": [
+     [
+      "spoke warmly and took his time saying goodbye",
+      "opposite"
+     ],
+     [
+      "held back his feelings but meant to stay late",
+      "half-right"
+     ],
+     [
+      "was openly angry and eager to start a quarrel",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "\"Reserved\" means holding back, and \"hurried\" matches his wish to \"get home as fast as he could\" in sentence 2."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what happens in sentence 1?",
+    "answer": "After a brief delay, she turned and found Wentworth quickly saying goodbye.",
+    "lures": [
+     [
+      "After a brief delay, she turned and found Wentworth asking her to stay.",
+      "half-right"
+     ],
+     [
+      "After a long wait, she left before Wentworth could say goodbye.",
+      "opposite"
+     ],
+     [
+      "She spent several minutes trying to keep Wentworth from going home.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 1 says a few minutes passed, \"as few as possible,\" and then Wentworth approached her with a \"hurried sort of farewell.\""
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "being stopped by Wentworth to talk",
+       "true-irrelevant"
+      ],
+      [
+       "calm and composed at every moment",
+       "scope"
+      ],
+      [
+       "in control again and ready to leave",
+       "half-right"
+      ],
+      [
+       "the one keeping Wentworth near her",
+       "reversed"
+      ],
+      [
+       "still kept from doing as she wished",
+       "opposite"
+      ],
+      [
+       "the lady running her own household",
+       "literal"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "approached her only after she could turn back",
+       "true-irrelevant"
+      ],
+      [
+       "behaved politely, as anyone does when leaving",
+       "scope"
+      ],
+      [
+       "kept his feelings back since he felt quite ill",
+       "half-right"
+      ],
+      [
+       "found her cold and hurried in her goodbye",
+       "reversed"
+      ],
+      [
+       "was shy and unsure of what to say to her",
+       "close"
+      ],
+      [
+       "regretted coming and blamed her for the evening",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "Wentworth said he must wish her good night and get home fast.",
+       "true-irrelevant"
+      ],
+      [
+       "She spent the evening talking with friends and saying goodbyes.",
+       "scope"
+      ],
+      [
+       "After a brief delay, she turned and saw Wentworth already gone.",
+       "half-right"
+      ],
+      [
+       "After a brief delay, Wentworth turned and found her quickly saying goodbye.",
+       "reversed"
+      ],
+      [
+       "With no delay at all, she turned and found Wentworth settling in.",
+       "opposite"
+      ],
+      [
+       "After a brief delay, she went looking for Wentworth to say goodbye.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "the one keeping Wentworth near her",
+     "left alone by everyone nearby",
+     "in control of herself again",
+     "being stopped by Wentworth to talk",
+     "calm and composed at every moment",
+     "still kept from doing as she wished",
+     "in control again and ready to leave",
+     "the lady running her own household",
+     "the woman in charge of her",
+     "free to go wherever she liked"
+    ],
+    "probs": [
+     0.02,
+     0.04,
+     0.6,
+     0.02,
+     0.03,
+     0.02,
+     0.14,
+     0.03,
+     0.02,
+     0.08
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "was shy and unsure of what to say to her",
+     "found her cold and hurried in her goodbye",
+     "approached her only after she could turn back",
+     "spoke warmly and took his time saying goodbye",
+     "behaved politely, as anyone does when leaving",
+     "was openly angry and eager to start a quarrel",
+     "held back his feelings but meant to stay late",
+     "kept his feelings back since he felt quite ill",
+     "regretted coming and blamed her for the evening",
+     "kept his feelings back while also rushing to go"
+    ],
+    "probs": [
+     0.04,
+     0.02,
+     0.02,
+     0.01,
+     0.03,
+     0.01,
+     0.03,
+     0.02,
+     0.02,
+     0.8
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "Wentworth said he must wish her good night and get home fast.",
+     "After a brief delay, she turned and found Wentworth quickly saying goodbye.",
+     "After a brief delay, she turned and found Wentworth asking her to stay.",
+     "After a long wait, she left before Wentworth could say goodbye.",
+     "After a brief delay, Wentworth turned and found her quickly saying goodbye.",
+     "After a brief delay, she went looking for Wentworth to say goodbye.",
+     "After a brief delay, she turned and saw Wentworth already gone.",
+     "She spent several minutes trying to keep Wentworth from going home.",
+     "She spent the evening talking with friends and saying goodbyes.",
+     "With no delay at all, she turned and found Wentworth settling in."
+    ],
+    "probs": [
+     0.06,
+     0.8,
+     0.02,
+     0.02,
+     0.04,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "A short, real Austen passage (Persuasion) with suitable content. The phrase 'when her own mistress again' is old-fashioned, but Q1 paraphrases it, so it works as a test of reading for this age.",
+  "appropriateNote": "A short Austen passage (Persuasion) with brief old-fashioned phrasing that suits SAT-level readers.",
   "questions": [
    {
     "n": 1,
-    "choice": "After a brief delay she could not avoid, she was free to turn and found Captain Wentworth saying a stiff, rushed goodbye.",
+    "choice": "in control of herself again",
     "evidence": [
      "s1"
     ],
@@ -364,23 +848,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "After a brief delay she could not avoid, she turned and gave Captain Wentworth a stiff, rushed goodbye of her own.",
-      "obviousWithoutReading": false
+      "choice": "calm and composed at every moment",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "After a brief delay she could not avoid, she turned and found Captain Wentworth inviting her to walk home with him.",
-      "obviousWithoutReading": false
+      "choice": "in control again and ready to leave",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "After a long delay she chose to allow, she turned and found Captain Wentworth greeting her with warm, relaxed delight.",
-      "obviousWithoutReading": false
+      "choice": "free to go wherever she liked",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key matches 'as few as possible... inevitably' (brief, unavoidable), 'her own mistress again' (free), and 'reserved yet hurried sort of farewell' (stiff, rushed goodbye from him). B swaps who says goodbye. C invents an invitation. D reverses every detail."
+    "note": "The word 'again' and the brief delay before it show she had regained self-command. 'Calm … at every moment' contradicts 'again'. 'Ready to leave' adds something the text never says, since it is Wentworth who is leaving. 'Free to go wherever she liked' is the literal, independence sense of 'mistress', which makes it a good multiple-meaning lure."
    },
    {
     "n": 2,
-    "choice": "is eager to leave and is holding back his feelings.",
+    "choice": "kept his feelings back while also rushing to go",
     "evidence": [
      "s1",
      "s2"
@@ -390,44 +877,50 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "is too angry with her to speak to her at all.",
-      "obviousWithoutReading": false
+      "choice": "was shy and unsure of what to say to her",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "is planning to spend the rest of the night with friends.",
-      "obviousWithoutReading": false
+      "choice": "behaved politely, as anyone does when leaving",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "is calm and in no hurry to end the evening.",
-      "obviousWithoutReading": false
+      "choice": "held back his feelings but meant to stay late",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "'Hurried' and 'get home as fast as he could' support 'eager to leave'. 'Reserved' supports 'holding back his feelings'. B is contradicted because he does speak to her, and nothing shows anger. C is contradicted because he is going home. D is the opposite of 'hurried'. This is a fair inference that stays close to the text."
+    "note": "'Reserved' plus 'hurried', backed by 'he was going; he should get home as fast as he could', supports only the key. 'Shy' covers 'reserved' but leaves out 'hurried'. 'Politely, as anyone does' ignores what is distinctive about the phrase. 'Stay late' is contradicted by s2."
    },
    {
     "n": 3,
-    "choice": "spent",
+    "choice": "After a brief delay, she turned and found Wentworth quickly saying goodbye.",
     "evidence": [
      "s1"
     ],
-    "oneAnswer": false,
+    "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "eaten",
-      "obviousWithoutReading": false
+      "choice": "Wentworth said he must wish her good night and get home fast.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "destroyed",
-      "obviousWithoutReading": false
+      "choice": "After a brief delay, she turned and found Wentworth asking her to stay.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "absorbed",
-      "obviousWithoutReading": false
+      "choice": "After a brief delay, Wentworth turned and found her quickly saying goodbye.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "'Spent' is the intended and best answer. However, 'absorbed' has a common sense meaning 'used up or taken up', as in 'the task absorbed the afternoon', and in that sense it fits 'a few minutes... were inevitably consumed'. A strong student could defend it. Replace 'absorbed' with a lure that only carries the wrong sense, such as 'engrossed' (the 'consumed by jealousy' sense) or 'devoured'. 'Eaten' and 'destroyed' are good multiple-meaning lures as written."
+    "note": "The key paraphrases s1 correctly: the delay, her turning, and his hurried farewell. The first lure is accurate but paraphrases s2, not s1, so it is a good misreading lure. The 'stay' option contradicts 'farewell'. The reversed-roles option is a careful-reading lure."
    }
   ]
  },
@@ -435,17 +928,9 @@
  "noPassage": [
   {
    "id": "persuasion-t7-024#0",
-   "choice": "After a brief delay she could not avoid, she was free to turn and found Captain Wentworth saying a stiff, rushed goodbye.",
-   "confidence": 0.35,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "persuasion-t7-024#2",
-   "choice": "absorbed",
-   "confidence": 0.4,
+   "choice": "in control of herself again",
+   "confidence": 0.5,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -453,10 +938,53 @@
   },
   {
    "id": "persuasion-t7-024#1",
-   "choice": "is eager to leave and is holding back his feelings.",
-   "confidence": 0.7,
+   "choice": "kept his feelings back while also rushing to go",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-024#2",
+   "choice": "After a brief delay, she turned and found Wentworth quickly saying goodbye.",
+   "confidence": 0.75,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "persuasion-t7-024#0",
+   "choice": "in control of herself again",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-024#1",
+   "choice": "kept his feelings back while also rushing to go",
+   "confidence": 0.7,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-024#2",
+   "choice": "After a brief delay, she turned and found Wentworth quickly saying goodbye.",
+   "confidence": 0.7,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

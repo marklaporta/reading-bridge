@@ -1,7 +1,7 @@
 {
  "id": "pride-and-prejudice-t7-017",
  "band": "T7",
- "rerun": true,
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -466,6 +466,450 @@
      }
     }
    ]
+  },
+  {
+   "rerun": true,
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "Sentence 3 is a long sentence with several parallel clauses (dividing them, exposing one, the other, involving both) that is well suited to a paraphrase question."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "'Part' in 'the part you acted' means a role played, not a portion, and the verb 'acted' tells the reader which meaning fits."
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The repeated 'You dare not, you cannot deny' builds a forceful, certain tone of accusation."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states what the speaker claims in the sentence beginning 'You dare not, you cannot deny'?",
+      "answer": "The listener did the most to separate two people, bringing blame on one and pain to both.",
+      "lures": [
+       [
+        "The listener did little to separate two people, yet was still blamed for the pain both felt.",
+        "opposite"
+       ],
+       [
+        "The listener did the most to ruin a young man, cheating him of his rights and his future.",
+        "plausible"
+       ],
+       [
+        "The listener did the most to insult the speaker, mocking her family and her lower standing.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 3 calls the listener the 'principal' means of 'dividing them', which exposed one to blame and 'involv[ed] them both in misery'."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the second sentence, 'part' most nearly means",
+      "answer": "role",
+      "lures": [
+       [
+        "share",
+        "close"
+       ],
+       [
+        "duty",
+        "plausible"
+       ],
+       [
+        "side",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "A 'part' that someone 'acted' is a role they played, so 'role' fits the sentence."
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "prompt": "In the last sentence, the repeated phrase 'You dare not, you cannot deny' mainly gives the speaker's words a tone that is",
+      "answer": "forceful and certain",
+      "lures": [
+       [
+        "cold and detached",
+        "opposite"
+       ],
+       [
+        "bold and mocking",
+        "close"
+       ],
+       [
+        "grave and sorrowful",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "By saying twice that the listener cannot deny the charge, the speaker shows complete confidence and presses the accusation hard."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "original": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states what the speaker claims in the sentence beginning 'You dare not, you cannot deny'?",
+      "answer": "The listener did the most to separate two people, bringing blame on one and pain to both.",
+      "lures": [
+       [
+        "The listener tried to bring two people together, but the world mocked them both anyway.",
+        "opposite"
+       ],
+       [
+        "One of the two people chose to leave the other, and the listener was blamed unfairly.",
+        "plausible"
+       ],
+       [
+        "The listener was mocked by the world after the listener's own hopes were let down.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 3 calls the listener the 'principal' means of 'dividing them', which exposed one to blame and 'involv[ed] them both in misery'."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the second sentence, 'part' most nearly means",
+      "answer": "role",
+      "lures": [
+       [
+        "portion",
+        "close"
+       ],
+       [
+        "piece",
+        "plausible"
+       ],
+       [
+        "division",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "A 'part' that someone 'acted' is a role they played, so 'role' fits the sentence."
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "prompt": "In the last sentence, the repeated phrase 'You dare not, you cannot deny' mainly gives the speaker's words a tone that is",
+      "answer": "forceful and certain",
+      "lures": [
+       [
+        "hesitant and unsure",
+        "opposite"
+       ],
+       [
+        "playful and teasing",
+        "plausible"
+       ],
+       [
+        "angry but doubtful",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "By saying twice that the listener cannot deny the charge, the speaker shows complete confidence and presses the accusation hard."
+     }
+    ],
+    "rounds": [
+     {
+      "checks": [
+       {
+        "n": 1,
+        "choice": "The listener did the most to separate two people, bringing blame on one and pain to both.",
+        "confidence": 0.9,
+        "basis": "recall",
+        "why": "In Pride and Prejudice, Elizabeth tells Darcy he was the principal means of dividing Jane and Bingley, exposing one to censure and both to misery.",
+        "key": true
+       },
+       {
+        "n": 2,
+        "choice": "role",
+        "confidence": 0.85,
+        "basis": "recall",
+        "why": "Elizabeth speaks of 'the unjust and ungenerous part you acted there,' meaning the role Darcy played.",
+        "key": true
+       },
+       {
+        "n": 3,
+        "choice": "forceful and certain",
+        "confidence": 0.9,
+        "basis": "wording",
+        "why": "Repeating 'dare not, cannot deny' insists on the point, which signals certainty and force rather than doubt or play.",
+        "key": true
+       }
+      ],
+      "rewrote": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "checks": [
+       {
+        "n": 1,
+        "choice": "The listener did the most to separate two people, bringing blame on one and pain to both.",
+        "confidence": 0.85,
+        "basis": "recall",
+        "why": "This is Elizabeth to Darcy in Pride and Prejudice, calling him the principal means of dividing Jane and Bingley, exposing one to censure and both to misery.",
+        "key": true
+       },
+       {
+        "n": 2,
+        "choice": "role",
+        "confidence": 0.8,
+        "basis": "recall",
+        "why": "The sentence is 'the unjust and ungenerous part you acted there', where a part that is acted means a role.",
+        "key": true
+       },
+       {
+        "n": 3,
+        "choice": "forceful and certain",
+        "confidence": 0.8,
+        "basis": "recall",
+        "why": "Elizabeth's repeated 'You dare not, you cannot deny' is an emphatic, confident accusation, not a plea or a weary complaint.",
+        "key": true
+       }
+      ],
+      "rewrote": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "checks": [
+       {
+        "n": 1,
+        "choice": "The listener did the most to separate two people, bringing blame on one and pain to both.",
+        "confidence": 0.9,
+        "basis": "recall",
+        "why": "In Pride and Prejudice, Elizabeth tells Darcy he was the principal means of dividing Jane and Bingley, exposing one to censure and both to misery.",
+        "key": true
+       },
+       {
+        "n": 2,
+        "choice": "role",
+        "confidence": 0.7,
+        "basis": "recall",
+        "why": "I believe the sentence is 'the unjust and ungenerous part you acted there,' where acting a part means playing a role.",
+        "key": true
+       },
+       {
+        "n": 3,
+        "choice": "forceful and certain",
+        "confidence": 0.8,
+        "basis": "knowledge",
+        "why": "Repeating a challenge like 'you dare not, you cannot' sounds insistent and sure, not cold, mocking or sorrowful.",
+        "key": true
+       }
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain passage (Elizabeth's accusation of Darcy in Pride and Prejudice). The formal phrasing is suitable for SAT-level readers aged 16 to 18.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The listener did the most to separate two people, bringing blame on one and pain to both.",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The listener did little to separate two people, yet was still blamed for the pain both felt.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "The listener did the most to insult the speaker, mocking her family and her lower standing.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "The listener did the most to ruin a young man, cheating him of his rights and his future.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "'Principal, if not the only means of dividing them' supports 'did the most to separate.' 'Censure... for caprice' maps to 'blame on one,' and 'misery of the acutest kind' maps to 'pain to both.' Choice A contradicts 'principal,' so it is not a strong lure. Choices C and D draw on other grievances from the novel that this excerpt never mentions, so they will not tempt a careless reader and may only distract readers who know the book. Consider a lure that misassigns the censure and derision, or one that says the listener only witnessed the separation."
+     },
+     {
+      "n": 2,
+      "choice": "role",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "duty",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "side",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "share",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "In 'the unjust and ungenerous part you acted,' 'part' pairs with 'acted' to mean a role played. 'Share' and 'side' are real senses of 'part' and work well as multiple-meaning lures. 'Duty' is weaker because nothing suggests an obligation."
+     },
+     {
+      "n": 3,
+      "choice": "forceful and certain",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "grave and sorrowful",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "cold and detached",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "bold and mocking",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The prompt's wording is inaccurate. 'You dare not, you cannot deny' appears only once, so it is not a 'repeated phrase.' The device is a doubled verb construction. Revise to something like 'the doubled wording \"You dare not, you cannot deny\".' The answer is still clear. 'Grave' fits partly, but 'sorrowful' does not fit an accusation. 'Bold' fits partly, but nothing in the passage is mocking. The derision mentioned belongs to 'the world,' not to the speaker, which makes this a good careless-reading lure."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pride-and-prejudice-t7-017#1",
+     "choice": "role",
+     "confidence": 0.45,
+     "basis": "guess",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "pride-and-prejudice-t7-017#2",
+     "choice": "forceful and certain",
+     "confidence": 0.8,
+     "basis": "wording",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "pride-and-prejudice-t7-017#0",
+     "choice": "The listener did the most to separate two people, bringing blame on one and pain to both.",
+     "confidence": 0.9,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "pride-and-prejudice-t7-017#1",
+     "choice": "role",
+     "confidence": 0.4,
+     "basis": "guess",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "pride-and-prejudice-t7-017#2",
+     "choice": "forceful and certain",
+     "confidence": 0.7,
+     "basis": "wording",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "pride-and-prejudice-t7-017#0",
+     "choice": "The listener did the most to separate two people, bringing blame on one and pain to both.",
+     "confidence": 0.92,
+     "basis": "recall",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -479,39 +923,39 @@
     "evidence": [
      "s3"
     ],
-    "why": "Sentence 3 is a long sentence with several parallel clauses (dividing them, exposing one, the other, involving both) that is well suited to a paraphrase question."
+    "why": "Sentence 3 is long and builds a complex charge of blame that readers can restate in plain words."
    },
    {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s2"
     ],
-    "why": "'Part' in 'the part you acted' means a role played, not a portion, and the verb 'acted' tells the reader which meaning fits."
+    "why": "In 'the unjust and ungenerous part you acted', 'part' means role, while 'portion' or 'separation' are other common meanings."
    },
    {
     "skill": "words.word-choice@T7",
     "evidence": [
      "s3"
     ],
-    "why": "The repeated 'You dare not, you cannot deny' builds a forceful, certain tone of accusation."
+    "why": "The repeated 'You dare not, you cannot deny' makes the speech forceful and accusing."
    }
   ],
   "questions": [
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states what the speaker claims in the sentence beginning 'You dare not, you cannot deny'?",
-    "answer": "The listener did the most to separate two people, bringing blame on one and pain to both.",
+    "prompt": "Which choice best states what the speaker claims in sentence 3?",
+    "answer": "The listener was mostly or wholly to blame for separating two people and making both unhappy.",
     "lures": [
      [
-      "The listener did little to separate two people, yet was still blamed for the pain both felt.",
-      "opposite"
+      "The speaker has every reason to think ill of the listener and will not excuse it.",
+      "true-irrelevant"
      ],
      [
-      "The listener did the most to ruin a young man, cheating him of his rights and his future.",
-      "plausible"
+      "The listener separated two people, which caused one of them some brief disappointment.",
+      "scope"
      ],
      [
-      "The listener did the most to insult the speaker, mocking her family and her lower standing.",
+      "The listener openly admits being mostly or wholly to blame for separating two people.",
       "plausible"
      ]
     ],
@@ -519,55 +963,55 @@
      "s3"
     ],
     "kind": "stated",
-    "explain": "Sentence 3 calls the listener the 'principal' means of 'dividing them', which exposed one to blame and 'involv[ed] them both in misery'."
+    "explain": "Sentence 3 calls the listener 'the principal, if not the only means of dividing them' and says this involved them 'both in misery.'"
    },
    {
     "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the second sentence, 'part' most nearly means",
+    "prompt": "As used in sentence 2, \"part\" most nearly means",
     "answer": "role",
     "lures": [
      [
+      "side",
+      "scope"
+     ],
+     [
+      "motive",
+      "true-irrelevant"
+     ],
+     [
       "share",
       "close"
-     ],
-     [
-      "duty",
-      "plausible"
-     ],
-     [
-      "side",
-      "plausible"
      ]
     ],
     "evidence": [
      "s2"
     ],
     "kind": "inferred",
-    "explain": "A 'part' that someone 'acted' is a role they played, so 'role' fits the sentence."
+    "explain": "In 'the unjust and ungenerous part you acted', 'part' is something a person acts, so it means a role."
    },
    {
     "skill": "words.word-choice@T7",
-    "prompt": "In the last sentence, the repeated phrase 'You dare not, you cannot deny' mainly gives the speaker's words a tone that is",
-    "answer": "forceful and certain",
+    "prompt": "The words \"You dare not, you cannot deny\" in sentence 3 mainly give the speech a tone that is",
+    "answer": "forceful and accusing",
     "lures": [
      [
-      "cold and detached",
-      "opposite"
+      "forceful but forgiving",
+      "half-right"
      ],
      [
-      "bold and mocking",
-      "close"
+      "unjust and ungenerous",
+      "true-irrelevant"
      ],
      [
-      "grave and sorrowful",
-      "plausible"
+      "angry but unsure",
+      "half-right"
      ]
     ],
     "evidence": [
      "s3"
     ],
     "kind": "inferred",
-    "explain": "By saying twice that the listener cannot deny the charge, the speaker shows complete confidence and presses the accusation hard."
+    "explain": "Repeating 'you dare not, you cannot' leaves the listener no room to deny the charge, so the tone is forceful and accusing."
    }
   ]
  },
@@ -583,22 +1027,23 @@
   }
  },
  "adv": {
+  "mode": "select",
   "original": [
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states what the speaker claims in the sentence beginning 'You dare not, you cannot deny'?",
-    "answer": "The listener did the most to separate two people, bringing blame on one and pain to both.",
+    "prompt": "Which choice best states what the speaker claims in sentence 3?",
+    "answer": "The listener was mostly or wholly to blame for separating two people and making both unhappy.",
     "lures": [
      [
-      "The listener tried to bring two people together, but the world mocked them both anyway.",
+      "The listener tried hard to bring two people together but failed in the end.",
       "opposite"
      ],
      [
-      "One of the two people chose to leave the other, and the listener was blamed unfairly.",
-      "plausible"
+      "The world blamed two people unfairly, though the listener played no role in it.",
+      "half-right"
      ],
      [
-      "The listener was mocked by the world after the listener's own hopes were let down.",
+      "One of the two people was fickle and unstable, so the separation was deserved.",
       "word-match"
      ]
     ],
@@ -606,39 +1051,39 @@
      "s3"
     ],
     "kind": "stated",
-    "explain": "Sentence 3 calls the listener the 'principal' means of 'dividing them', which exposed one to blame and 'involv[ed] them both in misery'."
+    "explain": "Sentence 3 calls the listener 'the principal, if not the only means of dividing them' and says this involved them 'both in misery.'"
    },
    {
     "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the second sentence, 'part' most nearly means",
+    "prompt": "As used in sentence 2, \"part\" most nearly means",
     "answer": "role",
     "lures": [
      [
       "portion",
-      "close"
-     ],
-     [
-      "piece",
       "plausible"
      ],
      [
-      "division",
-      "word-match"
+      "separation",
+      "plausible"
+     ],
+     [
+      "share",
+      "close"
      ]
     ],
     "evidence": [
      "s2"
     ],
     "kind": "inferred",
-    "explain": "A 'part' that someone 'acted' is a role they played, so 'role' fits the sentence."
+    "explain": "In 'the unjust and ungenerous part you acted', 'part' is something a person acts, so it means a role."
    },
    {
     "skill": "words.word-choice@T7",
-    "prompt": "In the last sentence, the repeated phrase 'You dare not, you cannot deny' mainly gives the speaker's words a tone that is",
-    "answer": "forceful and certain",
+    "prompt": "The words \"You dare not, you cannot deny\" in sentence 3 mainly give the speech a tone that is",
+    "answer": "forceful and accusing",
     "lures": [
      [
-      "hesitant and unsure",
+      "polite and hesitant",
       "opposite"
      ],
      [
@@ -646,110 +1091,189 @@
       "plausible"
      ],
      [
-      "angry but doubtful",
-      "close"
+      "angry but unsure",
+      "half-right"
      ]
     ],
     "evidence": [
      "s3"
     ],
     "kind": "inferred",
-    "explain": "By saying twice that the listener cannot deny the charge, the speaker shows complete confidence and presses the accusation hard."
+    "explain": "Repeating 'you dare not, you cannot' leaves the listener no room to deny the charge, so the tone is forceful and accusing."
    }
   ],
-  "rounds": [
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The speaker has every reason to think ill of the listener and will not excuse it.",
+       "true-irrelevant"
+      ],
+      [
+       "The listener separated two people, which caused one of them some brief disappointment.",
+       "scope"
+      ],
+      [
+       "The listener was mostly to blame for separating two people, but both are happier apart.",
+       "half-right"
+      ],
+      [
+       "The two people were mostly to blame for parting and for making the listener unhappy.",
+       "reversed"
+      ],
+      [
+       "The listener openly admits being mostly or wholly to blame for separating two people.",
+       "plausible"
+      ],
+      [
+       "The listener was the only one who warned two people about the world's harsh censure.",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "motive",
+       "true-irrelevant"
+      ],
+      [
+       "side",
+       "scope"
+      ],
+      [
+       "lines",
+       "scope"
+      ],
+      [
+       "spectator",
+       "reversed"
+      ],
+      [
+       "piece",
+       "literal"
+      ],
+      [
+       "region",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "forceful but forgiving",
+       "half-right"
+      ],
+      [
+       "defensive and guilty",
+       "reversed"
+      ],
+      [
+       "mildly disapproving",
+       "scope"
+      ],
+      [
+       "unjust and ungenerous",
+       "true-irrelevant"
+      ],
+      [
+       "sorrowful and pleading",
+       "plausible"
+      ],
+      [
+       "calm and reasoning",
+       "opposite"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
    {
-    "checks": [
-     {
-      "n": 1,
-      "choice": "The listener did the most to separate two people, bringing blame on one and pain to both.",
-      "confidence": 0.9,
-      "basis": "recall",
-      "why": "In Pride and Prejudice, Elizabeth tells Darcy he was the principal means of dividing Jane and Bingley, exposing one to censure and both to misery.",
-      "key": true
-     },
-     {
-      "n": 2,
-      "choice": "role",
-      "confidence": 0.85,
-      "basis": "recall",
-      "why": "Elizabeth speaks of 'the unjust and ungenerous part you acted there,' meaning the role Darcy played.",
-      "key": true
-     },
-     {
-      "n": 3,
-      "choice": "forceful and certain",
-      "confidence": 0.9,
-      "basis": "wording",
-      "why": "Repeating 'dare not, cannot deny' insists on the point, which signals certainty and force rather than doubt or play.",
-      "key": true
-     }
+    "n": 1,
+    "options": [
+     "The listener was the only one who warned two people about the world's harsh censure.",
+     "The world blamed two people unfairly, though the listener played no role in it.",
+     "The listener tried hard to bring two people together but failed in the end.",
+     "The listener openly admits being mostly or wholly to blame for separating two people.",
+     "The listener separated two people, which caused one of them some brief disappointment.",
+     "The listener was mostly to blame for separating two people, but both are happier apart.",
+     "The speaker has every reason to think ill of the listener and will not excuse it.",
+     "The listener was mostly or wholly to blame for separating two people and making both unhappy.",
+     "One of the two people was fickle and unstable, so the separation was deserved.",
+     "The two people were mostly to blame for parting and for making the listener unhappy."
     ],
-    "rewrote": [
-     1,
-     2,
-     3
+    "probs": [
+     0.01,
+     0.01,
+     0.01,
+     0.06,
+     0.03,
+     0.02,
+     0.04,
+     0.8,
+     0.01,
+     0.01
     ]
    },
    {
-    "checks": [
-     {
-      "n": 1,
-      "choice": "The listener did the most to separate two people, bringing blame on one and pain to both.",
-      "confidence": 0.85,
-      "basis": "recall",
-      "why": "This is Elizabeth to Darcy in Pride and Prejudice, calling him the principal means of dividing Jane and Bingley, exposing one to censure and both to misery.",
-      "key": true
-     },
-     {
-      "n": 2,
-      "choice": "role",
-      "confidence": 0.8,
-      "basis": "recall",
-      "why": "The sentence is 'the unjust and ungenerous part you acted there', where a part that is acted means a role.",
-      "key": true
-     },
-     {
-      "n": 3,
-      "choice": "forceful and certain",
-      "confidence": 0.8,
-      "basis": "recall",
-      "why": "Elizabeth's repeated 'You dare not, you cannot deny' is an emphatic, confident accusation, not a plea or a weary complaint.",
-      "key": true
-     }
+    "n": 2,
+    "options": [
+     "role",
+     "side",
+     "lines",
+     "piece",
+     "share",
+     "motive",
+     "region",
+     "spectator",
+     "separation",
+     "portion"
     ],
-    "rewrote": [
-     1,
-     2,
-     3
+    "probs": [
+     0.86,
+     0.03,
+     0.01,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.02
     ]
    },
    {
-    "checks": [
-     {
-      "n": 1,
-      "choice": "The listener did the most to separate two people, bringing blame on one and pain to both.",
-      "confidence": 0.9,
-      "basis": "recall",
-      "why": "In Pride and Prejudice, Elizabeth tells Darcy he was the principal means of dividing Jane and Bingley, exposing one to censure and both to misery.",
-      "key": true
-     },
-     {
-      "n": 2,
-      "choice": "role",
-      "confidence": 0.7,
-      "basis": "recall",
-      "why": "I believe the sentence is 'the unjust and ungenerous part you acted there,' where acting a part means playing a role.",
-      "key": true
-     },
-     {
-      "n": 3,
-      "choice": "forceful and certain",
-      "confidence": 0.8,
-      "basis": "knowledge",
-      "why": "Repeating a challenge like 'you dare not, you cannot' sounds insistent and sure, not cold, mocking or sorrowful.",
-      "key": true
-     }
+    "n": 3,
+    "options": [
+     "calm and reasoning",
+     "unjust and ungenerous",
+     "angry but unsure",
+     "polite and hesitant",
+     "mildly disapproving",
+     "sorrowful and pleading",
+     "defensive and guilty",
+     "forceful but forgiving",
+     "forceful and accusing",
+     "playful and teasing"
+    ],
+    "probs": [
+     0.01,
+     0.03,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.03,
+     0.86,
+     0.01
     ]
    }
   ],
@@ -757,11 +1281,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain passage (Elizabeth's accusation of Darcy in Pride and Prejudice). The formal phrasing is suitable for SAT-level readers aged 16 to 18.",
+  "appropriateNote": "A short, serious accusatory speech from Pride and Prejudice (Elizabeth to Darcy). The vocabulary and syntax suit SAT readers. The context is not identified, but the questions do not depend on it.",
   "questions": [
    {
     "n": 1,
-    "choice": "The listener did the most to separate two people, bringing blame on one and pain to both.",
+    "choice": "The listener was mostly or wholly to blame for separating two people and making both unhappy.",
     "evidence": [
      "s3"
     ],
@@ -770,22 +1294,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The listener did little to separate two people, yet was still blamed for the pain both felt.",
+      "choice": "The listener openly admits being mostly or wholly to blame for separating two people.",
       "obviousWithoutReading": false,
-      "temptingWithText": false
+      "temptingWithText": true
      },
      {
-      "choice": "The listener did the most to insult the speaker, mocking her family and her lower standing.",
+      "choice": "The listener separated two people, which caused one of them some brief disappointment.",
       "obviousWithoutReading": false,
-      "temptingWithText": false
+      "temptingWithText": true
      },
      {
-      "choice": "The listener did the most to ruin a young man, cheating him of his rights and his future.",
+      "choice": "The speaker has every reason to think ill of the listener and will not excuse it.",
       "obviousWithoutReading": false,
-      "temptingWithText": false
+      "temptingWithText": true
      }
     ],
-    "note": "'Principal, if not the only means of dividing them' supports 'did the most to separate.' 'Censure... for caprice' maps to 'blame on one,' and 'misery of the acutest kind' maps to 'pain to both.' Choice A contradicts 'principal,' so it is not a strong lure. Choices C and D draw on other grievances from the novel that this excerpt never mentions, so they will not tempt a careless reader and may only distract readers who know the book. Consider a lure that misassigns the censure and derision, or one that says the listener only witnessed the separation."
+    "note": "Choice A misreads 'You dare not, you cannot deny': the speaker insists the listener cannot deny it, not that the listener admitted it. Choice B understates the harm: the text says both suffered 'misery of the acutest kind,' not brief disappointment. Choice C paraphrases sentences 1–2 rather than sentence 3. 'Principal, if not the only means' supports 'mostly or wholly to blame.'"
    },
    {
     "n": 2,
@@ -798,11 +1322,6 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "duty",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     },
-     {
       "choice": "side",
       "obviousWithoutReading": false,
       "temptingWithText": true
@@ -811,13 +1330,18 @@
       "choice": "share",
       "obviousWithoutReading": false,
       "temptingWithText": true
+     },
+     {
+      "choice": "motive",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "In 'the unjust and ungenerous part you acted,' 'part' pairs with 'acted' to mean a role played. 'Share' and 'side' are real senses of 'part' and work well as multiple-meaning lures. 'Duty' is weaker because nothing suggests an obligation."
+    "note": "'The part you acted' is the theatrical idiom 'to act a part,' so 'role' is the only fit. 'Share' tempts readers who take the common 'portion' sense. 'Motive' tempts by word-matching, since it appears earlier in the same sentence. 'Side' is a weaker lure."
    },
    {
     "n": 3,
-    "choice": "forceful and certain",
+    "choice": "forceful and accusing",
     "evidence": [
      "s3"
     ],
@@ -826,59 +1350,27 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "grave and sorrowful",
+      "choice": "unjust and ungenerous",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "cold and detached",
+      "choice": "angry but unsure",
       "obviousWithoutReading": false,
       "temptingWithText": false
      },
      {
-      "choice": "bold and mocking",
+      "choice": "forceful but forgiving",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "The prompt's wording is inaccurate. 'You dare not, you cannot deny' appears only once, so it is not a 'repeated phrase.' The device is a doubled verb construction. Revise to something like 'the doubled wording \"You dare not, you cannot deny\".' The answer is still clear. 'Grave' fits partly, but 'sorrowful' does not fit an accusation. 'Bold' fits partly, but nothing in the passage is mocking. The derision mentioned belongs to 'the world,' not to the speaker, which makes this a good careless-reading lure."
+    "note": "Choice A is lifted verbatim from sentence 2 but describes the listener's conduct, not the speech's tone, so careless readers may pick it by word-matching. Choice B fails because the emphatic doubled 'dare not, cannot' signals certainty, not doubt. Choice C contradicts 'No motive can excuse' in sentence 2, though readers who stop at 'forceful' may be drawn in."
    }
   ]
  },
  "done": true,
  "noPassage": [
-  {
-   "id": "pride-and-prejudice-t7-017#1",
-   "choice": "role",
-   "confidence": 0.45,
-   "basis": "guess",
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "pride-and-prejudice-t7-017#2",
-   "choice": "forceful and certain",
-   "confidence": 0.8,
-   "basis": "wording",
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "pride-and-prejudice-t7-017#0",
-   "choice": "The listener did the most to separate two people, bringing blame on one and pain to both.",
-   "confidence": 0.9,
-   "basis": "recall",
-   "model": {
-    "model": "opus",
-    "effort": "medium"
-   }
-  }
- ],
- "noPassage2": [
   {
    "id": "pride-and-prejudice-t7-017#1",
    "choice": "role",
@@ -891,8 +1383,8 @@
   },
   {
    "id": "pride-and-prejudice-t7-017#2",
-   "choice": "forceful and certain",
-   "confidence": 0.7,
+   "choice": "forceful and accusing",
+   "confidence": 0.8,
    "basis": "wording",
    "model": {
     "model": "sonnet",
@@ -901,11 +1393,43 @@
   },
   {
    "id": "pride-and-prejudice-t7-017#0",
-   "choice": "The listener did the most to separate two people, bringing blame on one and pain to both.",
-   "confidence": 0.92,
+   "choice": "The listener was mostly or wholly to blame for separating two people and making both unhappy.",
+   "confidence": 0.7,
    "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "pride-and-prejudice-t7-017#0",
+   "choice": "The listener was mostly or wholly to blame for separating two people and making both unhappy.",
+   "confidence": 0.7,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "pride-and-prejudice-t7-017#1",
+   "choice": "share",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "pride-and-prejudice-t7-017#2",
+   "choice": "forceful and accusing",
+   "confidence": 0.7,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

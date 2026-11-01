@@ -1,6 +1,7 @@
 {
  "id": "great-expectations-t7-020",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -233,6 +234,239 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s5"
+      ],
+      "why": "Sentence 5 is a long, tricky hypothetical whose overall point can be restated in plain words."
+     },
+     {
+      "skill": "pov.stated-vs-meant@T7",
+      "evidence": [
+       "s1",
+       "s5"
+      ],
+      "why": "Estella talks about daylight and darkness, but she means being raised without love and then being asked to return it."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1",
+       "s3"
+      ],
+      "why": "Miss Havisham's outburst lets the reader infer why she is upset with Estella."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of Estella's question in sentence 5?",
+      "answer": "She cannot be blamed for lacking what she was never taught.",
+      "lures": [
+       [
+        "She secretly longs to leave the dark rooms for the daylight.",
+        "literal"
+       ],
+       [
+        "She blames herself for failing to love Miss Havisham properly.",
+        "opposite"
+       ],
+       [
+        "A child kept from daylight will grow up fearing it forever.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "Estella says a daughter kept from daylight could not be expected to understand it, which means she cannot be blamed for what she was never shown."
+     },
+     {
+      "skill": "pov.stated-vs-meant@T7",
+      "prompt": "When Estella describes a daughter who is kept from daylight, she is really talking about",
+      "answer": "being raised without love and then expected to give it",
+      "lures": [
+       [
+        "the actual darkness of the rooms where she grew up",
+        "literal"
+       ],
+       [
+        "her own plan to leave the house and live elsewhere",
+        "plausible"
+       ],
+       [
+        "being given great love and then failing to value it",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "Miss Havisham asks Estella to return her love (s1), and Estella answers with a daylight comparison that stands for the love she was never taught (s5)."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the passage, Miss Havisham is most likely upset because",
+      "answer": "Estella does not return the love she expects from her",
+      "lures": [
+       [
+        "Estella has asked to leave the house and never return",
+        "plausible"
+       ],
+       [
+        "Estella has openly called her a weak and foolish woman",
+        "reported"
+       ],
+       [
+        "she believes she has shown Estella too little love",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Miss Havisham asks whether it would be weakness to return her love (s1) and claims Estella would call it so (s3), which shows she feels her love is not returned."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A short Great Expectations excerpt on an emotional parent-child conflict. It suits readers aged 16 to 18. The wording is dated but clear. One thing may confuse readers: Miss Havisham's 'she' in s3 means Estella, and the excerpt gives no context for this.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "She cannot be blamed for lacking what she was never taught.",
+      "evidence": [
+       "s5",
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A child kept from daylight will grow up fearing it forever.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She blames herself for failing to love Miss Havisham properly.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She secretly longs to leave the dark rooms for the daylight.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key depends on reading s5 as an analogy, using the 'return my love' context in s1. A and D are literal misreadings of the image. B reverses where the blame falls. The answer overlaps heavily with Q2, since both hinge on the same daylight-equals-love reading."
+     },
+     {
+      "n": 2,
+      "choice": "being raised without love and then expected to give it",
+      "evidence": [
+       "s5",
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "being given great love and then failing to value it",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the actual darkness of the rooms where she grew up",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "her own plan to leave the house and live elsewhere",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "This is a good stated-versus-meant item. C is the literal reading, which is exactly the trap the skill should test. A is Miss Havisham's own framing in s1, so it is a strong lure but clearly not Estella's meaning. The item is close to redundant with Q1, so consider changing one of them to target a different point."
+     },
+     {
+      "n": 3,
+      "choice": "Estella does not return the love she expects from her",
+      "evidence": [
+       "s1",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Estella has asked to leave the house and never return",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Estella has openly called her a weak and foolish woman",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "she believes she has shown Estella too little love",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "B is a reasonable lure that draws on s1 and s3, but it is not defensible. Miss Havisham only imagines that Estella 'would call it' weakness, and nothing says Estella called her foolish. A has no support in the text. C reverses Miss Havisham's position. The answer is fairly close to stated in s1 ('return my love'), so this is a light inference for this level."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-020#0",
+     "choice": "She cannot be blamed for lacking what she was never taught.",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-020#1",
+     "choice": "being raised without love and then expected to give it",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-020#2",
+     "choice": "Estella does not return the love she expects from her",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -246,99 +480,99 @@
     "evidence": [
      "s5"
     ],
-    "why": "Sentence 5 is a long, tricky hypothetical whose overall point can be restated in plain words."
+    "why": "Sentence 5 is a long sentence that builds a comparison, and a question can ask readers to restate its point plainly."
    },
    {
-    "skill": "pov.stated-vs-meant@T7",
+    "skill": "words.word-choice@T7",
     "evidence": [
-     "s1",
-     "s5"
+     "s4"
     ],
-    "why": "Estella talks about daylight and darkness, but she means being raised without love and then being asked to return it."
+    "why": "The phrases 'in a musing way' and 'calm wonder' set Estella's thoughtful tone, which contrasts with Miss Havisham's outburst."
    },
    {
     "skill": "infer.strongest-inference@T7",
     "evidence": [
      "s1",
-     "s3"
+     "s4",
+     "s5"
     ],
-    "why": "Miss Havisham's outburst lets the reader infer why she is upset with Estella."
+    "why": "Estella's comparison implies, without saying so directly, that Miss Havisham's own way of raising her explains what Miss Havisham now complains about."
    }
   ],
   "questions": [
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main point of Estella's question in sentence 5?",
-    "answer": "She cannot be blamed for lacking what she was never taught.",
+    "prompt": "Which choice best states the main point Estella makes in sentence 5?",
+    "answer": "Someone kept from a thing all her life cannot be expected to understand it.",
     "lures": [
      [
-      "She secretly longs to leave the dark rooms for the daylight.",
-      "literal"
+      "No person can ever understand anything she has not seen for herself.",
+      "scope"
      ],
      [
-      "She blames herself for failing to love Miss Havisham properly.",
-      "opposite"
+      "Someone kept from a thing all her life will understand it once it is explained.",
+      "half-right"
      ],
      [
-      "A child kept from daylight will grow up fearing it forever.",
-      "plausible"
+      "Someone kept from a thing all her life will secretly long to understand it.",
+      "close"
      ]
     ],
     "evidence": [
      "s5"
     ],
     "kind": "inferred",
-    "explain": "Estella says a daughter kept from daylight could not be expected to understand it, which means she cannot be blamed for what she was never shown."
+    "explain": "In sentence 5, a daughter who never saw daylight is then expected to 'understand the daylight and know all about it,' and the guardian is the one left 'disappointed and angry.'"
    },
    {
-    "skill": "pov.stated-vs-meant@T7",
-    "prompt": "When Estella describes a daughter who is kept from daylight, she is really talking about",
-    "answer": "being raised without love and then expected to give it",
+    "skill": "words.word-choice@T7",
+    "prompt": "The phrases \"in a musing way\" and \"calm wonder\" in sentence 4 mainly show that Estella speaks",
+    "answer": "thoughtfully, as if slowly working out an idea",
     "lures": [
      [
-      "the actual darkness of the rooms where she grew up",
-      "literal"
+      "calmly, just after Miss Havisham's sharp outburst",
+      "true-irrelevant"
      ],
      [
-      "her own plan to leave the house and live elsewhere",
-      "plausible"
+      "thoughtfully, as if reciting a speech planned in advance",
+      "half-right"
      ],
      [
-      "being given great love and then failing to value it",
-      "opposite"
+      "dreamily, as if her mind had drifted somewhere else",
+      "close"
      ]
     ],
     "evidence": [
-     "s1",
-     "s5"
+     "s4"
     ],
     "kind": "inferred",
-    "explain": "Miss Havisham asks Estella to return her love (s1), and Estella answers with a daylight comparison that stands for the love she was never taught (s5)."
+    "explain": "'Musing' and 'calm wonder,' together with 'I begin to think,' show Estella calmly reasoning her way to an idea."
    },
    {
     "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the passage, Miss Havisham is most likely upset because",
-    "answer": "Estella does not return the love she expects from her",
+    "prompt": "Based on sentences 1, 4 and 5, Estella's comparison most strongly suggests that the lack of love Miss Havisham complains about is",
+    "answer": "a result of the way Miss Havisham herself raised her",
     "lures": [
      [
-      "Estella has asked to leave the house and never return",
+      "a matter of Estella's own nature, not her upbringing",
+      "reversed"
+     ],
+     [
+      "the complaint Miss Havisham makes in sentence 1",
+      "true-irrelevant"
+     ],
+     [
+      "a fair response to Estella's cold treatment of others",
       "plausible"
-     ],
-     [
-      "Estella has openly called her a weak and foolish woman",
-      "reported"
-     ],
-     [
-      "she believes she has shown Estella too little love",
-      "opposite"
      ]
     ],
     "evidence": [
      "s1",
-     "s3"
+     "s4",
+     "s5"
     ],
     "kind": "inferred",
-    "explain": "Miss Havisham asks whether it would be weakness to return her love (s1) and claims Estella would call it so (s3), which shows she feels her love is not returned."
+    "explain": "Miss Havisham complains that her love is not returned (s1), and Estella answers that a guardian who kept a daughter from daylight cannot fairly be angry when the daughter does not understand it (s5)."
    }
   ]
  },
@@ -353,105 +587,371 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "A short Great Expectations excerpt on an emotional parent-child conflict. It suits readers aged 16 to 18. The wording is dated but clear. One thing may confuse readers: Miss Havisham's 'she' in s3 means Estella, and the excerpt gives no context for this.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point Estella makes in sentence 5?",
+    "answer": "Someone kept from a thing all her life cannot be expected to understand it.",
+    "lures": [
+     [
+      "Someone kept in dark rooms will come to love daylight more than others.",
+      "word-match"
+     ],
+     [
+      "Someone who learns about daylight will become angry at the one who raised her.",
+      "reversed"
+     ],
+     [
+      "Someone raised alone will always choose to stay with the one who raised her.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s5"
+    ],
+    "kind": "inferred",
+    "explain": "In sentence 5, a daughter who never saw daylight is then expected to 'understand the daylight and know all about it,' and the guardian is the one left 'disappointed and angry.'"
+   },
+   {
+    "skill": "words.word-choice@T7",
+    "prompt": "The phrases \"in a musing way\" and \"calm wonder\" in sentence 4 mainly show that Estella speaks",
+    "answer": "thoughtfully, as if slowly working out an idea",
+    "lures": [
+     [
+      "bitterly, as if trying to hurt Miss Havisham",
+      "plausible"
+     ],
+     [
+      "fearfully, as if worried about Miss Havisham's anger",
+      "plausible"
+     ],
+     [
+      "wildly, with the same strong feeling as Miss Havisham",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "'Musing' and 'calm wonder,' together with 'I begin to think,' show Estella calmly reasoning her way to an idea."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on sentences 1, 4 and 5, Estella's comparison most strongly suggests that the lack of love Miss Havisham complains about is",
+    "answer": "a result of the way Miss Havisham herself raised her",
+    "lures": [
+     [
+      "a fair response to Estella's cold treatment of others",
+      "plausible"
+     ],
+     [
+      "the reason Estella was kept away from daylight at first",
+      "reversed"
+     ],
+     [
+      "a sign that Miss Havisham regrets keeping the rooms dark",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s4",
+     "s5"
+    ],
+    "kind": "inferred",
+    "explain": "Miss Havisham complains that her love is not returned (s1), and Estella answers that a guardian who kept a daughter from daylight cannot fairly be angry when the daughter does not understand it (s5)."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Miss Havisham is angry that her daughter does not return her love.",
+       "true-irrelevant"
+      ],
+      [
+       "No person can ever understand anything she has not seen for herself.",
+       "scope"
+      ],
+      [
+       "Someone kept from a thing all her life will understand it once it is explained.",
+       "half-right"
+      ],
+      [
+       "Someone kept from a thing all her life is to blame for not understanding it.",
+       "reversed"
+      ],
+      [
+       "Someone kept from a thing all her life will secretly long to understand it.",
+       "close"
+      ],
+      [
+       "Someone raised in dark rooms has never once seen another person's face.",
+       "literal"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "calmly, just after Miss Havisham's sharp outburst",
+       "true-irrelevant"
+      ],
+      [
+       "calmly, as she always speaks throughout the novel",
+       "scope"
+      ],
+      [
+       "thoughtfully, as if reciting a speech planned in advance",
+       "half-right"
+      ],
+      [
+       "slowly, as if Miss Havisham were explaining the idea to her",
+       "reversed"
+      ],
+      [
+       "dreamily, as if her mind had drifted somewhere else",
+       "close"
+      ],
+      [
+       "quickly, as if the answer were already plain to her",
+       "opposite"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "a matter of Estella's own nature, not her upbringing",
+       "reversed"
+      ],
+      [
+       "a result of the love Miss Havisham showed her daily",
+       "half-right"
+      ],
+      [
+       "a result of the way all children are raised by parents",
+       "scope"
+      ],
+      [
+       "the complaint Miss Havisham makes in sentence 1",
+       "true-irrelevant"
+      ],
+      [
+       "something Miss Havisham did nothing to bring about",
+       "opposite"
+      ],
+      [
+       "a passing mood that Estella will soon grow out of",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
    {
     "n": 1,
-    "choice": "She cannot be blamed for lacking what she was never taught.",
-    "evidence": [
-     "s5",
-     "s1"
+    "options": [
+     "Someone kept from a thing all her life is to blame for not understanding it.",
+     "Someone raised alone will always choose to stay with the one who raised her.",
+     "Someone kept in dark rooms will come to love daylight more than others.",
+     "Someone kept from a thing all her life will secretly long to understand it.",
+     "Someone raised in dark rooms has never once seen another person's face.",
+     "Someone kept from a thing all her life will understand it once it is explained.",
+     "Someone who learns about daylight will become angry at the one who raised her.",
+     "Someone kept from a thing all her life cannot be expected to understand it.",
+     "No person can ever understand anything she has not seen for herself.",
+     "Miss Havisham is angry that her daughter does not return her love."
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "A child kept from daylight will grow up fearing it forever.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "She blames herself for failing to love Miss Havisham properly.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "She secretly longs to leave the dark rooms for the daylight.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The key depends on reading s5 as an analogy, using the 'return my love' context in s1. A and D are literal misreadings of the image. B reverses where the blame falls. The answer overlaps heavily with Q2, since both hinge on the same daylight-equals-love reading."
+    "probs": [
+     0.03,
+     0.02,
+     0.03,
+     0.04,
+     0.02,
+     0.03,
+     0.02,
+     0.75,
+     0.04,
+     0.02
+    ]
    },
    {
     "n": 2,
-    "choice": "being raised without love and then expected to give it",
-    "evidence": [
-     "s5",
-     "s1"
+    "options": [
+     "quickly, as if the answer were already plain to her",
+     "thoughtfully, as if reciting a speech planned in advance",
+     "slowly, as if Miss Havisham were explaining the idea to her",
+     "fearfully, as if worried about Miss Havisham's anger",
+     "dreamily, as if her mind had drifted somewhere else",
+     "bitterly, as if trying to hurt Miss Havisham",
+     "calmly, as she always speaks throughout the novel",
+     "calmly, just after Miss Havisham's sharp outburst",
+     "thoughtfully, as if slowly working out an idea",
+     "wildly, with the same strong feeling as Miss Havisham"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "being given great love and then failing to value it",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "the actual darkness of the rooms where she grew up",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "her own plan to leave the house and live elsewhere",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "This is a good stated-versus-meant item. C is the literal reading, which is exactly the trap the skill should test. A is Miss Havisham's own framing in s1, so it is a strong lure but clearly not Estella's meaning. The item is close to redundant with Q1, so consider changing one of them to target a different point."
+    "probs": [
+     0.02,
+     0.04,
+     0.02,
+     0.02,
+     0.06,
+     0.02,
+     0.03,
+     0.07,
+     0.7,
+     0.02
+    ]
    },
    {
     "n": 3,
-    "choice": "Estella does not return the love she expects from her",
+    "options": [
+     "a fair response to Estella's cold treatment of others",
+     "a matter of Estella's own nature, not her upbringing",
+     "a result of the way all children are raised by parents",
+     "the reason Estella was kept away from daylight at first",
+     "a passing mood that Estella will soon grow out of",
+     "a result of the way Miss Havisham herself raised her",
+     "the complaint Miss Havisham makes in sentence 1",
+     "a result of the love Miss Havisham showed her daily",
+     "a sign that Miss Havisham regrets keeping the rooms dark",
+     "something Miss Havisham did nothing to bring about"
+    ],
+    "probs": [
+     0.03,
+     0.04,
+     0.03,
+     0.02,
+     0.02,
+     0.75,
+     0.04,
+     0.02,
+     0.02,
+     0.03
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Public-domain excerpt from Dickens's Great Expectations. The content and the long conditional sentence in s5 suit SAT-level readers aged 16 to 18.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Someone kept from a thing all her life cannot be expected to understand it.",
     "evidence": [
-     "s1",
-     "s3"
+     "s5"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Estella has asked to leave the house and never return",
-      "obviousWithoutReading": false
+      "choice": "Someone kept from a thing all her life will secretly long to understand it.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Estella has openly called her a weak and foolish woman",
-      "obviousWithoutReading": false
+      "choice": "Someone kept from a thing all her life will understand it once it is explained.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "she believes she has shown Estella too little love",
-      "obviousWithoutReading": false
+      "choice": "No person can ever understand anything she has not seen for herself.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "B is a reasonable lure that draws on s1 and s3, but it is not defensible. Miss Havisham only imagines that Estella 'would call it' weakness, and nothing says Estella called her foolish. A has no support in the text. C reverses Miss Havisham's position. The answer is fairly close to stated in s1 ('return my love'), so this is a light inference for this level."
+    "note": "S5 is a rhetorical question: if you kept her in the dark and then wanted her to understand daylight, you would be disappointed and angry. That implies such understanding cannot reasonably be expected. Lure B could catch readers who stop at 'wanted her to understand the daylight.' Lure D overgeneralizes Estella's specific claim into a universal one, which is a fair SAT-style lure. Lure A has no basis in the text and is weak, though not absurd."
+   },
+   {
+    "n": 2,
+    "choice": "thoughtfully, as if slowly working out an idea",
+    "evidence": [
+     "s4"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "thoughtfully, as if reciting a speech planned in advance",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "dreamily, as if her mind had drifted somewhere else",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "calmly, just after Miss Havisham's sharp outburst",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "D is best. 'Musing' plus 'I begin to think... that I almost understand' shows an idea being worked out in real time, and that also rules out A ('planned in advance'). C is a strong near-miss. 'Calm wonder' does show calm, and s1 is an exclamation, so C is partly true, but it ignores 'musing' and relies on the timing word 'after' rather than the two quoted phrases. It is defensible only as a partial reading, so D wins as 'mainly.' Consider changing C's second half so it is clearly unsupported, for example 'calmly, as if she did not care about Miss Havisham's words.' That would remove any ambiguity. B works as a lure because 'musing' can suggest dreaminess, but Estella stays fully on topic."
+   },
+   {
+    "n": 3,
+    "choice": "a result of the way Miss Havisham herself raised her",
+    "evidence": [
+     "s1",
+     "s3",
+     "s4",
+     "s5"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "a fair response to Estella's cold treatment of others",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "a matter of Estella's own nature, not her upbringing",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "the complaint Miss Havisham makes in sentence 1",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
+     }
+    ],
+    "note": "In s5, the adopted daughter raised in darkness stands for Estella, and the daylight stands for the love Miss Havisham now wants from her. So the lack of love comes from Miss Havisham's own upbringing of her. Lure D is circular: it just restates the stem ('the lack of love Miss Havisham complains about is the complaint Miss Havisham makes'). Anyone can rule it out without reading, so it adds nothing as a distractor and should be replaced, for example with 'a sign that Estella has never been told she was adopted.' Lure A is muddled, since a lack of love toward Miss Havisham being a 'response' to Estella's treatment of others makes little sense, and it is weak. B is a good lure because it reflects Miss Havisham's framing in s1 and s3."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "great-expectations-t7-020#0",
-   "choice": "She cannot be blamed for lacking what she was never taught.",
-   "confidence": 0.6,
+   "id": "great-expectations-t7-020#1",
+   "choice": "thoughtfully, as if slowly working out an idea",
+   "confidence": 0.5,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
    }
   },
   {
-   "id": "great-expectations-t7-020#1",
-   "choice": "being raised without love and then expected to give it",
+   "id": "great-expectations-t7-020#0",
+   "choice": "Someone kept from a thing all her life cannot be expected to understand it.",
    "confidence": 0.85,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
@@ -459,10 +959,43 @@
   },
   {
    "id": "great-expectations-t7-020#2",
-   "choice": "Estella does not return the love she expects from her",
+   "choice": "a result of the way Miss Havisham herself raised her",
    "confidence": 0.85,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "great-expectations-t7-020#0",
+   "choice": "Someone kept from a thing all her life cannot be expected to understand it.",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-020#1",
+   "choice": "thoughtfully, as if slowly working out an idea",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-020#2",
+   "choice": "a result of the way Miss Havisham herself raised her",
+   "confidence": 0.55,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

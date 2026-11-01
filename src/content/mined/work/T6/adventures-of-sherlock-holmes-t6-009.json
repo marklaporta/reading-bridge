@@ -1,6 +1,7 @@
 {
  "id": "adventures-of-sherlock-holmes-t6-009",
  "band": "T6",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -242,109 +243,343 @@
     }
    },
    "graphVersion": 1
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T6",
+      "evidence": [
+       "s8",
+       "s9"
+      ],
+      "why": "The text gives exact dates for the letter and the death."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "evidence": [
+       "s4"
+      ],
+      "why": "The narrator's words show he doubts the suicide verdict."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T6",
+      "evidence": [
+       "s4"
+      ],
+      "why": "s4 is a long, old-fashioned sentence whose meaning must be unpacked."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T6",
+      "prompt": "According to the text, on what date did the letter arrive?",
+      "answer": "March 10, 1883",
+      "lures": [
+       [
+        "May 2, 1883",
+        "other-character"
+       ],
+       [
+        "March 2, 1883",
+        "close"
+       ],
+       [
+        "May 10, 1883",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s8"
+      ],
+      "kind": "stated",
+      "explain": "s8 says the letter arrived on March 10, 1883."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "Which idea does the text support most strongly?",
+      "answer": "The narrator doubts that his uncle truly took his own life.",
+      "lures": [
+       [
+        "The narrator fully agrees with the jury's suicide verdict.",
+        "opposite"
+       ],
+       [
+        "The narrator is certain his uncle was killed by force.",
+        "plausible"
+       ],
+       [
+        "The narrator believes his uncle died of a sudden illness.",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "In s4 the narrator says he could hardly persuade himself his uncle had sought death."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T6",
+      "prompt": "What does sentence [s4] mean?",
+      "answer": "The narrator found it hard to believe his uncle would deliberately seek death.",
+      "lures": [
+       [
+        "The narrator easily accepted that his uncle chose to die.",
+        "opposite"
+       ],
+       [
+        "The narrator was sure his uncle feared death and drowned by accident.",
+        "close"
+       ],
+       [
+        "The narrator persuaded the jury that his uncle had killed himself.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "s4 says the narrator, knowing his uncle feared death, 'had much ado to persuade' himself his uncle sought it."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "March 10, 1883",
+      "evidence": [
+       "s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "May 2, 1883",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "May 10, 1883",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "March 2, 1883",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Clear literal detail directly stated in s8."
+     },
+     {
+      "n": 2,
+      "choice": "The narrator doubts that his uncle truly took his own life.",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The narrator is certain his uncle was killed by force.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The narrator fully agrees with the jury's suicide verdict.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The narrator believes his uncle died of a sudden illness.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s4 shows the narrator struggles to accept the suicide verdict; correctly tests inference."
+     },
+     {
+      "n": 3,
+      "choice": "The narrator found it hard to believe his uncle would deliberately seek death.",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The narrator easily accepted that his uncle chose to die.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The narrator persuaded the jury that his uncle had killed himself.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The narrator was sure his uncle feared death and drowned by accident.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Had much ado to persuade myself' means it was difficult to accept; the correct paraphrase of s4."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "adventures-of-sherlock-holmes-t6-009#0",
+     "choice": "May 2, 1883",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "adventures-of-sherlock-holmes-t6-009#2",
+     "choice": "The narrator found it hard to believe his uncle would deliberately seek death.",
+     "confidence": 0.55,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "adventures-of-sherlock-holmes-t6-009#1",
+     "choice": "The narrator doubts that his uncle truly took his own life.",
+     "confidence": 0.75,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Mentions a man found drowned and a jury verdict of 'suicide'. The death is reported briefly, with no graphic detail, so it is suitable for ages 14 to 16."
+   ]
   },
   "skills": [
    {
-    "skill": "details.key-details@T6",
+    "skill": "characters.sequence-cause@T6",
     "evidence": [
-     "s8",
-     "s9"
+     "s3"
     ],
-    "why": "The text gives exact dates for the letter and the death."
-   },
-   {
-    "skill": "infer.strongest-inference@T6",
-    "evidence": [
-     "s4"
-    ],
-    "why": "The narrator's words show he doubts the suicide verdict."
+    "why": "Sentence 3 gives the jury's reasons for its 'suicide' verdict: no sign of violence, shallow water and the uncle's known eccentricity."
    },
    {
     "skill": "sentences.sentence-meaning@T6",
     "evidence": [
      "s4"
     ],
-    "why": "s4 is a long, old-fashioned sentence whose meaning must be unpacked."
+    "why": "Sentence 4 is a long, old-fashioned sentence ('had much ado to persuade myself... gone out of his way to meet it') that readers must restate in plain words."
+   },
+   {
+    "skill": "infer.strongest-inference@T6",
+    "evidence": [
+     "s6",
+     "s7",
+     "s8",
+     "s9"
+    ],
+    "why": "Holmes calls the story remarkable and asks for both the letter date and the death date, which supports the inference that he suspects the two are linked."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T6",
-    "prompt": "According to the text, on what date did the letter arrive?",
-    "answer": "March 10, 1883",
+    "skill": "characters.sequence-cause@T6",
+    "prompt": "According to the passage, why did the jury decide that the uncle's death was a suicide?",
+    "answer": "There was no sign of violence, and he was known to be odd.",
     "lures": [
      [
-      "May 2, 1883",
-      "other-character"
+      "There was no sign of violence, and he had left a farewell note.",
+      "half-right"
      ],
      [
-      "March 2, 1883",
-      "close"
+      "He was found lying face down in a pool at the garden's foot.",
+      "true-irrelevant"
      ],
      [
-      "May 10, 1883",
+      "A letter he got weeks earlier had threatened to kill him.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s8"
+     "s3"
     ],
     "kind": "stated",
-    "explain": "s8 says the letter arrived on March 10, 1883."
-   },
-   {
-    "skill": "infer.strongest-inference@T6",
-    "prompt": "Which idea does the text support most strongly?",
-    "answer": "The narrator doubts that his uncle truly took his own life.",
-    "lures": [
-     [
-      "The narrator fully agrees with the jury's suicide verdict.",
-      "opposite"
-     ],
-     [
-      "The narrator is certain his uncle was killed by force.",
-      "plausible"
-     ],
-     [
-      "The narrator believes his uncle died of a sudden illness.",
-      "not-in-text"
-     ]
-    ],
-    "evidence": [
-     "s4"
-    ],
-    "kind": "inferred",
-    "explain": "In s4 the narrator says he could hardly persuade himself his uncle had sought death."
+    "explain": "Sentence 3 says there was no sign of violence and the jury considered his 'known eccentricity.'"
    },
    {
     "skill": "sentences.sentence-meaning@T6",
-    "prompt": "What does sentence [s4] mean?",
-    "answer": "The narrator found it hard to believe his uncle would deliberately seek death.",
+    "prompt": "In sentence 4, which begins \"But I, who knew how he winced from the very thought of death,\" what does the narrator mean?",
+    "answer": "He found it hard to believe his uncle chose to die.",
     "lures": [
      [
-      "The narrator easily accepted that his uncle chose to die.",
-      "opposite"
+      "He doubted the verdict and then proved the jury wrong in court.",
+      "half-right"
      ],
      [
-      "The narrator was sure his uncle feared death and drowned by accident.",
-      "close"
+      "He thought that no person in the world ever truly chooses death.",
+      "scope"
      ],
      [
-      "The narrator persuaded the jury that his uncle had killed himself.",
-      "word-match"
+      "He saw his uncle physically flinch whenever he went near death.",
+      "literal"
      ]
     ],
     "evidence": [
      "s4"
     ],
     "kind": "inferred",
-    "explain": "s4 says the narrator, knowing his uncle feared death, 'had much ado to persuade' himself his uncle sought it."
+    "explain": "'Had much ado to persuade myself' means he struggled to believe his uncle went 'out of his way to meet' death."
+   },
+   {
+    "skill": "infer.strongest-inference@T6",
+    "prompt": "Why does Holmes most likely ask for the date the letter arrived and the date of the death?",
+    "answer": "He thinks the letter and the death may be connected.",
+    "lures": [
+     [
+      "He thinks the letter matters, so he plans to drain the garden pool.",
+      "half-right"
+     ],
+     [
+      "He finds the client's story one of the most remarkable he has heard.",
+      "true-irrelevant"
+     ],
+     [
+      "He needs the dates to work out who wrote the letter.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s7",
+     "s8",
+     "s9"
+    ],
+    "kind": "inferred",
+    "explain": "Holmes calls the statement remarkable and asks for exactly these two dates, which suggests he suspects a link between them."
    }
   ]
  },
@@ -359,63 +594,297 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "characters.sequence-cause@T6",
+    "prompt": "According to the passage, why did the jury decide that the uncle's death was a suicide?",
+    "answer": "There was no sign of violence, and he was known to be odd.",
+    "lures": [
+     [
+      "He drowned in deep water far away from his own garden.",
+      "opposite"
+     ],
+     [
+      "A letter he got weeks earlier had threatened to kill him.",
+      "plausible"
+     ],
+     [
+      "The narrator said he winced at the very thought of death.",
+      "true-irrelevant"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 3 says there was no sign of violence and the jury considered his 'known eccentricity.'"
+   },
+   {
+    "skill": "sentences.sentence-meaning@T6",
+    "prompt": "In sentence 4, which begins \"But I, who knew how he winced from the very thought of death,\" what does the narrator mean?",
+    "answer": "He found it hard to believe his uncle chose to die.",
+    "lures": [
+     [
+      "He easily accepted that his uncle had taken his own life.",
+      "opposite"
+     ],
+     [
+      "He believed his uncle had gone out to meet a stranger.",
+      "literal"
+     ],
+     [
+      "He thought his uncle feared death because he was very ill.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "'Had much ado to persuade myself' means he struggled to believe his uncle went 'out of his way to meet' death."
+   },
+   {
+    "skill": "infer.strongest-inference@T6",
+    "prompt": "Why does Holmes most likely ask for the date the letter arrived and the date of the death?",
+    "answer": "He thinks the letter and the death may be connected.",
+    "lures": [
+     [
+      "He wants to prove the jury was right about the suicide.",
+      "opposite"
+     ],
+     [
+      "He is losing patience and wants the story to end soon.",
+      "word-match"
+     ],
+     [
+      "He needs the dates to work out who wrote the letter.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s7",
+     "s8",
+     "s9"
+    ],
+    "kind": "inferred",
+    "explain": "Holmes calls the statement remarkable and asks for exactly these two dates, which suggests he suspects a link between them."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He was found lying face down in a pool at the garden's foot.",
+       "true-irrelevant"
+      ],
+      [
+       "There was no sign of violence, and he had left a farewell note.",
+       "half-right"
+      ],
+      [
+       "The narrator was sure it was suicide, and the jury trusted his word.",
+       "reversed"
+      ],
+      [
+       "Everyone in the family agreed that he had long wanted to end his life.",
+       "scope"
+      ],
+      [
+       "Doctors found that he had swallowed poison before he fell into the water.",
+       "plausible"
+      ],
+      [
+       "His estate and £14,000 in the bank passed to the narrator's father.",
+       "true-irrelevant"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "He knew his uncle often went out drunk late at night.",
+       "true-irrelevant"
+      ],
+      [
+       "He doubted the verdict and then proved the jury wrong in court.",
+       "half-right"
+      ],
+      [
+       "The jury doubted it was suicide, but he was fully convinced.",
+       "reversed"
+      ],
+      [
+       "He thought that no person in the world ever truly chooses death.",
+       "scope"
+      ],
+      [
+       "He saw his uncle physically flinch whenever he went near death.",
+       "literal"
+      ],
+      [
+       "He was certain that a stranger had murdered his uncle that night.",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "He finds the client's story one of the most remarkable he has heard.",
+       "true-irrelevant"
+      ],
+      [
+       "He thinks the letter matters, so he plans to drain the garden pool.",
+       "half-right"
+      ],
+      [
+       "He thinks the death caused the letter to be sent seven weeks later.",
+       "reversed"
+      ],
+      [
+       "He wants to write down every single date the client mentions.",
+       "scope"
+      ],
+      [
+       "He believes the uncle drowned by accident while drunk that night.",
+       "plausible"
+      ],
+      [
+       "He is sure the letter writer killed the uncle on May 2nd.",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
    {
     "n": 1,
-    "choice": "March 10, 1883",
-    "evidence": [
-     "s8"
+    "options": [
+     "The narrator was sure it was suicide, and the jury trusted his word.",
+     "Doctors found that he had swallowed poison before he fell into the water.",
+     "A letter he got weeks earlier had threatened to kill him.",
+     "The narrator said he winced at the very thought of death.",
+     "There was no sign of violence, and he was known to be odd.",
+     "He drowned in deep water far away from his own garden.",
+     "He was found lying face down in a pool at the garden's foot.",
+     "His estate and £14,000 in the bank passed to the narrator's father.",
+     "Everyone in the family agreed that he had long wanted to end his life.",
+     "There was no sign of violence, and he had left a farewell note."
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "May 2, 1883",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "May 10, 1883",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "March 2, 1883",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Clear literal detail directly stated in s8."
+    "probs": [
+     0.02,
+     0.02,
+     0.03,
+     0.02,
+     0.75,
+     0.01,
+     0.05,
+     0.01,
+     0.03,
+     0.06
+    ]
    },
    {
     "n": 2,
-    "choice": "The narrator doubts that his uncle truly took his own life.",
-    "evidence": [
-     "s4"
+    "options": [
+     "He thought his uncle feared death because he was very ill.",
+     "He easily accepted that his uncle had taken his own life.",
+     "He believed his uncle had gone out to meet a stranger.",
+     "He doubted the verdict and then proved the jury wrong in court.",
+     "He knew his uncle often went out drunk late at night.",
+     "He was certain that a stranger had murdered his uncle that night.",
+     "The jury doubted it was suicide, but he was fully convinced.",
+     "He saw his uncle physically flinch whenever he went near death.",
+     "He found it hard to believe his uncle chose to die.",
+     "He thought that no person in the world ever truly chooses death."
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "The narrator is certain his uncle was killed by force.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The narrator fully agrees with the jury's suicide verdict.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The narrator believes his uncle died of a sudden illness.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "s4 shows the narrator struggles to accept the suicide verdict; correctly tests inference."
+    "probs": [
+     0.02,
+     0.02,
+     0.02,
+     0.03,
+     0.01,
+     0.04,
+     0.02,
+     0.06,
+     0.75,
+     0.03
+    ]
    },
    {
     "n": 3,
-    "choice": "The narrator found it hard to believe his uncle would deliberately seek death.",
+    "options": [
+     "He finds the client's story one of the most remarkable he has heard.",
+     "He wants to prove the jury was right about the suicide.",
+     "He thinks the death caused the letter to be sent seven weeks later.",
+     "He needs the dates to work out who wrote the letter.",
+     "He wants to write down every single date the client mentions.",
+     "He is losing patience and wants the story to end soon.",
+     "He is sure the letter writer killed the uncle on May 2nd.",
+     "He thinks the letter and the death may be connected.",
+     "He thinks the letter matters, so he plans to drain the garden pool.",
+     "He believes the uncle drowned by accident while drunk that night."
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.02,
+     0.08,
+     0.02,
+     0.01,
+     0.04,
+     0.75,
+     0.03,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Public-domain Sherlock Holmes passage about a death ruled a suicide. Nothing graphic. The older wording ('drunken sallies', 'had much ado', 'brought in a verdict') is manageable for ages 14 to 16, and Q2 quotes the hardest phrase and asks for its meaning.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "There was no sign of violence, and he was known to be odd.",
+    "evidence": [
+     "s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "A letter he got weeks earlier had threatened to kill him.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He was found lying face down in a pool at the garden's foot.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "There was no sign of violence, and he had left a farewell note.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "s3 gives the jury's reasons: no violence, shallow water, and 'his known eccentricity'. The key leaves out the shallow water but is still the only fully correct choice. The letter lure is tempting because a letter is mentioned in s7–s8, but the text never says what it contained. The pool lure is a true detail (s2), but it is not the jury's reason. The farewell-note lure has a correct first half and an invented second half."
+   },
+   {
+    "n": 2,
+    "choice": "He found it hard to believe his uncle chose to die.",
     "evidence": [
      "s4"
     ],
@@ -424,19 +893,53 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The narrator easily accepted that his uncle chose to die.",
-      "obviousWithoutReading": false
+      "choice": "He doubted the verdict and then proved the jury wrong in court.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The narrator persuaded the jury that his uncle had killed himself.",
-      "obviousWithoutReading": false
+      "choice": "He saw his uncle physically flinch whenever he went near death.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The narrator was sure his uncle feared death and drowned by accident.",
-      "obviousWithoutReading": false
+      "choice": "He thought that no person in the world ever truly chooses death.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "'Had much ado to persuade myself' means it was difficult to accept; the correct paraphrase of s4."
+    "note": "'Had much ado to persuade myself that he had gone out of his way to meet it' means he struggled to believe it was suicide. The 'flinch' lure is a literal misreading of 'winced'. The court lure adds an action the text never mentions, and s5 says 'The matter passed'. The 'no person' lure overgeneralizes from one man to everyone."
+   },
+   {
+    "n": 3,
+    "choice": "He thinks the letter and the death may be connected.",
+    "evidence": [
+     "s6",
+     "s7",
+     "s8",
+     "s9"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "He finds the client's story one of the most remarkable he has heard.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He needs the dates to work out who wrote the letter.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He thinks the letter matters, so he plans to drain the garden pool.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "Asking for exactly these two dates, and the text then noting they are 'seven weeks' apart, points to a suspected link between them. The 'remarkable' lure is a true statement from s6, but it explains why he interrupts, not why he wants these particular dates. That makes it the strongest lure, though C is clearly the better inference. The 'who wrote it' lure is a narrower guess with no support. The 'drain the pool' lure invents a plan; it is unlikely to fool anyone who has read the text, but it is not absurd enough to rule out without reading."
    }
   ]
  },
@@ -444,17 +947,9 @@
  "noPassage": [
   {
    "id": "adventures-of-sherlock-holmes-t6-009#0",
-   "choice": "May 2, 1883",
-   "confidence": 0.3,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "adventures-of-sherlock-holmes-t6-009#2",
-   "choice": "The narrator found it hard to believe his uncle would deliberately seek death.",
-   "confidence": 0.55,
+   "choice": "There was no sign of violence, and he was known to be odd.",
+   "confidence": 0.6,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -462,10 +957,53 @@
   },
   {
    "id": "adventures-of-sherlock-holmes-t6-009#1",
-   "choice": "The narrator doubts that his uncle truly took his own life.",
-   "confidence": 0.75,
+   "choice": "He found it hard to believe his uncle chose to die.",
+   "confidence": 0.9,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "adventures-of-sherlock-holmes-t6-009#2",
+   "choice": "He thinks the letter and the death may be connected.",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "adventures-of-sherlock-holmes-t6-009#0",
+   "choice": "There was no sign of violence, and he was known to be odd.",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "adventures-of-sherlock-holmes-t6-009#1",
+   "choice": "He found it hard to believe his uncle chose to die.",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "adventures-of-sherlock-holmes-t6-009#2",
+   "choice": "He thinks the letter and the death may be connected.",
+   "confidence": 0.7,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

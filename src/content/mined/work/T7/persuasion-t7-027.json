@@ -1,7 +1,7 @@
 {
  "id": "persuasion-t7-027",
  "band": "T7",
- "rerun": true,
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -228,6 +228,450 @@
      }
     }
    ]
+  },
+  {
+   "rerun": true,
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The passage is one long sentence with a tricky middle clause ('the consciousness of which vexed and embarrassed her'), so a paraphrase question fits naturally."
+     },
+     {
+      "skill": "characters.sequence-cause@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence states a clear cause and effect: noticing Captain Wentworth's gaze led her to regret saying so much."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Consciousness' has several meanings, and here it fits only one: being aware that she was being looked at."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states what the sentence means?",
+      "answer": "Knowing that a certain man was watching her made her sorry she had spoken so much.",
+      "lures": [
+       [
+        "Knowing that a certain man was avoiding her eyes made her sorry she had spoken so much.",
+        "opposite"
+       ],
+       [
+        "Knowing that a certain man was listening closely made her sorry she had spoken so much.",
+        "close"
+       ],
+       [
+        "Noticing that a certain man seemed offended made her sorry she had spoken so much.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence says that her awareness of Captain Wentworth looking at her 'vexed and embarrassed her' and made her 'regret that she had said so much.'"
+     },
+     {
+      "skill": "characters.sequence-cause@T7",
+      "prompt": "According to the sentence, what made her regret what she had said?",
+      "answer": "She became aware that Captain Wentworth was looking at her.",
+      "lures": [
+       [
+        "She became aware that Captain Wentworth was listening to her.",
+        "close"
+       ],
+       [
+        "She became aware that Captain Wentworth had turned away from her.",
+        "opposite"
+       ],
+       [
+        "She became aware that Captain Wentworth was smiling at her remark.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says she felt Captain Wentworth 'was looking at her,' and that awareness 'made her regret that she had said so much.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the sentence, \"consciousness\" most nearly means",
+      "answer": "awareness",
+      "lures": [
+       [
+        "suspicion",
+        "close"
+       ],
+       [
+        "memory",
+        "plausible"
+       ],
+       [
+        "guilt",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "She 'felt' that he was looking at her, so 'consciousness' here means her awareness of being watched."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "adv": {
+    "original": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states what the sentence means?",
+      "answer": "Knowing that a certain man was watching her made her sorry she had spoken so much.",
+      "lures": [
+       [
+        "She was pleased that Captain Wentworth was listening so closely to her short remark.",
+        "opposite"
+       ],
+       [
+        "She felt embarrassed because her remark had been far too long and complicated.",
+        "close"
+       ],
+       [
+        "Captain Wentworth was annoyed with her for saying more than she ought to have said.",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence says that her awareness of Captain Wentworth looking at her 'vexed and embarrassed her' and made her 'regret that she had said so much.'"
+     },
+     {
+      "skill": "characters.sequence-cause@T7",
+      "prompt": "According to the sentence, what made her regret what she had said?",
+      "answer": "She became aware that Captain Wentworth was looking at her.",
+      "lures": [
+       [
+        "She became aware that her words had seemed unkind to others.",
+        "plausible"
+       ],
+       [
+        "She became aware that Captain Wentworth had not heard her.",
+        "opposite"
+       ],
+       [
+        "She worried that her simple words had sounded foolish to everyone.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says she felt Captain Wentworth 'was looking at her,' and that awareness 'made her regret that she had said so much.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the sentence, \"consciousness\" most nearly means",
+      "answer": "awareness",
+      "lures": [
+       [
+        "wakefulness",
+        "close"
+       ],
+       [
+        "guilt",
+        "plausible"
+       ],
+       [
+        "thought",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "She 'felt' that he was looking at her, so 'consciousness' here means her awareness of being watched."
+     }
+    ],
+    "rounds": [
+     {
+      "checks": [
+       {
+        "n": 1,
+        "choice": "Knowing that a certain man was watching her made her sorry she had spoken so much.",
+        "confidence": 0.7,
+        "basis": "wording",
+        "why": "The other questions point to awareness of being looked at as the cause of her regret, and this is the only choice that fits.",
+        "key": true
+       },
+       {
+        "n": 2,
+        "choice": "She became aware that Captain Wentworth was looking at her.",
+        "confidence": 0.7,
+        "basis": "wording",
+        "why": "This matches the 'watching her' idea in question 1 and the 'awareness' sense of question 3.",
+        "key": true
+       },
+       {
+        "n": 3,
+        "choice": "awareness",
+        "confidence": 0.85,
+        "basis": "knowledge",
+        "why": "In this kind of sentence 'consciousness' usually means awareness of something, such as someone's eyes being on her.",
+        "key": true
+       }
+      ],
+      "rewrote": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "checks": [
+       {
+        "n": 1,
+        "choice": "Knowing that a certain man was watching her made her sorry she had spoken so much.",
+        "confidence": 0.55,
+        "basis": "wording",
+        "why": "Being watched is the idea the choices share most often, and 'a certain man' fits better than 'everyone,' which is the odd one out.",
+        "key": true
+       },
+       {
+        "n": 2,
+        "choice": "She became aware that Captain Wentworth was looking at her.",
+        "confidence": 0.55,
+        "basis": "wording",
+        "why": "This matches question 1's most likely answer, and I think it is from Persuasion, though I don't clearly remember this sentence.",
+        "key": true
+       },
+       {
+        "n": 3,
+        "choice": "awareness",
+        "confidence": 0.9,
+        "basis": "knowledge",
+        "why": "In older English, 'consciousness' of something means being aware of it.",
+        "key": true
+       }
+      ],
+      "rewrote": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "checks": [
+       {
+        "n": 1,
+        "choice": "Knowing that a certain man was listening closely made her sorry she had spoken so much.",
+        "confidence": 0.4,
+        "basis": "guess",
+        "why": "Regret over saying too much fits best with someone overhearing her, though being watched is also plausible.",
+        "key": false
+       },
+       {
+        "n": 2,
+        "choice": "She became aware that Captain Wentworth was listening to her.",
+        "confidence": 0.4,
+        "basis": "guess",
+        "why": "I picked this to match question 1, since being overheard is the likeliest reason to regret what she said.",
+        "key": false
+       },
+       {
+        "n": 3,
+        "choice": "awareness",
+        "confidence": 0.85,
+        "basis": "knowledge",
+        "why": "In older English, \"consciousness of\" something usually means being aware of it.",
+        "key": true
+       }
+      ]
+     }
+    ],
+    "done": true
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Austen's sentence (Persuasion) suits ages 16 to 18. Questions 1 and 2 test nearly the same fact (Wentworth looking at her caused her regret), so a reader who gets one gets the other. Consider differentiating them.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Knowing that a certain man was watching her made her sorry she had spoken so much.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Noticing that a certain man seemed offended made her sorry she had spoken so much.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Knowing that a certain man was avoiding her eyes made her sorry she had spoken so much.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Knowing that a certain man was listening closely made her sorry she had spoken so much.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The text says he was 'looking at her', not listening. The 'offended' lure draws on 'vexed', which describes her feelings, not his. The paraphrase is sound."
+     },
+     {
+      "n": 2,
+      "choice": "She became aware that Captain Wentworth was looking at her.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "She became aware that Captain Wentworth had turned away from her.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "She became aware that Captain Wentworth was smiling at her remark.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "She became aware that Captain Wentworth was listening to her.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The key nearly repeats the text word for word, so the question is easy for SAT level. It also largely duplicates Q1."
+     },
+     {
+      "n": 3,
+      "choice": "awareness",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "guilt",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "memory",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "suspicion",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "'The consciousness of which' means her awareness that he was looking at her. 'Guilt' may tempt readers because of 'regret' and 'embarrassed'. 'Suspicion' may tempt them because of 'felt that'. Good test of multiple meaning."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "persuasion-t7-027#1",
+     "choice": "She became aware that Captain Wentworth was listening to her.",
+     "confidence": 0.5,
+     "basis": "wording",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-027#2",
+     "choice": "awareness",
+     "confidence": 0.85,
+     "basis": "knowledge",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-027#0",
+     "choice": "Knowing that a certain man was listening closely made her sorry she had spoken so much.",
+     "confidence": 0.35,
+     "basis": "guess",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "noPassage2": [
+    {
+     "id": "persuasion-t7-027#1",
+     "choice": "She became aware that Captain Wentworth was listening to her.",
+     "confidence": 0.4,
+     "basis": "guess",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-027#2",
+     "choice": "awareness",
+     "confidence": 0.8,
+     "basis": "knowledge",
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-027#0",
+     "choice": "Knowing that a certain man was listening closely made her sorry she had spoken so much.",
+     "confidence": 0.45,
+     "basis": "guess",
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -237,67 +681,43 @@
   },
   "skills": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The passage is one long sentence with a tricky middle clause ('the consciousness of which vexed and embarrassed her'), so a paraphrase question fits naturally."
-   },
-   {
     "skill": "characters.sequence-cause@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence states a clear cause and effect: noticing Captain Wentworth's gaze led her to regret saying so much."
+    "why": "The sentence states a clear cause, her sense that Captain Wentworth was looking at her, and its effect: vexation, embarrassment and regret."
    },
    {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "'Consciousness' has several meanings, and here it fits only one: being aware that she was being looked at."
+    "why": "'Consciousness' has several meanings (being awake, the mind, awareness). Here it clearly means awareness of being watched."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The long sentence has several clauses and an inverted phrase ('simple as it was') that readers must untangle to get its meaning."
    }
   ],
   "questions": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states what the sentence means?",
-    "answer": "Knowing that a certain man was watching her made her sorry she had spoken so much.",
-    "lures": [
-     [
-      "Knowing that a certain man was avoiding her eyes made her sorry she had spoken so much.",
-      "opposite"
-     ],
-     [
-      "Knowing that a certain man was listening closely made her sorry she had spoken so much.",
-      "close"
-     ],
-     [
-      "Noticing that a certain man seemed offended made her sorry she had spoken so much.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "The sentence says that her awareness of Captain Wentworth looking at her 'vexed and embarrassed her' and made her 'regret that she had said so much.'"
-   },
-   {
     "skill": "characters.sequence-cause@T7",
-    "prompt": "According to the sentence, what made her regret what she had said?",
-    "answer": "She became aware that Captain Wentworth was looking at her.",
+    "prompt": "According to the sentence, what made her regret that she had said so much?",
+    "answer": "Her sense that Captain Wentworth was looking at her",
     "lures": [
      [
-      "She became aware that Captain Wentworth was listening to her.",
-      "close"
+      "Her sense that Wentworth was looking at her with scorn",
+      "half-right"
      ],
      [
-      "She became aware that Captain Wentworth had turned away from her.",
-      "opposite"
+      "Her sense that everyone present was looking at her",
+      "scope"
      ],
      [
-      "She became aware that Captain Wentworth was smiling at her remark.",
+      "Her worry that she had revealed her old feelings for him",
       "plausible"
      ]
     ],
@@ -305,7 +725,7 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says she felt Captain Wentworth 'was looking at her,' and that awareness 'made her regret that she had said so much.'"
+    "explain": "The sentence says her awareness of his look 'vexed and embarrassed her, and made her regret that she had said so much.'"
    },
    {
     "skill": "words.multiple-meaning@T7",
@@ -313,23 +733,47 @@
     "answer": "awareness",
     "lures": [
      [
-      "suspicion",
-      "close"
+      "embarrassment",
+      "true-irrelevant"
      ],
      [
-      "memory",
-      "plausible"
+      "mind",
+      "scope"
      ],
      [
       "guilt",
-      "plausible"
+      "close"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "She 'felt' that he was looking at her, so 'consciousness' here means her awareness of being watched."
+    "explain": "She 'felt' that Wentworth was looking at her, so 'consciousness' means her awareness of being watched."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what the sentence means?",
+    "answer": "Noticing that Wentworth was watching her made her wish she had said less.",
+    "lures": [
+     [
+      "Wishing she had said less made her imagine Wentworth was watching her.",
+      "reversed"
+     ],
+     [
+      "She made a plain remark while Wentworth was present in the room.",
+      "true-irrelevant"
+     ],
+     [
+      "She feared Wentworth would find her remark foolish and dull.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "She felt Wentworth looking at her, which embarrassed her and made her regret speaking, even though her remark was 'simple.'"
    }
   ]
  },
@@ -345,46 +789,23 @@
   }
  },
  "adv": {
+  "mode": "select",
   "original": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states what the sentence means?",
-    "answer": "Knowing that a certain man was watching her made her sorry she had spoken so much.",
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the sentence, what made her regret that she had said so much?",
+    "answer": "Her sense that Captain Wentworth was looking at her",
     "lures": [
      [
-      "She was pleased that Captain Wentworth was listening so closely to her short remark.",
+      "Her fear that her remark had been too complicated to follow",
       "opposite"
      ],
      [
-      "She felt embarrassed because her remark had been far too long and complicated.",
-      "close"
-     ],
-     [
-      "Captain Wentworth was annoyed with her for saying more than she ought to have said.",
-      "other-character"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "The sentence says that her awareness of Captain Wentworth looking at her 'vexed and embarrassed her' and made her 'regret that she had said so much.'"
-   },
-   {
-    "skill": "characters.sequence-cause@T7",
-    "prompt": "According to the sentence, what made her regret what she had said?",
-    "answer": "She became aware that Captain Wentworth was looking at her.",
-    "lures": [
-     [
-      "She became aware that her words had seemed unkind to others.",
+      "Captain Wentworth's angry reply to what she had just said",
       "plausible"
      ],
      [
-      "She became aware that Captain Wentworth had not heard her.",
-      "opposite"
-     ],
-     [
-      "She worried that her simple words had sounded foolish to everyone.",
+      "Her belief that her simple words would bore the listeners",
       "word-match"
      ]
     ],
@@ -392,7 +813,7 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says she felt Captain Wentworth 'was looking at her,' and that awareness 'made her regret that she had said so much.'"
+    "explain": "The sentence says her awareness of his look 'vexed and embarrassed her, and made her regret that she had said so much.'"
    },
    {
     "skill": "words.multiple-meaning@T7",
@@ -404,11 +825,11 @@
       "close"
      ],
      [
-      "guilt",
+      "conscience",
       "plausible"
      ],
      [
-      "thought",
+      "memory",
       "plausible"
      ]
     ],
@@ -416,102 +837,205 @@
      "s1"
     ],
     "kind": "inferred",
-    "explain": "She 'felt' that he was looking at her, so 'consciousness' here means her awareness of being watched."
+    "explain": "She 'felt' that Wentworth was looking at her, so 'consciousness' means her awareness of being watched."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what the sentence means?",
+    "answer": "Noticing that Wentworth was watching her made her wish she had said less.",
+    "lures": [
+     [
+      "Wentworth's stare made her proud that she had spoken so plainly.",
+      "half-right"
+     ],
+     [
+      "She regretted her remark because it was long and complicated.",
+      "opposite"
+     ],
+     [
+      "Wentworth felt embarrassed and annoyed that she had said so much.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "She felt Wentworth looking at her, which embarrassed her and made her regret speaking, even though her remark was 'simple.'"
    }
   ],
-  "rounds": [
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Captain Wentworth's sense that she was looking at him",
+       "reversed"
+      ],
+      [
+       "Her sense that everyone present was looking at her",
+       "scope"
+      ],
+      [
+       "Her sense that Wentworth was looking at her with scorn",
+       "half-right"
+      ],
+      [
+       "The plain and simple nature of what she had said",
+       "true-irrelevant"
+      ],
+      [
+       "Her worry that she had revealed her old feelings for him",
+       "plausible"
+      ],
+      [
+       "Her sense that Captain Wentworth was ignoring her",
+       "opposite"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "embarrassment",
+       "true-irrelevant"
+      ],
+      [
+       "regret",
+       "true-irrelevant"
+      ],
+      [
+       "mind",
+       "scope"
+      ],
+      [
+       "intellect",
+       "scope"
+      ],
+      [
+       "guilt",
+       "close"
+      ],
+      [
+       "pride",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "Wishing she had said less made her imagine Wentworth was watching her.",
+       "reversed"
+      ],
+      [
+       "Noticing that Wentworth was watching her made her wish she had said more.",
+       "half-right"
+      ],
+      [
+       "Being watched by anyone always made her regret having spoken.",
+       "scope"
+      ],
+      [
+       "She made a plain remark while Wentworth was present in the room.",
+       "true-irrelevant"
+      ],
+      [
+       "She feared Wentworth would find her remark foolish and dull.",
+       "plausible"
+      ],
+      [
+       "Wentworth regretted that she had caught him looking at her.",
+       "other-character"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
    {
-    "checks": [
-     {
-      "n": 1,
-      "choice": "Knowing that a certain man was watching her made her sorry she had spoken so much.",
-      "confidence": 0.7,
-      "basis": "wording",
-      "why": "The other questions point to awareness of being looked at as the cause of her regret, and this is the only choice that fits.",
-      "key": true
-     },
-     {
-      "n": 2,
-      "choice": "She became aware that Captain Wentworth was looking at her.",
-      "confidence": 0.7,
-      "basis": "wording",
-      "why": "This matches the 'watching her' idea in question 1 and the 'awareness' sense of question 3.",
-      "key": true
-     },
-     {
-      "n": 3,
-      "choice": "awareness",
-      "confidence": 0.85,
-      "basis": "knowledge",
-      "why": "In this kind of sentence 'consciousness' usually means awareness of something, such as someone's eyes being on her.",
-      "key": true
-     }
+    "n": 1,
+    "options": [
+     "Her belief that her simple words would bore the listeners",
+     "Her sense that Captain Wentworth was looking at her",
+     "Her worry that she had revealed her old feelings for him",
+     "Her fear that her remark had been too complicated to follow",
+     "Captain Wentworth's sense that she was looking at him",
+     "Her sense that everyone present was looking at her",
+     "Captain Wentworth's angry reply to what she had just said",
+     "Her sense that Captain Wentworth was ignoring her",
+     "Her sense that Wentworth was looking at her with scorn",
+     "The plain and simple nature of what she had said"
     ],
-    "rewrote": [
-     1,
-     2,
-     3
+    "probs": [
+     0.03,
+     0.6,
+     0.08,
+     0.02,
+     0.03,
+     0.06,
+     0.03,
+     0.03,
+     0.08,
+     0.04
     ]
    },
    {
-    "checks": [
-     {
-      "n": 1,
-      "choice": "Knowing that a certain man was watching her made her sorry she had spoken so much.",
-      "confidence": 0.55,
-      "basis": "wording",
-      "why": "Being watched is the idea the choices share most often, and 'a certain man' fits better than 'everyone,' which is the odd one out.",
-      "key": true
-     },
-     {
-      "n": 2,
-      "choice": "She became aware that Captain Wentworth was looking at her.",
-      "confidence": 0.55,
-      "basis": "wording",
-      "why": "This matches question 1's most likely answer, and I think it is from Persuasion, though I don't clearly remember this sentence.",
-      "key": true
-     },
-     {
-      "n": 3,
-      "choice": "awareness",
-      "confidence": 0.9,
-      "basis": "knowledge",
-      "why": "In older English, 'consciousness' of something means being aware of it.",
-      "key": true
-     }
+    "n": 2,
+    "options": [
+     "mind",
+     "guilt",
+     "pride",
+     "memory",
+     "regret",
+     "embarrassment",
+     "intellect",
+     "wakefulness",
+     "conscience",
+     "awareness"
     ],
-    "rewrote": [
-     1,
-     2,
-     3
+    "probs": [
+     0.03,
+     0.03,
+     0.01,
+     0.02,
+     0.02,
+     0.08,
+     0.01,
+     0.01,
+     0.02,
+     0.77
     ]
    },
    {
-    "checks": [
-     {
-      "n": 1,
-      "choice": "Knowing that a certain man was listening closely made her sorry she had spoken so much.",
-      "confidence": 0.4,
-      "basis": "guess",
-      "why": "Regret over saying too much fits best with someone overhearing her, though being watched is also plausible.",
-      "key": false
-     },
-     {
-      "n": 2,
-      "choice": "She became aware that Captain Wentworth was listening to her.",
-      "confidence": 0.4,
-      "basis": "guess",
-      "why": "I picked this to match question 1, since being overheard is the likeliest reason to regret what she said.",
-      "key": false
-     },
-     {
-      "n": 3,
-      "choice": "awareness",
-      "confidence": 0.85,
-      "basis": "knowledge",
-      "why": "In older English, \"consciousness of\" something usually means being aware of it.",
-      "key": true
-     }
+    "n": 3,
+    "options": [
+     "Noticing that Wentworth was watching her made her wish she had said less.",
+     "Noticing that Wentworth was watching her made her wish she had said more.",
+     "Wentworth felt embarrassed and annoyed that she had said so much.",
+     "She regretted her remark because it was long and complicated.",
+     "She feared Wentworth would find her remark foolish and dull.",
+     "Being watched by anyone always made her regret having spoken.",
+     "Wentworth's stare made her proud that she had spoken so plainly.",
+     "Wishing she had said less made her imagine Wentworth was watching her.",
+     "She made a plain remark while Wentworth was present in the room.",
+     "Wentworth regretted that she had caught him looking at her."
+    ],
+    "probs": [
+     0.7,
+     0.03,
+     0.03,
+     0.03,
+     0.07,
+     0.03,
+     0.01,
+     0.05,
+     0.04,
+     0.01
     ]
    }
   ],
@@ -519,11 +1043,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Austen's sentence (Persuasion) suits ages 16 to 18. Questions 1 and 2 test nearly the same fact (Wentworth looking at her caused her regret), so a reader who gets one gets the other. Consider differentiating them.",
+  "appropriateNote": "A short public-domain passage from Austen's Persuasion. The style and content are suitable for readers aged 16 to 18. Questions 1 and 3 test nearly the same cause-and-effect point, so answering one gives away the other.",
   "questions": [
    {
     "n": 1,
-    "choice": "Knowing that a certain man was watching her made her sorry she had spoken so much.",
+    "choice": "Her sense that Captain Wentworth was looking at her",
     "evidence": [
      "s1"
     ],
@@ -532,53 +1056,25 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Noticing that a certain man seemed offended made her sorry she had spoken so much.",
+      "choice": "Her worry that she had revealed her old feelings for him",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "Knowing that a certain man was avoiding her eyes made her sorry she had spoken so much.",
+      "choice": "Her sense that everyone present was looking at her",
       "obviousWithoutReading": false,
-      "temptingWithText": false
+      "temptingWithText": true
      },
      {
-      "choice": "Knowing that a certain man was listening closely made her sorry she had spoken so much.",
+      "choice": "Her sense that Wentworth was looking at her with scorn",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "The text says he was 'looking at her', not listening. The 'offended' lure draws on 'vexed', which describes her feelings, not his. The paraphrase is sound."
+    "note": "The sentence says the awareness of his look 'made her regret that she had said so much.' The 'old feelings' lure depends on outside knowledge of the novel, which the sentence never supports. The 'everyone' and 'scorn' lures add details that are not in the text. Because the sentence states the cause directly, this is close to a recall question. This question also overlaps heavily with Q3."
    },
    {
     "n": 2,
-    "choice": "She became aware that Captain Wentworth was looking at her.",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "She became aware that Captain Wentworth had turned away from her.",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     },
-     {
-      "choice": "She became aware that Captain Wentworth was smiling at her remark.",
-      "obviousWithoutReading": false,
-      "temptingWithText": false
-     },
-     {
-      "choice": "She became aware that Captain Wentworth was listening to her.",
-      "obviousWithoutReading": false,
-      "temptingWithText": true
-     }
-    ],
-    "note": "The key nearly repeats the text word for word, so the question is easy for SAT level. It also largely duplicates Q1."
-   },
-   {
-    "n": 3,
     "choice": "awareness",
     "evidence": [
      "s1"
@@ -588,41 +1084,69 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "guilt",
+      "choice": "mind",
       "obviousWithoutReading": false,
       "temptingWithText": true
      },
      {
-      "choice": "memory",
+      "choice": "guilt",
       "obviousWithoutReading": false,
       "temptingWithText": false
      },
      {
-      "choice": "suspicion",
+      "choice": "embarrassment",
       "obviousWithoutReading": false,
       "temptingWithText": true
      }
     ],
-    "note": "'The consciousness of which' means her awareness that he was looking at her. 'Guilt' may tempt readers because of 'regret' and 'embarrassed'. 'Suspicion' may tempt them because of 'felt that'. Good test of multiple meaning."
+    "note": "'The consciousness of which' means her awareness that he was looking at her. 'Mind' is a real but different sense of the word, so it is a good lure for a multiple-meaning question. 'Embarrassment' tempts because the same sentence says she was 'embarrassed,' but the text presents that as the effect of her awareness, not as its meaning. 'Guilt' has no support."
+   },
+   {
+    "n": 3,
+    "choice": "Noticing that Wentworth was watching her made her wish she had said less.",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "She feared Wentworth would find her remark foolish and dull.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Wishing she had said less made her imagine Wentworth was watching her.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "She made a plain remark while Wentworth was present in the room.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The cause-and-effect lure is reversed. The 'foolish and dull' lure misreads 'simple as it was' and invents a motive. The 'plain remark' lure is roughly accurate but leaves out the main point, her regret caused by his look, so it is not the best statement of the meaning. Since Q1 asks for the same causal link, consider replacing one of the two."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "persuasion-t7-027#1",
-   "choice": "She became aware that Captain Wentworth was listening to her.",
-   "confidence": 0.5,
-   "basis": "wording",
+   "id": "persuasion-t7-027#0",
+   "choice": "Her sense that Captain Wentworth was looking at her",
+   "confidence": 0.35,
+   "basis": "guess",
    "model": {
     "model": "sonnet",
     "effort": "medium"
    }
   },
   {
-   "id": "persuasion-t7-027#2",
+   "id": "persuasion-t7-027#1",
    "choice": "awareness",
-   "confidence": 0.85,
+   "confidence": 0.7,
    "basis": "knowledge",
    "model": {
     "model": "sonnet",
@@ -630,9 +1154,9 @@
    }
   },
   {
-   "id": "persuasion-t7-027#0",
-   "choice": "Knowing that a certain man was listening closely made her sorry she had spoken so much.",
-   "confidence": 0.35,
+   "id": "persuasion-t7-027#2",
+   "choice": "Noticing that Wentworth was watching her made her wish she had said less.",
+   "confidence": 0.45,
    "basis": "guess",
    "model": {
     "model": "opus",
@@ -642,32 +1166,32 @@
  ],
  "noPassage2": [
   {
-   "id": "persuasion-t7-027#1",
-   "choice": "She became aware that Captain Wentworth was listening to her.",
-   "confidence": 0.4,
+   "id": "persuasion-t7-027#0",
+   "choice": "Her sense that Captain Wentworth was looking at her",
+   "confidence": 0.45,
    "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-027#1",
+   "choice": "awareness",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   },
   {
    "id": "persuasion-t7-027#2",
-   "choice": "awareness",
-   "confidence": 0.8,
-   "basis": "knowledge",
+   "choice": "Noticing that Wentworth was watching her made her wish she had said less.",
+   "confidence": 0.65,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "persuasion-t7-027#0",
-   "choice": "Knowing that a certain man was listening closely made her sorry she had spoken so much.",
-   "confidence": 0.45,
-   "basis": "guess",
-   "model": {
-    "model": "opus",
+    "model": "haiku",
     "effort": "medium"
    }
   }

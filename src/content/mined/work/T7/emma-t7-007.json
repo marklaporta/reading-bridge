@@ -1,6 +1,7 @@
 {
  "id": "emma-t7-007",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -453,6 +454,232 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence states exactly which three people were the only guests invited."
+     },
+     {
+      "skill": "characters.sequence-cause@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence says the early hours and small numbers came from consulting Mr. Woodhouse's habits and inclination."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Consulted' has several meanings; here it means taken into account, since habits cannot be asked for advice."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the sentence, who were the only persons invited to meet them?",
+      "answer": "Harriet, Mr. Elton, and Mr. Knightley",
+      "lures": [
+       [
+        "Harriet, Mr. Elton, and Mr. Woodhouse",
+        "other-character"
+       ],
+       [
+        "Mr. Elton, Mr. Knightley, and Miss Bates",
+        "plausible"
+       ],
+       [
+        "Harriet, Mr. Knightley, and Mrs. Weston",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence names 'Harriet, Mr. Elton, and Mr. Knightley' as 'the only persons invited to meet them.'"
+     },
+     {
+      "skill": "characters.sequence-cause@T7",
+      "prompt": "According to the sentence, why were the hours early and the numbers few?",
+      "answer": "Mr. Woodhouse's usual habits and wishes guided every plan",
+      "lures": [
+       [
+        "Mr. Woodhouse feared the guests would catch a cold",
+        "plausible"
+       ],
+       [
+        "Mr. Woodhouse wanted to invite only family members",
+        "plausible"
+       ],
+       [
+        "Mr. Woodhouse did not enjoy Mr. Elton's company",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence explains the plans with 'Mr. Woodhouse's habits and inclination being consulted in every thing.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the sentence, \"consulted\" most nearly means",
+      "answer": "taken into account",
+      "lures": [
+       [
+        "asked for advice",
+        "close"
+       ],
+       [
+        "examined by a doctor",
+        "plausible"
+       ],
+       [
+        "looked up for facts",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "Habits and inclination cannot give advice, so 'consulted' here means they were taken into account when planning."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Harriet, Mr. Elton, and Mr. Knightley",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Harriet, Mr. Elton, and Mr. Woodhouse",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Mr. Elton, Mr. Knightley, and Miss Bates",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Harriet, Mr. Knightley, and Mrs. Weston",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The sentence names the three guests directly. 'Them' has no antecedent in this excerpt, but the prompt copies the text's wording, so the question still works."
+     },
+     {
+      "n": 2,
+      "choice": "Mr. Woodhouse's usual habits and wishes guided every plan",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Mr. Woodhouse did not enjoy Mr. Elton's company",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Mr. Woodhouse wanted to invite only family members",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Mr. Woodhouse feared the guests would catch a cold",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The participial phrase ('Mr. Woodhouse's habits and inclination being consulted in every thing') gives the reason. 'Inclination' is fairly paraphrased as 'wishes.' The cold-fear lure fits Mr. Woodhouse's character elsewhere in the novel but is not stated here, so it is a good tempting distractor."
+     },
+     {
+      "n": 3,
+      "choice": "taken into account",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "looked up for facts",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "asked for advice",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "examined by a doctor",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Habits and inclination' cannot be asked for advice or looked up, so only 'taken into account' fits. All three wrong choices are real meanings of 'consult,' which suits the multiple-meaning skill. 'Asked for advice' is the strongest lure, but it is clearly wrong because the thing consulted is a set of habits, not a person."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "emma-t7-007#0",
+     "choice": "Harriet, Mr. Elton, and Mr. Knightley",
+     "confidence": 0.7,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "emma-t7-007#1",
+     "choice": "Mr. Woodhouse's usual habits and wishes guided every plan",
+     "confidence": 0.8,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "emma-t7-007#2",
+     "choice": "taken into account",
+     "confidence": 0.7,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -466,63 +693,63 @@
     "evidence": [
      "s1"
     ],
-    "why": "The sentence states exactly which three people were the only guests invited."
+    "why": "The sentence names exactly who was invited."
    },
    {
     "skill": "characters.sequence-cause@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence says the early hours and small numbers came from consulting Mr. Woodhouse's habits and inclination."
+    "why": "The sentence says the early hours and small numbers were planned around Mr. Woodhouse's habits and wishes."
    },
    {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "'Consulted' has several meanings; here it means taken into account, since habits cannot be asked for advice."
+    "why": "'Set' has several meanings. Here it means a close group of companions."
    }
   ],
   "questions": [
    {
     "skill": "details.key-details@T7",
-    "prompt": "According to the sentence, who were the only persons invited to meet them?",
+    "prompt": "According to the text, who were the only persons invited to meet them?",
     "answer": "Harriet, Mr. Elton, and Mr. Knightley",
     "lures": [
      [
+      "Harriet, Mr. Elton, Mr. Knightley, and the Westons",
+      "scope"
+     ],
+     [
+      "Harriet, Mr. Elton, and Mrs. Goddard",
+      "half-right"
+     ],
+     [
       "Harriet, Mr. Elton, and Mr. Woodhouse",
       "other-character"
-     ],
-     [
-      "Mr. Elton, Mr. Knightley, and Miss Bates",
-      "plausible"
-     ],
-     [
-      "Harriet, Mr. Knightley, and Mrs. Weston",
-      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The sentence names 'Harriet, Mr. Elton, and Mr. Knightley' as 'the only persons invited to meet them.'"
+    "explain": "The sentence says Harriet, Mr. Elton, and Mr. Knightley were the only persons invited."
    },
    {
     "skill": "characters.sequence-cause@T7",
-    "prompt": "According to the sentence, why were the hours early and the numbers few?",
-    "answer": "Mr. Woodhouse's usual habits and wishes guided every plan",
+    "prompt": "Based on the text, why were the hours early and the guests few?",
+    "answer": "The evening was planned around Mr. Woodhouse's habits and wishes.",
     "lures": [
      [
-      "Mr. Woodhouse feared the guests would catch a cold",
-      "plausible"
+      "The evening was planned around Mr. Woodhouse's habits and Emma's matchmaking.",
+      "half-right"
      ],
      [
-      "Mr. Woodhouse wanted to invite only family members",
-      "plausible"
+      "The guests' own habits and wishes decided how the evening was planned.",
+      "reversed"
      ],
      [
-      "Mr. Woodhouse did not enjoy Mr. Elton's company",
+      "Mr. Woodhouse was too unwell that week to host a large group.",
       "plausible"
      ]
     ],
@@ -530,31 +757,31 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The sentence explains the plans with 'Mr. Woodhouse's habits and inclination being consulted in every thing.'"
+    "explain": "The text says this happened because 'Mr. Woodhouse's habits and inclination' were 'consulted in every thing.'"
    },
    {
     "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the sentence, \"consulted\" most nearly means",
-    "answer": "taken into account",
+    "prompt": "As used in the text, the word \"set\" in \"their own especial set\" most nearly means",
+    "answer": "close circle of friends",
     "lures": [
      [
-      "asked for advice",
+      "close circle of rivals",
+      "half-right"
+     ],
+     [
+      "entire neighborhood of Highbury",
+      "scope"
+     ],
+     [
+      "collection of matching items",
       "close"
-     ],
-     [
-      "examined by a doctor",
-      "plausible"
-     ],
-     [
-      "looked up for facts",
-      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "Habits and inclination cannot give advice, so 'consulted' here means they were taken into account when planning."
+    "explain": "'Set' refers to Harriet, Mr. Elton, and Mr. Knightley, the people the hosts usually spend time with."
    }
   ]
  },
@@ -569,9 +796,262 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, who were the only persons invited to meet them?",
+    "answer": "Harriet, Mr. Elton, and Mr. Knightley",
+    "lures": [
+     [
+      "Harriet, Mr. Elton, and Mr. Woodhouse",
+      "other-character"
+     ],
+     [
+      "Mr. Knightley, Mr. Elton, and Mrs. Weston",
+      "close"
+     ],
+     [
+      "Harriet, Mr. Knightley, and Frank Churchill",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says Harriet, Mr. Elton, and Mr. Knightley were the only persons invited."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "Based on the text, why were the hours early and the guests few?",
+    "answer": "The evening was planned around Mr. Woodhouse's habits and wishes.",
+    "lures": [
+     [
+      "Mr. Woodhouse was too unwell that week to host a large group.",
+      "plausible"
+     ],
+     [
+      "Mr. Woodhouse wanted to keep his visitors away from other neighbors.",
+      "plausible"
+     ],
+     [
+      "Harriet and Mr. Elton had asked to go home before dark.",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text says this happened because 'Mr. Woodhouse's habits and inclination' were 'consulted in every thing.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, the word \"set\" in \"their own especial set\" most nearly means",
+    "answer": "close circle of friends",
+    "lures": [
+     [
+      "collection of matching items",
+      "close"
+     ],
+     [
+      "fixed schedule for an event",
+      "plausible"
+     ],
+     [
+      "group of hired servants",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "'Set' refers to Harriet, Mr. Elton, and Mr. Knightley, the people the hosts usually spend time with."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Harriet and Mr. Elton, but not Mr. Knightley",
+       "scope"
+      ],
+      [
+       "Harriet, Mr. Elton, Mr. Knightley, and the Westons",
+       "scope"
+      ],
+      [
+       "Harriet, Mr. Elton, and Mrs. Goddard",
+       "half-right"
+      ],
+      [
+       "Isabella, John Knightley, and Mr. Elton",
+       "reversed"
+      ],
+      [
+       "Mr. Woodhouse, Emma, and Mr. Knightley",
+       "true-irrelevant"
+      ],
+      [
+       "Mr. Knightley, Miss Bates, and Jane Fairfax",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "Only Harriet, Mr. Elton, and Mr. Knightley were to be invited.",
+       "true-irrelevant"
+      ],
+      [
+       "Mr. Woodhouse's habits set the early hour but not the small number of guests.",
+       "scope"
+      ],
+      [
+       "The evening was planned around Mr. Woodhouse's habits and Emma's matchmaking.",
+       "half-right"
+      ],
+      [
+       "Mr. Woodhouse changed his habits to suit his guests' early schedule.",
+       "reversed"
+      ],
+      [
+       "The guests' own habits and wishes decided how the evening was planned.",
+       "reversed"
+      ],
+      [
+       "Emma wanted a small party so she could watch Harriet and Mr. Elton.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "early hour of the gathering",
+       "true-irrelevant"
+      ],
+      [
+       "entire neighborhood of Highbury",
+       "scope"
+      ],
+      [
+       "close circle of rivals",
+       "half-right"
+      ],
+      [
+       "visiting family being honored",
+       "reversed"
+      ],
+      [
+       "arrangement of the dinner table",
+       "plausible"
+      ],
+      [
+       "fixed rank in society",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Harriet, Mr. Elton, and Mr. Knightley",
+     "Harriet, Mr. Elton, and Mrs. Goddard",
+     "Mr. Knightley, Miss Bates, and Jane Fairfax",
+     "Harriet, Mr. Elton, Mr. Knightley, and the Westons",
+     "Isabella, John Knightley, and Mr. Elton",
+     "Harriet, Mr. Knightley, and Frank Churchill",
+     "Mr. Knightley, Mr. Elton, and Mrs. Weston",
+     "Harriet, Mr. Elton, and Mr. Woodhouse",
+     "Harriet and Mr. Elton, but not Mr. Knightley",
+     "Mr. Woodhouse, Emma, and Mr. Knightley"
+    ],
+    "probs": [
+     0.86,
+     0.02,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.01,
+     0.02,
+     0.01,
+     0.02
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "Harriet and Mr. Elton had asked to go home before dark.",
+     "The evening was planned around Mr. Woodhouse's habits and wishes.",
+     "The guests' own habits and wishes decided how the evening was planned.",
+     "Only Harriet, Mr. Elton, and Mr. Knightley were to be invited.",
+     "The evening was planned around Mr. Woodhouse's habits and Emma's matchmaking.",
+     "Emma wanted a small party so she could watch Harriet and Mr. Elton.",
+     "Mr. Woodhouse changed his habits to suit his guests' early schedule.",
+     "Mr. Woodhouse wanted to keep his visitors away from other neighbors.",
+     "Mr. Woodhouse's habits set the early hour but not the small number of guests.",
+     "Mr. Woodhouse was too unwell that week to host a large group."
+    ],
+    "probs": [
+     0.02,
+     0.8,
+     0.04,
+     0.02,
+     0.04,
+     0.02,
+     0.01,
+     0.01,
+     0.02,
+     0.02
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "entire neighborhood of Highbury",
+     "early hour of the gathering",
+     "collection of matching items",
+     "visiting family being honored",
+     "close circle of rivals",
+     "fixed schedule for an event",
+     "group of hired servants",
+     "fixed rank in society",
+     "close circle of friends",
+     "arrangement of the dinner table"
+    ],
+    "probs": [
+     0.02,
+     0.01,
+     0.03,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.02,
+     0.85,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "A short public-domain passage from Jane Austen's Emma about planning a small dinner. Suitable for ages 16 to 18.",
   "questions": [
    {
     "n": 1,
@@ -584,23 +1064,26 @@
     "skillOk": true,
     "lures": [
      {
+      "choice": "Harriet, Mr. Elton, and Mrs. Goddard",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Harriet, Mr. Elton, Mr. Knightley, and the Westons",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
       "choice": "Harriet, Mr. Elton, and Mr. Woodhouse",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Mr. Elton, Mr. Knightley, and Miss Bates",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Harriet, Mr. Knightley, and Mrs. Weston",
-      "obviousWithoutReading": false
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The sentence names the three guests directly. 'Them' has no antecedent in this excerpt, but the prompt copies the text's wording, so the question still works."
+    "note": "The answer is copied word for word from s1, so this is easy for SAT level, though acceptable as a key-details item. The prompt keeps the text's word 'them', which has no clear referent in this excerpt; consider rewording to 'the only guests invited'. The Mr. Woodhouse lure works well because he is named in the same sentence."
    },
    {
     "n": 2,
-    "choice": "Mr. Woodhouse's usual habits and wishes guided every plan",
+    "choice": "The evening was planned around Mr. Woodhouse's habits and wishes.",
     "evidence": [
      "s1"
     ],
@@ -609,23 +1092,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Mr. Woodhouse did not enjoy Mr. Elton's company",
-      "obviousWithoutReading": false
+      "choice": "The guests' own habits and wishes decided how the evening was planned.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Mr. Woodhouse wanted to invite only family members",
-      "obviousWithoutReading": false
+      "choice": "The evening was planned around Mr. Woodhouse's habits and Emma's matchmaking.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Mr. Woodhouse feared the guests would catch a cold",
-      "obviousWithoutReading": false
+      "choice": "Mr. Woodhouse was too unwell that week to host a large group.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The participial phrase ('Mr. Woodhouse's habits and inclination being consulted in every thing') gives the reason. 'Inclination' is fairly paraphrased as 'wishes.' The cold-fear lure fits Mr. Woodhouse's character elsewhere in the novel but is not stated here, so it is a good tempting distractor."
+    "note": "The cause is stated outright ('Mr. Woodhouse's habits and inclination being consulted in every thing'), so this checks a stated cause and effect rather than an inference. The matchmaking lure is half right and adds something the text does not support, which makes it a good distractor. Emma is not named in the excerpt, but the lure is still clearly unsupported."
    },
    {
     "n": 3,
-    "choice": "taken into account",
+    "choice": "close circle of friends",
     "evidence": [
      "s1"
     ],
@@ -634,19 +1120,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "looked up for facts",
-      "obviousWithoutReading": false
+      "choice": "entire neighborhood of Highbury",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "asked for advice",
-      "obviousWithoutReading": false
+      "choice": "collection of matching items",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "examined by a doctor",
-      "obviousWithoutReading": false
+      "choice": "close circle of rivals",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "'Habits and inclination' cannot be asked for advice or looked up, so only 'taken into account' fits. All three wrong choices are real meanings of 'consult,' which suits the multiple-meaning skill. 'Asked for advice' is the strongest lure, but it is clearly wrong because the thing consulted is a set of habits, not a person."
+    "note": "This is a good multiple-meaning item: 'collection of matching items' is the common sense of the word and serves as the main distractor. 'Close circle of rivals' is weak, because 'their own especial set' in the stem already rules it out. 'Entire neighborhood' is contradicted by 'numbers few' and 'only persons'. Highbury is not named in the excerpt."
    }
   ]
  },
@@ -655,7 +1144,8 @@
   {
    "id": "emma-t7-007#0",
    "choice": "Harriet, Mr. Elton, and Mr. Knightley",
-   "confidence": 0.7,
+   "confidence": 0.5,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -663,8 +1153,9 @@
   },
   {
    "id": "emma-t7-007#1",
-   "choice": "Mr. Woodhouse's usual habits and wishes guided every plan",
+   "choice": "The evening was planned around Mr. Woodhouse's habits and wishes.",
    "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -672,10 +1163,43 @@
   },
   {
    "id": "emma-t7-007#2",
-   "choice": "taken into account",
-   "confidence": 0.7,
+   "choice": "close circle of friends",
+   "confidence": 0.9,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "emma-t7-007#0",
+   "choice": "Harriet, Mr. Elton, and Mr. Knightley",
+   "confidence": 0.3,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "emma-t7-007#1",
+   "choice": "The evening was planned around Mr. Woodhouse's habits and wishes.",
+   "confidence": 0.6,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "emma-t7-007#2",
+   "choice": "close circle of friends",
+   "confidence": 0.85,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

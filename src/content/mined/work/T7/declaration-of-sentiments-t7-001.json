@@ -1,6 +1,7 @@
 {
  "id": "declaration-of-sentiments-t7-001",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -227,6 +228,245 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The first sentence is long and formal, with tricky phrasing ('usurpations', 'having in direct object'), so a paraphrase question fits naturally."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Object' has several common meanings. Here it means 'purpose' or 'aim', which the context of the sentence makes clear."
+     },
+     {
+      "skill": "structure.text-structure@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The second sentence works as a transition: it announces that facts will be offered to prove the claim made in the first sentence."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of the first sentence (s1)?",
+      "answer": "Men have repeatedly harmed women with the goal of ruling over them completely.",
+      "lures": [
+       [
+        "Women have repeatedly harmed men with the goal of ruling over them completely.",
+        "opposite"
+       ],
+       [
+        "Men and women have long struggled against each other for control of society.",
+        "close"
+       ],
+       [
+        "History records many injuries that people have suffered under various absolute tyrannies.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence s1 says history shows 'repeated injuries' by 'man toward woman' aimed at 'an absolute tyranny over her.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the first sentence (s1), the word \"object\" most nearly means",
+      "answer": "purpose",
+      "lures": [
+       [
+        "item",
+        "plausible"
+       ],
+       [
+        "protest",
+        "plausible"
+       ],
+       [
+        "victim",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The injuries have 'in direct object' the establishment of tyranny, meaning tyranny is their aim or purpose."
+     },
+     {
+      "skill": "structure.text-structure@T7",
+      "prompt": "Which choice best describes the function of the second sentence (s2) in the text as a whole?",
+      "answer": "It announces that evidence will be presented to support the first sentence's claim.",
+      "lures": [
+       [
+        "It questions whether the claim in the first sentence can actually be proven.",
+        "opposite"
+       ],
+       [
+        "It summarizes the evidence that has already been given for the first claim.",
+        "close"
+       ],
+       [
+        "It describes how a candid world has responded to the history of mankind.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence s2 says 'To prove this, let facts be submitted,' which sets up evidence for the claim in s1."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Opening of the 1848 Declaration of Sentiments (Seneca Falls), which is public domain. It is a serious historical and political text that suits SAT-age readers. Words like 'usurpations', 'candid' and the archaic phrase 'having in direct object' are hard but within SAT range.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Men have repeatedly harmed women with the goal of ruling over them completely.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "History records many injuries that people have suffered under various absolute tyrannies.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Women have repeatedly harmed men with the goal of ruling over them completely.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Men and women have long struggled against each other for control of society.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s1 says 'repeated injuries and usurpations on the part of man toward woman' aimed at 'an absolute tyranny over her'. The lures are the reversed roles (B), a version with no gender stated (A), and a version that makes it a two-sided struggle (C). The text is clearly one-directional, so only D fits."
+     },
+     {
+      "n": 2,
+      "choice": "purpose",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "item",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "victim",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "protest",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "In 'having in direct object the establishment of an absolute tyranny', 'object' means aim or purpose. What is 'in object' is the establishment of tyranny, which cannot be a victim or an item. 'Protest' is the verb sense of 'object'. This tests a multiple-meaning word well. 'Victim' is the strongest lure, because woman is the target of the tyranny, but it does not fit the grammar of the phrase."
+     },
+     {
+      "n": 3,
+      "choice": "It announces that evidence will be presented to support the first sentence's claim.",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It questions whether the claim in the first sentence can actually be proven.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It summarizes the evidence that has already been given for the first claim.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It describes how a candid world has responded to the history of mankind.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'To prove this, let facts be submitted' looks forward and supports the claim. That rules out A (doubt), B (looks back; no evidence has been given yet) and D (no response from the world is described). One answer, clearly a question about structure and function."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "declaration-of-sentiments-t7-001#0",
+     "choice": "Men have repeatedly harmed women with the goal of ruling over them completely.",
+     "confidence": 0.85,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "declaration-of-sentiments-t7-001#1",
+     "choice": "purpose",
+     "confidence": 0.8,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "declaration-of-sentiments-t7-001#2",
+     "choice": "It announces that evidence will be presented to support the first sentence's claim.",
+     "confidence": 0.88,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "retag": {
+    "2": {
+     "from": "structure.text-structure@T7",
+     "target": "structure.text-structure@T7",
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
@@ -236,101 +476,101 @@
   },
   "skills": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The first sentence is long and formal, with tricky phrasing ('usurpations', 'having in direct object'), so a paraphrase question fits naturally."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "'Object' has several common meanings. Here it means 'purpose' or 'aim', which the context of the sentence makes clear."
-   },
-   {
     "skill": "structure.text-structure@T7",
     "evidence": [
      "s1",
      "s2"
     ],
-    "why": "The second sentence works as a transition: it announces that facts will be offered to prove the claim made in the first sentence."
+    "why": "The second sentence does a clear job: it promises that facts will back up the claim in the first sentence."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The first sentence is long and formal, with phrases like 'usurpations' and 'having in direct object' that are worth paraphrasing."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "evidence": [
+     "s2"
+    ],
+    "why": "'Submitted' has a common meaning ('yielded') that does not fit here; the context shows it means 'presented.'"
    }
   ],
   "questions": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main point of the first sentence (s1)?",
-    "answer": "Men have repeatedly harmed women with the goal of ruling over them completely.",
+    "skill": "structure.text-structure@T7",
+    "prompt": "Which choice best describes the function of the second sentence in the excerpt?",
+    "answer": "It promises that facts will be given to support the first sentence's claim.",
     "lures": [
      [
-      "Women have repeatedly harmed men with the goal of ruling over them completely.",
-      "opposite"
+      "It promises that facts will be given, though it doubts the world will judge fairly.",
+      "half-right"
      ],
      [
-      "Men and women have long struggled against each other for control of society.",
-      "close"
+      "It states that men have long aimed to establish absolute tyranny over women.",
+      "true-irrelevant"
      ],
      [
-      "History records many injuries that people have suffered under various absolute tyrannies.",
-      "word-match"
+      "It promises that facts will be given to prove the entire history of mankind.",
+      "scope"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "The second sentence begins 'To prove this,' and says facts will be put before the world, so it sets up support for the claim in the first sentence."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the meaning of the first sentence of the excerpt?",
+    "answer": "Throughout history, men have repeatedly wronged women to gain complete control over them.",
+    "lures": [
+     [
+      "The authors intend to present facts to a fair-minded world to prove their claim.",
+      "true-irrelevant"
+     ],
+     [
+      "Throughout history, men have repeatedly wronged women, though usually without any real plan to.",
+      "half-right"
+     ],
+     [
+      "Throughout history, rulers have repeatedly wronged their people to gain complete control over them.",
+      "scope"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "Sentence s1 says history shows 'repeated injuries' by 'man toward woman' aimed at 'an absolute tyranny over her.'"
+    "explain": "The sentence says man's 'repeated injuries and usurpations' toward woman had 'in direct object' an 'absolute tyranny over her,' which means a deliberate aim of total control."
    },
    {
     "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the first sentence (s1), the word \"object\" most nearly means",
-    "answer": "purpose",
+    "prompt": "As used in the second sentence, 'submitted' most nearly means",
+    "answer": "presented",
     "lures": [
      [
-      "item",
-      "plausible"
+      "accepted",
+      "reversed"
      ],
      [
-      "protest",
-      "plausible"
+      "recited",
+      "scope"
      ],
      [
-      "victim",
-      "close"
+      "yielded",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "The injuries have 'in direct object' the establishment of tyranny, meaning tyranny is their aim or purpose."
-   },
-   {
-    "skill": "structure.text-structure@T7",
-    "prompt": "Which choice best describes the function of the second sentence (s2) in the text as a whole?",
-    "answer": "It announces that evidence will be presented to support the first sentence's claim.",
-    "lures": [
-     [
-      "It questions whether the claim in the first sentence can actually be proven.",
-      "opposite"
-     ],
-     [
-      "It summarizes the evidence that has already been given for the first claim.",
-      "close"
-     ],
-     [
-      "It describes how a candid world has responded to the history of mankind.",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s1",
      "s2"
     ],
     "kind": "inferred",
-    "explain": "Sentence s2 says 'To prove this, let facts be submitted,' which sets up evidence for the claim in s1."
+    "explain": "The facts are to be put before 'a candid world' so it can judge them, which means they are being presented, not yielded or obeyed."
    }
   ]
  },
@@ -345,38 +585,296 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "Opening of the 1848 Declaration of Sentiments (Seneca Falls), which is public domain. It is a serious historical and political text that suits SAT-age readers. Words like 'usurpations', 'candid' and the archaic phrase 'having in direct object' are hard but within SAT range.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "Men have repeatedly harmed women with the goal of ruling over them completely.",
+    "skill": "structure.text-structure@T7",
+    "prompt": "Which choice best describes the function of the second sentence in the excerpt?",
+    "answer": "It promises that facts will be given to support the first sentence's claim.",
+    "lures": [
+     [
+      "It admits that the first sentence's claim may be difficult to prove.",
+      "opposite"
+     ],
+     [
+      "It restates the first sentence's claim in plainer and more familiar words.",
+      "close"
+     ],
+     [
+      "It calls on women everywhere to demand the right to vote from lawmakers.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "The second sentence begins 'To prove this,' and says facts will be put before the world, so it sets up support for the claim in the first sentence."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the meaning of the first sentence of the excerpt?",
+    "answer": "Throughout history, men have repeatedly wronged women to gain complete control over them.",
+    "lures": [
+     [
+      "Throughout history, men have repeatedly wronged women, though usually without any real plan to.",
+      "half-right"
+     ],
+     [
+      "Throughout history, men have at times treated women unfairly, but things have slowly improved.",
+      "close"
+     ],
+     [
+      "Throughout history, rulers have repeatedly wronged their people to gain complete control over them.",
+      "scope"
+     ]
+    ],
     "evidence": [
      "s1"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "stated",
+    "explain": "The sentence says man's 'repeated injuries and usurpations' toward woman had 'in direct object' an 'absolute tyranny over her,' which means a deliberate aim of total control."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the second sentence, 'submitted' most nearly means",
+    "answer": "presented",
     "lures": [
-     {
-      "choice": "History records many injuries that people have suffered under various absolute tyrannies.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Women have repeatedly harmed men with the goal of ruling over them completely.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Men and women have long struggled against each other for control of society.",
-      "obviousWithoutReading": false
-     }
+     [
+      "yielded",
+      "plausible"
+     ],
+     [
+      "argued",
+      "close"
+     ],
+     [
+      "obeyed",
+      "plausible"
+     ]
     ],
-    "note": "s1 says 'repeated injuries and usurpations on the part of man toward woman' aimed at 'an absolute tyranny over her'. The lures are the reversed roles (B), a version with no gender stated (A), and a version that makes it a two-sided struggle (C). The text is clearly one-directional, so only D fits."
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "The facts are to be put before 'a candid world' so it can judge them, which means they are being presented, not yielded or obeyed."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "It states that men have long aimed to establish absolute tyranny over women.",
+       "true-irrelevant"
+      ],
+      [
+       "It promises that facts will be given to prove the entire history of mankind.",
+       "scope"
+      ],
+      [
+       "It promises that facts will be given, though it doubts the world will judge fairly.",
+       "half-right"
+      ],
+      [
+       "It asks the candid world to supply its own facts in support of the claim.",
+       "reversed"
+      ],
+      [
+       "It warns readers that the facts to follow may be painful for them to hear.",
+       "plausible"
+      ],
+      [
+       "It suggests that the first sentence's claim is already accepted by most readers.",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "Throughout history, men have repeatedly wronged women, mostly by denying them the vote.",
+       "half-right"
+      ],
+      [
+       "In recent times, men have repeatedly wronged women to gain complete control over them.",
+       "scope"
+      ],
+      [
+       "Throughout history, people have repeatedly wronged one another to gain control over others.",
+       "scope"
+      ],
+      [
+       "Throughout history, women's attempts at control have repeatedly provoked injuries from men.",
+       "reversed"
+      ],
+      [
+       "The authors intend to present facts to a fair-minded world to prove their claim.",
+       "true-irrelevant"
+      ],
+      [
+       "Throughout history, men have repeatedly protected women but denied them complete freedom.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "proved",
+       "true-irrelevant"
+      ],
+      [
+       "judged",
+       "reversed"
+      ],
+      [
+       "accepted",
+       "reversed"
+      ],
+      [
+       "recited",
+       "scope"
+      ],
+      [
+       "withheld",
+       "opposite"
+      ],
+      [
+       "endured",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "It suggests that the first sentence's claim is already accepted by most readers.",
+     "It states that men have long aimed to establish absolute tyranny over women.",
+     "It asks the candid world to supply its own facts in support of the claim.",
+     "It promises that facts will be given to support the first sentence's claim.",
+     "It admits that the first sentence's claim may be difficult to prove.",
+     "It calls on women everywhere to demand the right to vote from lawmakers.",
+     "It warns readers that the facts to follow may be painful for them to hear.",
+     "It promises that facts will be given to prove the entire history of mankind.",
+     "It restates the first sentence's claim in plainer and more familiar words.",
+     "It promises that facts will be given, though it doubts the world will judge fairly."
+    ],
+    "probs": [
+     0.01,
+     0.03,
+     0.02,
+     0.82,
+     0.01,
+     0.01,
+     0.01,
+     0.03,
+     0.02,
+     0.04
+    ]
    },
    {
     "n": 2,
-    "choice": "purpose",
+    "options": [
+     "Throughout history, men have repeatedly wronged women, though usually without any real plan to.",
+     "Throughout history, people have repeatedly wronged one another to gain control over others.",
+     "Throughout history, men have at times treated women unfairly, but things have slowly improved.",
+     "Throughout history, men have repeatedly wronged women to gain complete control over them.",
+     "Throughout history, men have repeatedly protected women but denied them complete freedom.",
+     "In recent times, men have repeatedly wronged women to gain complete control over them.",
+     "Throughout history, women's attempts at control have repeatedly provoked injuries from men.",
+     "The authors intend to present facts to a fair-minded world to prove their claim.",
+     "Throughout history, rulers have repeatedly wronged their people to gain complete control over them.",
+     "Throughout history, men have repeatedly wronged women, mostly by denying them the vote."
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.01,
+     0.86,
+     0.01,
+     0.01,
+     0.01,
+     0.03,
+     0.02,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "recited",
+     "argued",
+     "judged",
+     "obeyed",
+     "proved",
+     "presented",
+     "endured",
+     "accepted",
+     "yielded",
+     "withheld"
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.85,
+     0.01,
+     0.03,
+     0.03,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "This is the opening of the 1848 Seneca Falls Declaration of Sentiments, a public-domain text. It is suitable for SAT-level readers aged 16 to 18. 'Usurpations' and 'candid' are demanding words but fit this level, and the context supports them.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "It promises that facts will be given to support the first sentence's claim.",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "It states that men have long aimed to establish absolute tyranny over women.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "It promises that facts will be given to prove the entire history of mankind.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "It promises that facts will be given, though it doubts the world will judge fairly.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The first lure describes what s1 does, not s2. The second inflates what 'this' refers to: the claim, not all of history. The third misreads 'candid' as a doubt about fairness, when it actually means fair-minded."
+   },
+   {
+    "n": 2,
+    "choice": "Throughout history, men have repeatedly wronged women to gain complete control over them.",
     "evidence": [
      "s1"
     ],
@@ -385,23 +883,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "item",
-      "obviousWithoutReading": false
+      "choice": "Throughout history, men have repeatedly wronged women, though usually without any real plan to.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "victim",
-      "obviousWithoutReading": false
+      "choice": "The authors intend to present facts to a fair-minded world to prove their claim.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "protest",
-      "obviousWithoutReading": false
+      "choice": "Throughout history, rulers have repeatedly wronged their people to gain complete control over them.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "In 'having in direct object the establishment of an absolute tyranny', 'object' means aim or purpose. What is 'in object' is the establishment of tyranny, which cannot be a victim or an item. 'Protest' is the verb sense of 'object'. This tests a multiple-meaning word well. 'Victim' is the strongest lure, because woman is the target of the tyranny, but it does not fit the grammar of the phrase."
+    "note": "The first lure contradicts 'having in direct object.' The second paraphrases s2 instead of s1. The third echoes the Declaration of Independence, which this passage imitates, so it can tempt readers who know that model; it is wrong because the text says 'man toward woman.'"
    },
    {
     "n": 3,
-    "choice": "It announces that evidence will be presented to support the first sentence's claim.",
+    "choice": "presented",
     "evidence": [
      "s2"
     ],
@@ -410,61 +911,88 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "It questions whether the claim in the first sentence can actually be proven.",
-      "obviousWithoutReading": false
+      "choice": "recited",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It summarizes the evidence that has already been given for the first claim.",
-      "obviousWithoutReading": false
+      "choice": "accepted",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It describes how a candid world has responded to the history of mankind.",
-      "obviousWithoutReading": false
+      "choice": "yielded",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "'To prove this, let facts be submitted' looks forward and supports the claim. That rules out A (doubt), B (looks back; no evidence has been given yet) and D (no response from the world is described). One answer, clearly a question about structure and function."
+    "note": "'Yielded' is the common other meaning of 'submit,' which makes it a good multiple-meaning lure. 'Recited' carries a mild risk: in formal or legal usage, 'recite' can mean to state facts in order. Still, 'presented' fits much better with offering facts for a fair world to judge, so one answer is defensible."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "declaration-of-sentiments-t7-001#0",
-   "choice": "Men have repeatedly harmed women with the goal of ruling over them completely.",
-   "confidence": 0.85,
+   "id": "declaration-of-sentiments-t7-001#2",
+   "choice": "yielded",
+   "confidence": 0.4,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-001#0",
+   "choice": "It promises that facts will be given to support the first sentence's claim.",
+   "confidence": 0.9,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
     "effort": "medium"
    }
   },
   {
    "id": "declaration-of-sentiments-t7-001#1",
-   "choice": "purpose",
-   "confidence": 0.8,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "declaration-of-sentiments-t7-001#2",
-   "choice": "It announces that evidence will be presented to support the first sentence's claim.",
-   "confidence": 0.88,
+   "choice": "Throughout history, men have repeatedly wronged women to gain complete control over them.",
+   "confidence": 0.93,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
    }
   }
  ],
- "retag": {
-  "2": {
-   "from": "structure.text-structure@T7",
-   "target": "structure.text-structure@T7",
+ "noPassage2": [
+  {
+   "id": "declaration-of-sentiments-t7-001#0",
+   "choice": "It promises that facts will be given to support the first sentence's claim.",
+   "confidence": 0.85,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
-   },
-   "graphVersion": 2
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-001#1",
+   "choice": "Throughout history, men have repeatedly wronged women to gain complete control over them.",
+   "confidence": 0.9,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-001#2",
+   "choice": "presented",
+   "confidence": 0.9,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
   }
- }
+ ]
 }

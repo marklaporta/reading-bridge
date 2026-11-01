@@ -1,11 +1,7 @@
 {
  "id": "federalist-papers-t7-016",
  "band": "T7",
- "force": [
-  "argument.claims-evidence@T7",
-  "argument.evaluate@T7",
-  "details.cite-evidence@T7"
- ],
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -462,6 +458,167 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "Sentence 1 gives a specific reason for valuing a confederate republic: the other states can put down an uprising in one state."
+     },
+     {
+      "skill": "argument.evaluate@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence 2 makes a testable claim that the sound parts of a confederacy correct abuses in another part, so one finding would clearly support it."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "argument.claims-evidence@T7",
+      "prompt": "In the passage, what reason is given for why a confederate republic is a good form of government?",
+      "answer": "If an uprising breaks out in one state, the other states can stop it.",
+      "lures": [
+       [
+        "Joining the states together makes them stronger against attacks from foreign nations.",
+        "plausible"
+       ],
+       [
+        "Unrest that starts in one state will soon spread to all of the others.",
+        "opposite"
+       ],
+       [
+        "The states can share the cost of keeping an army and a navy.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says that if a popular insurrection happens in one state, the others are able to quell it."
+     },
+     {
+      "skill": "argument.evaluate@T7",
+      "prompt": "The passage claims that when abuses creep into one part of a confederate republic, the sound parts reform them. Which finding, if true, would most directly support this claim?",
+      "answer": "When one state's leaders abused their power, the other states pushed them to fix it.",
+      "lures": [
+       [
+        "When one state's leaders abused their power, the abuses soon spread to other states.",
+        "opposite"
+       ],
+       [
+        "When one state's leaders abused their power, its own voters removed them from office.",
+        "close"
+       ],
+       [
+        "When one state passed a useful new law, several other states soon copied it.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 2 says abuses in one part are reformed by the parts that remain sound, which is what the other states do in this finding."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A short Federalist No. 9 excerpt quoting Montesquieu that suits SAT readers. The quotation opens in s1 and closes in s2, so the second sentence is also part of the quote; this does not affect either question.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "If an uprising breaks out in one state, the other states can stop it.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Joining the states together makes them stronger against attacks from foreign nations.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The states can share the cost of keeping an army and a navy.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Unrest that starts in one state will soon spread to all of the others.",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "The answer paraphrases s1 closely ('popular insurrection' becomes 'uprising', 'quell' becomes 'stop'). Choice 4 describes a drawback, not an advantage, so readers can reject it from the prompt alone; rewrite it as a plausible advantage that is not in the text. Choice 1 is a real Federalist argument made elsewhere, so it is a strong lure, but it is not in this excerpt. The skill tag fits only loosely: this is closer to locating a stated reason than to weighing claims against evidence."
+     },
+     {
+      "n": 2,
+      "choice": "When one state's leaders abused their power, the other states pushed them to fix it.",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "When one state's leaders abused their power, its own voters removed them from office.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "When one state passed a useful new law, several other states soon copied it.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "When one state's leaders abused their power, the abuses soon spread to other states.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Choice 2 is a good lure: the abuse is corrected, but from inside the state rather than by the 'parts that remain sound'. Choice 3 is about spreading good laws, not reforming abuses. Choice 4 would weaken the claim. Because the prompt restates the claim in full, the whole item can be answered without the passage. That is normal for evaluate items but means it does not test reading the text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "federalist-papers-t7-016#0",
+     "choice": "If an uprising breaks out in one state, the other states can stop it.",
+     "confidence": 0.6,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-016#1",
+     "choice": "When one state's leaders abused their power, the other states pushed them to fix it.",
+     "confidence": 0.9,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -471,68 +628,99 @@
   },
   "skills": [
    {
-    "skill": "argument.claims-evidence@T7",
+    "skill": "details.key-details@T7",
     "evidence": [
      "s1"
     ],
-    "why": "Sentence 1 gives a specific reason for valuing a confederate republic: the other states can put down an uprising in one state."
+    "why": "Sentence 1 says outright what the other states can do if an uprising happens in one state."
    },
    {
-    "skill": "argument.evaluate@T7",
+    "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s2"
     ],
-    "why": "Sentence 2 makes a testable claim that the sound parts of a confederacy correct abuses in another part, so one finding would clearly support it."
+    "why": "'Sound' has several common meanings, and in s2 it means healthy or free of problems."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "evidence": [
+     "s2"
+    ],
+    "why": "Sentence 2 uses old-fashioned word order ('Should abuses creep...') that can be restated in plain words."
    }
   ],
   "questions": [
    {
-    "skill": "argument.claims-evidence@T7",
-    "prompt": "In the passage, what reason is given for why a confederate republic is a good form of government?",
-    "answer": "If an uprising breaks out in one state, the other states can stop it.",
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, what is true if a popular uprising happens in one of the states?",
+    "answer": "The other states are able to stop it.",
     "lures": [
      [
-      "Joining the states together makes them stronger against attacks from foreign nations.",
-      "plausible"
+      "The other states can stop it and then rule it.",
+      "half-right"
      ],
      [
-      "Unrest that starts in one state will soon spread to all of the others.",
-      "opposite"
+      "Montesquieu listed several benefits of such a union.",
+      "true-irrelevant"
      ],
      [
-      "The states can share the cost of keeping an army and a navy.",
-      "plausible"
+      "The other states are required to stop it.",
+      "close"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "Sentence 1 says that if a popular insurrection happens in one state, the others are able to quell it."
+    "explain": "Sentence 1 says that 'the others are able to quell it,' meaning the other states can put it down."
    },
    {
-    "skill": "argument.evaluate@T7",
-    "prompt": "The passage claims that when abuses creep into one part of a confederate republic, the sound parts reform them. Which finding, if true, would most directly support this claim?",
-    "answer": "When one state's leaders abused their power, the other states pushed them to fix it.",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the second sentence, the word \"sound\" most nearly means",
+    "answer": "free of problems",
     "lures": [
      [
-      "When one state's leaders abused their power, the abuses soon spread to other states.",
-      "opposite"
+      "perfect in every way",
+      "scope"
      ],
      [
-      "When one state's leaders abused their power, its own voters removed them from office.",
+      "healthy but quietly failing",
+      "half-right"
+     ],
+     [
+      "strong and powerful",
       "close"
-     ],
-     [
-      "When one state passed a useful new law, several other states soon copied it.",
-      "plausible"
      ]
     ],
     "evidence": [
      "s2"
     ],
     "kind": "inferred",
-    "explain": "Sentence 2 says abuses in one part are reformed by the parts that remain sound, which is what the other states do in this finding."
+    "explain": "The parts that 'remain sound' are set against the part where abuses have crept in, so 'sound' means healthy, or free of problems."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the meaning of the second sentence (\"Should abuses creep into one part, they are reformed by those that remain sound\")?",
+    "answer": "When one part goes wrong, the healthy parts can help fix it.",
+    "lures": [
+     [
+      "When one part goes wrong, the healthy parts should take control of it.",
+      "half-right"
+     ],
+     [
+      "When one state rebels, the other states can put down the revolt.",
+      "true-irrelevant"
+     ],
+     [
+      "When any nation goes wrong, its neighbors can help fix it.",
+      "scope"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 2 says abuses in one part 'are reformed by those that remain sound,' so the healthy parts correct the troubled one."
    }
   ]
  },
@@ -547,13 +735,266 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, what is true if a popular uprising happens in one of the states?",
+    "answer": "The other states are able to stop it.",
+    "lures": [
+     [
+      "That state must end it without any help.",
+      "opposite"
+     ],
+     [
+      "The whole union will likely fall apart.",
+      "plausible"
+     ],
+     [
+      "Abuses will creep into the other states.",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 1 says that 'the others are able to quell it,' meaning the other states can put it down."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the second sentence, the word \"sound\" most nearly means",
+    "answer": "free of problems",
+    "lures": [
+     [
+      "sensible and wise",
+      "close"
+     ],
+     [
+      "loud and clear",
+      "plausible"
+     ],
+     [
+      "deep and thorough",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "The parts that 'remain sound' are set against the part where abuses have crept in, so 'sound' means healthy, or free of problems."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the meaning of the second sentence (\"Should abuses creep into one part, they are reformed by those that remain sound\")?",
+    "answer": "When one part goes wrong, the healthy parts can help fix it.",
+    "lures": [
+     [
+      "When one part goes wrong, it should be cut off from the rest.",
+      "plausible"
+     ],
+     [
+      "When one part goes wrong, the other parts will soon go wrong too.",
+      "opposite"
+     ],
+     [
+      "When one part goes wrong, it can usually fix its own problems.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 2 says abuses in one part 'are reformed by those that remain sound,' so the healthy parts correct the troubled one."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Montesquieu listed several benefits of such a union.",
+       "true-irrelevant"
+      ],
+      [
+       "Only the nearest state is able to stop it.",
+       "scope"
+      ],
+      [
+       "The other states can stop it and then rule it.",
+       "half-right"
+      ],
+      [
+       "That state is able to stop the other states.",
+       "reversed"
+      ],
+      [
+       "Congress must vote before any state may act.",
+       "plausible"
+      ],
+      [
+       "The other states are required to stop it.",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "creeping in slowly",
+       "true-irrelevant"
+      ],
+      [
+       "perfect in every way",
+       "scope"
+      ],
+      [
+       "healthy but quietly failing",
+       "half-right"
+      ],
+      [
+       "needing to be reformed",
+       "reversed"
+      ],
+      [
+       "strong and powerful",
+       "close"
+      ],
+      [
+       "deeply asleep",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "When one state rebels, the other states can put down the revolt.",
+       "true-irrelevant"
+      ],
+      [
+       "When any nation goes wrong, its neighbors can help fix it.",
+       "scope"
+      ],
+      [
+       "When one part goes wrong, the healthy parts should take control of it.",
+       "half-right"
+      ],
+      [
+       "When the healthy parts go wrong, the weak part can help fix them.",
+       "reversed"
+      ],
+      [
+       "When one part goes wrong, a strong central leader must fix it.",
+       "plausible"
+      ],
+      [
+       "When one part goes wrong, the healthy parts will warn the others.",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Abuses will creep into the other states.",
+     "That state is able to stop the other states.",
+     "That state must end it without any help.",
+     "The other states can stop it and then rule it.",
+     "The other states are able to stop it.",
+     "The whole union will likely fall apart.",
+     "Only the nearest state is able to stop it.",
+     "Congress must vote before any state may act.",
+     "Montesquieu listed several benefits of such a union.",
+     "The other states are required to stop it."
+    ],
+    "probs": [
+     0.01,
+     0.01,
+     0.01,
+     0.04,
+     0.8,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.09
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "loud and clear",
+     "perfect in every way",
+     "deep and thorough",
+     "creeping in slowly",
+     "needing to be reformed",
+     "free of problems",
+     "healthy but quietly failing",
+     "strong and powerful",
+     "deeply asleep",
+     "sensible and wise"
+    ],
+    "probs": [
+     0.01,
+     0.06,
+     0.02,
+     0.01,
+     0.01,
+     0.75,
+     0.02,
+     0.07,
+     0.01,
+     0.04
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "When one part goes wrong, the healthy parts should take control of it.",
+     "When one state rebels, the other states can put down the revolt.",
+     "When the healthy parts go wrong, the weak part can help fix them.",
+     "When any nation goes wrong, its neighbors can help fix it.",
+     "When one part goes wrong, the other parts will soon go wrong too.",
+     "When one part goes wrong, it should be cut off from the rest.",
+     "When one part goes wrong, a strong central leader must fix it.",
+     "When one part goes wrong, the healthy parts will warn the others.",
+     "When one part goes wrong, the healthy parts can help fix it.",
+     "When one part goes wrong, it can usually fix its own problems."
+    ],
+    "probs": [
+     0.06,
+     0.04,
+     0.01,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.82,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "A short Federalist No. 9 excerpt quoting Montesquieu that suits SAT readers. The quotation opens in s1 and closes in s2, so the second sentence is also part of the quote; this does not affect either question.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "If an uprising breaks out in one state, the other states can stop it.",
+    "choice": "The other states are able to stop it.",
     "evidence": [
      "s1"
     ],
@@ -562,23 +1003,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Joining the states together makes them stronger against attacks from foreign nations.",
-      "obviousWithoutReading": false
+      "choice": "The other states can stop it and then rule it.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The states can share the cost of keeping an army and a navy.",
-      "obviousWithoutReading": false
+      "choice": "Montesquieu listed several benefits of such a union.",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
      },
      {
-      "choice": "Unrest that starts in one state will soon spread to all of the others.",
-      "obviousWithoutReading": true
+      "choice": "The other states are required to stop it.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The answer paraphrases s1 closely ('popular insurrection' becomes 'uprising', 'quell' becomes 'stop'). Choice 4 describes a drawback, not an advantage, so readers can reject it from the prompt alone; rewrite it as a plausible advantage that is not in the text. Choice 1 is a real Federalist argument made elsewhere, so it is a strong lure, but it is not in this excerpt. The skill tag fits only loosely: this is closer to locating a stated reason than to weighing claims against evidence."
+    "note": "The 'Montesquieu listed several benefits' choice is true according to s1 ('advantages... enumerated'), but it does not answer what happens after an uprising. It is a different kind of answer, so test-savvy readers can discard it without the text. Consider replacing it with a lure about the uprising, such as 'The uprising spreads to the other states.'"
    },
    {
     "n": 2,
-    "choice": "When one state's leaders abused their power, the other states pushed them to fix it.",
+    "choice": "free of problems",
     "evidence": [
      "s2"
     ],
@@ -587,19 +1031,50 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "When one state's leaders abused their power, its own voters removed them from office.",
-      "obviousWithoutReading": false
+      "choice": "perfect in every way",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "When one state passed a useful new law, several other states soon copied it.",
-      "obviousWithoutReading": false
+      "choice": "healthy but quietly failing",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
      },
      {
-      "choice": "When one state's leaders abused their power, the abuses soon spread to other states.",
-      "obviousWithoutReading": false
+      "choice": "strong and powerful",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Choice 2 is a good lure: the abuse is corrected, but from inside the state rather than by the 'parts that remain sound'. Choice 3 is about spreading good laws, not reforming abuses. Choice 4 would weaken the claim. Because the prompt restates the claim in full, the whole item can be answered without the passage. That is normal for evaluate items but means it does not test reading the text."
+    "note": "'healthy but quietly failing' contradicts itself and directly contradicts 'remain sound', so it is easy to eliminate. Consider swapping in another real sense of 'sound', such as 'making a noise' or 'deep and undisturbed' (as in 'sound sleep'), to test the multiple-meaning skill better. 'free of problems' is acceptable, but 'free of abuses' or 'uncorrupted' would fit the context more closely."
+   },
+   {
+    "n": 3,
+    "choice": "When one part goes wrong, the healthy parts can help fix it.",
+    "evidence": [
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "When one part goes wrong, the healthy parts should take control of it.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "When one state rebels, the other states can put down the revolt.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "When any nation goes wrong, its neighbors can help fix it.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The lures are well built. One adds a claim of control, one paraphrases s1 instead of s2, and one overgeneralizes from parts of a confederacy to any nation."
    }
   ]
  },
@@ -607,19 +1082,63 @@
  "noPassage": [
   {
    "id": "federalist-papers-t7-016#0",
-   "choice": "If an uprising breaks out in one state, the other states can stop it.",
-   "confidence": 0.6,
+   "choice": "The other states are able to stop it.",
+   "confidence": 0.4,
+   "basis": "recall",
    "model": {
-    "model": "opus",
+    "model": "sonnet",
     "effort": "medium"
    }
   },
   {
    "id": "federalist-papers-t7-016#1",
-   "choice": "When one state's leaders abused their power, the other states pushed them to fix it.",
-   "confidence": 0.9,
+   "choice": "free of problems",
+   "confidence": 0.25,
+   "basis": "guess",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-016#2",
+   "choice": "When one part goes wrong, the healthy parts can help fix it.",
+   "confidence": 0.85,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "federalist-papers-t7-016#0",
+   "choice": "The other states are able to stop it.",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-016#1",
+   "choice": "free of problems",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-016#2",
+   "choice": "When one part goes wrong, the healthy parts can help fix it.",
+   "confidence": 0.8,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

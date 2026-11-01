@@ -1,6 +1,7 @@
 {
  "id": "persuasion-t7-005",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -230,6 +231,233 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence 2 is long, with a chain of clauses and a semicolon, so a paraphrase question is natural."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "'Broadest' has several meanings (widest, most general, most obvious), and only 'most obvious' fits hints here."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "Making the hints 'broadest' for her sister's benefit lets the reader infer that Anne thinks her sister most needs to learn patience."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the meaning of sentence 2?",
+      "answer": "Anne could only listen and calm each side, with her plainest advice aimed at her sister.",
+      "lures": [
+       [
+        "Anne took charge of the quarrel and firmly told each side which of them was right.",
+        "opposite"
+       ],
+       [
+        "Anne could only listen and calm each side, keeping her advice equally gentle for everyone.",
+        "close"
+       ],
+       [
+        "Anne hinted broadly to the neighbours that her sister had been the most patient of all.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 says Anne could only listen, soften grievances, and give hints, and that she made the hints 'broadest' for her sister."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in sentence 2, \"broadest\" most nearly means",
+      "answer": "most obvious",
+      "lures": [
+       [
+        "most wide-ranging",
+        "literal"
+       ],
+       [
+        "most general",
+        "close"
+       ],
+       [
+        "most tolerant",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Anne makes certain hints 'broadest' so that her sister will notice them, which means she makes them the most obvious."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Which choice is most strongly supported by the passage?",
+      "answer": "Anne thinks her sister needs reminders of patience more than the others do.",
+      "lures": [
+       [
+        "Anne thinks her sister is the person least to blame in the disputes.",
+        "opposite"
+       ],
+       [
+        "Anne expects that the quarrels will soon end without any help from her.",
+        "plausible"
+       ],
+       [
+        "Anne thinks her sister has caused every one of the grievances herself.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Anne makes her hints about 'forbearance' broadest when they are meant for her sister, so she thinks her sister most needs them."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Anne could only listen and calm each side, with her plainest advice aimed at her sister.",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Anne took charge of the quarrel and firmly told each side which of them was right.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Anne could only listen and calm each side, keeping her advice equally gentle for everyone.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Anne hinted broadly to the neighbours that her sister had been the most patient of all.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "A contradicts 'could do little more than listen' and 'excuse each to the other'. B contradicts 'make those hints broadest which were meant for her sister's benefit'. C misreads the hints: they were aimed at the sister, not praise of her patience."
+     },
+     {
+      "n": 2,
+      "choice": "most obvious",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "most wide-ranging",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "most general",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "most tolerant",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Broad hints' means plain or unmistakable hints. 'Wide-ranging' and 'general' are the common literal senses and work as good distractors. 'Tolerant' draws on 'broad-minded'. None fits hints aimed at one person."
+     },
+     {
+      "n": 3,
+      "choice": "Anne thinks her sister needs reminders of patience more than the others do.",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Anne expects that the quarrels will soon end without any help from her.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Anne thinks her sister is the person least to blame in the disputes.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Anne thinks her sister has caused every one of the grievances herself.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Her broadest hints about forbearance go to her sister, so she sees her sister as needing them most. C contradicts this. D overstates with 'every one' and 'herself'. A has no support, since s1-s2 show Anne actively trying to help."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "persuasion-t7-005#0",
+     "choice": "Anne could only listen and calm each side, with her plainest advice aimed at her sister.",
+     "confidence": 0.45,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-005#1",
+     "choice": "most obvious",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-005#2",
+     "choice": "Anne thinks her sister needs reminders of patience more than the others do.",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -243,96 +471,97 @@
     "evidence": [
      "s2"
     ],
-    "why": "Sentence 2 is long, with a chain of clauses and a semicolon, so a paraphrase question is natural."
+    "why": "The second sentence is long, with a list of actions and a final clause about the sister, so asking what it means is a natural, fair question."
    },
    {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s2"
     ],
-    "why": "'Broadest' has several meanings (widest, most general, most obvious), and only 'most obvious' fits hints here."
+    "why": "'Broadest' usually means 'widest', but in 'make those hints broadest' it means 'most obvious'."
    },
    {
-    "skill": "infer.strongest-inference@T7",
+    "skill": "structure.text-structure@T7",
     "evidence": [
      "s1",
      "s2"
     ],
-    "why": "Making the hints 'broadest' for her sister's benefit lets the reader infer that Anne thinks her sister most needs to learn patience."
+    "why": "The first sentence asks how Anne can fix things, and the second shows she can do only a little, so the first sentence's job is clear."
    }
   ],
   "questions": [
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the meaning of sentence 2?",
-    "answer": "Anne could only listen and calm each side, with her plainest advice aimed at her sister.",
+    "prompt": "Which choice best states what the second sentence (s2) means?",
+    "answer": "Anne could only calm each side and hint at patience, most clearly to her sister.",
     "lures": [
      [
-      "Anne took charge of the quarrel and firmly told each side which of them was right.",
-      "opposite"
+      "Anne could only listen patiently while each neighbour told her their complaints.",
+      "scope"
      ],
      [
-      "Anne could only listen and calm each side, keeping her advice equally gentle for everyone.",
-      "close"
+      "Anne could only calm each side and hint at patience, most clearly to the neighbours.",
+      "half-right"
      ],
      [
-      "Anne hinted broadly to the neighbours that her sister had been the most patient of all.",
-      "word-match"
+      "Anne could only calm each side, giving her sister the gentlest and fewest hints.",
+      "reversed"
      ]
     ],
     "evidence": [
      "s2"
     ],
-    "kind": "stated",
-    "explain": "Sentence 2 says Anne could only listen, soften grievances, and give hints, and that she made the hints 'broadest' for her sister."
+    "kind": "inferred",
+    "explain": "S2 says Anne could do 'little more than listen patiently, soften every grievance' and give hints, making them 'broadest' for her sister."
    },
    {
     "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in sentence 2, \"broadest\" most nearly means",
+    "prompt": "As used in the second sentence (s2), 'broadest' most nearly means",
     "answer": "most obvious",
     "lures": [
      [
-      "most wide-ranging",
+      "fairly noticeable",
+      "scope"
+     ],
+     [
+      "most pointed and harsh",
+      "half-right"
+     ],
+     [
+      "widest",
       "literal"
-     ],
-     [
-      "most general",
-      "close"
-     ],
-     [
-      "most tolerant",
-      "plausible"
      ]
     ],
     "evidence": [
      "s2"
     ],
     "kind": "inferred",
-    "explain": "Anne makes certain hints 'broadest' so that her sister will notice them, which means she makes them the most obvious."
+    "explain": "Hints that are 'broadest' for her sister's benefit are the plainest and easiest to notice, not the widest or the kindest."
    },
    {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "Which choice is most strongly supported by the passage?",
-    "answer": "Anne thinks her sister needs reminders of patience more than the others do.",
+    "skill": "structure.text-structure@T7",
+    "prompt": "Which choice best describes the function of the first sentence (s1) in the passage?",
+    "answer": "It raises a problem that the next sentence shows Anne can only partly solve.",
     "lures": [
      [
-      "Anne thinks her sister is the person least to blame in the disputes.",
-      "opposite"
+      "It raises a problem that the next sentence shows Anne solves completely.",
+      "half-right"
      ],
      [
-      "Anne expects that the quarrels will soon end without any help from her.",
-      "plausible"
+      "It introduces the many family quarrels that fill the whole novel.",
+      "scope"
      ],
      [
-      "Anne thinks her sister has caused every one of the grievances herself.",
+      "It raises a problem that the next sentence shows Anne cannot solve at all.",
       "close"
      ]
     ],
     "evidence": [
+     "s1",
      "s2"
     ],
     "kind": "inferred",
-    "explain": "Anne makes her hints about 'forbearance' broadest when they are meant for her sister, so she thinks her sister most needs them."
+    "explain": "S1 asks how Anne can 'set all these matters to rights', and S2 replies that she 'could do little more than' listen and give hints."
    }
   ]
  },
@@ -347,13 +576,267 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what the second sentence (s2) means?",
+    "answer": "Anne could only calm each side and hint at patience, most clearly to her sister.",
+    "lures": [
+     [
+      "Anne settled each quarrel herself by firmly deciding which side was in the right.",
+      "opposite"
+     ],
+     [
+      "Anne listened patiently to each side but kept all of her own advice to herself.",
+      "half-right"
+     ],
+     [
+      "Anne could only calm each side, giving her sister the gentlest and fewest hints.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "S2 says Anne could do 'little more than listen patiently, soften every grievance' and give hints, making them 'broadest' for her sister."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the second sentence (s2), 'broadest' most nearly means",
+    "answer": "most obvious",
+    "lures": [
+     [
+      "most general",
+      "close"
+     ],
+     [
+      "widest",
+      "literal"
+     ],
+     [
+      "most kindly",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Hints that are 'broadest' for her sister's benefit are the plainest and easiest to notice, not the widest or the kindest."
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "Which choice best describes the function of the first sentence (s1) in the passage?",
+    "answer": "It raises a problem that the next sentence shows Anne can only partly solve.",
+    "lures": [
+     [
+      "It answers a question about Anne's family that the next sentence raises.",
+      "reversed"
+     ],
+     [
+      "It shows Anne's anger at being asked to settle her family's quarrels.",
+      "plausible"
+     ],
+     [
+      "It raises a problem that the next sentence shows Anne solves completely.",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "S1 asks how Anne can 'set all these matters to rights', and S2 replies that she 'could do little more than' listen and give hints."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Anne wondered how she could possibly set all of these family matters to rights.",
+       "true-irrelevant"
+      ],
+      [
+       "Anne could only listen patiently while each neighbour told her their complaints.",
+       "scope"
+      ],
+      [
+       "Anne could only calm each side and hint at patience, most clearly to the neighbours.",
+       "half-right"
+      ],
+      [
+       "Anne's sister calmed each side and hinted to Anne that she should be more patient.",
+       "reversed"
+      ],
+      [
+       "Anne softened each grievance, then told both sides plainly that her sister was wrong.",
+       "half-right"
+      ],
+      [
+       "Anne privately sided with the neighbours but hid this to keep her sister calm.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "most necessary",
+       "true-irrelevant"
+      ],
+      [
+       "most neighbourly",
+       "true-irrelevant"
+      ],
+      [
+       "fairly noticeable",
+       "scope"
+      ],
+      [
+       "most pointed and harsh",
+       "half-right"
+      ],
+      [
+       "most crude",
+       "plausible"
+      ],
+      [
+       "most subtle",
+       "opposite"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "It shows that Anne and her family live as very near neighbours.",
+       "true-irrelevant"
+      ],
+      [
+       "It introduces the many family quarrels that fill the whole novel.",
+       "scope"
+      ],
+      [
+       "It raises a problem that the next sentence shows Anne's sister must solve.",
+       "half-right"
+      ],
+      [
+       "It records her sister's question about how Anne would set matters right.",
+       "reversed"
+      ],
+      [
+       "It mocks Anne for thinking she alone could settle her family's disputes.",
+       "plausible"
+      ],
+      [
+       "It raises a problem that the next sentence shows Anne cannot solve at all.",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Anne could only calm each side, giving her sister the gentlest and fewest hints.",
+     "Anne could only listen patiently while each neighbour told her their complaints.",
+     "Anne's sister calmed each side and hinted to Anne that she should be more patient.",
+     "Anne could only calm each side and hint at patience, most clearly to the neighbours.",
+     "Anne privately sided with the neighbours but hid this to keep her sister calm.",
+     "Anne could only calm each side and hint at patience, most clearly to her sister.",
+     "Anne listened patiently to each side but kept all of her own advice to herself.",
+     "Anne wondered how she could possibly set all of these family matters to rights.",
+     "Anne softened each grievance, then told both sides plainly that her sister was wrong.",
+     "Anne settled each quarrel herself by firmly deciding which side was in the right."
+    ],
+    "probs": [
+     0.03,
+     0.04,
+     0.02,
+     0.04,
+     0.01,
+     0.8,
+     0.02,
+     0.01,
+     0.02,
+     0.01
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "most pointed and harsh",
+     "most crude",
+     "most general",
+     "widest",
+     "most necessary",
+     "most kindly",
+     "most subtle",
+     "most neighbourly",
+     "most obvious",
+     "fairly noticeable"
+    ],
+    "probs": [
+     0.04,
+     0.03,
+     0.03,
+     0.07,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.75,
+     0.04
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "It shows Anne's anger at being asked to settle her family's quarrels.",
+     "It mocks Anne for thinking she alone could settle her family's disputes.",
+     "It records her sister's question about how Anne would set matters right.",
+     "It shows that Anne and her family live as very near neighbours.",
+     "It introduces the many family quarrels that fill the whole novel.",
+     "It raises a problem that the next sentence shows Anne can only partly solve.",
+     "It raises a problem that the next sentence shows Anne cannot solve at all.",
+     "It answers a question about Anne's family that the next sentence raises.",
+     "It raises a problem that the next sentence shows Anne solves completely.",
+     "It raises a problem that the next sentence shows Anne's sister must solve."
+    ],
+    "probs": [
+     0.01,
+     0.02,
+     0.01,
+     0.01,
+     0.02,
+     0.82,
+     0.06,
+     0.01,
+     0.02,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Public-domain excerpt from Austen's Persuasion. The content suits ages 16-18, and the period wording is SAT-typical and not confusing at this level.",
   "questions": [
    {
     "n": 1,
-    "choice": "Anne could only listen and calm each side, with her plainest advice aimed at her sister.",
+    "choice": "Anne could only calm each side and hint at patience, most clearly to her sister.",
     "evidence": [
      "s2"
     ],
@@ -362,19 +845,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Anne took charge of the quarrel and firmly told each side which of them was right.",
-      "obviousWithoutReading": false
+      "choice": "Anne could only calm each side, giving her sister the gentlest and fewest hints.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Anne could only listen and calm each side, keeping her advice equally gentle for everyone.",
-      "obviousWithoutReading": false
+      "choice": "Anne could only listen patiently while each neighbour told her their complaints.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Anne hinted broadly to the neighbours that her sister had been the most patient of all.",
-      "obviousWithoutReading": false
+      "choice": "Anne could only calm each side and hint at patience, most clearly to the neighbours.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "A contradicts 'could do little more than listen' and 'excuse each to the other'. B contradicts 'make those hints broadest which were meant for her sister's benefit'. C misreads the hints: they were aimed at the sister, not praise of her patience."
+    "note": "The keyed answer matches 'make those hints broadest which were meant for her sister's benefit.' Lure A reverses the meaning of 'broadest.' Lure B captures only the first clause. Lure C misplaces whom the strongest hints are aimed at. The C/D pairing hints to test-wise students that the answer is one of those two, but the distractors are still sound."
    },
    {
     "n": 2,
@@ -387,24 +873,28 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "most wide-ranging",
-      "obviousWithoutReading": false
+      "choice": "most pointed and harsh",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "most general",
-      "obviousWithoutReading": false
+      "choice": "widest",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "most tolerant",
-      "obviousWithoutReading": false
+      "choice": "fairly noticeable",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
      }
     ],
-    "note": "'Broad hints' means plain or unmistakable hints. 'Wide-ranging' and 'general' are the common literal senses and work as good distractors. 'Tolerant' draws on 'broad-minded'. None fits hints aimed at one person."
+    "note": "'Broad hints' means plain, unsubtle ones. 'widest' is the literal-sense lure, which fits this skill well. 'most pointed and harsh' is partly defensible because 'pointed' is close to 'obvious.' Only 'harsh' rules it out, since Anne is softening grievances. Consider rewording it to something clearly off, such as 'most generous.' 'fairly noticeable' does not match the superlative '-est' form, so a student can eliminate it from the word alone without the text. Replace it with a superlative distractor such as 'most frequent.'"
    },
    {
     "n": 3,
-    "choice": "Anne thinks her sister needs reminders of patience more than the others do.",
+    "choice": "It raises a problem that the next sentence shows Anne can only partly solve.",
     "evidence": [
+     "s1",
      "s2"
     ],
     "oneAnswer": true,
@@ -412,48 +902,86 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Anne expects that the quarrels will soon end without any help from her.",
-      "obviousWithoutReading": false
+      "choice": "It introduces the many family quarrels that fill the whole novel.",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
      },
      {
-      "choice": "Anne thinks her sister is the person least to blame in the disputes.",
-      "obviousWithoutReading": false
+      "choice": "It raises a problem that the next sentence shows Anne cannot solve at all.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Anne thinks her sister has caused every one of the grievances herself.",
-      "obviousWithoutReading": false
+      "choice": "It raises a problem that the next sentence shows Anne solves completely.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "Her broadest hints about forbearance go to her sister, so she sees her sister as needing them most. C contradicts this. D overstates with 'every one' and 'herself'. A has no support, since s1-s2 show Anne actively trying to help."
+    "note": "s1 asks how Anne can 'set all these matters to rights,' and s2 says she 'could do little more than' soothe and hint, which is a partial remedy. C is a strong lure, and a student could argue that only easing the friction means the problem is not 'solved' at all. Rewording B to 'can only ease, not resolve' would make the key airtight. Option A's claim about 'the whole novel' cannot be checked from the excerpt, so test-wise students will drop it without reading. D is contradicted by 'little more than.'"
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "persuasion-t7-005#0",
-   "choice": "Anne could only listen and calm each side, with her plainest advice aimed at her sister.",
-   "confidence": 0.45,
+   "id": "persuasion-t7-005#1",
+   "choice": "most obvious",
+   "confidence": 0.35,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-005#0",
+   "choice": "Anne could only calm each side and hint at patience, most clearly to her sister.",
+   "confidence": 0.9,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-005#2",
+   "choice": "It raises a problem that the next sentence shows Anne can only partly solve.",
+   "confidence": 0.75,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "persuasion-t7-005#0",
+   "choice": "Anne could only calm each side and hint at patience, most clearly to her sister.",
+   "confidence": 0.3,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   },
   {
    "id": "persuasion-t7-005#1",
    "choice": "most obvious",
-   "confidence": 0.3,
+   "confidence": 0.4,
+   "basis": "knowledge",
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "medium"
    }
   },
   {
    "id": "persuasion-t7-005#2",
-   "choice": "Anne thinks her sister needs reminders of patience more than the others do.",
-   "confidence": 0.85,
+   "choice": "It raises a problem that the next sentence shows Anne can only partly solve.",
+   "confidence": 0.4,
+   "basis": "guess",
    "model": {
-    "model": "opus",
+    "model": "haiku",
     "effort": "medium"
    }
   }

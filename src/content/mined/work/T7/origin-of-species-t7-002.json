@@ -1,11 +1,7 @@
 {
  "id": "origin-of-species-t7-002",
  "band": "T7",
- "force": [
-  "argument.claims-evidence@T7",
-  "argument.evaluate@T7",
-  "details.cite-evidence@T7"
- ],
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -467,6 +463,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.cite-evidence@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "Sentence 1 says some helpers were people the author never met, so a quote can prove that claim against other quotes of similar length."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.cite-evidence@T7",
+      "prompt": "The author says that some of the people who helped him were people he had never met. Which quotation from the text best shows this?",
+      "answer": "\"some of them personally unknown to me\"",
+      "lures": [
+       [
+        "\"the generous assistance which I have received\"",
+        "close"
+       ],
+       [
+        "\"for the last fifteen years has aided me\"",
+        "other-character"
+       ],
+       [
+        "\"by his large stores of knowledge\"",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says that some of the naturalists who helped him were \"personally unknown\" to him, meaning he had never met them."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "\"some of them personally unknown to me\"",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "\"for the last fifteen years has aided me\"",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "\"by his large stores of knowledge\"",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "\"the generous assistance which I have received\"",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only the key shows the helpers were people he had never met. The prompt's 'had never met' closely paraphrases 'personally unknown,' so a reader can match the key without reading the passage. That makes the item easy for SAT-level readers. Consider rewording the stem, e.g. 'some helpers were strangers to him,' or adding a lure that also mentions people."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "origin-of-species-t7-002#0",
+     "choice": "\"some of them personally unknown to me\"",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -476,37 +568,101 @@
   },
   "skills": [
    {
-    "skill": "details.cite-evidence@T7",
+    "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "Sentence 1 says some helpers were people the author never met, so a quote can prove that claim against other quotes of similar length."
+    "why": "'Want' in 'want of space' has an old meaning, 'lack', rather than the everyday meaning 'desire', so the reader needs context to choose."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "why": "'However' sets up a contrast: Darwin cannot thank everyone, but he will thank Dr. Hooker."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "evidence": [
+     "s2"
+    ],
+    "why": "Sentence 2 says exactly how long Dr. Hooker has helped and how he helped."
    }
   ],
   "questions": [
    {
-    "skill": "details.cite-evidence@T7",
-    "prompt": "The author says that some of the people who helped him were people he had never met. Which quotation from the text best shows this?",
-    "answer": "\"some of them personally unknown to me\"",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 1, \"want\" most nearly means",
+    "answer": "lack",
     "lures": [
      [
-      "\"the generous assistance which I have received\"",
+      "poverty",
+      "scope"
+     ],
+     [
+      "regret",
+      "true-irrelevant"
+     ],
+     [
+      "necessity",
       "close"
-     ],
-     [
-      "\"for the last fifteen years has aided me\"",
-      "other-character"
-     ],
-     [
-      "\"by his large stores of knowledge\"",
-      "word-match"
      ]
     ],
     "evidence": [
      "s1"
     ],
+    "kind": "inferred",
+    "explain": "Darwin says there is not enough space to thank everyone, so 'want of space' means a lack of space."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In sentence 2, the word \"however\" mainly shows that Darwin",
+    "answer": "will still thank one helper though he cannot thank all",
+    "lures": [
+     [
+      "regrets lacking space to name the many who helped",
+      "true-irrelevant"
+     ],
+     [
+      "values Hooker's large knowledge and sound judgment",
+      "true-irrelevant"
+     ],
+     [
+      "will still thank many helpers though not every one",
+      "scope"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 1 says there is no space to thank everyone, and 'however' brings in his special thanks to Dr. Hooker."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, how long has Dr. Hooker helped Darwin?",
+    "answer": "for the last fifteen years",
+    "lures": [
+     [
+      "for many years, number not given",
+      "scope"
+     ],
+     [
+      "in every possible way",
+      "true-irrelevant"
+     ],
+     [
+      "ever since Darwin was a student",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
     "kind": "stated",
-    "explain": "Sentence 1 says that some of the naturalists who helped him were \"personally unknown\" to him, meaning he had never met them."
+    "explain": "Sentence 2 says Dr. Hooker 'for the last fifteen years has aided me in every possible way.'"
    }
   ]
  },
@@ -521,13 +677,267 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 1, \"want\" most nearly means",
+    "answer": "lack",
+    "lures": [
+     [
+      "desire",
+      "close"
+     ],
+     [
+      "wish",
+      "plausible"
+     ],
+     [
+      "demand",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Darwin says there is not enough space to thank everyone, so 'want of space' means a lack of space."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In sentence 2, the word \"however\" mainly shows that Darwin",
+    "answer": "will still thank one helper though he cannot thank all",
+    "lures": [
+     [
+      "will thank no one by name because space is short",
+      "opposite"
+     ],
+     [
+      "is moving from his thanks to his scientific findings",
+      "plausible"
+     ],
+     [
+      "got more help from strangers than from his friends",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 1 says there is no space to thank everyone, and 'however' brings in his special thanks to Dr. Hooker."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, how long has Dr. Hooker helped Darwin?",
+    "answer": "for the last fifteen years",
+    "lures": [
+     [
+      "ever since Darwin was a student",
+      "plausible"
+     ],
+     [
+      "only during the final year of writing",
+      "plausible"
+     ],
+     [
+      "for a length of time never stated",
+      "not-in-text"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 2 says Dr. Hooker 'for the last fifteen years has aided me in every possible way.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "regret",
+       "true-irrelevant"
+      ],
+      [
+       "obligation",
+       "true-irrelevant"
+      ],
+      [
+       "assistance",
+       "true-irrelevant"
+      ],
+      [
+       "poverty",
+       "scope"
+      ],
+      [
+       "abundance",
+       "opposite"
+      ],
+      [
+       "necessity",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "regrets lacking space to name the many who helped",
+       "true-irrelevant"
+      ],
+      [
+       "values Hooker's large knowledge and sound judgment",
+       "true-irrelevant"
+      ],
+      [
+       "will still thank many helpers though not every one",
+       "scope"
+      ],
+      [
+       "will still thank one helper though he barely knows him",
+       "half-right"
+      ],
+      [
+       "will thank all his helpers though he cannot thank Hooker",
+       "reversed"
+      ],
+      [
+       "doubts that Hooker's help is worth mentioning at all",
+       "opposite"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "in every possible way",
+       "true-irrelevant"
+      ],
+      [
+       "with his large stores of knowledge",
+       "true-irrelevant"
+      ],
+      [
+       "for many years, number not given",
+       "scope"
+      ],
+      [
+       "for fifteen years, but only by letter",
+       "half-right"
+      ],
+      [
+       "Darwin has aided Hooker for fifteen years",
+       "reversed"
+      ],
+      [
+       "for the last five years",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "lack",
+     "wish",
+     "demand",
+     "desire",
+     "regret",
+     "assistance",
+     "necessity",
+     "abundance",
+     "poverty",
+     "obligation"
+    ],
+    "probs": [
+     0.86,
+     0.02,
+     0.01,
+     0.02,
+     0.01,
+     0.01,
+     0.03,
+     0.01,
+     0.02,
+     0.01
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "will still thank many helpers though not every one",
+     "will still thank one helper though he barely knows him",
+     "will thank all his helpers though he cannot thank Hooker",
+     "doubts that Hooker's help is worth mentioning at all",
+     "values Hooker's large knowledge and sound judgment",
+     "is moving from his thanks to his scientific findings",
+     "regrets lacking space to name the many who helped",
+     "got more help from strangers than from his friends",
+     "will thank no one by name because space is short",
+     "will still thank one helper though he cannot thank all"
+    ],
+    "probs": [
+     0.03,
+     0.01,
+     0.01,
+     0.01,
+     0.03,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.85
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "with his large stores of knowledge",
+     "in every possible way",
+     "for the last five years",
+     "ever since Darwin was a student",
+     "for fifteen years, but only by letter",
+     "Darwin has aided Hooker for fifteen years",
+     "for the last fifteen years",
+     "only during the final year of writing",
+     "for many years, number not given",
+     "for a length of time never stated"
+    ],
+    "probs": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.9,
+     0.01,
+     0.02,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The text and questions suit 16–18-year-old readers. Q2 and Q3 name 'Darwin', but the excerpt never names its author. This is a minor issue, since the passage is first-person and the questions still work. Adding a source line to the passage, such as 'from Charles Darwin, On the Origin of Species', would remove any doubt.",
   "questions": [
    {
     "n": 1,
-    "choice": "\"some of them personally unknown to me\"",
+    "choice": "lack",
     "evidence": [
      "s1"
     ],
@@ -536,19 +946,79 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "\"for the last fifteen years has aided me\"",
-      "obviousWithoutReading": false
+      "choice": "regret",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "\"by his large stores of knowledge\"",
-      "obviousWithoutReading": false
+      "choice": "necessity",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "\"the generous assistance which I have received\"",
-      "obviousWithoutReading": false
+      "choice": "poverty",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "Only the key shows the helpers were people he had never met. The prompt's 'had never met' closely paraphrases 'personally unknown,' so a reader can match the key without reading the passage. That makes the item easy for SAT-level readers. Consider rewording the stem, e.g. 'some helpers were strangers to him,' or adding a lure that also mentions people."
+    "note": "This is a good multiple-meaning item. 'Want of space' means a lack of space. 'Regret' is a strong lure because that word appears just before 'want' in the same sentence. 'Necessity' and 'poverty' are real meanings of 'want' that don't fit here."
+   },
+   {
+    "n": 2,
+    "choice": "will still thank one helper though he cannot thank all",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "will still thank many helpers though not every one",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "values Hooker's large knowledge and sound judgment",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "regrets lacking space to name the many who helped",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "'However' sets up a contrast: he cannot thank everyone, but he will thank Hooker. Choice A gets the contrast right but wrongly says 'many'; only Hooker is named. Choices B and C state things that are true in the text, but they don't describe what 'however' does. They are good lures."
+   },
+   {
+    "n": 3,
+    "choice": "for the last fifteen years",
+    "evidence": [
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "in every possible way",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
+     },
+     {
+      "choice": "ever since Darwin was a student",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "for many years, number not given",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "This is a direct lookup and is easy for SAT level. 'In every possible way' answers 'how', not 'how long', so a reader can rule it out without the text. That lure should be replaced with a duration, such as 'for the last five years'. 'Ever since Darwin was a student' has no basis in the text. 'Number not given' is easy to rule out because s2 states the number."
    }
   ]
  },
@@ -556,10 +1026,63 @@
  "noPassage": [
   {
    "id": "origin-of-species-t7-002#0",
-   "choice": "\"some of them personally unknown to me\"",
-   "confidence": 0.9,
+   "choice": "lack",
+   "confidence": 0.6,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "origin-of-species-t7-002#2",
+   "choice": "for the last fifteen years",
+   "confidence": 0.6,
+   "basis": "recall",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "origin-of-species-t7-002#1",
+   "choice": "will still thank one helper though he cannot thank all",
+   "confidence": 0.8,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "origin-of-species-t7-002#0",
+   "choice": "lack",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "origin-of-species-t7-002#1",
+   "choice": "will still thank many helpers though not every one",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "origin-of-species-t7-002#2",
+   "choice": "for many years, number not given",
+   "confidence": 0.4,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

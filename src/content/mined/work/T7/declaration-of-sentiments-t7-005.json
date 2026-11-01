@@ -1,11 +1,7 @@
 {
  "id": "declaration-of-sentiments-t7-005",
  "band": "T7",
- "force": [
-  "structure.text-structure@T7",
-  "sentences.transitions@T7",
-  "pov.author-purpose@T7"
- ],
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -630,6 +626,91 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "pov.author-purpose@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The single resolution makes one clear claim: laws that keep women below men go against nature and so have no force. That supports a fair main-purpose question."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "pov.author-purpose@T7",
+      "prompt": "The main purpose of the text is to",
+      "answer": "declare that laws placing women below men have no real authority",
+      "lures": [
+       [
+        "demand that women be granted the right to vote in elections",
+        "plausible"
+       ],
+       [
+        "ask lawmakers to pass new laws giving women equal standing",
+        "close"
+       ],
+       [
+        "list the many wrongs that men have done to women over time",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence states that laws placing woman in a position inferior to man are against nature and \"therefore of no force or authority.\""
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "This is a short public-domain excerpt (a Seneca Falls resolution, 1848) on women's legal equality. The topic and language suit readers aged 16-18. 'Precept' and 'of no force or authority' are formal, but SAT readers can handle them.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "declare that laws placing women below men have no real authority",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "demand that women be granted the right to vote in elections",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "ask lawmakers to pass new laws giving women equal standing",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "list the many wrongs that men have done to women over time",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only the last choice is defensible. s1 declares that such laws are 'of no force or authority.' Choice 1 brings in voting, which the text never mentions; it is a strong lure for students who know the wider Seneca Falls document. Choice 2 reverses the move: the text declares existing laws void rather than asking for new ones. Choice 3 describes a list of grievances, but this text is a single resolution. Every lure fits the women's-rights topic, so none can be ruled out without reading. Possible weakness: the key closely paraphrases s1 ('inferior to that of man' becomes 'placing women below men'; 'no force or authority' becomes 'no real authority'), so a student could match words without grasping the purpose. That is acceptable for a one-sentence text, but it makes the item easier than T7 might suggest."
+     }
+    ]
+   }
   }
  ],
  "writer": {
@@ -639,29 +720,67 @@
   },
   "skills": [
    {
-    "skill": "pov.author-purpose@T7",
+    "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The single resolution makes one clear claim: laws that keep women below men go against nature and so have no force. That supports a fair main-purpose question."
+    "why": "The passage is a single long, formal resolution whose meaning can be fairly restated in plain words."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The word 'force' in 'of no force or authority' has several common meanings, and the context points to legal power."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The word 'therefore' links the claim that the laws go against nature to the conclusion that they have no authority."
    }
   ],
   "questions": [
    {
-    "skill": "pov.author-purpose@T7",
-    "prompt": "The main purpose of the text is to",
-    "answer": "declare that laws placing women below men have no real authority",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the sentence?",
+    "answer": "Laws that hold women below men go against nature, so they have no real power.",
     "lures": [
      [
-      "demand that women be granted the right to vote in elections",
-      "plausible"
+      "Laws that go against nature hold women below men, so women have no real power.",
+      "reversed"
      ],
      [
-      "ask lawmakers to pass new laws giving women equal standing",
-      "close"
+      "Laws that hold women below men go against nature, so they should be reformed slowly.",
+      "half-right"
      ],
      [
-      "list the many wrongs that men have done to women over time",
+      "All laws written by men go against nature, so none of them have any real power.",
+      "scope"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says laws that place woman in an inferior position are contrary to nature and therefore of no force or authority."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, the word \"force\" most nearly means",
+    "answer": "legal power",
+    "lures": [
+     [
+      "any sort of power",
+      "scope"
+     ],
+     [
+      "required obedience",
+      "reversed"
+     ],
+     [
+      "physical strength",
       "plausible"
      ]
     ],
@@ -669,7 +788,31 @@
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The sentence states that laws placing woman in a position inferior to man are against nature and \"therefore of no force or authority.\""
+    "explain": "Paired with 'authority,' 'force' describes whether the laws have any power to bind people."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In the sentence, the word \"therefore\" shows that",
+    "answer": "the laws have no authority as a result of going against nature.",
+    "lures": [
+     [
+      "the laws go against nature as a result of having no authority.",
+      "reversed"
+     ],
+     [
+      "every law men have made has no authority as a result of being unnatural.",
+      "scope"
+     ],
+     [
+      "the laws have less authority as a result of going against nature.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "'Therefore' comes after the point that the laws are contrary to nature and introduces the result: they are of no force or authority."
    }
   ]
  },
@@ -684,13 +827,266 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of the sentence?",
+    "answer": "Laws that hold women below men go against nature, so they have no real power.",
+    "lures": [
+     [
+      "Laws that place men above women are natural, so women must accept them for now.",
+      "opposite"
+     ],
+     [
+      "Women should follow their conscience even when it leads them to break the law.",
+      "word-match"
+     ],
+     [
+      "Women must be granted the vote, since the law has always kept it from them.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says laws that place woman in an inferior position are contrary to nature and therefore of no force or authority."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, the word \"force\" most nearly means",
+    "answer": "legal power",
+    "lures": [
+     [
+      "physical strength",
+      "plausible"
+     ],
+     [
+      "military might",
+      "plausible"
+     ],
+     [
+      "emotional pressure",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Paired with 'authority,' 'force' describes whether the laws have any power to bind people."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In the sentence, the word \"therefore\" shows that",
+    "answer": "the laws have no authority as a result of going against nature.",
+    "lures": [
+     [
+      "the laws go against nature as a result of having no authority.",
+      "reversed"
+     ],
+     [
+      "the laws have no authority even though they agree with nature.",
+      "opposite"
+     ],
+     [
+      "the laws have no authority until women gain the right to vote.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "'Therefore' comes after the point that the laws are contrary to nature and introduces the result: they are of no force or authority."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Laws that hold women below men go against nature, so they should be reformed slowly.",
+       "half-right"
+      ],
+      [
+       "Laws that go against nature hold women below men, so women have no real power.",
+       "reversed"
+      ],
+      [
+       "All laws written by men go against nature, so none of them have any real power.",
+       "scope"
+      ],
+      [
+       "Laws that bar women from certain jobs go against nature, so they have no real power.",
+       "scope"
+      ],
+      [
+       "The sentence opens with \"Resolved,\" marking it as a formal statement adopted by a meeting.",
+       "true-irrelevant"
+      ],
+      [
+       "Laws made without women's consent are unjust, so women may refuse to pay taxes.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "natural order",
+       "true-irrelevant"
+      ],
+      [
+       "any sort of power",
+       "scope"
+      ],
+      [
+       "lawful violence",
+       "half-right"
+      ],
+      [
+       "required obedience",
+       "reversed"
+      ],
+      [
+       "social custom",
+       "close"
+      ],
+      [
+       "police force",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "the laws place women in a position inferior to that of men.",
+       "true-irrelevant"
+      ],
+      [
+       "every law men have made has no authority as a result of being unnatural.",
+       "scope"
+      ],
+      [
+       "the laws have no authority as a result of being opposed by women's conscience.",
+       "half-right"
+      ],
+      [
+       "nature has no authority as a result of going against the laws.",
+       "reversed"
+      ],
+      [
+       "the laws have no authority as a result of being passed without women's consent.",
+       "plausible"
+      ],
+      [
+       "the laws have less authority as a result of going against nature.",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Laws that place men above women are natural, so women must accept them for now.",
+     "Women should follow their conscience even when it leads them to break the law.",
+     "Women must be granted the vote, since the law has always kept it from them.",
+     "All laws written by men go against nature, so none of them have any real power.",
+     "Laws that go against nature hold women below men, so women have no real power.",
+     "Laws that bar women from certain jobs go against nature, so they have no real power.",
+     "Laws made without women's consent are unjust, so women may refuse to pay taxes.",
+     "Laws that hold women below men go against nature, so they have no real power.",
+     "Laws that hold women below men go against nature, so they should be reformed slowly.",
+     "The sentence opens with \"Resolved,\" marking it as a formal statement adopted by a meeting."
+    ],
+    "probs": [
+     0.01,
+     0.02,
+     0.02,
+     0.04,
+     0.06,
+     0.04,
+     0.02,
+     0.73,
+     0.04,
+     0.02
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "emotional pressure",
+     "military might",
+     "physical strength",
+     "lawful violence",
+     "police force",
+     "natural order",
+     "social custom",
+     "required obedience",
+     "any sort of power",
+     "legal power"
+    ],
+    "probs": [
+     0.01,
+     0.02,
+     0.04,
+     0.02,
+     0.01,
+     0.02,
+     0.02,
+     0.04,
+     0.04,
+     0.78
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "the laws have no authority as a result of being opposed by women's conscience.",
+     "the laws have no authority as a result of being passed without women's consent.",
+     "the laws have no authority even though they agree with nature.",
+     "the laws go against nature as a result of having no authority.",
+     "nature has no authority as a result of going against the laws.",
+     "the laws have no authority until women gain the right to vote.",
+     "the laws have no authority as a result of going against nature.",
+     "the laws have less authority as a result of going against nature.",
+     "every law men have made has no authority as a result of being unnatural.",
+     "the laws place women in a position inferior to that of men."
+    ],
+    "probs": [
+     0.02,
+     0.03,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.8,
+     0.04,
+     0.03,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "This is a short public-domain excerpt (a Seneca Falls resolution, 1848) on women's legal equality. The topic and language suit readers aged 16-18. 'Precept' and 'of no force or authority' are formal, but SAT readers can handle them.",
+  "appropriateNote": "This is a short public-domain excerpt from the Seneca Falls resolutions (1848). Its content and syntax suit SAT-level readers, and the wording is formal but clear for ages 16 to 18.",
   "questions": [
    {
     "n": 1,
-    "choice": "declare that laws placing women below men have no real authority",
+    "choice": "Laws that hold women below men go against nature, so they have no real power.",
     "evidence": [
      "s1"
     ],
@@ -699,21 +1095,144 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "demand that women be granted the right to vote in elections",
-      "obviousWithoutReading": false
+      "choice": "All laws written by men go against nature, so none of them have any real power.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "ask lawmakers to pass new laws giving women equal standing",
-      "obviousWithoutReading": false
+      "choice": "Laws that go against nature hold women below men, so women have no real power.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "list the many wrongs that men have done to women over time",
-      "obviousWithoutReading": false
+      "choice": "Laws that hold women below men go against nature, so they should be reformed slowly.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only the last choice is defensible. s1 declares that such laws are 'of no force or authority.' Choice 1 brings in voting, which the text never mentions; it is a strong lure for students who know the wider Seneca Falls document. Choice 2 reverses the move: the text declares existing laws void rather than asking for new ones. Choice 3 describes a list of grievances, but this text is a single resolution. Every lure fits the women's-rights topic, so none can be ruled out without reading. Possible weakness: the key closely paraphrases s1 ('inferior to that of man' becomes 'placing women below men'; 'no force or authority' becomes 'no real authority'), so a student could match words without grasping the purpose. That is acceptable for a one-sentence text, but it makes the item easier than T7 might suggest."
+    "note": "The answer restates the resolution's claim and conclusion accurately. Lure A overgeneralizes from 'all laws which...' to all laws. Lure B reverses the cause and shifts 'no force' onto women. Lure D keeps the premise but swaps the conclusion for a milder one that the text does not support, since the text says 'of no force or authority.' It also leaves out the 'station...as her conscience shall dictate' part, which is acceptable for a 'best states' item."
+   },
+   {
+    "n": 2,
+    "choice": "legal power",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "physical strength",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "required obedience",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "any sort of power",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "In 'of no force or authority,' force means legal validity or binding power. Substituting 'legal power' reads naturally. 'Required obedience' comes closest, because binding force implies a duty to obey, but it names an effect rather than the meaning and does not substitute grammatically ('of no required obedience'). Consider replacing it with something less adjacent, such as 'military might' or 'pressure,' to remove any argument. 'Any sort of power' is too broad, since the resolution denies the laws' legitimacy, not every kind of practical effect. 'Physical strength' is the common-meaning lure, which is appropriate for a multiple-meaning item."
+   },
+   {
+    "n": 3,
+    "choice": "the laws have no authority as a result of going against nature.",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "the laws go against nature as a result of having no authority.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "the laws have less authority as a result of going against nature.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "every law men have made has no authority as a result of being unnatural.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "'Therefore' marks 'of no force or authority' as the consequence of being 'contrary to the great precept of nature.' Lure A reverses cause and effect. Lure C weakens 'no' to 'less.' Lure D overgeneralizes to all laws. The item cleanly tests the logical direction of a linking word. Note that items 1 and 3 test overlapping content with the same lure patterns (reversal and overgeneralization), so a reader who gets one will likely get the other."
    }
   ]
  },
- "done": true
+ "done": true,
+ "noPassage": [
+  {
+   "id": "declaration-of-sentiments-t7-005#1",
+   "choice": "legal power",
+   "confidence": 0.4,
+   "basis": "recall",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-005#0",
+   "choice": "Laws that hold women below men go against nature, so they have no real power.",
+   "confidence": 0.92,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-005#2",
+   "choice": "the laws have no authority as a result of going against nature.",
+   "confidence": 0.92,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "declaration-of-sentiments-t7-005#0",
+   "choice": "Laws that hold women below men go against nature, so they have no real power.",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-005#1",
+   "choice": "legal power",
+   "confidence": 0.5,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "declaration-of-sentiments-t7-005#2",
+   "choice": "the laws have no authority as a result of going against nature.",
+   "confidence": 0.7,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  }
+ ]
 }
