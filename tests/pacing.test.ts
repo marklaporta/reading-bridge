@@ -4,6 +4,8 @@
 import { describe, expect, it } from 'vitest';
 import { BANDS } from '../src/graph/graph';
 import { EVIDENCE } from '../src/engine/srs';
+import { LENGTH_STEP } from '../src/engine/scheduler';
+import { bank } from '../src/engine/items';
 import { makeLearner, runDays } from './helpers/sim';
 
 describe('a perfect reader', () => {
@@ -43,5 +45,31 @@ describe('evidence before advancing (Mark: two right in a row is not enough)', (
       expect(p.correct).toBeGreaterThanOrEqual(EVIDENCE.correct);
       expect(p.passages.length).toBeGreaterThanOrEqual(2);
     }
+  });
+});
+
+describe('reading load grows gradually (the grade 2 to 3 bridge)', () => {
+  const b = bank();
+  // Worst passage length against the longest of the 6 passages before it.
+  const worstJump = (served: ReturnType<typeof runDays>['served']) => {
+    const words: number[] = [];
+    let worst = 0;
+    let last = '';
+    for (const v of served) {
+      if (v.item.passageId === last) continue;
+      last = v.item.passageId;
+      const w = b.passages.get(v.item.passageId)!.words;
+      if (words.length >= 3) worst = Math.max(worst, w / Math.max(...words.slice(-6)));
+      words.push(w);
+    }
+    return worst;
+  };
+
+  it('strong and average readers never get a passage more than LENGTH_STEP times their recent longest', () => {
+    for (const lv of [4.5, 2.5]) expect(worstJump(runDays(makeLearner(lv, 101), 8, 20).served)).toBeLessThanOrEqual(LENGTH_STEP + 1e-9);
+  });
+
+  it('even a perfect reader, who can run out of short enough items, stays within 2.5 times', () => {
+    expect(worstJump(runDays(makeLearner(30, 7), 15, 40).served)).toBeLessThanOrEqual(2.5);
   });
 });

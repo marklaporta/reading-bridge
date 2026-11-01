@@ -71,6 +71,12 @@ const CLIMB = 0.25;
 const PLACEMENT_DROP = 0.12;
 /** Largest difficulty step (logits) between consecutive new-work questions: about one band. */
 export const MAX_STEP_B = 1.5;
+/** New work's passage is at most this many times the longest of her last RECENT_PASSAGES passages
+ *  (the longest, not the median: short reviews in between shouldn't hold her back). */
+export const LENGTH_STEP = 1.6;
+const RECENT_PASSAGES = 6;
+/** How much new work prefers a passage near the length cap over a short one. */
+export const LENGTH_PULL = 0.6;
 /** Priority of practice on skills she knows while a session is being eased (new work is 0.4 to 1). */
 const LEAN_ON_REVIEWS = 1;
 export const PROBE_P = 0.7;
@@ -204,6 +210,8 @@ export function probeNode(state: LearnerState, bank: Bank, now: number): string 
   const id = levelNode(BANDS[next]);
   const p = state.progress[id];
   if (!NODE[id]?.available) return undefined;
+  // As for opening any skill above T0 (srs.ts statuses): literal understanding on the band below first.
+  if (next > 0 && !satisfied(levelNode(BANDS[next - 1]), state.progress, state.estimates, bank, now)) return undefined;
   if (p?.probedAt !== undefined && now - p.probedAt < DAY) {
     // After a miss, no clock: try again as soon as the evidence since the miss says so,
     // PROBE_RETRY_AFTER more answers with at least RETRY_ACCURACY of them right. A reader
@@ -268,6 +276,18 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
     }
     return times.length - lo;
   };
+  // Reading load grows gradually: the longest of her last few passages.
+  const recentWords = (() => {
+    const seen: number[] = [];
+    for (const [id] of Object.entries(state.history).sort((a, b) => b[1] - a[1])) {
+      const pid = bank.byId.get(id)?.passageId;
+      const w = pid ? bank.passages.get(pid)?.words : undefined;
+      if (w === undefined || seen.length >= RECENT_PASSAGES) continue;
+      seen.push(w);
+    }
+    return seen.length ? Math.max(...seen) : undefined;
+  })();
+  const lengthRatio = (item: Item) => (recentWords ? (bank.passages.get(item.passageId)?.words ?? 0) / recentWords : 1);
   const sourceOf = (item: Item): Source | undefined => {
     if (ctx.served.has(item.id)) return undefined;
     if (item.origin !== 'mined' && item.origin !== 'data') return fresh(item, state, ctx, now) ? 'ai' : undefined;
@@ -293,6 +313,9 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       // Smoothness by what the question demands, not by band: new work moves at most
       // MAX_STEP_B in difficulty from the last new-work question (up or down).
       if (c.mode !== 'review' && ctx.lastNewB !== undefined && Math.abs(item.b - ctx.lastNewB) > MAX_STEP_B) continue;
+      // Nor in length: at most LENGTH_STEP times her recent passages (the relaxed pass only prefers shorter).
+      const tooLong = lengthRatio(item) > LENGTH_STEP;
+      if (tooLong && !relaxed) continue;
       // A probe goes by the better of its own estimate and its prerequisites' (see probeSecondLook).
       const own = predict(state.estimates, item, now);
       const p = c.probe ? Math.max(own, probeSecondLook(state, item, c.node, now)) : own;
@@ -306,6 +329,10 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       if (sameStrandRun(item.strand)) score -= c.mode === 'review' ? 0.5 : 2;
       if (sameTargetRun(item.target)) score -= SAME_SKILL_RUN;
       if (c.mode === 'review' && passageSeen(item.passageId)) score -= 0.3;
+      if (tooLong) score -= 2 * (lengthRatio(item) - LENGTH_STEP);
+      // Within the cap, new work leans a little toward longer passages, so reading load
+      // keeps growing toward the next band's texts.
+      else if (c.mode === 'new') score += LENGTH_PULL * Math.min(1, lengthRatio(item) / LENGTH_STEP);
       // Within a skill, the source order comes first (fresh real, then forgotten real,
       // then AI-written); among repeats, the one seen longest ago.
       const rank = score + (source === 'repeat' ? 1e-6 * (now - state.history[item.id]) / DAY : 0);
