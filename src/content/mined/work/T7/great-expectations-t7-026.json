@@ -1,0 +1,232 @@
+{
+ "id": "great-expectations-t7-026",
+ "band": "T7",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "skills": [
+   {
+    "skill": "details.key-details@T7",
+    "evidence": [
+     "s3"
+    ],
+    "why": "The text states plainly how the victim was found: throttled."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "evidence": [
+     "s3"
+    ],
+    "why": "The final sentence is long and tricky, contrasting what is doubtful with what is certain."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "why": "The victim was the stronger woman yet ended up throttled, supporting an inference about the accused."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, what happened to the victim?",
+    "answer": "She had been throttled.",
+    "lures": [
+     [
+      "She had started the struggle.",
+      "plausible"
+     ],
+     [
+      "She was the weaker woman.",
+      "opposite"
+     ],
+     [
+      "She was defended by Jaggers.",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "The text says \"the victim was found throttled.\""
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best restates the meaning of the last sentence (s3)?",
+    "answer": "It is unclear how the fight began, but clear the victim was strangled.",
+    "lures": [
+     [
+      "It is clear how the fight began, but unclear how it ended.",
+      "opposite"
+     ],
+     [
+      "It is doubtful whether the victim was really throttled at all.",
+      "close"
+     ],
+     [
+      "The fight was fair until one woman was finally throttled.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says who began it may be doubtful, but how it ended is not doubtful, for she was throttled."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "The text most strongly suggests that",
+    "answer": "the woman on trial overcame a larger, stronger opponent.",
+    "lures": [
+     [
+      "the woman on trial was weaker and lost the fight.",
+      "opposite"
+     ],
+     [
+      "Mr. Jaggers lost the case despite his strong defence.",
+      "plausible"
+     ],
+     [
+      "the struggle in the barn was clearly a fair fight.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "The victim was \"another and a stronger woman\" yet was found throttled, so the accused defeated a stronger person."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "opus",
+   "effort": "high"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "She had been throttled.",
+    "evidence": [
+     "s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "She was the weaker woman.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "She had started the struggle.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "She was defended by Jaggers.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "s3 states the victim was found throttled; other choices misattribute details to her."
+   },
+   {
+    "n": 2,
+    "choice": "It is unclear how the fight began, but clear the victim was strangled.",
+    "evidence": [
+     "s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "It is doubtful whether the victim was really throttled at all.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "The fight was fair until one woman was finally throttled.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "It is clear how the fight began, but unclear how it ended.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "s3 says how it began may be doubtful but the throttling is certain; the correct choice reverses the two distractors."
+   },
+   {
+    "n": 3,
+    "choice": "the woman on trial overcame a larger, stronger opponent.",
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "the struggle in the barn was clearly a fair fight.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "the woman on trial was weaker and lost the fight.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Mr. Jaggers lost the case despite his strong defence.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The victim was 'another and a stronger woman' yet was throttled, so the accused defeated a stronger opponent."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "great-expectations-t7-026#0",
+   "choice": "She had been throttled.",
+   "confidence": 0.35,
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-026#1",
+   "choice": "It is unclear how the fight began, but clear the victim was strangled.",
+   "confidence": 0.4,
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-026#2",
+   "choice": "the woman on trial overcame a larger, stronger opponent.",
+   "confidence": 0.5,
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ]
+}
