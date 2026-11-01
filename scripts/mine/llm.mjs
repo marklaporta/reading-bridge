@@ -481,7 +481,7 @@ function verdicts(p, w) {
     if (!gates.skill) problems.push('reviewer: does not test the named skill');
     if (!gates.evidence) problems.push('evidence does not match the reviewer\'s');
     // Reviews from before the lure check have no lure verdicts; they pass this gate.
-    const obvious = (r?.lures ?? []).filter((l) => l.obviousWithoutReading);
+    const obvious = (r?.lures ?? []).filter((l) => l?.obviousWithoutReading);
     gates.lures = obvious.length === 0;
     if (!gates.lures) problems.push(`wrong choices obvious without reading: ${obvious.map((l) => `"${l.choice}"`).join(', ')}`);
     const np = (w.noPassage ?? []).find((x) => x.id === `${w.id}#${i}`);

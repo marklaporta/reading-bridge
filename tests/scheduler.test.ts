@@ -81,7 +81,13 @@ describe('scheduler', () => {
       const block = nextBlock(state, b, c, later);
       if (!block) break;
       if (block.items.some((p) => p.mode === 'review')) sawReview = true;
-      block.items.forEach((p) => c.served.add(p.itemId));
+      // As a session does: what was asked, its skill and strand.
+      block.items.forEach((p) => {
+        const it = b.byId.get(p.itemId)!;
+        c.served.add(p.itemId);
+        c.strands.push(it.strand);
+        c.targets = [...(c.targets ?? []), it.target];
+      });
     }
     expect(sawReview).toBe(true);
   });

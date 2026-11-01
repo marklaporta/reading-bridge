@@ -52,7 +52,7 @@ export interface Served {
 /** Run `n` questions in one session starting at `now`, one question a minute. */
 export function runSession(l: Learner, state: LearnerState, n: number, now: number) {
   const b = bank();
-  const ctx: SessionContext = { answered: 0, correct: 0, strands: [], served: new Set() };
+  const ctx: SessionContext = { answered: 0, correct: 0, strands: [], served: new Set(), targets: [] };
   const served: Served[] = [];
   let t = now;
   while (served.length < n) {
@@ -68,6 +68,7 @@ export function runSession(l: Learner, state: LearnerState, n: number, now: numb
       ctx.answered++;
       if (correct) ctx.correct++;
       ctx.strands.push(item.strand);
+      ctx.targets!.push(item.target);
       ctx.served.add(item.id);
       if (planned.mode === 'new') ctx.lastNewBand = ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'].indexOf(item.band);
       l.truth[item.target] += l.learnRate;

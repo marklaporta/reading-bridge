@@ -43,6 +43,8 @@ export interface SessionContext {
   lastNewBand?: number;
   /** Items already served this session. */
   served: Set<string>;
+  /** Target skills of the questions asked so far this session, most recent last. */
+  targets?: string[];
 }
 
 export const NO_REPEAT_DAYS = 30;
@@ -66,6 +68,19 @@ const ROLLING_GAIN = 2;
 /** Within one skill, how strongly real-text items are preferred over retellings and templates. */
 const REAL_TEXT_BONUS = 0.3;
 export const PROBE_P = 0.7;
+/**
+ * Priority of a due review: above any new work (up to 2.15 at T7) so checks are never
+ * starved by climbing, below probes (2.5) and remediation (3).
+ */
+const DUE_REVIEW = 2.2;
+/** Penalty for a skill's third question in a row (remediation's priority is 3). */
+const SAME_SKILL_RUN = 3;
+/** Questions answered since a missed probe before it may be tried again the same day. */
+export const PROBE_RETRY_AFTER = 8;
+/** Rolling accuracy needed for a same-day probe retry. */
+const RETRY_ROLLING = 0.85;
+/** Most probes of one band in a day. */
+const PROBES_PER_DAY = 2;
 const STRUGGLING = 0.04;
 const PROBE_PRIORITY = 2.5;
 /** Up to this many tries on a level node, a probe may also go by its prerequisites. */
@@ -91,7 +106,7 @@ export function easing(ctx: SessionContext, rolling?: number) {
   if (ctx.answered < 3) return base;
   const acc = ctx.correct / ctx.answered;
   if (acc < SESSION_FLOOR) return Math.max(base, Math.min(0.12, (SESSION_FLOOR + 0.02 - acc) * SESSION_GAIN));
-  if (acc > 0.92 && ctx.answered >= 5) return base > 0 ? base / 2 : -0.03;
+  if (acc > 0.9 && ctx.answered >= 5) return base > 0 ? base / 2 : -0.03;
   return base;
 }
 
@@ -110,7 +125,7 @@ export function candidates(state: LearnerState, bank: Bank, now: number, status 
   for (const id of dueReviews(state.progress, now)) {
     if (paused.has(id)) continue;
     const overdue = (now - state.progress[id].due) / DAY;
-    add({ node: id, mode: 'review', pTarget: REVIEW_P, priority: 1 + Math.min(2, overdue * 0.3) });
+    add({ node: id, mode: 'review', pTarget: REVIEW_P, priority: DUE_REVIEW + Math.min(0.25, overdue * 0.05) });
   }
   for (const [id, s] of Object.entries(status)) {
     if (paused.has(id) || !NODE[id].available) continue;
@@ -144,7 +159,16 @@ export function probeNode(state: LearnerState, bank: Bank, now: number): string 
   if (next >= BANDS.length) return undefined;
   const id = levelNode(BANDS[next]);
   const p = state.progress[id];
-  if (!NODE[id]?.available || (p?.probedAt !== undefined && now - p.probedAt < DAY)) return undefined;
+  if (!NODE[id]?.available) return undefined;
+  if (p?.probedAt !== undefined && now - p.probedAt < DAY) {
+    // After a miss, one more try the same day once she has answered PROBE_RETRY_AFTER
+    // more questions: a single unlucky miss shouldn't hold a strong reader back a day.
+    const since = Object.values(state.history).filter((t0) => t0 > p.probedAt!).length;
+    const today = (p.probeTimes ?? [p.probedAt]).filter((t0) => now - t0 < DAY).length;
+    // Only for a reader who is doing well overall (for a struggling reader the miss is the signal).
+    const rolling = rollingAccuracy(state);
+    if (since < PROBE_RETRY_AFTER || today >= PROBES_PER_DAY || rolling === undefined || rolling < RETRY_ROLLING) return undefined;
+  }
   if (satisfied(id, state.progress, state.estimates, bank, now)) return undefined;
   return id;
 }
@@ -181,6 +205,10 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
   const due = new Set(dueReviews(state.progress, now));
   const recent = ctx.strands.slice(-2);
   const sameStrandRun = (strand: string) => recent.length === 2 && recent.every((s) => s === strand);
+  // Nor the same skill three times running, even for remediation: a due review or new
+  // work gets a turn, and remediation picks up again after it.
+  const lastTargets = (ctx.targets ?? []).slice(-2);
+  const sameTargetRun = (target: string) => lastTargets.length === 2 && lastTargets.every((t) => t === target);
   const seenOriginals = new Set(
     Object.keys(state.history).map((id) => bank.passages.get(bank.byId.get(id)?.passageId ?? '')?.originalId),
   );
@@ -211,7 +239,9 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       let score = c.priority - 8 * Math.abs(p - pT);
       // Repetition compression: other due reviews this item also covers.
       score += 0.5 * (item.skills.filter((t) => t.role === 'component' && t.weight >= STRONG_WEIGHT && due.has(t.node)).length + item.encompasses.filter((id) => due.has(id)).length);
-      if (sameStrandRun(item.strand)) score -= 2;
+      // A due review is a short check and isn't held back much by a strand run.
+      if (sameStrandRun(item.strand)) score -= c.mode === 'review' ? 0.5 : 2;
+      if (sameTargetRun(item.target)) score -= SAME_SKILL_RUN;
       if (c.mode === 'review' && passageSeen(item.passageId)) score -= 0.3;
       // Real texts in the author's own words come before retellings and templates.
       const rank = score + (item.origin === 'mined' || item.origin === 'data' ? REAL_TEXT_BONUS : 0);

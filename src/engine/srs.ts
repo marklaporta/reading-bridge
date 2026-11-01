@@ -53,6 +53,8 @@ export interface NodeProgress {
   /** When a placement probe last asked this node, and whether one was passed. */
   probedAt?: number;
   probePassed?: boolean;
+  /** When probes on this node were asked (recent ones only), to limit retries in a day. */
+  probeTimes?: number[];
   /** Developed by placement (a right answer on the same skill at a harder band), not by practice here. */
   placedAt?: number;
   /** The item whose right answer placed it. */
@@ -151,6 +153,7 @@ export function applyAnswer(
     const p: NodeProgress = prev ? { ...prev, passages: [...prev.passages], passedGaps: [...prev.passedGaps] } : fresh(now);
     if (isTarget && probe) {
       p.probedAt = now;
+      p.probeTimes = [...(p.probeTimes ?? []).filter((t0) => now - t0 < DAY), now];
       if (correct) p.probePassed = true;
     }
     if (isTarget) {

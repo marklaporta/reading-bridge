@@ -81,6 +81,7 @@ export function contextOf(s: SessionRecord): SessionContext {
     answered: s.answers.length,
     correct: s.answers.filter((a) => a.correct).length,
     strands: s.strands,
+    targets: s.answers.map((a) => a.target),
     lastNewBand: s.lastNewBand,
     served: new Set(s.answers.map((a) => a.itemId).concat(s.block ? s.block.items.map((p) => p.itemId) : [])),
   };
