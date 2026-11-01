@@ -39,6 +39,32 @@ const when = (t: number, now: number) => {
 
 const learnedLook = (l: Look) => l === 'reviewing' || l === 'confirmed';
 
+/** A step's own line from one band to the next: always drawn as a straight track. */
+function isTrack(from: string, to: string) {
+  const a = GRID.pos[from];
+  const c = GRID.pos[to];
+  return NODE[from].strand === NODE[to].strand && a.y === c.y && c.x > a.x;
+}
+
+/** Prerequisites from other strands: the ones a row alone does not show. */
+const OTHER_NEEDS = Object.fromEntries(NODES.map((n) => [n.id, n.prereqs.filter((p) => !isTrack(p.id, n.id)).length]));
+
+/** A curve from one chip's right edge to another's left edge, in row-area coordinates. */
+function linkPath(from: string, to: string) {
+  const a = GRID.pos[from];
+  const c = GRID.pos[to];
+  const y1 = a.y - HEAD_H + CHIP_H / 2;
+  const y2 = c.y - HEAD_H + CHIP_H / 2;
+  if (c.x <= a.x) {
+    // Same column: loop round the left side, wider for longer jumps so loops do not stack.
+    const xl = c.x - 12 - Math.min(48, Math.abs(y2 - y1) * 0.12);
+    return `M ${a.x} ${y1} C ${xl} ${y1}, ${xl} ${y2}, ${c.x} ${y2}`;
+  }
+  const x1 = a.x + CHIP_W;
+  const dx = (c.x - x1) / 2;
+  return `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${c.x - dx} ${y2}, ${c.x} ${y2}`;
+}
+
 export function SkillMap({ app, highlight = [], onClose, initialPath = false, initialSelected }: Props) {
   const b = bank();
   const now = Date.now();
@@ -46,6 +72,7 @@ export function SkillMap({ app, highlight = [], onClose, initialPath = false, in
   const status = useMemo(() => statuses(progress, estimates, b, now), [app]);
   const [selected, setSelected] = useState<string | undefined>(initialSelected);
   const [showNext, setShowNext] = useState(initialPath);
+  const [hover, setHover] = useState<string | undefined>();
   const [z, setZ] = useState(1);
   const scrollRef = useRef<HTMLDivElement>(null);
   // World point to keep under a viewport point while the zoom changes.
@@ -64,6 +91,11 @@ export function SkillMap({ app, highlight = [], onClose, initialPath = false, in
   const ready = NODES.filter((n) => n.available).length;
   const needs = new Set(selected ? NODE[selected].prereqs.map((p) => p.id) : []);
   const unlocks = new Set(selected ? DEPENDENTS[selected] : []);
+  // Lines for the selected skill, or the hovered one when nothing is selected.
+  const focus = selected ?? hover;
+  const focusLinks = focus
+    ? [...NODE[focus].prereqs.map((p) => [p.id, focus] as const), ...DEPENDENTS[focus].map((d) => [focus, d] as const)].filter(([a, c]) => !isTrack(a, c))
+    : [];
 
   /** Zoom to z2 keeping the world point under viewport point (cx, cy) still. */
   const zoomTo = (z2: number, cx?: number, cy?: number) => {
@@ -294,6 +326,11 @@ export function SkillMap({ app, highlight = [], onClose, initialPath = false, in
                   );
                 })}
                 <svg className="map-tracks" width={GRID.width} height={bodyH} aria-hidden="true">
+                  <defs>
+                    <marker id="link-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 0 L 10 5 L 0 10 z" className="link-head" />
+                    </marker>
+                  </defs>
                   {NODES.flatMap((n) =>
                     n.prereqs.map((p) => {
                       const a = GRID.pos[p.id];
@@ -304,6 +341,9 @@ export function SkillMap({ app, highlight = [], onClose, initialPath = false, in
                       return <line key={`${p.id}>${n.id}`} x1={a.x + CHIP_W} y1={a.y - HEAD_H + CHIP_H / 2} x2={c.x} y2={c.y - HEAD_H + CHIP_H / 2} className={`track ${lit ? 'lit' : ''}`} />;
                     }),
                   )}
+                  {focusLinks.map(([a, c]) => (
+                    <path key={`${a}>${c}`} d={linkPath(a, c)} className={`link ${c === focus ? 'link-needs' : 'link-unlocks'} ${selected ? '' : 'link-hover'}`} markerEnd="url(#link-head)" />
+                  ))}
                 </svg>
                 {NODES.map((n) => {
                   const v = views[n.id];
@@ -317,7 +357,9 @@ export function SkillMap({ app, highlight = [], onClose, initialPath = false, in
                       className={`chip look-${v.look} ${rel} ${next ? 'is-next' : ''} ${highlight.includes(n.id) ? 'pulse' : ''}`}
                       style={{ left: p.x, top: p.y - HEAD_H, width: CHIP_W, height: CHIP_H }}
                       onClick={() => select(n.id)}
-                      aria-label={`${friendlyName(n.id)}: ${v.label}`}
+                      onMouseEnter={() => setHover(n.id)}
+                      onMouseLeave={() => setHover((h) => (h === n.id ? undefined : h))}
+                      aria-label={`${friendlyName(n.id)}: ${v.label}${OTHER_NEEDS[n.id] ? `, needs ${OTHER_NEEDS[n.id]} more skill${OTHER_NEEDS[n.id] > 1 ? 's' : ''} first` : ''}`}
                       aria-pressed={selected === n.id}
                       title={n.name}
                     >
@@ -342,6 +384,11 @@ export function SkillMap({ app, highlight = [], onClose, initialPath = false, in
                       )}
                       {rel === 'rel-needs' && <span className="chip-tag">needs first</span>}
                       {rel === 'rel-unlocks' && <span className="chip-tag">unlocks</span>}
+                      {OTHER_NEEDS[n.id] > 0 && n.available && (
+                        <span className="chip-links" title={`Builds on ${OTHER_NEEDS[n.id]} other skill${OTHER_NEEDS[n.id] > 1 ? 's' : ''}`}>
+                          needs {OTHER_NEEDS[n.id]}
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -464,7 +511,7 @@ function NodePanel({ id, app, status, look, onSelect, onClose }: { id: string; a
           </ul>
         </div>
       )}
-      <p className="map-hint">On the map, solid outlines need to come first and dashed ones are what this unlocks.</p>
+      <p className="map-hint">On the map, solid lines and outlines show what comes first; dashed ones show what this unlocks. "Needs 3" on a skill means it builds on 3 other skills: point at it or tap it to see them.</p>
       <h3>Needs first</h3>
       <ul className="links">
         {n.prereqs.length ? (
