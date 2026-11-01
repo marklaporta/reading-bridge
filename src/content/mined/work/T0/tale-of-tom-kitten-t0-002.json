@@ -326,6 +326,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence uses \"naughty,\" a less common word that a child can match to a simple synonym."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "Which word means the same as \"naughty\"?",
+      "answer": "bad",
+      "lures": [
+       [
+        "good",
+        "opposite"
+       ],
+       [
+        "tired",
+        "plausible"
+       ],
+       [
+        "shy",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says Tom was very naughty, and \"bad\" means the same thing as naughty."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "bad",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "shy",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "good",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "tired",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Naughty' means bad; the text shows Tom scratching, which supports a negative meaning. 'Good' is the opposite, while 'shy' and 'tired' are not suggested by the text. All words are simple and suit grade 1. The question tests synonym knowledge, though context alone only loosely supports it. Distractors are plausible adjectives, not absurd, so none are obviously wrong without reading."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "tale-of-tom-kitten-t0-002#0",
+     "choice": "bad",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -339,13 +435,14 @@
     "evidence": [
      "s1"
     ],
-    "why": "The sentence uses \"naughty,\" a less common word that a child can match to a simple synonym."
+    "why": "The word \"naughty\" is less common for a young reader, and the sentence shows it means behaving badly."
    }
   ],
   "questions": [
    {
     "skill": "words.same-meaning@T0",
-    "prompt": "Which word means the same as \"naughty\"?",
+    "prompt": "What does \"naughty\" mean here?",
+    "word": "naughty",
     "answer": "bad",
     "lures": [
      [
@@ -353,11 +450,11 @@
       "opposite"
      ],
      [
-      "tired",
+      "happy",
       "plausible"
      ],
      [
-      "shy",
+      "sleepy",
       "plausible"
      ]
     ],
@@ -365,10 +462,11 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The sentence says Tom was very naughty, and \"bad\" means the same thing as naughty."
+    "explain": "The sentence says Tom was very naughty and scratched, so naughty means behaving badly."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -395,19 +493,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "shy",
-      "obviousWithoutReading": false
-     },
-     {
       "choice": "good",
       "obviousWithoutReading": false
      },
      {
-      "choice": "tired",
+      "choice": "happy",
       "obviousWithoutReading": false
+     },
+     {
+      "choice": "sleepy",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "'Naughty' means bad; the text shows Tom scratching, which supports a negative meaning. 'Good' is the opposite, while 'shy' and 'tired' are not suggested by the text. All words are simple and suit grade 1. The question tests synonym knowledge, though context alone only loosely supports it. Distractors are plausible adjectives, not absurd, so none are obviously wrong without reading."
+    "note": "Naughty means bad/misbehaving, supported by 'and he scratched' as an example of bad behavior. 'Good' is an antonym and a plausible distractor but is ruled out by the context. Word-meaning flags: contextDecides=false (naughty has one common meaning, not an old-fashioned or idiomatic sense), commonLurePlausible=false (no wrong choice is a common or literal meaning of 'naughty'; good is an opposite, not a meaning), definitionConfirmed=false (the sentence implies but does not explicitly define the word; scratching is only a hint). Question is simple and suitable for grade 1, though the context is thin: a single sentence gives limited evidence, so a reader relies mostly on prior vocabulary knowledge."
    }
   ]
  },
@@ -416,7 +514,7 @@
   {
    "id": "tale-of-tom-kitten-t0-002#0",
    "choice": "bad",
-   "confidence": 0.9,
+   "confidence": 0.85,
    "model": {
     "model": "haiku",
     "effort": "low"

@@ -2,6 +2,8 @@
  "id": "pinocchio-t4-004",
  "band": "T4",
  "force": [
+  "words.same-meaning@T4",
+  "words.multiple-meaning@T4",
   "words.context-clues@T4"
  ],
  "previous": [
@@ -477,6 +479,107 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T4",
+      "evidence": [
+       "s18",
+       "s28"
+      ],
+      "why": "The word 'pandemonium' is surrounded by clues about a racket, shouting, trumpets, and needing cotton in your ears, so readers can work out its meaning."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T4",
+      "prompt": "In sentence 28, the boys \"created such a pandemonium.\" What does \"pandemonium\" mean?",
+      "answer": "A loud, wild mix of noise",
+      "lures": [
+       [
+        "A long line of marching soldiers",
+        "word-match"
+       ],
+       [
+        "A quiet place where boys play",
+        "opposite"
+       ],
+       [
+        "A bright show in a small theater",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s18",
+       "s28"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 18 says the street had a deafening racket, and sentence 28 says you would need cotton in your ears, so pandemonium means loud, wild noise."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Passage is a classic excerpt from Pinocchio, suitable for grades 4-5. The vivid description of noise offers good context for inferring a vocabulary word.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "A loud, wild mix of noise",
+      "evidence": [
+       "s18",
+       "s26",
+       "s27",
+       "s28"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A long line of marching soldiers",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A quiet place where boys play",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "A bright show in a small theater",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Context clues are strong: s18 says the racket was deafening, s26 lists laughter, shrieks, howls, catcalls, and s28 says cotton would be needed for your ears. Only the noise choice fits. The soldiers and theater lures use details from the passage but do not describe noise, so they are plausible only to a reader who has not understood the context. The 'quiet place' lure contradicts the idea of a pandemonium needing cotton in the ears, and is obviously wrong on its face."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pinocchio-t4-004#0",
+     "choice": "A loud, wild mix of noise",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -486,42 +589,110 @@
   },
   "skills": [
    {
+    "skill": "words.same-meaning@T4",
+    "evidence": [
+     "s16"
+    ],
+    "why": "'Composed' is used in the less common sense of 'made up of', not 'calm'."
+   },
+   {
+    "skill": "words.multiple-meaning@T4",
+    "evidence": [
+     "s18"
+    ],
+    "why": "'Racket' has several meanings, and the shouting and trumpets show it means a loud noise here."
+   },
+   {
     "skill": "words.context-clues@T4",
     "evidence": [
-     "s18",
+     "s26",
+     "s27",
      "s28"
     ],
-    "why": "The word 'pandemonium' is surrounded by clues about a racket, shouting, trumpets, and needing cotton in your ears, so readers can work out its meaning."
+    "why": "The noises of laughter, shrieks and animal sounds, plus needing cotton in your ears, explain 'pandemonium'."
    }
   ],
   "questions": [
    {
-    "skill": "words.context-clues@T4",
-    "prompt": "In sentence 28, the boys \"created such a pandemonium.\" What does \"pandemonium\" mean?",
-    "answer": "A loud, wild mix of noise",
+    "skill": "words.same-meaning@T4",
+    "prompt": "Read this sentence: \"Its population, large though it was, was composed wholly of boys.\" Which word means the same as \"composed\" here?",
+    "answer": "formed",
     "lures": [
      [
-      "A long line of marching soldiers",
+      "calm",
+      "plausible"
+     ],
+     [
+      "written",
       "word-match"
      ],
      [
-      "A quiet place where boys play",
-      "opposite"
-     ],
-     [
-      "A bright show in a small theater",
-      "word-match"
+      "chosen",
+      "close"
      ]
     ],
     "evidence": [
-     "s18",
+     "s16"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says the population was made up only of boys, so 'composed' means 'formed', not 'calm'.",
+    "word": "composed"
+   },
+   {
+    "skill": "words.multiple-meaning@T4",
+    "prompt": "In the sentence \"In the street, there was such a racket, such shouting, such blowing of trumpets, that it was deafening,\" what does \"racket\" most nearly mean?",
+    "answer": "a loud noise",
+    "lures": [
+     [
+      "a bat for games",
+      "plausible"
+     ],
+     [
+      "a busy game",
+      "close"
+     ],
+     [
+      "a big crowd",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s18"
+    ],
+    "kind": "stated",
+    "explain": "The shouting, trumpets and the word 'deafening' show that 'racket' means a loud noise here, not a bat.",
+    "word": "racket"
+   },
+   {
+    "skill": "words.context-clues@T4",
+    "prompt": "Read the sentences about the boys' shrieks, howls and animal noises. What does \"pandemonium\" mean in sentence 28?",
+    "answer": "a wild, loud mess",
+    "lures": [
+     [
+      "a calm, quiet show",
+      "opposite"
+     ],
+     [
+      "a march of toy soldiers",
+      "word-match"
+     ],
+     [
+      "a crowd of happy boys",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s26",
+     "s27",
      "s28"
     ],
     "kind": "inferred",
-    "explain": "Sentence 18 says the street had a deafening racket, and sentence 28 says you would need cotton in your ears, so pandemonium means loud, wild noise."
+    "explain": "The noises are so loud that you would need cotton in your ears, so 'pandemonium' means wild, loud confusion.",
+    "word": "pandemonium"
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -535,13 +706,68 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Passage is a classic excerpt from Pinocchio, suitable for grades 4-5. The vivid description of noise offers good context for inferring a vocabulary word.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "A loud, wild mix of noise",
+    "choice": "formed",
     "evidence": [
-     "s18",
+     "s16"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
+    "lures": [
+     {
+      "choice": "calm",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "chosen",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "written",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'Composed of' meaning 'made up of' is a less common sense than 'calm'. 'Wholly of boys' confirms it."
+   },
+   {
+    "n": 2,
+    "choice": "a loud noise",
+    "evidence": [
+     "s18"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
+    "lures": [
+     {
+      "choice": "a big crowd",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "a bat for games",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "a busy game",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'Shouting', 'blowing of trumpets' and 'deafening' point to noise. The common meaning, a bat for games, is the lure and is ruled out by context."
+   },
+   {
+    "n": 3,
+    "choice": "a wild, loud mess",
+    "evidence": [
      "s26",
      "s27",
      "s28"
@@ -549,21 +775,24 @@
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": false,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "A long line of marching soldiers",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "A quiet place where boys play",
+      "choice": "a calm, quiet show",
       "obviousWithoutReading": true
      },
      {
-      "choice": "A bright show in a small theater",
+      "choice": "a crowd of happy boys",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "a march of toy soldiers",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Context clues are strong: s18 says the racket was deafening, s26 lists laughter, shrieks, howls, catcalls, and s28 says cotton would be needed for your ears. Only the noise choice fits. The soldiers and theater lures use details from the passage but do not describe noise, so they are plausible only to a reader who has not understood the context. The 'quiet place' lure contradicts the idea of a pandemonium needing cotton in the ears, and is obviously wrong on its face."
+    "note": "The shrieks, howls and animal noises, plus the need for cotton in the ears, clearly signal loud chaos. 'Sentence 28' is a slightly awkward reference for young readers, but the item is workable."
    }
   ]
  },
@@ -571,8 +800,26 @@
  "noPassage": [
   {
    "id": "pinocchio-t4-004#0",
-   "choice": "A loud, wild mix of noise",
-   "confidence": 0.95,
+   "choice": "formed",
+   "confidence": 0.7,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "pinocchio-t4-004#1",
+   "choice": "a loud noise",
+   "confidence": 0.9,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "pinocchio-t4-004#2",
+   "choice": "a wild, loud mess",
+   "confidence": 0.9,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -580,7 +827,7 @@
   }
  ],
  "retag": {
-  "0": {
+  "2": {
    "from": "words.context-clues@T4",
    "target": "words.context-clues@T4",
    "model": {

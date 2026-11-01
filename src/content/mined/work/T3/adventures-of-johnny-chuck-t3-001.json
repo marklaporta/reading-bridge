@@ -3,7 +3,8 @@
  "band": "T3",
  "force": [
   "words.context-clues@T3",
-  "infer.predict@T3"
+  "words.same-meaning@T3",
+  "words.non-literal@T3"
  ],
  "previous": [
   {
@@ -490,89 +491,292 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T3",
+      "evidence": [
+       "s5",
+       "s6",
+       "s8"
+      ],
+      "why": "Sentences about a beautiful morning, smiling flowers, and having no care support the meaning of \"delightful\" in s5."
+     },
+     {
+      "skill": "infer.predict@T3",
+      "evidence": [
+       "s13",
+       "s14",
+       "s16",
+       "s17"
+      ],
+      "why": "Johnny's anger, his wish to show the other Chuck who is master, and his move toward the elm-tree point to a likely confrontation."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T3",
+      "prompt": "In sentence s5, what does \"delightful\" most likely mean?",
+      "answer": "very pleasant",
+      "lures": [
+       [
+        "very tiring",
+        "opposite"
+       ],
+       [
+        "very calm",
+        "close"
+       ],
+       [
+        "very windy",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s5",
+       "s6",
+       "s8"
+      ],
+      "kind": "inferred",
+      "explain": "Sentences s5 to s8 describe a beautiful morning, smiling flowers, and carefree fun, so delightful means very pleasant."
+     },
+     {
+      "skill": "infer.predict@T3",
+      "prompt": "Johnny is angry and wants to show the other Chuck who is master. What will most likely happen next?",
+      "answer": "Johnny will rush to fight the other Chuck",
+      "lures": [
+       [
+        "Johnny will walk away from the lone elm-tree",
+        "opposite"
+       ],
+       [
+        "Johnny will sleep in the old log for a while",
+        "plausible"
+       ],
+       [
+        "The old gray Chuck will come back for a fight",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s14",
+       "s16",
+       "s17"
+      ],
+      "kind": "inferred",
+      "explain": "Johnny is angry, grinds his teeth, and heads toward the other Chuck to prove he is master, so a fight is likely."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The passage is suitable for this age. It does start awkwardly: s2 is a reply in a conversation whose first line is missing, so the opening may confuse young readers. Consider trimming s1–s3 or adding the missing line of dialogue.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "very pleasant",
+      "evidence": [
+       "s5",
+       "s6",
+       "s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "very calm",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "very windy",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "very tiring",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The nodding flowers, smiling dandelions and 'fun to just go where he pleased' all support 'pleasant.' 'Very calm' is the closest distractor, but the context clues point to enjoyment, not stillness."
+     },
+     {
+      "n": 2,
+      "choice": "Johnny will rush to fight the other Chuck",
+      "evidence": [
+       "s14",
+       "s16",
+       "s17"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "Johnny will sleep in the old log for a while",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Johnny will walk away from the lone elm-tree",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "The old gray Chuck will come back for a fight",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "This is a weak test of prediction. s16 already says he 'started for the lone elm-tree,' so the answer is nearly stated in the text. The prompt also gives the answer away ('angry and wants to show... who is master'), which makes the sleep and walk-away lures obviously wrong without reading. The 'old gray Chuck will come back' lure overlaps with s13, where the stranger might be the gray Chuck. It is still less defensible than the key, but it could confuse readers. Suggestions: remove the hint from the prompt, end the excerpt before s16, and rewrite the gray-Chuck lure so it does not overlap with the text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "adventures-of-johnny-chuck-t3-001#0",
+     "choice": "very pleasant",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "adventures-of-johnny-chuck-t3-001#1",
+     "choice": "Johnny will rush to fight the other Chuck",
+     "confidence": 0.8,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Mild past fight mentioned (torn clothes, bites, scratches); no graphic detail, so it suits ages 8 to 9."
+   ]
   },
   "skills": [
    {
     "skill": "words.context-clues@T3",
     "evidence": [
      "s5",
-     "s6",
      "s8"
     ],
-    "why": "Sentences about a beautiful morning, smiling flowers, and having no care support the meaning of \"delightful\" in s5."
+    "why": "Sentence s8 explains that Johnny could go where he pleased, which gives the meaning of 'wander' in s5."
    },
    {
-    "skill": "infer.predict@T3",
+    "skill": "words.same-meaning@T3",
     "evidence": [
-     "s13",
-     "s14",
-     "s16",
-     "s17"
+     "s4"
     ],
-    "why": "Johnny's anger, his wish to show the other Chuck who is master, and his move toward the elm-tree point to a likely confrontation."
+    "why": "'Bade' is an old-fashioned word, and 'bade Chatterer good-by' shows it means said."
+   },
+   {
+    "skill": "words.non-literal@T3",
+    "evidence": [
+     "s14",
+     "s16"
+    ],
+    "why": "'Ground his teeth' is an idiom; s14 shows Johnny is filled with anger, so the phrase means he was clenching his teeth in anger."
    }
   ],
   "questions": [
    {
     "skill": "words.context-clues@T3",
-    "prompt": "In sentence s5, what does \"delightful\" most likely mean?",
-    "answer": "very pleasant",
+    "prompt": "What does \"wander\" mean in this passage?",
+    "answer": "to walk around with no set path",
     "lures": [
      [
-      "very tiring",
+      "to sit still in one place",
       "opposite"
      ],
      [
-      "very calm",
-      "close"
+      "to hunt for food for the day",
+      "plausible"
      ],
      [
-      "very windy",
-      "plausible"
+      "to move quickly toward a goal",
+      "close"
      ]
     ],
     "evidence": [
      "s5",
-     "s6",
      "s8"
     ],
     "kind": "inferred",
-    "explain": "Sentences s5 to s8 describe a beautiful morning, smiling flowers, and carefree fun, so delightful means very pleasant."
+    "explain": "Sentence s8 says it was fun to go where he pleased with no care, so wander means roaming freely."
    },
    {
-    "skill": "infer.predict@T3",
-    "prompt": "Johnny is angry and wants to show the other Chuck who is master. What will most likely happen next?",
-    "answer": "Johnny will rush to fight the other Chuck",
+    "skill": "words.same-meaning@T3",
+    "prompt": "Which word means the same as \"bade\" in this passage?",
+    "answer": "said",
     "lures": [
      [
-      "Johnny will walk away from the lone elm-tree",
-      "opposite"
-     ],
-     [
-      "Johnny will sleep in the old log for a while",
+      "waved",
       "plausible"
      ],
      [
-      "The old gray Chuck will come back for a fight",
-      "other-character"
+      "left",
+      "close"
+     ],
+     [
+      "stayed",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s4 says Johnny bade Chatterer good-by, which means he said goodbye."
+   },
+   {
+    "skill": "words.non-literal@T3",
+    "prompt": "What does \"ground his teeth\" really mean in this passage?",
+    "answer": "He was very angry at the other Chuck",
+    "lures": [
+     [
+      "He broke a tooth on a hard nut",
+      "literal"
+     ],
+     [
+      "He was tired and wanted to rest",
+      "plausible"
+     ],
+     [
+      "He felt a little bit scared",
+      "close"
      ]
     ],
     "evidence": [
      "s14",
-     "s16",
-     "s17"
+     "s16"
     ],
     "kind": "inferred",
-    "explain": "Johnny is angry, grinds his teeth, and heads toward the other Chuck to prove he is master, so a fight is likely."
+    "explain": "Sentence s14 says a great anger filled Johnny, so grinding his teeth shows he was furious."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -580,20 +784,19 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage is suitable for this age. It does start awkwardly: s2 is a reply in a conversation whose first line is missing, so the opening may confuse young readers. Consider trimming s1–s3 or adding the missing line of dialogue.",
+  "appropriateNote": "The passage suits grade 3. It is a bit choppy because s2-s3 begin mid-conversation, but the three questions do not depend on that part.",
   "questions": [
    {
     "n": 1,
-    "choice": "very pleasant",
+    "choice": "to walk around with no set path",
     "evidence": [
      "s5",
-     "s6",
      "s8"
     ],
     "oneAnswer": true,
@@ -601,23 +804,54 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "very calm",
+      "choice": "to move quickly toward a goal",
       "obviousWithoutReading": false
      },
      {
-      "choice": "very windy",
-      "obviousWithoutReading": false
+      "choice": "to hunt for food for the day",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "very tiring",
-      "obviousWithoutReading": false
+      "choice": "to sit still in one place",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "The nodding flowers, smiling dandelions and 'fun to just go where he pleased' all support 'pleasant.' 'Very calm' is the closest distractor, but the context clues point to enjoyment, not stillness."
+    "note": "s8 'go where he pleased and not have a care' supports aimless walking. 'Wander' is a common word, so context confirms rather than decides the meaning.",
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": true
    },
    {
     "n": 2,
-    "choice": "Johnny will rush to fight the other Chuck",
+    "choice": "said",
+    "evidence": [
+     "s4"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "left",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "waved",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "stayed",
+      "obviousWithoutReading": true
+     }
+    ],
+    "note": "'Bade good-by' means 'said good-by'. 'Waved' is a slightly plausible rival, since people wave good-by, but 'bade' is about speaking. 'Left' is tempting because 'started on' follows. 'Bade' is archaic, but that is the word being tested, and the passage gives only indirect support.",
+    "contextDecides": true,
+    "commonLurePlausible": false,
+    "definitionConfirmed": false
+   },
+   {
+    "n": 3,
+    "choice": "He was very angry at the other Chuck",
     "evidence": [
      "s14",
      "s16",
@@ -625,22 +859,25 @@
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "Johnny will sleep in the old log for a while",
+      "choice": "He broke a tooth on a hard nut",
       "obviousWithoutReading": true
      },
      {
-      "choice": "Johnny will walk away from the lone elm-tree",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "The old gray Chuck will come back for a fight",
+      "choice": "He felt a little bit scared",
       "obviousWithoutReading": false
+     },
+     {
+      "choice": "He was tired and wanted to rest",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "This is a weak test of prediction. s16 already says he 'started for the lone elm-tree,' so the answer is nearly stated in the text. The prompt also gives the answer away ('angry and wants to show... who is master'), which makes the sleep and walk-away lures obviously wrong without reading. The 'old gray Chuck will come back' lure overlaps with s13, where the stranger might be the gray Chuck. It is still less defensible than the key, but it could confuse readers. Suggestions: remove the hint from the prompt, end the excerpt before s16, and rewrite the gray-Chuck lure so it does not overlap with the text."
+    "note": "s14 states 'great anger' just before the idiom, and s17 shows his fighting intent.",
+    "contextDecides": true,
+    "commonLurePlausible": false,
+    "definitionConfirmed": true
    }
   ]
  },
@@ -648,8 +885,8 @@
  "noPassage": [
   {
    "id": "adventures-of-johnny-chuck-t3-001#0",
-   "choice": "very pleasant",
-   "confidence": 0.95,
+   "choice": "to walk around with no set path",
+   "confidence": 0.92,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -657,10 +894,19 @@
   },
   {
    "id": "adventures-of-johnny-chuck-t3-001#1",
-   "choice": "Johnny will rush to fight the other Chuck",
-   "confidence": 0.8,
+   "choice": "said",
+   "confidence": 0.5,
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "adventures-of-johnny-chuck-t3-001#2",
+   "choice": "He was very angry at the other Chuck",
+   "confidence": 0.9,
+   "model": {
+    "model": "haiku",
     "effort": "low"
    }
   }

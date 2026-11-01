@@ -3,7 +3,8 @@
  "band": "T2",
  "force": [
   "words.context-clues@T2",
-  "pov.fact-opinion@T2"
+  "words.same-meaning@T2",
+  "words.non-literal@T2"
  ],
  "previous": [
   {
@@ -478,6 +479,172 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T2",
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "why": "The word \"iridescence\" is defined in the next sentence, after the description of colors that keep changing."
+     },
+     {
+      "skill": "pov.fact-opinion@T2",
+      "evidence": [
+       "s6",
+       "s13"
+      ],
+      "why": "\"He's beautiful, simply beautiful\" is Peter's opinion. \"Creaker's eyes were yellow\" is a fact that can be checked by looking at the bird."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T2",
+      "prompt": "What does \"iridescence\" mean?",
+      "answer": "Colors that seem to keep changing",
+      "lures": [
+       [
+        "Colors that look shiny",
+        "close"
+       ],
+       [
+        "A shiny blue-black color",
+        "word-match"
+       ],
+       [
+        "A way of flying fast",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 11 says the colors seem to keep changing, and sentence 12 says this changing of colors is called iridescence."
+     },
+     {
+      "skill": "pov.fact-opinion@T2",
+      "prompt": "Which sentence is an opinion?",
+      "answer": "He's beautiful, simply beautiful.",
+      "lures": [
+       [
+        "Creaker's eyes were yellow.",
+        "plausible"
+       ],
+       [
+        "His wings were like his head.",
+        "plausible"
+       ],
+       [
+        "Peter couldn't remember another yellow-eyed bird.",
+        "reported"
+       ]
+      ],
+      "evidence": [
+       "s6",
+       "s13"
+      ],
+      "kind": "inferred",
+      "explain": "Calling a bird beautiful is what Peter thinks, not something that can be checked, while the eye color can be checked."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Colors that seem to keep changing",
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A way of flying fast",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Colors that look shiny",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A shiny blue-black color",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s12 defines the word as the colors changing (s11). 'Colors that look shiny' is a strong lure because the text says 'shining' several times, but the definition is about changing. Still only one defensible answer."
+     },
+     {
+      "n": 2,
+      "choice": "He's beautiful, simply beautiful.",
+      "evidence": [
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Creaker's eyes were yellow.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "His wings were like his head.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Peter couldn't remember another yellow-eyed bird.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Minor concern: in s7-s8 the narrator says 'It was true... truly beautiful', which treats the opinion as fact. A careful reader might be confused. 'Beautiful' is still a judgment word, and the other choices are checkable facts, so the key holds."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "burgess-bird-book-t2-014#0",
+     "choice": "Colors that seem to keep changing",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "burgess-bird-book-t2-014#1",
+     "choice": "He's beautiful, simply beautiful.",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -492,70 +659,69 @@
      "s11",
      "s12"
     ],
-    "why": "The word \"iridescence\" is defined in the next sentence, after the description of colors that keep changing."
+    "why": "The word 'iridescence' is defined by the nearby sentence about colors that seem to keep changing."
    },
    {
-    "skill": "pov.fact-opinion@T2",
+    "skill": "words.same-meaning@T2",
     "evidence": [
-     "s6",
-     "s13"
+     "s4"
     ],
-    "why": "\"He's beautiful, simply beautiful\" is Peter's opinion. \"Creaker's eyes were yellow\" is a fact that can be checked by looking at the bird."
+    "why": "'Astonishment' is a less common word, and the sentence shows Peter reacting with surprise."
    }
   ],
   "questions": [
    {
     "skill": "words.context-clues@T2",
-    "prompt": "What does \"iridescence\" mean?",
-    "answer": "Colors that seem to keep changing",
+    "prompt": "In this story, what does \"iridescence\" mean?",
+    "answer": "colors that keep changing",
     "lures": [
      [
-      "Colors that look shiny",
+      "colors that shine like a rainbow",
       "close"
      ],
      [
-      "A shiny blue-black color",
-      "word-match"
+      "a shiny blue-black color",
+      "plausible"
      ],
      [
-      "A way of flying fast",
-      "plausible"
+      "the sun shining on a bird",
+      "word-match"
      ]
     ],
     "evidence": [
      "s11",
      "s12"
     ],
-    "kind": "stated",
-    "explain": "Sentence 11 says the colors seem to keep changing, and sentence 12 says this changing of colors is called iridescence."
+    "kind": "inferred",
+    "explain": "Sentence 11 says the colors seemed to keep changing, and sentence 12 names that changing of colors as iridescence."
    },
    {
-    "skill": "pov.fact-opinion@T2",
-    "prompt": "Which sentence is an opinion?",
-    "answer": "He's beautiful, simply beautiful.",
+    "skill": "words.same-meaning@T2",
+    "prompt": "Which word means the same as \"astonishment\" in this story?",
+    "answer": "surprise",
     "lures": [
      [
-      "Creaker's eyes were yellow.",
+      "anger",
       "plausible"
      ],
      [
-      "His wings were like his head.",
-      "plausible"
+      "calm",
+      "opposite"
      ],
      [
-      "Peter couldn't remember another yellow-eyed bird.",
-      "reported"
+      "sleepiness",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s6",
-     "s13"
+     "s4"
     ],
     "kind": "inferred",
-    "explain": "Calling a bird beautiful is what Peter thinks, not something that can be checked, while the eye color can be checked."
+    "explain": "Peter is rubbing his eyes because he is amazed by what he sees, which is surprise."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -563,17 +729,17 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Clear, age-suitable passage about a bird's colors.",
   "questions": [
    {
     "n": 1,
-    "choice": "Colors that seem to keep changing",
+    "choice": "colors that keep changing",
     "evidence": [
      "s11",
      "s12"
@@ -583,44 +749,52 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "A way of flying fast",
+      "choice": "the sun shining on a bird",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Colors that look shiny",
+      "choice": "colors that shine like a rainbow",
       "obviousWithoutReading": false
      },
      {
-      "choice": "A shiny blue-black color",
+      "choice": "a shiny blue-black color",
       "obviousWithoutReading": false
      }
     ],
-    "note": "s12 defines the word as the colors changing (s11). 'Colors that look shiny' is a strong lure because the text says 'shining' several times, but the definition is about changing. Still only one defensible answer."
+    "note": "s11-s12 define iridescence as the changing of colors. The rainbow choice is close to the real dictionary meaning but the text never mentions a rainbow, so from the text alone only 'keep changing' is supported. Consider rewording that distractor to reduce the risk. Word fields: contextDecides true, commonLurePlausible true, definitionConfirmed true.",
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true
    },
    {
     "n": 2,
-    "choice": "He's beautiful, simply beautiful.",
+    "choice": "surprise",
     "evidence": [
-     "s6"
+     "s2",
+     "s3",
+     "s4"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Creaker's eyes were yellow.",
-      "obviousWithoutReading": false
+      "choice": "calm",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "His wings were like his head.",
-      "obviousWithoutReading": false
+      "choice": "anger",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "Peter couldn't remember another yellow-eyed bird.",
-      "obviousWithoutReading": false
+      "choice": "sleepiness",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "Minor concern: in s7-s8 the narrator says 'It was true... truly beautiful', which treats the opinion as fact. A careful reader might be confused. 'Beautiful' is still a judgment word, and the other choices are checkable facts, so the key holds."
+    "note": "Peter's exclamations and rubbing his eyes show surprise. The word is not defined in the sentence, but the context supports it. 'Surprise' is also the word's ordinary meaning, so the passage does not decide it.",
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": false
    }
   ]
  },
@@ -628,8 +802,8 @@
  "noPassage": [
   {
    "id": "burgess-bird-book-t2-014#0",
-   "choice": "Colors that seem to keep changing",
-   "confidence": 0.9,
+   "choice": "colors that shine like a rainbow",
+   "confidence": 0.65,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -637,10 +811,10 @@
   },
   {
    "id": "burgess-bird-book-t2-014#1",
-   "choice": "He's beautiful, simply beautiful.",
-   "confidence": 0.9,
+   "choice": "surprise",
+   "confidence": 0.95,
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "low"
    }
   }

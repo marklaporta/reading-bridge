@@ -2,7 +2,7 @@
  "id": "story-of-miss-moppet-t2-001",
  "band": "T2",
  "force": [
-  "structure.story-parts@T2"
+  "words.same-meaning@T2"
  ],
  "previous": [
   {
@@ -479,6 +479,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "structure.story-parts@T2",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The passage opens by setting the scene: where the Mouse is at the start of the story."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "structure.story-parts@T2",
+      "prompt": "Where is the Mouse at the start of the story?",
+      "answer": "On top of the cupboard",
+      "lures": [
+       [
+        "In front of the fire",
+        "other-character"
+       ],
+       [
+        "Inside the cupboard door",
+        "close"
+       ],
+       [
+        "Tied up in a duster",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The first sentence says the Mouse watches Miss Moppet from the top of the cupboard."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "On top of the cupboard",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Inside the cupboard door",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Tied up in a duster",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "In front of the fire",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s1 says the Mouse 'watches Miss Moppet from the top of the cupboard.' 'Tied up in a duster' and 'In front of the fire' are good lures because s2 says these about Miss Moppet, not the Mouse. 'Inside the cupboard door' is a near-miss that rewards careful reading. The skill fit is reasonable because the question asks about the story's beginning (setting and position), though it leans toward recalling a detail."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "story-of-miss-moppet-t2-001#0",
+     "choice": "Inside the cupboard door",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -488,40 +584,41 @@
   },
   "skills": [
    {
-    "skill": "structure.story-parts@T2",
+    "skill": "words.same-meaning@T2",
     "evidence": [
-     "s1"
+     "s2"
     ],
-    "why": "The passage opens by setting the scene: where the Mouse is at the start of the story."
+    "why": "'Duster' is used here as a cloth tied around Miss Moppet's head, not the usual meaning of a person who dusts. A reader can match it to 'cloth' from the sentence."
    }
   ],
   "questions": [
    {
-    "skill": "structure.story-parts@T2",
-    "prompt": "Where is the Mouse at the start of the story?",
-    "answer": "On top of the cupboard",
+    "skill": "words.same-meaning@T2",
+    "prompt": "In sentence 2, which word means the same as 'duster'?",
+    "answer": "cloth",
     "lures": [
      [
-      "In front of the fire",
-      "other-character"
+      "worker",
+      "literal"
      ],
      [
-      "Inside the cupboard door",
+      "broom",
+      "plausible"
+     ],
+     [
+      "hat",
       "close"
-     ],
-     [
-      "Tied up in a duster",
-      "word-match"
      ]
     ],
     "evidence": [
-     "s1"
+     "s2"
     ],
-    "kind": "stated",
-    "explain": "The first sentence says the Mouse watches Miss Moppet from the top of the cupboard."
+    "kind": "inferred",
+    "explain": "Miss Moppet ties her head up in a duster, so a duster here is a cloth, not a person or a tool for sweeping."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -529,7 +626,7 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
@@ -539,28 +636,32 @@
   "questions": [
    {
     "n": 1,
-    "choice": "On top of the cupboard",
+    "choice": "cloth",
     "evidence": [
-     "s1"
+     "s2",
+     "s5"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": false,
     "lures": [
      {
-      "choice": "Inside the cupboard door",
+      "choice": "hat",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Tied up in a duster",
+      "choice": "broom",
       "obviousWithoutReading": false
      },
      {
-      "choice": "In front of the fire",
-      "obviousWithoutReading": false
+      "choice": "worker",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "s1 says the Mouse 'watches Miss Moppet from the top of the cupboard.' 'Tied up in a duster' and 'In front of the fire' are good lures because s2 says these about Miss Moppet, not the Mouse. 'Inside the cupboard door' is a near-miss that rewards careful reading. The skill fit is reasonable because the question asks about the story's beginning (setting and position), though it leans toward recalling a detail."
+    "note": "A duster is a cloth for dusting. The text supports this (it is tied round her head and has a hole she looks through), but it never states it outright. 'Hat' is a tempting wrong answer because of how the duster is worn, though it is not what the word means. The word is used in its ordinary sense, so context does not need to override a more common meaning. The word may be unfamiliar to some 7-8 year olds, but the context clues help."
    }
   ]
  },
@@ -568,10 +669,10 @@
  "noPassage": [
   {
    "id": "story-of-miss-moppet-t2-001#0",
-   "choice": "Inside the cupboard door",
-   "confidence": 0.3,
+   "choice": "cloth",
+   "confidence": 0.85,
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "low"
    }
   }

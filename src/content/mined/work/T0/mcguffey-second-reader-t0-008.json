@@ -326,6 +326,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text uses the less common word \"fine\" to mean high quality, and a reader can match it to a simple word meaning good."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "In this sentence, which word means the same as \"fine\"?",
+      "answer": "good",
+      "lures": [
+       [
+        "bad",
+        "opposite"
+       ],
+       [
+        "thin",
+        "close"
+       ],
+       [
+        "small",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says \"a basket of fine apples,\" and here \"fine\" means very good."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Single short sentence; simple vocabulary suited to grade 1. Synonym question is a fair check of word meaning.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "good",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "bad",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "thin",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "small",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Fine apples means good apples; bad is the opposite, and thin and small do not fit the meaning. Only one choice is defensible. Note that 'fine' can also mean thin (as in fine thread), but applied to apples in this context, 'good' is the clear answer. Lures are plausible distractors rather than absurd ones."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-second-reader-t0-008#0",
+     "choice": "good",
+     "confidence": 0.8,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -339,36 +435,38 @@
     "evidence": [
      "s1"
     ],
-    "why": "The text uses the less common word \"fine\" to mean high quality, and a reader can match it to a simple word meaning good."
+    "why": "The word 'fine' is used in the less common sense of 'very good' to describe the apples, and the reader must match it to a word with that meaning."
    }
   ],
   "questions": [
    {
     "skill": "words.same-meaning@T0",
-    "prompt": "In this sentence, which word means the same as \"fine\"?",
+    "prompt": "In this sentence, what does \"fine\" mean?",
+    "word": "fine",
     "answer": "good",
     "lures": [
+     [
+      "thin",
+      "literal"
+     ],
      [
       "bad",
       "opposite"
      ],
      [
-      "thin",
-      "close"
-     ],
-     [
-      "small",
+      "sour",
       "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "stated",
-    "explain": "The sentence says \"a basket of fine apples,\" and here \"fine\" means very good."
+    "kind": "inferred",
+    "explain": "The sentence says there is a basket of fine apples on the stool, so 'fine' here means very good, not thin."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -382,7 +480,7 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Single short sentence; simple vocabulary suited to grade 1. Synonym question is a fair check of word meaning.",
+  "appropriateNote": "Single short sentence with simple words; fine for grade 1, though the context is thin for a word-meaning item.",
   "questions": [
    {
     "n": 1,
@@ -393,21 +491,24 @@
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": true,
+    "definitionConfirmed": false,
     "lures": [
      {
       "choice": "bad",
       "obviousWithoutReading": false
      },
      {
-      "choice": "thin",
+      "choice": "sour",
       "obviousWithoutReading": false
      },
      {
-      "choice": "small",
+      "choice": "thin",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Fine apples means good apples; bad is the opposite, and thin and small do not fit the meaning. Only one choice is defensible. Note that 'fine' can also mean thin (as in fine thread), but applied to apples in this context, 'good' is the clear answer. Lures are plausible distractors rather than absurd ones."
+    "note": "'Good' is the common meaning of 'fine' here and the only sensible one for apples. 'Thin' is a real meaning of 'fine' (fine thread), so it works as a plausible lure, though 'thin apples' makes little sense. The sentence has no clue that confirms the meaning. It only describes the apples, so the item rests mostly on prior vocabulary knowledge. 'Sour' is a plausible apple-related distractor but does not mean 'fine'."
    }
   ]
  },
@@ -416,7 +517,7 @@
   {
    "id": "mcguffey-second-reader-t0-008#0",
    "choice": "good",
-   "confidence": 0.8,
+   "confidence": 0.9,
    "model": {
     "model": "haiku",
     "effort": "low"

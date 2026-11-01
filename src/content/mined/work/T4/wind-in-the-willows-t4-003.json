@@ -2,7 +2,8 @@
  "id": "wind-in-the-willows-t4-003",
  "band": "T4",
  "force": [
-  "words.non-literal@T4"
+  "words.non-literal@T4",
+  "words.multiple-meaning@T4"
  ],
  "previous": [
   {
@@ -450,6 +451,106 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T4",
+      "evidence": [
+       "s1",
+       "s5"
+      ],
+      "why": "The idiom \"bear a hand\" in s5 does not mean its words literally. Context in s1 (they cannot right the cart alone) shows it means to help."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T4",
+      "prompt": "The Rat and Mole cry, \"Come and bear a hand, can't you!\" What does \"bear a hand\" really mean here?",
+      "answer": "give some help with the work",
+      "lures": [
+       [
+        "carry someone's hand across the road",
+        "literal"
+       ],
+       [
+        "stop and listen to what they say",
+        "plausible"
+       ],
+       [
+        "come and look at the cart's damage",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "In s1 the two cannot right the cart alone, so in s5 they are asking Toad to help them."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Passage is suitable for grades 4-5; the idiom is clear from context.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "give some help with the work",
+      "evidence": [
+       "s1",
+       "s5",
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "come and look at the cart's damage",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "stop and listen to what they say",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "carry someone's hand across the road",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "Context (s1) says their efforts were not enough to right the cart, so calling Toad to 'bear a hand' means to help. The literal-sounding option is absurd. 'Look at the damage' and 'listen' are plausible-sounding but not supported, since they want help righting the cart."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "wind-in-the-willows-t4-003#0",
+     "choice": "give some help with the work",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -461,28 +562,34 @@
    {
     "skill": "words.non-literal@T4",
     "evidence": [
-     "s1",
      "s5"
     ],
-    "why": "The idiom \"bear a hand\" in s5 does not mean its words literally. Context in s1 (they cannot right the cart alone) shows it means to help."
+    "why": "The idiom 'bear a hand' does not mean its words literally; the context (the cart that needs righting) shows it means to help."
+   },
+   {
+    "skill": "words.multiple-meaning@T4",
+    "evidence": [
+     "s7"
+    ],
+    "why": "'Wake' has several meanings; here it means the trail left behind by the fast-moving car, shown by the dust and Toad staring after it."
    }
   ],
   "questions": [
    {
     "skill": "words.non-literal@T4",
-    "prompt": "The Rat and Mole cry, \"Come and bear a hand, can't you!\" What does \"bear a hand\" really mean here?",
-    "answer": "give some help with the work",
+    "prompt": "The Rat calls out, \"Come and bear a hand, can't you!\" What does \"bear a hand\" mean here?",
+    "answer": "Come over and help with the cart",
     "lures": [
      [
-      "carry someone's hand across the road",
+      "Come over and hold someone's hand",
       "literal"
      ],
      [
-      "stop and listen to what they say",
+      "Come over and move out of the road",
       "plausible"
      ],
      [
-      "come and look at the cart's damage",
+      "Come over and wave a hand hello",
       "word-match"
      ]
     ],
@@ -490,11 +597,38 @@
      "s1",
      "s5"
     ],
+    "kind": "stated",
+    "explain": "The friends cannot right the cart alone, so they are asking Toad to help them, not to use his hand in a literal way.",
+    "word": "bear a hand"
+   },
+   {
+    "skill": "words.multiple-meaning@T4",
+    "prompt": "Toad's eyes are \"still fixed on the dusty wake of their destroyer.\" What does \"wake\" most nearly mean here?",
+    "answer": "the trail left behind a moving thing",
+    "lures": [
+     [
+      "the path lying ahead of a moving thing",
+      "opposite"
+     ],
+     [
+      "the time when a person stops sleeping",
+      "word-match"
+     ],
+     [
+      "the loud noise made by a moving thing",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s7"
+    ],
     "kind": "inferred",
-    "explain": "In s1 the two cannot right the cart alone, so in s5 they are asking Toad to help them."
+    "explain": "The car has sped past leaving dust, so 'wake' means the dusty trail behind it.",
+    "word": "wake"
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -508,34 +642,65 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Passage is suitable for grades 4-5; the idiom is clear from context.",
+  "appropriateNote": "The passage is suitable for grades 4-5. Old-fashioned wording such as 'bear a hand' and 'wake' is understandable from context.",
   "questions": [
    {
     "n": 1,
-    "choice": "give some help with the work",
+    "choice": "Come over and help with the cart",
     "evidence": [
      "s1",
-     "s5",
-     "s6"
+     "s5"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "come and look at the cart's damage",
+      "choice": "Come over and hold someone's hand",
       "obviousWithoutReading": false
      },
      {
-      "choice": "stop and listen to what they say",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "carry someone's hand across the road",
+      "choice": "Come over and wave a hand hello",
       "obviousWithoutReading": true
+     },
+     {
+      "choice": "Come over and move out of the road",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "Context (s1) says their efforts were not enough to right the cart, so calling Toad to 'bear a hand' means to help. The literal-sounding option is absurd. 'Look at the damage' and 'listen' are plausible-sounding but not supported, since they want help righting the cart."
+    "note": "'Bear a hand' is an idiom. The previous sentence (s1) says their efforts could not right the cart, so the call for help points to the cart. The 'move out of the road' lure is weaker once the reader sees that the problem is the overturned cart."
+   },
+   {
+    "n": 2,
+    "choice": "the trail left behind a moving thing",
+    "evidence": [
+     "s7",
+     "s27"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
+    "lures": [
+     {
+      "choice": "the loud noise made by a moving thing",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "the time when a person stops sleeping",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "the path lying ahead of a moving thing",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The word 'dusty' and Toad's later talk of dust-clouds springing up behind him (s27) show that 'wake' means what is left behind. The sleep meaning of 'wake' is the common-meaning lure. This is a fairly hard noun sense for the age group, but the context supports it."
    }
   ]
  },
@@ -543,7 +708,16 @@
  "noPassage": [
   {
    "id": "wind-in-the-willows-t4-003#0",
-   "choice": "give some help with the work",
+   "choice": "Come over and help with the cart",
+   "confidence": 0.75,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "wind-in-the-willows-t4-003#1",
+   "choice": "the trail left behind a moving thing",
    "confidence": 0.9,
    "model": {
     "model": "haiku",

@@ -3,7 +3,7 @@
  "band": "T2",
  "force": [
   "words.context-clues@T2",
-  "structure.story-parts@T2"
+  "words.non-literal@T2"
  ],
  "previous": [
   {
@@ -465,6 +465,169 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T2",
+      "evidence": [
+       "s5"
+      ],
+      "why": "The word \"frightened\" is explained by the clue that Reddy ran off at the top of his speed."
+     },
+     {
+      "skill": "structure.story-parts@T2",
+      "evidence": [
+       "s2",
+       "s5"
+      ],
+      "why": "The problem is Bowser right in front of Reddy, and the passage shows how Reddy gets away."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T2",
+      "prompt": "Reddy was a badly frightened little fox. What does frightened mean?",
+      "answer": "Scared",
+      "lures": [
+       [
+        "Brave",
+        "opposite"
+       ],
+       [
+        "Hungry",
+        "plausible"
+       ],
+       [
+        "Surprised",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "Reddy runs away at the top of his speed, so he must have been scared."
+     },
+     {
+      "skill": "structure.story-parts@T2",
+      "prompt": "How did Reddy get away from Bowser?",
+      "answer": "He ran away at top speed.",
+      "lures": [
+       [
+        "He hid under the train.",
+        "plausible"
+       ],
+       [
+        "He tricked Bowser with a trick.",
+        "word-match"
+       ],
+       [
+        "He stayed and talked with Bowser.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s5"
+      ],
+      "kind": "stated",
+      "explain": "The text says Reddy started off at the top of his speed."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A short chase scene from a public-domain animal story that suits ages 7 to 8. The words 'make reply' and 'at the top of his speed' are old-fashioned but clear from context.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Scared",
+      "evidence": [
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Brave",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Surprised",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Hungry",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Context supports 'Scared': Reddy flees at top speed from the Hound's open mouth. 'Surprised' is a fair near-miss, since Reddy is startled in s2, but 'frightened' clearly means scared. A child who already knows the word could answer without the passage, which is normal for a context-clue item."
+     },
+     {
+      "n": 2,
+      "choice": "He ran away at top speed.",
+      "evidence": [
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "He tricked Bowser with a trick.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He hid under the train.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He stayed and talked with Bowser.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The prompt assumes Reddy 'got away', but the text only says he 'started off at the top of his speed', so the escape is not confirmed. Reword to 'What did Reddy do when he saw Bowser?' The choice 'He tricked Bowser with a trick.' repeats itself and should be fixed, for example 'He fooled Bowser with a trick.' It is a good lure, because Bowser mentions a trick, but s3 shows the trick failed. The item tests recall of a story detail, not story parts or structure, so the skill tag does not fit."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "adventures-of-reddy-fox-t2-001#0",
+     "choice": "Scared",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "adventures-of-reddy-fox-t2-001#1",
+     "choice": "He ran away at top speed.",
+     "confidence": 0.35,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -474,73 +637,76 @@
   },
   "skills": [
    {
-    "skill": "words.context-clues@T2",
+    "skill": "words.non-literal@T2",
     "evidence": [
      "s5"
     ],
-    "why": "The word \"frightened\" is explained by the clue that Reddy ran off at the top of his speed."
+    "why": "The idiom \"at the top of his speed\" means as fast as he could, which the words alone do not say."
    },
    {
-    "skill": "structure.story-parts@T2",
+    "skill": "words.context-clues@T2",
     "evidence": [
-     "s2",
+     "s3",
+     "s4",
      "s5"
     ],
-    "why": "The problem is Bowser right in front of Reddy, and the passage shows how Reddy gets away."
+    "why": "\"Make reply\" is an old-fashioned phrase. Bowser asks a question, and Reddy does not stop to make reply, so the clue points to answering."
    }
   ],
   "questions": [
    {
-    "skill": "words.context-clues@T2",
-    "prompt": "Reddy was a badly frightened little fox. What does frightened mean?",
-    "answer": "Scared",
+    "skill": "words.non-literal@T2",
+    "prompt": "Reddy ran \"at the top of his speed.\" What does that phrase mean here?",
+    "answer": "He ran as fast as he could",
     "lures": [
      [
-      "Brave",
+      "He ran up to the top of a hill",
+      "literal"
+     ],
+     [
+      "He ran as slowly as he could",
       "opposite"
      ],
      [
-      "Hungry",
+      "He stopped to catch his breath",
       "plausible"
-     ],
-     [
-      "Surprised",
-      "close"
      ]
     ],
     "evidence": [
      "s5"
     ],
     "kind": "inferred",
-    "explain": "Reddy runs away at the top of his speed, so he must have been scared."
+    "explain": "The phrase describes how fast Reddy ran away from Bowser, a badly frightened little fox."
    },
    {
-    "skill": "structure.story-parts@T2",
-    "prompt": "How did Reddy get away from Bowser?",
-    "answer": "He ran away at top speed.",
+    "skill": "words.context-clues@T2",
+    "prompt": "Reddy did not stop to \"make reply.\" What does that mean here?",
+    "answer": "To give an answer",
     "lures": [
      [
-      "He hid under the train.",
+      "To make a loud noise",
       "plausible"
      ],
      [
-      "He tricked Bowser with a trick.",
-      "word-match"
+      "To sit down and rest",
+      "plausible"
      ],
      [
-      "He stayed and talked with Bowser.",
-      "opposite"
+      "To make a copy",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s2",
+     "s3",
+     "s4",
      "s5"
     ],
-    "kind": "stated",
-    "explain": "The text says Reddy started off at the top of his speed."
+    "kind": "inferred",
+    "explain": "Bowser asks a question and roars, and Reddy just runs off without stopping to respond, so reply means answer."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -548,17 +714,17 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "A short chase scene from a public-domain animal story that suits ages 7 to 8. The words 'make reply' and 'at the top of his speed' are old-fashioned but clear from context.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "Scared",
+    "choice": "He ran as fast as he could",
     "evidence": [
      "s5"
     ],
@@ -567,44 +733,52 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Brave",
+      "choice": "He ran as slowly as he could",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "He ran up to the top of a hill",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Surprised",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Hungry",
-      "obviousWithoutReading": false
+      "choice": "He stopped to catch his breath",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "Context supports 'Scared': Reddy flees at top speed from the Hound's open mouth. 'Surprised' is a fair near-miss, since Reddy is startled in s2, but 'frightened' clearly means scared. A child who already knows the word could answer without the passage, which is normal for a context-clue item."
+    "note": "Idiom 'at the top of his speed' is clarified by 'badly frightened' and 'started off'. The literal lure 'top of a hill' is plausible to a child who has not read the text. contextDecides: true, commonLurePlausible: true, definitionConfirmed: false (context implies it but does not state it).",
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": false
    },
    {
     "n": 2,
-    "choice": "He ran away at top speed.",
+    "choice": "To give an answer",
     "evidence": [
+     "s3",
+     "s4",
      "s5"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "He tricked Bowser with a trick.",
+      "choice": "To make a copy",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He hid under the train.",
+      "choice": "To make a loud noise",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He stayed and talked with Bowser.",
-      "obviousWithoutReading": false
+      "choice": "To sit down and rest",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "The prompt assumes Reddy 'got away', but the text only says he 'started off at the top of his speed', so the escape is not confirmed. Reword to 'What did Reddy do when he saw Bowser?' The choice 'He tricked Bowser with a trick.' repeats itself and should be fixed, for example 'He fooled Bowser with a trick.' It is a good lure, because Bowser mentions a trick, but s3 shows the trick failed. The item tests recall of a story detail, not story parts or structure, so the skill tag does not fit."
+    "note": "Bowser asks a question (s3), and Reddy doesn't stop to reply, he just runs (s5). 'Make reply' is old-fashioned phrasing, so context decides. 'Make a copy' is a plausible lure from the common sense of 'make' plus a similar-sounding word, and 'make a loud noise' is plausible since Bowser roared. contextDecides: true, commonLurePlausible: true, definitionConfirmed: false (the question in s3 implies a reply but the sentence does not define it).",
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": false
    }
   ]
  },
@@ -612,7 +786,7 @@
  "noPassage": [
   {
    "id": "adventures-of-reddy-fox-t2-001#0",
-   "choice": "Scared",
+   "choice": "He ran as fast as he could",
    "confidence": 0.95,
    "model": {
     "model": "haiku",
@@ -621,10 +795,10 @@
   },
   {
    "id": "adventures-of-reddy-fox-t2-001#1",
-   "choice": "He ran away at top speed.",
-   "confidence": 0.35,
+   "choice": "To give an answer",
+   "confidence": 0.9,
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "low"
    }
   }

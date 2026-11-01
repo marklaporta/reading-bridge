@@ -2,9 +2,7 @@
  "id": "blacky-the-crow-t3-003",
  "band": "T3",
  "force": [
-  "characters.sequence@T3",
-  "infer.predict@T3",
-  "sentences.who-or-what@T3"
+  "words.multiple-meaning@T3"
  ],
  "previous": [
   {
@@ -489,6 +487,172 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.who-or-what@T3",
+      "evidence": [
+       "s21"
+      ],
+      "why": "The word \"it\" in s21 refers back to the white thing that looked like an egg, named in s20."
+     },
+     {
+      "skill": "characters.sequence@T3",
+      "evidence": [
+       "s17",
+       "s18"
+      ],
+      "why": "The passage gives the order of events: the white thing hit a branch and fell, and then Blacky followed it."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.who-or-what@T3",
+      "prompt": "Read this sentence: \"He was looking at it with the queerest expression.\" What does \"it\" mean?",
+      "answer": "the white thing that looked like an egg",
+      "lures": [
+       [
+        "the old stone wall where the chipmunk sat",
+        "plausible"
+       ],
+       [
+        "the old apple tree branch Blacky passed",
+        "word-match"
+       ],
+       [
+        "the striped chipmunk who watched closely",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s20",
+       "s21"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence s20 says Blacky was standing beside a white thing that looked like an egg, and s21 says he was looking at it."
+     },
+     {
+      "skill": "characters.sequence@T3",
+      "prompt": "What happened just before Blacky followed the white thing?",
+      "answer": "The white thing hit a branch and fell",
+      "lures": [
+       [
+        "Blacky stopped to eat the egg",
+        "plausible"
+       ],
+       [
+        "Striped Chipmunk grabbed the egg",
+        "other-character"
+       ],
+       [
+        "Blacky dropped the egg in water",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s17",
+       "s18"
+      ],
+      "kind": "stated",
+      "explain": "Sentence s17 says the white thing struck a branch, bounced off and fell, and s18 says Blacky followed it."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "the white thing that looked like an egg",
+      "evidence": [
+       "s20",
+       "s21"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "the old apple tree branch Blacky passed",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the old stone wall where the chipmunk sat",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the striped chipmunk who watched closely",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Sentence s20 directly precedes s21, and the pronoun 'it' refers to the white thing beside Blacky. The other choices are story elements but cannot be what Blacky looks at while standing beside the egg-like thing."
+     },
+     {
+      "n": 2,
+      "choice": "The white thing hit a branch and fell",
+      "evidence": [
+       "s17",
+       "s18"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Blacky dropped the egg in water",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Striped Chipmunk grabbed the egg",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Blacky stopped to eat the egg",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s17 says the white thing struck a branch, bounced off and fell, and s18 says Blacky followed it. The lures are plausible story events, but none happen in the text: no water, the chipmunk only watches, and Blacky has not yet eaten the egg."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "blacky-the-crow-t3-003#0",
+     "choice": "the white thing that looked like an egg",
+     "confidence": 0.5,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "blacky-the-crow-t3-003#1",
+     "choice": "The white thing hit a branch and fell",
+     "confidence": 0.25,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -498,74 +662,43 @@
   },
   "skills": [
    {
-    "skill": "sentences.who-or-what@T3",
+    "skill": "words.multiple-meaning@T3",
     "evidence": [
-     "s21"
+     "s7",
+     "s12"
     ],
-    "why": "The word \"it\" in s21 refers back to the white thing that looked like an egg, named in s20."
-   },
-   {
-    "skill": "characters.sequence@T3",
-    "evidence": [
-     "s17",
-     "s18"
-    ],
-    "why": "The passage gives the order of events: the white thing hit a branch and fell, and then Blacky followed it."
+    "why": "'Slip' has several meanings, such as sliding, making a mistake, or sneaking away. The egg slipping from Blacky's claws shows the sliding sense."
    }
   ],
   "questions": [
    {
-    "skill": "sentences.who-or-what@T3",
-    "prompt": "Read this sentence: \"He was looking at it with the queerest expression.\" What does \"it\" mean?",
-    "answer": "the white thing that looked like an egg",
+    "skill": "words.multiple-meaning@T3",
+    "prompt": "In sentence s7, what does \"slipping\" most nearly mean?",
+    "answer": "slide out of his grip",
     "lures": [
      [
-      "the old stone wall where the chipmunk sat",
+      "make a small mistake",
       "plausible"
      ],
      [
-      "the old apple tree branch Blacky passed",
-      "word-match"
+      "sneak off quietly",
+      "plausible"
      ],
      [
-      "the striped chipmunk who watched closely",
-      "other-character"
+      "fall into a deep sleep",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s20",
-     "s21"
+     "s7",
+     "s12"
     ],
     "kind": "inferred",
-    "explain": "Sentence s20 says Blacky was standing beside a white thing that looked like an egg, and s21 says he was looking at it."
-   },
-   {
-    "skill": "characters.sequence@T3",
-    "prompt": "What happened just before Blacky followed the white thing?",
-    "answer": "The white thing hit a branch and fell",
-    "lures": [
-     [
-      "Blacky stopped to eat the egg",
-      "plausible"
-     ],
-     [
-      "Striped Chipmunk grabbed the egg",
-      "other-character"
-     ],
-     [
-      "Blacky dropped the egg in water",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s17",
-     "s18"
-    ],
-    "kind": "stated",
-    "explain": "Sentence s17 says the white thing struck a branch, bounced off and fell, and s18 says Blacky followed it."
+    "explain": "In s7 and s12, the egg slides out of Blacky's claws, so 'slip' means slide, not make a mistake."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -583,55 +716,33 @@
   "questions": [
    {
     "n": 1,
-    "choice": "the white thing that looked like an egg",
+    "choice": "slide out of his grip",
     "evidence": [
-     "s20",
-     "s21"
+     "s7",
+     "s11",
+     "s12"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "the old apple tree branch Blacky passed",
+      "choice": "make a small mistake",
       "obviousWithoutReading": false
      },
      {
-      "choice": "the old stone wall where the chipmunk sat",
+      "choice": "sneak off quietly",
       "obviousWithoutReading": false
      },
      {
-      "choice": "the striped chipmunk who watched closely",
-      "obviousWithoutReading": false
+      "choice": "fall into a deep sleep",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "Sentence s20 directly precedes s21, and the pronoun 'it' refers to the white thing beside Blacky. The other choices are story elements but cannot be what Blacky looks at while standing beside the egg-like thing."
-   },
-   {
-    "n": 2,
-    "choice": "The white thing hit a branch and fell",
-    "evidence": [
-     "s17",
-     "s18"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Blacky dropped the egg in water",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Striped Chipmunk grabbed the egg",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Blacky stopped to eat the egg",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "s17 says the white thing struck a branch, bounced off and fell, and s18 says Blacky followed it. The lures are plausible story events, but none happen in the text: no water, the chipmunk only watches, and Blacky has not yet eaten the egg."
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
+    "note": "Context (an egg, 'couldn't get a better grip', 'slipped a wee bit more', and the later drop) rules out the mistake and sneak meanings, so there is one defensible answer. Minor: the prompt quotes 'slipping', but s7 reads 'slip'. Consider quoting 'slip' to match the text."
    }
   ]
  },
@@ -639,17 +750,8 @@
  "noPassage": [
   {
    "id": "blacky-the-crow-t3-003#0",
-   "choice": "the white thing that looked like an egg",
-   "confidence": 0.5,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "blacky-the-crow-t3-003#1",
-   "choice": "The white thing hit a branch and fell",
-   "confidence": 0.25,
+   "choice": "slide out of his grip",
+   "confidence": 0.6,
    "model": {
     "model": "haiku",
     "effort": "low"

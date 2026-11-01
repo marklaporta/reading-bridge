@@ -2,7 +2,8 @@
  "id": "aesop-for-children-t2-022",
  "band": "T2",
  "force": [
-  "words.context-clues@T2"
+  "words.context-clues@T2",
+  "words.same-meaning@T2"
  ],
  "previous": [
   {
@@ -509,6 +510,108 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T2",
+      "evidence": [
+       "s1",
+       "s2",
+       "s8"
+      ],
+      "why": "\"Profession\" is in s8. The sentences before it say the Toad claims to be a doctor who can cure anything, so readers can work out that a profession is a line of work."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T2",
+      "prompt": "In the story, the Fox tells the Toad to try some other \"profession.\" What does profession mean here?",
+      "answer": "A kind of job",
+      "lures": [
+       [
+        "A kind of medicine",
+        "word-match"
+       ],
+       [
+        "A kind of sickness",
+        "plausible"
+       ],
+       [
+        "A kind of trick",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2",
+       "s8"
+      ],
+      "kind": "inferred",
+      "explain": "The Toad said he was a doctor who could cure anything, so a profession is a job, which is what the Fox suggests he try instead."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Short, clear fable suitable for grade 2. The word 'profession' is not defined in the text but can be inferred from context (doctor, cure, 'some other profession').",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "A kind of job",
+      "evidence": [
+       "s1",
+       "s7",
+       "s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A kind of medicine",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A kind of trick",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A kind of sickness",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The Toad is called a learned doctor (s1), and the Fox says to try some other profession (s8), so profession means a job like doctor. Medicine and sickness are related to the doctor theme and work as plausible lures. The question is answerable with context clues, though the context is somewhat thin; a reader could also know the word already. Acceptable."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t2-022#0",
+     "choice": "A kind of job",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -518,44 +621,76 @@
   },
   "skills": [
    {
+    "skill": "words.same-meaning@T2",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The word \"informed\" in s1 means \"told,\" and the sentence makes this clear."
+   },
+   {
     "skill": "words.context-clues@T2",
     "evidence": [
      "s1",
-     "s2",
      "s8"
     ],
-    "why": "\"Profession\" is in s8. The sentences before it say the Toad claims to be a doctor who can cure anything, so readers can work out that a profession is a line of work."
+    "why": "In s1 the Toad is a learned doctor, and s8 tells him to try some other profession, so the sentences show that a profession is a kind of job."
    }
   ],
   "questions": [
    {
-    "skill": "words.context-clues@T2",
-    "prompt": "In the story, the Fox tells the Toad to try some other \"profession.\" What does profession mean here?",
-    "answer": "A kind of job",
+    "skill": "words.same-meaning@T2",
+    "prompt": "In sentence s1, which word means the same as \"informed\"?",
+    "answer": "told",
     "lures": [
      [
-      "A kind of medicine",
+      "hurried",
       "word-match"
      ],
      [
-      "A kind of sickness",
-      "plausible"
+      "cured",
+      "word-match"
      ],
      [
-      "A kind of trick",
+      "doubted",
       "plausible"
      ]
     ],
     "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "word": "informed",
+    "explain": "In s1, the Toad informed his neighbors that he was a learned doctor, which means he told them."
+   },
+   {
+    "skill": "words.context-clues@T2",
+    "prompt": "In sentence s8, what does \"profession\" mean?",
+    "answer": "job",
+    "lures": [
+     [
+      "medicine",
+      "word-match"
+     ],
+     [
+      "hobby",
+      "plausible"
+     ],
+     [
+      "neighbor",
+      "word-match"
+     ]
+    ],
+    "evidence": [
      "s1",
-     "s2",
      "s8"
     ],
     "kind": "inferred",
-    "explain": "The Toad said he was a doctor who could cure anything, so a profession is a job, which is what the Fox suggests he try instead."
+    "word": "profession",
+    "explain": "s1 says the Toad is a doctor, and s8 says to try some other profession, so a profession is a job."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -569,34 +704,57 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Short, clear fable suitable for grade 2. The word 'profession' is not defined in the text but can be inferred from context (doctor, cure, 'some other profession').",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "A kind of job",
+    "choice": "told",
     "evidence": [
-     "s1",
-     "s7",
-     "s8"
+     "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "A kind of medicine",
+      "choice": "cured",
       "obviousWithoutReading": false
      },
      {
-      "choice": "A kind of trick",
-      "obviousWithoutReading": false
+      "choice": "hurried",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "A kind of sickness",
+      "choice": "doubted",
       "obviousWithoutReading": false
      }
     ],
-    "note": "The Toad is called a learned doctor (s1), and the Fox says to try some other profession (s8), so profession means a job like doctor. Medicine and sickness are related to the doctor theme and work as plausible lures. The question is answerable with context clues, though the context is somewhat thin; a reader could also know the word already. Acceptable."
+    "note": "'Informed' means told; the sentence supports it (he informed neighbors that he was a doctor). Only one choice is a plausible synonym. The word-meaning extras: contextDecides false (common meaning), commonLurePlausible false (no wrong choice is another common meaning of 'informed'), definitionConfirmed false (the sentence does not define the word, though it fits). 'Cured' and 'doubted' are different kinds of verbs but not absurd."
+   },
+   {
+    "n": 2,
+    "choice": "job",
+    "evidence": [
+     "s8"
+    ],
+    "oneAnswer": true,
+    "levelOk": false,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "hobby",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "neighbor",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "medicine",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'Profession' as 'job' is the common meaning here and fits 'try some other profession'. 'Hobby' is somewhat defensible loosely, but 'profession' implies work, and s1's 'learned doctor' supports job. 'Medicine' is a lure from the text (s6) and could tempt a reader. The word 'profession' is a bit advanced for grade 2 but is answerable via context and the simple choice 'job'. Extras: contextDecides false, commonLurePlausible true (medicine/hobby tempt), definitionConfirmed false (the sentence does not define it, though 'doctor' in s1 and the advice to change career make 'job' clear)."
    }
   ]
  },
@@ -604,7 +762,16 @@
  "noPassage": [
   {
    "id": "aesop-for-children-t2-022#0",
-   "choice": "A kind of job",
+   "choice": "told",
+   "confidence": 0.9,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "aesop-for-children-t2-022#1",
+   "choice": "job",
    "confidence": 0.85,
    "model": {
     "model": "haiku",

@@ -4,21 +4,119 @@
  "force": [
   "words.same-meaning@T0"
  ],
- "previous": [],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "words.same-meaning@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The phrase \"any longer\" has a less common sense here, meaning \"anymore\" (no more waiting), and the sentence shows that."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "words.same-meaning@T0",
+    "prompt": "What does \"any longer\" mean here?",
+    "answer": "anymore",
+    "lures": [
+     [
+      "always",
+      "opposite"
+     ],
+     [
+      "longer",
+      "literal"
+     ],
+     [
+      "later",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence says they cannot wait, so \"any longer\" means they will not wait anymore."
+   }
+  ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "haiku",
    "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "anymore",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "later",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "always",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "longer",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "\"Cannot wait any longer\" means cannot wait anymore, so 'anymore' is the only synonym that fits. 'Longer' just repeats a word from the phrase and is weak as a distractor, though it is not a correct meaning. 'Later' is a plausible lure because the sentence is about waiting. The question is a phrase-meaning item and is somewhat idiomatic for grade 1, but it is answerable. Word-meaning flags: contextDecides=true (idiomatic phrase, meaning set by the negative 'cannot wait'); commonLurePlausible=true ('longer' is the literal word and 'later' fits the waiting idea); definitionConfirmed=true (the sentence itself shows the meaning: no more waiting)."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "aesop-for-children-t0-102#0",
+   "choice": "anymore",
+   "confidence": 0.85,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
 }

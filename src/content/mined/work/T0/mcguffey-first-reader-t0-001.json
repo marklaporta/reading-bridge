@@ -196,6 +196,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The word \"distinct\" is less common and has a clear simple synonym in this sentence."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "Which word means the same as \"distinct\"?",
+      "answer": "clear",
+      "lures": [
+       [
+        "hidden",
+        "opposite"
+       ],
+       [
+        "large",
+        "word-match"
+       ],
+       [
+        "bright",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says the type is distinct, meaning it is clear and easy to tell apart."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The text is a single short sentence; suitable, though 'distinct' is a hard word for grade 1 and the sentence offers limited context.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "clear",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "large",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "bright",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "hidden",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "'Clear' is the only true synonym of 'distinct'. 'Large' appears in the sentence as a separate adjective, so it is a plausible lure but not a synonym. 'Bright' is plausible for type but not a synonym. 'Hidden' is nearly the opposite and is obviously wrong. Vocabulary level is a bit high for grade 1 but fine for a words-in-context skill."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-first-reader-t0-001#0",
+     "choice": "clear",
+     "confidence": 0.7,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -209,36 +305,38 @@
     "evidence": [
      "s1"
     ],
-    "why": "The word \"distinct\" is less common and has a clear simple synonym in this sentence."
+    "why": "'Distinct' is a less common word here, and the sentence lets a reader work out that it means clear and easy to see."
    }
   ],
   "questions": [
    {
     "skill": "words.same-meaning@T0",
-    "prompt": "Which word means the same as \"distinct\"?",
+    "prompt": "What does distinct mean here?",
     "answer": "clear",
     "lures": [
+     [
+      "different",
+      "plausible"
+     ],
      [
       "hidden",
       "opposite"
      ],
      [
-      "large",
-      "word-match"
-     ],
-     [
       "bright",
-      "plausible"
+      "close"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "stated",
-    "explain": "The sentence says the type is distinct, meaning it is clear and easy to tell apart."
+    "kind": "inferred",
+    "explain": "The type is large and strong, so it is easy to see, which means distinct means clear.",
+    "word": "distinct"
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -252,7 +350,7 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The text is a single short sentence; suitable, though 'distinct' is a hard word for grade 1 and the sentence offers limited context.",
+  "appropriateNote": "A single short sentence, fine for the age. 'Distinct' is a hard word for grade 1, but the choices are simple.",
   "questions": [
    {
     "n": 1,
@@ -263,11 +361,10 @@
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": false,
     "lures": [
-     {
-      "choice": "large",
-      "obviousWithoutReading": false
-     },
      {
       "choice": "bright",
       "obviousWithoutReading": false
@@ -275,9 +372,13 @@
      {
       "choice": "hidden",
       "obviousWithoutReading": true
+     },
+     {
+      "choice": "different",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "'Clear' is the only true synonym of 'distinct'. 'Large' appears in the sentence as a separate adjective, so it is a plausible lure but not a synonym. 'Bright' is plausible for type but not a synonym. 'Hidden' is nearly the opposite and is obviously wrong. Vocabulary level is a bit high for grade 1 but fine for a words-in-context skill."
+    "note": "In this sentence 'distinct' means easy to see, alongside 'large' and 'strong' describing print. 'Different' is the common sense of the word and works as a real lure, so context has to decide. The sentence only hints at the meaning and does not state it. 'Bright' is a mild lure. The key is defensible as the only answer, though the question is somewhat hard for the age."
    }
   ]
  },
@@ -285,8 +386,8 @@
  "noPassage": [
   {
    "id": "mcguffey-first-reader-t0-001#0",
-   "choice": "clear",
-   "confidence": 0.7,
+   "choice": "different",
+   "confidence": 0.5,
    "model": {
     "model": "haiku",
     "effort": "low"

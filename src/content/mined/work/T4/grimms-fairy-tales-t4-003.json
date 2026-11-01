@@ -3,7 +3,8 @@
  "band": "T4",
  "force": [
   "words.non-literal@T4",
-  "words.context-clues@T4"
+  "words.same-meaning@T4",
+  "words.multiple-meaning@T4"
  ],
  "previous": [
   {
@@ -448,6 +449,176 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T4",
+      "evidence": [
+       "s12",
+       "s15"
+      ],
+      "why": "The soldiers 'wished him a thousand miles away' is an idiom, and their fear of him in s15 shows what they really want."
+     },
+     {
+      "skill": "words.context-clues@T4",
+      "evidence": [
+       "s16",
+       "s17"
+      ],
+      "why": "The soldiers beg for their 'dismissal' and say they will not stay, so the sentences around the word show it means being let go from a job."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T4",
+      "prompt": "The soldiers 'wished him a thousand miles away.' What does this mean?",
+      "answer": "They wished he were far away from them.",
+      "lures": [
+       [
+        "They wished he would stay close by them.",
+        "opposite"
+       ],
+       [
+        "They wished he would walk a very long road.",
+        "literal"
+       ],
+       [
+        "They wished he would carry news for the king.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s12",
+       "s15"
+      ],
+      "kind": "inferred",
+      "explain": "The soldiers fear the tailor in s15, so they want him gone, not that he walk a real thousand miles."
+     },
+     {
+      "skill": "words.context-clues@T4",
+      "prompt": "In the story, the soldiers 'begged for their dismissal.' What does dismissal mean?",
+      "answer": "Being let go from their jobs",
+      "lures": [
+       [
+        "Getting a prize for good work",
+        "opposite"
+       ],
+       [
+        "Having a meeting with the king",
+        "word-match"
+       ],
+       [
+        "Taking part in a fight with the tailor",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s16",
+       "s17"
+      ],
+      "kind": "inferred",
+      "explain": "They say they are not prepared to stay with the tailor, so dismissal means being allowed to leave their service."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions suit grade 4-5 readers. The passage keeps its original wording and the vocabulary targets are reasonable.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "They wished he were far away from them.",
+      "evidence": [
+       "s12",
+       "s13",
+       "s15"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "They wished he would stay close by them.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "They wished he would carry news for the king.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "They wished he would walk a very long road.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The soldiers fear the tailor (s15), so wanting him far away is the only fitting meaning of the idiom. The literal-walking option is a sensible distractor for readers who take the phrase literally, which suits a non-literal language skill."
+     },
+     {
+      "n": 2,
+      "choice": "Being let go from their jobs",
+      "evidence": [
+       "s16",
+       "s17",
+       "s18",
+       "s19"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Having a meeting with the king",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Getting a prize for good work",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Taking part in a fight with the tailor",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Context supports the answer: the soldiers will not stay with the tailor (s17), and the king regrets losing his servants (s18). The king's reluctance to give the tailor his own dismissal (s19) also fits. The meeting option is a mild lure because they go to the king, but they beg for dismissal rather than ask for a meeting."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "grimms-fairy-tales-t4-003#0",
+     "choice": "They wished he were far away from them.",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "grimms-fairy-tales-t4-003#1",
+     "choice": "Being let go from their jobs",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -459,73 +630,103 @@
    {
     "skill": "words.non-literal@T4",
     "evidence": [
-     "s12",
-     "s15"
+     "s1"
     ],
-    "why": "The soldiers 'wished him a thousand miles away' is an idiom, and their fear of him in s15 shows what they really want."
+    "why": "'following his own pointed nose' is an idiom that means going where one's own sense leads, and a literal reading is a clear wrong choice."
    },
    {
-    "skill": "words.context-clues@T4",
+    "skill": "words.same-meaning@T4",
     "evidence": [
-     "s16",
-     "s17"
+     "s8"
     ],
-    "why": "The soldiers beg for their 'dismissal' and say they will not stay, so the sentences around the word show it means being let go from a job."
+    "why": "'counsel' is used in the older sense of advice, while its common modern sense of lawyer is ruled out by the sentence."
+   },
+   {
+    "skill": "words.multiple-meaning@T4",
+    "evidence": [
+     "s19"
+    ],
+    "why": "'venture' is used as a verb meaning dare, not in its common noun sense of a risky business or trip."
    }
   ],
   "questions": [
    {
     "skill": "words.non-literal@T4",
-    "prompt": "The soldiers 'wished him a thousand miles away.' What does this mean?",
-    "answer": "They wished he were far away from them.",
+    "prompt": "The text says the little tailor went onwards, \"always following his own pointed nose.\" What does this phrase really mean?",
+    "answer": "going wherever his own choices led him",
     "lures": [
      [
-      "They wished he would stay close by them.",
-      "opposite"
-     ],
-     [
-      "They wished he would walk a very long road.",
+      "smelling the ground to find a trail",
       "literal"
      ],
      [
-      "They wished he would carry news for the king.",
+      "walking along a road marked by signs",
+      "plausible"
+     ],
+     [
+      "trailing behind a guide who knew the way",
       "plausible"
      ]
     ],
     "evidence": [
-     "s12",
-     "s15"
+     "s1"
     ],
     "kind": "inferred",
-    "explain": "The soldiers fear the tailor in s15, so they want him gone, not that he walk a real thousand miles."
+    "explain": "The tailor wanders on with no guide or plan, so the idiom means he follows his own way, not a real nose."
    },
    {
-    "skill": "words.context-clues@T4",
-    "prompt": "In the story, the soldiers 'begged for their dismissal.' What does dismissal mean?",
-    "answer": "Being let go from their jobs",
+    "skill": "words.same-meaning@T4",
+    "word": "counsel",
+    "prompt": "Read this sentence: \"The counsel pleased the king, and he sent one of his courtiers to the little tailor.\" Which word means the same as \"counsel\" here?",
+    "answer": "advice",
     "lures": [
      [
-      "Getting a prize for good work",
-      "opposite"
+      "lawyer",
+      "plausible"
      ],
      [
-      "Having a meeting with the king",
-      "word-match"
+      "warning",
+      "close"
      ],
      [
-      "Taking part in a fight with the tailor",
+      "reward",
       "plausible"
      ]
     ],
     "evidence": [
-     "s16",
-     "s17"
+     "s8"
     ],
     "kind": "inferred",
-    "explain": "They say they are not prepared to stay with the tailor, so dismissal means being allowed to leave their service."
+    "explain": "The people gave their opinion about keeping the tailor, and the king liked that advice, so counsel means advice."
+   },
+   {
+    "skill": "words.multiple-meaning@T4",
+    "word": "venture",
+    "prompt": "Read this sentence: \"But he did not venture to give him his dismissal.\" What does \"venture\" most nearly mean here?",
+    "answer": "dare",
+    "lures": [
+     [
+      "travel",
+      "literal"
+     ],
+     [
+      "promise",
+      "plausible"
+     ],
+     [
+      "refuse",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s19"
+    ],
+    "kind": "inferred",
+    "explain": "The king was afraid the tailor might strike back, so he did not dare to dismiss him."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -539,62 +740,93 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Both questions suit grade 4-5 readers. The passage keeps its original wording and the vocabulary targets are reasonable.",
+  "appropriateNote": "The passage is suitable for grades 4-5. Its violence is mild and fairy-tale in tone.",
   "questions": [
    {
     "n": 1,
-    "choice": "They wished he were far away from them.",
+    "choice": "going wherever his own choices led him",
     "evidence": [
-     "s12",
-     "s13",
-     "s15"
+     "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": false,
     "lures": [
      {
-      "choice": "They wished he would stay close by them.",
+      "choice": "trailing behind a guide who knew the way",
       "obviousWithoutReading": false
      },
      {
-      "choice": "They wished he would carry news for the king.",
+      "choice": "smelling the ground to find a trail",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "walking along a road marked by signs",
       "obviousWithoutReading": true
-     },
-     {
-      "choice": "They wished he would walk a very long road.",
-      "obviousWithoutReading": false
      }
     ],
-    "note": "The soldiers fear the tailor (s15), so wanting him far away is the only fitting meaning of the idiom. The literal-walking option is a sensible distractor for readers who take the phrase literally, which suits a non-literal language skill."
+    "note": "This is a real idiom. The literal 'smelling' choice is a good lure. The text never defines the phrase, but 'his own' rules out following a guide, and the tailor's wandering fits the idiom."
    },
    {
     "n": 2,
-    "choice": "Being let go from their jobs",
+    "choice": "advice",
     "evidence": [
-     "s16",
-     "s17",
-     "s18",
+     "s7",
+     "s8",
+     "s20"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
+    "lures": [
+     {
+      "choice": "warning",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "lawyer",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "reward",
+      "obviousWithoutReading": true
+     }
+    ],
+    "note": "In s7 the people give their opinion on what to do, and in s8 'the counsel' pleases the king, who acts on it. 'Lawyer' is the common lure. 'Warning' is a weaker distractor, since the advice does not warn of danger."
+   },
+   {
+    "n": 3,
+    "choice": "dare",
+    "evidence": [
      "s19"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "Having a meeting with the king",
+      "choice": "travel",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Getting a prize for good work",
+      "choice": "refuse",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "promise",
       "obviousWithoutReading": true
-     },
-     {
-      "choice": "Taking part in a fight with the tailor",
-      "obviousWithoutReading": false
      }
     ],
-    "note": "Context supports the answer: the soldiers will not stay with the tailor (s17), and the king regrets losing his servants (s18). The king's reluctance to give the tailor his own dismissal (s19) also fits. The meeting option is a mild lure because they go to the king, but they beg for dismissal rather than ask for a meeting."
+    "note": "The clause 'for he dreaded lest he should strike him...' confirms 'dare'. 'Travel' is the common lure for 'venture'. The skill fit is slightly weak, because the tested sense is old-fashioned rather than a choice between clearly different meanings, and no choice offers the 'business venture' meaning. It is acceptable as a context-decides item."
    }
   ]
  },
@@ -602,8 +834,8 @@
  "noPassage": [
   {
    "id": "grimms-fairy-tales-t4-003#0",
-   "choice": "They wished he were far away from them.",
-   "confidence": 0.9,
+   "choice": "going wherever his own choices led him",
+   "confidence": 0.8,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -611,23 +843,21 @@
   },
   {
    "id": "grimms-fairy-tales-t4-003#1",
-   "choice": "Being let go from their jobs",
+   "choice": "advice",
    "confidence": 0.9,
    "model": {
     "model": "haiku",
     "effort": "low"
    }
-  }
- ],
- "retag": {
-  "1": {
-   "from": "words.context-clues@T4",
-   "target": "words.context-clues@T4",
+  },
+  {
+   "id": "grimms-fairy-tales-t4-003#2",
+   "choice": "dare",
+   "confidence": 0.85,
    "model": {
     "model": "haiku",
     "effort": "low"
-   },
-   "graphVersion": 2
+   }
   }
- }
+ ]
 }

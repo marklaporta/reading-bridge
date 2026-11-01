@@ -3,7 +3,8 @@
  "band": "T3",
  "force": [
   "words.context-clues@T3",
-  "sentences.who-or-what@T3"
+  "words.same-meaning@T3",
+  "words.non-literal@T3"
  ],
  "previous": [
   {
@@ -479,6 +480,175 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T3",
+      "evidence": [
+       "s9",
+       "s13"
+      ],
+      "why": "\"Pitiful\" is explained by the Judge being moved and almost weeping at Pinocchio's sad story."
+     },
+     {
+      "skill": "sentences.who-or-what@T3",
+      "evidence": [
+       "s11",
+       "s13"
+      ],
+      "why": "\"He\" in s13 refers to the Judge, who was introduced in s11 as the one listening to Pinocchio."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T3",
+      "prompt": "In the story, Pinocchio told his \"pitiful\" tale. What does \"pitiful\" mean here?",
+      "answer": "making people feel sorry",
+      "lures": [
+       [
+        "being rude and unkind",
+        "opposite"
+       ],
+       [
+        "long and very confusing",
+        "plausible"
+       ],
+       [
+        "happy and very funny",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s9",
+       "s13"
+      ],
+      "kind": "inferred",
+      "explain": "In s13 the Judge felt moved and almost wept, which shows the tale was sad and made him feel sorry."
+     },
+     {
+      "skill": "sentences.who-or-what@T3",
+      "prompt": "In s13, who does \"He\" mean in \"He became very much interested in the story\"?",
+      "answer": "The Judge",
+      "lures": [
+       [
+        "The Parrot",
+        "other-character"
+       ],
+       [
+        "The Robber",
+        "other-character"
+       ],
+       [
+        "The Clerk",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s11",
+       "s13"
+      ],
+      "kind": "inferred",
+      "explain": "Section s11 says the Judge listened to Pinocchio, so the Judge is the one who became interested in s13."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions fit grade 3. The passage is clear and the questions are short.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "making people feel sorry",
+      "evidence": [
+       "s9",
+       "s11",
+       "s13"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "being rude and unkind",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "long and very confusing",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "happy and very funny",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "The Judge listens patiently, feels moved and almost weeps (s11-s13). That shows the tale made him feel sorry, so only one choice fits. The context is clear enough to infer the meaning."
+     },
+     {
+      "n": 2,
+      "choice": "The Judge",
+      "evidence": [
+       "s11",
+       "s12",
+       "s13"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The Parrot",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The Robber",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The Clerk",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "In s13 'He' refers to the Judge, who is the subject of s11 and s12. The Parrot and the robbers are mentioned elsewhere in the passage, and no Clerk appears in it. The question tests pronoun reference properly."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pinocchio-t3-002#0",
+     "choice": "making people feel sorry",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "pinocchio-t3-002#1",
+     "choice": "The Judge",
+     "confidence": 0.5,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -490,73 +660,74 @@
    {
     "skill": "words.context-clues@T3",
     "evidence": [
-     "s9",
-     "s13"
+     "s6",
+     "s7",
+     "s8"
     ],
-    "why": "\"Pitiful\" is explained by the Judge being moved and almost weeping at Pinocchio's sad story."
+    "why": "The Judge's white beard and weak eyes from many years of work show that venerable means old and respected."
    },
    {
-    "skill": "sentences.who-or-what@T3",
+    "skill": "words.same-meaning@T3",
     "evidence": [
-     "s11",
-     "s13"
+     "s2"
     ],
-    "why": "\"He\" in s13 refers to the Judge, who was introduced in s11 as the one listening to Pinocchio."
+    "why": "Pinocchio digs furiously, which means he digs in a wild, rushed way."
    }
   ],
   "questions": [
    {
     "skill": "words.context-clues@T3",
-    "prompt": "In the story, Pinocchio told his \"pitiful\" tale. What does \"pitiful\" mean here?",
-    "answer": "making people feel sorry",
+    "prompt": "What does venerable mean in this story?",
+    "answer": "old and respected",
     "lures": [
      [
-      "being rude and unkind",
+      "very young",
       "opposite"
      ],
      [
-      "long and very confusing",
+      "very angry",
       "plausible"
      ],
      [
-      "happy and very funny",
-      "opposite"
+      "a large Gorilla",
+      "word-match"
      ]
     ],
     "evidence": [
-     "s9",
-     "s13"
+     "s6",
+     "s7",
+     "s8"
     ],
     "kind": "inferred",
-    "explain": "In s13 the Judge felt moved and almost wept, which shows the tale was sad and made him feel sorry."
+    "explain": "The Judge has a white beard and weak eyes from many years of work, so venerable means old and respected."
    },
    {
-    "skill": "sentences.who-or-what@T3",
-    "prompt": "In s13, who does \"He\" mean in \"He became very much interested in the story\"?",
-    "answer": "The Judge",
+    "skill": "words.same-meaning@T3",
+    "prompt": "Which word means the same as furiously as it is used here?",
+    "answer": "wildly",
     "lures": [
      [
-      "The Parrot",
-      "other-character"
+      "slowly",
+      "opposite"
      ],
      [
-      "The Robber",
-      "other-character"
+      "calmly",
+      "opposite"
      ],
      [
-      "The Clerk",
-      "not-in-text"
+      "sadly",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s11",
-     "s13"
+     "s2"
     ],
     "kind": "inferred",
-    "explain": "Section s11 says the Judge listened to Pinocchio, so the Judge is the one who became interested in s13."
+    "explain": "Pinocchio digs at the earth in a wild, rushed way, so furiously means wildly."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -570,61 +741,66 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Both questions fit grade 3. The passage is clear and the questions are short.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "making people feel sorry",
+    "choice": "old and respected",
     "evidence": [
-     "s9",
-     "s11",
-     "s13"
+     "s6",
+     "s7",
+     "s8"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "being rude and unkind",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "long and very confusing",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "happy and very funny",
+      "choice": "a large Gorilla",
       "obviousWithoutReading": true
+     },
+     {
+      "choice": "very angry",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "very young",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "The Judge listens patiently, feels moved and almost weeps (s11-s13). That shows the tale made him feel sorry, so only one choice fits. The context is clear enough to infer the meaning."
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": true,
+    "note": "'Venerable with age', the white beard and the eyes weakened by 'many years' all point to old. 'Respected' is not stated but fits the judge's role. 'A large Gorilla' is a noun phrase copied from the sentence, so it is a different kind of answer. The word is hard for grade 3, but the context supports it."
    },
    {
     "n": 2,
-    "choice": "The Judge",
+    "choice": "wildly",
     "evidence": [
-     "s11",
-     "s12",
-     "s13"
+     "s2",
+     "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The Parrot",
+      "choice": "sadly",
       "obviousWithoutReading": false
      },
      {
-      "choice": "The Robber",
-      "obviousWithoutReading": false
+      "choice": "calmly",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "The Clerk",
-      "obviousWithoutReading": false
+      "choice": "slowly",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "In s13 'He' refers to the Judge, who is the subject of s11 and s12. The Parrot and the robbers are mentioned elsewhere in the passage, and no Clerk appears in it. The question tests pronoun reference properly."
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": true,
+    "note": "Pinocchio 'dug and he dug' in a frantic way, which fits 'wildly'. 'Furiously' is used in its common sense of intense, frantic action, so context confirms rather than decides the meaning. 'Calmly' and 'slowly' contradict the scene. 'Sadly' names an emotion but does not describe how someone digs."
    }
   ]
  },
@@ -632,8 +808,8 @@
  "noPassage": [
   {
    "id": "pinocchio-t3-002#0",
-   "choice": "making people feel sorry",
-   "confidence": 0.85,
+   "choice": "old and respected",
+   "confidence": 0.95,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -641,8 +817,8 @@
   },
   {
    "id": "pinocchio-t3-002#1",
-   "choice": "The Judge",
-   "confidence": 0.5,
+   "choice": "wildly",
+   "confidence": 0.7,
    "model": {
     "model": "haiku",
     "effort": "low"

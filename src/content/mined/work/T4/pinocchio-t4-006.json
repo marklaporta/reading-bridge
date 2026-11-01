@@ -2,7 +2,7 @@
  "id": "pinocchio-t4-006",
  "band": "T4",
  "force": [
-  "characters.sequence@T4"
+  "words.non-literal@T4"
  ],
  "previous": [
   {
@@ -460,6 +460,106 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "characters.sequence@T4",
+      "evidence": [
+       "s16",
+       "s17",
+       "s18",
+       "s19"
+      ],
+      "why": "The passage gives a clear order: Pinocchio swims, the Shark catches him, he is swallowed, lies stunned, then wakes in darkness."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.sequence@T4",
+      "prompt": "What happened right after the Shark swallowed Pinocchio?",
+      "answer": "Pinocchio lay stunned inside the fish for half an hour.",
+      "lures": [
+       [
+        "Pinocchio burst into sobs and tears and cried for help.",
+        "close"
+       ],
+       [
+        "The Goat held out her hoof to help Pinocchio up.",
+        "plausible"
+       ],
+       [
+        "Pinocchio swam faster and faster to get away.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s18",
+       "s19"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 18 says that after he was swallowed, Pinocchio fell down into the fish and lay stunned for a half hour."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Pinocchio lay stunned inside the fish for half an hour.",
+      "evidence": [
+       "s18"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The Goat held out her hoof to help Pinocchio up.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Pinocchio burst into sobs and tears and cried for help.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Pinocchio swam faster and faster to get away.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "After being swallowed (s18), Pinocchio fell and lay stunned for a half hour; he woke, then later cried (s25), so crying is later, not 'right after'. The Goat's hoof (s13) and swimming (s5) happened before the swallowing. Exactly one choice fits the sequence."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pinocchio-t4-006#0",
+     "choice": "Pinocchio burst into sobs and tears and cried for help.",
+     "confidence": 0.45,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -469,44 +569,42 @@
   },
   "skills": [
    {
-    "skill": "characters.sequence@T4",
+    "skill": "words.non-literal@T4",
     "evidence": [
-     "s16",
-     "s17",
-     "s18",
-     "s19"
+     "s11"
     ],
-    "why": "The passage gives a clear order: Pinocchio swims, the Shark catches him, he is swallowed, lies stunned, then wakes in darkness."
+    "why": "The simile 'like a shot' does not mean anything about a gun; it means very fast, and the next words 'swifter and swifter' support this."
    }
   ],
   "questions": [
    {
-    "skill": "characters.sequence@T4",
-    "prompt": "What happened right after the Shark swallowed Pinocchio?",
-    "answer": "Pinocchio lay stunned inside the fish for half an hour.",
+    "skill": "words.non-literal@T4",
+    "word": "like a shot",
+    "prompt": "Read this sentence: \"Pinocchio went through the water like a shot--swifter and swifter.\" What does \"like a shot\" mean here?",
+    "answer": "Very quickly, with great speed",
     "lures": [
      [
-      "Pinocchio burst into sobs and tears and cried for help.",
-      "close"
+      "As if someone had fired at him",
+      "literal"
      ],
      [
-      "The Goat held out her hoof to help Pinocchio up.",
+      "With a lot of loud splashing",
       "plausible"
      ],
      [
-      "Pinocchio swam faster and faster to get away.",
-      "opposite"
+      "Straight toward the rock ahead",
+      "word-match"
      ]
     ],
     "evidence": [
-     "s18",
-     "s19"
+     "s11"
     ],
-    "kind": "stated",
-    "explain": "Sentence 18 says that after he was swallowed, Pinocchio fell down into the fish and lay stunned for a half hour."
+    "kind": "inferred",
+    "explain": "The words 'swifter and swifter' show that 'like a shot' means moving very fast, not being hit by a gun."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -524,28 +622,29 @@
   "questions": [
    {
     "n": 1,
-    "choice": "Pinocchio lay stunned inside the fish for half an hour.",
+    "choice": "Very quickly, with great speed",
     "evidence": [
-     "s18"
+     "s11",
+     "s5"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The Goat held out her hoof to help Pinocchio up.",
+      "choice": "With a lot of loud splashing",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Pinocchio burst into sobs and tears and cried for help.",
+      "choice": "Straight toward the rock ahead",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Pinocchio swam faster and faster to get away.",
+      "choice": "As if someone had fired at him",
       "obviousWithoutReading": false
      }
     ],
-    "note": "After being swallowed (s18), Pinocchio fell and lay stunned for a half hour; he woke, then later cried (s25), so crying is later, not 'right after'. The Goat's hoof (s13) and swimming (s5) happened before the swallowing. Exactly one choice fits the sequence."
+    "note": "The idiom 'like a shot' is paired with 'swifter and swifter', and the preceding lines show him swimming faster to escape, so the speed meaning is confirmed. The literal lure ('as if someone had fired at him') is plausible to someone unfamiliar with the idiom, which suits a non-literal-language item. The 'toward the rock' choice is tempting because he reaches the rock next, but the phrase does not mean direction. Splashing is not stated. Only one choice is defensible."
    }
   ]
  },
@@ -553,8 +652,8 @@
  "noPassage": [
   {
    "id": "pinocchio-t4-006#0",
-   "choice": "Pinocchio burst into sobs and tears and cried for help.",
-   "confidence": 0.45,
+   "choice": "Very quickly, with great speed",
+   "confidence": 0.9,
    "model": {
     "model": "haiku",
     "effort": "low"

@@ -3,8 +3,8 @@
  "band": "T3",
  "force": [
   "words.context-clues@T3",
-  "details.across-paragraphs@T3",
-  "structure.paragraph-roles@T3"
+  "words.same-meaning@T3",
+  "words.non-literal@T3"
  ],
  "previous": [
   {
@@ -474,6 +474,177 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T3",
+      "evidence": [
+       "s10",
+       "s11",
+       "s12"
+      ],
+      "why": "The word 'droll' is explained by Jerry's teasing words and the amused smile around it."
+     },
+     {
+      "skill": "details.across-paragraphs@T3",
+      "evidence": [
+       "s1",
+       "s6"
+      ],
+      "why": "The answer needs the crying woman from the first lines and the 'engaged' claim Jerry makes later."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T3",
+      "prompt": "In sentence s10, what does \"droll\" mean?",
+      "answer": "funny in a sly, teasing way",
+      "lures": [
+       [
+        "sad and tearful, as if crying",
+        "opposite"
+       ],
+       [
+        "angry and ready to fight",
+        "plausible"
+       ],
+       [
+        "bored and tired of waiting",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s10",
+       "s11"
+      ],
+      "kind": "inferred",
+      "explain": "Jerry smiles, then teases the men about staying in as long as they like, so 'droll' means sly and teasing."
+     },
+     {
+      "skill": "details.across-paragraphs@T3",
+      "prompt": "Why did Jerry refuse to let the two men take the cab?",
+      "answer": "The cab was already hired by the crying woman.",
+      "lures": [
+       [
+        "The men said it was their right.",
+        "reported"
+       ],
+       [
+        "The men were too rude to ride.",
+        "plausible"
+       ],
+       [
+        "The horse was too tired to go.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s6"
+      ],
+      "kind": "inferred",
+      "explain": "The woman is crying in the first lines, and Jerry says the cab is already engaged by 'that lady'."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The passage is short and clear. Old-fashioned words such as 'engaged' and 'droll' are explained by context or by the question itself.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "funny in a sly, teasing way",
+      "evidence": [
+       "s10",
+       "s11",
+       "s13"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "angry and ready to fight",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "sad and tearful, as if crying",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "bored and tired of waiting",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Jerry smiles, then calmly says he can wait and laughs. That context supports a sly, amused meaning. The 'sad and tearful' lure echoes the woman's crying in s2 but does not fit a smile or Jerry."
+     },
+     {
+      "n": 2,
+      "choice": "The cab was already hired by the crying woman.",
+      "evidence": [
+       "s1",
+       "s2",
+       "s4",
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The men were too rude to ride.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The men said it was their right.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The horse was too tired to go.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Jerry gives his reason in s6: the cab is engaged by 'that lady'. The reader must link 'that lady' to the crying woman in s1-s2. The 'their right' lure is the men's claim, not Jerry's reason. The rude-men lure is an inference the text never states as his reason."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "black-beauty-t3-001#0",
+     "choice": "funny in a sly, teasing way",
+     "confidence": 0.7,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "black-beauty-t3-001#1",
+     "choice": "The cab was already hired by the crying woman.",
+     "confidence": 0.55,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -485,74 +656,104 @@
    {
     "skill": "words.context-clues@T3",
     "evidence": [
-     "s10",
-     "s11",
-     "s12"
+     "s11"
     ],
-    "why": "The word 'droll' is explained by Jerry's teasing words and the amused smile around it."
+    "why": "\"Pray\" is used in an old-fashioned sense meaning \"please,\" and the sentence around it supports that meaning."
    },
    {
-    "skill": "details.across-paragraphs@T3",
+    "skill": "words.same-meaning@T3",
     "evidence": [
-     "s1",
-     "s6"
+     "s10"
     ],
-    "why": "The answer needs the crying woman from the first lines and the 'engaged' claim Jerry makes later."
+    "why": "\"Droll\" is an less common word, and the passage shows it means amusing, as a smile would be."
+   },
+   {
+    "skill": "words.non-literal@T3",
+    "evidence": [
+     "s2"
+    ],
+    "why": "\"Burst into tears\" is an idiom meaning to start crying suddenly, not a literal bursting."
    }
   ],
   "questions": [
    {
     "skill": "words.context-clues@T3",
-    "prompt": "In sentence s10, what does \"droll\" mean?",
-    "answer": "funny in a sly, teasing way",
+    "word": "pray",
+    "prompt": "In sentence s11, what does “pray” mean?",
+    "answer": "to ask politely",
     "lures": [
      [
-      "sad and tearful, as if crying",
+      "to talk to God",
+      "literal"
+     ],
+     [
+      "to ask for a ride",
+      "plausible"
+     ],
+     [
+      "to make them leave",
       "opposite"
-     ],
-     [
-      "angry and ready to fight",
-      "plausible"
-     ],
-     [
-      "bored and tired of waiting",
-      "plausible"
      ]
     ],
     "evidence": [
-     "s10",
      "s11"
     ],
     "kind": "inferred",
-    "explain": "Jerry smiles, then teases the men about staying in as long as they like, so 'droll' means sly and teasing."
+    "explain": "Jerry says “pray stay in” right after “All right, gentlemen,” so “pray” means “please.”"
    },
    {
-    "skill": "details.across-paragraphs@T3",
-    "prompt": "Why did Jerry refuse to let the two men take the cab?",
-    "answer": "The cab was already hired by the crying woman.",
+    "skill": "words.same-meaning@T3",
+    "word": "droll",
+    "prompt": "In sentence s10, which word means the same as “droll”?",
+    "answer": "amusing",
     "lures": [
      [
-      "The men said it was their right.",
-      "reported"
+      "dull",
+      "opposite"
      ],
      [
-      "The men were too rude to ride.",
+      "sly",
       "plausible"
      ],
      [
-      "The horse was too tired to go.",
-      "plausible"
+      "serious",
+      "close"
      ]
     ],
     "evidence": [
-     "s1",
-     "s6"
+     "s10"
     ],
     "kind": "inferred",
-    "explain": "The woman is crying in the first lines, and Jerry says the cab is already engaged by 'that lady'."
+    "explain": "Jerry's “droll smile” is a funny, playful smile as he shuts the door on the men."
+   },
+   {
+    "skill": "words.non-literal@T3",
+    "word": "burst into tears",
+    "prompt": "In sentence s2, what does “burst into tears” mean?",
+    "answer": "started crying all of a sudden",
+    "lures": [
+     [
+      "broke through the door in tears",
+      "literal"
+     ],
+     [
+      "ran out of the room quickly",
+      "plausible"
+     ],
+     [
+      "was very happy and laughing",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "The woman says “Heaven bless you!” and then suddenly begins to cry, which is what the idiom means."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -566,62 +767,92 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage is short and clear. Old-fashioned words such as 'engaged' and 'droll' are explained by context or by the question itself.",
+  "appropriateNote": "The passage is a clear, short scene. The old-fashioned wording (pray, droll, engaged) is the author's own and can be understood from context or tested as vocabulary.",
   "questions": [
    {
     "n": 1,
-    "choice": "funny in a sly, teasing way",
+    "choice": "to ask politely",
     "evidence": [
-     "s10",
-     "s11",
-     "s13"
+     "s11"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "angry and ready to fight",
+      "choice": "to talk to God",
       "obviousWithoutReading": false
      },
      {
-      "choice": "sad and tearful, as if crying",
-      "obviousWithoutReading": false
+      "choice": "to ask for a ride",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "bored and tired of waiting",
+      "choice": "to make them leave",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Jerry smiles, then calmly says he can wait and laughs. That context supports a sly, amused meaning. The 'sad and tearful' lure echoes the woman's crying in s2 but does not fit a smile or Jerry."
+    "note": "Here 'pray' is the old-fashioned 'please', and the passage rules out the common meaning of talking to God. Jerry is politely inviting the men to stay, though he is being sarcastic. 'To make them leave' is a mild lure because he actually wants them to give up and go, but 'pray' does not mean that. The word is hard for grade 3, but the context supports it."
    },
    {
     "n": 2,
-    "choice": "The cab was already hired by the crying woman.",
+    "choice": "amusing",
     "evidence": [
-     "s1",
-     "s2",
-     "s4",
-     "s6"
+     "s10",
+     "s11"
+    ],
+    "oneAnswer": true,
+    "levelOk": false,
+    "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": false,
+    "lures": [
+     {
+      "choice": "sly",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "dull",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "serious",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'Droll' means amusing in an odd way, so 'amusing' is the only true synonym. 'Sly' is a tempting lure because Jerry is playing a trick, but it is not a synonym. The word 'droll' is quite hard for age 8-9, and the sentence does not define it. A strong reader could still argue for 'sly', so consider swapping in a clearer distractor."
+   },
+   {
+    "n": 3,
+    "choice": "started crying all of a sudden",
+    "evidence": [
+     "s2"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "The men were too rude to ride.",
+      "choice": "was very happy and laughing",
       "obviousWithoutReading": false
      },
      {
-      "choice": "The men said it was their right.",
-      "obviousWithoutReading": false
+      "choice": "ran out of the room quickly",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "The horse was too tired to go.",
+      "choice": "broke through the door in tears",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Jerry gives his reason in s6: the cab is engaged by 'that lady'. The reader must link 'that lady' to the crying woman in s1-s2. The 'their right' lure is the men's claim, not Jerry's reason. The rude-men lure is an inference the text never states as his reason."
+    "note": "This is a common idiom, and 'tears' in the sentence confirms the meaning. The literal-reading lure ('broke through the door') is a good distractor for testing non-literal language."
    }
   ]
  },
@@ -629,8 +860,8 @@
  "noPassage": [
   {
    "id": "black-beauty-t3-001#0",
-   "choice": "funny in a sly, teasing way",
-   "confidence": 0.7,
+   "choice": "to ask politely",
+   "confidence": 0.5,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -638,8 +869,17 @@
   },
   {
    "id": "black-beauty-t3-001#1",
-   "choice": "The cab was already hired by the crying woman.",
-   "confidence": 0.55,
+   "choice": "amusing",
+   "confidence": 0.8,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "black-beauty-t3-001#2",
+   "choice": "started crying all of a sudden",
+   "confidence": 0.95,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -649,7 +889,7 @@
  "retag": {
   "0": {
    "from": "words.context-clues@T3",
-   "target": "words.context-clues@T3",
+   "target": "words.multiple-meaning@T3",
    "model": {
     "model": "haiku",
     "effort": "low"

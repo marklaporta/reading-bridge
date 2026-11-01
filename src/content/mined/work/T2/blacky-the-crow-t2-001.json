@@ -2,7 +2,8 @@
  "id": "blacky-the-crow-t2-001",
  "band": "T2",
  "force": [
-  "words.context-clues@T2"
+  "words.context-clues@T2",
+  "words.non-literal@T2"
  ],
  "previous": [
   {
@@ -481,6 +482,106 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T2",
+      "evidence": [
+       "s6",
+       "s11"
+      ],
+      "why": "Blacky hopes to see the eggs (s6), then bites his tongue to keep from cawing in disappointment and surprise (s11). The sentences around \"disappointment\" show it is a sad feeling about a hope that did not come true."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T2",
+      "prompt": "Read s6 and s11. What does \"disappointment\" mean in this story?",
+      "answer": "A sad feeling after hoping for something",
+      "lures": [
+       [
+        "A happy feeling after hoping for something",
+        "opposite"
+       ],
+       [
+        "A cross feeling after being told no",
+        "close"
+       ],
+       [
+        "A sharp caw of surprise and hope",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s6",
+       "s11"
+      ],
+      "kind": "inferred",
+      "explain": "Blacky hoped to see the eggs (s6), then held back a caw of disappointment when his hope was not met (s11)."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The passage is short and suitable for grade 2. The target word is a reasonable stretch word, and the context supports it.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "A sad feeling after hoping for something",
+      "evidence": [
+       "s2",
+       "s6",
+       "s11"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A cross feeling after being told no",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A sharp caw of surprise and hope",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A happy feeling after hoping for something",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Blacky hopes hard to see the eggs (s2, s3, s6) and then bites his tongue to keep from cawing in disappointment and surprise (s11). Together these point to a sad feeling after an unmet hope. No one is telling Blacky no, so the 'cross' option fails. The 'caw' option confuses the sound with the feeling, and the text pairs surprise with disappointment, not hope. 'Happy' contradicts the clash between his hope and his reaction. The inference is mildly implicit, since the text never states what he sees, but it is defensible for this skill."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "blacky-the-crow-t2-001#0",
+     "choice": "A sad feeling after hoping for something",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -490,31 +591,62 @@
   },
   "skills": [
    {
+    "skill": "words.non-literal@T2",
+    "evidence": [
+     "s11"
+    ],
+    "why": "The phrase 'bit his tongue' is an idiom meaning he stopped himself from speaking. The passage makes the meaning clear: he holds back a caw."
+   },
+   {
     "skill": "words.context-clues@T2",
     "evidence": [
      "s6",
      "s11"
     ],
-    "why": "Blacky hopes to see the eggs (s6), then bites his tongue to keep from cawing in disappointment and surprise (s11). The sentences around \"disappointment\" show it is a sad feeling about a hope that did not come true."
+    "why": "The word 'disappointment' is explained by the surrounding sentences, where Blacky hopes to see eggs and then has to hold back a caw."
    }
   ],
   "questions": [
    {
-    "skill": "words.context-clues@T2",
-    "prompt": "Read s6 and s11. What does \"disappointment\" mean in this story?",
-    "answer": "A sad feeling after hoping for something",
+    "skill": "words.non-literal@T2",
+    "prompt": "What does the phrase 'bit his tongue' mean in this story?",
+    "answer": "He stopped himself from speaking.",
     "lures": [
      [
-      "A happy feeling after hoping for something",
+      "He hurt his mouth on purpose.",
+      "literal"
+     ],
+     [
+      "He was too hungry to talk.",
+      "plausible"
+     ],
+     [
+      "He shouted loudly at once.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s11"
+    ],
+    "kind": "inferred",
+    "explain": "Blacky bit his tongue to keep from giving a sharp caw, so the phrase means he held back from calling out."
+   },
+   {
+    "skill": "words.context-clues@T2",
+    "prompt": "What does the word 'disappointment' mean in this story?",
+    "answer": "a sad feeling because something was not as hoped",
+    "lures": [
+     [
+      "a happy feeling after a big surprise",
       "opposite"
      ],
      [
-      "A cross feeling after being told no",
-      "close"
+      "a loud sound a bird makes when scared",
+      "plausible"
      ],
      [
-      "A sharp caw of surprise and hope",
-      "word-match"
+      "a strong wish to see something happen",
+      "close"
      ]
     ],
     "evidence": [
@@ -522,10 +654,11 @@
      "s11"
     ],
     "kind": "inferred",
-    "explain": "Blacky hoped to see the eggs (s6), then held back a caw of disappointment when his hope was not met (s11)."
+    "explain": "Blacky hopes to see the eggs, and then he has to hold back a caw of disappointment, so the word means a sad feeling when hopes are not met."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -539,34 +672,66 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage is short and suitable for grade 2. The target word is a reasonable stretch word, and the context supports it.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "A sad feeling after hoping for something",
+    "choice": "He stopped himself from speaking.",
+    "evidence": [
+     "s11"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
+    "lures": [
+     {
+      "choice": "He was too hungry to talk.",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "He hurt his mouth on purpose.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He shouted loudly at once.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'To keep from giving a sharp caw' confirms the idiom means holding back a sound. The literal reading (hurting his mouth) is a good lure. 'Speaking' is slightly loose for a crow's caw, but it is the only defensible choice."
+   },
+   {
+    "n": 2,
+    "choice": "a sad feeling because something was not as hoped",
     "evidence": [
      "s2",
+     "s3",
      "s6",
      "s11"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": false,
     "lures": [
      {
-      "choice": "A cross feeling after being told no",
+      "choice": "a loud sound a bird makes when scared",
       "obviousWithoutReading": false
      },
      {
-      "choice": "A sharp caw of surprise and hope",
-      "obviousWithoutReading": false
+      "choice": "a happy feeling after a big surprise",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "A happy feeling after hoping for something",
+      "choice": "a strong wish to see something happen",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Blacky hopes hard to see the eggs (s2, s3, s6) and then bites his tongue to keep from cawing in disappointment and surprise (s11). Together these point to a sad feeling after an unmet hope. No one is telling Blacky no, so the 'cross' option fails. The 'caw' option confuses the sound with the feeling, and the text pairs surprise with disappointment, not hope. 'Happy' contradicts the clash between his hope and his reaction. The inference is mildly implicit, since the text never states what he sees, but it is defensible for this skill."
+    "note": "The earlier hope for the eggs (s2, s3, s6) followed by a sharp caw of disappointment (s11) supports the answer through context. No single sentence defines the word. The lures borrow from 'caw' and from Blacky's hope, so they are plausible."
    }
   ]
  },
@@ -574,8 +739,17 @@
  "noPassage": [
   {
    "id": "blacky-the-crow-t2-001#0",
-   "choice": "A sad feeling after hoping for something",
-   "confidence": 0.85,
+   "choice": "He stopped himself from speaking.",
+   "confidence": 0.9,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "blacky-the-crow-t2-001#1",
+   "choice": "a sad feeling because something was not as hoped",
+   "confidence": 0.95,
    "model": {
     "model": "haiku",
     "effort": "low"

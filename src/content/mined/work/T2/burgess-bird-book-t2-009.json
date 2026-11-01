@@ -3,7 +3,7 @@
  "band": "T2",
  "force": [
   "words.context-clues@T2",
-  "pov.fact-opinion@T2"
+  "words.same-meaning@T2"
  ],
  "previous": [
   {
@@ -476,6 +476,172 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T2",
+      "evidence": [
+       "s8",
+       "s10"
+      ],
+      "why": "\"Contemptible\" is a hard word, and the sentences around it (\"disgrace,\" \"ashamed\") show Jenny thinks the creature deserves scorn."
+     },
+     {
+      "skill": "pov.fact-opinion@T2",
+      "evidence": [
+       "s8",
+       "s6"
+      ],
+      "why": "\"It's a disgrace!\" is Jenny's opinion. \"Her tail was carried higher than ever\" describes something seen, so it is a fact of sorts."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T2",
+      "prompt": "Jenny says the creature is \"contemptible.\" What does contemptible mean?",
+      "answer": "Deserving to be looked down on",
+      "lures": [
+       [
+        "Very proud and admired",
+        "opposite"
+       ],
+       [
+        "Very small and shy",
+        "plausible"
+       ],
+       [
+        "A creature with feathers",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s8",
+       "s10"
+      ],
+      "kind": "inferred",
+      "explain": "Jenny says it is a disgrace and that she is ashamed of it, so contemptible means deserving scorn."
+     },
+     {
+      "skill": "pov.fact-opinion@T2",
+      "prompt": "Which sentence from the story is an opinion?",
+      "answer": "It's a disgrace!",
+      "lures": [
+       [
+        "Her tail was carried higher than ever.",
+        "plausible"
+       ],
+       [
+        "Peter managed to get the attention of Jenny Wren.",
+        "plausible"
+       ],
+       [
+        "Jenny Wren was so excited.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s8"
+      ],
+      "kind": "stated",
+      "explain": "\"It's a disgrace!\" tells what Jenny thinks, so it is an opinion, while the other sentences describe things that happened."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Deserving to be looked down on",
+      "evidence": [
+       "s8",
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A creature with feathers",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Very proud and admired",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Very small and shy",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Contemptible' is a hard word for grade 2, but 'disgrace' (s8) and 'ashamed' (s10) give usable clues. 'A creature with feathers' is a lure taken from the same sentence (s10). 'Very small and shy' may pull readers who think of wrens. Acceptable."
+     },
+     {
+      "n": 2,
+      "choice": "It's a disgrace!",
+      "evidence": [
+       "s7",
+       "s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Her tail was carried higher than ever.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Jenny Wren was so excited.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Peter managed to get the attention of Jenny Wren.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only 'It's a disgrace!' is a judgment. The other three are the narrator's statements of what happened. 'Jenny Wren was so excited.' cuts s5 off mid-sentence. Quote the full sentence or mark the cut with an ellipsis. A child might also call 'so excited' a feeling rather than a fact, but it is still the narrator's report, so the answer holds. Test-wise readers may pick the only exclamation without reading the text, but no lure is obviously wrong."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "burgess-bird-book-t2-009#0",
+     "choice": "Deserving to be looked down on",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "burgess-bird-book-t2-009#1",
+     "choice": "It's a disgrace!",
+     "confidence": 0.8,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -487,72 +653,39 @@
    {
     "skill": "words.context-clues@T2",
     "evidence": [
-     "s8",
      "s10"
     ],
-    "why": "\"Contemptible\" is a hard word, and the sentences around it (\"disgrace,\" \"ashamed\") show Jenny thinks the creature deserves scorn."
-   },
-   {
-    "skill": "pov.fact-opinion@T2",
-    "evidence": [
-     "s8",
-     "s6"
-    ],
-    "why": "\"It's a disgrace!\" is Jenny's opinion. \"Her tail was carried higher than ever\" describes something seen, so it is a fact of sorts."
+    "why": "The word 'contemptible' is hard, and the sentence around it, with its clue 'ashamed', shows its meaning."
    }
   ],
   "questions": [
    {
     "skill": "words.context-clues@T2",
-    "prompt": "Jenny says the creature is \"contemptible.\" What does contemptible mean?",
-    "answer": "Deserving to be looked down on",
+    "prompt": "Jenny says she is ashamed of such a contemptible creature. What does \"contemptible\" mean here?",
+    "answer": "deserving scorn and dislike",
     "lures": [
      [
-      "Very proud and admired",
+      "worthy of being admired",
       "opposite"
      ],
      [
-      "Very small and shy",
+      "very small and weak",
       "plausible"
      ],
      [
-      "A creature with feathers",
+      "wearing lots of feathers",
       "word-match"
      ]
     ],
     "evidence": [
-     "s8",
      "s10"
     ],
     "kind": "inferred",
-    "explain": "Jenny says it is a disgrace and that she is ashamed of it, so contemptible means deserving scorn."
-   },
-   {
-    "skill": "pov.fact-opinion@T2",
-    "prompt": "Which sentence from the story is an opinion?",
-    "answer": "It's a disgrace!",
-    "lures": [
-     [
-      "Her tail was carried higher than ever.",
-      "plausible"
-     ],
-     [
-      "Peter managed to get the attention of Jenny Wren.",
-      "plausible"
-     ],
-     [
-      "Jenny Wren was so excited.",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s8"
-    ],
-    "kind": "stated",
-    "explain": "\"It's a disgrace!\" tells what Jenny thinks, so it is an opinion, while the other sentences describe things that happened."
+    "explain": "Jenny is ashamed to think a contemptible creature wears feathers, so the word means something bad that deserves to be looked down on."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -560,65 +693,40 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The passage suits grade 2 readers. Jenny's outrage and shame come through clearly.",
   "questions": [
    {
     "n": 1,
-    "choice": "Deserving to be looked down on",
+    "choice": "deserving scorn and dislike",
     "evidence": [
+     "s7",
      "s8",
      "s10"
     ],
     "oneAnswer": true,
-    "levelOk": true,
+    "levelOk": false,
     "skillOk": true,
     "lures": [
      {
-      "choice": "A creature with feathers",
-      "obviousWithoutReading": false
+      "choice": "wearing lots of feathers",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "Very proud and admired",
-      "obviousWithoutReading": false
+      "choice": "worthy of being admired",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "Very small and shy",
+      "choice": "very small and weak",
       "obviousWithoutReading": false
      }
     ],
-    "note": "'Contemptible' is a hard word for grade 2, but 'disgrace' (s8) and 'ashamed' (s10) give usable clues. 'A creature with feathers' is a lure taken from the same sentence (s10). 'Very small and shy' may pull readers who think of wrens. Acceptable."
-   },
-   {
-    "n": 2,
-    "choice": "It's a disgrace!",
-    "evidence": [
-     "s7",
-     "s8"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Her tail was carried higher than ever.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Jenny Wren was so excited.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Peter managed to get the attention of Jenny Wren.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Only 'It's a disgrace!' is a judgment. The other three are the narrator's statements of what happened. 'Jenny Wren was so excited.' cuts s5 off mid-sentence. Quote the full sentence or mark the cut with an ellipsis. A child might also call 'so excited' a feeling rather than a fact, but it is still the narrator's report, so the answer holds. Test-wise readers may pick the only exclamation without reading the text, but no lure is obviously wrong."
+    "note": "Only one choice fits. Jenny calls it a 'disgrace' and says she is 'ashamed', so the creature must be something to look down on. 'Contemptible' has just this one meaning, so the context supports the word rather than deciding between senses. contextDecides: false. commonLurePlausible: false, since no wrong choice is a common or literal meaning of the word. 'Very small and weak' is only a loose guess. definitionConfirmed: true, since 'disgrace' and 'ashamed' confirm a negative judgment, though they do not define the word. The level is a concern: 'contemptible' is hard for 7-8 year olds, and 'scorn' in the right answer is also a difficult word. A simpler answer such as 'bad and shameful' would suit the age better. The stem's 'ashamed' also makes 'worthy of being admired' easy to rule out."
    }
   ]
  },
@@ -626,19 +734,10 @@
  "noPassage": [
   {
    "id": "burgess-bird-book-t2-009#0",
-   "choice": "Deserving to be looked down on",
-   "confidence": 0.9,
+   "choice": "deserving scorn and dislike",
+   "confidence": 0.95,
    "model": {
     "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "burgess-bird-book-t2-009#1",
-   "choice": "It's a disgrace!",
-   "confidence": 0.8,
-   "model": {
-    "model": "sonnet",
     "effort": "low"
    }
   }

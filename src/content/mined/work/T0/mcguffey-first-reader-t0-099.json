@@ -2,7 +2,6 @@
  "id": "mcguffey-first-reader-t0-099",
  "band": "T0",
  "force": [
-  "characters.who-feels@T0",
   "words.same-meaning@T0"
  ],
  "previous": [
@@ -262,6 +261,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text uses the word \"kind\" in a clear context about how to treat horses, so a child can match it to a word with the same meaning."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "In the sentence, \"kind\" means the same as which word?",
+      "answer": "gentle",
+      "lures": [
+       [
+        "cruel",
+        "opposite"
+       ],
+       [
+        "loud",
+        "plausible"
+       ],
+       [
+        "hungry",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence says the boys should be kind to their horses, so \"kind\" means gentle."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "gentle",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "loud",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "cruel",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "hungry",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only 'gentle' fits 'kind' in this sentence; 'cruel' is the opposite, and 'loud' and 'hungry' are unrelated meanings. The words are simple and suit grade 1. It tests synonym knowledge, though the sentence gives modest context. None of the distractors is absurd or a joke, so each is plausible to someone who has not read the text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-first-reader-t0-099#0",
+     "choice": "gentle",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -275,25 +370,26 @@
     "evidence": [
      "s1"
     ],
-    "why": "The text uses the word \"kind\" in a clear context about how to treat horses, so a child can match it to a word with the same meaning."
+    "why": "\"kind\" is used here in the sense of gentle and caring toward animals, not the common sense of a type or sort."
    }
   ],
   "questions": [
    {
     "skill": "words.same-meaning@T0",
-    "prompt": "In the sentence, \"kind\" means the same as which word?",
+    "word": "kind",
+    "prompt": "Which word means the same as \"kind\" here?",
     "answer": "gentle",
     "lures": [
      [
-      "cruel",
+      "unkind",
       "opposite"
      ],
      [
-      "loud",
-      "plausible"
+      "type",
+      "literal"
      ],
      [
-      "hungry",
+      "strong",
       "plausible"
      ]
     ],
@@ -301,10 +397,11 @@
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The sentence says the boys should be kind to their horses, so \"kind\" means gentle."
+    "explain": "In the sentence about how the boys treat their horses, \"kind\" means gentle, not a type of thing."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -329,21 +426,24 @@
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "loud",
+      "choice": "type",
       "obviousWithoutReading": false
      },
      {
-      "choice": "cruel",
-      "obviousWithoutReading": false
+      "choice": "strong",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "hungry",
+      "choice": "unkind",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Only 'gentle' fits 'kind' in this sentence; 'cruel' is the opposite, and 'loud' and 'hungry' are unrelated meanings. The words are simple and suit grade 1. It tests synonym knowledge, though the sentence gives modest context. None of the distractors is absurd or a joke, so each is plausible to someone who has not read the text."
+    "note": "\"Kind to their horses\" means caring and gentle, which rules out the \"type\" meaning. \"Unkind\" is the opposite, so it is wrong, but a careless reader might still pick it. The question asks for a word with the same meaning, and only \"gentle\" fits."
    }
   ]
  },
@@ -352,7 +452,7 @@
   {
    "id": "mcguffey-first-reader-t0-099#0",
    "choice": "gentle",
-   "confidence": 0.9,
+   "confidence": 0.5,
    "model": {
     "model": "haiku",
     "effort": "low"

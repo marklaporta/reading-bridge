@@ -3,8 +3,7 @@
  "band": "T3",
  "force": [
   "words.context-clues@T3",
-  "central.central-message@T3",
-  "details.across-paragraphs@T3"
+  "words.same-meaning@T3"
  ],
  "previous": [
   {
@@ -461,6 +460,171 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T3",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The words 'very difficult' and 'full of peril' show that peril means danger."
+     },
+     {
+      "skill": "central.central-message@T3",
+      "evidence": [
+       "s5"
+      ],
+      "why": "Jack says he fears nothing when he is doing right, which points to a lesson about courage and doing right."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T3",
+      "prompt": "In the story, what does \"peril\" mean?",
+      "answer": "danger",
+      "lures": [
+       [
+        "wishes",
+        "plausible"
+       ],
+       [
+        "rewards",
+        "plausible"
+       ],
+       [
+        "difficult",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence says the task is very difficult and full of peril, so peril means danger."
+     },
+     {
+      "skill": "central.central-message@T3",
+      "prompt": "What lesson does the story teach?",
+      "answer": "Being brave helps you do what is right.",
+      "lures": [
+       [
+        "Avoid all danger to stay safe.",
+        "opposite"
+       ],
+       [
+        "Giants are always easy to beat.",
+        "plausible"
+       ],
+       [
+        "Fairies always help good children.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "Jack says he fears nothing when he is doing right, so the story shows that courage helps a person do what is right."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions have one defensible answer. Q2 rests on a short excerpt that ends before Jack's quest plays out, so its lesson comes mostly from Jack's line and the fairy's challenge.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "danger",
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "rewards",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "wishes",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "difficult",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The text says the task is 'very difficult one, and full of peril', so 'difficult' is already named separately and cannot be the meaning of 'peril'. The follow-up 'Have you courage to undertake it?' supports 'danger'. 'Peril' is a hard word for grade 3, but it is the target word and the context supports it."
+     },
+     {
+      "n": 2,
+      "choice": "Being brave helps you do what is right.",
+      "evidence": [
+       "s2",
+       "s4",
+       "s5",
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Avoid all danger to stay safe.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Giants are always easy to beat.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Fairies always help good children.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Jack says 'I fear nothing when I am doing right' and accepts a dangerous task, which supports the courage-and-right theme. The excerpt does not show the outcome, so 'helps you' is inferred. The other choices are contradicted by the text (A and B) or overgeneralized with 'always' (D, where the fairy helps once). The question is acceptable but thin for a central-message item."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "red-fairy-book-t3-002#0",
+     "choice": "danger",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "red-fairy-book-t3-002#1",
+     "choice": "Being brave helps you do what is right.",
+     "confidence": 0.8,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -474,67 +638,68 @@
     "evidence": [
      "s3"
     ],
-    "why": "The words 'very difficult' and 'full of peril' show that peril means danger."
+    "why": "The words 'very difficult' and 'full of' around 'peril' show it means danger."
    },
    {
-    "skill": "central.central-message@T3",
+    "skill": "words.same-meaning@T3",
     "evidence": [
-     "s5"
+     "s6"
     ],
-    "why": "Jack says he fears nothing when he is doing right, which points to a lesson about courage and doing right."
+    "why": "In 'you are one of those who slay giants,' 'slay' means kill."
    }
   ],
   "questions": [
    {
     "skill": "words.context-clues@T3",
-    "prompt": "In the story, what does \"peril\" mean?",
+    "prompt": "In sentence 3, what does the word peril mean?",
     "answer": "danger",
     "lures": [
      [
-      "wishes",
-      "plausible"
+      "safety",
+      "opposite"
      ],
      [
-      "rewards",
-      "plausible"
+      "a hard job",
+      "close"
      ],
      [
-      "difficult",
-      "word-match"
+      "a gift from a fairy",
+      "plausible"
      ]
     ],
     "evidence": [
      "s3"
     ],
     "kind": "inferred",
-    "explain": "The sentence says the task is very difficult and full of peril, so peril means danger."
+    "explain": "Sentence 3 says the task is 'very difficult' and 'full of peril,' so peril means danger."
    },
    {
-    "skill": "central.central-message@T3",
-    "prompt": "What lesson does the story teach?",
-    "answer": "Being brave helps you do what is right.",
+    "skill": "words.same-meaning@T3",
+    "prompt": "In sentence 6, which word means the same as slay?",
+    "answer": "kill",
     "lures": [
      [
-      "Avoid all danger to stay safe.",
+      "help",
       "opposite"
      ],
      [
-      "Giants are always easy to beat.",
-      "plausible"
+      "fear",
+      "word-match"
      ],
      [
-      "Fairies always help good children.",
+      "carry",
       "plausible"
      ]
     ],
     "evidence": [
-     "s5"
+     "s6"
     ],
     "kind": "inferred",
-    "explain": "Jack says he fears nothing when he is doing right, so the story shows that courage helps a person do what is right."
+    "explain": "Sentence 6 says Jack is one of those who slay giants, so slay means kill."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -548,41 +713,40 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Both questions have one defensible answer. Q2 rests on a short excerpt that ends before Jack's quest plays out, so its lesson comes mostly from Jack's line and the fairy's challenge.",
+  "appropriateNote": "Classic Jack and the Beanstalk text. The giant-slaying is fairy-tale violence and is mild for grade 3.",
   "questions": [
    {
     "n": 1,
     "choice": "danger",
     "evidence": [
-     "s3",
-     "s4"
+     "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "rewards",
+      "choice": "a hard job",
       "obviousWithoutReading": false
      },
      {
-      "choice": "wishes",
+      "choice": "safety",
       "obviousWithoutReading": false
      },
      {
-      "choice": "difficult",
-      "obviousWithoutReading": false
+      "choice": "a gift from a fairy",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "The text says the task is 'very difficult one, and full of peril', so 'difficult' is already named separately and cannot be the meaning of 'peril'. The follow-up 'Have you courage to undertake it?' supports 'danger'. 'Peril' is a hard word for grade 3, but it is the target word and the context supports it."
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": false,
+    "note": "Peril means danger, and 'full of peril' supports that. 'A hard job' is a context lure, since the task is called difficult, but it names the task rather than the danger in it. 'Safety' is the opposite meaning, so a reader who doesn't know the word could still pick it. The sentence hints at the meaning but does not define it."
    },
    {
     "n": 2,
-    "choice": "Being brave helps you do what is right.",
+    "choice": "kill",
     "evidence": [
-     "s2",
-     "s4",
-     "s5",
      "s6"
     ],
     "oneAnswer": true,
@@ -590,19 +754,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Avoid all danger to stay safe.",
+      "choice": "fear",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Giants are always easy to beat.",
-      "obviousWithoutReading": false
+      "choice": "help",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "Fairies always help good children.",
-      "obviousWithoutReading": false
+      "choice": "carry",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "Jack says 'I fear nothing when I am doing right' and accepts a dangerous task, which supports the courage-and-right theme. The excerpt does not show the outcome, so 'helps you' is inferred. The other choices are contradicted by the text (A and B) or overgeneralized with 'always' (D, where the fairy helps once). The question is acceptable but thin for a central-message item."
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": false,
+    "note": "Slay means kill, and 'those who slay giants' fits the giant-and-castle context. Only 'kill' works. 'Fear' echoes Jack's line in s5 but does not fit 'slay giants'. The passage supports the meaning without stating it, and the word is not used in an unusual sense."
    }
   ]
  },
@@ -619,8 +786,8 @@
   },
   {
    "id": "red-fairy-book-t3-002#1",
-   "choice": "Being brave helps you do what is right.",
-   "confidence": 0.8,
+   "choice": "kill",
+   "confidence": 0.95,
    "model": {
     "model": "haiku",
     "effort": "low"

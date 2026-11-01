@@ -3,7 +3,7 @@
  "band": "T2",
  "force": [
   "words.context-clues@T2",
-  "structure.story-parts@T2"
+  "words.same-meaning@T2"
  ],
  "previous": [
   {
@@ -480,6 +480,172 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T2",
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "why": "The word \"admiringly\" is explained by the praise in \"Granny, you are a wonder!\""
+     },
+     {
+      "skill": "structure.story-parts@T2",
+      "evidence": [
+       "s9",
+       "s10"
+      ],
+      "why": "The part ends with Reddy ready to start the plan right away."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T2",
+      "prompt": "What does \"admiringly\" mean in this story?",
+      "answer": "With praise and respect",
+      "lures": [
+       [
+        "In a loud, angry voice",
+        "plausible"
+       ],
+       [
+        "In a very quiet voice",
+        "close"
+       ],
+       [
+        "Without thinking about it first",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "Reddy calls Granny a wonder, so he is praising her."
+     },
+     {
+      "skill": "structure.story-parts@T2",
+      "prompt": "How does this part of the story end?",
+      "answer": "Reddy says they should start right away.",
+      "lures": [
+       [
+        "Granny asks Reddy to go home.",
+        "plausible"
+       ],
+       [
+        "Reddy decides the plan is too hard.",
+        "opposite"
+       ],
+       [
+        "Bowser says he is sorry.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s10"
+      ],
+      "kind": "stated",
+      "explain": "Reddy ends by saying, \"Come on, let's be starting!\""
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "With praise and respect",
+      "evidence": [
+       "s4",
+       "s5",
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "In a very quiet voice",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Without thinking about it first",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "In a loud, angry voice",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Context clue is strong: \"Granny, you are a wonder!\" and \"I never should have thought of that\" show praise. \"In a very quiet voice\" is a good lure because Granny whispered in s1, but that sentence is about Granny, not about how Reddy spoke."
+     },
+     {
+      "n": 2,
+      "choice": "Reddy says they should start right away.",
+      "evidence": [
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Bowser says he is sorry.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Granny asks Reddy to go home.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Reddy decides the plan is too hard.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The last line, \"Come on, let's be starting!\", clearly supports the answer. s7 (\"Of course we can do it\") directly rules out the 'too hard' lure. Bowser never appears or speaks in this passage."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "old-granny-fox-t2-006#0",
+     "choice": "With praise and respect",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "old-granny-fox-t2-006#1",
+     "choice": "Reddy says they should start right away.",
+     "confidence": 0.35,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -494,33 +660,32 @@
      "s4",
      "s5"
     ],
-    "why": "The word \"admiringly\" is explained by the praise in \"Granny, you are a wonder!\""
+    "why": "The word 'admiringly' is explained by the praise Reddy gives Granny in the same sentences."
    },
    {
-    "skill": "structure.story-parts@T2",
+    "skill": "words.same-meaning@T2",
     "evidence": [
-     "s9",
-     "s10"
+     "s1"
     ],
-    "why": "The part ends with Reddy ready to start the plan right away."
+    "why": "'Soul' is used in the sense of a single person, which the phrase 'not a soul within hearing' shows."
    }
   ],
   "questions": [
    {
     "skill": "words.context-clues@T2",
-    "prompt": "What does \"admiringly\" mean in this story?",
-    "answer": "With praise and respect",
+    "prompt": "Reddy says 'admiringly.' What does 'admiringly' mean here?",
+    "answer": "with praise and wonder",
     "lures": [
      [
-      "In a loud, angry voice",
+      "in a scared voice",
       "plausible"
      ],
      [
-      "In a very quiet voice",
-      "close"
+      "while making fun of her",
+      "opposite"
      ],
      [
-      "Without thinking about it first",
+      "in a sad, weak way",
       "plausible"
      ]
     ],
@@ -529,34 +694,35 @@
      "s5"
     ],
     "kind": "inferred",
-    "explain": "Reddy calls Granny a wonder, so he is praising her."
+    "explain": "Reddy calls Granny 'a wonder' right before he says 'admiringly,' so he is praising her."
    },
    {
-    "skill": "structure.story-parts@T2",
-    "prompt": "How does this part of the story end?",
-    "answer": "Reddy says they should start right away.",
+    "skill": "words.same-meaning@T2",
+    "prompt": "In this story, which word means the same as 'soul'?",
+    "answer": "person",
     "lures": [
      [
-      "Granny asks Reddy to go home.",
+      "spirit",
+      "close"
+     ],
+     [
+      "ghost",
       "plausible"
      ],
      [
-      "Reddy decides the plan is too hard.",
-      "opposite"
-     ],
-     [
-      "Bowser says he is sorry.",
-      "plausible"
+      "hearing",
+      "word-match"
      ]
     ],
     "evidence": [
-     "s10"
+     "s1"
     ],
-    "kind": "stated",
-    "explain": "Reddy ends by saying, \"Come on, let's be starting!\""
+    "kind": "inferred",
+    "explain": "'Not a soul within hearing' means no person could hear them whisper."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -564,65 +730,70 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Short, clear passage suited to grade 2. The idiom 'not a soul' is the only tricky part.",
   "questions": [
    {
     "n": 1,
-    "choice": "With praise and respect",
+    "choice": "with praise and wonder",
     "evidence": [
      "s4",
-     "s5",
-     "s6"
+     "s5"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "In a very quiet voice",
+      "choice": "in a scared voice",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "while making fun of her",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Without thinking about it first",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "In a loud, angry voice",
-      "obviousWithoutReading": false
+      "choice": "in a sad, weak way",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "Context clue is strong: \"Granny, you are a wonder!\" and \"I never should have thought of that\" show praise. \"In a very quiet voice\" is a good lure because Granny whispered in s1, but that sentence is about Granny, not about how Reddy spoke."
+    "note": "Reddy's words in s4 ('you are a wonder!') and his laugh and plan in s6-s10 show he is praising Granny. Mocking is ruled out by the text, not by the word alone, so that lure is not obviously wrong without reading."
    },
    {
     "n": 2,
-    "choice": "Reddy says they should start right away.",
+    "choice": "person",
     "evidence": [
-     "s10"
+     "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": false,
     "lures": [
      {
-      "choice": "Bowser says he is sorry.",
+      "choice": "hearing",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "ghost",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Granny asks Reddy to go home.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Reddy decides the plan is too hard.",
+      "choice": "spirit",
       "obviousWithoutReading": false
      }
     ],
-    "note": "The last line, \"Come on, let's be starting!\", clearly supports the answer. s7 (\"Of course we can do it\") directly rules out the 'too hard' lure. Bowser never appears or speaks in this passage."
+    "note": "'Not a soul within hearing' is an idiom meaning nobody. 'Ghost' and 'spirit' are the common meanings of 'soul' and are good lures, but only 'person' fits. 'Hearing' is copied from the sentence and is not a synonym. The sentence implies the meaning without stating it directly."
    }
   ]
  },
@@ -630,8 +801,8 @@
  "noPassage": [
   {
    "id": "old-granny-fox-t2-006#0",
-   "choice": "With praise and respect",
-   "confidence": 0.85,
+   "choice": "with praise and wonder",
+   "confidence": 0.9,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -639,10 +810,10 @@
   },
   {
    "id": "old-granny-fox-t2-006#1",
-   "choice": "Reddy says they should start right away.",
-   "confidence": 0.35,
+   "choice": "spirit",
+   "confidence": 0.9,
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "low"
    }
   }

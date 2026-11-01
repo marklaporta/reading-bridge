@@ -2,6 +2,8 @@
  "id": "wonderful-wizard-of-oz-t4-005",
  "band": "T4",
  "force": [
+  "words.same-meaning@T4",
+  "words.multiple-meaning@T4",
   "words.context-clues@T4"
  ],
  "previous": [
@@ -439,6 +441,106 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T4",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The bogs, marshes, thick grass and hidden muddy holes that make walking hard show that 'disagreeable' means unpleasant."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T4",
+      "prompt": "In sentence 1, the travelers find themselves in a \"disagreeable country.\" What does disagreeable mean here?",
+      "answer": "Unpleasant and hard to travel in",
+      "lures": [
+       [
+        "Calm and lovely to look at",
+        "opposite"
+       ],
+       [
+        "Full of people who argue",
+        "word-match"
+       ],
+       [
+        "Hot and dry with little water",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "The country is full of bogs, marshes and hidden muddy holes that make walking difficult, so it is unpleasant."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Passage and question are suitable for grades 4-5. The word 'disagreeable' is supported by context (bogs, marshes, rank grass, muddy holes hidden from sight).",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Unpleasant and hard to travel in",
+      "evidence": [
+       "s1",
+       "s2",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Full of people who argue",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Calm and lovely to look at",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Hot and dry with little water",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Context clues in s1 (bogs, marshes, rank grass) and s2-s3 (difficult to walk, muddy holes, picking their way) support 'unpleasant and hard to travel in.' 'Full of people who argue' plays on the word's root but is not supported; a child could be tempted by it without the text, so it is not obviously wrong. 'Calm and lovely' contradicts the text but is the opposite meaning, which is plausible as a distractor for a child unsure of the word. 'Hot and dry' is contradicted by bogs and marshes, but that requires reading the text, so it is not obvious without it."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "wonderful-wizard-of-oz-t4-005#0",
+     "choice": "Unpleasant and hard to travel in",
+     "confidence": 0.8,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -448,42 +550,108 @@
   },
   "skills": [
    {
+    "skill": "words.same-meaning@T4",
+    "evidence": [
+     "s17"
+    ],
+    "why": "'Variety' is used in the sense of 'kind', and the list of animals in s18 supports this."
+   },
+   {
+    "skill": "words.multiple-meaning@T4",
+    "evidence": [
+     "s14"
+    ],
+    "why": "'Watch' here means to guard, not the clock or looking for fun."
+   },
+   {
     "skill": "words.context-clues@T4",
     "evidence": [
      "s1",
      "s2"
     ],
-    "why": "The bogs, marshes, thick grass and hidden muddy holes that make walking hard show that 'disagreeable' means unpleasant."
+    "why": "The bogs, marshes and hidden muddy holes show that 'disagreeable' means unpleasant."
    }
   ],
   "questions": [
    {
-    "skill": "words.context-clues@T4",
-    "prompt": "In sentence 1, the travelers find themselves in a \"disagreeable country.\" What does disagreeable mean here?",
-    "answer": "Unpleasant and hard to travel in",
+    "skill": "words.same-meaning@T4",
+    "prompt": "In sentence 17, the travelers find \"hundreds of beasts of every variety.\" Which word means the same as \"variety\" here?",
+    "answer": "kind",
     "lures": [
      [
-      "Calm and lovely to look at",
+      "color",
+      "plausible"
+     ],
+     [
+      "size",
+      "plausible"
+     ],
+     [
+      "show",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s17",
+     "s18"
+    ],
+    "kind": "stated",
+    "explain": "The next sentence lists tigers, elephants, bears and wolves, which are different kinds of animals."
+   },
+   {
+    "skill": "words.multiple-meaning@T4",
+    "word": "watch",
+    "prompt": "In sentence 14, the Woodman and the Scarecrow \"kept watch over\" the others. What does \"watch\" most nearly mean here?",
+    "answer": "Stayed alert to protect",
+    "lures": [
+     [
+      "Showed the time on a clock",
+      "literal"
+     ],
+     [
+      "Looked at something for fun",
+      "close"
+     ],
+     [
+      "Waited for the morning to come",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s14"
+    ],
+    "kind": "stated",
+    "explain": "The others lay down to sleep while these two kept watch, so they were guarding the sleepers."
+   },
+   {
+    "skill": "words.context-clues@T4",
+    "word": "disagreeable",
+    "prompt": "In sentence 1, the travelers are in a \"disagreeable country.\" What does \"disagreeable\" mean here?",
+    "answer": "hard to like or enjoy",
+    "lures": [
+     [
+      "pleasant and easy to cross",
       "opposite"
      ],
      [
-      "Full of people who argue",
-      "word-match"
+      "wild and full of animals",
+      "plausible"
      ],
      [
-      "Hot and dry with little water",
-      "plausible"
+      "covered with tall grass",
+      "word-match"
      ]
     ],
     "evidence": [
      "s1",
      "s2"
     ],
-    "kind": "inferred",
-    "explain": "The country is full of bogs, marshes and hidden muddy holes that make walking difficult, so it is unpleasant."
+    "kind": "stated",
+    "explain": "The bogs, marshes and hidden muddy holes make walking hard, so the country is unpleasant."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -497,34 +665,93 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Passage and question are suitable for grades 4-5. The word 'disagreeable' is supported by context (bogs, marshes, rank grass, muddy holes hidden from sight).",
+  "appropriateNote": "Public-domain passage from The Wonderful Wizard of Oz. It is suitable for grades 4-5, with no content concerns.",
   "questions": [
    {
     "n": 1,
-    "choice": "Unpleasant and hard to travel in",
+    "choice": "kind",
     "evidence": [
-     "s1",
-     "s2",
-     "s3"
+     "s17",
+     "s18"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "Full of people who argue",
+      "choice": "show",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "size",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Calm and lovely to look at",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Hot and dry with little water",
+      "choice": "color",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Context clues in s1 (bogs, marshes, rank grass) and s2-s3 (difficult to walk, muddy holes, picking their way) support 'unpleasant and hard to travel in.' 'Full of people who argue' plays on the word's root but is not supported; a child could be tempted by it without the text, so it is not obviously wrong. 'Calm and lovely' contradicts the text but is the opposite meaning, which is plausible as a distractor for a child unsure of the word. 'Hot and dry' is contradicted by bogs and marshes, but that requires reading the text, so it is not obvious without it."
+    "note": "'Kind' is the standard meaning of 'variety' here, and the list of tigers, elephants, bears, wolves and foxes in s18 confirms it. 'Size' and 'color' are plausible lures because animals differ in those ways, but neither means 'variety'. 'Show' comes from 'variety show' and is weak."
+   },
+   {
+    "n": 2,
+    "choice": "Stayed alert to protect",
+    "evidence": [
+     "s14"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
+    "lures": [
+     {
+      "choice": "Showed the time on a clock",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "Looked at something for fun",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Waited for the morning to come",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'Kept watch over them' is an idiom for guarding. The others sleeping while two stay awake supports this. 'Looked at something for fun' is a good common-meaning lure. 'Waited for the morning' is a partial lure but misses the protecting sense."
+   },
+   {
+    "n": 3,
+    "choice": "hard to like or enjoy",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": true,
+    "lures": [
+     {
+      "choice": "pleasant and easy to cross",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "wild and full of animals",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "covered with tall grass",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The bogs, marshes, rank grass and hidden muddy holes in s1-s2 are context clues for 'disagreeable'. 'Covered with tall grass' is a true detail from the text but not a meaning of the word, so it works as a text-detail lure. The word is moderately hard for the age, but the context supports it."
    }
   ]
  },
@@ -532,8 +759,26 @@
  "noPassage": [
   {
    "id": "wonderful-wizard-of-oz-t4-005#0",
-   "choice": "Unpleasant and hard to travel in",
-   "confidence": 0.8,
+   "choice": "kind",
+   "confidence": 0.85,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "wonderful-wizard-of-oz-t4-005#1",
+   "choice": "Stayed alert to protect",
+   "confidence": 0.85,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "wonderful-wizard-of-oz-t4-005#2",
+   "choice": "hard to like or enjoy",
+   "confidence": 0.9,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -541,7 +786,7 @@
   }
  ],
  "retag": {
-  "0": {
+  "2": {
    "from": "words.context-clues@T4",
    "target": "words.context-clues@T4",
    "model": {

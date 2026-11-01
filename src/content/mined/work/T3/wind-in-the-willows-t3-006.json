@@ -2,7 +2,7 @@
  "id": "wind-in-the-willows-t3-006",
  "band": "T3",
  "force": [
-  "sentences.who-or-what@T3"
+  "words.non-literal@T3"
  ],
  "previous": [
   {
@@ -491,6 +491,104 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.who-or-what@T3",
+      "evidence": [
+       "s6"
+      ],
+      "why": "Sentence 6 uses 'he' and 'him' in a way that a reader must trace back to Toad, who is the one pinning the driver down."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.who-or-what@T3",
+      "prompt": "In sentence 6, who is 'he' in 'he pinned him down'?",
+      "answer": "The Toad",
+      "lures": [
+       [
+        "The driver",
+        "other-character"
+       ],
+       [
+        "The gentlemen",
+        "other-character"
+       ],
+       [
+        "The police",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s6"
+      ],
+      "kind": "inferred",
+      "explain": "Toad is the one who pins the driver down and speeds up, so 'he' means Toad."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The Toad",
+      "evidence": [
+       "s3",
+       "s5",
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The gentlemen",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The driver",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The police",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "In s6 'he' is Toad, who is driving and annoyed (s5), and 'him' is the driver he pins down. The driver is the tempting wrong choice because he is the other person in the sentence, but he is the one pinned, so only Toad fits. The gentlemen are in the back and only call out. The police never appear in the passage."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "wind-in-the-willows-t3-006#0",
+     "choice": "The police",
+     "confidence": 0.35,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -500,40 +598,41 @@
   },
   "skills": [
    {
-    "skill": "sentences.who-or-what@T3",
+    "skill": "words.non-literal@T3",
     "evidence": [
-     "s6"
+     "s5"
     ],
-    "why": "Sentence 6 uses 'he' and 'him' in a way that a reader must trace back to Toad, who is the one pinning the driver down."
+    "why": "The idiom 'lose his head' in s5 means Toad stopped thinking clearly and acted wildly. Its literal meaning is ruled out by the reckless driving that follows."
    }
   ],
   "questions": [
    {
-    "skill": "sentences.who-or-what@T3",
-    "prompt": "In sentence 6, who is 'he' in 'he pinned him down'?",
-    "answer": "The Toad",
+    "skill": "words.non-literal@T3",
+    "prompt": "In sentence s5, what does the phrase \"lose his head\" really mean?",
+    "answer": "He got so upset he could not think clearly",
     "lures": [
      [
-      "The driver",
-      "other-character"
+      "He hit his head hard on the car seat",
+      "literal"
      ],
      [
-      "The gentlemen",
-      "other-character"
-     ],
-     [
-      "The police",
+      "He got so tired he fell asleep at the wheel",
       "plausible"
+     ],
+     [
+      "He decided to let the driver take over",
+      "opposite"
      ]
     ],
     "evidence": [
-     "s6"
+     "s5"
     ],
     "kind": "inferred",
-    "explain": "Toad is the one who pins the driver down and speeds up, so 'he' means Toad."
+    "explain": "In s5, Toad is annoyed by the gentlemen's warnings, and the next lines show him driving recklessly, so 'lose his head' means he stopped thinking clearly."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -551,30 +650,30 @@
   "questions": [
    {
     "n": 1,
-    "choice": "The Toad",
+    "choice": "He got so upset he could not think clearly",
     "evidence": [
-     "s3",
      "s5",
-     "s6"
+     "s6",
+     "s7"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The gentlemen",
+      "choice": "He decided to let the driver take over",
       "obviousWithoutReading": false
      },
      {
-      "choice": "The driver",
-      "obviousWithoutReading": false
+      "choice": "He got so tired he fell asleep at the wheel",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "The police",
+      "choice": "He hit his head hard on the car seat",
       "obviousWithoutReading": false
      }
     ],
-    "note": "In s6 'he' is Toad, who is driving and annoyed (s5), and 'him' is the driver he pins down. The driver is the tempting wrong choice because he is the other person in the sentence, but he is the one pinned, so only Toad fits. The gentlemen are in the back and only call out. The police never appear in the passage."
+    "note": "Idiom 'lose his head' is confirmed by context: he is annoyed (s5), then acts recklessly, pins the driver down, speeds up, and shouts (s6-s9). The literal lure (hit his head) is plausible without reading. The 'let the driver take over' option is contradicted by s6, where he pins the driver down. Only one choice fits."
    }
   ]
  },
@@ -582,8 +681,8 @@
  "noPassage": [
   {
    "id": "wind-in-the-willows-t3-006#0",
-   "choice": "The police",
-   "confidence": 0.35,
+   "choice": "He got so upset he could not think clearly",
+   "confidence": 0.85,
    "model": {
     "model": "haiku",
     "effort": "low"

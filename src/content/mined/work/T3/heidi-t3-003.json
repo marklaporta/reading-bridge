@@ -2,7 +2,8 @@
  "id": "heidi-t3-003",
  "band": "T3",
  "force": [
-  "sentences.who-or-what@T3"
+  "words.same-meaning@T3",
+  "words.multiple-meaning@T3"
  ],
  "previous": [
   {
@@ -481,6 +482,107 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.who-or-what@T3",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "Sentence 2 uses the pronoun 'he', and sentence 1 shows that the doctor is the one who shrugs and then speaks."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.who-or-what@T3",
+      "prompt": "In sentence 2, who is 'he' in: \"Very little,\" he replied quietly?",
+      "answer": "The doctor",
+      "lures": [
+       [
+        "Herr Sesemann",
+        "other-character"
+       ],
+       [
+        "Heidi",
+        "other-character"
+       ],
+       [
+        "The child",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says the doctor shrugged his shoulders, and sentence 2 says he replied."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The doctor",
+      "evidence": [
+       "s1",
+       "s2",
+       "s3",
+       "s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Heidi",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Herr Sesemann",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The child",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "S1 names the doctor as the only person acting just before the quote, so 'he' in s2 is the doctor. S3 and s8 confirm this: the speaker calls the listener 'Sesemann', so he cannot be Herr Sesemann. The child and Heidi are only talked about and never speak. All the distractors are plausible characters from the passage, so none is absurd. The question tests who a pronoun refers to, which fits the skill."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "heidi-t3-003#0",
+     "choice": "Herr Sesemann",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -490,42 +592,74 @@
   },
   "skills": [
    {
-    "skill": "sentences.who-or-what@T3",
+    "skill": "words.same-meaning@T3",
     "evidence": [
-     "s1",
-     "s2"
+     "s5"
     ],
-    "why": "Sentence 2 uses the pronoun 'he', and sentence 1 shows that the doctor is the one who shrugs and then speaks."
+    "why": "'Solitary' is an uncommon word, and the sentence about an empty house makes its meaning clear."
+   },
+   {
+    "skill": "words.multiple-meaning@T3",
+    "evidence": [
+     "s12"
+    ],
+    "why": "'Bear' in 'cannot bear to see' means 'stand' or 'tolerate', not 'carry' or 'an animal'."
    }
   ],
   "questions": [
    {
-    "skill": "sentences.who-or-what@T3",
-    "prompt": "In sentence 2, who is 'he' in: \"Very little,\" he replied quietly?",
-    "answer": "The doctor",
+    "skill": "words.same-meaning@T3",
+    "prompt": "In sentence s5, what does the word 'solitary' mean?",
+    "word": "solitary",
+    "answer": "alone",
     "lures": [
      [
-      "Herr Sesemann",
-      "other-character"
+      "lonely",
+      "close"
      ],
      [
-      "Heidi",
-      "other-character"
+      "hungry",
+      "plausible"
      ],
      [
-      "The child",
-      "other-character"
+      "tired",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s1",
-     "s2"
+     "s5"
     ],
-    "kind": "stated",
-    "explain": "Sentence 1 says the doctor shrugged his shoulders, and sentence 2 says he replied."
+    "kind": "inferred",
+    "explain": "Sentence s5 says he sits down to a solitary meal in an empty house, so solitary means alone."
+   },
+   {
+    "skill": "words.multiple-meaning@T3",
+    "prompt": "In sentence s12, which word most nearly means what 'bear' means?",
+    "word": "bear",
+    "answer": "stand",
+    "lures": [
+     [
+      "carry",
+      "literal"
+     ],
+     [
+      "lift",
+      "literal"
+     ],
+     [
+      "wait",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s12"
+    ],
+    "kind": "inferred",
+    "explain": "In s12, 'I cannot bear to see you look as you do' means he cannot stand or tolerate seeing it, not that he carries anything."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -539,35 +673,64 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Passage is suitable for grade 3 with some old-fashioned phrasing that does not block understanding.",
   "questions": [
    {
     "n": 1,
-    "choice": "The doctor",
+    "choice": "alone",
     "evidence": [
-     "s1",
-     "s2",
-     "s3",
-     "s8"
+     "s5",
+     "s9"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "Heidi",
-      "obviousWithoutReading": false
+      "choice": "tired",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "Herr Sesemann",
-      "obviousWithoutReading": false
+      "choice": "hungry",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "The child",
+      "choice": "lonely",
       "obviousWithoutReading": false
      }
     ],
-    "note": "S1 names the doctor as the only person acting just before the quote, so 'he' in s2 is the doctor. S3 and s8 confirm this: the speaker calls the listener 'Sesemann', so he cannot be Herr Sesemann. The child and Heidi are only talked about and never speak. All the distractors are plausible characters from the passage, so none is absurd. The question tests who a pronoun refers to, which fits the skill."
+    "note": "'Solitary meal' means a meal eaten alone, as the 'empty house' in s5 shows. 'Lonely' is a close lure because it names the feeling, not the state of being alone, so it is a little risky but 'alone' is the better fit."
+   },
+   {
+    "n": 2,
+    "choice": "stand",
+    "evidence": [
+     "s12"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
+    "lures": [
+     {
+      "choice": "lift",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "wait",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "carry",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'Cannot bear to see you look as you do' uses 'bear' to mean tolerate or stand. 'Carry' is the common literal meaning and is a good lure, and 'lift' is a similar physical-sense lure. Only 'stand' fits the sentence."
    }
   ]
  },
@@ -575,8 +738,17 @@
  "noPassage": [
   {
    "id": "heidi-t3-003#0",
-   "choice": "Herr Sesemann",
-   "confidence": 0.3,
+   "choice": "alone",
+   "confidence": 0.85,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "heidi-t3-003#1",
+   "choice": "carry",
+   "confidence": 0.7,
    "model": {
     "model": "haiku",
     "effort": "low"

@@ -265,6 +265,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Stream' is a less common word here, used for sand flowing steadily, and a simple one-word match fits the sentence."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "Which word means the same as \"stream\" here?",
+      "answer": "flow",
+      "lures": [
+       [
+        "drip",
+        "close"
+       ],
+       [
+        "pile",
+        "plausible"
+       ],
+       [
+        "hole",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sand is moving in a steady flow, like water in a stream."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Single short sentence; fine for grade 1. Question is simple and clear.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "flow",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "drip",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "hole",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "pile",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "'Stream' as a continuous running of sand is closest to 'flow'. 'Drip' is a weak distractor but means separate drops, not a continuous stream, so it is not a defensible answer. 'Hole' and 'pile' are different kinds of things (a place/a heap), not synonyms for stream. Minor concern: 'flow' is a verb/noun usage and 'stream' is a noun here; as a noun 'flow' still works, so acceptable."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-second-reader-t0-082#0",
+     "choice": "flow",
+     "confidence": 0.8,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -278,25 +374,26 @@
     "evidence": [
      "s1"
     ],
-    "why": "'Stream' is a less common word here, used for sand flowing steadily, and a simple one-word match fits the sentence."
+    "why": "The word 'stream' is used for sand flowing in a thin line, not water, so a reader must use the sentence to find its meaning here."
    }
   ],
   "questions": [
    {
     "skill": "words.same-meaning@T0",
-    "prompt": "Which word means the same as \"stream\" here?",
+    "prompt": "What does 'stream' mean here?",
     "answer": "flow",
+    "word": "stream",
     "lures": [
      [
-      "drip",
-      "close"
+      "river",
+      "literal"
      ],
      [
       "pile",
       "plausible"
      ],
      [
-      "hole",
+      "rock",
       "plausible"
      ]
     ],
@@ -304,10 +401,11 @@
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The sand is moving in a steady flow, like water in a stream."
+    "explain": "Frank watched sand moving in a thin line, so 'stream' means a steady flow, not a river of water."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -321,7 +419,7 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Single short sentence; fine for grade 1. Question is simple and clear.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
@@ -332,21 +430,24 @@
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": false,
     "lures": [
      {
-      "choice": "drip",
+      "choice": "pile",
       "obviousWithoutReading": false
      },
      {
-      "choice": "hole",
+      "choice": "rock",
       "obviousWithoutReading": true
      },
      {
-      "choice": "pile",
-      "obviousWithoutReading": true
+      "choice": "river",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "'Stream' as a continuous running of sand is closest to 'flow'. 'Drip' is a weak distractor but means separate drops, not a continuous stream, so it is not a defensible answer. 'Hole' and 'pile' are different kinds of things (a place/a heap), not synonyms for stream. Minor concern: 'flow' is a verb/noun usage and 'stream' is a noun here; as a noun 'flow' still works, so acceptable."
+    "note": "Stream is most commonly a small river, so 'river' is a good lure. The phrase 'stream of sand' rules that out, since sand is watched running, so 'flow' is the only fit. The sentence gives context but no explicit definition. 'Pile' is also a plausible distractor for a child since the sentence is about sand."
    }
   ]
  },
@@ -354,8 +455,8 @@
  "noPassage": [
   {
    "id": "mcguffey-second-reader-t0-082#0",
-   "choice": "flow",
-   "confidence": 0.8,
+   "choice": "river",
+   "confidence": 0.45,
    "model": {
     "model": "haiku",
     "effort": "low"

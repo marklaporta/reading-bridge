@@ -3,8 +3,8 @@
  "band": "T3",
  "force": [
   "words.context-clues@T3",
-  "characters.sequence@T3",
-  "sentences.who-or-what@T3"
+  "words.non-literal@T3",
+  "words.multiple-meaning@T3"
  ],
  "previous": [
   {
@@ -230,6 +230,243 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T3",
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "why": "The word 'suspicions' is explained by the sentences around it: Granny did not know what scared Quacker, but she had ideas about it."
+     },
+     {
+      "skill": "characters.sequence@T3",
+      "evidence": [
+       "s13",
+       "s14",
+       "s15"
+      ],
+      "why": "The passage shows what Granny did just before she bounded up the bank: she looked where Reddy had been hiding and could not see him."
+     },
+     {
+      "skill": "sentences.who-or-what@T3",
+      "evidence": [
+       "s6"
+      ],
+      "why": "The pronoun 'he' in 'He saw through it now' refers to Quacker, who has just turned away from the trick."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T3",
+      "prompt": "Granny had \"suspicions\" about what scared Quacker. What does \"suspicions\" mean?",
+      "answer": "Ideas that something might be true",
+      "lures": [
+       [
+        "Facts she knew for sure",
+        "opposite"
+       ],
+       [
+        "Hopes for a good dinner",
+        "word-match"
+       ],
+       [
+        "A loud noise in the meadow",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence s11 says Granny did not know what frightened Quacker, and s12 says she had suspicions, so they are guesses about the cause."
+     },
+     {
+      "skill": "characters.sequence@T3",
+      "prompt": "What did Granny do just before she bounded up the bank?",
+      "answer": "She looked where Reddy had hidden",
+      "lures": [
+       [
+        "She jumped into the water after Quacker",
+        "plausible"
+       ],
+       [
+        "She ate the dinner that Reddy left",
+        "word-match"
+       ],
+       [
+        "She chased Reddy across the Green Meadows",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s13",
+       "s14",
+       "s15"
+      ],
+      "kind": "stated",
+      "explain": "Sentence s13 says she looked up at the place where Reddy had been hiding, and s15 says she then bounded up the bank."
+     },
+     {
+      "skill": "sentences.who-or-what@T3",
+      "prompt": "In \"He saw through it now\" (s6), who is \"he\"?",
+      "answer": "Quacker, the duck",
+      "lures": [
+       [
+        "Reddy, the fox",
+        "other-character"
+       ],
+       [
+        "Granny, the old fox",
+        "other-character"
+       ],
+       [
+        "Quacker's little brother",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s6"
+      ],
+      "kind": "inferred",
+      "explain": "The sentences before s6 are about Quacker seeing Reddy's head and realizing it is a trick, so 'he' is Quacker."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "All three questions have one clear answer. Reading level is fine. Q3's correct choice says 'the duck', which the text never states outright, but wings, water and the name Quacker make it inferable.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Ideas that something might be true",
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A loud noise in the meadow",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Facts she knew for sure",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Hopes for a good dinner",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s11 says Granny didn't know what frightened Quacker, and s12 says 'but she had her suspicions', so the contrast works as a context clue."
+     },
+     {
+      "n": 2,
+      "choice": "She looked where Reddy had hidden",
+      "evidence": [
+       "s13",
+       "s15"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "She chased Reddy across the Green Meadows",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She ate the dinner that Reddy left",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She jumped into the water after Quacker",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Granny's spring at Quacker (s10) comes earlier, but s13 is the step directly before s15. The 'just before' wording keeps the answer unique."
+     },
+     {
+      "n": 3,
+      "choice": "Quacker, the duck",
+      "evidence": [
+       "s3",
+       "s4",
+       "s5",
+       "s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Quacker's little brother",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Granny, the old fox",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Reddy, the fox",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s3 to s5 are Quacker's thoughts, so 'he' in s6 is Quacker. Reddy is a plausible distractor because he is the other 'he' in the passage."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "old-granny-fox-t3-001#0",
+     "choice": "Ideas that something might be true",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "old-granny-fox-t3-001#1",
+     "choice": "She looked where Reddy had hidden",
+     "confidence": 0.35,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "old-granny-fox-t3-001#2",
+     "choice": "Granny, the old fox",
+     "confidence": 0.4,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -239,108 +476,107 @@
   },
   "skills": [
    {
+    "skill": "words.non-literal@T3",
+    "evidence": [
+     "s7"
+    ],
+    "why": "The phrase 'Like a flash' is an idiom meaning very quickly, not a literal flash of light."
+   },
+   {
     "skill": "words.context-clues@T3",
     "evidence": [
-     "s11",
-     "s12"
+     "s12",
+     "s18"
     ],
-    "why": "The word 'suspicions' is explained by the sentences around it: Granny did not know what scared Quacker, but she had ideas about it."
+    "why": "Granny has suspicions, and the next sentences show she finds out Reddy is running away, so the clue reveals the word's meaning."
    },
    {
-    "skill": "characters.sequence@T3",
+    "skill": "words.multiple-meaning@T3",
     "evidence": [
-     "s13",
-     "s14",
+     "s1",
      "s15"
     ],
-    "why": "The passage shows what Granny did just before she bounded up the bank: she looked where Reddy had been hiding and could not see him."
-   },
-   {
-    "skill": "sentences.who-or-what@T3",
-    "evidence": [
-     "s6"
-    ],
-    "why": "The pronoun 'he' in 'He saw through it now' refers to Quacker, who has just turned away from the trick."
+    "why": "'Bank' has several meanings, and here it means the sloping edge of land beside water, not a place for money."
    }
   ],
   "questions": [
    {
-    "skill": "words.context-clues@T3",
-    "prompt": "Granny had \"suspicions\" about what scared Quacker. What does \"suspicions\" mean?",
-    "answer": "Ideas that something might be true",
+    "skill": "words.non-literal@T3",
+    "prompt": "What does 'Like a flash' mean in this part of the story?",
+    "answer": "very quickly",
     "lures": [
      [
-      "Facts she knew for sure",
+      "with a bright light",
+      "literal"
+     ],
+     [
+      "very slowly",
       "opposite"
      ],
      [
-      "Hopes for a good dinner",
-      "word-match"
-     ],
-     [
-      "A loud noise in the meadow",
+      "without being seen",
       "plausible"
      ]
     ],
     "evidence": [
-     "s11",
-     "s12"
+     "s7"
     ],
     "kind": "inferred",
-    "explain": "Sentence s11 says Granny did not know what frightened Quacker, and s12 says she had suspicions, so they are guesses about the cause."
+    "explain": "Quacker turns right away, so 'like a flash' means very quickly."
    },
    {
-    "skill": "characters.sequence@T3",
-    "prompt": "What did Granny do just before she bounded up the bank?",
-    "answer": "She looked where Reddy had hidden",
+    "skill": "words.context-clues@T3",
+    "prompt": "What does 'suspicions' mean in this part of the story?",
+    "answer": "ideas that something is wrong",
     "lures": [
      [
-      "She jumped into the water after Quacker",
+      "wishes for a fine dinner",
       "plausible"
      ],
      [
-      "She ate the dinner that Reddy left",
-      "word-match"
+      "a clear answer she could prove",
+      "close"
      ],
      [
-      "She chased Reddy across the Green Meadows",
+      "a loud warning from Reddy",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s12",
+     "s18"
+    ],
+    "kind": "inferred",
+    "explain": "Granny has suspicions, and then she knows Reddy is running away, so suspicions are guesses that something is wrong."
+   },
+   {
+    "skill": "words.multiple-meaning@T3",
+    "prompt": "In this story, what does 'bank' most nearly mean?",
+    "answer": "the sloping edge of land beside water",
+    "lures": [
+     [
+      "a place where money is kept",
+      "literal"
+     ],
+     [
+      "a row of snow piled up high",
+      "plausible"
+     ],
+     [
+      "a loud noise made by Quacker",
       "not-in-text"
      ]
     ],
     "evidence": [
-     "s13",
-     "s14",
+     "s1",
      "s15"
     ],
-    "kind": "stated",
-    "explain": "Sentence s13 says she looked up at the place where Reddy had been hiding, and s15 says she then bounded up the bank."
-   },
-   {
-    "skill": "sentences.who-or-what@T3",
-    "prompt": "In \"He saw through it now\" (s6), who is \"he\"?",
-    "answer": "Quacker, the duck",
-    "lures": [
-     [
-      "Reddy, the fox",
-      "other-character"
-     ],
-     [
-      "Granny, the old fox",
-      "other-character"
-     ],
-     [
-      "Quacker's little brother",
-      "not-in-text"
-     ]
-    ],
-    "evidence": [
-     "s6"
-    ],
     "kind": "inferred",
-    "explain": "The sentences before s6 are about Quacker seeing Reddy's head and realizing it is a trick, so 'he' is Quacker."
+    "explain": "Reddy looks over the edge of the bank, and Granny bounds up the bank, so bank means the land beside water."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -354,87 +590,98 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "All three questions have one clear answer. Reading level is fine. Q3's correct choice says 'the duck', which the text never states outright, but wings, water and the name Quacker make it inferable.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "Ideas that something might be true",
+    "choice": "very quickly",
     "evidence": [
-     "s11",
-     "s12"
+     "s7",
+     "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "A loud noise in the meadow",
+      "choice": "very slowly",
       "obviousWithoutReading": true
      },
      {
-      "choice": "Facts she knew for sure",
+      "choice": "without being seen",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Hopes for a good dinner",
+      "choice": "with a bright light",
       "obviousWithoutReading": false
      }
     ],
-    "note": "s11 says Granny didn't know what frightened Quacker, and s12 says 'but she had her suspicions', so the contrast works as a context clue."
+    "note": "Idiom. 'In an instant' in s3 and the quick action in s8 support 'very quickly'. 'With a bright light' is the literal-meaning lure."
    },
    {
     "n": 2,
-    "choice": "She looked where Reddy had hidden",
+    "choice": "ideas that something is wrong",
     "evidence": [
+     "s11",
+     "s12",
      "s13",
+     "s18"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": false,
+    "definitionConfirmed": true,
+    "lures": [
+     {
+      "choice": "wishes for a fine dinner",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "a loud warning from Reddy",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "a clear answer she could prove",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "s11 says Granny didn't know what frightened Quacker, then s12 says she had suspicions. She then looks for Reddy and 'knew' in s18. 'A clear answer she could prove' conflicts with her not knowing at first. No common-meaning lure, but the context is enough."
+   },
+   {
+    "n": 3,
+    "choice": "the sloping edge of land beside water",
+    "evidence": [
+     "s1",
+     "s8",
+     "s10",
      "s15"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": false,
     "lures": [
      {
-      "choice": "She chased Reddy across the Green Meadows",
+      "choice": "a row of snow piled up high",
       "obviousWithoutReading": false
      },
      {
-      "choice": "She ate the dinner that Reddy left",
-      "obviousWithoutReading": false
+      "choice": "a loud noise made by Quacker",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "She jumped into the water after Quacker",
+      "choice": "a place where money is kept",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Granny's spring at Quacker (s10) comes earlier, but s13 is the step directly before s15. The 'just before' wording keeps the answer unique."
-   },
-   {
-    "n": 3,
-    "choice": "Quacker, the duck",
-    "evidence": [
-     "s3",
-     "s4",
-     "s5",
-     "s7"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Quacker's little brother",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Granny, the old fox",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Reddy, the fox",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "s3 to s5 are Quacker's thoughts, so 'he' in s6 is Quacker. Reddy is a plausible distractor because he is the other 'he' in the passage."
+    "note": "The money meaning is the common lure. The passage rules it out, since Quacker is in the water, Granny wets her feet, and she bounds up the bank. No sentence states the definition outright, so the reader has to infer it. A snowbank reading is a mild distractor but does not fit the water setting."
    }
   ]
  },
@@ -442,8 +689,8 @@
  "noPassage": [
   {
    "id": "old-granny-fox-t3-001#0",
-   "choice": "Ideas that something might be true",
-   "confidence": 0.9,
+   "choice": "very quickly",
+   "confidence": 0.95,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -451,8 +698,8 @@
   },
   {
    "id": "old-granny-fox-t3-001#1",
-   "choice": "She looked where Reddy had hidden",
-   "confidence": 0.35,
+   "choice": "ideas that something is wrong",
+   "confidence": 0.9,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -460,8 +707,8 @@
   },
   {
    "id": "old-granny-fox-t3-001#2",
-   "choice": "Granny, the old fox",
-   "confidence": 0.4,
+   "choice": "the sloping edge of land beside water",
+   "confidence": 0.5,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -469,7 +716,7 @@
   }
  ],
  "retag": {
-  "0": {
+  "1": {
    "from": "words.context-clues@T3",
    "target": "words.context-clues@T3",
    "model": {

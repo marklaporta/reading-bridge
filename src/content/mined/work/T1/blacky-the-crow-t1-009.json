@@ -4,7 +4,105 @@
  "force": [
   "words.non-literal@T1"
  ],
- "previous": [],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T1",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The phrase \"his heart was as black as his coat\" is a figure of speech. Its real meaning (bad or mean feelings) differs from its literal words."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T1",
+      "prompt": "In \"Blacky's heart was as black as his coat,\" what does it mean?",
+      "answer": "He was very mean and unkind",
+      "lures": [
+       [
+        "He was kind and gentle to all",
+        "opposite"
+       ],
+       [
+        "His heart was black like his coat",
+        "literal"
+       ],
+       [
+        "He was afraid of the dark",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence before says Blacky had dreadful thoughts, so \"black heart\" means he had mean, bad feelings."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He was very mean and unkind",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "His heart was black like his coat",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He was kind and gentle to all",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "He was afraid of the dark",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The idiom means Blacky was wicked, supported by 'dreadful thoughts' and 'I am afraid.' But the first choice, 'His heart was black like his coat,' just restates the sentence literally and could be defended as a paraphrase of the simile, so there are arguably two answers. Fix by changing it to a clearly wrong distractor (e.g., 'He had a heart that hurt'). 'Afraid of the dark' is a plausible lure because of 'I am afraid' and 'black', though it is wrong. The question tests the non-literal skill well, and the level is fine."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "blacky-the-crow-t1-009#0",
+     "choice": "He was very mean and unkind",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -14,38 +112,42 @@
    {
     "skill": "words.non-literal@T1",
     "evidence": [
+     "s1",
      "s2"
     ],
-    "why": "The phrase \"his heart was as black as his coat\" is a figure of speech. Its real meaning (bad or mean feelings) differs from its literal words."
+    "why": "The idiom 'heart was as black as his coat' describes wicked, unkind thoughts. The text's own words, 'dreadful thoughts' in s1, show the meaning."
    }
   ],
   "questions": [
    {
     "skill": "words.non-literal@T1",
-    "prompt": "In \"Blacky's heart was as black as his coat,\" what does it mean?",
-    "answer": "He was very mean and unkind",
+    "prompt": "What does 'heart was as black as his coat' mean?",
+    "word": "heart was as black as his coat",
+    "answer": "Blacky was mean.",
     "lures": [
      [
-      "He was kind and gentle to all",
+      "Blacky was kind.",
       "opposite"
      ],
      [
-      "His heart was black like his coat",
+      "Blacky's heart was dark.",
       "literal"
      ],
      [
-      "He was afraid of the dark",
+      "Blacky was sad.",
       "plausible"
      ]
     ],
     "evidence": [
+     "s1",
      "s2"
     ],
     "kind": "inferred",
-    "explain": "The sentence before says Blacky had dreadful thoughts, so \"black heart\" means he had mean, bad feelings."
+    "explain": "Sentence s1 calls Blacky's thoughts dreadful, so 'black heart' means he was mean, not that his heart was dark in color."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -63,29 +165,32 @@
   "questions": [
    {
     "n": 1,
-    "choice": "He was very mean and unkind",
+    "choice": "Blacky was mean.",
     "evidence": [
      "s1",
      "s2"
     ],
-    "oneAnswer": false,
+    "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "His heart was black like his coat",
+      "choice": "Blacky was sad.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He was kind and gentle to all",
+      "choice": "Blacky was kind.",
       "obviousWithoutReading": true
      },
      {
-      "choice": "He was afraid of the dark",
+      "choice": "Blacky's heart was dark.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "The idiom means Blacky was wicked, supported by 'dreadful thoughts' and 'I am afraid.' But the first choice, 'His heart was black like his coat,' just restates the sentence literally and could be defended as a paraphrase of the simile, so there are arguably two answers. Fix by changing it to a clearly wrong distractor (e.g., 'He had a heart that hurt'). 'Afraid of the dark' is a plausible lure because of 'I am afraid' and 'black', though it is wrong. The question tests the non-literal skill well, and the level is fine."
+    "note": "The 'dreadful thoughts' in s1 show the black heart means bad or mean. 'Dark' is only the literal reading, which the passage rules out. 'Sad' is a mild lure because it is a negative feeling, but dreadful thoughts point to badness, not sadness."
    }
   ]
  },
@@ -93,8 +198,8 @@
  "noPassage": [
   {
    "id": "blacky-the-crow-t1-009#0",
-   "choice": "He was very mean and unkind",
-   "confidence": 0.9,
+   "choice": "Blacky was mean.",
+   "confidence": 0.6,
    "model": {
     "model": "haiku",
     "effort": "low"

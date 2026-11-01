@@ -2,10 +2,106 @@
  "id": "tale-of-benjamin-bunny-t0-003",
  "band": "T0",
  "force": [
-  "characters.who-feels@T0",
   "words.same-meaning@T0"
  ],
- "previous": [],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "characters.who-feels@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence states the cat's feeling directly with the word 'surprised', so a reader can name the feeling from the text."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.who-feels@T0",
+      "prompt": "How did the cat feel?",
+      "answer": "surprised",
+      "lures": [
+       [
+        "scared",
+        "close"
+       ],
+       [
+        "bored",
+        "plausible"
+       ],
+       [
+        "happy",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says the cat was too much surprised to scratch back."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The sentence states the cat's feeling directly. 'Too much surprised' is old-fashioned phrasing, but a grade 1 reader can follow it.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "surprised",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "bored",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "happy",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "scared",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The text says the cat was surprised, so only one choice fits. Scared is not stated, and the cat's reaction (not scratching back) doesn't show fear. All the distractors are plausible feelings, so none is obviously wrong without reading."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "tale-of-benjamin-bunny-t0-003#0",
+     "choice": "scared",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -13,40 +109,42 @@
   },
   "skills": [
    {
-    "skill": "characters.who-feels@T0",
+    "skill": "words.same-meaning@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence states the cat's feeling directly with the word 'surprised', so a reader can name the feeling from the text."
+    "why": "'Scratch back' is used in a less common sense here: the cat was too surprised to hit back with its claws. The sentence makes this meaning clear."
    }
   ],
   "questions": [
    {
-    "skill": "characters.who-feels@T0",
-    "prompt": "How did the cat feel?",
-    "answer": "surprised",
+    "skill": "words.same-meaning@T0",
+    "prompt": "What does \"scratch\" mean here?",
+    "answer": "swipe",
     "lures": [
      [
-      "scared",
-      "close"
+      "itch",
+      "literal"
      ],
      [
-      "bored",
+      "hide",
       "plausible"
      ],
      [
-      "happy",
+      "purr",
       "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "stated",
-    "explain": "Sentence 1 says the cat was too much surprised to scratch back."
+    "kind": "inferred",
+    "explain": "The cat was too surprised to scratch back, so 'scratch' means to hit back with claws, like a swipe.",
+    "word": "scratch"
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -60,11 +158,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The sentence states the cat's feeling directly. 'Too much surprised' is old-fashioned phrasing, but a grade 1 reader can follow it.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "surprised",
+    "choice": "swipe",
     "evidence": [
      "s1"
     ],
@@ -73,19 +171,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "bored",
+      "choice": "hide",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "itch",
       "obviousWithoutReading": false
      },
      {
-      "choice": "happy",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "scared",
-      "obviousWithoutReading": false
+      "choice": "purr",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "The text says the cat was surprised, so only one choice fits. Scared is not stated, and the cat's reaction (not scratching back) doesn't show fear. All the distractors are plausible feelings, so none is obviously wrong without reading."
+    "note": "Here 'scratch back' means to claw or swipe at someone in return. 'Itch' is a plausible lure because scratching is commonly linked to itching, but the sentence is about a cat reacting to something, so 'swipe' fits. The sentence supports this reading, though it does not define the word directly. Context mildly decides the meaning; the word is used in its common sense of clawing. 'swipe' is a slightly harder word for grade 1 but is acceptable. contextDecides: true (the 'scratch back' retaliation sense rules out the itch meaning); commonLurePlausible: true (itch); definitionConfirmed: false (the sentence implies but does not state the meaning)."
    }
   ]
  },
@@ -93,8 +191,8 @@
  "noPassage": [
   {
    "id": "tale-of-benjamin-bunny-t0-003#0",
-   "choice": "scared",
-   "confidence": 0.3,
+   "choice": "itch",
+   "confidence": 0.35,
    "model": {
     "model": "haiku",
     "effort": "low"

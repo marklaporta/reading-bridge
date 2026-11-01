@@ -2,9 +2,7 @@
  "id": "heidi-t3-002",
  "band": "T3",
  "force": [
-  "words.context-clues@T3",
-  "characters.sequence@T3",
-  "infer.predict@T3"
+  "words.context-clues@T3"
  ],
  "previous": [
   {
@@ -240,6 +238,242 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "characters.sequence@T3",
+      "evidence": [
+       "s7",
+       "s8"
+      ],
+      "why": "The text says Heidi put on her dress and then went down to her grandfather."
+     },
+     {
+      "skill": "words.context-clues@T3",
+      "evidence": [
+       "s8",
+       "s10"
+      ],
+      "why": "Heidi stands still gazing at him and exclaims that she never saw him look like that before, which shows the meaning of 'astonishment'."
+     },
+     {
+      "skill": "infer.predict@T3",
+      "evidence": [
+       "s6",
+       "s11",
+       "s12"
+      ],
+      "why": "Heidi is dressed up and the grandfather wears his Sunday coat, so the next step is most likely going to church."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.sequence@T3",
+      "prompt": "What did Heidi do just before she went down to her grandfather?",
+      "answer": "She put on her smart Frankfurt dress.",
+      "lures": [
+       [
+        "She ran outside to the fir trees.",
+        "plausible"
+       ],
+       [
+        "She heard the church bells ring.",
+        "word-match"
+       ],
+       [
+        "She ate her breakfast quickly.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s7",
+       "s8"
+      ],
+      "kind": "stated",
+      "explain": "Heidi got ready and put on her Frankfurt dress before she went down (s7, s8)."
+     },
+     {
+      "skill": "words.context-clues@T3",
+      "prompt": "In this story, what does \"astonishment\" mean?",
+      "answer": "great surprise",
+      "lures": [
+       [
+        "deep sadness",
+        "plausible"
+       ],
+       [
+        "a small worry",
+        "close"
+       ],
+       [
+        "being very sleepy",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s8",
+       "s10"
+      ],
+      "kind": "inferred",
+      "explain": "Heidi stands still gazing and says she never saw him look like that before (s8, s10)."
+     },
+     {
+      "skill": "infer.predict@T3",
+      "prompt": "Heidi is dressed up and her grandfather wears his Sunday coat. What will most likely happen next?",
+      "answer": "They will walk to church together.",
+      "lures": [
+       [
+        "Heidi will stay home and rest.",
+        "opposite"
+       ],
+       [
+        "Grandfather will go back to bed.",
+        "plausible"
+       ],
+       [
+        "The church bells will stop ringing.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s6",
+       "s11",
+       "s12"
+      ],
+      "kind": "inferred",
+      "explain": "Grandfather said they were going to church together, and both are dressed for it (s6, s11, s12)."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Gentle, age-appropriate passage. Old words like 'frock' and 'summons' do not block the questions being asked.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "She put on her smart Frankfurt dress.",
+      "evidence": [
+       "s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "She heard the church bells ring.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She ran outside to the fir trees.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She ate her breakfast quickly.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The bells lure works well: bells ring in s3, but there is no sign that Heidi heard them, and they are not the step just before she went down."
+     },
+     {
+      "n": 2,
+      "choice": "great surprise",
+      "evidence": [
+       "s8",
+       "s9",
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "being very sleepy",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "deep sadness",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "a small worry",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The context clues are strong: she 'stood still' and says 'I never saw you look like that before!'"
+     },
+     {
+      "n": 3,
+      "choice": "They will walk to church together.",
+      "evidence": [
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "Heidi will stay home and rest.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Grandfather will go back to bed.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "The church bells will stop ringing.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "This is not a real prediction. s6 states it outright: 'we are going to church together.' So the item tests literal recall. The prompt's own clue (both dressed up) also makes the 'stay home' and 'back to bed' lures easy to rule out without reading. Fix: ask about something the text does not state, or rework it as a recall item."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "heidi-t3-002#0",
+     "choice": "She put on her smart Frankfurt dress.",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "heidi-t3-002#1",
+     "choice": "great surprise",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "heidi-t3-002#2",
+     "choice": "They will walk to church together.",
+     "confidence": 0.85,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -249,110 +483,44 @@
   },
   "skills": [
    {
-    "skill": "characters.sequence@T3",
-    "evidence": [
-     "s7",
-     "s8"
-    ],
-    "why": "The text says Heidi put on her dress and then went down to her grandfather."
-   },
-   {
     "skill": "words.context-clues@T3",
     "evidence": [
-     "s8",
-     "s10"
+     "s4",
+     "s7"
     ],
-    "why": "Heidi stands still gazing at him and exclaims that she never saw him look like that before, which shows the meaning of 'astonishment'."
-   },
-   {
-    "skill": "infer.predict@T3",
-    "evidence": [
-     "s6",
-     "s11",
-     "s12"
-    ],
-    "why": "Heidi is dressed up and the grandfather wears his Sunday coat, so the next step is most likely going to church."
+    "why": "The word 'summons' is used in an unusual sense. Grandfather calls Heidi to come along, and the surrounding sentences show the meaning."
    }
   ],
   "questions": [
    {
-    "skill": "characters.sequence@T3",
-    "prompt": "What did Heidi do just before she went down to her grandfather?",
-    "answer": "She put on her smart Frankfurt dress.",
+    "skill": "words.context-clues@T3",
+    "prompt": "Read s4 and s7. What does the word \"summons\" mean here?",
+    "word": "summons",
+    "answer": "a call to come",
     "lures": [
      [
-      "She ran outside to the fir trees.",
+      "a letter from a judge to appear",
       "plausible"
      ],
      [
-      "She heard the church bells ring.",
+      "the sound of early bells",
       "word-match"
      ],
      [
-      "She ate her breakfast quickly.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s7",
-     "s8"
-    ],
-    "kind": "stated",
-    "explain": "Heidi got ready and put on her Frankfurt dress before she went down (s7, s8)."
-   },
-   {
-    "skill": "words.context-clues@T3",
-    "prompt": "In this story, what does \"astonishment\" mean?",
-    "answer": "great surprise",
-    "lures": [
-     [
-      "deep sadness",
-      "plausible"
-     ],
-     [
-      "a small worry",
-      "close"
-     ],
-     [
-      "being very sleepy",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s8",
-     "s10"
-    ],
-    "kind": "inferred",
-    "explain": "Heidi stands still gazing and says she never saw him look like that before (s8, s10)."
-   },
-   {
-    "skill": "infer.predict@T3",
-    "prompt": "Heidi is dressed up and her grandfather wears his Sunday coat. What will most likely happen next?",
-    "answer": "They will walk to church together.",
-    "lures": [
-     [
-      "Heidi will stay home and rest.",
+      "an order to go away",
       "opposite"
-     ],
-     [
-      "Grandfather will go back to bed.",
-      "plausible"
-     ],
-     [
-      "The church bells will stop ringing.",
-      "plausible"
      ]
     ],
     "evidence": [
-     "s6",
-     "s11",
-     "s12"
+     "s4",
+     "s7"
     ],
     "kind": "inferred",
-    "explain": "Grandfather said they were going to church together, and both are dressed for it (s6, s11, s12)."
+    "explain": "In s4 grandfather calls up, \"Come along, Heidi!\", and s7 calls it his summons, so a summons is a call to come."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -360,90 +528,40 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Gentle, age-appropriate passage. Old words like 'frock' and 'summons' do not block the questions being asked.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "She put on her smart Frankfurt dress.",
+    "choice": "a call to come",
     "evidence": [
-     "s8"
+     "s4",
+     "s6",
+     "s7"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "She heard the church bells ring.",
+      "choice": "a letter from a judge to appear",
       "obviousWithoutReading": false
      },
      {
-      "choice": "She ran outside to the fir trees.",
+      "choice": "the sound of early bells",
       "obviousWithoutReading": false
      },
      {
-      "choice": "She ate her breakfast quickly.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The bells lure works well: bells ring in s3, but there is no sign that Heidi heard them, and they are not the step just before she went down."
-   },
-   {
-    "n": 2,
-    "choice": "great surprise",
-    "evidence": [
-     "s8",
-     "s9",
-     "s10"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "being very sleepy",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "deep sadness",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "a small worry",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The context clues are strong: she 'stood still' and says 'I never saw you look like that before!'"
-   },
-   {
-    "n": 3,
-    "choice": "They will walk to church together.",
-    "evidence": [
-     "s6"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": false,
-    "lures": [
-     {
-      "choice": "Heidi will stay home and rest.",
+      "choice": "an order to go away",
       "obviousWithoutReading": true
-     },
-     {
-      "choice": "Grandfather will go back to bed.",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "The church bells will stop ringing.",
-      "obviousWithoutReading": false
      }
     ],
-    "note": "This is not a real prediction. s6 states it outright: 'we are going to church together.' So the item tests literal recall. The prompt's own clue (both dressed up) also makes the 'stay home' and 'back to bed' lures easy to rule out without reading. Fix: ask about something the text does not state, or rework it as a recall item."
+    "note": "The grandfather calls up 'Come along, Heidi!' (s4) and says they are going to church (s6); s7 calls this an 'unusual summons' that makes her hurry. That fits 'a call to come'. The judge's letter is the legal sense of 'summons', a plausible lure for someone who knows the word, but nothing in the passage mentions a court or a letter. 'The sound of early bells' appears in s3 and might tempt a skimming reader, but Heidi is responding to her grandfather's words, not the bells. 'An order to go away' is contradicted by 'Come along'. Word-meaning flags: contextDecides is false, since 'a call/request to come' is the ordinary meaning here and context only confirms it, though the sense is slightly less common for a child and the passage does help. commonLurePlausible is true, because the judge's-letter sense is the word's best-known formal meaning. definitionConfirmed is true, because s4 gives the actual call and s7 shows Heidi hurrying to answer it."
    }
   ]
  },
@@ -451,34 +569,16 @@
  "noPassage": [
   {
    "id": "heidi-t3-002#0",
-   "choice": "She put on her smart Frankfurt dress.",
-   "confidence": 0.3,
+   "choice": "a call to come",
+   "confidence": 0.9,
    "model": {
     "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "heidi-t3-002#1",
-   "choice": "great surprise",
-   "confidence": 0.95,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "heidi-t3-002#2",
-   "choice": "They will walk to church together.",
-   "confidence": 0.85,
-   "model": {
-    "model": "sonnet",
     "effort": "low"
    }
   }
  ],
  "retag": {
-  "1": {
+  "0": {
    "from": "words.context-clues@T3",
    "target": "words.context-clues@T3",
    "model": {

@@ -3,8 +3,7 @@
  "band": "T3",
  "force": [
   "words.context-clues@T3",
-  "details.across-paragraphs@T3",
-  "structure.paragraph-roles@T3"
+  "words.multiple-meaning@T3"
  ],
  "previous": [
   {
@@ -478,6 +477,172 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.across-paragraphs@T3",
+      "evidence": [
+       "s4",
+       "s9"
+      ],
+      "why": "The rising water is named in one paragraph and the shrinking rock in another, so a reader must join both to answer."
+     },
+     {
+      "skill": "structure.paragraph-roles@T3",
+      "evidence": [
+       "s6"
+      ],
+      "why": "The paragraph beginning 'As they lay side by side' introduces a new danger, which a reader can name by its role in the story."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.across-paragraphs@T3",
+      "prompt": "What two things showed that the rock was in danger?",
+      "answer": "The water was rising and the rock was shrinking.",
+      "lures": [
+       [
+        "The water was falling and the rock was growing.",
+        "opposite"
+       ],
+       [
+        "The mermaid was pulling the rock down.",
+        "other-character"
+       ],
+       [
+        "The water was cold and the girl was sleeping.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s4",
+       "s9"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 4 says the water was rising, and sentence 9 says the rock was growing smaller."
+     },
+     {
+      "skill": "structure.paragraph-roles@T3",
+      "prompt": "What does the paragraph that begins 'As they lay side by side' do in the story?",
+      "answer": "It shows a new danger to Wendy from a mermaid.",
+      "lures": [
+       [
+        "It ends the story with a happy rescue.",
+        "opposite"
+       ],
+       [
+        "It tells how the girl got her name.",
+        "not-in-text"
+       ],
+       [
+        "It explains why the boys flew away.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s6"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 6 says a mermaid caught Wendy by the feet and began pulling her into the water."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A short, gentle danger scene from Peter Pan. Nobody is hurt and the tone suits ages 8 to 9. A few older phrases ('with a start', 'draw her back') are clear from context.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The water was rising and the rock was shrinking.",
+      "evidence": [
+       "s4",
+       "s9",
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The mermaid was pulling the rock down.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The water was falling and the rock was growing.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "The water was cold and the girl was sleeping.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Tests details across paragraphs as named: the rising water is in s4 and the shrinking rock is in s9 and s10. The 'falling/growing' lure fails on the question's own logic, since a falling sea and a growing rock mean safety, not danger. Swap it for a text-based near-miss, such as 'The water was rising and the mermaids were singing.' The 'girl was sleeping' lure works: she fainted, which a careless reader could mistake for sleeping."
+     },
+     {
+      "n": 2,
+      "choice": "It shows a new danger to Wendy from a mermaid.",
+      "evidence": [
+       "s6",
+       "s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It ends the story with a happy rescue.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It explains why the boys flew away.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "It tells how the girl got her name.",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "A real paragraph-role question: the paragraph adds a new threat on top of the rising water. 'Happy rescue' is a good lure, because Peter does pull Wendy back (s7), but the passage goes on and the danger remains (s8 to s10). The 'boys flew away' and 'got her name' lures are off-topic and can be ruled out without reading; replace them with roles a reader could confuse, such as 'It explains why the water was rising.'"
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "peter-pan-t3-001#0",
+     "choice": "The water was rising and the rock was shrinking.",
+     "confidence": 0.5,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "peter-pan-t3-001#1",
+     "choice": "It shows a new danger to Wendy from a mermaid.",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -487,73 +652,74 @@
   },
   "skills": [
    {
-    "skill": "details.across-paragraphs@T3",
+    "skill": "words.multiple-meaning@T3",
     "evidence": [
-     "s4",
-     "s9"
+     "s7"
     ],
-    "why": "The rising water is named in one paragraph and the shrinking rock in another, so a reader must join both to answer."
+    "why": "The word \"draw\" means pull here, not make a picture, because Peter is pulling Wendy back from the water."
    },
    {
-    "skill": "structure.paragraph-roles@T3",
+    "skill": "words.context-clues@T3",
     "evidence": [
-     "s6"
+     "s1",
+     "s2"
     ],
-    "why": "The paragraph beginning 'As they lay side by side' introduces a new danger, which a reader can name by its role in the story."
+    "why": "The word \"feeble\" is explained by the two small figures beating against the rock and the girl fainting."
    }
   ],
   "questions": [
    {
-    "skill": "details.across-paragraphs@T3",
-    "prompt": "What two things showed that the rock was in danger?",
-    "answer": "The water was rising and the rock was shrinking.",
+    "skill": "words.multiple-meaning@T3",
+    "prompt": "In sentence 7, what does the word \"draw\" most nearly mean in \"was just in time to draw her back\"?",
+    "answer": "pull her to safety",
     "lures": [
      [
-      "The water was falling and the rock was growing.",
+      "draw a picture of her",
+      "literal"
+     ],
+     [
+      "push her away from him",
       "opposite"
      ],
      [
-      "The mermaid was pulling the rock down.",
-      "other-character"
-     ],
-     [
-      "The water was cold and the girl was sleeping.",
+      "hold her hand tightly",
       "plausible"
      ]
     ],
     "evidence": [
-     "s4",
-     "s9"
+     "s7"
     ],
-    "kind": "stated",
-    "explain": "Sentence 4 says the water was rising, and sentence 9 says the rock was growing smaller."
+    "kind": "inferred",
+    "explain": "Peter is pulling Wendy back up from the water as she slips away, so \"draw\" means pull."
    },
    {
-    "skill": "structure.paragraph-roles@T3",
-    "prompt": "What does the paragraph that begins 'As they lay side by side' do in the story?",
-    "answer": "It shows a new danger to Wendy from a mermaid.",
+    "skill": "words.context-clues@T3",
+    "prompt": "In sentence 1, the word \"feeble\" most nearly means what?",
+    "answer": "weak and faint",
     "lures": [
      [
-      "It ends the story with a happy rescue.",
+      "loud and clear",
       "opposite"
      ],
      [
-      "It tells how the girl got her name.",
-      "not-in-text"
+      "bright and cheerful",
+      "plausible"
      ],
      [
-      "It explains why the boys flew away.",
-      "plausible"
+      "tired and sleepy",
+      "close"
      ]
     ],
     "evidence": [
-     "s6"
+     "s1",
+     "s2"
     ],
-    "kind": "stated",
-    "explain": "Sentence 6 says a mermaid caught Wendy by the feet and began pulling her into the water."
+    "kind": "inferred",
+    "explain": "The small figures are beating weakly against the rock, and the girl has fainted, so the cry is weak."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -561,44 +727,17 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "A short, gentle danger scene from Peter Pan. Nobody is hurt and the tone suits ages 8 to 9. A few older phrases ('with a start', 'draw her back') are clear from context.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "The water was rising and the rock was shrinking.",
-    "evidence": [
-     "s4",
-     "s9",
-     "s10"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "The mermaid was pulling the rock down.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The water was falling and the rock was growing.",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "The water was cold and the girl was sleeping.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Tests details across paragraphs as named: the rising water is in s4 and the shrinking rock is in s9 and s10. The 'falling/growing' lure fails on the question's own logic, since a falling sea and a growing rock mean safety, not danger. Swap it for a text-based near-miss, such as 'The water was rising and the mermaids were singing.' The 'girl was sleeping' lure works: she fainted, which a careless reader could mistake for sleeping."
-   },
-   {
-    "n": 2,
-    "choice": "It shows a new danger to Wendy from a mermaid.",
+    "choice": "pull her to safety",
     "evidence": [
      "s6",
      "s7"
@@ -606,21 +745,53 @@
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "It ends the story with a happy rescue.",
+      "choice": "hold her hand tightly",
       "obviousWithoutReading": false
      },
      {
-      "choice": "It explains why the boys flew away.",
+      "choice": "push her away from him",
       "obviousWithoutReading": true
      },
      {
-      "choice": "It tells how the girl got her name.",
-      "obviousWithoutReading": true
+      "choice": "draw a picture of her",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "A real paragraph-role question: the paragraph adds a new threat on top of the rising water. 'Happy rescue' is a good lure, because Peter does pull Wendy back (s7), but the passage goes on and the danger remains (s8 to s10). The 'boys flew away' and 'got her name' lures are off-topic and can be ruled out without reading; replace them with roles a reader could confuse, such as 'It explains why the water was rising.'"
+    "note": "Draw means pull here. The passage rules out the common 'make a picture' sense, and s6 and s7 (pulling her softly into the water, slip from him, draw her back) confirm it. 'Hold her hand tightly' is not what draw means, so one answer holds."
+   },
+   {
+    "n": 2,
+    "choice": "weak and faint",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": false,
+    "lures": [
+     {
+      "choice": "loud and clear",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "bright and cheerful",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "tired and sleepy",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The cry follows 'cold silence', and the two small figures are exhausted and fainting, so a weak, faint cry fits. 'Tired and sleepy' describes a person, not a cry, and is a mildly tempting lure. The context clue is fairly light but enough for grade 3."
    }
   ]
  },
@@ -628,8 +799,8 @@
  "noPassage": [
   {
    "id": "peter-pan-t3-001#0",
-   "choice": "The water was rising and the rock was shrinking.",
-   "confidence": 0.5,
+   "choice": "pull her to safety",
+   "confidence": 0.85,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -637,12 +808,23 @@
   },
   {
    "id": "peter-pan-t3-001#1",
-   "choice": "It shows a new danger to Wendy from a mermaid.",
-   "confidence": 0.5,
+   "choice": "weak and faint",
+   "confidence": 0.95,
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "low"
    }
   }
- ]
+ ],
+ "retag": {
+  "1": {
+   "from": "words.context-clues@T3",
+   "target": "words.multiple-meaning@T3",
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   },
+   "graphVersion": 2
+  }
+ }
 }

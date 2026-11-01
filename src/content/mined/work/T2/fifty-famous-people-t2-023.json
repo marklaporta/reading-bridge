@@ -3,7 +3,7 @@
  "band": "T2",
  "force": [
   "words.context-clues@T2",
-  "pov.fact-opinion@T2"
+  "words.same-meaning@T2"
  ],
  "previous": [
   {
@@ -477,6 +477,103 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T2",
+      "evidence": [
+       "s7"
+      ],
+      "why": "The word \"laden\" is explained by the words about food on the tables in the same sentence."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T2",
+      "prompt": "In \"The tables were to be laden with all kinds of food,\" what does \"laden\" mean?",
+      "answer": "Full of something",
+      "lures": [
+       [
+        "Empty of everything",
+        "opposite"
+       ],
+       [
+        "Covered with a cloth",
+        "plausible"
+       ],
+       [
+        "Put away for later",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s7"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence s7 says the tables were to hold all kinds of food, so laden means full."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Passage is suitable for grade 2, though some vocabulary (laden, lad) is advanced; fine for a context-clues question.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Full of something",
+      "evidence": [
+       "s7",
+       "s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Covered with a cloth",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Put away for later",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Empty of everything",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "Context is modest: 'laden with all kinds of food' for a great feast suggests loaded/full. 'Covered with a cloth' is a plausible table-related lure but not supported by the text. The skill is tested reasonably, though the context clue is mainly s7 itself plus the feast setting in s6 and s8. 'Empty' is clearly wrong since it contradicts 'all kinds of food'."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "fifty-famous-people-t2-023#0",
+     "choice": "Full of something",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -490,25 +587,33 @@
     "evidence": [
      "s7"
     ],
-    "why": "The word \"laden\" is explained by the words about food on the tables in the same sentence."
+    "why": "The word \"laden\" is explained by the nearby phrase \"all kinds of food\"."
+   },
+   {
+    "skill": "words.same-meaning@T2",
+    "evidence": [
+     "s3",
+     "s4"
+    ],
+    "why": "The word \"lad\" means the same as \"boy\" in this sentence about Cyrus."
    }
   ],
   "questions": [
    {
     "skill": "words.context-clues@T2",
-    "prompt": "In \"The tables were to be laden with all kinds of food,\" what does \"laden\" mean?",
-    "answer": "Full of something",
+    "prompt": "In this story, what does \"laden\" mean? Look at the words around it.",
+    "answer": "full of",
     "lures": [
      [
-      "Empty of everything",
+      "empty of",
       "opposite"
      ],
      [
-      "Covered with a cloth",
+      "served to",
       "plausible"
      ],
      [
-      "Put away for later",
+      "kept away from",
       "plausible"
      ]
     ],
@@ -516,10 +621,36 @@
      "s7"
     ],
     "kind": "inferred",
-    "explain": "Sentence s7 says the tables were to hold all kinds of food, so laden means full."
+    "explain": "The tables have all kinds of food on them, so laden means full of food."
+   },
+   {
+    "skill": "words.same-meaning@T2",
+    "prompt": "In this story, which word means the same as \"lad\"?",
+    "answer": "boy",
+    "lures": [
+     [
+      "king",
+      "other-character"
+     ],
+     [
+      "guest",
+      "word-match"
+     ],
+     [
+      "friend",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "Cyrus is a young person who is tall, strong, and handsome, so lad means boy."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -533,41 +664,82 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Passage is suitable for grade 2, though some vocabulary (laden, lad) is advanced; fine for a context-clues question.",
+  "appropriateNote": "Clear, age-suitable passage with no sensitive content.",
   "questions": [
    {
     "n": 1,
-    "choice": "Full of something",
+    "choice": "full of",
     "evidence": [
-     "s7",
-     "s8"
+     "s7"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": false,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "Covered with a cloth",
+      "choice": "empty of",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Put away for later",
+      "choice": "served to",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Empty of everything",
-      "obviousWithoutReading": true
+      "choice": "kept away from",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "Context is modest: 'laden with all kinds of food' for a great feast suggests loaded/full. 'Covered with a cloth' is a plausible table-related lure but not supported by the text. The skill is tested reasonably, though the context clue is mainly s7 itself plus the feast setting in s6 and s8. 'Empty' is clearly wrong since it contradicts 'all kinds of food'."
+    "note": "Tables 'laden with all kinds of food' in a feast context supports 'full of'. 'Laden' is old-fashioned, so context decides. 'Empty of' is the opposite and does not fit the feast."
+   },
+   {
+    "n": 2,
+    "choice": "boy",
+    "evidence": [
+     "s1",
+     "s3",
+     "s4"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": false,
+    "definitionConfirmed": true,
+    "lures": [
+     {
+      "choice": "king",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "guest",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "friend",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'The lad' refers to Cyrus, who is twelve (s1), so 'boy' is the only fit. 'King' is Astyages, and no guests have arrived yet. 'Friend' is weakly plausible but is never used for Cyrus."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
+   "id": "fifty-famous-people-t2-023#1",
+   "choice": "boy",
+   "confidence": 0.9,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
    "id": "fifty-famous-people-t2-023#0",
-   "choice": "Full of something",
+   "choice": "full of",
    "confidence": 0.9,
    "model": {
     "model": "haiku",

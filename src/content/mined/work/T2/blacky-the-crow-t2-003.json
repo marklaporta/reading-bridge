@@ -3,7 +3,7 @@
  "band": "T2",
  "force": [
   "words.context-clues@T2",
-  "structure.story-parts@T2"
+  "words.same-meaning@T2"
  ],
  "previous": [
   {
@@ -390,6 +390,103 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T2",
+      "evidence": [
+       "s4"
+      ],
+      "why": "The word \"exclaimed\" is new, and the words \"as if he were very much surprised\" in the same sentence give its meaning."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T2",
+      "prompt": "In sentence 4, what does \"exclaimed\" mean?",
+      "answer": "To shout out in a surprised way",
+      "lures": [
+       [
+        "To say something in a calm, quiet way",
+        "opposite"
+       ],
+       [
+        "To hide quietly from the hunters",
+        "plausible"
+       ],
+       [
+        "To fly high above the water",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "Blacky acts as if he is very surprised, so \"exclaimed\" means he said it loudly with surprise."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "To shout out in a surprised way",
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "To hide quietly from the hunters",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "To fly high above the water",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "To say something in a calm, quiet way",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The exclamation mark in s3 and the phrase 'as if he were very much surprised' in s4 support the meaning. The calm, quiet lure is plausible without the text but is contradicted by the context. Only one choice fits, so the question works as a context-clues item. Note: Blacky was only pretending to be surprised, but 'shout out in a surprised way' still matches how he spoke."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "blacky-the-crow-t2-003#0",
+     "choice": "To shout out in a surprised way",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -399,40 +496,44 @@
   },
   "skills": [
    {
-    "skill": "words.context-clues@T2",
+    "skill": "words.same-meaning@T2",
     "evidence": [
+     "s3",
      "s4"
     ],
-    "why": "The word \"exclaimed\" is new, and the words \"as if he were very much surprised\" in the same sentence give its meaning."
+    "why": "The word \"exclaimed\" is less common, and the sentence shows Blacky speaking with surprise, so a reader can match it to a simple word for speaking loudly."
    }
   ],
   "questions": [
    {
-    "skill": "words.context-clues@T2",
-    "prompt": "In sentence 4, what does \"exclaimed\" mean?",
-    "answer": "To shout out in a surprised way",
+    "skill": "words.same-meaning@T2",
+    "prompt": "Which word means the same as \"exclaimed\" in this story?",
+    "answer": "shouted",
     "lures": [
      [
-      "To say something in a calm, quiet way",
+      "whispered",
       "opposite"
      ],
      [
-      "To hide quietly from the hunters",
+      "asked",
       "plausible"
      ],
      [
-      "To fly high above the water",
-      "not-in-text"
+      "sighed",
+      "plausible"
      ]
     ],
     "evidence": [
+     "s3",
      "s4"
     ],
     "kind": "inferred",
-    "explain": "Blacky acts as if he is very surprised, so \"exclaimed\" means he said it loudly with surprise."
+    "word": "exclaimed",
+    "explain": "Blacky spoke loudly with surprise when he said \"You don't say so!\", so \"exclaimed\" means shouted."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -450,7 +551,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "To shout out in a surprised way",
+    "choice": "shouted",
     "evidence": [
      "s3",
      "s4"
@@ -458,21 +559,24 @@
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": false,
     "lures": [
      {
-      "choice": "To hide quietly from the hunters",
-      "obviousWithoutReading": true
+      "choice": "asked",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "To fly high above the water",
-      "obviousWithoutReading": true
+      "choice": "sighed",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "To say something in a calm, quiet way",
+      "choice": "whispered",
       "obviousWithoutReading": false
      }
     ],
-    "note": "The exclamation mark in s3 and the phrase 'as if he were very much surprised' in s4 support the meaning. The calm, quiet lure is plausible without the text but is contradicted by the context. Only one choice fits, so the question works as a context-clues item. Note: Blacky was only pretending to be surprised, but 'shout out in a surprised way' still matches how he spoke."
+    "note": "'Exclaimed' means to cry out suddenly, and 'shouted' is the closest match. Blacky's line 'You don't say so!' is a statement with an exclamation mark, so 'asked' does not fit. 'Sighed' and 'whispered' don't fit a surprised outcry. The word has one common meaning and the passage doesn't define it, so context only supports the answer. 'Said' would be a safer synonym than 'shouted', but 'shouted' is still the only defensible choice."
    }
   ]
  },
@@ -480,8 +584,8 @@
  "noPassage": [
   {
    "id": "blacky-the-crow-t2-003#0",
-   "choice": "To shout out in a surprised way",
-   "confidence": 0.9,
+   "choice": "shouted",
+   "confidence": 0.85,
    "model": {
     "model": "haiku",
     "effort": "low"

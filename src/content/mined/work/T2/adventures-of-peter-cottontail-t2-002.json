@@ -3,7 +3,7 @@
  "band": "T2",
  "force": [
   "words.context-clues@T2",
-  "structure.story-parts@T2"
+  "words.same-meaning@T2"
  ],
  "previous": [
   {
@@ -474,6 +474,106 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T2",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "why": "The word \"exclaimed\" is explained by the exclamation mark in Peter's quoted words, which show how he spoke."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T2",
+      "prompt": "In this story, what does \"exclaimed\" mean?",
+      "answer": "said with strong feeling",
+      "lures": [
+       [
+        "whispered very quietly",
+        "opposite"
+       ],
+       [
+        "asked a question",
+        "plausible"
+       ],
+       [
+        "talked with his mouth full",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Peter's words end with an exclamation mark, so he said them with strong feeling."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "said with strong feeling",
+      "evidence": [
+       "s2",
+       "s3",
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "whispered very quietly",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "talked with his mouth full",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "asked a question",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Exclamation marks and Peter's eager, teasing words show strong feeling. 'Talked with his mouth full' is a lure from s8, which describes Johnny Chuck, not Peter. 'Asked a question' is wrong because Peter's words are a statement, not a question. 'Whispered very quietly' does not fit the exclamation mark. The context supports only one answer."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "adventures-of-peter-cottontail-t2-002#0",
+     "choice": "said with strong feeling",
+     "confidence": 0.8,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -485,40 +585,70 @@
    {
     "skill": "words.context-clues@T2",
     "evidence": [
-     "s2",
+     "s8"
+    ],
+    "why": "The word 'briefly' is explained by the phrase 'talking with his mouth full,' which shows Johnny is speaking in a short, quick way."
+   },
+   {
+    "skill": "words.same-meaning@T2",
+    "evidence": [
      "s3"
     ],
-    "why": "The word \"exclaimed\" is explained by the exclamation mark in Peter's quoted words, which show how he spoke."
+    "why": "'Exclaimed' means 'cried out with feeling,' and the word 'shouted' is a simple single-word match."
    }
   ],
   "questions": [
    {
     "skill": "words.context-clues@T2",
-    "prompt": "In this story, what does \"exclaimed\" mean?",
-    "answer": "said with strong feeling",
+    "prompt": "What does the word \"briefly\" mean here?",
+    "answer": "In just a few words",
     "lures": [
      [
-      "whispered very quietly",
-      "opposite"
-     ],
-     [
-      "asked a question",
+      "In a loud voice",
       "plausible"
      ],
      [
-      "talked with his mouth full",
+      "After a long talk",
+      "opposite"
+     ],
+     [
+      "Very slowly and quietly",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s8"
+    ],
+    "kind": "inferred",
+    "explain": "Johnny says only a little, and the words 'talking with his mouth full' show he is not making a long speech."
+   },
+   {
+    "skill": "words.same-meaning@T2",
+    "prompt": "Which word means the same as \"exclaimed\" in this story?",
+    "answer": "shouted",
+    "lures": [
+     [
+      "whispered",
+      "opposite"
+     ],
+     [
+      "wondered",
+      "plausible"
+     ],
+     [
+      "yawned",
       "other-character"
      ]
     ],
     "evidence": [
-     "s2",
      "s3"
     ],
-    "kind": "inferred",
-    "explain": "Peter's words end with an exclamation mark, so he said them with strong feeling."
+    "kind": "stated",
+    "explain": "Peter says the words with strong feeling, so 'shouted' means the same as 'exclaimed' here."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -532,34 +662,64 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The passage is a lively, simple exchange between Peter and Johnny Chuck and suits grade 2.",
   "questions": [
    {
     "n": 1,
-    "choice": "said with strong feeling",
+    "choice": "In just a few words",
     "evidence": [
-     "s2",
-     "s3",
-     "s4"
+     "s8"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": false,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "whispered very quietly",
+      "choice": "Very slowly and quietly",
       "obviousWithoutReading": false
      },
      {
-      "choice": "talked with his mouth full",
+      "choice": "After a long talk",
       "obviousWithoutReading": false
      },
      {
-      "choice": "asked a question",
+      "choice": "In a loud voice",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Exclamation marks and Peter's eager, teasing words show strong feeling. 'Talked with his mouth full' is a lure from s8, which describes Johnny Chuck, not Peter. 'Asked a question' is wrong because Peter's words are a statement, not a question. 'Whispered very quietly' does not fit the exclamation mark. The context supports only one answer."
+    "note": "Johnny's whole reply is the two words \"I am,\" which shows the short answer. \"Briefly\" is a bit hard for grade 2, but the context supports it. The lures are all plausible to a child who doesn't know the word."
+   },
+   {
+    "n": 2,
+    "choice": "shouted",
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": false,
+    "lures": [
+     {
+      "choice": "wondered",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "yawned",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "whispered",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "\"Exclaimed\" means to cry out, and the exclamation mark in s2 supports that. \"Shouted\" is the closest choice. \"Yawned\" is not a way of speaking, and Johnny does it in s7. \"Wondered\" and \"whispered\" are weaker fits, but a child who doesn't know the word could still pick them."
    }
   ]
  },
@@ -567,8 +727,17 @@
  "noPassage": [
   {
    "id": "adventures-of-peter-cottontail-t2-002#0",
-   "choice": "said with strong feeling",
+   "choice": "In just a few words",
    "confidence": 0.8,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "adventures-of-peter-cottontail-t2-002#1",
+   "choice": "shouted",
+   "confidence": 0.9,
    "model": {
     "model": "haiku",
     "effort": "low"

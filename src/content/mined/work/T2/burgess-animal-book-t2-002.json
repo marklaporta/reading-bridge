@@ -2,7 +2,8 @@
  "id": "burgess-animal-book-t2-002",
  "band": "T2",
  "force": [
-  "words.context-clues@T2"
+  "words.context-clues@T2",
+  "words.same-meaning@T2"
  ],
  "previous": [
   {
@@ -459,6 +460,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T2",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The word \"timid\" is explained by the nearby phrase \"still fearful\" in the same sentence."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T2",
+      "prompt": "In this story, what does \"timid\" mean?",
+      "answer": "Easily frightened",
+      "lures": [
+       [
+        "Very brave",
+        "opposite"
+       ],
+       [
+        "Quick to sit down",
+        "other-character"
+       ],
+       [
+        "Often very hungry",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence says some of the timid ones were still fearful, so timid means easily scared."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Easily frightened",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Very brave",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Often very hungry",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Quick to sit down",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "Context 'some of the more timid were still fearful' supports 'easily frightened'. 'Very brave' is the opposite meaning, a plausible lure for a student who misreads, but the text clearly contrasts it with 'fearful'. Only one defensible answer."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "burgess-animal-book-t2-002#0",
+     "choice": "Easily frightened",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -472,25 +569,32 @@
     "evidence": [
      "s1"
     ],
-    "why": "The word \"timid\" is explained by the nearby phrase \"still fearful\" in the same sentence."
+    "why": "The phrase 'still fearful' in the same sentence gives a clue to the meaning of 'timid'."
+   },
+   {
+    "skill": "words.same-meaning@T2",
+    "evidence": [
+     "s4"
+    ],
+    "why": "Here 'discussion' means a talk between people about a question, so 'talk' is the matching word."
    }
   ],
   "questions": [
    {
     "skill": "words.context-clues@T2",
-    "prompt": "In this story, what does \"timid\" mean?",
-    "answer": "Easily frightened",
+    "prompt": "In sentence s1, what does the word 'timid' mean?",
+    "answer": "Shy and easily scared",
     "lures": [
      [
-      "Very brave",
+      "Loud and bold and brave",
       "opposite"
      ],
      [
-      "Quick to sit down",
-      "other-character"
+      "Tired and ready for a nap",
+      "plausible"
      ],
      [
-      "Often very hungry",
+      "Hungry and looking for food",
       "plausible"
      ]
     ],
@@ -498,10 +602,35 @@
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The sentence says some of the timid ones were still fearful, so timid means easily scared."
+    "explain": "Sentence s1 says some of the timid animals were still fearful, so timid means shy and easily scared."
+   },
+   {
+    "skill": "words.same-meaning@T2",
+    "prompt": "In sentence s4, which word means the same as 'discussion'?",
+    "answer": "talk",
+    "lures": [
+     [
+      "decision",
+      "plausible"
+     ],
+     [
+      "lesson",
+      "plausible"
+     ],
+     [
+      "contest",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s4 calls it a little discussion about whether Buster has a tail, which means a talk about it."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -519,7 +648,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "Easily frightened",
+    "choice": "Shy and easily scared",
     "evidence": [
      "s1"
     ],
@@ -528,19 +657,45 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Very brave",
+      "choice": "Tired and ready for a nap",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Often very hungry",
-      "obviousWithoutReading": true
+      "choice": "Loud and bold and brave",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "Quick to sit down",
-      "obviousWithoutReading": true
+      "choice": "Hungry and looking for food",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "Context 'some of the more timid were still fearful' supports 'easily frightened'. 'Very brave' is the opposite meaning, a plausible lure for a student who misreads, but the text clearly contrasts it with 'fearful'. Only one defensible answer."
+    "note": "Context clue 'still fearful' supports 'shy and easily scared'. 'Loud and bold and brave' is ruled out by 'fearful'. Word 'timid' is used in its common sense, so context confirms rather than decides. contextDecides: false; commonLurePlausible: false (no wrong choice is a common meaning of 'timid'); definitionConfirmed: true (the phrase 'still fearful' in s1 confirms the meaning)."
+   },
+   {
+    "n": 2,
+    "choice": "talk",
+    "evidence": [
+     "s4",
+     "s5"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "contest",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "decision",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "lesson",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'Discussion' means a talk about a topic; s5 shows animals sharing differing opinions ('Some say you have, and some say you haven't'). 'Decision' is a plausible lure since no conclusion was reached, but the text shows no decision was made. 'Discussion' is used in its common sense, so contextDecides: false; commonLurePlausible: false (the wrong choices are not common meanings of 'discussion'); definitionConfirmed: true (s4 and s5 describe the talk about whether Buster has a tail). Word may be somewhat hard for grade 2 but is supported by context."
    }
   ]
  },
@@ -548,8 +703,17 @@
  "noPassage": [
   {
    "id": "burgess-animal-book-t2-002#0",
-   "choice": "Easily frightened",
+   "choice": "Shy and easily scared",
    "confidence": 0.95,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "burgess-animal-book-t2-002#1",
+   "choice": "talk",
+   "confidence": 0.8,
    "model": {
     "model": "haiku",
     "effort": "low"

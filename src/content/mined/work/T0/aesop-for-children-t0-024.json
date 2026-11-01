@@ -456,6 +456,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "\"Disgust\" is a less common word, and a simple one-word match fits the sentence."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "What does \"disgust\" mean here?",
+      "answer": "dislike",
+      "lures": [
+       [
+        "liking",
+        "opposite"
+       ],
+       [
+        "anger",
+        "close"
+       ],
+       [
+        "surprise",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The ants shrugged to show they did not like it, so disgust means strong dislike."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A single short sentence works for grade 1, though 'disgust' is a hard word. The shrug gives only light context.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "dislike",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "anger",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "liking",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "surprise",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Disgust means strong dislike, and a shrug fits dislike better than anger or surprise. 'Anger' is a near-miss distractor, since a reader might think disgust is angry, so the question depends on the child knowing the word. The sentence alone gives little context to work out the meaning."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t0-024#0",
+     "choice": "dislike",
+     "confidence": 0.8,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -469,36 +565,38 @@
     "evidence": [
      "s1"
     ],
-    "why": "\"Disgust\" is a less common word, and a simple one-word match fits the sentence."
+    "why": "The word \"disgust\" is less common, and the shrugging in s1 shows its meaning here: strong dislike."
    }
   ],
   "questions": [
    {
     "skill": "words.same-meaning@T0",
-    "prompt": "What does \"disgust\" mean here?",
+    "prompt": "What does disgust mean here?",
+    "word": "disgust",
     "answer": "dislike",
     "lures": [
      [
-      "liking",
+      "joy",
       "opposite"
-     ],
-     [
-      "anger",
-      "close"
      ],
      [
       "surprise",
       "plausible"
+     ],
+     [
+      "fear",
+      "close"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The ants shrugged to show they did not like it, so disgust means strong dislike."
+    "explain": "In s1 the ants shrug their shoulders, which shows they strongly dislike something."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -512,7 +610,7 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "A single short sentence works for grade 1, though 'disgust' is a hard word. The shrug gives only light context.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
@@ -521,23 +619,23 @@
      "s1"
     ],
     "oneAnswer": true,
-    "levelOk": true,
+    "levelOk": false,
     "skillOk": true,
     "lures": [
      {
-      "choice": "anger",
-      "obviousWithoutReading": false
+      "choice": "joy",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "liking",
-      "obviousWithoutReading": true
+      "choice": "fear",
+      "obviousWithoutReading": false
      },
      {
       "choice": "surprise",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Disgust means strong dislike, and a shrug fits dislike better than anger or surprise. 'Anger' is a near-miss distractor, since a reader might think disgust is angry, so the question depends on the child knowing the word. The sentence alone gives little context to work out the meaning."
+    "note": "Disgust is a hard word for grade 1, and the one sentence gives little context beyond the shrug. Dislike is the best fit, but fear and surprise are weakly plausible. Also, the question asks what 'disgust' means, but it is a noun and 'dislike' is a looser match than a strict synonym. Contains no common literal-meaning lure, and the passage does not rule out other meanings. Consider adding more context and a clearer, easier word. contextDecides: false; commonLurePlausible: false; definitionConfirmed: false."
    }
   ]
  },
@@ -546,7 +644,7 @@
   {
    "id": "aesop-for-children-t0-024#0",
    "choice": "dislike",
-   "confidence": 0.8,
+   "confidence": 0.85,
    "model": {
     "model": "haiku",
     "effort": "low"

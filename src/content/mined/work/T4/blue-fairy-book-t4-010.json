@@ -2,7 +2,8 @@
  "id": "blue-fairy-book-t4-010",
  "band": "T4",
  "force": [
-  "words.non-literal@T4"
+  "words.non-literal@T4",
+  "words.multiple-meaning@T4"
  ],
  "previous": [
   {
@@ -476,6 +477,105 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T4",
+      "evidence": [
+       "s15"
+      ],
+      "why": "The idiom 'send in their papers' does not mean mailing documents; it means resigning, and the context of fearing the tailor supports this."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T4",
+      "prompt": "The officers decide to \"all to send in their papers.\" What does this phrase really mean here?",
+      "answer": "They will quit their jobs in the army",
+      "lures": [
+       [
+        "They will mail letters about the tailor",
+        "literal"
+       ],
+       [
+        "They will hand the King a list of complaints",
+        "plausible"
+       ],
+       [
+        "They will ask the King for new orders",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s15",
+       "s16"
+      ],
+      "kind": "inferred",
+      "explain": "The officers fear the tailor and say they cannot stay near him, so sending in their papers means resigning."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "They will quit their jobs in the army",
+      "evidence": [
+       "s15",
+       "s16",
+       "s17"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "They will hand the King a list of complaints",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "They will mail letters about the tailor",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "They will ask the King for new orders",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The idiom 'send in their papers' means to resign, and the text supports this: s17 says the King was grieved at 'losing all his faithful servants,' and s16 shows they refuse to stay near the tailor. Only the resignation reading fits. Lures are plausible to someone who hasn't read the text; none is absurd. The idiom is somewhat old-fashioned but is decodable from context at this level."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "blue-fairy-book-t4-010#0",
+     "choice": "They will quit their jobs in the army",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -489,26 +589,33 @@
     "evidence": [
      "s15"
     ],
-    "why": "The idiom 'send in their papers' does not mean mailing documents; it means resigning, and the context of fearing the tailor supports this."
+    "why": "'Send in their papers' is an idiom for quitting, and the officers' fear in s11-s16 makes the meaning clear."
+   },
+   {
+    "skill": "words.multiple-meaning@T4",
+    "evidence": [
+     "s6"
+    ],
+    "why": "'Secure' is used in the sense of 'get', not the common sense of 'make safe', and s6-s7 show the King wants to hire the tailor."
    }
   ],
   "questions": [
    {
     "skill": "words.non-literal@T4",
-    "prompt": "The officers decide to \"all to send in their papers.\" What does this phrase really mean here?",
-    "answer": "They will quit their jobs in the army",
+    "prompt": "The officers decide \"to go in a body to the King, and all to send in their papers.\" What does \"send in their papers\" mean here?",
+    "answer": "Quit their jobs in the army",
     "lures": [
      [
-      "They will mail letters about the tailor",
+      "Mail letters to the King",
       "literal"
      ],
      [
-      "They will hand the King a list of complaints",
+      "Ask the King for new orders",
       "plausible"
      ],
      [
-      "They will ask the King for new orders",
-      "plausible"
+      "Write down what the tailor did",
+      "word-match"
      ]
     ],
     "evidence": [
@@ -516,10 +623,37 @@
      "s16"
     ],
     "kind": "inferred",
-    "explain": "The officers fear the tailor and say they cannot stay near him, so sending in their papers means resigning."
+    "explain": "The officers fear the tailor and say they cannot stay, so sending in their papers means resigning."
+   },
+   {
+    "skill": "words.multiple-meaning@T4",
+    "word": "secure",
+    "prompt": "The people say it would be well to \"secure him at any price.\" What does \"secure\" most nearly mean here?",
+    "answer": "Win the help of",
+    "lures": [
+     [
+      "Keep safe from harm",
+      "close"
+     ],
+     [
+      "Lock up behind a door",
+      "plausible"
+     ],
+     [
+      "Tie down with a rope",
+      "literal"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s7"
+    ],
+    "kind": "inferred",
+    "explain": "The King then offers the tailor a job in the army, so 'secure' means to get him on their side."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -533,11 +667,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The passage is fine for ages 9 to 11. The old-fashioned wording does not get in the way of the two questions.",
   "questions": [
    {
     "n": 1,
-    "choice": "They will quit their jobs in the army",
+    "choice": "Quit their jobs in the army",
     "evidence": [
      "s15",
      "s16",
@@ -548,19 +682,51 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "They will hand the King a list of complaints",
+      "choice": "Ask the King for new orders",
       "obviousWithoutReading": false
      },
      {
-      "choice": "They will mail letters about the tailor",
+      "choice": "Mail letters to the King",
       "obviousWithoutReading": false
      },
      {
-      "choice": "They will ask the King for new orders",
-      "obviousWithoutReading": false
+      "choice": "Write down what the tailor did",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "The idiom 'send in their papers' means to resign, and the text supports this: s17 says the King was grieved at 'losing all his faithful servants,' and s16 shows they refuse to stay near the tailor. Only the resignation reading fits. Lures are plausible to someone who hasn't read the text; none is absurd. The idiom is somewhat old-fashioned but is decodable from context at this level."
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
+    "note": "This is an idiom for resigning. The officers say they cannot hold out against the tailor, and the King is grieved at 'losing all his faithful servants'. That confirms they are quitting. 'Mail letters' is the literal-reading lure, and a reader who has not read the text could pick it."
+   },
+   {
+    "n": 2,
+    "choice": "Win the help of",
+    "evidence": [
+     "s6",
+     "s7"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Keep safe from harm",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Lock up behind a door",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Tie down with a rope",
+      "obviousWithoutReading": true
+     }
+    ],
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
+    "note": "Here 'secure' means to obtain or gain. The King sends a courtier to offer the tailor a commission in the army (s7), which fits 'win the help of'. 'Keep safe from harm' is the common-meaning lure, and nothing in the passage supports it."
    }
   ]
  },
@@ -568,8 +734,17 @@
  "noPassage": [
   {
    "id": "blue-fairy-book-t4-010#0",
-   "choice": "They will quit their jobs in the army",
-   "confidence": 0.9,
+   "choice": "Quit their jobs in the army",
+   "confidence": 0.8,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "blue-fairy-book-t4-010#1",
+   "choice": "Win the help of",
+   "confidence": 0.6,
    "model": {
     "model": "haiku",
     "effort": "low"

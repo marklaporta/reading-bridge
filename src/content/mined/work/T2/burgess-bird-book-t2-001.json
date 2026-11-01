@@ -473,6 +473,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T2",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The word \"quarrelsome\" in s3 is explained by the phrase \"fond of fighting\" in the same sentence."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T2",
+      "prompt": "What does \"quarrelsome\" mean in this story?",
+      "answer": "Likes to fight",
+      "lures": [
+       [
+        "Shy and quiet",
+        "opposite"
+       ],
+       [
+        "Likes to sing",
+        "plausible"
+       ],
+       [
+        "Fond of the house",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Sentence s3 says Mrs. Bully is as quarrelsome and as fond of fighting as Bully himself."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Likes to fight",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Likes to sing",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Shy and quiet",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Fond of the house",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "S3 pairs 'quarrelsome' with 'fond of fighting', which gives a clear context clue. 'Fond of the house' is a mild lure because 'fond' appears in the text, but the house is never described as something she loves, so it is not defensible. Only one answer works."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "burgess-bird-book-t2-001#0",
+     "choice": "Likes to fight",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -486,36 +582,37 @@
     "evidence": [
      "s3"
     ],
-    "why": "The word \"quarrelsome\" in s3 is explained by the phrase \"fond of fighting\" in the same sentence."
+    "why": "The word \"quarrelsome\" is explained by the phrase \"as fond of fighting as is Bully himself\" in the same sentence."
    }
   ],
   "questions": [
    {
     "skill": "words.context-clues@T2",
-    "prompt": "What does \"quarrelsome\" mean in this story?",
-    "answer": "Likes to fight",
+    "prompt": "Word: \"quarrelsome\". What does \"quarrelsome\" mean in this story?",
+    "answer": "Likes to argue and fight",
     "lures": [
      [
-      "Shy and quiet",
+      "Likes to stay quiet and calm",
       "opposite"
      ],
      [
-      "Likes to sing",
+      "Likes to play with other birds",
       "plausible"
      ],
      [
-      "Fond of the house",
-      "word-match"
+      "Likes to hop away fast",
+      "other-character"
      ]
     ],
     "evidence": [
      "s3"
     ],
-    "kind": "stated",
-    "explain": "Sentence s3 says Mrs. Bully is as quarrelsome and as fond of fighting as Bully himself."
+    "kind": "inferred",
+    "explain": "Sentence 3 says Mrs. Bully is \"fond of fighting,\" which shows that quarrelsome means liking to argue and fight."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -533,7 +630,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "Likes to fight",
+    "choice": "Likes to argue and fight",
     "evidence": [
      "s3"
     ],
@@ -542,19 +639,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Likes to sing",
+      "choice": "Likes to hop away fast",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Likes to stay quiet and calm",
       "obviousWithoutReading": true
      },
      {
-      "choice": "Shy and quiet",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "Fond of the house",
+      "choice": "Likes to play with other birds",
       "obviousWithoutReading": false
      }
     ],
-    "note": "S3 pairs 'quarrelsome' with 'fond of fighting', which gives a clear context clue. 'Fond of the house' is a mild lure because 'fond' appears in the text, but the house is never described as something she loves, so it is not defensible. Only one answer works."
+    "note": "Sentence 3 restates the meaning with 'as quarrelsome and as fond of fighting', so the context confirms 'argue and fight'. The word is used in its ordinary sense, so context does not need to decide between meanings. contextDecides: false. commonLurePlausible: false, since no wrong choice is the word's common or literal meaning. definitionConfirmed: true."
    }
   ]
  },
@@ -562,8 +659,8 @@
  "noPassage": [
   {
    "id": "burgess-bird-book-t2-001#0",
-   "choice": "Likes to fight",
-   "confidence": 0.85,
+   "choice": "Likes to argue and fight",
+   "confidence": 0.95,
    "model": {
     "model": "haiku",
     "effort": "low"

@@ -4,7 +4,104 @@
  "force": [
   "words.same-meaning@T0"
  ],
- "previous": [],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The word \"nearer\" is less common, and a child can match it to \"closer\" using the sentence's meaning."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "Which word means the same as \"nearer\"?",
+      "answer": "closer",
+      "lures": [
+       [
+        "farther",
+        "opposite"
+       ],
+       [
+        "faster",
+        "plausible"
+       ],
+       [
+        "little",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence says the Mouse comes a little nearer, so \"closer\" fits the meaning."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "closer",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "faster",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "little",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "farther",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Closer' is the only synonym of 'nearer'. 'Farther' is an antonym, 'faster' is a different idea, and 'little' is another word in the sentence. The lures are plausible distractors, not absurd. The question tests vocabulary and is answerable by word knowledge with the sentence as context."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "story-of-miss-moppet-t0-002#0",
+     "choice": "closer",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -16,13 +113,13 @@
     "evidence": [
      "s1"
     ],
-    "why": "The word \"nearer\" is less common, and a child can match it to \"closer\" using the sentence's meaning."
+    "why": "The word \"nearer\" is a less common word, and the sentence shows the Mouse moving closer, which fixes its meaning here."
    }
   ],
   "questions": [
    {
     "skill": "words.same-meaning@T0",
-    "prompt": "Which word means the same as \"nearer\"?",
+    "prompt": "What does \"nearer\" mean here?",
     "answer": "closer",
     "lures": [
      [
@@ -30,22 +127,23 @@
       "opposite"
      ],
      [
-      "faster",
-      "plausible"
+      "nearby",
+      "close"
      ],
      [
-      "little",
-      "word-match"
+      "slower",
+      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The sentence says the Mouse comes a little nearer, so \"closer\" fits the meaning."
+    "explain": "The Mouse comes a little nearer, so it is getting closer, not farther away."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -70,21 +168,24 @@
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "faster",
+      "choice": "nearby",
       "obviousWithoutReading": false
      },
      {
-      "choice": "little",
-      "obviousWithoutReading": false
+      "choice": "slower",
+      "obviousWithoutReading": true
      },
      {
       "choice": "farther",
       "obviousWithoutReading": false
      }
     ],
-    "note": "'Closer' is the only synonym of 'nearer'. 'Farther' is an antonym, 'faster' is a different idea, and 'little' is another word in the sentence. The lures are plausible distractors, not absurd. The question tests vocabulary and is answerable by word knowledge with the sentence as context."
+    "note": "\"Comes a little nearer\" means the Mouse moves closer. \"Nearby\" is a loose synonym but not a comparative, so it doesn't fit \"a little ___\". \"Farther\" is the opposite and is ruled out by \"comes\". The word is used in its ordinary sense, so context doesn't decide the meaning. The item works as a basic same-meaning check. Consider replacing \"nearby\" with a less close synonym to avoid any dispute."
    }
   ]
  },
@@ -93,7 +194,7 @@
   {
    "id": "story-of-miss-moppet-t0-002#0",
    "choice": "closer",
-   "confidence": 0.95,
+   "confidence": 0.6,
    "model": {
     "model": "haiku",
     "effort": "low"

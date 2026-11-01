@@ -2,7 +2,6 @@
  "id": "mcguffey-second-reader-t0-005",
  "band": "T0",
  "force": [
-  "characters.who-feels@T0",
   "words.same-meaning@T0"
  ],
  "previous": [
@@ -262,6 +261,23 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -269,15 +285,98 @@
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "words.same-meaning@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The word 'whistles' is used for the sound the wind makes, so the sentence supports a same-meaning question about it."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "words.same-meaning@T0",
+    "prompt": "What does \"whistles\" mean here?",
+    "answer": "howls",
+    "lures": [
+     [
+      "stops",
+      "opposite"
+     ],
+     [
+      "freezes",
+      "plausible"
+     ],
+     [
+      "melts",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The wind moves through the branches and makes a high sound, so 'whistles' means makes a high sound, like 'howls'."
+   }
+  ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "haiku",
    "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "howls",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": false,
+    "lures": [
+     {
+      "choice": "melts",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "stops",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "freezes",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Only 'howls' is a sound word, so it is the one defensible synonym for wind that whistles. 'Freezes' may tempt a child who picks from the word 'cold', but it does not mean 'whistles'. The sentence does not define 'whistles', and the word is used in its ordinary sound-making sense, so the passage does not decide the meaning. No wrong choice is the word's common literal meaning."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "mcguffey-second-reader-t0-005#0",
+   "choice": "howls",
+   "confidence": 0.4,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
 }

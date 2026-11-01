@@ -482,6 +482,105 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T4",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "why": "The word 'particulars' is explained by nearby clues: Heidi gave a 'minute account of everything' and knew 'all that went on', so she told exact details."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T4",
+      "prompt": "In the story, Heidi gave grandmamma \"exact particulars of what grandmother had and had not to eat.\" What does \"particulars\" mean?",
+      "answer": "small facts",
+      "lures": [
+       [
+        "strict rules",
+        "plausible"
+       ],
+       [
+        "sad stories",
+        "plausible"
+       ],
+       [
+        "kind wishes",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Heidi gave a 'minute account of everything' and knew 'all that went on', so 'exact particulars' means small facts."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The passage suits readers aged 9 to 11. It is a warm, simple scene with no troubling content.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "small facts",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "sad stories",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "kind wishes",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "strict rules",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Context clues: s2 says Heidi gave a \"minute account of everything,\" and s3 says she gave \"exact particulars\" of what grandmother ate. Together these point to detailed facts. \"Small facts\" is a simple paraphrase of \"details\" and is the only choice the text supports. \"Sad stories\" is tempting because grandmother's situation is sad, and \"strict rules\" could tempt a reader who fixes on \"had and had not.\" Neither fits Heidi giving an account of what she knew."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "heidi-t4-008#0",
+     "choice": "small facts",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -496,25 +595,26 @@
      "s2",
      "s3"
     ],
-    "why": "The word 'particulars' is explained by nearby clues: Heidi gave a 'minute account of everything' and knew 'all that went on', so she told exact details."
+    "why": "Heidi knew everything that went on and gave 'exact particulars', so the nearby sentences show 'minute' means very detailed, not a short time."
    }
   ],
   "questions": [
    {
     "skill": "words.context-clues@T4",
-    "prompt": "In the story, Heidi gave grandmamma \"exact particulars of what grandmother had and had not to eat.\" What does \"particulars\" mean?",
-    "answer": "small facts",
+    "word": "minute",
+    "prompt": "Heidi gave grandmamma \"a minute account of everything.\" What does \"minute\" mean here?",
+    "answer": "very detailed",
     "lures": [
      [
-      "strict rules",
+      "very short",
       "plausible"
      ],
      [
-      "sad stories",
+      "very sad",
       "plausible"
      ],
      [
-      "kind wishes",
+      "very proud",
       "plausible"
      ]
     ],
@@ -523,10 +623,11 @@
      "s3"
     ],
     "kind": "inferred",
-    "explain": "Heidi gave a 'minute account of everything' and knew 'all that went on', so 'exact particulars' means small facts."
+    "explain": "Heidi knew all that went on and gave exact particulars of what grandmother ate, so her account was full of small details."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -540,11 +641,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage suits readers aged 9 to 11. It is a warm, simple scene with no troubling content.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "small facts",
+    "choice": "very detailed",
     "evidence": [
      "s2",
      "s3"
@@ -552,21 +653,24 @@
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "sad stories",
+      "choice": "very sad",
       "obviousWithoutReading": false
      },
      {
-      "choice": "kind wishes",
-      "obviousWithoutReading": true
+      "choice": "very proud",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "strict rules",
+      "choice": "very short",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Context clues: s2 says Heidi gave a \"minute account of everything,\" and s3 says she gave \"exact particulars\" of what grandmother ate. Together these point to detailed facts. \"Small facts\" is a simple paraphrase of \"details\" and is the only choice the text supports. \"Sad stories\" is tempting because grandmother's situation is sad, and \"strict rules\" could tempt a reader who fixes on \"had and had not.\" Neither fits Heidi giving an account of what she knew."
+    "note": "Here 'minute' means tiny in detail, an older sense than the common time unit. Heidi 'knew all that went on' (s2) and gave 'exact particulars' (s3), so 'very detailed' fits. 'Very short' is a good lure from the common sense of 'minute' and is ruled out by this context. Neither 'very sad' nor 'very proud' is absurd, but nothing in the text supports them."
    }
   ]
  },
@@ -574,8 +678,8 @@
  "noPassage": [
   {
    "id": "heidi-t4-008#0",
-   "choice": "small facts",
-   "confidence": 0.9,
+   "choice": "very detailed",
+   "confidence": 0.85,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -585,7 +689,7 @@
  "retag": {
   "0": {
    "from": "words.context-clues@T4",
-   "target": "words.context-clues@T4",
+   "target": "words.multiple-meaning@T4",
    "model": {
     "model": "haiku",
     "effort": "low"

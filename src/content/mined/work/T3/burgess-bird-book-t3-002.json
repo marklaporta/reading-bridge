@@ -464,6 +464,105 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T3",
+      "evidence": [
+       "s10",
+       "s12"
+      ],
+      "why": "The word 'paused' is explained by the nearby description of Welcome standing still to listen."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T3",
+      "prompt": "In sentence 12, what does \"paused\" mean?",
+      "answer": "Stopped for a little while",
+      "lures": [
+       [
+        "Ran faster and faster",
+        "opposite"
+       ],
+       [
+        "Waited quietly for a long time",
+        "close"
+       ],
+       [
+        "Flew up into the tree",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s10",
+       "s12"
+      ],
+      "kind": "inferred",
+      "explain": "In sentence 10 Welcome stood still to listen, and in sentence 12 he paused the same way before going on."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Passage is suitable for grade 3; the question targets a word in context.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Stopped for a little while",
+      "evidence": [
+       "s12",
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Ran faster and faster",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Waited quietly for a long time",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Flew up into the tree",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Context in s12 ('ran on a few steps, then once more paused to listen') and s10 ('ran a few steps, and then stood still...listening') shows paused means a brief stop. 'Waited quietly for a long time' is a near-miss, but the quick sequence of running and stopping makes 'a little while' the only defensible answer. 'Ran faster' contradicts stopping, and 'Flew up into the tree' is not supported by the text, but none are absurd without reading."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "burgess-bird-book-t3-002#0",
+     "choice": "Stopped for a little while",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -475,40 +574,39 @@
    {
     "skill": "words.context-clues@T3",
     "evidence": [
-     "s10",
-     "s12"
+     "s11"
     ],
-    "why": "The word 'paused' is explained by the nearby description of Welcome standing still to listen."
+    "why": "The word \"presently\" is used in an older sense, and the sentence shows it means after a short time, following the tug on the ground."
    }
   ],
   "questions": [
    {
     "skill": "words.context-clues@T3",
-    "prompt": "In sentence 12, what does \"paused\" mean?",
-    "answer": "Stopped for a little while",
+    "prompt": "Read this sentence: \"Then he reached down and tugged at something, and presently out of the ground came a long, wriggling angleworm.\" What does \"presently\" mean here?",
+    "answer": "after a short time",
     "lures": [
      [
-      "Ran faster and faster",
-      "opposite"
+      "right now",
+      "plausible"
      ],
      [
-      "Waited quietly for a long time",
+      "at that very moment",
       "close"
      ],
      [
-      "Flew up into the tree",
+      "in a slow, careful way",
       "plausible"
      ]
     ],
     "evidence": [
-     "s10",
-     "s12"
+     "s11"
     ],
     "kind": "inferred",
-    "explain": "In sentence 10 Welcome stood still to listen, and in sentence 12 he paused the same way before going on."
+    "explain": "The worm comes out after Robin tugs, so \"presently\" means after a short time, not at once."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -522,33 +620,35 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Passage is suitable for grade 3; the question targets a word in context.",
+  "appropriateNote": "The passage is suitable for grade 3. It is a gentle nature scene with a fun bird narrator.",
   "questions": [
    {
     "n": 1,
-    "choice": "Stopped for a little while",
+    "choice": "after a short time",
     "evidence": [
-     "s12",
-     "s10"
+     "s11"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": false,
     "lures": [
      {
-      "choice": "Ran faster and faster",
+      "choice": "at that very moment",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Waited quietly for a long time",
+      "choice": "right now",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Flew up into the tree",
+      "choice": "in a slow, careful way",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Context in s12 ('ran on a few steps, then once more paused to listen') and s10 ('ran a few steps, and then stood still...listening') shows paused means a brief stop. 'Waited quietly for a long time' is a near-miss, but the quick sequence of running and stopping makes 'a little while' the only defensible answer. 'Ran faster' contradicts stopping, and 'Flew up into the tree' is not supported by the text, but none are absurd without reading."
+    "note": "\"Presently\" here has the older meaning of 'soon' or 'before long'. The tugging comes first, and the worm comes out a little later. The sentence only weakly confirms this, so 'at that very moment' could tempt a careful reader. 'Right now' is the modern 'currently' sense, which is why it works as a lure. 'At that very moment' and 'right now' are close in meaning to each other. Only 'after a short time' matches the standard meaning of 'presently' in this passage. The word is hard for grade 3 but suitable for a context-clues item. Consider adding a clearer time cue to the passage, or dropping one of the two near-synonym distractors."
    }
   ]
  },
@@ -556,8 +656,8 @@
  "noPassage": [
   {
    "id": "burgess-bird-book-t3-002#0",
-   "choice": "Stopped for a little while",
-   "confidence": 0.9,
+   "choice": "after a short time",
+   "confidence": 0.8,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -567,7 +667,7 @@
  "retag": {
   "0": {
    "from": "words.context-clues@T3",
-   "target": "words.context-clues@T3",
+   "target": "words.multiple-meaning@T3",
    "model": {
     "model": "haiku",
     "effort": "low"

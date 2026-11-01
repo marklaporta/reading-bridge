@@ -2,7 +2,7 @@
  "id": "mcguffey-second-reader-t2-001",
  "band": "T2",
  "force": [
-  "structure.story-parts@T2"
+  "words.non-literal@T2"
  ],
  "previous": [
   {
@@ -460,6 +460,104 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "structure.story-parts@T2",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The opening sets up the problem: Lucy asks Herbert for a favor, and that request starts the story."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "structure.story-parts@T2",
+      "prompt": "What did Lucy ask Herbert to do?",
+      "answer": "She asked him to peel her orange",
+      "lures": [
+       [
+        "She asked him to read her a book",
+        "plausible"
+       ],
+       [
+        "She asked him to find two sticks",
+        "reported"
+       ],
+       [
+        "She asked him to slice her orange",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentences 1 and 2 say Lucy asked Herbert to peel her orange."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The passage looks like a scan with errors: the paragraph numbers jump from 'I.' to '3.', so paragraph 2 seems to be missing. [s6] also has 'that'!' instead of 'that?'. Because of the gap, Lucy's 'Oh yes!' does not answer anything visible, which could confuse grade-2 readers. Fix these before use. They do not affect Question 1.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "She asked him to peel her orange",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "She asked him to slice her orange",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She asked him to find two sticks",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She asked him to read her a book",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only 'peel her orange' is supported, by Lucy's words in [s1]. The lures work well: Herbert reads a book in [s3], and Herbert, not Lucy, asks for sticks in [s10]. But this is a detail-recall question about one stated fact. It does not test story structure, such as beginning, middle and end, or how events are ordered. A label like key details/recall would fit better."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-second-reader-t2-001#0",
+     "choice": "She asked him to peel her orange",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -469,42 +567,41 @@
   },
   "skills": [
    {
-    "skill": "structure.story-parts@T2",
+    "skill": "words.non-literal@T2",
     "evidence": [
-     "s1",
-     "s2"
+     "s3"
     ],
-    "why": "The opening sets up the problem: Lucy asks Herbert for a favor, and that request starts the story."
+    "why": "The phrase \"at once\" is an idiom meaning right away. Read word for word, it would mean at one time."
    }
   ],
   "questions": [
    {
-    "skill": "structure.story-parts@T2",
-    "prompt": "What did Lucy ask Herbert to do?",
-    "answer": "She asked him to peel her orange",
+    "skill": "words.non-literal@T2",
+    "prompt": "Herbert put down his book \"at once.\" What does \"at once\" mean here?",
+    "answer": "Right away",
     "lures": [
      [
-      "She asked him to read her a book",
+      "All at one time",
+      "literal"
+     ],
+     [
+      "After a long wait",
+      "opposite"
+     ],
+     [
+      "Very quietly",
       "plausible"
-     ],
-     [
-      "She asked him to find two sticks",
-      "reported"
-     ],
-     [
-      "She asked him to slice her orange",
-      "close"
      ]
     ],
     "evidence": [
-     "s1",
-     "s2"
+     "s3"
     ],
-    "kind": "stated",
-    "explain": "Sentences 1 and 2 say Lucy asked Herbert to peel her orange."
+    "kind": "inferred",
+    "explain": "Herbert put his book down as soon as Lucy asked, so \"at once\" means right away."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -512,38 +609,38 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage looks like a scan with errors: the paragraph numbers jump from 'I.' to '3.', so paragraph 2 seems to be missing. [s6] also has 'that'!' instead of 'that?'. Because of the gap, Lucy's 'Oh yes!' does not answer anything visible, which could confuse grade-2 readers. Fix these before use. They do not affect Question 1.",
+  "appropriateNote": "The passage is a fragment (numbering and a stray OCR mark like 'that'!'), but sentence s3 is intact and suits the question.",
   "questions": [
    {
     "n": 1,
-    "choice": "She asked him to peel her orange",
+    "choice": "Right away",
     "evidence": [
-     "s1"
+     "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "She asked him to slice her orange",
+      "choice": "After a long wait",
       "obviousWithoutReading": false
      },
      {
-      "choice": "She asked him to find two sticks",
+      "choice": "Very quietly",
       "obviousWithoutReading": false
      },
      {
-      "choice": "She asked him to read her a book",
+      "choice": "All at one time",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Only 'peel her orange' is supported, by Lucy's words in [s1]. The lures work well: Herbert reads a book in [s3], and Herbert, not Lucy, asks for sticks in [s10]. But this is a detail-recall question about one stated fact. It does not test story structure, such as beginning, middle and end, or how events are ordered. A label like key details/recall would fit better."
+    "note": "'At once' is an idiom. The text says Herbert 'put it down at once' when asked, which supports 'right away'. 'All at one time' is a plausible literal lure, so the item works as a non-literal-language check. contextDecides: true (idiomatic sense, and the literal 'all at one time' reading doesn't fit putting down a book). commonLurePlausible: true. definitionConfirmed: true, since the sentence shows he acted immediately after being asked, though it does not define the phrase directly."
    }
   ]
  },
@@ -551,10 +648,10 @@
  "noPassage": [
   {
    "id": "mcguffey-second-reader-t2-001#0",
-   "choice": "She asked him to peel her orange",
-   "confidence": 0.5,
+   "choice": "Right away",
+   "confidence": 0.95,
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "low"
    }
   }

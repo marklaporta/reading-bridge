@@ -292,6 +292,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fifty-famous-people-t1-026` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | A LESSON IN MANNERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-030` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | OUR FIRST GREAT PAINTER | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-034` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE WHISPERERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-people-t1-035` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-037` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | II | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-041` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE GENERAL AND THE FOX | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-045` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | A CLEVER SLAVE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | removed a bracketed note or footnote marker |
@@ -321,14 +322,17 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `mother-west-winds-children-t1-016` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | DANNY MEADOW MOUSE LEARNS TO LAUGH | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
 | `old-granny-fox-t1-003` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER III Reddy Is Sure Granny Has Lost Her Senses | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-006` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER IV Quacker The Duck Grows Curious | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
+| `old-granny-fox-t1-009` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER IV Quacker The Duck Grows Curious | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-014` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER VIII What Farmer Brown’s Boy Did | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-017` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER IX Reddy Fox Hears About Granny Fox | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-024` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XIII Granny Fox Admits Growing Old | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | modern spelling: every one → everyone |
+| `old-granny-fox-t1-030` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XV Reddy Fights A Battle | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-031` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XVI Reddy Is Made Truly Happy | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-032` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XVII Granny Fox Promises Reddy Bowser’s Dinner | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-035` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XX A Twice Stolen Dinner | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-043` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XXV A Dinner For Two | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-mother-west-wind-t1-002` | T1 | *Old Mother West Wind*, Thornton W. Burgess | CHAPTER III HOW REDDY FOX WAS SURPRISED | [Project Gutenberg](https://www.gutenberg.org/ebooks/2557) | none |
+| `winnie-the-pooh-t1-002` | T1 | *Winnie-the-Pooh*, A. A. Milne | IN WHICH PIGLET MEETS A HEFFALUMP | [Project Gutenberg](https://www.gutenberg.org/ebooks/67098) | none |
 | `mcguffey-eclectic-primer-t2-002` | T2 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXXV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t2-003` | T2 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XLV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-first-reader-t2-001` | T2 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXVI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
@@ -606,6 +610,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `red-fairy-book-t4-006` | T4 | *The Red Fairy Book*, Andrew Lang | IV | [Project Gutenberg](https://www.gutenberg.org/ebooks/540) | none |
 | `wind-in-the-willows-t4-001` | T4 | *The Wind in the Willows*, Kenneth Grahame | “DUCKS’ DITTY.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `wind-in-the-willows-t4-002` | T4 | *The Wind in the Willows*, Kenneth Grahame | “DUCKS’ DITTY.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
+| `wind-in-the-willows-t4-003` | T4 | *The Wind in the Willows*, Kenneth Grahame | “DUCKS’ DITTY.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: to-day → today; modern spelling: to-morrow → tomorrow |
 | `wind-in-the-willows-t4-007` | T4 | *The Wind in the Willows*, Kenneth Grahame | X. THE FURTHER ADVENTURES OF TOAD | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: any one → anyone |
 | `wind-in-the-willows-t4-009` | T4 | *The Wind in the Willows*, Kenneth Grahame | XI. “LIKE SUMMER TEMPESTS CAME HIS TEARS” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `wind-in-the-willows-t4-010` | T4 | *The Wind in the Willows*, Kenneth Grahame | XI. “LIKE SUMMER TEMPESTS CAME HIS TEARS” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: every one → everyone |

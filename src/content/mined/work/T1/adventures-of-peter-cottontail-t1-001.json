@@ -457,6 +457,104 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T1",
+      "evidence": [
+       "s1"
+      ],
+      "why": "\"His heart gave a great leap\" is an idiom for a sudden jolt of surprise. Read word for word, it describes an impossible body action."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T1",
+      "prompt": "What does \"his heart gave a great leap\" mean?",
+      "answer": "He was surprised",
+      "lures": [
+       [
+        "His heart jumped out",
+        "literal"
+       ],
+       [
+        "He felt very calm",
+        "opposite"
+       ],
+       [
+        "He was very tired",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "A heart leaping in s1 shows a sudden surprise, since Peter sees something red in s2."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He was surprised",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "His heart jumped out",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "He was very tired",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "He felt very calm",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "The idiom 'heart gave a great leap' with 'stopped short' and finding something red signals sudden surprise or excitement. 'His heart jumped out' is the literal misreading of the idiom, a plausible lure for young readers but clearly wrong as a meaning since hearts do not leave bodies. 'Very tired' and 'very calm' contradict the sudden, startled action. Tests figurative language well."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "adventures-of-peter-cottontail-t1-001#0",
+     "choice": "He was surprised",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -470,37 +568,37 @@
     "evidence": [
      "s1"
     ],
-    "why": "\"His heart gave a great leap\" is an idiom for a sudden jolt of surprise. Read word for word, it describes an impossible body action."
+    "why": "The idiom \"his heart gave a great leap\" does not mean the heart moved; it shows Peter was startled or excited when he stopped short."
    }
   ],
   "questions": [
    {
     "skill": "words.non-literal@T1",
-    "prompt": "What does \"his heart gave a great leap\" mean?",
-    "answer": "He was surprised",
+    "prompt": "What does \"his heart gave a great leap\" really mean here?",
+    "answer": "He was surprised or excited.",
     "lures": [
      [
-      "His heart jumped out",
+      "His heart really jumped up high.",
       "literal"
      ],
      [
-      "He felt very calm",
+      "He was feeling very calm and relaxed.",
       "opposite"
      ],
      [
-      "He was very tired",
+      "He wanted to jump over the grass.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s1",
-     "s2"
+     "s1"
     ],
     "kind": "inferred",
-    "explain": "A heart leaping in s1 shows a sudden surprise, since Peter sees something red in s2."
+    "explain": "Peter stopped short and his heart leaped, so the phrase shows he was startled or excited by what he saw."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -518,7 +616,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "He was surprised",
+    "choice": "He was surprised or excited.",
     "evidence": [
      "s1",
      "s2"
@@ -528,19 +626,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "His heart jumped out",
-      "obviousWithoutReading": true
+      "choice": "He wanted to jump over the grass.",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "He was very tired",
-      "obviousWithoutReading": true
+      "choice": "His heart really jumped up high.",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "He felt very calm",
+      "choice": "He was feeling very calm and relaxed.",
       "obviousWithoutReading": true
      }
     ],
-    "note": "The idiom 'heart gave a great leap' with 'stopped short' and finding something red signals sudden surprise or excitement. 'His heart jumped out' is the literal misreading of the idiom, a plausible lure for young readers but clearly wrong as a meaning since hearts do not leave bodies. 'Very tired' and 'very calm' contradict the sudden, startled action. Tests figurative language well."
+    "note": "Idiom question. 'Stopped short' and finding something red show a sudden reaction, so surprised or excited fits. The literal option is a plausible lure for a young reader, which suits the skill. The choice 'surprised or excited' joins two feelings, but both fit the idiom and no other choice is close, so one answer is defensible. The words.* fields (contextDecides, commonLurePlausible, definitionConfirmed) are not required here because the skill is words.non-literal, though if used: contextDecides true, commonLurePlausible true, definitionConfirmed false."
    }
   ]
  },
@@ -548,8 +646,8 @@
  "noPassage": [
   {
    "id": "adventures-of-peter-cottontail-t1-001#0",
-   "choice": "He was surprised",
-   "confidence": 0.85,
+   "choice": "He was surprised or excited.",
+   "confidence": 0.8,
    "model": {
     "model": "haiku",
     "effort": "low"

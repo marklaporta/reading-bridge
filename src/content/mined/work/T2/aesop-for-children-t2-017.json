@@ -2,7 +2,8 @@
  "id": "aesop-for-children-t2-017",
  "band": "T2",
  "force": [
-  "words.context-clues@T2"
+  "words.context-clues@T2",
+  "words.non-literal@T2"
  ],
  "previous": [
   {
@@ -471,6 +472,103 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T2",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The hard word \"discomfort\" is explained by the nearby words \"groaning and moaning,\" which show he feels unpleasant pain inside."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T2",
+      "prompt": "In sentence 3, what does \"discomfort\" mean?",
+      "answer": "An uncomfortable, painful feeling",
+      "lures": [
+       [
+        "A feeling of great comfort",
+        "opposite"
+       ],
+       [
+        "A feeling of being hungry",
+        "plausible"
+       ],
+       [
+        "Being stuck inside a basket",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "He is groaning and moaning because of the discomfort inside him, so the word means an unpleasant, painful feeling."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Passage is a simple fable excerpt (the Fox in the basket); suitable for grade 2.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "An uncomfortable, painful feeling",
+      "evidence": [
+       "s3",
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A feeling of great comfort",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A feeling of being hungry",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Being stuck inside a basket",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Context 'groaning and moaning, both from the discomfort inside him' supports a bad physical feeling from overeating. The 'comfort' lure is plausible only if a child ignores the dis- prefix and the groaning context. 'Hungry' is contradicted by 'satisfied' in s1. 'Stuck in a basket' is the other cause named in s3 (anxiety to escape), so it is a reasonable lure, but 'inside him' shows discomfort is a bodily feeling, not the basket. Exactly one defensible answer."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t2-017#0",
+     "choice": "An uncomfortable, painful feeling",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -484,25 +582,32 @@
     "evidence": [
      "s3"
     ],
-    "why": "The hard word \"discomfort\" is explained by the nearby words \"groaning and moaning,\" which show he feels unpleasant pain inside."
+    "why": "The word 'discomfort' is explained by the groaning and moaning caused by the feeling inside him."
+   },
+   {
+    "skill": "words.non-literal@T2",
+    "evidence": [
+     "s10"
+    ],
+    "why": "The phrase 'good enough for you' means he thinks the fox deserves this trouble, not that the fox is good enough for anything."
    }
   ],
   "questions": [
    {
     "skill": "words.context-clues@T2",
-    "prompt": "In sentence 3, what does \"discomfort\" mean?",
-    "answer": "An uncomfortable, painful feeling",
+    "prompt": "Read the sentence with the word 'discomfort.' What does 'discomfort' mean here?",
+    "answer": "a feeling of pain or unease",
     "lures": [
      [
-      "A feeling of great comfort",
+      "a feeling of great joy",
       "opposite"
      ],
      [
-      "A feeling of being hungry",
+      "a loud noise made by a crowd",
       "plausible"
      ],
      [
-      "Being stuck inside a basket",
+      "a plan to get out of the basket",
       "word-match"
      ]
     ],
@@ -510,10 +615,36 @@
      "s3"
     ],
     "kind": "inferred",
-    "explain": "He is groaning and moaning because of the discomfort inside him, so the word means an unpleasant, painful feeling."
+    "explain": "He groans and moans from the discomfort inside him, which shows it is a painful, uneasy feeling."
+   },
+   {
+    "skill": "words.non-literal@T2",
+    "prompt": "When the Weasel says 'good enough for you,' what does he really mean?",
+    "answer": "He thinks the fox deserves this trouble.",
+    "lures": [
+     [
+      "He thinks the fox got a nice treat.",
+      "opposite"
+     ],
+     [
+      "The basket was good enough for the fox.",
+      "literal"
+     ],
+     [
+      "He wants to help the fox get out.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8",
+     "s10"
+    ],
+    "kind": "inferred",
+    "explain": "The Weasel says 'That's what you get' and calls the fox's trouble deserved, so the phrase means the fox deserves it."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -527,33 +658,67 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Passage is a simple fable excerpt (the Fox in the basket); suitable for grade 2.",
+  "appropriateNote": "The passage is suitable for grade 2. It is short and has a clear cause and effect. The Weasel's tone is a little harsh but fine for a fable.",
   "questions": [
    {
     "n": 1,
-    "choice": "An uncomfortable, painful feeling",
+    "choice": "a feeling of pain or unease",
     "evidence": [
-     "s3",
-     "s1"
+     "s1",
+     "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": false,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "A feeling of great comfort",
+      "choice": "a feeling of great joy",
       "obviousWithoutReading": false
      },
      {
-      "choice": "A feeling of being hungry",
+      "choice": "a plan to get out of the basket",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Being stuck inside a basket",
+      "choice": "a loud noise made by a crowd",
+      "obviousWithoutReading": true
+     }
+    ],
+    "note": "s3 pairs 'discomfort' with 'groaning and moaning', which supports the answer. 'Discomfort' is used in its ordinary sense, so the passage does not decide its meaning. No wrong choice is the word's common meaning, so this is a fairly easy item. The 'plan to get out' choice is only weakly tempting, because the anxiety to escape is mentioned in the same sentence."
+   },
+   {
+    "n": 2,
+    "choice": "He thinks the fox deserves this trouble.",
+    "evidence": [
+     "s7",
+     "s8",
+     "s9",
+     "s10"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
+    "lures": [
+     {
+      "choice": "He thinks the fox got a nice treat.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "The basket was good enough for the fox.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He wants to help the fox get out.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Context 'groaning and moaning, both from the discomfort inside him' supports a bad physical feeling from overeating. The 'comfort' lure is plausible only if a child ignores the dis- prefix and the groaning context. 'Hungry' is contradicted by 'satisfied' in s1. 'Stuck in a basket' is the other cause named in s3 (anxiety to escape), so it is a reasonable lure, but 'inside him' shows discomfort is a bodily feeling, not the basket. Exactly one defensible answer."
+    "note": "'That's what you get' in s8 and the 'stay there' warning in s9 show the Weasel is being sarcastic, so one answer is defensible. This item tests figurative language well, and the literal reading ('good enough' means nice) is a real lure. One flaw: this excerpt never says the character is a fox. It only says 'he'. The question and choices should say 'he' or 'the one in the basket', or the excerpt should include the earlier line naming the fox."
    }
   ]
  },
@@ -561,8 +726,17 @@
  "noPassage": [
   {
    "id": "aesop-for-children-t2-017#0",
-   "choice": "An uncomfortable, painful feeling",
+   "choice": "a feeling of pain or unease",
    "confidence": 0.9,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "aesop-for-children-t2-017#1",
+   "choice": "He thinks the fox deserves this trouble.",
+   "confidence": 0.8,
    "model": {
     "model": "haiku",
     "effort": "low"

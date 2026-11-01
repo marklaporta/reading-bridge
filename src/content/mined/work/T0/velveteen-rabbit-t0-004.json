@@ -1,6 +1,9 @@
 {
  "id": "velveteen-rabbit-t0-004",
  "band": "T0",
+ "force": [
+  "words.same-meaning@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +100,167 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states what Nana did: she caught sight of him."
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text uses 'caught sight of,' which a reader can match to its synonym 'saw.'"
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What did Nana do?",
+      "answer": "saw him",
+      "lures": [
+       [
+        "called him",
+        "plausible"
+       ],
+       [
+        "found him",
+        "close"
+       ],
+       [
+        "lost him",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says Nana caught sight of him, which means she saw him."
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "What does 'caught sight of' mean?",
+      "answer": "saw",
+      "lures": [
+       [
+        "heard",
+        "plausible"
+       ],
+       [
+        "forgot",
+        "opposite"
+       ],
+       [
+        "grabbed",
+        "literal"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "'Caught sight of' is a phrase that means 'saw.'"
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "saw him",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "called him",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "lost him",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "found him",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'found him' is a near-synonym of 'caught sight of' and could also be defended as correct, so it's not clearly wrong."
+     },
+     {
+      "n": 2,
+      "choice": "saw",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "heard",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "forgot",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "grabbed",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "velveteen-rabbit-t0-004#0",
+     "choice": "found him",
+     "confidence": 0.45,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "velveteen-rabbit-t0-004#1",
+     "choice": "saw",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,71 +270,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The text directly states what Nana did: she caught sight of him."
-   },
-   {
     "skill": "words.same-meaning@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text uses 'caught sight of,' which a reader can match to its synonym 'saw.'"
+    "why": "The phrase \"caught sight of\" uses \"caught\" in a less common sense that means saw, and the text shows that meaning."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What did Nana do?",
-    "answer": "saw him",
-    "lures": [
-     [
-      "called him",
-      "plausible"
-     ],
-     [
-      "found him",
-      "close"
-     ],
-     [
-      "lost him",
-      "opposite"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "The text says Nana caught sight of him, which means she saw him."
-   },
-   {
     "skill": "words.same-meaning@T0",
-    "prompt": "What does 'caught sight of' mean?",
+    "prompt": "In this sentence, what does \"caught\" mean?",
     "answer": "saw",
     "lures": [
+     [
+      "grabbed",
+      "literal"
+     ],
      [
       "heard",
       "plausible"
      ],
      [
-      "forgot",
+      "missed",
       "opposite"
-     ],
-     [
-      "grabbed",
-      "literal"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "'Caught sight of' is a phrase that means 'saw.'"
+    "explain": "\"Caught sight of him\" means Nana saw him, so \"caught\" means saw here."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -188,31 +322,6 @@
   "questions": [
    {
     "n": 1,
-    "choice": "saw him",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": false,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "called him",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "lost him",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "found him",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "'found him' is a near-synonym of 'caught sight of' and could also be defended as correct, so it's not clearly wrong."
-   },
-   {
-    "n": 2,
     "choice": "saw",
     "evidence": [
      "s1"
@@ -226,15 +335,15 @@
       "obviousWithoutReading": false
      },
      {
-      "choice": "forgot",
-      "obviousWithoutReading": false
+      "choice": "missed",
+      "obviousWithoutReading": true
      },
      {
       "choice": "grabbed",
       "obviousWithoutReading": false
      }
     ],
-    "note": ""
+    "note": "'Caught sight of' is an idiom meaning 'saw', and the word 'sight' confirms it. 'Grabbed' is the common literal meaning of 'caught' and is a good lure. Only 'saw' fits. The question asks about 'caught' alone, but it is really testing the whole phrase. That is acceptable, though the stem could say 'caught sight of'. Word-meaning flags: contextDecides=true, commonLurePlausible=true, definitionConfirmed=true."
    }
   ]
  },
@@ -242,17 +351,8 @@
  "noPassage": [
   {
    "id": "velveteen-rabbit-t0-004#0",
-   "choice": "found him",
-   "confidence": 0.45,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "velveteen-rabbit-t0-004#1",
-   "choice": "saw",
-   "confidence": 0.95,
+   "choice": "grabbed",
+   "confidence": 0.4,
    "model": {
     "model": "haiku",
     "effort": "low"

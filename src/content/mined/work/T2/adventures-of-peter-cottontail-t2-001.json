@@ -3,7 +3,7 @@
  "band": "T2",
  "force": [
   "words.context-clues@T2",
-  "structure.story-parts@T2"
+  "words.non-literal@T2"
  ],
  "previous": [
   {
@@ -473,6 +473,174 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T2",
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "why": "The phrase \"fall out\" is explained by the contrast in s3 and s4: the friends had always been close, but \"Still\" signals that something had gone wrong between them."
+     },
+     {
+      "skill": "structure.story-parts@T2",
+      "evidence": [
+       "s6",
+       "s7"
+      ],
+      "why": "Reddy is unsure what to say in this part (s2), and Johnny's answer in s6 and s7 shows how the problem is handled by telling him where Peter is."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T2",
+      "prompt": "What does \"fall out\" mean in \"friends fall out sometimes\"?",
+      "answer": "had a disagreement with each other",
+      "lures": [
+       [
+        "fell down to the ground together",
+        "literal"
+       ],
+       [
+        "went out to play together",
+        "word-match"
+       ],
+       [
+        "were the very best of friends",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "The word \"Still\" in s4 shows that the friends were not getting along, which means they had a disagreement."
+     },
+     {
+      "skill": "structure.story-parts@T2",
+      "prompt": "How does Johnny help Reddy in this part of the story?",
+      "answer": "He tells Reddy where Peter is",
+      "lures": [
+       [
+        "He gives Reddy a bunch of huckleberries",
+        "plausible"
+       ],
+       [
+        "He tells Reddy to go home",
+        "opposite"
+       ],
+       [
+        "He hides behind the bushes himself",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s6",
+       "s7"
+      ],
+      "kind": "stated",
+      "explain": "In s7 Johnny says Peter is asleep over yonder behind a bunch of huckleberry bushes."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The excerpt starts mid-scene. Johnny's 'Yes' in s6 answers a question we never see, but the passage is still understandable for this age.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "had a disagreement with each other",
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "went out to play together",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "were the very best of friends",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "fell down to the ground together",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The contrast between 'always been the very best of friends' (s3) and 'Still, friends fall out sometimes' (s4) supports the meaning well. 'Were the very best of friends' copies s3, so it is a good lure for readers who skim. 'Fell down to the ground together' is a reasonable literal-meaning lure."
+     },
+     {
+      "n": 2,
+      "choice": "He tells Reddy where Peter is",
+      "evidence": [
+       "s7",
+       "s8",
+       "s9"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "He tells Reddy to go home",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He gives Reddy a bunch of huckleberries",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He hides behind the bushes himself",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "This is a literal recall question about a key detail. It does not test story structure such as beginning, middle, end, problem, or solution. The skill should be relabeled or the question rewritten. The word 'help' is also a problem. In the source story, Reddy Fox is hunting Peter Rabbit and Johnny Chuck is probably setting a trick, so calling the directions help may mislead. A safer wording is 'What does Johnny tell Reddy?'"
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "adventures-of-peter-cottontail-t2-001#0",
+     "choice": "had a disagreement with each other",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "adventures-of-peter-cottontail-t2-001#1",
+     "choice": "He tells Reddy where Peter is",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -482,75 +650,72 @@
   },
   "skills": [
    {
-    "skill": "words.context-clues@T2",
+    "skill": "words.non-literal@T2",
     "evidence": [
-     "s3",
      "s4"
     ],
-    "why": "The phrase \"fall out\" is explained by the contrast in s3 and s4: the friends had always been close, but \"Still\" signals that something had gone wrong between them."
+    "why": "The phrase 'fall out' means to quarrel and stop being close, not to drop down. The text says the friends may have had a falling-out."
    },
    {
-    "skill": "structure.story-parts@T2",
+    "skill": "words.context-clues@T2",
     "evidence": [
-     "s6",
      "s7"
     ],
-    "why": "Reddy is unsure what to say in this part (s2), and Johnny's answer in s6 and s7 shows how the problem is handled by telling him where Peter is."
+    "why": "'Yonder' means 'over there.' The sentence says Peter is 'over yonder behind that little bunch of huckleberry bushes,' which gives the place."
    }
   ],
   "questions": [
    {
-    "skill": "words.context-clues@T2",
-    "prompt": "What does \"fall out\" mean in \"friends fall out sometimes\"?",
-    "answer": "had a disagreement with each other",
+    "skill": "words.non-literal@T2",
+    "prompt": "In sentence 4, what does 'fall out' mean here?",
+    "answer": "had an argument and stopped being close friends",
     "lures": [
      [
-      "fell down to the ground together",
+      "tumbled down from a high place",
       "literal"
      ],
      [
-      "went out to play together",
-      "word-match"
+      "had been the very best of friends",
+      "opposite"
      ],
      [
-      "were the very best of friends",
-      "opposite"
+      "moved far away from one another",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s3",
      "s4"
     ],
     "kind": "inferred",
-    "explain": "The word \"Still\" in s4 shows that the friends were not getting along, which means they had a disagreement."
+    "explain": "Sentence 4 says friends fall out sometimes, and that Johnny and Peter perhaps had, which means they quarreled."
    },
    {
-    "skill": "structure.story-parts@T2",
-    "prompt": "How does Johnny help Reddy in this part of the story?",
-    "answer": "He tells Reddy where Peter is",
+    "skill": "words.context-clues@T2",
+    "prompt": "In sentence 7, what does the word 'yonder' mean?",
+    "answer": "over there, at a distance",
     "lures": [
      [
-      "He gives Reddy a bunch of huckleberries",
-      "plausible"
-     ],
-     [
-      "He tells Reddy to go home",
+      "right beside Johnny",
       "opposite"
      ],
      [
-      "He hides behind the bushes himself",
-      "other-character"
+      "inside the huckleberry bushes",
+      "close"
+     ],
+     [
+      "back at Johnny's home",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s6",
      "s7"
     ],
-    "kind": "stated",
-    "explain": "In s7 Johnny says Peter is asleep over yonder behind a bunch of huckleberry bushes."
+    "kind": "inferred",
+    "explain": "Sentence 7 says Peter is 'over yonder behind that little bunch of huckleberry bushes,' so yonder points to a place away from the speaker."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -558,17 +723,17 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The excerpt starts mid-scene. Johnny's 'Yes' in s6 answers a question we never see, but the passage is still understandable for this age.",
+  "appropriateNote": "The passage is short and suits grade 2. 'Yonder' is old-fashioned but can be worked out from context, and 'fall out' is an idiom that the passage sets up through contrast.",
   "questions": [
    {
     "n": 1,
-    "choice": "had a disagreement with each other",
+    "choice": "had an argument and stopped being close friends",
     "evidence": [
      "s3",
      "s4"
@@ -576,25 +741,28 @@
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "went out to play together",
+      "choice": "moved far away from one another",
       "obviousWithoutReading": false
      },
      {
-      "choice": "were the very best of friends",
+      "choice": "tumbled down from a high place",
       "obviousWithoutReading": false
      },
      {
-      "choice": "fell down to the ground together",
+      "choice": "had been the very best of friends",
       "obviousWithoutReading": false
      }
     ],
-    "note": "The contrast between 'always been the very best of friends' (s3) and 'Still, friends fall out sometimes' (s4) supports the meaning well. 'Were the very best of friends' copies s3, so it is a good lure for readers who skim. 'Fell down to the ground together' is a reasonable literal-meaning lure."
+    "note": "'Fall out' is an idiom, and the literal 'tumbled down' reading is a strong lure. S3 says they were best friends, and 'Still' in s4 sets up the opposite, so only the argument meaning fits. The 'best of friends' choice repeats s3, but it contradicts 'Still' and the idea of falling out. The 'moved far away' choice is not supported by the text."
    },
    {
     "n": 2,
-    "choice": "He tells Reddy where Peter is",
+    "choice": "over there, at a distance",
     "evidence": [
      "s7",
      "s8",
@@ -602,22 +770,25 @@
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": false,
+    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "He tells Reddy to go home",
+      "choice": "right beside Johnny",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He gives Reddy a bunch of huckleberries",
+      "choice": "inside the huckleberry bushes",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He hides behind the bushes himself",
+      "choice": "back at Johnny's home",
       "obviousWithoutReading": false
      }
     ],
-    "note": "This is a literal recall question about a key detail. It does not test story structure such as beginning, middle, end, problem, or solution. The skill should be relabeled or the question rewritten. The word 'help' is also a problem. In the source story, Reddy Fox is hunting Peter Rabbit and Johnny Chuck is probably setting a trick, so calling the directions help may mislead. A safer wording is 'What does Johnny tell Reddy?'"
+    "note": "'Yonder' is old-fashioned, so context decides. Peter is 'behind' the bushes, and Reddy must hurry up a path to reach him. This rules out 'beside Johnny' and 'inside the bushes'. Nothing mentions Johnny's home. No wrong choice is a common meaning of the word, so there is no real common-meaning lure. The distractors are plausible location words that the text rules out."
    }
   ]
  },
@@ -625,8 +796,8 @@
  "noPassage": [
   {
    "id": "adventures-of-peter-cottontail-t2-001#0",
-   "choice": "had a disagreement with each other",
-   "confidence": 0.9,
+   "choice": "had an argument and stopped being close friends",
+   "confidence": 0.8,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -634,10 +805,10 @@
   },
   {
    "id": "adventures-of-peter-cottontail-t2-001#1",
-   "choice": "He tells Reddy where Peter is",
-   "confidence": 0.4,
+   "choice": "over there, at a distance",
+   "confidence": 0.9,
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "low"
    }
   }

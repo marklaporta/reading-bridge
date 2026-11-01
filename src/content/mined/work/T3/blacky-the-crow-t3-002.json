@@ -3,7 +3,8 @@
  "band": "T3",
  "force": [
   "words.context-clues@T3",
-  "characters.sequence@T3"
+  "words.same-meaning@T3",
+  "words.non-literal@T3"
  ],
  "previous": [
   {
@@ -480,6 +481,105 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "characters.sequence@T3",
+      "evidence": [
+       "s12",
+       "s13"
+      ],
+      "why": "The text states that Blacky spotted two people and then gave a sigh of satisfaction, so the order of these two events is clear."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.sequence@T3",
+      "prompt": "What did Blacky do right after he spied two people coming down the Long Lane?",
+      "answer": "He gave a little sigh of satisfaction",
+      "lures": [
+       [
+        "He flew back into the tall pine-tree",
+        "plausible"
+       ],
+       [
+        "He dropped down onto a fence post",
+        "plausible"
+       ],
+       [
+        "Farmer Brown started working in the field",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s12",
+       "s13"
+      ],
+      "kind": "stated",
+      "explain": "Sentence s13 says that after he looked at them sharply, Blacky gave a little sigh of satisfaction."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The passage and question suit grade 3. The question asks for the event order around one clear moment.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He gave a little sigh of satisfaction",
+      "evidence": [
+       "s12",
+       "s13"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He dropped down onto a fence post",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Farmer Brown started working in the field",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He flew back into the tall pine-tree",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "After spying the two people (s12), Blacky looked at them sharply and then sighed (s13). Dropping onto the fence post came before the spying (s10), so it is a sequence lure. Farmer Brown working in the field comes later (s16) and is not something Blacky did. Flying back to the pine-tree never happens. Only the sigh is a correct choice."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "blacky-the-crow-t3-002#0",
+     "choice": "He flew back into the tall pine-tree",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -489,42 +589,107 @@
   },
   "skills": [
    {
-    "skill": "characters.sequence@T3",
+    "skill": "words.non-literal@T3",
+    "evidence": [
+     "s3"
+    ],
+    "why": "'Watch my chance' is an idiom meaning to wait for the right moment, and the sentence context shows it."
+   },
+   {
+    "skill": "words.context-clues@T3",
     "evidence": [
      "s12",
-     "s13"
+     "s13",
+     "s16"
     ],
-    "why": "The text states that Blacky spotted two people and then gave a sigh of satisfaction, so the order of these two events is clear."
+    "why": "The sigh after seeing the farmers, followed by the way being clear, shows what 'satisfaction' means."
+   },
+   {
+    "skill": "words.same-meaning@T3",
+    "evidence": [
+     "s12"
+    ],
+    "why": "'Spied' is a less common word for 'saw' here."
    }
   ],
   "questions": [
    {
-    "skill": "characters.sequence@T3",
-    "prompt": "What did Blacky do right after he spied two people coming down the Long Lane?",
-    "answer": "He gave a little sigh of satisfaction",
+    "skill": "words.non-literal@T3",
+    "prompt": "In the story, what does Blacky mean when he says he will 'watch my chance'?",
+    "answer": "Wait for the right time to act",
     "lures": [
      [
-      "He flew back into the tall pine-tree",
+      "Keep looking for a lucky break",
       "plausible"
      ],
      [
-      "He dropped down onto a fence post",
+      "Stare hard at the cornfield gate",
       "plausible"
      ],
      [
-      "Farmer Brown started working in the field",
-      "other-character"
+      "Count how many chances he has",
+      "literal"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "Blacky says the farmers will be down in the cornfield, so he will wait for the right moment to slip in."
+   },
+   {
+    "skill": "words.context-clues@T3",
+    "prompt": "In this story, what does 'satisfaction' mean in the sentence about Blacky's sigh?",
+    "answer": "pleased",
+    "lures": [
+     [
+      "worried",
+      "opposite"
+     ],
+     [
+      "tired",
+      "plausible"
+     ],
+     [
+      "bored",
+      "plausible"
      ]
     ],
     "evidence": [
      "s12",
-     "s13"
+     "s13",
+     "s16"
     ],
-    "kind": "stated",
-    "explain": "Sentence s13 says that after he looked at them sharply, Blacky gave a little sigh of satisfaction."
+    "kind": "inferred",
+    "explain": "After seeing the farmers, Blacky sighs and knows the way is clear, so the sigh shows he is pleased."
+   },
+   {
+    "skill": "words.same-meaning@T3",
+    "prompt": "In this story, which word means the same as 'spied'?",
+    "answer": "saw",
+    "lures": [
+     [
+      "heard",
+      "plausible"
+     ],
+     [
+      "followed",
+      "plausible"
+     ],
+     [
+      "chased",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s12"
+    ],
+    "kind": "inferred",
+    "explain": "Blacky spied two people coming down the lane, meaning he saw them."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -538,33 +703,85 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage and question suit grade 3. The question asks for the event order around one clear moment.",
+  "appropriateNote": "The passage is suitable for grade 3. Its meaning is clear, and the vocabulary targets are testable in context.",
   "questions": [
    {
     "n": 1,
-    "choice": "He gave a little sigh of satisfaction",
+    "choice": "Wait for the right time to act",
     "evidence": [
-     "s12",
-     "s13"
+     "s1",
+     "s3"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Stare hard at the cornfield gate",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Count how many chances he has",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "Keep looking for a lucky break",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'Watch my chance' means wait for an opening, and s3 supports this because Blacky plans to slip in once the farmers are away. 'Keep looking for a lucky break' is close in meaning, since a chance is an opportunity, so a strict reader could defend it. Rewrite that choice to make it clearly wrong, for example 'Hope that someone gives him a prize'. contextDecides: true, because this is an idiom. commonLurePlausible: true, since 'chance' as luck pulls toward the lucky-break choice. definitionConfirmed: true, because s3 shows him waiting until the farmers are in the cornfield."
+   },
+   {
+    "n": 2,
+    "choice": "pleased",
+    "evidence": [
+     "s13",
+     "s14",
+     "s16"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "He dropped down onto a fence post",
+      "choice": "bored",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Farmer Brown started working in the field",
+      "choice": "tired",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He flew back into the tall pine-tree",
+      "choice": "worried",
       "obviousWithoutReading": false
      }
     ],
-    "note": "After spying the two people (s12), Blacky looked at them sharply and then sighed (s13). Dropping onto the fence post came before the spying (s10), so it is a sequence lure. Farmer Brown working in the field comes later (s16) and is not something Blacky did. Flying back to the pine-tree never happens. Only the sigh is a correct choice."
+    "note": "Blacky wanted the farmers out of the way. When he sees them head into the cornfield, his sigh shows relief and pleasure. The sigh could pull a reader toward 'tired' or 'worried', but s16 settles the meaning. contextDecides: false, because 'satisfaction' has one common meaning. commonLurePlausible: false. definitionConfirmed: true."
+   },
+   {
+    "n": 3,
+    "choice": "saw",
+    "evidence": [
+     "s12"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "heard",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "followed",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "chased",
+      "obviousWithoutReading": true
+     }
+    ],
+    "note": "In s12 Blacky 'spied two people coming', and s13 says he 'looked at them sharply', so 'saw' fits. Only 'saw' works, since he is watching from a fence post. contextDecides: false, because 'spied' has one main sense. commonLurePlausible: false. definitionConfirmed: true, since s13 shows he looked at them."
    }
   ]
  },
@@ -572,12 +789,41 @@
  "noPassage": [
   {
    "id": "blacky-the-crow-t3-002#0",
-   "choice": "He flew back into the tall pine-tree",
-   "confidence": 0.3,
+   "choice": "Wait for the right time to act",
+   "confidence": 0.9,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "blacky-the-crow-t3-002#1",
+   "choice": "pleased",
+   "confidence": 0.9,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "blacky-the-crow-t3-002#2",
+   "choice": "saw",
+   "confidence": 0.9,
    "model": {
     "model": "haiku",
     "effort": "low"
    }
   }
- ]
+ ],
+ "retag": {
+  "1": {
+   "from": "words.context-clues@T3",
+   "target": "words.multiple-meaning@T3",
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   },
+   "graphVersion": 2
+  }
+ }
 }

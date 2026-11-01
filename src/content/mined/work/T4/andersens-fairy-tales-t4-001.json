@@ -2,6 +2,7 @@
  "id": "andersens-fairy-tales-t4-001",
  "band": "T4",
  "force": [
+  "words.same-meaning@T4",
   "words.context-clues@T4"
  ],
  "previous": [
@@ -430,6 +431,109 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T4",
+      "evidence": [
+       "s14",
+       "s15",
+       "s16"
+      ],
+      "why": "The word 'soliloquizing' is followed by the clerk speaking his thoughts aloud with no one else present, which shows its meaning."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T4",
+      "prompt": "In sentence 14, the clerk is called \"very fond of soliloquizing.\" What does soliloquizing mean?",
+      "answer": "Talking out loud to himself",
+      "lures": [
+       [
+        "Talking happily with a friend",
+        "opposite"
+       ],
+       [
+        "Writing verses about nature",
+        "word-match"
+       ],
+       [
+        "Complaining to his boss",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s14",
+       "s15",
+       "s16"
+      ],
+      "kind": "inferred",
+      "explain": "After the poet leaves, the clerk is alone and speaks his thoughts aloud, so soliloquizing means talking to oneself."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The passage is an old-fashioned but readable scene. The question uses a context-clue word that is hard enough to need the surrounding text.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Talking out loud to himself",
+      "evidence": [
+       "s12",
+       "s13",
+       "s14",
+       "s15"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Complaining to his boss",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Talking happily with a friend",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Writing verses about nature",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "After the poet leaves (s12), the clerk keeps talking alone (s13-s19), so the context points to speaking aloud to himself. The lures are plausible for a reader who does not know the word. The friend lure is tempting because he talked with the poet earlier, but that conversation has ended. The verses lure is tempting because he mentions verses, but he only talks about writing them."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "andersens-fairy-tales-t4-001#0",
+     "choice": "Talking out loud to himself",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -439,44 +543,78 @@
   },
   "skills": [
    {
+    "skill": "words.same-meaning@T4",
+    "evidence": [
+     "s10"
+    ],
+    "why": "The word 'trivial' is less common and means 'unimportant'; the clerk is complaining about his dull, small tasks."
+   },
+   {
     "skill": "words.context-clues@T4",
     "evidence": [
+     "s13",
      "s14",
-     "s15",
-     "s16"
+     "s15"
     ],
-    "why": "The word 'soliloquizing' is followed by the clerk speaking his thoughts aloud with no one else present, which shows its meaning."
+    "why": "The clerk is alone and speaks his thoughts aloud, and no one answers, so the sentences show what 'soliloquizing' means."
    }
   ],
   "questions": [
    {
-    "skill": "words.context-clues@T4",
-    "prompt": "In sentence 14, the clerk is called \"very fond of soliloquizing.\" What does soliloquizing mean?",
-    "answer": "Talking out loud to himself",
+    "skill": "words.same-meaning@T4",
+    "prompt": "In the sentence \"occupied with and judging the most trivial matters,\" which word means the same as \"trivial\"?",
+    "answer": "unimportant",
     "lures": [
      [
-      "Talking happily with a friend",
+      "serious",
       "opposite"
      ],
      [
-      "Writing verses about nature",
-      "word-match"
+      "boring",
+      "close"
      ],
      [
-      "Complaining to his boss",
+      "difficult",
       "plausible"
      ]
     ],
     "evidence": [
-     "s14",
-     "s15",
-     "s16"
+     "s10"
     ],
-    "kind": "inferred",
-    "explain": "After the poet leaves, the clerk is alone and speaks his thoughts aloud, so soliloquizing means talking to oneself."
+    "kind": "stated",
+    "explain": "The clerk is describing small, unimportant jobs at his desk, so 'trivial' means 'unimportant'.",
+    "word": "trivial"
+   },
+   {
+    "skill": "words.context-clues@T4",
+    "prompt": "The clerk \"was very fond of soliloquizing.\" What does \"soliloquizing\" mean here?",
+    "answer": "talking to himself",
+    "lures": [
+     [
+      "talking with friends",
+      "other-character"
+     ],
+     [
+      "singing out loud",
+      "plausible"
+     ],
+     [
+      "writing poems",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s13",
+     "s14",
+     "s15"
+    ],
+    "kind": "stated",
+    "explain": "After the poet leaves, the clerk speaks his thoughts alone, so 'soliloquizing' means talking to himself.",
+    "word": "soliloquizing"
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -490,11 +628,39 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage is an old-fashioned but readable scene. The question uses a context-clue word that is hard enough to need the surrounding text.",
+  "appropriateNote": "The passage is clear, self-contained and suitable for ages 9-11. The old-fashioned style is manageable.",
   "questions": [
    {
     "n": 1,
-    "choice": "Talking out loud to himself",
+    "choice": "unimportant",
+    "evidence": [
+     "s10"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": true,
+    "definitionConfirmed": false,
+    "lures": [
+     {
+      "choice": "boring",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "serious",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "difficult",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Trivial means unimportant, which is its common meaning. 'Boring' fits the clerk's complaint and works as a lure, but it is not a synonym. The sentence does not define the word, so the question is really about vocabulary knowledge rather than a context clue. It is still acceptable as a same-meaning item."
+   },
+   {
+    "n": 2,
+    "choice": "talking to himself",
     "evidence": [
      "s12",
      "s13",
@@ -504,21 +670,24 @@
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
+    "contextDecides": false,
+    "commonLurePlausible": true,
+    "definitionConfirmed": false,
     "lures": [
      {
-      "choice": "Complaining to his boss",
+      "choice": "talking with friends",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Talking happily with a friend",
+      "choice": "writing poems",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Writing verses about nature",
-      "obviousWithoutReading": false
+      "choice": "singing out loud",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "After the poet leaves (s12), the clerk keeps talking alone (s13-s19), so the context points to speaking aloud to himself. The lures are plausible for a reader who does not know the word. The friend lure is tempting because he talked with the poet earlier, but that conversation has ended. The verses lure is tempting because he mentions verses, but he only talks about writing them."
+    "note": "The word is hard for this age, but the context supports it. In s12 the friends separate, and in s13-s19 the clerk speaks alone and addresses no one. 'Talking with friends' is a plausible lure because he had just been talking with the poet, but the scene rules it out. 'Writing poems' is also tempting because he thinks about poetry, though he is only speaking. The sentence s14 alone does not define the word; the following lines do."
    }
   ]
  },
@@ -526,8 +695,17 @@
  "noPassage": [
   {
    "id": "andersens-fairy-tales-t4-001#0",
-   "choice": "Talking out loud to himself",
+   "choice": "unimportant",
    "confidence": 0.95,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "andersens-fairy-tales-t4-001#1",
+   "choice": "talking to himself",
+   "confidence": 0.97,
    "model": {
     "model": "haiku",
     "effort": "low"
@@ -535,7 +713,7 @@
   }
  ],
  "retag": {
-  "0": {
+  "1": {
    "from": "words.context-clues@T4",
    "target": "words.context-clues@T4",
    "model": {

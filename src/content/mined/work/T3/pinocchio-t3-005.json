@@ -2,8 +2,7 @@
  "id": "pinocchio-t3-005",
  "band": "T3",
  "force": [
-  "details.across-paragraphs@T3",
-  "structure.paragraph-roles@T3"
+  "words.multiple-meaning@T3"
  ],
  "previous": [
   {
@@ -483,6 +482,175 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.across-paragraphs@T3",
+      "evidence": [
+       "s1",
+       "s10"
+      ],
+      "why": "The reason Pinocchio grabs the knocker combines the hours of waiting in the first paragraph with the door still being closed later on."
+     },
+     {
+      "skill": "structure.paragraph-roles@T3",
+      "evidence": [
+       "s9",
+       "s10"
+      ],
+      "why": "The paragraph that begins 'A few minutes later' shows time passing while the door stays closed, which sets up Pinocchio losing patience."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.across-paragraphs@T3",
+      "prompt": "Why did Pinocchio grab the knocker with both hands?",
+      "answer": "He had waited hours, and the door stayed shut.",
+      "lures": [
+       [
+        "The rain had stopped, and he felt warm.",
+        "opposite"
+       ],
+       [
+        "The knocker had turned into an eel.",
+        "word-match"
+       ],
+       [
+        "The snail had asked him to wait outside.",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s10"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence s1 says an hour and two hours passed with the door closed, and s10 says the door still remained closed after two o'clock."
+     },
+     {
+      "skill": "structure.paragraph-roles@T3",
+      "prompt": "What does the paragraph that begins 'A few minutes later' do?",
+      "answer": "It shows more time passing while the door stays closed.",
+      "lures": [
+       [
+        "It shows what the snail said about hurrying.",
+        "other-character"
+       ],
+       [
+        "It shows Pinocchio getting inside the house at last.",
+        "opposite"
+       ],
+       [
+        "It warns that the night will get even colder.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s9",
+       "s10"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence s9 lists midnight, one o'clock, and two o'clock passing, and s10 says the door still remained closed."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He had waited hours, and the door stayed shut.",
+      "evidence": [
+       "s1",
+       "s9",
+       "s10",
+       "s11"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The knocker had turned into an eel.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The snail had asked him to wait outside.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The rain had stopped, and he felt warm.",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "The answer draws on s1, s9-s10 and s11, which fits the across-paragraphs skill. The eel lure is a good one: it uses a real detail, but that event comes after he grabs the knocker. 'Rain stopped, felt warm' gives no reason for grabbing the knocker in frustration, so even a reader who skipped the text can rule it out. Consider swapping it for a text-based lure, such as 'He wanted to wake the snail, who had fallen asleep.'"
+     },
+     {
+      "n": 2,
+      "choice": "It shows more time passing while the door stays closed.",
+      "evidence": [
+       "s9",
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It shows Pinocchio getting inside the house at last.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It warns that the night will get even colder.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It shows what the snail said about hurrying.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The paragraph-role question is clear. 'What the snail said about hurrying' is a good lure because it describes the role of the paragraph just before this one."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pinocchio-t3-005#0",
+     "choice": "He had waited hours, and the door stayed shut.",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "pinocchio-t3-005#1",
+     "choice": "It shows more time passing while the door stays closed.",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -492,75 +660,41 @@
   },
   "skills": [
    {
-    "skill": "details.across-paragraphs@T3",
+    "skill": "words.multiple-meaning@T3",
     "evidence": [
-     "s1",
-     "s10"
+     "s9"
     ],
-    "why": "The reason Pinocchio grabs the knocker combines the hours of waiting in the first paragraph with the door still being closed later on."
-   },
-   {
-    "skill": "structure.paragraph-roles@T3",
-    "evidence": [
-     "s9",
-     "s10"
-    ],
-    "why": "The paragraph that begins 'A few minutes later' shows time passing while the door stays closed, which sets up Pinocchio losing patience."
+    "why": "'Struck' has several meanings (hit, or a clock chiming). Here, the clock chimes the hours, so the sentence decides the meaning."
    }
   ],
   "questions": [
    {
-    "skill": "details.across-paragraphs@T3",
-    "prompt": "Why did Pinocchio grab the knocker with both hands?",
-    "answer": "He had waited hours, and the door stayed shut.",
+    "skill": "words.multiple-meaning@T3",
+    "prompt": "In the story, what does the word \"struck\" most nearly mean? Word: struck",
+    "answer": "Rang to show the time",
     "lures": [
      [
-      "The rain had stopped, and he felt warm.",
-      "opposite"
-     ],
-     [
-      "The knocker had turned into an eel.",
-      "word-match"
-     ],
-     [
-      "The snail had asked him to wait outside.",
-      "not-in-text"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s10"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence s1 says an hour and two hours passed with the door closed, and s10 says the door still remained closed after two o'clock."
-   },
-   {
-    "skill": "structure.paragraph-roles@T3",
-    "prompt": "What does the paragraph that begins 'A few minutes later' do?",
-    "answer": "It shows more time passing while the door stays closed.",
-    "lures": [
-     [
-      "It shows what the snail said about hurrying.",
-      "other-character"
-     ],
-     [
-      "It shows Pinocchio getting inside the house at last.",
-      "opposite"
-     ],
-     [
-      "It warns that the night will get even colder.",
+      "Hit something hard and fast",
       "plausible"
+     ],
+     [
+      "Stopped working for a while",
+      "plausible"
+     ],
+     [
+      "Pinocchio knocked very loudly",
+      "word-match"
      ]
     ],
     "evidence": [
-     "s9",
-     "s10"
+     "s9"
     ],
     "kind": "inferred",
-    "explain": "Sentence s9 lists midnight, one o'clock, and two o'clock passing, and s10 says the door still remained closed."
+    "explain": "Sentence s9 says 'midnight struck; then one o'clock--two o'clock,' so the clock chimed to show each hour."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -568,7 +702,7 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
@@ -578,57 +712,28 @@
   "questions": [
    {
     "n": 1,
-    "choice": "He had waited hours, and the door stayed shut.",
+    "choice": "Rang to show the time",
     "evidence": [
-     "s1",
-     "s9",
-     "s10",
-     "s11"
+     "s9"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The knocker had turned into an eel.",
+      "choice": "Pinocchio knocked very loudly",
       "obviousWithoutReading": false
      },
      {
-      "choice": "The snail had asked him to wait outside.",
+      "choice": "Stopped working for a while",
       "obviousWithoutReading": false
      },
      {
-      "choice": "The rain had stopped, and he felt warm.",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": "The answer draws on s1, s9-s10 and s11, which fits the across-paragraphs skill. The eel lure is a good one: it uses a real detail, but that event comes after he grabs the knocker. 'Rain stopped, felt warm' gives no reason for grabbing the knocker in frustration, so even a reader who skipped the text can rule it out. Consider swapping it for a text-based lure, such as 'He wanted to wake the snail, who had fallen asleep.'"
-   },
-   {
-    "n": 2,
-    "choice": "It shows more time passing while the door stays closed.",
-    "evidence": [
-     "s9",
-     "s10"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "It shows Pinocchio getting inside the house at last.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "It warns that the night will get even colder.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "It shows what the snail said about hurrying.",
+      "choice": "Hit something hard and fast",
       "obviousWithoutReading": false
      }
     ],
-    "note": "The paragraph-role question is clear. 'What the snail said about hurrying' is a good lure because it describes the role of the paragraph just before this one."
+    "note": "In s9, 'midnight struck; then one o'clock--two o'clock' clearly means a clock sounded the hour. The common meaning 'hit' is a plausible lure for someone who hasn't read the text, and the passage rules it out. The 'knocked loudly' choice is a tempting distractor because knocking appears in the passage, but it doesn't fit the clock context. Metadata: contextDecides true, commonLurePlausible true, definitionConfirmed true (the following hours 'one o'clock, two o'clock' confirm the time-telling sense)."
    }
   ]
  },
@@ -636,19 +741,10 @@
  "noPassage": [
   {
    "id": "pinocchio-t3-005#0",
-   "choice": "He had waited hours, and the door stayed shut.",
+   "choice": "Hit something hard and fast",
    "confidence": 0.6,
    "model": {
     "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "pinocchio-t3-005#1",
-   "choice": "It shows more time passing while the door stays closed.",
-   "confidence": 0.6,
-   "model": {
-    "model": "sonnet",
     "effort": "low"
    }
   }

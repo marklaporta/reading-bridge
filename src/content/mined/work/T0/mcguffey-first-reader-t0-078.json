@@ -100,6 +100,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text uses \"bright\" to mean shining with light, and a child can match it to a simple word that means the same."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "In \"The sun shines bright,\" which word means the same as bright?",
+      "answer": "shining",
+      "lures": [
+       [
+        "dark",
+        "opposite"
+       ],
+       [
+        "shines",
+        "word-match"
+       ],
+       [
+        "warm",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "In sentence s1, \"bright\" describes the sun's light, so it means shining."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The one-sentence text is suitable for grade 1, but it gives no real synonym for 'bright', so it supports this question poorly.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "shining",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "dark",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "warm",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "shines",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "No choice is a clean synonym. 'Shining' is the closest, since a shining sun is a bright one. But 'shines' is nearly as close, and it is the word actually in the sentence. 'Shines' and 'shining' are forms of the same verb, so they test word forms rather than meaning. 'Warm' is a property of the sun, not a synonym, but a child could reasonably pick it. 'Dark' is an antonym. The question is ambiguous and weak for a synonym skill. Rewrite it with a clear synonym such as 'light' or 'sunny' and distractors that are plainly different, such as 'dark', 'cold', 'wet'."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-first-reader-t0-078#0",
+     "choice": "shining",
+     "confidence": 0.65,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -113,22 +209,22 @@
     "evidence": [
      "s1"
     ],
-    "why": "The text uses \"bright\" to mean shining with light, and a child can match it to a simple word that means the same."
+    "why": "The word \"bright\" is used in the sense of shining with light, and the sentence \"The sun shines\" confirms that meaning."
    }
   ],
   "questions": [
    {
     "skill": "words.same-meaning@T0",
-    "prompt": "In \"The sun shines bright,\" which word means the same as bright?",
+    "prompt": "In this sentence, what does \"bright\" mean?",
     "answer": "shining",
     "lures": [
      [
-      "dark",
-      "opposite"
+      "smart",
+      "plausible"
      ],
      [
-      "shines",
-      "word-match"
+      "dark",
+      "opposite"
      ],
      [
       "warm",
@@ -139,10 +235,11 @@
      "s1"
     ],
     "kind": "inferred",
-    "explain": "In sentence s1, \"bright\" describes the sun's light, so it means shining."
+    "explain": "The sentence says the sun shines, so bright means shining with light."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -156,7 +253,7 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The one-sentence text is suitable for grade 1, but it gives no real synonym for 'bright', so it supports this question poorly.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
@@ -164,9 +261,12 @@
     "evidence": [
      "s1"
     ],
-    "oneAnswer": false,
+    "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
+    "contextDecides": true,
+    "commonLurePlausible": true,
+    "definitionConfirmed": true,
     "lures": [
      {
       "choice": "dark",
@@ -177,11 +277,11 @@
       "obviousWithoutReading": false
      },
      {
-      "choice": "shines",
+      "choice": "smart",
       "obviousWithoutReading": false
      }
     ],
-    "note": "No choice is a clean synonym. 'Shining' is the closest, since a shining sun is a bright one. But 'shines' is nearly as close, and it is the word actually in the sentence. 'Shines' and 'shining' are forms of the same verb, so they test word forms rather than meaning. 'Warm' is a property of the sun, not a synonym, but a child could reasonably pick it. 'Dark' is an antonym. The question is ambiguous and weak for a synonym skill. Rewrite it with a clear synonym such as 'light' or 'sunny' and distractors that are plainly different, such as 'dark', 'cold', 'wet'."
+    "note": "'Bright' can mean shining or smart. The sentence is about the sun shining, so it rules out 'smart'. 'Warm' fits the sun but is not what 'bright' means. 'Shining' is the only synonym, and 'shines' in the sentence confirms it. The wording is a little circular, but that is acceptable at this level."
    }
   ]
  },
@@ -190,7 +290,7 @@
   {
    "id": "mcguffey-first-reader-t0-078#0",
    "choice": "shining",
-   "confidence": 0.65,
+   "confidence": 0.8,
    "model": {
     "model": "haiku",
     "effort": "low"
