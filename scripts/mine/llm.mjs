@@ -707,13 +707,14 @@ async function noPassageChecks(works) {
 // ---------- verdicts and collection ----------
 
 /** How adversarial items fared on the no-passage samples, for the run log. */
-const guessStats = { missed: 0, 'second-missed': 0, 'recall-excused': 0, failed: 0, missing: 0 };
+const guessStats = { missed: 0, 'second-missed': 0, 'both-picked-not-blatant': 0, failed: 0, missing: 0 };
 
 /** Every gate for every question of a passage. */
 function verdicts(p, w) {
   const qs = (w.writer?.questions ?? []).slice(0, 3).map((q) => ({ ...q, skill: normSkill(q.skill, p.band) }));
   return qs.map((q, i) => {
     const gates = {};
+    let guess;
     const problems = [];
     // The content screen (scripts/mine/screen.mjs) overrides the writer's and reviewer's verdicts.
     gates.screen = !!w.writer.screen?.ok && w.review?.appropriate !== false && !SCREENED_OUT[p.id];
@@ -755,13 +756,21 @@ function verdicts(p, w) {
       const np = (w.noPassage ?? []).find((x) => x.id === `${w.id}#${i}`);
       const np2 = (w.noPassage2 ?? []).find((x) => x.id === `${w.id}#${i}`);
       if (w.adv) {
-        // Accuracy, not confidence: fails if both samples (two orders, the second on Haiku) pick the key,
-        // unless both say they recalled the text itself, which a student can't do.
+        // A strong model reconstructs most SAT-level keys from the stem and choices, which a student
+        // can't, so this gate only catches blatant giveaways: both samples (two orders, the second on
+        // Haiku) pick the key with confidence 0.8 or more, and one of them names a wording clue.
+        // The strict two-model result is kept on the item (guess) for later calibration.
         const k1 = same(np?.choice) === same(q.answer);
         const k2 = same(np2?.choice) === same(q.answer);
-        const recall = np?.basis === 'recall' && np2?.basis === 'recall';
-        gates.needsPassage = !!np && !!np2 && !(k1 && k2 && !recall);
-        guessStats[!np || !np2 ? 'missing' : !k1 ? 'missed' : !k2 ? 'second-missed' : recall ? 'recall-excused' : 'failed']++;
+        const sure = (x) => (x?.confidence ?? 0) >= 0.8;
+        const blatant = k1 && k2 && sure(np) && sure(np2) && (np.basis === 'wording' || np2.basis === 'wording');
+        gates.needsPassage = !!np && !!np2 && !blatant;
+        guess = { sonnet: { key: k1, confidence: np?.confidence, basis: np?.basis }, haiku: { key: k2, confidence: np2?.confidence, basis: np2?.basis }, strictFail: k1 && k2 };
+        guessStats[!np || !np2 ? 'missing' : !k1 ? 'missed' : !k2 ? 'second-missed' : blatant ? 'failed' : 'both-picked-not-blatant']++;
+        // With the text in hand, at least 2 of the 3 wrong choices must be tempting misreadings.
+        const tempting = (r?.lures ?? []).filter((l) => l?.temptingWithText).length;
+        gates.tempting = tempting >= 2;
+        if (!gates.tempting) problems.push(`only ${tempting} of 3 wrong choices tempting with the text`);
       } else {
         // Runs from before the accuracy gate keep the confidence rule until they are rerun.
         gates.needsPassage = !np || !(same(np.choice) === same(q.answer) && np.confidence >= 0.6);
@@ -769,7 +778,7 @@ function verdicts(p, w) {
       if (!gates.needsPassage) problems.push('answerable without the passage');
     }
     if (r?.note) problems.push(`note: ${r.note}`);
-    return { q, gates, passed: Object.values(gates).every(Boolean), problems };
+    return { q, gates, passed: Object.values(gates).every(Boolean), problems, guess };
   });
 }
 
@@ -824,6 +833,7 @@ function collect() {
           passed: v.passed,
           gates: v.gates,
           problems: v.problems,
+          ...(v.guess ? { guess: v.guess } : {}),
         });
       });
   }
@@ -974,12 +984,14 @@ if (flag('--collect')) {
 } else if (flag('--rerun')) {
   // --rerun-tag names a rerun, so a later one with a new tag can rerun the same passages again.
   const RERUN_TAG = opt('--rerun-tag', 'rerun');
+  // --keep-tags: earlier reruns already on the current writer, left as they are.
+  const KEEP_TAGS = opt('--keep-tags', '').split(',').filter(Boolean);
   let n = 0;
   for (const p of selection()) {
     const file = workFile(p.id, p.band);
     if (!fs.existsSync(file)) continue;
     const w = JSON.parse(fs.readFileSync(file, 'utf8'));
-    if (!w.done || w.rerun === RERUN_TAG) continue; // not finished yet, or already rerun under this tag
+    if (!w.done || w.rerun === RERUN_TAG || KEEP_TAGS.includes(w.rerun)) continue; // not finished, already rerun, or kept
     const { id: _i, band: _b, done: _d, force: _f, previous = [], ...run } = w;
     fs.writeFileSync(file, JSON.stringify({ id: p.id, band: p.band, rerun: RERUN_TAG, previous: run.writer ? [...previous, run] : previous }, null, 1));
     n++;
