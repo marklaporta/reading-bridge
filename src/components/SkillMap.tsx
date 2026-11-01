@@ -15,6 +15,9 @@ interface Props {
   /** Nodes changed in the session just finished: they pulse. */
   highlight?: string[];
   onClose: () => void;
+  /** Open with the path toward SAT shown, or a node's panel open (dev screenshots). */
+  initialPath?: boolean;
+  initialSelected?: string;
 }
 
 const LAYOUT = layout();
@@ -56,14 +59,14 @@ const when = (t: number, now: number) => {
   return days > 0 ? `in ${days} days` : `${-days} days ago`;
 };
 
-export function SkillMap({ app, highlight = [], onClose }: Props) {
+export function SkillMap({ app, highlight = [], onClose, initialPath = false, initialSelected }: Props) {
   const b = bank();
   const now = Date.now();
   const { progress, estimates, remediation } = app.learner;
   const status = useMemo(() => statuses(progress, estimates, b, now), [app]);
-  const [selected, setSelected] = useState<string | undefined>();
+  const [selected, setSelected] = useState<string | undefined>(initialSelected);
   const [hover, setHover] = useState<string | undefined>();
-  const [showPath, setShowPath] = useState(false);
+  const [showPath, setShowPath] = useState(initialPath);
   const [view, setView] = useState({ x: 0, y: 0, k: 1 });
   const wrapRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; vx: number; vy: number } | null>(null);

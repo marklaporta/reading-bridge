@@ -22,7 +22,10 @@ import { DevPanel } from './components/DevPanel';
 import { ProfileChip, WhoIsReading } from './components/Profiles';
 import { ItemPreview } from './components/ItemPreview';
 
-const PREVIEW = import.meta.env.DEV ? new URLSearchParams(location.search).get('preview') : null;
+const DEV_PARAMS = import.meta.env.DEV ? new URLSearchParams(location.search) : new URLSearchParams();
+const PREVIEW = DEV_PARAMS.get('preview');
+/** Dev only: ?map[&path][&node=<id>] shows the skill map for a new reader (for screenshots). */
+const MAP_PREVIEW = DEV_PARAMS.has('map');
 
 type Screen = { kind: 'home' } | { kind: 'session' } | { kind: 'summary'; summary: SummaryData } | { kind: 'map'; highlight?: string[]; from: 'home' | 'summary'; summary?: SummaryData };
 
@@ -65,7 +68,9 @@ function boot() {
 }
 
 export function App() {
-  return PREVIEW ? <ItemPreview id={PREVIEW} /> : <ReadingApp />;
+  if (PREVIEW) return <ItemPreview id={PREVIEW} />;
+  if (MAP_PREVIEW) return <SkillMap app={emptyApp()} onClose={() => {}} initialPath={DEV_PARAMS.has('path')} initialSelected={DEV_PARAMS.get('node') ?? undefined} />;
+  return <ReadingApp />;
 }
 
 function ReadingApp() {
