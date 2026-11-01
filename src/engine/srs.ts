@@ -57,6 +57,8 @@ export interface NodeProgress {
   /** When a placement probe last asked this node, and whether one was passed. */
   probedAt?: number;
   probePassed?: boolean;
+  /** Her last few answers with this node as the target, newest last. */
+  recentTarget?: boolean[];
   /** Developed by placement (a right answer on the same skill at a harder band), not by practice here. */
   placedAt?: number;
   /** The item whose right answer placed it. */
@@ -72,6 +74,10 @@ const GROWTH = 2.3;
 export const PLACE_DEPTH = 3;
 /** Placement only where the model already expects it: predicted success on the node's standard item. */
 export const PLACE_P = TESTED_OUT_P;
+/** A passed probe counts for this long, and not after 2 misses in her last 3 tries at the skill. */
+export const PROBE_DECAY_DAYS = 14;
+const probeHolds = (p: NodeProgress, now: number) =>
+  !!p.probePassed && p.probedAt !== undefined && now - p.probedAt < PROBE_DECAY_DAYS * DAY && (p.recentTarget ?? []).slice(-3).filter((r) => !r).length < 2;
 /** Evidence needed before a skill counts as developed or tested out (see the top). */
 export const EVIDENCE = { correct: 5, passages: 2, lowP: 0.75 };
 /**
@@ -185,6 +191,7 @@ export function applyAnswer(
     }
     if (isTarget) {
       p.seenTarget++;
+      p.recentTarget = [...(p.recentTarget ?? []), correct].slice(-5);
       if (p.status === 'seen') {
         p.status = 'developing';
         events.started.push(t.node);
@@ -319,7 +326,7 @@ export function satisfied(id: string, progress: ProgressMap, estimates: Estimate
   if (p && (p.status === 'reviewing' || p.status === 'confirmed')) return true;
   if (!n.available) return gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now, depth + 1));
   // A passed placement probe skips ahead, but only on enough right answers.
-  if (p?.probePassed && enoughAnswers(p, bank, id)) return true;
+  if (p && probeHolds(p, now) && enoughAnswers(p, bank, id)) return true;
   return !!p && enoughEvidence(p, estimates, id, bank.standardB.get(id)!, now, bank);
 }
 
