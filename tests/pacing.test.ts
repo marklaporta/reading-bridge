@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { BANDS } from '../src/graph/graph';
 import { EVIDENCE } from '../src/engine/srs';
-import { LENGTH_STEP } from '../src/engine/scheduler';
+import { LENGTH_FALLBACK } from '../src/engine/scheduler';
 import { bank } from '../src/engine/items';
 import { makeLearner, runDays } from './helpers/sim';
 
@@ -65,11 +65,21 @@ describe('reading load grows gradually (the grade 2 to 3 bridge)', () => {
     return worst;
   };
 
-  it('strong and average readers never get a passage more than LENGTH_STEP times their recent longest', () => {
-    for (const lv of [4.5, 2.5]) expect(worstJump(runDays(makeLearner(lv, 101), 8, 20).served)).toBeLessThanOrEqual(LENGTH_STEP + 1e-9);
+  it('strong and average readers never get a passage more than LENGTH_FALLBACK times their recent longest', () => {
+    // LENGTH_STEP (1.6) as a rule; up to LENGTH_FALLBACK (2.5) when a skill has nothing shorter.
+    for (const lv of [4.5, 2.5]) expect(worstJump(runDays(makeLearner(lv, 101), 8, 20).served)).toBeLessThanOrEqual(LENGTH_FALLBACK + 1e-9);
   });
 
   it('even a perfect reader, who can run out of short enough items, stays within 2.5 times', () => {
     expect(worstJump(runDays(makeLearner(30, 7), 15, 40).served)).toBeLessThanOrEqual(2.5);
   });
+});
+
+describe('the length cap never closes a skill', () => {
+  it('average readers reach T2 within about two sessions (median of 20), and nearly all within 160 questions', () => {
+    const firsts = Array.from({ length: 20 }, (_, i) => runDays(makeLearner(2.5, (i + 1) * 101), 8, 20).served.findIndex((v) => v.item.band === 'T2'));
+    const sorted = firsts.map((f) => (f < 0 ? Infinity : f)).sort((a, b) => a - b);
+    expect(sorted[10]).toBeLessThanOrEqual(40);
+    expect(firsts.filter((f) => f < 0).length).toBeLessThanOrEqual(2);
+  }, 120_000);
 });

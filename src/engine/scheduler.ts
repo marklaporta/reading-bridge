@@ -78,6 +78,8 @@ export const MAX_STEP_B = 1.5;
  *  (the longest, not the median: short reviews in between shouldn't hold her back). */
 export const LENGTH_STEP = 1.6;
 const RECENT_PASSAGES = 6;
+/** A skill whose every item is over LENGTH_STEP may still serve its shortest, up to this many times. */
+export const LENGTH_FALLBACK = 2.5;
 /** How much new work prefers a passage near the length cap over a short one. */
 export const LENGTH_PULL = 0.6;
 /** Priority of practice on skills she knows while a session is being eased (new work is 0.4 to 1). */
@@ -327,6 +329,10 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
     const placing = c.mode === 'new' ? PLACEMENT_DROP * Math.max(0, Math.min(1, (estimate(state.estimates, c.node, now).variance - 0.8) / 2)) : 0;
     const pT = adjustTarget(c.pTarget, shift, placing);
     const pool = bank.byTarget.get(c.node) ?? [];
+    // The length cap smooths the climb without closing a skill: when every item a skill
+    // could serve now is over it, its shortest stays allowed up to LENGTH_FALLBACK times
+    // her recent longest (a bigger single step, still bounded).
+    const shortest = Math.min(...pool.filter((i) => sourceOf(i)).map((i) => bank.passages.get(i.passageId)?.words ?? Infinity));
     for (const item of pool) {
       const source = sourceOf(item);
       if (!source) continue;
@@ -334,7 +340,8 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       // MAX_STEP_B in difficulty from the last new-work question (up or down).
       if (c.mode !== 'review' && ctx.lastNewB !== undefined && Math.abs(item.b - ctx.lastNewB) > MAX_STEP_B) continue;
       // Nor in length: at most LENGTH_STEP times her recent passages (the relaxed pass only prefers shorter).
-      const tooLong = lengthRatio(item) > LENGTH_STEP;
+      const words = bank.passages.get(item.passageId)?.words ?? 0;
+      const tooLong = lengthRatio(item) > LENGTH_STEP && (words > shortest || lengthRatio(item) > LENGTH_FALLBACK);
       if (tooLong && !relaxed) continue;
       // A probe goes by the better of its own estimate and its prerequisites' (see probeSecondLook).
       const own = predict(state.estimates, item, now);
