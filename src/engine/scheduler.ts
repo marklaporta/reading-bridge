@@ -21,12 +21,21 @@ import { DAY, dueReviews, reachedBand, satisfied, STRONG_WEIGHT, statuses, type 
 
 export type Mode = 'new' | 'review' | 'remediation';
 
+/**
+ * Where a question came from, in the order a skill falls back when it runs out:
+ * a real-text question she has never answered, a real-text one she answered long
+ * enough ago to have forgotten it, then an AI-written passage (template or retelling).
+ */
+export type Source = 'fresh' | 'repeat' | 'ai';
+
 export interface Planned {
   itemId: string;
   mode: Mode;
   predicted: number;
   /** A placement probe: a pass opens the next band. */
   probe?: boolean;
+  /** Which fallback served it (for coverage; she sees no difference). */
+  source?: Source;
 }
 
 export interface Block {
@@ -50,6 +59,10 @@ export interface SessionContext {
 }
 
 export const NO_REPEAT_DAYS = 30;
+/** A real-text question comes back only after this many days and FORGET_ANSWERS other answers. */
+export const FORGET_DAYS = 14;
+export const FORGET_ANSWERS = 50;
+const SOURCE_ORDER: Record<Source, number> = { fresh: 0, repeat: 1, ai: 2 };
 export const NEW_P = 0.8;
 export const REVIEW_P = 0.9;
 const MAX_PER_PASSAGE = 3;
@@ -60,8 +73,6 @@ const PLACEMENT_DROP = 0.12;
 export const MAX_STEP_B = 1.5;
 /** Priority of practice on skills she knows while a session is being eased (new work is 0.4 to 1). */
 const LEAN_ON_REVIEWS = 1;
-/** Within one skill, how strongly real-text items are preferred over retellings and templates. */
-const REAL_TEXT_BONUS = 0.3;
 export const PROBE_P = 0.7;
 /**
  * Priority of a due review: above any new work (up to 2.15 at T7) so checks are never
@@ -245,22 +256,40 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
     Object.keys(state.history).map((id) => bank.passages.get(bank.byId.get(id)?.passageId ?? '')?.originalId),
   );
   const passageSeen = (passageId: string) => seenOriginals.has(bank.passages.get(passageId)?.originalId);
+  // Answers since a time, from the history of when each item was last answered.
+  const times = Object.values(state.history).sort((a, b) => a - b);
+  const answersSince = (t: number) => {
+    let lo = 0;
+    let hi = times.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (times[mid] <= t) lo = mid + 1;
+      else hi = mid;
+    }
+    return times.length - lo;
+  };
+  const sourceOf = (item: Item): Source | undefined => {
+    if (ctx.served.has(item.id)) return undefined;
+    if (item.origin !== 'mined' && item.origin !== 'data') return fresh(item, state, ctx, now) ? 'ai' : undefined;
+    const last = state.history[item.id];
+    if (last === undefined) return 'fresh';
+    return now - last >= FORGET_DAYS * DAY && answersSince(last) >= FORGET_ANSWERS ? 'repeat' : undefined;
+  };
 
-  let best: { item: Item; cand: Candidate; score: number; p: number } | undefined;
+  let best: { item: Item; cand: Candidate; score: number; p: number; source: Source } | undefined;
   for (const c of cands) {
     // Which skill to practise is chosen by learning value alone; preferring real
     // texts only decides between items of the same skill (it must not pull her
     // back to an easier skill just because it has a real text).
-    let nodeBest: { item: Item; score: number; rank: number; p: number } | undefined;
+    let nodeBest: { item: Item; score: number; rank: number; p: number; source: Source } | undefined;
     // While a skill is still uncertain, a slightly harder item tells us more, so a
     // strong reader places quickly; the target settles at 0.80 as the estimate firms up.
     const placing = c.mode === 'new' ? PLACEMENT_DROP * Math.max(0, Math.min(1, (estimate(state.estimates, c.node, now).variance - 0.8) / 2)) : 0;
     const pT = Math.min(0.95, c.pTarget + shift - placing);
     const pool = bank.byTarget.get(c.node) ?? [];
-    // Retired retellings and templates only once this skill's current items are used up.
-    const current = pool.some((i) => !i.retired && fresh(i, state, ctx, now));
     for (const item of pool) {
-      if (!fresh(item, state, ctx, now) || (item.retired && current)) continue;
+      const source = sourceOf(item);
+      if (!source) continue;
       // Smoothness by what the question demands, not by band: new work moves at most
       // MAX_STEP_B in difficulty from the last new-work question (up or down).
       if (c.mode !== 'review' && ctx.lastNewB !== undefined && Math.abs(item.b - ctx.lastNewB) > MAX_STEP_B) continue;
@@ -277,22 +306,23 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       if (sameStrandRun(item.strand)) score -= c.mode === 'review' ? 0.5 : 2;
       if (sameTargetRun(item.target)) score -= SAME_SKILL_RUN;
       if (c.mode === 'review' && passageSeen(item.passageId)) score -= 0.3;
-      // Real texts in the author's own words come before retellings and templates.
-      const rank = score + (item.origin === 'mined' || item.origin === 'data' ? REAL_TEXT_BONUS : 0);
-      if (!nodeBest || rank > nodeBest.rank) nodeBest = { item, score, rank, p };
+      // Within a skill, the source order comes first (fresh real, then forgotten real,
+      // then AI-written); among repeats, the one seen longest ago.
+      const rank = score + (source === 'repeat' ? 1e-6 * (now - state.history[item.id]) / DAY : 0);
+      if (!nodeBest || SOURCE_ORDER[source] < SOURCE_ORDER[nodeBest.source] || (source === nodeBest.source && rank > nodeBest.rank)) nodeBest = { item, score, rank, p, source };
     }
-    if (nodeBest && (!best || nodeBest.score > best.score)) best = { item: nodeBest.item, cand: c, score: nodeBest.score, p: nodeBest.p };
+    if (nodeBest && (!best || nodeBest.score > best.score)) best = { item: nodeBest.item, cand: c, score: nodeBest.score, p: nodeBest.p, source: nodeBest.source };
   }
   if (!best) return undefined;
 
   // Fill the passage with up to two more questions on other skills she can work on.
-  const planned: Planned[] = [{ itemId: best.item.id, mode: best.cand.mode, predicted: best.p, ...(best.cand.probe ? { probe: true } : {}) }];
+  const planned: Planned[] = [{ itemId: best.item.id, mode: best.cand.mode, predicted: best.p, source: best.source, ...(best.cand.probe ? { probe: true } : {}) }];
   const used = new Set([best.item.target]);
   // New work after this block is measured from this question's difficulty when it is new work.
   let newB = best.cand.mode !== 'review' ? best.item.b : ctx.lastNewB;
   const candByNode = new Map(cands.filter((c) => !c.probe).map((c) => [c.node, c]));
   const companions = (bank.byPassage.get(best.item.passageId) ?? [])
-    .filter((i) => !used.has(i.target) && fresh(i, state, ctx, now))
+    .filter((i) => !used.has(i.target) && sourceOf(i) !== undefined)
     .map((i) => {
       const c = candByNode.get(i.target);
       const s: Status | undefined = status[i.target];
@@ -311,7 +341,7 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
     const isNew = !!x.c && x.c.mode !== 'review';
     if (isNew && newB !== undefined && Math.abs(x.i.b - newB) > MAX_STEP_B) continue;
     used.add(x.i.target);
-    planned.push({ itemId: x.i.id, mode: x.c?.mode ?? 'review', predicted: x.p });
+    planned.push({ itemId: x.i.id, mode: x.c?.mode ?? 'review', predicted: x.p, source: sourceOf(x.i) });
     if (isNew) newB = x.i.b;
   }
   return { passageId: best.item.passageId, items: planned };

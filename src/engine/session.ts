@@ -7,7 +7,7 @@ import { PRACTICE_ACTIVITY_ID, type ActivityRef, type CompletionMetrics, type Ti
 import { expectedSeconds, isRapid, rapidFloorSeconds, shouldNudge } from './expected-time';
 import { bank, type Bank, type Item } from './items';
 import { emptyLearner, recordAnswer, type LearnerState } from './learner';
-import { nextBlock, type Mode, type Planned, type SessionContext } from './scheduler';
+import { nextBlock, type Mode, type Planned, type SessionContext, type Source } from './scheduler';
 import { DAY, dueBy, highestBandWorked, statuses, type Status } from './srs';
 import { sessionXp, type SessionXp } from './xp';
 
@@ -27,6 +27,8 @@ export interface AnswerRecord {
   expectedSeconds: number;
   predicted: number;
   at: number;
+  /** Which fallback served it: fresh real text, a forgotten repeat, or AI-written. */
+  source?: Source;
 }
 
 export interface BlockState {
@@ -188,7 +190,7 @@ export function pick(app: AppState, choice: number, msSinceShown: number, now: n
     const r = recordAnswer(app.learner, item, { correct: right, rapid, slow, now, probe: planned.probe }, b);
     const ev = r.effect.events;
     const remediated = r.state.remediation.episodes.flatMap((e) => e.weak.length ? e.weak : [e.node]);
-    const record: AnswerRecord = { itemId: item.id, target: item.target, band: item.band, mode: planned.mode, correct: right, rapid, ms: msSinceShown, expectedSeconds: expected, predicted: r.effect.predicted, at: now };
+    const record: AnswerRecord = { itemId: item.id, target: item.target, band: item.band, mode: planned.mode, correct: right, rapid, ms: msSinceShown, expectedSeconds: expected, predicted: r.effect.predicted, at: now, source: planned.source };
     xp = right && !rapid ? expected / 60 : 0;
     const ix = bandIndex(item.band);
     next = {
