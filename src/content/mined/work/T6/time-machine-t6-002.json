@@ -1,6 +1,7 @@
 {
  "id": "time-machine-t6-002",
  "band": "T6",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -231,116 +232,358 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": [
+      "Mild: characters smoke a pipe and a cigar. This is a harmless period detail and is not promoted. There is no violence, slurs, romance or frightening content."
+     ]
+    },
+    "skills": [
+     {
+      "skill": "infer.strongest-inference@T6",
+      "evidence": [
+       "s6"
+      ],
+      "why": "The Psychologist tries to light an uncut cigar to show he is 'not unhinged', which suggests he is actually shaken. This supports a fair inference question."
+     },
+     {
+      "skill": "details.key-details@T6",
+      "evidence": [
+       "s7",
+       "s8"
+      ],
+      "why": "The Time Traveller says outright that he plans to take a journey himself once the big machine is built."
+     },
+     {
+      "skill": "structure.text-structure@T6",
+      "evidence": [
+       "s10",
+       "s13",
+       "s14"
+      ],
+      "why": "The narrator's line in s14 answers the Psychologist's reasoning in s10 and s13 by pointing out a flaw, so its function can be identified."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "The Psychologist's attempt to light an uncut cigar in sentence 6 most strongly suggests that he",
+      "answer": "is more shaken than he wants the others to see",
+      "lures": [
+       [
+        "is calm and fully convinced by the Time Traveller's claim",
+        "opposite"
+       ],
+       [
+        "has rarely smoked a cigar and does not know how",
+        "plausible"
+       ],
+       [
+        "is trying to make fun of the Time Traveller's story",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s6"
+      ],
+      "kind": "inferred",
+      "explain": "He acts 'to show that he was not unhinged' but makes a clumsy mistake, which reveals that he is unsettled."
+     },
+     {
+      "skill": "details.key-details@T6",
+      "prompt": "According to the text, what does the Time Traveller plan to do once his big machine is put together?",
+      "answer": "Take a journey in it through time himself",
+      "lures": [
+       [
+        "Send the small model back into the past",
+        "word-match"
+       ],
+       [
+        "Let the Medical Man test it before him",
+        "plausible"
+       ],
+       [
+        "Travel only into the future, not the past",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s7",
+       "s8"
+      ],
+      "kind": "stated",
+      "explain": "He says he means 'to have a journey on my own account' and admits he does not know whether it will be into the future or the past."
+     },
+     {
+      "skill": "structure.text-structure@T6",
+      "prompt": "What is the main function of sentence 14, in which the narrator begins, \"But\"?",
+      "answer": "It points out a problem with the Psychologist's reasoning",
+      "lures": [
+       [
+        "It adds an example that supports the Psychologist's idea",
+        "opposite"
+       ],
+       [
+        "It proves that the machine never travelled at all",
+        "close"
+       ],
+       [
+        "It describes when the guests first saw the machine",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s10",
+       "s13",
+       "s14"
+      ],
+      "kind": "inferred",
+      "explain": "The Psychologist claims the machine must have gone into the past, and the narrator answers that in that case they would have seen it on earlier Thursdays."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain excerpt from H.G. Wells's The Time Machine, suitable for grades 9 to 10. A few dated words ('spill', 'uncut' cigar, 'unhinged') may be unfamiliar, but the context carries the meaning.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "is more shaken than he wants the others to see",
+      "evidence": [
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "is trying to make fun of the Time Traveller's story",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "has rarely smoked a cigar and does not know how",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "is calm and fully convinced by the Time Traveller's claim",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The phrase 'to show that he was not unhinged' signals that he is putting on a show of composure, and the fumbled cigar shows the composure is false. That makes the 'shaken' answer clearly strongest over the literal 'rarely smoked' reading. Students who don't know cigars must be cut can still infer the answer from the 'not unhinged' framing."
+     },
+     {
+      "n": 2,
+      "choice": "Take a journey in it through time himself",
+      "evidence": [
+       "s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Let the Medical Man test it before him",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Send the small model back into the past",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Travel only into the future, not the past",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s7: 'I mean to have a journey on my own account.' The 'only into the future' lure is directly contradicted by s8 ('I don't, for certain, know which'). 'Through time' is supported by the context in s3."
+     },
+     {
+      "n": 3,
+      "choice": "It points out a problem with the Psychologist's reasoning",
+      "evidence": [
+       "s13",
+       "s14"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It proves that the machine never travelled at all",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It describes when the guests first saw the machine",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It adds an example that supports the Psychologist's idea",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "After the Psychologist argues the machine must have gone into the past (s10, s13), the narrator's 'But' objects that a past-travelling machine would have been visible on earlier Thursdays. The 'proves never travelled' lure overstates the point, and the 'supports' lure reverses the function."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "time-machine-t6-002#1",
+     "choice": "Take a journey in it through time himself",
+     "confidence": 0.75,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "time-machine-t6-002#0",
+     "choice": "is more shaken than he wants the others to see",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "time-machine-t6-002#2",
+     "choice": "It points out a problem with the Psychologist's reasoning",
+     "confidence": 0.5,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "retag": {
+    "2": {
+     "from": "structure.text-structure@T6",
+     "target": "structure.text-structure@T6",
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
-   "issues": [
-    "Mild: characters smoke a pipe and a cigar. This is a harmless period detail and is not promoted. There is no violence, slurs, romance or frightening content."
-   ]
+   "issues": []
   },
   "skills": [
    {
-    "skill": "infer.strongest-inference@T6",
+    "skill": "argument.claims-evidence@T6",
     "evidence": [
-     "s6"
+     "s10",
+     "s13"
     ],
-    "why": "The Psychologist tries to light an uncut cigar to show he is 'not unhinged', which suggests he is actually shaken. This supports a fair inference question."
-   },
-   {
-    "skill": "details.key-details@T6",
-    "evidence": [
-     "s7",
-     "s8"
-    ],
-    "why": "The Time Traveller says outright that he plans to take a journey himself once the big machine is built."
+    "why": "The Psychologist states a claim (the machine went into the past) and gives a clear reason for it."
    },
    {
     "skill": "structure.text-structure@T6",
     "evidence": [
-     "s10",
      "s13",
      "s14"
     ],
-    "why": "The narrator's line in s14 answers the Psychologist's reasoning in s10 and s13 by pointing out a flaw, so its function can be identified."
+    "why": "Sentence 14 answers the Psychologist's reasoning by pointing out a flaw in it."
+   },
+   {
+    "skill": "pov.stated-vs-meant@T6",
+    "evidence": [
+     "s6"
+    ],
+    "why": "The narrator says the Psychologist acts to show he is calm, but the uncut cigar shows the opposite."
    }
   ],
   "questions": [
    {
-    "skill": "infer.strongest-inference@T6",
-    "prompt": "The Psychologist's attempt to light an uncut cigar in sentence 6 most strongly suggests that he",
-    "answer": "is more shaken than he wants the others to see",
+    "skill": "argument.claims-evidence@T6",
+    "prompt": "In sentence 13, what reason does the Psychologist give for his claim that the machine must have gone into the past?",
+    "answer": "If it went into the future, it would have stayed in the room the whole time.",
     "lures": [
      [
-      "is calm and fully convinced by the Time Traveller's claim",
+      "If it went into the past, it would have stayed in the room the whole time.",
+      "reversed"
+     ],
+     [
+      "If it went into the future, it would have landed far outside the room.",
+      "half-right"
+     ],
+     [
+      "If it went into the past, it would have been seen on earlier Thursdays.",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s10",
+     "s13"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 13 says a machine going to the future would still be here, since it must travel through this time."
+   },
+   {
+    "skill": "structure.text-structure@T6",
+    "prompt": "What does sentence 14 mainly do in the passage?",
+    "answer": "It points out a problem with the Psychologist's idea.",
+    "lures": [
+     [
+      "It shows the Psychologist finding a problem with the narrator's idea.",
+      "reversed"
+     ],
+     [
+      "It points out a problem and proves the machine went to the future.",
+      "half-right"
+     ],
+     [
+      "It adds more support to the Psychologist's idea.",
       "opposite"
+     ]
+    ],
+    "evidence": [
+     "s13",
+     "s14"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 14 begins with \"But\" and argues that a machine in the past would have been seen on earlier visits."
+   },
+   {
+    "skill": "pov.stated-vs-meant@T6",
+    "prompt": "In sentence 6, the Psychologist lights a cigar \"to show that he was not unhinged,\" but tries to light it uncut. What does this detail suggest?",
+    "answer": "The Psychologist is more shaken than he wants to show.",
+    "lures": [
+     [
+      "The Time Traveller is more shaken than he wants to show.",
+      "reversed"
      ],
      [
-      "has rarely smoked a cigar and does not know how",
-      "plausible"
+      "The Psychologist is shaken and wants everyone to see his fear.",
+      "half-right"
      ],
      [
-      "is trying to make fun of the Time Traveller's story",
-      "plausible"
+      "The Psychologist is calm and does not believe the story.",
+      "opposite"
      ]
     ],
     "evidence": [
      "s6"
     ],
     "kind": "inferred",
-    "explain": "He acts 'to show that he was not unhinged' but makes a clumsy mistake, which reveals that he is unsettled."
-   },
-   {
-    "skill": "details.key-details@T6",
-    "prompt": "According to the text, what does the Time Traveller plan to do once his big machine is put together?",
-    "answer": "Take a journey in it through time himself",
-    "lures": [
-     [
-      "Send the small model back into the past",
-      "word-match"
-     ],
-     [
-      "Let the Medical Man test it before him",
-      "plausible"
-     ],
-     [
-      "Travel only into the future, not the past",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s7",
-     "s8"
-    ],
-    "kind": "stated",
-    "explain": "He says he means 'to have a journey on my own account' and admits he does not know whether it will be into the future or the past."
-   },
-   {
-    "skill": "structure.text-structure@T6",
-    "prompt": "What is the main function of sentence 14, in which the narrator begins, \"But\"?",
-    "answer": "It points out a problem with the Psychologist's reasoning",
-    "lures": [
-     [
-      "It adds an example that supports the Psychologist's idea",
-      "opposite"
-     ],
-     [
-      "It proves that the machine never travelled at all",
-      "close"
-     ],
-     [
-      "It describes when the guests first saw the machine",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s10",
-     "s13",
-     "s14"
-    ],
-    "kind": "inferred",
-    "explain": "The Psychologist claims the machine must have gone into the past, and the narrator answers that in that case they would have seen it on earlier Thursdays."
+    "explain": "He means to look calm, but forgetting to cut the cigar shows he is flustered."
    }
   ]
  },
@@ -355,63 +598,297 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "Public-domain excerpt from H.G. Wells's The Time Machine, suitable for grades 9 to 10. A few dated words ('spill', 'uncut' cigar, 'unhinged') may be unfamiliar, but the context carries the meaning.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "is more shaken than he wants the others to see",
+    "skill": "argument.claims-evidence@T6",
+    "prompt": "In sentence 13, what reason does the Psychologist give for his claim that the machine must have gone into the past?",
+    "answer": "If it went into the future, it would have stayed in the room the whole time.",
+    "lures": [
+     [
+      "If it went into the past, it would have been seen on earlier Thursdays.",
+      "other-character"
+     ],
+     [
+      "The Time Traveller admitted he did not know which way it had gone.",
+      "true-irrelevant"
+     ],
+     [
+      "A small model could not carry enough power to reach the future.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s10",
+     "s13"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 13 says a machine going to the future would still be here, since it must travel through this time."
+   },
+   {
+    "skill": "structure.text-structure@T6",
+    "prompt": "What does sentence 14 mainly do in the passage?",
+    "answer": "It points out a problem with the Psychologist's idea.",
+    "lures": [
+     [
+      "It adds more support to the Psychologist's idea.",
+      "opposite"
+     ],
+     [
+      "It shows that the narrator thinks the machine is fake.",
+      "plausible"
+     ],
+     [
+      "It proves that the machine never left the room at all.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s13",
+     "s14"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 14 begins with \"But\" and argues that a machine in the past would have been seen on earlier visits."
+   },
+   {
+    "skill": "pov.stated-vs-meant@T6",
+    "prompt": "In sentence 6, the Psychologist lights a cigar \"to show that he was not unhinged,\" but tries to light it uncut. What does this detail suggest?",
+    "answer": "The Psychologist is more shaken than he wants to show.",
+    "lures": [
+     [
+      "The Psychologist is calm and does not believe the story.",
+      "opposite"
+     ],
+     [
+      "The Psychologist wants to show off his costly cigars.",
+      "plausible"
+     ],
+     [
+      "The Psychologist thinks the Time Traveller has gone mad.",
+      "reversed"
+     ]
+    ],
     "evidence": [
      "s6"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "is trying to make fun of the Time Traveller's story",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "has rarely smoked a cigar and does not know how",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "is calm and fully convinced by the Time Traveller's claim",
-      "obviousWithoutReading": false
-     }
+    "kind": "inferred",
+    "explain": "He means to look calm, but forgetting to cut the cigar shows he is flustered."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The Time Traveller said he has a bigger machine nearly finished in the lab.",
+       "true-irrelevant"
+      ],
+      [
+       "If it went into the future, it would have landed far outside the room.",
+       "half-right"
+      ],
+      [
+       "If it went into the past, it would have stayed in the room the whole time.",
+       "reversed"
+      ],
+      [
+       "Any object that moves through time must always be visible to everyone.",
+       "scope"
+      ],
+      [
+       "The Medical Man had already doubted that the machine could travel at all.",
+       "true-irrelevant"
+      ],
+      [
+       "A machine sent forward would need someone aboard to steer it there.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "It shows the Psychologist finding a problem with the narrator's idea.",
+       "reversed"
+      ],
+      [
+       "It points out a problem and proves the machine went to the future.",
+       "half-right"
+      ],
+      [
+       "It explains why the machine must have gone into the past.",
+       "true-irrelevant"
+      ],
+      [
+       "It shows that every idea about time travel is impossible.",
+       "scope"
+      ],
+      [
+       "It tells us the guests had visited the room on earlier Thursdays.",
+       "too-narrow"
+      ],
+      [
+       "It agrees with the Psychologist but asks for more proof.",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "The Time Traveller is more shaken than he wants to show.",
+       "reversed"
+      ],
+      [
+       "The Psychologist is shaken and wants everyone to see his fear.",
+       "half-right"
+      ],
+      [
+       "The Time Traveller turns to look closely at the Psychologist's face.",
+       "true-irrelevant"
+      ],
+      [
+       "Everyone in the room has lost their reason over the machine.",
+       "scope"
+      ],
+      [
+       "The Psychologist does not know how to smoke a cigar properly.",
+       "literal"
+      ],
+      [
+       "The Psychologist is excited and eager to try the machine.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "If it went into the past, it would have stayed in the room the whole time.",
+     "Any object that moves through time must always be visible to everyone.",
+     "If it went into the future, it would have landed far outside the room.",
+     "The Medical Man had already doubted that the machine could travel at all.",
+     "A small model could not carry enough power to reach the future.",
+     "A machine sent forward would need someone aboard to steer it there.",
+     "The Time Traveller said he has a bigger machine nearly finished in the lab.",
+     "The Time Traveller admitted he did not know which way it had gone.",
+     "If it went into the future, it would have stayed in the room the whole time.",
+     "If it went into the past, it would have been seen on earlier Thursdays."
     ],
-    "note": "The phrase 'to show that he was not unhinged' signals that he is putting on a show of composure, and the fumbled cigar shows the composure is false. That makes the 'shaken' answer clearly strongest over the literal 'rarely smoked' reading. Students who don't know cigars must be cut can still infer the answer from the 'not unhinged' framing."
+    "probs": [
+     0.04,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.82,
+     0.05
+    ]
    },
    {
     "n": 2,
-    "choice": "Take a journey in it through time himself",
+    "options": [
+     "It points out a problem and proves the machine went to the future.",
+     "It explains why the machine must have gone into the past.",
+     "It adds more support to the Psychologist's idea.",
+     "It tells us the guests had visited the room on earlier Thursdays.",
+     "It shows that every idea about time travel is impossible.",
+     "It shows the Psychologist finding a problem with the narrator's idea.",
+     "It agrees with the Psychologist but asks for more proof.",
+     "It proves that the machine never left the room at all.",
+     "It shows that the narrator thinks the machine is fake.",
+     "It points out a problem with the Psychologist's idea."
+    ],
+    "probs": [
+     0.03,
+     0.02,
+     0.03,
+     0.01,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.01,
+     0.84
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "The Time Traveller turns to look closely at the Psychologist's face.",
+     "The Time Traveller is more shaken than he wants to show.",
+     "The Psychologist is shaken and wants everyone to see his fear.",
+     "The Psychologist is calm and does not believe the story.",
+     "The Psychologist is more shaken than he wants to show.",
+     "The Psychologist wants to show off his costly cigars.",
+     "The Psychologist does not know how to smoke a cigar properly.",
+     "The Psychologist is excited and eager to try the machine.",
+     "Everyone in the room has lost their reason over the machine.",
+     "The Psychologist thinks the Time Traveller has gone mad."
+    ],
+    "probs": [
+     0.01,
+     0.03,
+     0.03,
+     0.02,
+     0.85,
+     0.01,
+     0.02,
+     0.01,
+     0.01,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Public-domain passage from H.G. Wells's 'The Time Machine'. The content suits ages 14-16. A few older words ('spill', 'unhinged', 'uncut' cigar) appear, but the questions do not depend on them, except that Q3 quotes 'unhinged', which is fine at this level.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "If it went into the future, it would have stayed in the room the whole time.",
     "evidence": [
-     "s7"
+     "s10",
+     "s13"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Let the Medical Man test it before him",
-      "obviousWithoutReading": false
+      "choice": "If it went into the past, it would have stayed in the room the whole time.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Send the small model back into the past",
-      "obviousWithoutReading": false
+      "choice": "If it went into the future, it would have landed far outside the room.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Travel only into the future, not the past",
-      "obviousWithoutReading": false
+      "choice": "If it went into the past, it would have been seen on earlier Thursdays.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s7: 'I mean to have a journey on my own account.' The 'only into the future' lure is directly contradicted by s8 ('I don't, for certain, know which'). 'Through time' is supported by the context in s3."
+    "note": "Strong item. The lures swap past and future, contradict 'not moved in space', or borrow the narrator's counter-argument from s14. A careless reader could pick any of them."
    },
    {
-    "n": 3,
-    "choice": "It points out a problem with the Psychologist's reasoning",
+    "n": 2,
+    "choice": "It points out a problem with the Psychologist's idea.",
     "evidence": [
      "s13",
      "s14"
@@ -421,37 +898,70 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "It proves that the machine never travelled at all",
-      "obviousWithoutReading": false
+      "choice": "It points out a problem and proves the machine went to the future.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It describes when the guests first saw the machine",
-      "obviousWithoutReading": false
+      "choice": "It adds more support to the Psychologist's idea.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It adds an example that supports the Psychologist's idea",
-      "obviousWithoutReading": false
+      "choice": "It shows the Psychologist finding a problem with the narrator's idea.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "After the Psychologist argues the machine must have gone into the past (s10, s13), the narrator's 'But' objects that a past-travelling machine would have been visible on earlier Thursdays. The 'proves never travelled' lure overstates the point, and the 'supports' lure reverses the function."
+    "note": "Clear and defensible. The first lure goes too far, since s14 proves nothing about the future. The third lure reverses who is speaking. The answer and the first lure share wording, which may hint at the key a little, but this is acceptable."
+   },
+   {
+    "n": 3,
+    "choice": "The Psychologist is more shaken than he wants to show.",
+    "evidence": [
+     "s6"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "The Time Traveller is more shaken than he wants to show.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "The Psychologist is shaken and wants everyone to see his fear.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "The Psychologist is calm and does not believe the story.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Good stated-vs-meant item. One small accuracy problem: the prompt says he 'lights a cigar', but the text says he 'helped himself to a cigar and tried to light it uncut'. Consider rewording to 'helps himself to a cigar ... and tries to light it uncut'. The 'calm' lure is a natural trap for a reader who takes the stated purpose at face value."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "time-machine-t6-002#1",
-   "choice": "Take a journey in it through time himself",
+   "id": "time-machine-t6-002#0",
+   "choice": "If it went into the future, it would have stayed in the room the whole time.",
    "confidence": 0.75,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "medium"
    }
   },
   {
-   "id": "time-machine-t6-002#0",
-   "choice": "is more shaken than he wants the others to see",
-   "confidence": 0.85,
+   "id": "time-machine-t6-002#1",
+   "choice": "It points out a problem with the Psychologist's idea.",
+   "confidence": 0.7,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
@@ -459,16 +969,58 @@
   },
   {
    "id": "time-machine-t6-002#2",
-   "choice": "It points out a problem with the Psychologist's reasoning",
-   "confidence": 0.5,
+   "choice": "The Psychologist is more shaken than he wants to show.",
+   "confidence": 0.85,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
    }
   }
  ],
+ "noPassage2": [
+  {
+   "id": "time-machine-t6-002#0",
+   "choice": "If it went into the future, it would have stayed in the room the whole time.",
+   "confidence": 0.4,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "time-machine-t6-002#1",
+   "choice": "It points out a problem with the Psychologist's idea.",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "time-machine-t6-002#2",
+   "choice": "The Psychologist is more shaken than he wants to show.",
+   "confidence": 0.7,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  }
+ ],
  "retag": {
-  "2": {
+  "0": {
+   "from": "argument.claims-evidence@T6",
+   "target": "argument.claims-evidence@T6",
+   "model": {
+    "model": "sonnet",
+    "effort": "low"
+   },
+   "graphVersion": 2
+  },
+  "1": {
    "from": "structure.text-structure@T6",
    "target": "structure.text-structure@T6",
    "model": {

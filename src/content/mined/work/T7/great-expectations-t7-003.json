@@ -1,6 +1,7 @@
 {
  "id": "great-expectations-t7-003",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -228,6 +229,232 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence 2 is long, with a dash and a self-correction, so restating its meaning is a fair, natural task."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "Pip's feelings are shown only through actions (staring rudely, holding tight to Joe), so readers must infer his unease."
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The phrases 'aiming eye' and 'wonders may be done with an eye by hiding it' shape meaning through figurative wording about a wink."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the meaning of sentence 2 (\"He gave Joe good-night . . . by hiding it\")?",
+      "answer": "The man wished the adults good-night but sent Pip a silent signal by closing one eye.",
+      "lures": [
+       [
+        "The man wished the adults good-night but turned away from Pip without giving any sign.",
+        "close"
+       ],
+       [
+        "The man wished only Pip good-night and left without speaking to Joe or Mr. Wopsle.",
+        "opposite"
+       ],
+       [
+        "The man stared rudely at Pip, far beyond good manners, while the adults said good-night.",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 says the man said good-night to Joe and Mr. Wopsle but gave Pip only a shut-eye signal."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on sentence 1, which choice is most strongly supported about Pip's feelings toward the man?",
+      "answer": "Pip is uneasy and cannot stop watching the man.",
+      "lures": [
+       [
+        "Pip feels calm and fully at ease with the man.",
+        "opposite"
+       ],
+       [
+        "Pip is hurt that the man prefers Mr. Wopsle.",
+        "plausible"
+       ],
+       [
+        "Pip is bored and eager to leave with Mr. Wopsle.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "Pip stares 'far beyond the bounds of good manners' and holds 'tight to Joe,' actions that show unease."
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "prompt": "In sentence 2, the narrator's remark that \"wonders may be done with an eye by hiding it\" mainly suggests that",
+      "answer": "a single silent wink can carry a strong, private message.",
+      "lures": [
+       [
+        "the man had lost the sight in the eye he closed.",
+        "plausible"
+       ],
+       [
+        "the man refused to communicate anything at all to Pip.",
+        "opposite"
+       ],
+       [
+        "the man's closed eye could actually perform marvelous feats.",
+        "literal"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "The man gives Pip 'not a look' but shuts his eye, and the narrator stresses how much that hidden eye conveys."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The passage (Great Expectations) suits ages 16–18. All three questions call the narrator 'Pip', but the excerpt never names him; he appears only as 'I'/'me'. Use 'the narrator', or add an intro line naming him. Q1 and Q3 overlap: Q1's correct choice (a silent signal by closing one eye) gives away Q3's answer.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The man wished the adults good-night but sent Pip a silent signal by closing one eye.",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The man wished only Pip good-night and left without speaking to Joe or Mr. Wopsle.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The man stared rudely at Pip, far beyond good manners, while the adults said good-night.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The man wished the adults good-night but turned away from Pip without giving any sign.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Answer D is supported by 'gave me only a look with his aiming eye... he shut it up, but wonders may be done with an eye by hiding it.' C is a strong lure because it misreads 'only a look... not a look'. B reuses s1's 'beyond the bounds of good manners' but gives it to the wrong person. Replace 'Pip' with 'the narrator', since the name is not in the text."
+     },
+     {
+      "n": 2,
+      "choice": "Pip is uneasy and cannot stop watching the man.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Pip is hurt that the man prefers Mr. Wopsle.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Pip feels calm and fully at ease with the man.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Pip is bored and eager to leave with Mr. Wopsle.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Staring at him far beyond the bounds of good manners' supports 'cannot stop watching', and 'holding tight to Joe' supports 'uneasy'. Nothing in the text supports the other three choices. Replace 'Pip' with 'the narrator', since the name is not in the text."
+     },
+     {
+      "n": 3,
+      "choice": "a single silent wink can carry a strong, private message.",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "the man refused to communicate anything at all to Pip.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the man's closed eye could actually perform marvelous feats.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "the man had lost the sight in the eye he closed.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Wonders may be done with an eye by hiding it' means the wink says a lot. C reads 'wonders' literally, and anyone can see a closed eye cannot 'actually perform marvelous feats', so it is weak. A more plausible figurative misreading would work better, such as 'the man's gesture was meant to amaze the adults.' Q1's answer gives this one away."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-003#0",
+     "choice": "The man wished the adults good-night but sent Pip a silent signal by closing one eye.",
+     "confidence": 0.7,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-003#2",
+     "choice": "a single silent wink can carry a strong, private message.",
+     "confidence": 0.85,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-003#1",
+     "choice": "Pip is uneasy and cannot stop watching the man.",
+     "confidence": 0.6,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -237,43 +464,44 @@
   },
   "skills": [
    {
+    "skill": "details.key-details@T7",
+    "evidence": [
+     "s2"
+    ],
+    "why": "Sentence 2 states plainly how the man says good-night to each person, and it singles out the narrator."
+   },
+   {
     "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s2"
     ],
-    "why": "Sentence 2 is long, with a dash and a self-correction, so restating its meaning is a fair, natural task."
+    "why": "Sentence 2 is long and turns on a tricky final phrase about doing 'wonders' with a hidden eye."
    },
    {
     "skill": "infer.strongest-inference@T7",
     "evidence": [
-     "s1"
-    ],
-    "why": "Pip's feelings are shown only through actions (staring rudely, holding tight to Joe), so readers must infer his unease."
-   },
-   {
-    "skill": "words.word-choice@T7",
-    "evidence": [
+     "s1",
      "s2"
     ],
-    "why": "The phrases 'aiming eye' and 'wonders may be done with an eye by hiding it' shape meaning through figurative wording about a wink."
+    "why": "The narrator's feelings are shown only through actions (staring, holding tight to Joe), so a reader must infer them."
    }
   ],
   "questions": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the meaning of sentence 2 (\"He gave Joe good-night . . . by hiding it\")?",
-    "answer": "The man wished the adults good-night but sent Pip a silent signal by closing one eye.",
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, how does the man say good-night to the narrator?",
+    "answer": "He shuts one eye at him instead of speaking.",
     "lures": [
      [
-      "The man wished the adults good-night but turned away from Pip without giving any sign.",
-      "close"
+      "He shuts one eye and then says good-night aloud.",
+      "half-right"
      ],
      [
-      "The man wished only Pip good-night and left without speaking to Joe or Mr. Wopsle.",
-      "opposite"
+      "He stares at him beyond good manners.",
+      "reversed"
      ],
      [
-      "The man stared rudely at Pip, far beyond good manners, while the adults said good-night.",
+      "He says good-night to him as to Joe.",
       "other-character"
      ]
     ],
@@ -281,47 +509,23 @@
      "s2"
     ],
     "kind": "stated",
-    "explain": "Sentence 2 says the man said good-night to Joe and Mr. Wopsle but gave Pip only a shut-eye signal."
+    "explain": "Sentence 2 says the man spoke good-night to Joe and Mr. Wopsle but gave the narrator only a look, then shut his eye."
    },
    {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on sentence 1, which choice is most strongly supported about Pip's feelings toward the man?",
-    "answer": "Pip is uneasy and cannot stop watching the man.",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "As used at the end of sentence 2, the phrase 'wonders may be done with an eye by hiding it' most nearly means that",
+    "answer": "closing one eye can send a strong private message.",
     "lures": [
      [
-      "Pip feels calm and fully at ease with the man.",
-      "opposite"
+      "any small gesture can say more than spoken words.",
+      "scope"
      ],
      [
-      "Pip is hurt that the man prefers Mr. Wopsle.",
-      "plausible"
+      "the man looked at the narrator for a long time.",
+      "reversed"
      ],
      [
-      "Pip is bored and eager to leave with Mr. Wopsle.",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "Pip stares 'far beyond the bounds of good manners' and holds 'tight to Joe,' actions that show unease."
-   },
-   {
-    "skill": "words.word-choice@T7",
-    "prompt": "In sentence 2, the narrator's remark that \"wonders may be done with an eye by hiding it\" mainly suggests that",
-    "answer": "a single silent wink can carry a strong, private message.",
-    "lures": [
-     [
-      "the man had lost the sight in the eye he closed.",
-      "plausible"
-     ],
-     [
-      "the man refused to communicate anything at all to Pip.",
-      "opposite"
-     ],
-     [
-      "the man's closed eye could actually perform marvelous feats.",
+      "shutting an eye lets a person picture amazing sights.",
       "literal"
      ]
     ],
@@ -329,7 +533,32 @@
      "s2"
     ],
     "kind": "inferred",
-    "explain": "The man gives Pip 'not a look' but shuts his eye, and the narrator stresses how much that hidden eye conveys."
+    "explain": "The man shuts his eye instead of saying good-night, and the narrator says this hidden look did 'wonders,' meaning it said a great deal."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on the narrator's actions in sentence 1, he most likely feels",
+    "answer": "uneasy and eager to stay close to Joe.",
+    "lures": [
+     [
+      "uneasy around everyone, Joe included.",
+      "scope"
+     ],
+     [
+      "polite, since he thanks the man before going.",
+      "true-irrelevant"
+     ],
+     [
+      "curious about the man but fully at ease.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "The narrator stares at the man rudely and holds 'tight to Joe,' which suggests he is uneasy, not calm or grateful."
    }
   ]
  },
@@ -344,13 +573,267 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, how does the man say good-night to the narrator?",
+    "answer": "He shuts one eye at him instead of speaking.",
+    "lures": [
+     [
+      "He shakes his hand and wishes him well.",
+      "plausible"
+     ],
+     [
+      "He says good-night to him as to Joe.",
+      "other-character"
+     ],
+     [
+      "He stares at him beyond good manners.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 2 says the man spoke good-night to Joe and Mr. Wopsle but gave the narrator only a look, then shut his eye."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "As used at the end of sentence 2, the phrase 'wonders may be done with an eye by hiding it' most nearly means that",
+    "answer": "closing one eye can send a strong private message.",
+    "lures": [
+     [
+      "hiding one's eyes shows that a person is shy.",
+      "plausible"
+     ],
+     [
+      "shutting an eye lets a person picture amazing sights.",
+      "literal"
+     ],
+     [
+      "the man looked at the narrator for a long time.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "The man shuts his eye instead of saying good-night, and the narrator says this hidden look did 'wonders,' meaning it said a great deal."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on the narrator's actions in sentence 1, he most likely feels",
+    "answer": "uneasy and eager to stay close to Joe.",
+    "lures": [
+     [
+      "relaxed and grateful for the man's kindness.",
+      "word-match"
+     ],
+     [
+      "curious about the man but fully at ease.",
+      "close"
+     ],
+     [
+      "eager to leave Joe and go home alone.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "The narrator stares at the man rudely and holds 'tight to Joe,' which suggests he is uneasy, not calm or grateful."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He says good-night aloud to Joe and Mr. Wopsle.",
+       "true-irrelevant"
+      ],
+      [
+       "The narrator shuts one eye at him in reply.",
+       "reversed"
+      ],
+      [
+       "He shuts one eye and then says good-night aloud.",
+       "half-right"
+      ],
+      [
+       "He shuts one eye at all three of his guests.",
+       "scope"
+      ],
+      [
+       "He watches Mr. Wopsle go out with the narrator.",
+       "true-irrelevant"
+      ],
+      [
+       "He nods briefly and turns back to his drink.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "the man said good-night to Joe and Mr. Wopsle.",
+       "true-irrelevant"
+      ],
+      [
+       "closing one eye can send a message the narrator ignores.",
+       "half-right"
+      ],
+      [
+       "any small gesture can say more than spoken words.",
+       "scope"
+      ],
+      [
+       "the narrator's long stare sent the man a private message.",
+       "reversed"
+      ],
+      [
+       "the man did a magic trick by covering his eye.",
+       "literal"
+      ],
+      [
+       "closing one eye is a polite way to say good-night.",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "polite, since he thanks the man before going.",
+       "true-irrelevant"
+      ],
+      [
+       "uneasy and eager to get away from Joe.",
+       "half-right"
+      ],
+      [
+       "calm, while Joe clings tightly to him.",
+       "reversed"
+      ],
+      [
+       "uneasy around everyone, Joe included.",
+       "scope"
+      ],
+      [
+       "embarrassed about his own bad manners.",
+       "plausible"
+      ],
+      [
+       "bold and ready to confront the man.",
+       "opposite"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He nods briefly and turns back to his drink.",
+     "He watches Mr. Wopsle go out with the narrator.",
+     "He shuts one eye and then says good-night aloud.",
+     "He says good-night to him as to Joe.",
+     "He shuts one eye at all three of his guests.",
+     "He says good-night aloud to Joe and Mr. Wopsle.",
+     "He shakes his hand and wishes him well.",
+     "He shuts one eye at him instead of speaking.",
+     "He stares at him beyond good manners.",
+     "The narrator shuts one eye at him in reply."
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.06,
+     0.04,
+     0.03,
+     0.03,
+     0.02,
+     0.72,
+     0.04,
+     0.02
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "the man looked at the narrator for a long time.",
+     "closing one eye can send a strong private message.",
+     "the narrator's long stare sent the man a private message.",
+     "closing one eye can send a message the narrator ignores.",
+     "any small gesture can say more than spoken words.",
+     "the man did a magic trick by covering his eye.",
+     "the man said good-night to Joe and Mr. Wopsle.",
+     "shutting an eye lets a person picture amazing sights.",
+     "closing one eye is a polite way to say good-night.",
+     "hiding one's eyes shows that a person is shy."
+    ],
+    "probs": [
+     0.02,
+     0.8,
+     0.02,
+     0.02,
+     0.06,
+     0.02,
+     0.01,
+     0.02,
+     0.02,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "bold and ready to confront the man.",
+     "curious about the man but fully at ease.",
+     "polite, since he thanks the man before going.",
+     "uneasy and eager to stay close to Joe.",
+     "uneasy around everyone, Joe included.",
+     "embarrassed about his own bad manners.",
+     "eager to leave Joe and go home alone.",
+     "relaxed and grateful for the man's kindness.",
+     "calm, while Joe clings tightly to him.",
+     "uneasy and eager to get away from Joe."
+    ],
+    "probs": [
+     0.02,
+     0.03,
+     0.03,
+     0.78,
+     0.04,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage (Great Expectations) suits ages 16–18. All three questions call the narrator 'Pip', but the excerpt never names him; he appears only as 'I'/'me'. Use 'the narrator', or add an intro line naming him. Q1 and Q3 overlap: Q1's correct choice (a silent signal by closing one eye) gives away Q3's answer.",
+  "appropriateNote": "Public-domain excerpt (Dickens, Great Expectations). The content suits readers aged 16 to 18. The style is archaic but clear in context.",
   "questions": [
    {
     "n": 1,
-    "choice": "The man wished the adults good-night but sent Pip a silent signal by closing one eye.",
+    "choice": "He shuts one eye at him instead of speaking.",
     "evidence": [
      "s2"
     ],
@@ -359,23 +842,54 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The man wished only Pip good-night and left without speaking to Joe or Mr. Wopsle.",
-      "obviousWithoutReading": false
+      "choice": "He shuts one eye and then says good-night aloud.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The man stared rudely at Pip, far beyond good manners, while the adults said good-night.",
-      "obviousWithoutReading": false
+      "choice": "He says good-night to him as to Joe.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The man wished the adults good-night but turned away from Pip without giving any sign.",
-      "obviousWithoutReading": false
+      "choice": "He stares at him beyond good manners.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Answer D is supported by 'gave me only a look with his aiming eye... he shut it up, but wonders may be done with an eye by hiding it.' C is a strong lure because it misreads 'only a look... not a look'. B reuses s1's 'beyond the bounds of good manners' but gives it to the wrong person. Replace 'Pip' with 'the narrator', since the name is not in the text."
+    "note": "'Gave me only a look' together with 'he shut it up' shows a wink with no spoken good-night. That rules out the first choice. The staring lure reassigns the narrator's own action in s1 to the man, so it is a good misreading lure."
    },
    {
     "n": 2,
-    "choice": "Pip is uneasy and cannot stop watching the man.",
+    "choice": "closing one eye can send a strong private message.",
+    "evidence": [
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "the man looked at the narrator for a long time.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "any small gesture can say more than spoken words.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "shutting an eye lets a person picture amazing sights.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "'Wonders' signals a powerful effect. 'Private' is supported because the wink is aimed only at the narrator, unlike the spoken good-nights to Joe and Wopsle. 'Any small gesture' overgeneralizes beyond the eye. The 'picture amazing sights' choice is a literal misreading of 'wonders'."
+   },
+   {
+    "n": 3,
+    "choice": "uneasy and eager to stay close to Joe.",
     "evidence": [
      "s1"
     ],
@@ -384,44 +898,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Pip is hurt that the man prefers Mr. Wopsle.",
-      "obviousWithoutReading": false
+      "choice": "curious about the man but fully at ease.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Pip feels calm and fully at ease with the man.",
-      "obviousWithoutReading": false
+      "choice": "polite, since he thanks the man before going.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Pip is bored and eager to leave with Mr. Wopsle.",
-      "obviousWithoutReading": false
+      "choice": "uneasy around everyone, Joe included.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "'Staring at him far beyond the bounds of good manners' supports 'cannot stop watching', and 'holding tight to Joe' supports 'uneasy'. Nothing in the text supports the other three choices. Replace 'Pip' with 'the narrator', since the name is not in the text."
-   },
-   {
-    "n": 3,
-    "choice": "a single silent wink can carry a strong, private message.",
-    "evidence": [
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "the man refused to communicate anything at all to Pip.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "the man's closed eye could actually perform marvelous feats.",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "the man had lost the sight in the eye he closed.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "'Wonders may be done with an eye by hiding it' means the wink says a lot. C reads 'wonders' literally, and anyone can see a closed eye cannot 'actually perform marvelous feats', so it is weak. A more plausible figurative misreading would work better, such as 'the man's gesture was meant to amaze the adults.' Q1's answer gives this one away."
+    "note": "'Holding tight to Joe' and staring beyond good manners point to unease and reliance on Joe. 'Fully at ease' contradicts the clinging. 'Polite' ignores the rude staring, and it names a manner rather than a feeling, so it is a slightly different kind of answer. 'Joe included' contradicts his holding tight to Joe."
    }
   ]
  },
@@ -429,17 +921,9 @@
  "noPassage": [
   {
    "id": "great-expectations-t7-003#0",
-   "choice": "The man wished the adults good-night but sent Pip a silent signal by closing one eye.",
-   "confidence": 0.7,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "great-expectations-t7-003#2",
-   "choice": "a single silent wink can carry a strong, private message.",
-   "confidence": 0.85,
+   "choice": "He shuts one eye at him instead of speaking.",
+   "confidence": 0.4,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -447,10 +931,53 @@
   },
   {
    "id": "great-expectations-t7-003#1",
-   "choice": "Pip is uneasy and cannot stop watching the man.",
-   "confidence": 0.6,
+   "choice": "closing one eye can send a strong private message.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-003#2",
+   "choice": "uneasy and eager to stay close to Joe.",
+   "confidence": 0.75,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "great-expectations-t7-003#0",
+   "choice": "He shuts one eye and then says good-night aloud.",
+   "confidence": 0.4,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-003#1",
+   "choice": "closing one eye can send a strong private message.",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-003#2",
+   "choice": "polite, since he thanks the man before going.",
+   "confidence": 0.3,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

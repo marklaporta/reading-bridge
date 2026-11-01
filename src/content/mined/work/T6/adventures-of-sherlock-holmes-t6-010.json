@@ -1,6 +1,7 @@
 {
  "id": "adventures-of-sherlock-holmes-t6-010",
  "band": "T6",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -243,116 +244,350 @@
     }
    },
    "graphVersion": 1
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T6",
+      "evidence": [
+       "s8"
+      ],
+      "why": "The phrase 'thrown in your lot with me' is an idiom meaning to join or ally with someone."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "evidence": [
+       "s13",
+       "s14",
+       "s15"
+      ],
+      "why": "The decrepit shuffling figure who then straightens and laughs shows Holmes was disguised, not truly weak."
+     },
+     {
+      "skill": "details.key-details@T6",
+      "evidence": [
+       "s6",
+       "s7",
+       "s12"
+      ],
+      "why": "The text states plainly what Watson does with Whitney: sends him home in the cab."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T6",
+      "prompt": "In sentence 8, \"you have thrown in your lot with me\" most nearly means that Watson has",
+      "answer": "chosen to join Holmes",
+      "lures": [
+       [
+        "thrown away Holmes's chances",
+        "literal"
+       ],
+       [
+        "turned against Holmes's plan",
+        "opposite"
+       ],
+       [
+        "paid a debt to Holmes",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s8"
+      ],
+      "kind": "inferred",
+      "explain": "The idiom means Watson has decided to side with and accompany Holmes."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "The passage most strongly supports the idea that",
+      "answer": "Holmes had been in disguise at the den",
+      "lures": [
+       [
+        "Holmes was truly injured and weak",
+        "opposite"
+       ],
+       [
+        "Holmes was a regular user of the den",
+        "plausible"
+       ],
+       [
+        "Holmes was laughing at Whitney",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s13",
+       "s14",
+       "s15"
+      ],
+      "why": "The bent-backed figure straightens and laughs, showing the frailty was an act.",
+      "kind": "inferred",
+      "explain": "His shuffling act drops and he laughs, so his weakness was a disguise."
+     },
+     {
+      "skill": "details.key-details@T6",
+      "prompt": "According to the text, what did Watson do with Whitney?",
+      "answer": "He sent him home in the cab",
+      "lures": [
+       [
+        "He led him back to the den",
+        "opposite"
+       ],
+       [
+        "He left him lying on the street",
+        "plausible"
+       ],
+       [
+        "He kept him waiting outside the cab",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s6",
+       "s12"
+      ],
+      "kind": "stated",
+      "explain": "Watson paid the bill, led him to the cab, and saw him driven away."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "chosen to join Holmes",
+      "evidence": [
+       "s8",
+       "s11"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "thrown away Holmes's chances",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "paid a debt to Holmes",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "turned against Holmes's plan",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Idiom clearly means joining; s11 confirms the wish to be associated with Holmes."
+     },
+     {
+      "n": 2,
+      "choice": "Holmes had been in disguise at the den",
+      "evidence": [
+       "s13",
+       "s14",
+       "s15"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Holmes was truly injured and weak",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Holmes was a regular user of the den",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Holmes was laughing at Whitney",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The decrepit figure who then straightens up and laughs shows the frailty was an act/disguise."
+     },
+     {
+      "n": 3,
+      "choice": "He sent him home in the cab",
+      "evidence": [
+       "s6",
+       "s12"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He led him back to the den",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He kept him waiting outside the cab",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He left him lying on the street",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s12 states Watson led him to the cab and saw him driven away."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "adventures-of-sherlock-holmes-t6-010#0",
+     "choice": "chosen to join Holmes",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "adventures-of-sherlock-holmes-t6-010#2",
+     "choice": "He sent him home in the cab",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "adventures-of-sherlock-holmes-t6-010#1",
+     "choice": "Holmes had been in disguise at the den",
+     "confidence": 0.9,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Mentions an opium den and a drunk ('sottish') friend, but drug use is not shown or described and nothing is graphic. This is suitable for ages 14 to 16."
+   ]
   },
   "skills": [
    {
-    "skill": "words.non-literal@T6",
+    "skill": "characters.sequence-cause@T6",
     "evidence": [
-     "s8"
+     "s10"
     ],
-    "why": "The phrase 'thrown in your lot with me' is an idiom meaning to join or ally with someone."
+    "why": "s10 gives a clear stated cause ('for they were always so exceedingly definite...') for why Holmes' requests were hard to refuse."
    },
    {
-    "skill": "infer.strongest-inference@T6",
+    "skill": "words.multiple-meaning@T6",
     "evidence": [
-     "s13",
-     "s14",
-     "s15"
+     "s11"
     ],
-    "why": "The decrepit shuffling figure who then straightens and laughs shows Holmes was disguised, not truly weak."
+    "why": "'singular adventures' uses 'singular' in its less common sense of 'unusual,' and the context ('normal condition of his existence') helps fix the meaning."
    },
    {
-    "skill": "details.key-details@T6",
+    "skill": "sentences.linking-words@T6",
     "evidence": [
-     "s6",
-     "s7",
-     "s12"
+     "s10",
+     "s11"
     ],
-    "why": "The text states plainly what Watson does with Whitney: sends him home in the cab."
+    "why": "'however' in s11 turns from Holmes' pressure in s10 to the narrator's own reasons for agreeing."
    }
   ],
   "questions": [
    {
-    "skill": "words.non-literal@T6",
-    "prompt": "In sentence 8, \"you have thrown in your lot with me\" most nearly means that Watson has",
-    "answer": "chosen to join Holmes",
+    "skill": "characters.sequence-cause@T6",
+    "prompt": "According to the narrator, why was it difficult to refuse Holmes' requests?",
+    "answer": "They were very clear and made with calm confidence",
     "lures": [
      [
-      "thrown away Holmes's chances",
-      "literal"
+      "They were very clear but made with a cold, stern manner",
+      "half-right"
      ],
      [
-      "turned against Holmes's plan",
-      "opposite"
+      "Holmes was always right about everything he ever said",
+      "scope"
      ],
      [
-      "paid a debt to Holmes",
+      "Holmes was famous and the narrator feared upsetting him",
       "plausible"
      ]
     ],
     "evidence": [
-     "s8"
-    ],
-    "kind": "inferred",
-    "explain": "The idiom means Watson has decided to side with and accompany Holmes."
-   },
-   {
-    "skill": "infer.strongest-inference@T6",
-    "prompt": "The passage most strongly supports the idea that",
-    "answer": "Holmes had been in disguise at the den",
-    "lures": [
-     [
-      "Holmes was truly injured and weak",
-      "opposite"
-     ],
-     [
-      "Holmes was a regular user of the den",
-      "plausible"
-     ],
-     [
-      "Holmes was laughing at Whitney",
-      "other-character"
-     ]
-    ],
-    "evidence": [
-     "s13",
-     "s14",
-     "s15"
-    ],
-    "why": "The bent-backed figure straightens and laughs, showing the frailty was an act.",
-    "kind": "inferred",
-    "explain": "His shuffling act drops and he laughs, so his weakness was a disguise."
-   },
-   {
-    "skill": "details.key-details@T6",
-    "prompt": "According to the text, what did Watson do with Whitney?",
-    "answer": "He sent him home in the cab",
-    "lures": [
-     [
-      "He led him back to the den",
-      "opposite"
-     ],
-     [
-      "He left him lying on the street",
-      "plausible"
-     ],
-     [
-      "He kept him waiting outside the cab",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s6",
-     "s12"
+     "s10"
     ],
     "kind": "stated",
-    "explain": "Watson paid the bill, led him to the cab, and saw him driven away."
+    "explain": "Sentence s10 says the requests were 'so exceedingly definite, and put forward with such a quiet air of mastery.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T6",
+    "prompt": "As used in sentence s11, the word 'singular' in 'singular adventures' most nearly means",
+    "answer": "strange and unusual",
+    "lures": [
+     [
+      "strange and frightening",
+      "half-right"
+     ],
+     [
+      "unmatched in all history",
+      "scope"
+     ],
+     [
+      "single and alone",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s11"
+    ],
+    "kind": "inferred",
+    "explain": "The narrator calls these adventures special ones he wishes to share, though they were 'the normal condition' of Holmes' life, so 'singular' means out of the ordinary."
+   },
+   {
+    "skill": "sentences.linking-words@T6",
+    "prompt": "In sentence s11, what does the word 'however' show about the narrator's choice to go with Holmes?",
+    "answer": "The narrator also had his own reasons for going with Holmes",
+    "lures": [
+     [
+      "The narrator had his own reasons but still wished to refuse",
+      "half-right"
+     ],
+     [
+      "Holmes had his own reasons for wanting the narrator to come along",
+      "reversed"
+     ],
+     [
+      "The narrator went only because Holmes' requests were hard to refuse",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s10",
+     "s11"
+    ],
+    "kind": "inferred",
+    "explain": "After s10 says Holmes was hard to refuse, 'however' introduces the narrator's own reasons: his mission was done and he wanted to share the adventure."
    }
   ]
  },
@@ -367,15 +602,296 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "characters.sequence-cause@T6",
+    "prompt": "According to the narrator, why was it difficult to refuse Holmes' requests?",
+    "answer": "They were very clear and made with calm confidence",
+    "lures": [
+     [
+      "Holmes had excellent ears and could hear everything",
+      "word-match"
+     ],
+     [
+      "The narrator owed Holmes a favor from long ago",
+      "plausible"
+     ],
+     [
+      "They were loud and made with angry impatience",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s10"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s10 says the requests were 'so exceedingly definite, and put forward with such a quiet air of mastery.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T6",
+    "prompt": "As used in sentence s11, the word 'singular' in 'singular adventures' most nearly means",
+    "answer": "strange and unusual",
+    "lures": [
+     [
+      "single and alone",
+      "plausible"
+     ],
+     [
+      "risky and dangerous",
+      "close"
+     ],
+     [
+      "small and private",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s11"
+    ],
+    "kind": "inferred",
+    "explain": "The narrator calls these adventures special ones he wishes to share, though they were 'the normal condition' of Holmes' life, so 'singular' means out of the ordinary."
+   },
+   {
+    "skill": "sentences.linking-words@T6",
+    "prompt": "In sentence s11, what does the word 'however' show about the narrator's choice to go with Holmes?",
+    "answer": "The narrator also had his own reasons for going with Holmes",
+    "lures": [
+     [
+      "The narrator chose to refuse Holmes and go home instead",
+      "opposite"
+     ],
+     [
+      "The narrator's mission to bring Whitney home had failed",
+      "word-match"
+     ],
+     [
+      "Holmes' requests were not as clear as they first seemed",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s10",
+     "s11"
+    ],
+    "kind": "inferred",
+    "explain": "After s10 says Holmes was hard to refuse, 'however' introduces the narrator's own reasons: his mission was done and he wanted to share the adventure."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Holmes wanted him to send a note home to his wife",
+       "true-irrelevant"
+      ],
+      [
+       "They were very clear but made with a cold, stern manner",
+       "half-right"
+      ],
+      [
+       "Holmes was always right about everything he ever said",
+       "scope"
+      ],
+      [
+       "Holmes found the narrator's requests clear and confident",
+       "reversed"
+      ],
+      [
+       "Holmes was famous and the narrator feared upsetting him",
+       "plausible"
+      ],
+      [
+       "Whitney was too limp to get into any mischief",
+       "other-character"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "strange and frightening",
+       "half-right"
+      ],
+      [
+       "secret and disguised",
+       "true-irrelevant"
+      ],
+      [
+       "unmatched in all history",
+       "scope"
+      ],
+      [
+       "normal to the narrator",
+       "reversed"
+      ],
+      [
+       "shared with a friend",
+       "word-match"
+      ],
+      [
+       "famous and well-known",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "The narrator paid Whitney's bill and led him out to the cab",
+       "true-irrelevant"
+      ],
+      [
+       "The narrator had his own reasons but still wished to refuse",
+       "half-right"
+      ],
+      [
+       "The narrator's whole life was spent sharing in Holmes' adventures",
+       "scope"
+      ],
+      [
+       "Holmes had his own reasons for wanting the narrator to come along",
+       "reversed"
+      ],
+      [
+       "The narrator disliked Holmes' plan but felt he had to obey",
+       "plausible"
+      ],
+      [
+       "The narrator went only because Holmes' requests were hard to refuse",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The narrator owed Holmes a favor from long ago",
+     "They were very clear but made with a cold, stern manner",
+     "Holmes had excellent ears and could hear everything",
+     "Holmes found the narrator's requests clear and confident",
+     "Holmes wanted him to send a note home to his wife",
+     "Holmes was always right about everything he ever said",
+     "Whitney was too limp to get into any mischief",
+     "They were loud and made with angry impatience",
+     "Holmes was famous and the narrator feared upsetting him",
+     "They were very clear and made with calm confidence"
+    ],
+    "probs": [
+     0.02,
+     0.08,
+     0.01,
+     0.02,
+     0.01,
+     0.03,
+     0.01,
+     0.01,
+     0.03,
+     0.78
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "strange and frightening",
+     "normal to the narrator",
+     "unmatched in all history",
+     "shared with a friend",
+     "single and alone",
+     "small and private",
+     "secret and disguised",
+     "risky and dangerous",
+     "famous and well-known",
+     "strange and unusual"
+    ],
+    "probs": [
+     0.06,
+     0.01,
+     0.03,
+     0.01,
+     0.08,
+     0.01,
+     0.01,
+     0.02,
+     0.02,
+     0.75
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "The narrator went only because Holmes' requests were hard to refuse",
+     "Holmes' requests were not as clear as they first seemed",
+     "The narrator also had his own reasons for going with Holmes",
+     "The narrator had his own reasons but still wished to refuse",
+     "The narrator's whole life was spent sharing in Holmes' adventures",
+     "The narrator paid Whitney's bill and led him out to the cab",
+     "The narrator's mission to bring Whitney home had failed",
+     "The narrator disliked Holmes' plan but felt he had to obey",
+     "Holmes had his own reasons for wanting the narrator to come along",
+     "The narrator chose to refuse Holmes and go home instead"
+    ],
+    "probs": [
+     0.06,
+     0.01,
+     0.75,
+     0.04,
+     0.02,
+     0.02,
+     0.01,
+     0.03,
+     0.04,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The opium den and the drunk friend (Whitney) are mentioned only briefly and without approval, in a classic Sherlock Holmes story ('The Man with the Twisted Lip') that is commonly taught at grade 9 to 10. This is suitable for ages 14 to 16.",
   "questions": [
    {
     "n": 1,
-    "choice": "chosen to join Holmes",
+    "choice": "They were very clear and made with calm confidence",
     "evidence": [
-     "s8",
+     "s10"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "They were very clear but made with a cold, stern manner",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Holmes was always right about everything he ever said",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Holmes was famous and the narrator feared upsetting him",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "s10 gives the reason: requests 'so exceedingly definite' (very clear) and made 'with such a quiet air of mastery' (calm confidence). The first lure is a good half-right distractor: the 'clear' part is correct, but 'cold, stern' does not match 'quiet'. The skill tag says 'characters.sequence-cause', and the question does ask about a stated cause, so it fits."
+   },
+   {
+    "n": 2,
+    "choice": "strange and unusual",
+    "evidence": [
      "s11"
     ],
     "oneAnswer": true,
@@ -383,72 +899,51 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "thrown away Holmes's chances",
-      "obviousWithoutReading": false
+      "choice": "strange and frightening",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "paid a debt to Holmes",
-      "obviousWithoutReading": false
+      "choice": "unmatched in all history",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "turned against Holmes's plan",
-      "obviousWithoutReading": false
+      "choice": "single and alone",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Idiom clearly means joining; s11 confirms the wish to be associated with Holmes."
-   },
-   {
-    "n": 2,
-    "choice": "Holmes had been in disguise at the den",
-    "evidence": [
-     "s13",
-     "s14",
-     "s15"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Holmes was truly injured and weak",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Holmes was a regular user of the den",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Holmes was laughing at Whitney",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The decrepit figure who then straightens up and laughs shows the frailty was an act/disguise."
+    "note": "This is a good multiple-meaning item. 'Single and alone' is the common everyday sense and makes a strong distractor, but 'singular' cannot mean single here because the text says 'one of those singular adventures', meaning there are many. 'Frightening' is not supported, since the narrator says he 'could not wish anything better'. 'Unmatched in all history' leans on the 'unique' sense but is far too extreme. The context, 'the normal condition of his existence', also rules it out, because these adventures happen often."
    },
    {
     "n": 3,
-    "choice": "He sent him home in the cab",
+    "choice": "The narrator also had his own reasons for going with Holmes",
     "evidence": [
-     "s6",
-     "s12"
+     "s10",
+     "s11"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "He led him back to the den",
-      "obviousWithoutReading": false
+      "choice": "The narrator went only because Holmes' requests were hard to refuse",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He kept him waiting outside the cab",
-      "obviousWithoutReading": false
+      "choice": "The narrator had his own reasons but still wished to refuse",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He left him lying on the street",
-      "obviousWithoutReading": false
+      "choice": "Holmes had his own reasons for wanting the narrator to come along",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "s12 states Watson led him to the cab and saw him driven away."
+    "note": "'However' sets s11 against s10. Holmes's requests were hard to refuse, but the narrator also wanted to go: his mission was done and he 'could not wish anything better' than an adventure. The first lure is the reading that 'however' rules out, so it tests the linking word directly. The second lure contradicts 'could not wish anything better'. The third lure shifts to Holmes's motives, which the text never discusses. The concessive use of 'however' is fairly subtle, but it suits grade 9 to 10."
    }
   ]
  },
@@ -456,17 +951,9 @@
  "noPassage": [
   {
    "id": "adventures-of-sherlock-holmes-t6-010#0",
-   "choice": "chosen to join Holmes",
-   "confidence": 0.9,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "adventures-of-sherlock-holmes-t6-010#2",
-   "choice": "He sent him home in the cab",
-   "confidence": 0.6,
+   "choice": "They were very clear and made with calm confidence",
+   "confidence": 0.5,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -474,10 +961,53 @@
   },
   {
    "id": "adventures-of-sherlock-holmes-t6-010#1",
-   "choice": "Holmes had been in disguise at the den",
-   "confidence": 0.9,
+   "choice": "strange and unusual",
+   "confidence": 0.8,
+   "basis": "knowledge",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "adventures-of-sherlock-holmes-t6-010#2",
+   "choice": "The narrator also had his own reasons for going with Holmes",
+   "confidence": 0.6,
+   "basis": "wording",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "adventures-of-sherlock-holmes-t6-010#0",
+   "choice": "They were very clear but made with a cold, stern manner",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "adventures-of-sherlock-holmes-t6-010#1",
+   "choice": "strange and unusual",
+   "confidence": 0.7,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "adventures-of-sherlock-holmes-t6-010#2",
+   "choice": "The narrator also had his own reasons for going with Holmes",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

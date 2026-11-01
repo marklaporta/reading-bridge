@@ -1,6 +1,7 @@
 {
  "id": "call-of-the-wild-t6-025",
  "band": "T6",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -238,113 +239,351 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T6",
+      "evidence": [
+       "s11"
+      ],
+      "why": "The phrase 'he lost his head' is an idiom meaning he lost his self-control, not a literal injury."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "evidence": [
+       "s8",
+       "s9",
+       "s10"
+      ],
+      "why": "Buck's horror and rage at the ruined lodge strongly imply John Thornton has been killed."
+     },
+     {
+      "skill": "characters.interactions@T6",
+      "evidence": [
+       "s11"
+      ],
+      "why": "The text states the cause of Buck losing his head: his love for Thornton."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T6",
+      "prompt": "In sentence 11, \"he lost his head\" most nearly means that Buck",
+      "answer": "let his feelings overpower his good sense",
+      "lures": [
+       [
+        "was wounded on the head during the fight",
+        "literal"
+       ],
+       [
+        "stayed calm and reasoned things out",
+        "opposite"
+       ],
+       [
+        "could no longer find his way to camp",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s11"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence says passion took over 'cunning and reason,' so losing his head means emotion beat judgment."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "The text most strongly supports the idea that what Buck saw at the lodge was that",
+      "answer": "John Thornton had been killed",
+      "lures": [
+       [
+        "Nig had crawled away to safety",
+        "other-character"
+       ],
+       [
+        "the sled-dog had already recovered",
+        "other-character"
+       ],
+       [
+        "the attackers had left the camp",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s8",
+       "s9",
+       "s10",
+       "s11"
+      ],
+      "kind": "inferred",
+      "explain": "His rage, his standing hair, and his losing his head over love for Thornton point to Thornton's death."
+     },
+     {
+      "skill": "characters.interactions@T6",
+      "prompt": "According to sentence 11, why did Buck lose his head?",
+      "answer": "because of his great love for John Thornton",
+      "lures": [
+       [
+        "because he feared the hunters in camp",
+        "plausible"
+       ],
+       [
+        "because he had found Nig and Hans dead",
+        "word-match"
+       ],
+       [
+        "because his cunning had finally failed him",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s11"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 11 says it was 'because of his great love for John Thornton that he lost his head.'"
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "let his feelings overpower his good sense",
+      "evidence": [
+       "s9",
+       "s10",
+       "s11"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "stayed calm and reasoned things out",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "could no longer find his way to camp",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "was wounded on the head during the fight",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s11's contrast of passion usurping cunning and reason confirms the idiomatic meaning."
+     },
+     {
+      "n": 2,
+      "choice": "John Thornton had been killed",
+      "evidence": [
+       "s8",
+       "s9",
+       "s11"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "the sled-dog had already recovered",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Nig had crawled away to safety",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the attackers had left the camp",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The sudden rage (s8-s9) tied to his great love for Thornton (s11) best supports that Thornton was dead; other options contradict s3, s5, and s6."
+     },
+     {
+      "n": 3,
+      "choice": "because of his great love for John Thornton",
+      "evidence": [
+       "s11"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "because his cunning had finally failed him",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "because he had found Nig and Hans dead",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "because he feared the hunters in camp",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s11 explicitly states the cause as his great love for Thornton."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "call-of-the-wild-t6-025#0",
+     "choice": "let his feelings overpower his good sense",
+     "confidence": 0.85,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "call-of-the-wild-t6-025#2",
+     "choice": "because of his great love for John Thornton",
+     "confidence": 0.8,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "call-of-the-wild-t6-025#1",
+     "choice": "John Thornton had been killed",
+     "confidence": 0.45,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Violence: dead and dying dogs and a man killed by many arrows are described, but briefly and without gore; this suits ages 14 to 16.",
+    "Mild tension: the scene is suspenseful and grim but not overly frightening for this age.",
+    "Ethnic depiction: the attackers appear only as 'many voices' in a 'sing-song chant' and are not named. Teachers may want to give context from the wider novel, but the excerpt itself has no slurs."
+   ]
   },
   "skills": [
    {
     "skill": "words.non-literal@T6",
     "evidence": [
-     "s11"
+     "s7"
     ],
-    "why": "The phrase 'he lost his head' is an idiom meaning he lost his self-control, not a literal injury."
+    "why": "The simile 'feathered with arrows like a porcupine' has a clear figurative meaning that can be checked against the text."
    },
    {
     "skill": "infer.strongest-inference@T6",
     "evidence": [
-     "s8",
-     "s9",
-     "s10"
+     "s1",
+     "s5",
+     "s11"
     ],
-    "why": "Buck's horror and rage at the ruined lodge strongly imply John Thornton has been killed."
+    "why": "'For the last time in his life he allowed passion to usurp cunning' implies Buck normally acts with control. His silent, careful movement backs this up."
    },
    {
-    "skill": "characters.interactions@T6",
+    "skill": "sentences.sentence-meaning@T6",
     "evidence": [
      "s11"
     ],
-    "why": "The text states the cause of Buck losing his head: his love for Thornton."
+    "why": "The last sentence is long and uses hard words ('usurp', 'cunning'), so restating it is a fair test."
    }
   ],
   "questions": [
    {
     "skill": "words.non-literal@T6",
-    "prompt": "In sentence 11, \"he lost his head\" most nearly means that Buck",
-    "answer": "let his feelings overpower his good sense",
+    "prompt": "In sentence 7, the narrator says Hans was \"feathered with arrows like a porcupine.\" What does this phrase mean?",
+    "answer": "Hans had been hit by a great many arrows.",
     "lures": [
      [
-      "was wounded on the head during the fight",
-      "literal"
+      "Hans had been hurt in some way during the attack.",
+      "scope"
      ],
      [
-      "stayed calm and reasoned things out",
-      "opposite"
+      "Hans had been hit by many arrows but was still crawling.",
+      "half-right"
      ],
      [
-      "could no longer find his way to camp",
+      "Hans had been hit by many arrows and then speared.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s11"
+     "s7"
     ],
     "kind": "inferred",
-    "explain": "The sentence says passion took over 'cunning and reason,' so losing his head means emotion beat judgment."
+    "explain": "A porcupine is covered in quills, so Hans had so many arrows in him that he looked like one."
    },
    {
     "skill": "infer.strongest-inference@T6",
-    "prompt": "The text most strongly supports the idea that what Buck saw at the lodge was that",
-    "answer": "John Thornton had been killed",
+    "prompt": "What does the passage suggest about how Buck usually behaves when danger is near?",
+    "answer": "He usually stays in control and acts with care.",
     "lures": [
      [
-      "Nig had crawled away to safety",
-      "other-character"
+      "He usually stays in control, but only when Thornton is near.",
+      "half-right"
      ],
      [
-      "the sled-dog had already recovered",
-      "other-character"
+      "He feels a great love for his master, John Thornton.",
+      "true-irrelevant"
      ],
      [
-      "the attackers had left the camp",
-      "plausible"
+      "He usually lets his anger decide what he does.",
+      "opposite"
      ]
     ],
     "evidence": [
-     "s8",
-     "s9",
-     "s10",
+     "s1",
+     "s5",
      "s11"
     ],
     "kind": "inferred",
-    "explain": "His rage, his standing hair, and his losing his head over love for Thornton point to Thornton's death."
+    "explain": "Sentence 11 says this was the last time he let passion take over cunning and reason, and sentence 1 shows him moving quietly like a shadow."
    },
    {
-    "skill": "characters.interactions@T6",
-    "prompt": "According to sentence 11, why did Buck lose his head?",
-    "answer": "because of his great love for John Thornton",
+    "skill": "sentences.sentence-meaning@T6",
+    "prompt": "Which choice best restates the last sentence of the passage (sentence 11)?",
+    "answer": "Out of love for Thornton, Buck let rage overrule his careful thinking, which he never did again.",
     "lures": [
      [
-      "because he feared the hunters in camp",
-      "plausible"
+      "Out of love for Thornton, Buck let rage overrule his careful thinking, which he often did afterward.",
+      "half-right"
      ],
      [
-      "because he had found Nig and Hans dead",
-      "word-match"
+      "Out of love for Thornton, Buck always let rage overrule his careful thinking whenever danger came.",
+      "scope"
      ],
      [
-      "because his cunning had finally failed him",
-      "opposite"
+      "Out of love for Thornton, Buck let rage overrule his careful thinking for the very first time.",
+      "close"
      ]
     ],
     "evidence": [
      "s11"
     ],
     "kind": "stated",
-    "explain": "Sentence 11 says it was 'because of his great love for John Thornton that he lost his head.'"
+    "explain": "The sentence says that 'for the last time in his life' Buck let passion 'usurp' (take over) cunning and reason because he loved John Thornton."
    }
   ]
  },
@@ -359,67 +598,327 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "let his feelings overpower his good sense",
+    "skill": "words.non-literal@T6",
+    "prompt": "In sentence 7, the narrator says Hans was \"feathered with arrows like a porcupine.\" What does this phrase mean?",
+    "answer": "Hans had been hit by a great many arrows.",
+    "lures": [
+     [
+      "Hans had been covered in feathers by the attackers.",
+      "literal"
+     ],
+     [
+      "Hans had curled up tightly to protect himself.",
+      "plausible"
+     ],
+     [
+      "Hans had one arrow sticking through his body.",
+      "other-character"
+     ]
+    ],
     "evidence": [
-     "s9",
-     "s10",
+     "s7"
+    ],
+    "kind": "inferred",
+    "explain": "A porcupine is covered in quills, so Hans had so many arrows in him that he looked like one."
+   },
+   {
+    "skill": "infer.strongest-inference@T6",
+    "prompt": "What does the passage suggest about how Buck usually behaves when danger is near?",
+    "answer": "He usually stays in control and acts with care.",
+    "lures": [
+     [
+      "He usually lets his anger decide what he does.",
+      "opposite"
+     ],
+     [
+      "He usually growls aloud with terrible ferocity.",
+      "word-match"
+     ],
+     [
+      "He usually stops to help any dog that is hurt.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s5",
      "s11"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "inferred",
+    "explain": "Sentence 11 says this was the last time he let passion take over cunning and reason, and sentence 1 shows him moving quietly like a shadow."
+   },
+   {
+    "skill": "sentences.sentence-meaning@T6",
+    "prompt": "Which choice best restates the last sentence of the passage (sentence 11)?",
+    "answer": "Out of love for Thornton, Buck let rage overrule his careful thinking, which he never did again.",
     "lures": [
-     {
-      "choice": "stayed calm and reasoned things out",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "could no longer find his way to camp",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "was wounded on the head during the fight",
-      "obviousWithoutReading": false
-     }
+     [
+      "Out of love for Thornton, Buck let rage overrule his careful thinking for the very first time.",
+      "close"
+     ],
+     [
+      "Out of love for Thornton, Buck kept his careful thinking and held back his rage as before.",
+      "opposite"
+     ],
+     [
+      "Out of fear of the strangers, Buck lost his nerve and ran away from the camp forever.",
+      "plausible"
+     ]
     ],
-    "note": "s11's contrast of passion usurping cunning and reason confirms the idiomatic meaning."
+    "evidence": [
+     "s11"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says that 'for the last time in his life' Buck let passion 'usurp' (take over) cunning and reason because he loved John Thornton."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Hans was lying face down at the clearing's edge.",
+       "true-irrelevant"
+      ],
+      [
+       "Hans had shot a great many arrows at the attackers.",
+       "reversed"
+      ],
+      [
+       "Hans had been hit by many arrows but was still crawling.",
+       "half-right"
+      ],
+      [
+       "Hans had been hurt in some way during the attack.",
+       "scope"
+      ],
+      [
+       "Nig had an arrow through either side of his body.",
+       "other-character"
+      ],
+      [
+       "Hans had been hit by many arrows and then speared.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "He usually stays calm and never feels any rage at all.",
+       "scope"
+      ],
+      [
+       "He usually stays in control, but only when Thornton is near.",
+       "half-right"
+      ],
+      [
+       "He usually lets Thornton do the careful thinking for him.",
+       "reversed"
+      ],
+      [
+       "He feels a great love for his master, John Thornton.",
+       "true-irrelevant"
+      ],
+      [
+       "He notices new scents quickly, as if pulled by a force.",
+       "true-irrelevant"
+      ],
+      [
+       "He usually howls a warning to wake up the whole camp.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "Out of love for Thornton, Buck let rage overrule his careful thinking, which he often did afterward.",
+       "half-right"
+      ],
+      [
+       "Out of love for Buck, Thornton let rage overrule his careful thinking, which he never did again.",
+       "reversed"
+      ],
+      [
+       "Out of rage at the attack, Buck lost his love for Thornton and never felt it for him again.",
+       "reversed"
+      ],
+      [
+       "Seeing the ruined lodge, Buck felt the hair leap straight up on his neck and shoulders.",
+       "true-irrelevant"
+      ],
+      [
+       "Out of love for Thornton, Buck always let rage overrule his careful thinking whenever danger came.",
+       "scope"
+      ],
+      [
+       "Out of love for Hans, Buck let rage overrule his careful thinking, which he never did again.",
+       "other-character"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Hans was lying face down at the clearing's edge.",
+     "Hans had been covered in feathers by the attackers.",
+     "Hans had been hurt in some way during the attack.",
+     "Hans had been hit by many arrows and then speared.",
+     "Hans had been hit by many arrows but was still crawling.",
+     "Hans had one arrow sticking through his body.",
+     "Hans had shot a great many arrows at the attackers.",
+     "Nig had an arrow through either side of his body.",
+     "Hans had been hit by a great many arrows.",
+     "Hans had curled up tightly to protect himself."
+    ],
+    "probs": [
+     0.02,
+     0.03,
+     0.05,
+     0.04,
+     0.03,
+     0.01,
+     0.01,
+     0.01,
+     0.79,
+     0.01
+    ]
    },
    {
     "n": 2,
-    "choice": "John Thornton had been killed",
-    "evidence": [
-     "s8",
-     "s9",
-     "s11"
+    "options": [
+     "He usually stays calm and never feels any rage at all.",
+     "He usually stops to help any dog that is hurt.",
+     "He feels a great love for his master, John Thornton.",
+     "He usually lets Thornton do the careful thinking for him.",
+     "He usually howls a warning to wake up the whole camp.",
+     "He usually stays in control and acts with care.",
+     "He notices new scents quickly, as if pulled by a force.",
+     "He usually lets his anger decide what he does.",
+     "He usually growls aloud with terrible ferocity.",
+     "He usually stays in control, but only when Thornton is near."
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "the sled-dog had already recovered",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Nig had crawled away to safety",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "the attackers had left the camp",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The sudden rage (s8-s9) tied to his great love for Thornton (s11) best supports that Thornton was dead; other options contradict s3, s5, and s6."
+    "probs": [
+     0.03,
+     0.01,
+     0.05,
+     0.02,
+     0.01,
+     0.75,
+     0.02,
+     0.04,
+     0.01,
+     0.06
+    ]
    },
    {
     "n": 3,
-    "choice": "because of his great love for John Thornton",
+    "options": [
+     "Out of love for Thornton, Buck let rage overrule his careful thinking, which he never did again.",
+     "Out of love for Thornton, Buck kept his careful thinking and held back his rage as before.",
+     "Out of love for Thornton, Buck let rage overrule his careful thinking, which he often did afterward.",
+     "Out of rage at the attack, Buck lost his love for Thornton and never felt it for him again.",
+     "Seeing the ruined lodge, Buck felt the hair leap straight up on his neck and shoulders.",
+     "Out of love for Thornton, Buck always let rage overrule his careful thinking whenever danger came.",
+     "Out of love for Buck, Thornton let rage overrule his careful thinking, which he never did again.",
+     "Out of fear of the strangers, Buck lost his nerve and ran away from the camp forever.",
+     "Out of love for Thornton, Buck let rage overrule his careful thinking for the very first time.",
+     "Out of love for Hans, Buck let rage overrule his careful thinking, which he never did again."
+    ],
+    "probs": [
+     0.8,
+     0.02,
+     0.02,
+     0.01,
+     0.01,
+     0.02,
+     0.01,
+     0.01,
+     0.08,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "This passage from The Call of the Wild includes violent deaths of dogs and a man by arrows. It is described without gore and is standard fare for grades 9 to 10.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Hans had been hit by a great many arrows.",
+    "evidence": [
+     "s7"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Hans had been hurt in some way during the attack.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Hans had been hit by many arrows and then speared.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Hans had been hit by many arrows but was still crawling.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "Choice A is literally true but too vague. It drops the 'many arrows' meaning that the porcupine image carries, so D is clearly best. Still, A is a weak distractor because it is not false. Consider replacing it with a wrong reading of the image, such as 'Hans had prickly, bristling hair like a porcupine.' The 'speared' detail in B has no basis in the text. 'Still crawling' in C conflicts with 'lying on his face.'"
+   },
+   {
+    "n": 2,
+    "choice": "He usually stays in control and acts with care.",
+    "evidence": [
+     "s11",
+     "s1",
+     "s5",
+     "s7"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "He feels a great love for his master, John Thornton.",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He usually lets his anger decide what he does.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He usually stays in control, but only when Thornton is near.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "Sentence 11 says passion usurped 'cunning and reason' this time, which implies cunning normally rules. His stealthy approach (s1, s7) and passing the dying dog (s5) support this. Choice A is true from the text but does not describe behavior near danger, so it answers a different question. Choice C is tempting if the reader focuses only on the rage in s9 and s10. Choice D's condition is unsupported, and Thornton is absent while Buck acts carefully here."
+   },
+   {
+    "n": 3,
+    "choice": "Out of love for Thornton, Buck let rage overrule his careful thinking, which he never did again.",
     "evidence": [
      "s11"
     ],
@@ -428,19 +927,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "because his cunning had finally failed him",
-      "obviousWithoutReading": false
+      "choice": "Out of love for Thornton, Buck let rage overrule his careful thinking, which he often did afterward.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "because he had found Nig and Hans dead",
-      "obviousWithoutReading": false
+      "choice": "Out of love for Thornton, Buck always let rage overrule his careful thinking whenever danger came.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "because he feared the hunters in camp",
-      "obviousWithoutReading": false
+      "choice": "Out of love for Thornton, Buck let rage overrule his careful thinking for the very first time.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s11 explicitly states the cause as his great love for Thornton."
+    "note": "'For the last time in his life' means he never did it again. Choice D is a classic last/first confusion and a good lure. The text does not say this was the first time; 'for the last time' implies earlier instances. The shared stems make the question test the time-phrase precisely, which is good for sentence-meaning."
    }
   ]
  },
@@ -448,17 +950,9 @@
  "noPassage": [
   {
    "id": "call-of-the-wild-t6-025#0",
-   "choice": "let his feelings overpower his good sense",
-   "confidence": 0.85,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "call-of-the-wild-t6-025#2",
-   "choice": "because of his great love for John Thornton",
-   "confidence": 0.8,
+   "choice": "Hans had been hit by a great many arrows.",
+   "confidence": 0.5,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -466,10 +960,53 @@
   },
   {
    "id": "call-of-the-wild-t6-025#1",
-   "choice": "John Thornton had been killed",
-   "confidence": 0.45,
+   "choice": "He usually stays in control and acts with care.",
+   "confidence": 0.75,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "call-of-the-wild-t6-025#2",
+   "choice": "Out of love for Thornton, Buck let rage overrule his careful thinking, which he never did again.",
+   "confidence": 0.8,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "call-of-the-wild-t6-025#0",
+   "choice": "Hans had been hit by a great many arrows.",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "call-of-the-wild-t6-025#1",
+   "choice": "He usually stays in control and acts with care.",
+   "confidence": 0.7,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "call-of-the-wild-t6-025#2",
+   "choice": "Out of love for Thornton, Buck let rage overrule his careful thinking for the very first time.",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

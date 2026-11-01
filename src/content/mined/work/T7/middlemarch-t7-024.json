@@ -1,6 +1,7 @@
 {
  "id": "middlemarch-t7-024",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -233,6 +234,241 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.word-choice@T7",
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "why": "The repeated word 'warbling' and the phrase 'sad dark-blue scandal' give the gossip a mocking tone."
+     },
+     {
+      "skill": "pov.stated-vs-meant@T7",
+      "evidence": [
+       "s3",
+       "s5"
+      ],
+      "why": "Mrs. Cadwallader brushes off one rumor as 'all false' but then spreads fresh scandal. Her closing remark shows her snobbery."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "why": "The passage implies, without saying it directly, that Ladislaw spends a lot of time at the Lydgates' house."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.word-choice@T7",
+      "prompt": "Mrs. Cadwallader's repeated use of the word \"warbling\" (sentences 3 and 4) mainly serves to",
+      "answer": "make Ladislaw's visits sound idle and slightly foolish",
+      "lures": [
+       [
+        "praise Ladislaw as a gifted and serious musician",
+        "opposite"
+       ],
+       [
+        "suggest that Ladislaw is secretly sad and lonely",
+        "word-match"
+       ],
+       [
+        "show that Mrs. Lydgate disapproves of his singing",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "By saying he is 'warbling continually' and 'lying on the rug,' she makes Ladislaw seem idle and silly rather than talented."
+     },
+     {
+      "skill": "pov.stated-vs-meant@T7",
+      "prompt": "Mrs. Cadwallader's closing remark that \"the people in manufacturing towns are always disreputable\" most strongly suggests that she",
+      "answer": "looks down on town people while relishing their scandals",
+      "lures": [
+       [
+        "pities town people for their hard working lives",
+        "plausible"
+       ],
+       [
+        "believes the new scandal is a false, unfair rumor",
+        "word-match"
+       ],
+       [
+        "admires town people for their lively social habits",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "She eagerly repeats the gossip and then dismisses all town people as disreputable, which shows both scorn and enjoyment."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the passage, it can most reasonably be inferred that Ladislaw",
+      "answer": "is a frequent visitor at the Lydgates' house",
+      "lures": [
+       [
+        "has recently left town to take another post",
+        "reported"
+       ],
+       [
+        "has quarreled with Mr. Lydgate over the Pioneer",
+        "word-match"
+       ],
+       [
+        "is engaged to marry Mrs. Lydgate's younger sister",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 4 says nobody enters the house without finding him there, so he must visit often. Sentence 3 says the rumor that he had left is false."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Excerpt from Eliot's Middlemarch. Mild social gossip, suitable for ages 16-18. The phrase 'sad dark-blue scandal' is unusual, but context makes the meaning clear enough.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "make Ladislaw's visits sound idle and slightly foolish",
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "praise Ladislaw as a gifted and serious musician",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "show that Mrs. Lydgate disapproves of his singing",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "suggest that Ladislaw is secretly sad and lonely",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Warbling' sits beside 'lying on the rug', which supports idleness and mockery. The text never gives Mrs. Lydgate's view. 'Sad' in s3 describes the scandal, not Ladislaw, so it is a fair trap."
+     },
+     {
+      "n": 2,
+      "choice": "looks down on town people while relishing their scandals",
+      "evidence": [
+       "s3",
+       "s4",
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "pities town people for their hard working lives",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "believes the new scandal is a false, unfair rumor",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "admires town people for their lively social habits",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "The 'admires' choice is ruled out by the prompt alone, because the quoted word 'disreputable' contradicts it. Consider replacing it. The 'false rumor' lure works well: 'All false!' (s1) refers to the report that Ladislaw has left, and she passes on the new scandal eagerly."
+     },
+     {
+      "n": 3,
+      "choice": "is a frequent visitor at the Lydgates' house",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "has quarreled with Mr. Lydgate over the Pioneer",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "has recently left town to take another post",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "is engaged to marry Mrs. Lydgate's younger sister",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key is close to a paraphrase of s4 ('nobody ever goes into the house without finding this young gentleman'), so the inference is shallow for T7. It still counts as an inference, since the visits are implied rather than stated. To raise the difficulty, consider asking what the gossip implies about how the town views the visits. The 'left town' lure is directly contradicted by s3."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "middlemarch-t7-024#0",
+     "choice": "make Ladislaw's visits sound idle and slightly foolish",
+     "confidence": 0.8,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "middlemarch-t7-024#1",
+     "choice": "looks down on town people while relishing their scandals",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "middlemarch-t7-024#2",
+     "choice": "is a frequent visitor at the Lydgates' house",
+     "confidence": 0.8,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -247,15 +483,16 @@
      "s3",
      "s4"
     ],
-    "why": "The repeated word 'warbling' and the phrase 'sad dark-blue scandal' give the gossip a mocking tone."
+    "why": "The repeated word 'warbling' and the image of a man 'lying on the rug' make Ladislaw's visits sound idle and silly, which supports a tone question."
    },
    {
     "skill": "pov.stated-vs-meant@T7",
     "evidence": [
+     "s5",
      "s3",
-     "s5"
+     "s4"
     ],
-    "why": "Mrs. Cadwallader brushes off one rumor as 'all false' but then spreads fresh scandal. Her closing remark shows her snobbery."
+    "why": "Sentence 5 states a sweeping rule about whole towns. It shows the speaker's snobbery more than any fact about the people."
    },
    {
     "skill": "infer.strongest-inference@T7",
@@ -263,26 +500,26 @@
      "s3",
      "s4"
     ],
-    "why": "The passage implies, without saying it directly, that Ladislaw spends a lot of time at the Lydgates' house."
+    "why": "The phrases 'they tell me' and 'It seems' signal that Mrs. Cadwallader is repeating secondhand gossip, so the source of her news can be inferred."
    }
   ],
   "questions": [
    {
     "skill": "words.word-choice@T7",
-    "prompt": "Mrs. Cadwallader's repeated use of the word \"warbling\" (sentences 3 and 4) mainly serves to",
-    "answer": "make Ladislaw's visits sound idle and slightly foolish",
+    "prompt": "In sentences 3 and 4, Mrs. Cadwallader twice says that Mr. Ladislaw is 'warbling.' Her use of this word mainly serves to",
+    "answer": "make his singing sound idle and a little foolish",
     "lures": [
      [
-      "praise Ladislaw as a gifted and serious musician",
-      "opposite"
+      "make his singing sound idle and prove he has left town",
+      "half-right"
      ],
      [
-      "suggest that Ladislaw is secretly sad and lonely",
-      "word-match"
+      "show that Mrs. Lydgate finds his singing a little foolish",
+      "reversed"
      ],
      [
-      "show that Mrs. Lydgate disapproves of his singing",
-      "plausible"
+      "suggest that his singing is loud and badly out of tune",
+      "close"
      ]
     ],
     "evidence": [
@@ -290,48 +527,49 @@
      "s4"
     ],
     "kind": "inferred",
-    "explain": "By saying he is 'warbling continually' and 'lying on the rug,' she makes Ladislaw seem idle and silly rather than talented."
+    "explain": "'Warbling continually,' along with 'lying on the rug,' presents Ladislaw as idle and silly, not skilled or hardworking."
    },
    {
     "skill": "pov.stated-vs-meant@T7",
-    "prompt": "Mrs. Cadwallader's closing remark that \"the people in manufacturing towns are always disreputable\" most strongly suggests that she",
-    "answer": "looks down on town people while relishing their scandals",
+    "prompt": "Mrs. Cadwallader's comment in sentence 5 mostly reveals that she",
+    "answer": "judges a whole group of people from one bit of gossip",
     "lures": [
      [
-      "pities town people for their hard working lives",
+      "judges a whole group of people but keeps her views private",
+      "half-right"
+     ],
+     [
+      "fears that townspeople judge her from one bit of gossip",
+      "reversed"
+     ],
+     [
+      "has closely studied daily life in manufacturing towns",
       "plausible"
-     ],
-     [
-      "believes the new scandal is a false, unfair rumor",
-      "word-match"
-     ],
-     [
-      "admires town people for their lively social habits",
-      "opposite"
      ]
     ],
     "evidence": [
+     "s5",
      "s3",
-     "s5"
+     "s4"
     ],
     "kind": "inferred",
-    "explain": "She eagerly repeats the gossip and then dismisses all town people as disreputable, which shows both scorn and enjoyment."
+    "explain": "Right after repeating a rumor about one young man, she claims that town people are 'always disreputable,' which is a sweeping judgment rather than a fact."
    },
    {
     "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the passage, it can most reasonably be inferred that Ladislaw",
-    "answer": "is a frequent visitor at the Lydgates' house",
+    "prompt": "Based on sentences 3 and 4, Mrs. Cadwallader's news about the Lydgate house most likely comes from",
+    "answer": "reports passed along by other people",
     "lures": [
      [
-      "has recently left town to take another post",
-      "reported"
+      "reports passed along by Mr. Lydgate himself",
+      "half-right"
      ],
      [
-      "has quarreled with Mr. Lydgate over the Pioneer",
-      "word-match"
+      "her own talk, which others then repeat",
+      "reversed"
      ],
      [
-      "is engaged to marry Mrs. Lydgate's younger sister",
+      "her own frequent visits to the house",
       "plausible"
      ]
     ],
@@ -340,7 +578,7 @@
      "s4"
     ],
     "kind": "inferred",
-    "explain": "Sentence 4 says nobody enters the house without finding him there, so he must visit often. Sentence 3 says the rumor that he had left is false."
+    "explain": "She says 'they tell me' and 'It seems,' which shows she is repeating what others have told her."
    }
   ]
  },
@@ -355,13 +593,270 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "words.word-choice@T7",
+    "prompt": "In sentences 3 and 4, Mrs. Cadwallader twice says that Mr. Ladislaw is 'warbling.' Her use of this word mainly serves to",
+    "answer": "make his singing sound idle and a little foolish",
+    "lures": [
+     [
+      "praise his real skill as a trained singer",
+      "opposite"
+     ],
+     [
+      "show that he sings to earn a living in town",
+      "plausible"
+     ],
+     [
+      "suggest that Mrs. Lydgate does most of the singing",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "'Warbling continually,' along with 'lying on the rug,' presents Ladislaw as idle and silly, not skilled or hardworking."
+   },
+   {
+    "skill": "pov.stated-vs-meant@T7",
+    "prompt": "Mrs. Cadwallader's comment in sentence 5 mostly reveals that she",
+    "answer": "judges a whole group of people from one bit of gossip",
+    "lures": [
+     [
+      "has closely studied daily life in manufacturing towns",
+      "plausible"
+     ],
+     [
+      "admires the hard work of people in factory towns",
+      "opposite"
+     ],
+     [
+      "believes the rumors about Mr. Ladislaw are false",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s5",
+     "s3",
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "Right after repeating a rumor about one young man, she claims that town people are 'always disreputable,' which is a sweeping judgment rather than a fact."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on sentences 3 and 4, Mrs. Cadwallader's news about the Lydgate house most likely comes from",
+    "answer": "reports passed along by other people",
+    "lures": [
+     [
+      "her own frequent visits to the house",
+      "plausible"
+     ],
+     [
+      "a letter written by Mr. Ladislaw",
+      "plausible"
+     ],
+     [
+      "a story printed in the 'Pioneer'",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "She says 'they tell me' and 'It seems,' which shows she is repeating what others have told her."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "point out that he is often found lying on the rug",
+       "true-irrelevant"
+      ],
+      [
+       "dismiss all music and singing as a waste of time",
+       "scope"
+      ],
+      [
+       "make his singing sound idle and prove he has left town",
+       "half-right"
+      ],
+      [
+       "show that Mrs. Lydgate finds his singing a little foolish",
+       "reversed"
+      ],
+      [
+       "suggest that his singing is loud and badly out of tune",
+       "close"
+      ],
+      [
+       "show that he copies the songs of wild birds",
+       "literal"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "thinks Mrs. Lydgate is as pretty as pretty can be",
+       "true-irrelevant"
+      ],
+      [
+       "distrusts every single person she has ever met anywhere",
+       "scope"
+      ],
+      [
+       "judges a whole group of people but keeps her views private",
+       "half-right"
+      ],
+      [
+       "fears that townspeople judge her from one bit of gossip",
+       "reversed"
+      ],
+      [
+       "has been warbling at the piano with Mrs. Lydgate",
+       "other-character"
+      ],
+      [
+       "pities the families crowded into noisy manufacturing towns",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "the scandal over Mr. Ladislaw's warbling",
+       "true-irrelevant"
+      ],
+      [
+       "every person living in the whole county",
+       "scope"
+      ],
+      [
+       "reports passed along by Mr. Lydgate himself",
+       "half-right"
+      ],
+      [
+       "her own talk, which others then repeat",
+       "reversed"
+      ],
+      [
+       "Mrs. Lydgate's own account of her days",
+       "other-character"
+      ],
+      [
+       "a quarrel she once had with Mr. Ladislaw",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "point out that he is often found lying on the rug",
+     "make his singing sound idle and a little foolish",
+     "show that he sings to earn a living in town",
+     "show that he copies the songs of wild birds",
+     "dismiss all music and singing as a waste of time",
+     "suggest that Mrs. Lydgate does most of the singing",
+     "suggest that his singing is loud and badly out of tune",
+     "praise his real skill as a trained singer",
+     "show that Mrs. Lydgate finds his singing a little foolish",
+     "make his singing sound idle and prove he has left town"
+    ],
+    "probs": [
+     0.03,
+     0.62,
+     0.02,
+     0.02,
+     0.03,
+     0.02,
+     0.04,
+     0.02,
+     0.04,
+     0.16
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "judges a whole group of people but keeps her views private",
+     "has closely studied daily life in manufacturing towns",
+     "believes the rumors about Mr. Ladislaw are false",
+     "admires the hard work of people in factory towns",
+     "fears that townspeople judge her from one bit of gossip",
+     "thinks Mrs. Lydgate is as pretty as pretty can be",
+     "has been warbling at the piano with Mrs. Lydgate",
+     "pities the families crowded into noisy manufacturing towns",
+     "distrusts every single person she has ever met anywhere",
+     "judges a whole group of people from one bit of gossip"
+    ],
+    "probs": [
+     0.08,
+     0.02,
+     0.02,
+     0.02,
+     0.04,
+     0.02,
+     0.01,
+     0.02,
+     0.02,
+     0.75
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "Mrs. Lydgate's own account of her days",
+     "every person living in the whole county",
+     "a letter written by Mr. Ladislaw",
+     "reports passed along by other people",
+     "a story printed in the 'Pioneer'",
+     "her own frequent visits to the house",
+     "the scandal over Mr. Ladislaw's warbling",
+     "a quarrel she once had with Mr. Ladislaw",
+     "her own talk, which others then repeat",
+     "reports passed along by Mr. Lydgate himself"
+    ],
+    "probs": [
+     0.03,
+     0.01,
+     0.02,
+     0.72,
+     0.04,
+     0.04,
+     0.02,
+     0.01,
+     0.03,
+     0.08
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Excerpt from Eliot's Middlemarch. Mild social gossip, suitable for ages 16-18. The phrase 'sad dark-blue scandal' is unusual, but context makes the meaning clear enough.",
+  "appropriateNote": "Public-domain excerpt (Middlemarch) of light social gossip, suitable for ages 16-18. Phrases like \"the 'Pioneer' keeps its color\" and \"sad dark-blue scandal\" are opaque without context, but no question depends on them.",
   "questions": [
    {
     "n": 1,
-    "choice": "make Ladislaw's visits sound idle and slightly foolish",
+    "choice": "make his singing sound idle and a little foolish",
     "evidence": [
      "s3",
      "s4"
@@ -371,23 +866,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "praise Ladislaw as a gifted and serious musician",
-      "obviousWithoutReading": false
+      "choice": "suggest that his singing is loud and badly out of tune",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "show that Mrs. Lydgate disapproves of his singing",
-      "obviousWithoutReading": false
+      "choice": "show that Mrs. Lydgate finds his singing a little foolish",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "suggest that Ladislaw is secretly sad and lonely",
-      "obviousWithoutReading": false
+      "choice": "make his singing sound idle and prove he has left town",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "'Warbling' sits beside 'lying on the rug', which supports idleness and mockery. The text never gives Mrs. Lydgate's view. 'Sad' in s3 describes the scandal, not Ladislaw, so it is a fair trap."
+    "note": "Warbling paired with 'continually' and 'lying on the rug' marks the activity as idle and frivolous. Nothing in the text concerns pitch or volume. The opinion is Mrs. Cadwallader's, not Mrs. Lydgate's. The last lure contradicts 'He is not gone' (s3) and 'All false!' (s1). Its first half repeats the key, which is acceptable, but the claim that a word 'proves' something is easy to reject."
    },
    {
     "n": 2,
-    "choice": "looks down on town people while relishing their scandals",
+    "choice": "judges a whole group of people from one bit of gossip",
     "evidence": [
      "s3",
      "s4",
@@ -398,24 +896,28 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "pities town people for their hard working lives",
-      "obviousWithoutReading": false
+      "choice": "judges a whole group of people but keeps her views private",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "believes the new scandal is a false, unfair rumor",
-      "obviousWithoutReading": false
+      "choice": "has closely studied daily life in manufacturing towns",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "admires town people for their lively social habits",
-      "obviousWithoutReading": true
+      "choice": "fears that townspeople judge her from one bit of gossip",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "The 'admires' choice is ruled out by the prompt alone, because the quoted word 'disreputable' contradicts it. Consider replacing it. The 'false rumor' lure works well: 'All false!' (s1) refers to the report that Ladislaw has left, and she passes on the new scandal eagerly."
+    "note": "She moves from secondhand reports ('they tell me', 'It seems') about one household to 'always disreputable' for all manufacturing-town people. Lure A shares the key's opening, but she states her view aloud, so it is wrong. Nothing suggests she has studied the towns or fears being judged herself. The skill fit is acceptable: the item contrasts her stated generalization with what it reveals about her. It leans toward character inference more than stated-versus-meant."
    },
    {
     "n": 3,
-    "choice": "is a frequent visitor at the Lydgates' house",
+    "choice": "reports passed along by other people",
     "evidence": [
+     "s3",
      "s4"
     ],
     "oneAnswer": true,
@@ -423,19 +925,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "has quarreled with Mr. Lydgate over the Pioneer",
-      "obviousWithoutReading": false
+      "choice": "her own frequent visits to the house",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "has recently left town to take another post",
-      "obviousWithoutReading": false
+      "choice": "her own talk, which others then repeat",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "is engaged to marry Mrs. Lydgate's younger sister",
-      "obviousWithoutReading": false
+      "choice": "reports passed along by Mr. Lydgate himself",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key is close to a paraphrase of s4 ('nobody ever goes into the house without finding this young gentleman'), so the inference is shallow for T7. It still counts as an inference, since the visits are implied rather than stated. To raise the difficulty, consider asking what the gossip implies about how the town views the visits. The 'left town' lure is directly contradicted by s3."
+    "note": "'They tell me' and 'It seems' clearly signal secondhand report. A careless reader might take 'nobody ever goes into the house without finding' (s4) as her own visits. 'Your Mr. Lydgate' might mislead a reader into naming Lydgate as the source, but plural 'they' and the scandalous content rule that out. The reversed-direction lure has no textual support."
    }
   ]
  },
@@ -443,8 +948,9 @@
  "noPassage": [
   {
    "id": "middlemarch-t7-024#0",
-   "choice": "make Ladislaw's visits sound idle and slightly foolish",
-   "confidence": 0.8,
+   "choice": "make his singing sound idle and a little foolish",
+   "confidence": 0.6,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -452,8 +958,9 @@
   },
   {
    "id": "middlemarch-t7-024#1",
-   "choice": "looks down on town people while relishing their scandals",
-   "confidence": 0.85,
+   "choice": "judges a whole group of people from one bit of gossip",
+   "confidence": 0.6,
+   "basis": "wording",
    "model": {
     "model": "opus",
     "effort": "medium"
@@ -461,10 +968,43 @@
   },
   {
    "id": "middlemarch-t7-024#2",
-   "choice": "is a frequent visitor at the Lydgates' house",
-   "confidence": 0.8,
+   "choice": "reports passed along by other people",
+   "confidence": 0.55,
+   "basis": "wording",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "middlemarch-t7-024#0",
+   "choice": "make his singing sound idle and a little foolish",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "middlemarch-t7-024#1",
+   "choice": "judges a whole group of people from one bit of gossip",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "middlemarch-t7-024#2",
+   "choice": "reports passed along by other people",
+   "confidence": 0.5,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

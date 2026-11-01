@@ -1,6 +1,7 @@
 {
  "id": "time-machine-t6-023",
  "band": "T6",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -232,6 +233,238 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T6",
+      "evidence": [
+       "s9"
+      ],
+      "why": "The text directly states the cause of the calm sea: there was no wind."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "evidence": [
+       "s4",
+       "s5",
+       "s6"
+      ],
+      "why": "The sun lies to the south-east and the plants grow only on the rocks' south-eastern faces, like plants that live in twilight, so readers can infer the plants grow where the dim sunlight reaches."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "evidence": [
+       "s10"
+      ],
+      "why": "The simile 'like a gentle breathing' compares the slow swell to breath, suggesting the sea is still alive."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T6",
+      "prompt": "According to the text, why were there no breakers or waves on the sea?",
+      "answer": "because there was no wind blowing at all",
+      "lures": [
+       [
+        "because a thick crust of salt covered it",
+        "word-match"
+       ],
+       [
+        "because the water had frozen almost solid",
+        "plausible"
+       ],
+       [
+        "because the tide had gone very far out",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s9"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 9 says there were no waves 'for not a breath of wind was stirring.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "The text most strongly suggests that the green plants grow on the south-eastern face of the rocks because that side",
+      "answer": "faces toward the dim light of the sun",
+      "lures": [
+       [
+        "is shaded from the heat of the sun",
+        "opposite"
+       ],
+       [
+        "faces toward the stars in the black sky",
+        "word-match"
+       ],
+       [
+        "is sheltered from the salt of the sea",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s4",
+       "s5",
+       "s6"
+      ],
+      "kind": "inferred",
+      "explain": "The sun sits low to the south-east (s4), the plants cover the south-eastern faces (s5), and they are like plants that grow in twilight (s6)."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "prompt": "In sentence 10, the narrator says the swell 'rose and fell like a gentle breathing.' This comparison mainly suggests that the sea",
+      "answer": "moved slowly and evenly, as if alive",
+      "lures": [
+       [
+        "made a soft sound like a sleeping person",
+        "literal"
+       ],
+       [
+        "was rough and dangerous to anyone nearby",
+        "opposite"
+       ],
+       [
+        "was rising quickly toward the machine",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s10"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 10 says the slight swell 'rose and fell' gently and showed the sea 'was still moving and living.'"
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "because there was no wind blowing at all",
+      "evidence": [
+       "s9"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "because a thick crust of salt covered it",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "because the tide had gone very far out",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "because the water had frozen almost solid",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Sentence 9 states the cause directly ('for not a breath of wind was stirring'). The salt lure draws on s11, which describes salt only along the water's edge, not covering the sea."
+     },
+     {
+      "n": 2,
+      "choice": "faces toward the dim light of the sun",
+      "evidence": [
+       "s4",
+       "s5",
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "is sheltered from the salt of the sea",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "faces toward the stars in the black sky",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "is shaded from the heat of the sun",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "This requires a real inference. The sun lies south-eastward (s4), and the plants grow on the south-eastern face (s5). They are compared to plants that live in perpetual twilight (s6). The 'shaded' lure is the reverse of the text's geography. The 'stars' lure uses the north-eastern sky, so it tests careful reading of the directions."
+     },
+     {
+      "n": 3,
+      "choice": "moved slowly and evenly, as if alive",
+      "evidence": [
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "made a soft sound like a sleeping person",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "was rising quickly toward the machine",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "was rough and dangerous to anyone nearby",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "S10 links the simile to the sea 'still moving and living', which supports the key. The prompt itself quotes 'gentle breathing', so 'rough and dangerous' and 'rising quickly' contradict the quote and can be ruled out without reading the passage. Consider replacing them with lures that fit 'gentle', such as 'was slowly drying up' or 'was about to grow calm and still'. The 'soft sound' lure is a good, plausible one, because the text never mentions sound."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "time-machine-t6-023#0",
+     "choice": "because there was no wind blowing at all",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "time-machine-t6-023#2",
+     "choice": "moved slowly and evenly, as if alive",
+     "confidence": 0.85,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "time-machine-t6-023#1",
+     "choice": "faces toward the dim light of the sun",
+     "confidence": 0.6,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -241,11 +474,11 @@
   },
   "skills": [
    {
-    "skill": "details.key-details@T6",
+    "skill": "characters.sequence-cause@T6",
     "evidence": [
      "s9"
     ],
-    "why": "The text directly states the cause of the calm sea: there was no wind."
+    "why": "Sentence s9 gives a clear cause and effect: there are no waves because there is no wind."
    },
    {
     "skill": "infer.strongest-inference@T6",
@@ -254,57 +487,57 @@
      "s5",
      "s6"
     ],
-    "why": "The sun lies to the south-east and the plants grow only on the rocks' south-eastern faces, like plants that live in twilight, so readers can infer the plants grow where the dim sunlight reaches."
+    "why": "The unmoving red sun on the horizon and the comparison to moss and lichen that grow in twilight let readers infer that the place gets only dim light."
    },
    {
     "skill": "words.non-literal@T6",
     "evidence": [
      "s10"
     ],
-    "why": "The simile 'like a gentle breathing' compares the slow swell to breath, suggesting the sea is still alive."
+    "why": "The simile 'rose and fell like a gentle breathing' has a clear meaning that is not literal."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T6",
-    "prompt": "According to the text, why were there no breakers or waves on the sea?",
-    "answer": "because there was no wind blowing at all",
+    "skill": "characters.sequence-cause@T6",
+    "prompt": "According to the narrator, why were there no breakers or waves on the sea?",
+    "answer": "because the air was completely still",
     "lures": [
      [
-      "because a thick crust of salt covered it",
-      "word-match"
+      "because nothing at all was moving in that place",
+      "scope"
      ],
      [
-      "because the water had frozen almost solid",
-      "plausible"
+      "because the still air had pressed the water flat",
+      "half-right"
      ],
      [
-      "because the tide had gone very far out",
-      "plausible"
+      "because the air was thinner than it is now",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
      "s9"
     ],
     "kind": "stated",
-    "explain": "Sentence 9 says there were no waves 'for not a breath of wind was stirring.'"
+    "explain": "Sentence s9 says there were no waves 'for not a breath of wind was stirring.'"
    },
    {
     "skill": "infer.strongest-inference@T6",
-    "prompt": "The text most strongly suggests that the green plants grow on the south-eastern face of the rocks because that side",
-    "answer": "faces toward the dim light of the sun",
+    "prompt": "Based on the description of the sun and the green plants, which conclusion about this place is best supported?",
+    "answer": "This place gets only dim light, never full day.",
     "lures": [
      [
-      "is shaded from the heat of the sun",
-      "opposite"
+      "This place has rocks of a harsh reddish colour.",
+      "true-irrelevant"
      ],
      [
-      "faces toward the stars in the black sky",
-      "word-match"
+      "This place gets dim light, so nothing can live there.",
+      "half-right"
      ],
      [
-      "is sheltered from the salt of the sea",
-      "plausible"
+      "This place stays dim because the plants block the light.",
+      "reversed"
      ]
     ],
     "evidence": [
@@ -313,31 +546,31 @@
      "s6"
     ],
     "kind": "inferred",
-    "explain": "The sun sits low to the south-east (s4), the plants cover the south-eastern faces (s5), and they are like plants that grow in twilight (s6)."
+    "explain": "The sun sits red and unmoving on the horizon (s4), and the plants are like those that 'grow in a perpetual twilight' (s6)."
    },
    {
     "skill": "words.non-literal@T6",
-    "prompt": "In sentence 10, the narrator says the swell 'rose and fell like a gentle breathing.' This comparison mainly suggests that the sea",
-    "answer": "moved slowly and evenly, as if alive",
+    "prompt": "In sentence 10, what does the phrase 'rose and fell like a gentle breathing' suggest about the sea?",
+    "answer": "The sea rose and fell slowly, as if alive.",
     "lures": [
      [
-      "made a soft sound like a sleeping person",
+      "The whole world there was alive and breathing.",
+      "scope"
+     ],
+     [
+      "The sea moved slowly, as if it were dying.",
+      "half-right"
+     ],
+     [
+      "The sea made soft sounds like a person breathing.",
       "literal"
-     ],
-     [
-      "was rough and dangerous to anyone nearby",
-      "opposite"
-     ],
-     [
-      "was rising quickly toward the machine",
-      "plausible"
      ]
     ],
     "evidence": [
      "s10"
     ],
     "kind": "inferred",
-    "explain": "Sentence 10 says the slight swell 'rose and fell' gently and showed the sea 'was still moving and living.'"
+    "explain": "The simile compares the slow swell to breathing, and the same sentence says it showed the sea 'was still moving and living.'"
    }
   ]
  },
@@ -352,13 +585,268 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "characters.sequence-cause@T6",
+    "prompt": "According to the narrator, why were there no breakers or waves on the sea?",
+    "answer": "because the air was completely still",
+    "lures": [
+     [
+      "because the sea was too thick with salt",
+      "plausible"
+     ],
+     [
+      "because the water had an oily surface",
+      "word-match"
+     ],
+     [
+      "because the red sun had stopped moving",
+      "true-irrelevant"
+     ]
+    ],
+    "evidence": [
+     "s9"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s9 says there were no waves 'for not a breath of wind was stirring.'"
+   },
+   {
+    "skill": "infer.strongest-inference@T6",
+    "prompt": "Based on the description of the sun and the green plants, which conclusion about this place is best supported?",
+    "answer": "This place gets only dim light, never full day.",
+    "lures": [
+     [
+      "This place is mostly covered in thick, damp forest.",
+      "plausible"
+     ],
+     [
+      "This place lies deep inside a large cave.",
+      "word-match"
+     ],
+     [
+      "This place is crowded with many kinds of plants.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s5",
+     "s6"
+    ],
+    "kind": "inferred",
+    "explain": "The sun sits red and unmoving on the horizon (s4), and the plants are like those that 'grow in a perpetual twilight' (s6)."
+   },
+   {
+    "skill": "words.non-literal@T6",
+    "prompt": "In sentence 10, what does the phrase 'rose and fell like a gentle breathing' suggest about the sea?",
+    "answer": "The sea rose and fell slowly, as if alive.",
+    "lures": [
+     [
+      "The sea made soft sounds like a person breathing.",
+      "literal"
+     ],
+     [
+      "The narrator was breathing fast in the thin air.",
+      "true-irrelevant"
+     ],
+     [
+      "The waves were crashing hard against the beach.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s10"
+    ],
+    "kind": "inferred",
+    "explain": "The simile compares the slow swell to breathing, and the same sentence says it showed the sea 'was still moving and living.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "because the air was thinner than it is now",
+       "true-irrelevant"
+      ],
+      [
+       "because a thick salt crust lined the shore",
+       "true-irrelevant"
+      ],
+      [
+       "because nothing at all was moving in that place",
+       "scope"
+      ],
+      [
+       "because the still air had pressed the water flat",
+       "half-right"
+      ],
+      [
+       "because the calm sea kept the air from moving",
+       "reversed"
+      ],
+      [
+       "because the beach sloped too gently for waves",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "This place has rocks of a harsh reddish colour.",
+       "true-irrelevant"
+      ],
+      [
+       "This place has a calm sea with no waves at all.",
+       "true-irrelevant"
+      ],
+      [
+       "This place gets no sunlight reaching it at all.",
+       "scope"
+      ],
+      [
+       "This place gets dim light, so nothing can live there.",
+       "half-right"
+      ],
+      [
+       "This place stays dim because the plants block the light.",
+       "reversed"
+      ],
+      [
+       "This place is very cold, with frost on every rock.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "The shore was crusted with salt that looked pink.",
+       "true-irrelevant"
+      ],
+      [
+       "The sea stretched far away toward the south-west.",
+       "true-irrelevant"
+      ],
+      [
+       "The whole world there was alive and breathing.",
+       "scope"
+      ],
+      [
+       "The sea moved slowly, as if it were dying.",
+       "half-right"
+      ],
+      [
+       "The sea lay still, while the air kept moving.",
+       "reversed"
+      ],
+      [
+       "The sea was a creature with lungs that breathed.",
+       "literal"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "because nothing at all was moving in that place",
+     "because the beach sloped too gently for waves",
+     "because the water had an oily surface",
+     "because the calm sea kept the air from moving",
+     "because the still air had pressed the water flat",
+     "because a thick salt crust lined the shore",
+     "because the sea was too thick with salt",
+     "because the red sun had stopped moving",
+     "because the air was thinner than it is now",
+     "because the air was completely still"
+    ],
+    "probs": [
+     0.06,
+     0.01,
+     0.02,
+     0.02,
+     0.04,
+     0.01,
+     0.01,
+     0.01,
+     0.03,
+     0.79
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "This place has a calm sea with no waves at all.",
+     "This place is mostly covered in thick, damp forest.",
+     "This place gets only dim light, never full day.",
+     "This place gets dim light, so nothing can live there.",
+     "This place is very cold, with frost on every rock.",
+     "This place gets no sunlight reaching it at all.",
+     "This place has rocks of a harsh reddish colour.",
+     "This place is crowded with many kinds of plants.",
+     "This place stays dim because the plants block the light.",
+     "This place lies deep inside a large cave."
+    ],
+    "probs": [
+     0.02,
+     0.01,
+     0.8,
+     0.04,
+     0.01,
+     0.02,
+     0.04,
+     0.01,
+     0.03,
+     0.02
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "The sea rose and fell slowly, as if alive.",
+     "The shore was crusted with salt that looked pink.",
+     "The sea was a creature with lungs that breathed.",
+     "The sea stretched far away toward the south-west.",
+     "The narrator was breathing fast in the thin air.",
+     "The sea made soft sounds like a person breathing.",
+     "The waves were crashing hard against the beach.",
+     "The sea moved slowly, as if it were dying.",
+     "The whole world there was alive and breathing.",
+     "The sea lay still, while the air kept moving."
+    ],
+    "probs": [
+     0.82,
+     0.005,
+     0.04,
+     0.005,
+     0.005,
+     0.05,
+     0.005,
+     0.03,
+     0.03,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Public-domain passage from H. G. Wells, 'The Time Machine'. The scene of a dying, red-lit shore is suitable for ages 14 to 16. Some words are demanding (rarefied, incrustation, lurid, wan), but the questions do not depend on them.",
   "questions": [
    {
     "n": 1,
-    "choice": "because there was no wind blowing at all",
+    "choice": "because the air was completely still",
     "evidence": [
      "s9"
     ],
@@ -367,26 +855,28 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "because a thick crust of salt covered it",
-      "obviousWithoutReading": false
+      "choice": "because nothing at all was moving in that place",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "because the tide had gone very far out",
-      "obviousWithoutReading": false
+      "choice": "because the still air had pressed the water flat",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "because the water had frozen almost solid",
-      "obviousWithoutReading": false
+      "choice": "because the air was thinner than it is now",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Sentence 9 states the cause directly ('for not a breath of wind was stirring'). The salt lure draws on s11, which describes salt only along the water's edge, not covering the sea."
+    "note": "s9 states the cause directly: 'for not a breath of wind was stirring.' 'Nothing at all was moving' overgeneralises, and s10 contradicts it (the oily swell still moves). 'Pressed the water flat' invents a mechanism the text never gives. 'Thinner air' is true (s13) but is not the reason the narrator gives for the calm sea. This is a good cause-and-effect item."
    },
    {
     "n": 2,
-    "choice": "faces toward the dim light of the sun",
+    "choice": "This place gets only dim light, never full day.",
     "evidence": [
      "s4",
-     "s5",
      "s6"
     ],
     "oneAnswer": true,
@@ -394,23 +884,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "is sheltered from the salt of the sea",
-      "obviousWithoutReading": false
+      "choice": "This place gets dim light, so nothing can live there.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "faces toward the stars in the black sky",
-      "obviousWithoutReading": false
+      "choice": "This place has rocks of a harsh reddish colour.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "is shaded from the heat of the sun",
-      "obviousWithoutReading": false
+      "choice": "This place stays dim because the plants block the light.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "This requires a real inference. The sun lies south-eastward (s4), and the plants grow on the south-eastern face (s5). They are compared to plants that live in perpetual twilight (s6). The 'shaded' lure is the reverse of the text's geography. The 'stars' lure uses the north-eastern sky, so it tests careful reading of the directions."
+    "note": "Evidence for the key: the sun sits 'red and motionless' on the horizon (s4), and the plants are like those that 'grow in a perpetual twilight' (s6). 'Nothing can live there' is contradicted by the green vegetation (s5). 'Plants block the light' reverses the cause. The 'reddish rocks' choice is literally true (s5) but is a stated detail, not a conclusion drawn from the sun and plants. It works as a lure, but some careful readers may argue that it is 'supported'. Consider replacing it with a false inference so the item is cleaner."
    },
    {
     "n": 3,
-    "choice": "moved slowly and evenly, as if alive",
+    "choice": "The sea rose and fell slowly, as if alive.",
     "evidence": [
      "s10"
     ],
@@ -419,19 +912,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "made a soft sound like a sleeping person",
-      "obviousWithoutReading": false
+      "choice": "The sea made soft sounds like a person breathing.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "was rising quickly toward the machine",
-      "obviousWithoutReading": true
+      "choice": "The sea moved slowly, as if it were dying.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "was rough and dangerous to anyone nearby",
-      "obviousWithoutReading": true
+      "choice": "The whole world there was alive and breathing.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "S10 links the simile to the sea 'still moving and living', which supports the key. The prompt itself quotes 'gentle breathing', so 'rough and dangerous' and 'rising quickly' contradict the quote and can be ruled out without reading the passage. Consider replacing them with lures that fit 'gentle', such as 'was slowly drying up' or 'was about to grow calm and still'. The 'soft sound' lure is a good, plausible one, because the text never mentions sound."
+    "note": "s10 explains the image itself: the swell 'showed that the eternal sea was still moving and living.' 'As if it were dying' tempts readers who are reacting to the bleak setting, but it contradicts the sentence. 'Soft sounds' reads the simile as describing sound, which the text never says. 'The whole world was alive' overgeneralises; the narrator sees only a 'trace of life'. One small issue: the key repeats the prompt's words 'rose and fell', which gives test-wise students a clue. Consider rewording it, for example: 'The sea's slow movement made it seem alive.'"
    }
   ]
  },
@@ -439,8 +935,9 @@
  "noPassage": [
   {
    "id": "time-machine-t6-023#0",
-   "choice": "because there was no wind blowing at all",
-   "confidence": 0.6,
+   "choice": "because the air was completely still",
+   "confidence": 0.4,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -448,8 +945,9 @@
   },
   {
    "id": "time-machine-t6-023#2",
-   "choice": "moved slowly and evenly, as if alive",
-   "confidence": 0.85,
+   "choice": "The sea rose and fell slowly, as if alive.",
+   "confidence": 0.5,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -457,10 +955,43 @@
   },
   {
    "id": "time-machine-t6-023#1",
-   "choice": "faces toward the dim light of the sun",
-   "confidence": 0.6,
+   "choice": "This place gets only dim light, never full day.",
+   "confidence": 0.75,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "time-machine-t6-023#0",
+   "choice": "because the air was completely still",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "time-machine-t6-023#1",
+   "choice": "This place gets only dim light, never full day.",
+   "confidence": 0.7,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "time-machine-t6-023#2",
+   "choice": "The sea rose and fell slowly, as if alive.",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

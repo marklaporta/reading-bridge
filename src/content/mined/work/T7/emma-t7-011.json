@@ -1,6 +1,7 @@
 {
  "id": "emma-t7-011",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -237,6 +238,240 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The first sentence uses an unusual comparative phrasing that rewards a paraphrase question."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s5",
+       "s6",
+       "s7"
+      ],
+      "why": "Emma sees through the woman's caution and guesses that she is hiding something about Mr. Dixon, which supports an inference question."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s4"
+      ],
+      "why": "'Service' has several common meanings, and only one fits 'It did her no service.'"
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the meaning of the first sentence (\"If any thing could be more, where all was most, she was more reserved on the subject of Weymouth and the Dixons than any thing\")?",
+      "answer": "She was guarded about everything, but most guarded about Weymouth and the Dixons.",
+      "lures": [
+       [
+        "She spoke more openly about Weymouth and the Dixons than about anything else.",
+        "opposite"
+       ],
+       [
+        "She was equally reserved about every subject, including Weymouth and the Dixons.",
+        "close"
+       ],
+       [
+        "She avoided Weymouth and the Dixons because she disliked them the most.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "'Where all was most' means she was already very reserved, and she was 'more reserved' about Weymouth and the Dixons 'than any thing.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the passage, what does Emma most likely conclude about the woman's caution?",
+      "answer": "It is meant to hide something about Mr. Dixon's feelings for her.",
+      "lures": [
+       [
+        "It shows she has nothing to hide about Mr. Dixon or the Dixons.",
+        "opposite"
+       ],
+       [
+        "It proves that Mr. Dixon truly loves Miss Campbell and no one else.",
+        "plausible"
+       ],
+       [
+        "It reflects her honest belief that the match is very suitable.",
+        "reported"
+       ]
+      ],
+      "evidence": [
+       "s5",
+       "s6",
+       "s7"
+      ],
+      "kind": "inferred",
+      "explain": "Emma 'saw its artifice' and suspects Mr. Dixon 'had been very near changing one friend for the other.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the sentence \"It did her no service however,\" the word \"service\" most nearly means",
+      "answer": "benefit",
+      "lures": [
+       [
+        "employment",
+        "plausible"
+       ],
+       [
+        "ceremony",
+        "plausible"
+       ],
+       [
+        "duty",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "The next sentence, 'Her caution was thrown away,' shows that her reserve gave her no benefit."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "She was guarded about everything, but most guarded about Weymouth and the Dixons.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "She spoke more openly about Weymouth and the Dixons than about anything else.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She avoided Weymouth and the Dixons because she disliked them the most.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She was equally reserved about every subject, including Weymouth and the Dixons.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'where all was most' means she was very reserved about everything. 'More ... than any thing' makes this topic the peak. The choice for 'equally reserved' is a good lure because it captures only the first half of the sentence. The 'disliked them' choice adds a motive the text never gives."
+     },
+     {
+      "n": 2,
+      "choice": "It is meant to hide something about Mr. Dixon's feelings for her.",
+      "evidence": [
+       "s5",
+       "s6",
+       "s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It reflects her honest belief that the match is very suitable.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It shows she has nothing to hide about Mr. Dixon or the Dixons.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It proves that Mr. Dixon truly loves Miss Campbell and no one else.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Emma 'saw its artifice' and suspects there is 'something more to conceal.' Both of her guesses in s7 are about Mr. Dixon's feelings: he nearly switched to her, or he was attached to Miss Campbell only for the money. The key covers both guesses. 'Proves' in the third choice is too strong; Emma's guesses are hedged ('probably,' 'perhaps'). The woman (Jane Fairfax) is never named, but 'the woman' in the stem is clear enough."
+     },
+     {
+      "n": 3,
+      "choice": "benefit",
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "duty",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "employment",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "ceremony",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s5 ('Her caution was thrown away') confirms that 'no service' means it did her no good. All of the wrong choices are real senses of 'service,' which suits the multiple-meaning skill."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "emma-t7-011#0",
+     "choice": "She was guarded about everything, but most guarded about Weymouth and the Dixons.",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "emma-t7-011#2",
+     "choice": "benefit",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "emma-t7-011#1",
+     "choice": "It is meant to hide something about Mr. Dixon's feelings for her.",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -246,104 +481,105 @@
   },
   "skills": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The first sentence uses an unusual comparative phrasing that rewards a paraphrase question."
-   },
-   {
     "skill": "infer.strongest-inference@T7",
     "evidence": [
-     "s5",
      "s6",
      "s7"
     ],
-    "why": "Emma sees through the woman's caution and guesses that she is hiding something about Mr. Dixon, which supports an inference question."
+    "why": "Emma's hedged guess ('probably', 'perhaps') about what the woman's reserve hides must be worked out from the final two sentences."
    },
    {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
-     "s4"
+     "s7"
     ],
-    "why": "'Service' has several common meanings, and only one fits 'It did her no service.'"
+    "why": "'Fixed' has several common meanings; 'fixed only to Miss Campbell', set against 'changing one friend for the other', shows it means attached or devoted."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "evidence": [
+     "s4",
+     "s5",
+     "s6"
+    ],
+    "why": "The passage says her caution did her no good: Emma saw through it, and that sent Emma back to her first guesses."
    }
   ],
   "questions": [
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the meaning of the first sentence (\"If any thing could be more, where all was most, she was more reserved on the subject of Weymouth and the Dixons than any thing\")?",
-    "answer": "She was guarded about everything, but most guarded about Weymouth and the Dixons.",
-    "lures": [
-     [
-      "She spoke more openly about Weymouth and the Dixons than about anything else.",
-      "opposite"
-     ],
-     [
-      "She was equally reserved about every subject, including Weymouth and the Dixons.",
-      "close"
-     ],
-     [
-      "She avoided Weymouth and the Dixons because she disliked them the most.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "'Where all was most' means she was already very reserved, and she was 'more reserved' about Weymouth and the Dixons 'than any thing.'"
-   },
-   {
     "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the passage, what does Emma most likely conclude about the woman's caution?",
-    "answer": "It is meant to hide something about Mr. Dixon's feelings for her.",
+    "prompt": "Based on the passage, Emma most likely believes the woman's guarded manner is meant to",
+    "answer": "conceal something beyond her own liking for Mr. Dixon",
     "lures": [
      [
-      "It shows she has nothing to hide about Mr. Dixon or the Dixons.",
-      "opposite"
+      "conceal something more, namely her dislike of Miss Campbell",
+      "half-right"
      ],
      [
-      "It proves that Mr. Dixon truly loves Miss Campbell and no one else.",
-      "plausible"
+      "keep her talk to general approval and smoothness",
+      "true-irrelevant"
      ],
      [
-      "It reflects her honest belief that the match is very suitable.",
-      "reported"
+      "hide only her own private liking for Mr. Dixon",
+      "close"
      ]
     ],
     "evidence": [
-     "s5",
      "s6",
      "s7"
     ],
     "kind": "inferred",
-    "explain": "Emma 'saw its artifice' and suspects Mr. Dixon 'had been very near changing one friend for the other.'"
+    "explain": "Sentence s7 says there was probably 'something more to conceal than her own preference', so Emma thinks she is hiding more than her own feelings."
    },
    {
     "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the sentence \"It did her no service however,\" the word \"service\" most nearly means",
-    "answer": "benefit",
+    "prompt": "As used in the last sentence, the word \"fixed\" most nearly means",
+    "answer": "devoted",
     "lures": [
      [
-      "employment",
-      "plausible"
+      "reserved",
+      "true-irrelevant"
      ],
      [
-      "ceremony",
-      "plausible"
+      "obsessed",
+      "scope"
      ],
      [
-      "duty",
-      "close"
+      "decided",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s7"
+    ],
+    "kind": "inferred",
+    "explain": "Being 'fixed only to Miss Campbell' is set against 'changing one friend for the other', so it means attached or devoted to her."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the passage, what was the result of her caution about the Dixons?",
+    "answer": "Emma went back to the suspicions she had at first.",
+    "lures": [
+     [
+      "Her talk stayed general, with nothing clearly delineated.",
+      "true-irrelevant"
+     ],
+     [
+      "Emma saw the artifice and decided she had nothing to hide.",
+      "half-right"
+     ],
+     [
+      "Emma's suspicions made her even more careful and reserved.",
+      "reversed"
      ]
     ],
     "evidence": [
      "s4",
-     "s5"
+     "s5",
+     "s6"
     ],
-    "kind": "inferred",
-    "explain": "The next sentence, 'Her caution was thrown away,' shows that her reserve gave her no benefit."
+    "kind": "stated",
+    "explain": "Sentences s5 and s6 say her caution was thrown away because Emma 'saw its artifice, and returned to her first surmises.'"
    }
   ]
  },
@@ -358,40 +594,270 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on the passage, Emma most likely believes the woman's guarded manner is meant to",
+    "answer": "conceal something beyond her own liking for Mr. Dixon",
+    "lures": [
+     [
+      "hide only her own private liking for Mr. Dixon",
+      "close"
+     ],
+     [
+      "show that she has no real opinion about the match",
+      "plausible"
+     ],
+     [
+      "spare Miss Campbell from any unkind talk about her",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s7"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence s7 says there was probably 'something more to conceal than her own preference', so Emma thinks she is hiding more than her own feelings."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the last sentence, the word \"fixed\" most nearly means",
+    "answer": "devoted",
+    "lures": [
+     [
+      "repaired",
+      "plausible"
+     ],
+     [
+      "motionless",
+      "literal"
+     ],
+     [
+      "assigned",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s7"
+    ],
+    "kind": "inferred",
+    "explain": "Being 'fixed only to Miss Campbell' is set against 'changing one friend for the other', so it means attached or devoted to her."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the passage, what was the result of her caution about the Dixons?",
+    "answer": "Emma went back to the suspicions she had at first.",
+    "lures": [
+     [
+      "Emma gave up the early suspicions she had formed.",
+      "opposite"
+     ],
+     [
+      "Emma saw the trick and asked her plainly about it.",
+      "half-right"
+     ],
+     [
+      "Emma came to see the match as smooth and suitable.",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s5",
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "Sentences s5 and s6 say her caution was thrown away because Emma 'saw its artifice, and returned to her first surmises.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "keep her talk to general approval and smoothness",
+       "true-irrelevant"
+      ],
+      [
+       "conceal every feeling she had ever had for anyone",
+       "scope"
+      ],
+      [
+       "conceal something more, namely her dislike of Miss Campbell",
+       "half-right"
+      ],
+      [
+       "keep Emma from revealing her own liking for Mr. Dixon",
+       "reversed"
+      ],
+      [
+       "protect her good standing with the Campbell family",
+       "plausible"
+      ],
+      [
+       "distinguish Mr. Dixon's character from that of his wife",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "reserved",
+       "true-irrelevant"
+      ],
+      [
+       "obsessed",
+       "scope"
+      ],
+      [
+       "friendly",
+       "scope"
+      ],
+      [
+       "beloved",
+       "reversed"
+      ],
+      [
+       "fastened",
+       "literal"
+      ],
+      [
+       "decided",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "Her talk stayed general, with nothing clearly delineated.",
+       "true-irrelevant"
+      ],
+      [
+       "Emma began to distrust everything anyone told her.",
+       "scope"
+      ],
+      [
+       "Emma saw the artifice and decided she had nothing to hide.",
+       "half-right"
+      ],
+      [
+       "Emma's suspicions made her even more careful and reserved.",
+       "reversed"
+      ],
+      [
+       "Emma came to admire how well she kept her secret.",
+       "plausible"
+      ],
+      [
+       "She threw her caution away and at last spoke openly.",
+       "literal"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
    {
     "n": 1,
-    "choice": "She was guarded about everything, but most guarded about Weymouth and the Dixons.",
-    "evidence": [
-     "s1"
+    "options": [
+     "show that she has no real opinion about the match",
+     "conceal something beyond her own liking for Mr. Dixon",
+     "distinguish Mr. Dixon's character from that of his wife",
+     "conceal every feeling she had ever had for anyone",
+     "spare Miss Campbell from any unkind talk about her",
+     "keep Emma from revealing her own liking for Mr. Dixon",
+     "conceal something more, namely her dislike of Miss Campbell",
+     "keep her talk to general approval and smoothness",
+     "hide only her own private liking for Mr. Dixon",
+     "protect her good standing with the Campbell family"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "She spoke more openly about Weymouth and the Dixons than about anything else.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "She avoided Weymouth and the Dixons because she disliked them the most.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "She was equally reserved about every subject, including Weymouth and the Dixons.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "'where all was most' means she was very reserved about everything. 'More ... than any thing' makes this topic the peak. The choice for 'equally reserved' is a good lure because it captures only the first half of the sentence. The 'disliked them' choice adds a motive the text never gives."
+    "probs": [
+     0.02,
+     0.7,
+     0.02,
+     0.02,
+     0.04,
+     0.02,
+     0.06,
+     0.04,
+     0.05,
+     0.03
+    ]
    },
    {
     "n": 2,
-    "choice": "It is meant to hide something about Mr. Dixon's feelings for her.",
+    "options": [
+     "obsessed",
+     "decided",
+     "devoted",
+     "fastened",
+     "friendly",
+     "beloved",
+     "motionless",
+     "repaired",
+     "assigned",
+     "reserved"
+    ],
+    "probs": [
+     0.05,
+     0.55,
+     0.12,
+     0.06,
+     0.01,
+     0.02,
+     0.03,
+     0.01,
+     0.08,
+     0.07
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "Emma saw the trick and asked her plainly about it.",
+     "Emma began to distrust everything anyone told her.",
+     "Emma's suspicions made her even more careful and reserved.",
+     "Her talk stayed general, with nothing clearly delineated.",
+     "Emma gave up the early suspicions she had formed.",
+     "Emma saw the artifice and decided she had nothing to hide.",
+     "Emma went back to the suspicions she had at first.",
+     "Emma came to admire how well she kept her secret.",
+     "Emma came to see the match as smooth and suitable.",
+     "She threw her caution away and at last spoke openly."
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.04,
+     0.08,
+     0.03,
+     0.04,
+     0.7,
+     0.03,
+     0.02,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Public-domain excerpt from Austen's Emma about social speculation over a possible attachment. Nothing unsuitable for ages 16-18. The vocabulary (approbation, delineated, artifice, surmises) is demanding but within SAT range.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "conceal something beyond her own liking for Mr. Dixon",
     "evidence": [
-     "s5",
      "s6",
      "s7"
     ],
@@ -400,54 +866,90 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "It reflects her honest belief that the match is very suitable.",
-      "obviousWithoutReading": false
+      "choice": "conceal something more, namely her dislike of Miss Campbell",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It shows she has nothing to hide about Mr. Dixon or the Dixons.",
-      "obviousWithoutReading": false
+      "choice": "keep her talk to general approval and smoothness",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It proves that Mr. Dixon truly loves Miss Campbell and no one else.",
-      "obviousWithoutReading": false
+      "choice": "hide only her own private liking for Mr. Dixon",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Emma 'saw its artifice' and suspects there is 'something more to conceal.' Both of her guesses in s7 are about Mr. Dixon's feelings: he nearly switched to her, or he was attached to Miss Campbell only for the money. The key covers both guesses. 'Proves' in the third choice is too strong; Emma's guesses are hedged ('probably,' 'perhaps'). The woman (Jane Fairfax) is never named, but 'the woman' in the stem is clear enough."
+    "note": "Correct. s7 says 'there probably was something more to conceal than her own preference,' which directly contradicts the 'only' in the last choice. The 'dislike of Miss Campbell' lure borrows the 'something more' wording but supplies a motive the text never gives. The 'general approval and smoothness' lure (s3) describes what the manner looks like, not what Emma thinks it is for. The question is close to literal paraphrase of s7, so it tests inference only lightly; the hedge 'probably' does make it Emma's surmise rather than a stated fact."
+   },
+   {
+    "n": 2,
+    "choice": "devoted",
+    "evidence": [
+     "s7"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "obsessed",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "decided",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "reserved",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Ambiguous key. In context, 'fixed only to Miss Campbell, for the sake of the future twelve thousand pounds' means settled on, committed, or attached to her for her money. 'Devoted' fits the 'fixed to [a person]' construction, but it suggests real affection, which clashes with the money motive. 'Decided' fits that motive (he settled on her for gain) and is a very common sense of 'fixed', so a strong reader could defend it. The grammar ('decided to Miss Campbell') argues against it, but not decisively. Fix: replace the key with 'committed' or 'attached', or rewrite the distractors so 'decided' is clearly a different sense (e.g. 'repaired', 'fastened'). 'Reserved' is tempting because it echoes s1, where it means 'guarded' in a different sense. 'Obsessed' overstates the feeling and is not tempting."
    },
    {
     "n": 3,
-    "choice": "benefit",
+    "choice": "Emma went back to the suspicions she had at first.",
     "evidence": [
      "s4",
-     "s5"
+     "s5",
+     "s6"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "duty",
-      "obviousWithoutReading": false
+      "choice": "Emma's suspicions made her even more careful and reserved.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "employment",
-      "obviousWithoutReading": false
+      "choice": "Her talk stayed general, with nothing clearly delineated.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "ceremony",
-      "obviousWithoutReading": false
+      "choice": "Emma saw the artifice and decided she had nothing to hide.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s5 ('Her caution was thrown away') confirms that 'no service' means it did her no good. All of the wrong choices are real senses of 'service,' which suits the multiple-meaning skill."
+    "note": "Correct. s6, 'returned to her first surmises,' is the stated consequence of the wasted caution (s4-s5). The 'stayed general' lure restates s3, which describes the caution itself rather than its result, so it is a good cause/effect distractor. The 'nothing to hide' lure starts with a true detail (Emma saw the artifice) and ends with the opposite conclusion. The 'more careful and reserved' lure swaps whose reserve is meant: the reserve belongs to the woman in s1, not to Emma. The pronoun 'her' in the prompt has no named antecedent, though that matches the excerpt and is clear enough from context."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "emma-t7-011#0",
-   "choice": "She was guarded about everything, but most guarded about Weymouth and the Dixons.",
-   "confidence": 0.9,
+   "id": "emma-t7-011#1",
+   "choice": "decided",
+   "confidence": 0.5,
+   "basis": "guess",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -455,19 +957,53 @@
   },
   {
    "id": "emma-t7-011#2",
-   "choice": "benefit",
-   "confidence": 0.9,
+   "choice": "Her talk stayed general, with nothing clearly delineated.",
+   "confidence": 0.35,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
    }
   },
   {
-   "id": "emma-t7-011#1",
-   "choice": "It is meant to hide something about Mr. Dixon's feelings for her.",
-   "confidence": 0.85,
+   "id": "emma-t7-011#0",
+   "choice": "conceal something beyond her own liking for Mr. Dixon",
+   "confidence": 0.75,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "emma-t7-011#0",
+   "choice": "hide only her own private liking for Mr. Dixon",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "emma-t7-011#1",
+   "choice": "decided",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "emma-t7-011#2",
+   "choice": "Her talk stayed general, with nothing clearly delineated.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

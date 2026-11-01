@@ -1,6 +1,7 @@
 {
  "id": "frankenstein-t6-002",
  "band": "T6",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -228,6 +229,239 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "infer.strongest-inference@T6",
+      "evidence": [
+       "s9",
+       "s10",
+       "s11"
+      ],
+      "why": "The narrator vows to record the tale as closely as possible, letting readers infer his wish for an accurate account."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "evidence": [
+       "s5"
+      ],
+      "why": "\"I shall repose in peace\" is a figure of speech pointing to death/rest, not literal napping."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T6",
+      "evidence": [
+       "s6"
+      ],
+      "why": "s6 is a long, tangled sentence whose plain meaning can be tested."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "Which idea does the text most strongly support?",
+      "answer": "The narrator wants to keep a faithful record of the stranger's story.",
+      "lures": [
+       [
+        "The narrator doubts that the stranger's story is really true.",
+        "opposite"
+       ],
+       [
+        "The narrator has already heard the whole story before.",
+        "plausible"
+       ],
+       [
+        "The narrator will only take notes and never a full account.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s9",
+       "s10",
+       "s11"
+      ],
+      "kind": "inferred",
+      "explain": "He resolves to write the tale 'as nearly as possible in his own words,' and only to make notes if busy."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "prompt": "In s5, the stranger says, \"then I shall repose in peace.\" What does this most nearly mean?",
+      "answer": "He will finally find rest, most likely in death.",
+      "lures": [
+       [
+        "He will take a long holiday to recover.",
+        "literal"
+       ],
+       [
+        "He will fall asleep after a tiring day.",
+        "literal"
+       ],
+       [
+        "He will make peace with an old enemy.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "He says his 'fate is nearly fulfilled' and waits for 'one event,' so resting in peace points to death."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T6",
+      "prompt": "What does s6 mainly mean?",
+      "answer": "He believes nothing can change his fate, and his story will show this.",
+      "lures": [
+       [
+        "He hopes his friend's help may still change his fate.",
+        "opposite"
+       ],
+       [
+        "He is unsure whether his story can be told fully.",
+        "close"
+       ],
+       [
+        "He wants his friend to decide his destiny for him.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s6"
+      ],
+      "kind": "inferred",
+      "explain": "He says 'nothing can alter my destiny' and that the history will show how 'irrevocably it is determined.'"
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Questions suit ages 14-16; text wording preserved and clear.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The narrator wants to keep a faithful record of the stranger's story.",
+      "evidence": [
+       "s9",
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The narrator will only take notes and never a full account.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The narrator doubts that the stranger's story is really true.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The narrator has already heard the whole story before.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s9 shows intent to record in his own words; only-notes is a fallback per s10."
+     },
+     {
+      "n": 2,
+      "choice": "He will finally find rest, most likely in death.",
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He will take a long holiday to recover.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He will make peace with an old enemy.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He will fall asleep after a tiring day.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'my fate is nearly fulfilled' supports death reading."
+     },
+     {
+      "n": 3,
+      "choice": "He believes nothing can change his fate, and his story will show this.",
+      "evidence": [
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He hopes his friend's help may still change his fate.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He wants his friend to decide his destiny for him.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He is unsure whether his story can be told fully.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'nothing can alter my destiny...how irrevocably it is determined' proves choice."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "frankenstein-t6-002#1",
+     "choice": "He will finally find rest, most likely in death.",
+     "confidence": 0.8,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "frankenstein-t6-002#2",
+     "choice": "He believes nothing can change his fate, and his story will show this.",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "frankenstein-t6-002#0",
+     "choice": "The narrator wants to keep a faithful record of the stranger's story.",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -237,104 +471,105 @@
   },
   "skills": [
    {
-    "skill": "infer.strongest-inference@T6",
+    "skill": "details.key-details@T6",
     "evidence": [
      "s9",
-     "s10",
-     "s11"
+     "s10"
     ],
-    "why": "The narrator vows to record the tale as closely as possible, letting readers infer his wish for an accurate account."
+    "why": "The narrator states exactly what he plans to do each night with the stranger's story, so a who/what question is natural."
+   },
+   {
+    "skill": "infer.strongest-inference@T6",
+    "evidence": [
+     "s4",
+     "s5",
+     "s6"
+    ],
+    "why": "The stranger says he waits for one event and then will 'repose in peace', which readers must work out means he expects to die soon."
    },
    {
     "skill": "words.non-literal@T6",
     "evidence": [
-     "s5"
+     "s13"
     ],
-    "why": "\"I shall repose in peace\" is a figure of speech pointing to death/rest, not literal napping."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T6",
-    "evidence": [
-     "s6"
-    ],
-    "why": "s6 is a long, tangled sentence whose plain meaning can be tested."
+    "why": "The storm wrecking a gallant vessel is a metaphor for the disasters that ruined the stranger's life, not a real storm."
    }
   ],
   "questions": [
    {
-    "skill": "infer.strongest-inference@T6",
-    "prompt": "Which idea does the text most strongly support?",
-    "answer": "The narrator wants to keep a faithful record of the stranger's story.",
+    "skill": "details.key-details@T6",
+    "prompt": "According to the text, what has the narrator decided to do each night when he is not busy?",
+    "answer": "write down the stranger's story, keeping close to his own words",
     "lures": [
      [
-      "The narrator doubts that the stranger's story is really true.",
-      "opposite"
+      "record the stranger's story, then read it back to him next day",
+      "half-right"
      ],
      [
-      "The narrator has already heard the whole story before.",
+      "write down the stranger's story, adding his own opinions of it",
+      "half-right"
+     ],
+     [
+      "write down notes on the ship's progress and the day's weather",
       "plausible"
-     ],
-     [
-      "The narrator will only take notes and never a full account.",
-      "close"
      ]
     ],
     "evidence": [
      "s9",
-     "s10",
-     "s11"
+     "s10"
     ],
-    "kind": "inferred",
-    "explain": "He resolves to write the tale 'as nearly as possible in his own words,' and only to make notes if busy."
+    "kind": "stated",
+    "explain": "Sentence 9 says he will record each night, as nearly as possible in the stranger's own words, what he related that day."
    },
    {
-    "skill": "words.non-literal@T6",
-    "prompt": "In s5, the stranger says, \"then I shall repose in peace.\" What does this most nearly mean?",
-    "answer": "He will finally find rest, most likely in death.",
+    "skill": "infer.strongest-inference@T6",
+    "prompt": "When the stranger says, \"I wait but for one event, and then I shall repose in peace,\" what does he most likely mean?",
+    "answer": "He expects to die soon, once one more event takes place.",
     "lures": [
      [
-      "He will take a long holiday to recover.",
-      "literal"
+      "He expects to die soon, but hopes his story will save him.",
+      "half-right"
      ],
      [
-      "He will fall asleep after a tiring day.",
-      "literal"
+      "He awaits one more event, after which he will begin his story.",
+      "half-right"
      ],
      [
-      "He will make peace with an old enemy.",
-      "plausible"
+      "He hopes to rest for a while before finishing his trip.",
+      "literal"
      ]
     ],
     "evidence": [
      "s4",
-     "s5"
-    ],
-    "kind": "inferred",
-    "explain": "He says his 'fate is nearly fulfilled' and waits for 'one event,' so resting in peace points to death."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T6",
-    "prompt": "What does s6 mainly mean?",
-    "answer": "He believes nothing can change his fate, and his story will show this.",
-    "lures": [
-     [
-      "He hopes his friend's help may still change his fate.",
-      "opposite"
-     ],
-     [
-      "He is unsure whether his story can be told fully.",
-      "close"
-     ],
-     [
-      "He wants his friend to decide his destiny for him.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
+     "s5",
      "s6"
     ],
     "kind": "inferred",
-    "explain": "He says 'nothing can alter my destiny' and that the history will show how 'irrevocably it is determined.'"
+    "explain": "He says his fate is 'nearly fulfilled' and nothing can alter his destiny, so resting 'in peace' after one event points to death."
+   },
+   {
+    "skill": "words.non-literal@T6",
+    "prompt": "In sentence 13, the narrator describes \"the storm which embraced the gallant vessel on its course and wrecked it.\" This image mostly stands for",
+    "answer": "the terrible events that ruined a once-noble man's life",
+    "lures": [
+     [
+      "the strong feelings the stranger shows while he speaks",
+      "true-irrelevant"
+     ],
+     [
+      "the terrible events that a noble man brought safely to an end",
+      "half-right"
+     ],
+     [
+      "a real storm that wrecked the stranger's ship at sea",
+      "literal"
+     ]
+    ],
+    "evidence": [
+     "s13"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence begins by calling 'his story' strange and harrowing, so the wrecked 'gallant vessel' stands for the stranger's ruined life."
    }
   ]
  },
@@ -349,66 +584,300 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "Questions suit ages 14-16; text wording preserved and clear.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "The narrator wants to keep a faithful record of the stranger's story.",
+    "skill": "details.key-details@T6",
+    "prompt": "According to the text, what has the narrator decided to do each night when he is not busy?",
+    "answer": "write down the stranger's story, keeping close to his own words",
+    "lures": [
+     [
+      "write down notes on the ship's progress and the day's weather",
+      "plausible"
+     ],
+     [
+      "read the stranger's story aloud to him to comfort him",
+      "word-match"
+     ],
+     [
+      "ask the stranger how his hard fate might be changed",
+      "word-match"
+     ]
+    ],
     "evidence": [
      "s9",
      "s10"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "stated",
+    "explain": "Sentence 9 says he will record each night, as nearly as possible in the stranger's own words, what he related that day."
+   },
+   {
+    "skill": "infer.strongest-inference@T6",
+    "prompt": "When the stranger says, \"I wait but for one event, and then I shall repose in peace,\" what does he most likely mean?",
+    "answer": "He expects to die soon, once one more event takes place.",
     "lures": [
-     {
-      "choice": "The narrator will only take notes and never a full account.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The narrator doubts that the stranger's story is really true.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The narrator has already heard the whole story before.",
-      "obviousWithoutReading": false
-     }
+     [
+      "He hopes to rest for a while before finishing his trip.",
+      "literal"
+     ],
+     [
+      "He believes the narrator can still change how things end.",
+      "opposite"
+     ],
+     [
+      "He worries that telling his story will renew his grief.",
+      "other-character"
+     ]
     ],
-    "note": "s9 shows intent to record in his own words; only-notes is a fallback per s10."
+    "evidence": [
+     "s4",
+     "s5",
+     "s6"
+    ],
+    "kind": "inferred",
+    "explain": "He says his fate is 'nearly fulfilled' and nothing can alter his destiny, so resting 'in peace' after one event points to death."
+   },
+   {
+    "skill": "words.non-literal@T6",
+    "prompt": "In sentence 13, the narrator describes \"the storm which embraced the gallant vessel on its course and wrecked it.\" This image mostly stands for",
+    "answer": "the terrible events that ruined a once-noble man's life",
+    "lures": [
+     [
+      "a real storm that wrecked the stranger's ship at sea",
+      "literal"
+     ],
+     [
+      "the narrator's worry that his own voyage may fail",
+      "plausible"
+     ],
+     [
+      "the strong feelings the stranger shows while he speaks",
+      "true-irrelevant"
+     ]
+    ],
+    "evidence": [
+     "s13"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence begins by calling 'his story' strange and harrowing, so the wrecked 'gallant vessel' stands for the stranger's ruined life."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "thank the stranger warmly for agreeing to tell his story",
+       "true-irrelevant"
+      ],
+      [
+       "keep a full record of everything that happens aboard each day",
+       "scope"
+      ],
+      [
+       "write down the stranger's story, adding his own opinions of it",
+       "half-right"
+      ],
+      [
+       "listen as the stranger writes down the narrator's own story",
+       "reversed"
+      ],
+      [
+       "record the stranger's story, then read it back to him next day",
+       "half-right"
+      ],
+      [
+       "study charts of the frozen northern sea for his voyage",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "He thanks the narrator for his sympathy but calls it useless.",
+       "true-irrelevant"
+      ],
+      [
+       "He believes that every person's fate is fixed from birth.",
+       "scope"
+      ],
+      [
+       "He expects to die soon, but hopes his story will save him.",
+       "half-right"
+      ],
+      [
+       "He thinks the narrator's own fate is nearly fulfilled.",
+       "reversed"
+      ],
+      [
+       "He awaits one more event, after which he will begin his story.",
+       "half-right"
+      ],
+      [
+       "He means he will find peace once he finally returns home.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "the stranger's thin hand raised as he begins to speak",
+       "true-irrelevant"
+      ],
+      [
+       "the misfortunes that fall on all sailors who go to sea",
+       "scope"
+      ],
+      [
+       "the terrible events that a noble man brought safely to an end",
+       "half-right"
+      ],
+      [
+       "the narrator's life, which the stranger's sad story has wrecked",
+       "reversed"
+      ],
+      [
+       "the single event the stranger is still waiting for",
+       "scope"
+      ],
+      [
+       "the stranger's anger at the people who betrayed him",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "write down the stranger's story, keeping close to his own words",
+     "write down the stranger's story, adding his own opinions of it",
+     "ask the stranger how his hard fate might be changed",
+     "listen as the stranger writes down the narrator's own story",
+     "read the stranger's story aloud to him to comfort him",
+     "record the stranger's story, then read it back to him next day",
+     "write down notes on the ship's progress and the day's weather",
+     "thank the stranger warmly for agreeing to tell his story",
+     "keep a full record of everything that happens aboard each day",
+     "study charts of the frozen northern sea for his voyage"
+    ],
+    "probs": [
+     0.86,
+     0.03,
+     0.01,
+     0.01,
+     0.01,
+     0.04,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ]
    },
    {
     "n": 2,
-    "choice": "He will finally find rest, most likely in death.",
+    "options": [
+     "He expects to die soon, once one more event takes place.",
+     "He means he will find peace once he finally returns home.",
+     "He thinks the narrator's own fate is nearly fulfilled.",
+     "He believes that every person's fate is fixed from birth.",
+     "He worries that telling his story will renew his grief.",
+     "He believes the narrator can still change how things end.",
+     "He awaits one more event, after which he will begin his story.",
+     "He expects to die soon, but hopes his story will save him.",
+     "He thanks the narrator for his sympathy but calls it useless.",
+     "He hopes to rest for a while before finishing his trip."
+    ],
+    "probs": [
+     0.84,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.03,
+     0.03,
+     0.02,
+     0.02
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "a real storm that wrecked the stranger's ship at sea",
+     "the narrator's life, which the stranger's sad story has wrecked",
+     "the strong feelings the stranger shows while he speaks",
+     "the terrible events that ruined a once-noble man's life",
+     "the narrator's worry that his own voyage may fail",
+     "the stranger's thin hand raised as he begins to speak",
+     "the stranger's anger at the people who betrayed him",
+     "the misfortunes that fall on all sailors who go to sea",
+     "the single event the stranger is still waiting for",
+     "the terrible events that a noble man brought safely to an end"
+    ],
+    "probs": [
+     0.04,
+     0.02,
+     0.04,
+     0.82,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.03
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Public-domain passage (Shelley, Frankenstein, Walton's letter). It contains no unsuitable content. Some vocabulary is demanding ('ameliorate', 'lineaments', 'irradiated'), but context makes it manageable for grades 9-10.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "write down the stranger's story, keeping close to his own words",
     "evidence": [
-     "s4",
-     "s5"
+     "s9"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "He will take a long holiday to recover.",
-      "obviousWithoutReading": false
+      "choice": "write down the stranger's story, adding his own opinions of it",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He will make peace with an old enemy.",
-      "obviousWithoutReading": false
+      "choice": "record the stranger's story, then read it back to him next day",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "He will fall asleep after a tiring day.",
-      "obviousWithoutReading": false
+      "choice": "write down notes on the ship's progress and the day's weather",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "'my fate is nearly fulfilled' supports death reading."
+    "note": "s9 directly states 'record, as nearly as possible in his own words'. The opinions lure may tempt readers who recall s11-s12's emotional commentary. The ship-notes lure may tempt readers who catch 'my duties' and 'make notes' (s10). Nothing in the text supports reading the story back to him."
    },
    {
-    "n": 3,
-    "choice": "He believes nothing can change his fate, and his story will show this.",
+    "n": 2,
+    "choice": "He expects to die soon, once one more event takes place.",
     "evidence": [
+     "s4",
+     "s5",
      "s6"
     ],
     "oneAnswer": true,
@@ -416,28 +885,63 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He hopes his friend's help may still change his fate.",
-      "obviousWithoutReading": false
+      "choice": "He awaits one more event, after which he will begin his story.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He wants his friend to decide his destiny for him.",
-      "obviousWithoutReading": false
+      "choice": "He expects to die soon, but hopes his story will save him.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He is unsure whether his story can be told fully.",
-      "obviousWithoutReading": false
+      "choice": "He hopes to rest for a while before finishing his trip.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "'nothing can alter my destiny...how irrevocably it is determined' proves choice."
+    "note": "'my fate is nearly fulfilled' plus 'repose in peace' points to death. The 'begin his story' lure confuses the event with s7's promise to start the next day. The 'story will save him' lure is contradicted by 'nothing can alter my destiny' (s6) and 'your sympathy... is useless' (s4). The 'rest' lure is a literal reading of 'repose'. Only the correct choice is defensible."
+   },
+   {
+    "n": 3,
+    "choice": "the terrible events that ruined a once-noble man's life",
+    "evidence": [
+     "s13",
+     "s12",
+     "s4",
+     "s6"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "a real storm that wrecked the stranger's ship at sea",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "the strong feelings the stranger shows while he speaks",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "the terrible events that a noble man brought safely to an end",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
+     }
+    ],
+    "note": "'Gallant vessel' stands for the noble man, and 'thus!' points to his present ruined state, so the image is figurative. The literal-storm lure tempts readers who know the setting is at sea, but the text never mentions a real shipwreck and the prompt asks what the image 'stands for'. The 'strong feelings' lure echoes s12's description of his voice and eyes. The 'brought safely to an end' lure contradicts 'wrecked it', which is quoted in the prompt itself, so it can be eliminated without reading the passage. Consider replacing it with a stronger distractor, e.g. 'the dangers the narrator himself faces on his voyage'."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "frankenstein-t6-002#1",
-   "choice": "He will finally find rest, most likely in death.",
-   "confidence": 0.8,
+   "id": "frankenstein-t6-002#0",
+   "choice": "write down the stranger's story, keeping close to his own words",
+   "confidence": 0.7,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -445,19 +949,53 @@
   },
   {
    "id": "frankenstein-t6-002#2",
-   "choice": "He believes nothing can change his fate, and his story will show this.",
-   "confidence": 0.5,
+   "choice": "the terrible events that ruined a once-noble man's life",
+   "confidence": 0.75,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
    }
   },
   {
-   "id": "frankenstein-t6-002#0",
-   "choice": "The narrator wants to keep a faithful record of the stranger's story.",
-   "confidence": 0.85,
+   "id": "frankenstein-t6-002#1",
+   "choice": "He expects to die soon, once one more event takes place.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "frankenstein-t6-002#0",
+   "choice": "write down the stranger's story, keeping close to his own words",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "frankenstein-t6-002#1",
+   "choice": "He expects to die soon, once one more event takes place.",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "frankenstein-t6-002#2",
+   "choice": "the terrible events that ruined a once-noble man's life",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

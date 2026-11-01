@@ -1,6 +1,7 @@
 {
  "id": "middlemarch-t7-008",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -227,6 +228,232 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "Casaubon calls his face 'of the commonest order,' but 'a glow of delight' and 'I shall feel honored' show he is pleased. Readers can infer his real reaction."
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Poor physiognomy' and 'of the commonest order,' together with 'I shall feel honored,' create a formal, self-lowering tone that supports a question on tone."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence 2 is a formal statement with two conditions ('if the operation will not be a lengthy one; and if Mrs. Casaubon will not object') that can be paraphrased plainly."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the passage, Mr. Casaubon's response to the request most strongly suggests that he",
+      "answer": "is pleased by the request despite his modest words about himself",
+      "lures": [
+       [
+        "is offended that a stranger wants to study his face so closely",
+        "opposite"
+       ],
+       [
+        "believes his face is too plain to be of any real use",
+        "reported"
+       ],
+       [
+        "fears that his wife will be angry about the request",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "His 'glow of delight' and 'I shall feel honored' show pleasure, even though he calls his face 'of the commonest order.'"
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "prompt": "Mr. Casaubon's description of his face as 'my poor physiognomy' that is 'of the commonest order' mainly creates a tone of",
+      "answer": "polite and formal modesty",
+      "lures": [
+       [
+        "bitter and angry self-contempt",
+        "close"
+       ],
+       [
+        "cold and suspicious distrust",
+        "opposite"
+       ],
+       [
+        "careless and joking playfulness",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "He lowers himself in formal language and then says he 'shall feel honored,' which shows polite modesty rather than bitterness or distrust."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the meaning of sentence 2 ('That is to say, if the operation will not be a lengthy one; and if Mrs. Casaubon will not object to the delay')?",
+      "answer": "He agrees only if the work is short and his wife accepts the delay.",
+      "lures": [
+       [
+        "He agrees only if his wife also takes part in the work with him.",
+        "plausible"
+       ],
+       [
+        "He agrees as long as the work takes all the time it needs.",
+        "opposite"
+       ],
+       [
+        "He refuses because his wife has already objected to the long delay.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 sets two conditions: the operation must not be 'a lengthy one,' and Mrs. Casaubon must 'not object to the delay.'"
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A short public-domain excerpt from Middlemarch with no sensitive content. Words like 'physiognomy', 'angelical doctor', and 'operation' (here meaning the painting session, not surgery) are demanding, but none of the questions depend on them in a way that would confuse SAT-level readers.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "is pleased by the request despite his modest words about himself",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "is offended that a stranger wants to study his face so closely",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "believes his face is too plain to be of any real use",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "fears that his wife will be angry about the request",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'His looks improved with a glow of delight' and 'I shall feel honored' show he is pleased, while 'commonest order' is the modesty. 'Too plain to be of any use' is a good lure built on his self-description, but his agreement rules it out. The wife lure misreads a polite condition about delay as fear of anger."
+     },
+     {
+      "n": 2,
+      "choice": "polite and formal modesty",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "bitter and angry self-contempt",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "careless and joking playfulness",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "cold and suspicious distrust",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "The self-deprecating words come alongside 'glow of delight' and 'I shall feel honored', so the tone is courteous modesty, not bitterness. 'Cold and suspicious distrust' has nothing to do with a man describing his own face as common, so it can be eliminated from the quoted words in the prompt alone. Consider replacing it with a lure tied to the description, such as 'proud and boastful vanity'."
+     },
+     {
+      "n": 3,
+      "choice": "He agrees only if the work is short and his wife accepts the delay.",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He agrees as long as the work takes all the time it needs.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He agrees only if his wife also takes part in the work with him.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He refuses because his wife has already objected to the long delay.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Sentence 2 sets two conditions: the session must be short, and Mrs. Casaubon must not object to the delay. The other choices reverse the first condition, invent the wife taking part, or turn a conditional agreement into a refusal. Because the prompt quotes the whole sentence, the question can be answered from the prompt alone, which is normal for this skill."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "middlemarch-t7-008#1",
+     "choice": "polite and formal modesty",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "middlemarch-t7-008#2",
+     "choice": "He agrees only if the work is short and his wife accepts the delay.",
+     "confidence": 0.85,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "middlemarch-t7-008#0",
+     "choice": "is pleased by the request despite his modest words about himself",
+     "confidence": 0.8,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -236,99 +463,101 @@
   },
   "skills": [
    {
-    "skill": "infer.strongest-inference@T7",
+    "skill": "pov.stated-vs-meant@T7",
     "evidence": [
      "s1"
     ],
-    "why": "Casaubon calls his face 'of the commonest order,' but 'a glow of delight' and 'I shall feel honored' show he is pleased. Readers can infer his real reaction."
+    "why": "Casaubon calls his face 'of the commonest order' while glowing with delight, so his modest words differ from what he feels."
    },
    {
-    "skill": "words.word-choice@T7",
+    "skill": "words.multiple-meaning@T7",
     "evidence": [
-     "s1"
+     "s1",
+     "s2"
     ],
-    "why": "'Poor physiognomy' and 'of the commonest order,' together with 'I shall feel honored,' create a formal, self-lowering tone that supports a question on tone."
+    "why": "'Operation' has several meanings, and the context of furnishing traits for a portrait shows it means a process or task, not surgery."
    },
    {
-    "skill": "sentences.sentence-meaning@T7",
+    "skill": "details.key-details@T7",
     "evidence": [
      "s2"
     ],
-    "why": "Sentence 2 is a formal statement with two conditions ('if the operation will not be a lengthy one; and if Mrs. Casaubon will not object') that can be paraphrased plainly."
+    "why": "Sentence 2 states the two conditions Casaubon puts on his agreement."
    }
   ],
   "questions": [
    {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the passage, Mr. Casaubon's response to the request most strongly suggests that he",
-    "answer": "is pleased by the request despite his modest words about himself",
+    "skill": "pov.stated-vs-meant@T7",
+    "prompt": "Mr. Casaubon's description of his face as 'of the commonest order' most likely suggests that he",
+    "answer": "is modest in words though pleased by the request",
     "lures": [
      [
-      "is offended that a stranger wants to study his face so closely",
-      "opposite"
+      "is pleased by the request but suspects mockery",
+      "half-right"
      ],
      [
-      "believes his face is too plain to be of any real use",
+      "is modest in words though annoyed by the request",
+      "half-right"
+     ],
+     [
+      "honestly thinks his face is too plain to be useful",
       "reported"
-     ],
-     [
-      "fears that his wife will be angry about the request",
-      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "His 'glow of delight' and 'I shall feel honored' show pleasure, even though he calls his face 'of the commonest order.'"
+    "explain": "He calls his face common, yet his looks are 'improved with a glow of delight' and he says he will 'feel honored.'"
    },
    {
-    "skill": "words.word-choice@T7",
-    "prompt": "Mr. Casaubon's description of his face as 'my poor physiognomy' that is 'of the commonest order' mainly creates a tone of",
-    "answer": "polite and formal modesty",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 2, 'operation' most nearly means",
+    "answer": "process",
     "lures": [
      [
-      "bitter and angry self-contempt",
+      "portrait",
+      "scope"
+     ],
+     [
+      "delay",
+      "true-irrelevant"
+     ],
+     [
+      "enterprise",
       "close"
-     ],
-     [
-      "cold and suspicious distrust",
-      "opposite"
-     ],
-     [
-      "careless and joking playfulness",
-      "plausible"
      ]
     ],
     "evidence": [
-     "s1"
+     "s1",
+     "s2"
     ],
     "kind": "inferred",
-    "explain": "He lowers himself in formal language and then says he 'shall feel honored,' which shows polite modesty rather than bitterness or distrust."
+    "explain": "Casaubon is talking about the time it will take to use his face for 'some traits for the angelical doctor,' so 'operation' means the process of doing that work."
    },
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the meaning of sentence 2 ('That is to say, if the operation will not be a lengthy one; and if Mrs. Casaubon will not object to the delay')?",
-    "answer": "He agrees only if the work is short and his wife accepts the delay.",
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, Mr. Casaubon will agree to the request only if",
+    "answer": "it is brief and his wife does not mind the wait",
     "lures": [
      [
-      "He agrees only if his wife also takes part in the work with him.",
-      "plausible"
+      "his wife does not object to the plan",
+      "scope"
      ],
      [
-      "He agrees as long as the work takes all the time it needs.",
-      "opposite"
+      "his face can lend traits to the angelical doctor",
+      "true-irrelevant"
      ],
      [
-      "He refuses because his wife has already objected to the long delay.",
-      "word-match"
+      "it is brief and his wife can come along too",
+      "half-right"
      ]
     ],
     "evidence": [
      "s2"
     ],
     "kind": "stated",
-    "explain": "Sentence 2 sets two conditions: the operation must not be 'a lengthy one,' and Mrs. Casaubon must 'not object to the delay.'"
+    "explain": "Sentence 2 sets two conditions: 'if the operation will not be a lengthy one; and if Mrs. Casaubon will not object to the delay.'"
    }
   ]
  },
@@ -343,38 +572,267 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "A short public-domain excerpt from Middlemarch with no sensitive content. Words like 'physiognomy', 'angelical doctor', and 'operation' (here meaning the painting session, not surgery) are demanding, but none of the questions depend on them in a way that would confuse SAT-level readers.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "is pleased by the request despite his modest words about himself",
+    "skill": "pov.stated-vs-meant@T7",
+    "prompt": "Mr. Casaubon's description of his face as 'of the commonest order' most likely suggests that he",
+    "answer": "is modest in words though pleased by the request",
+    "lures": [
+     [
+      "honestly thinks his face is too plain to be useful",
+      "reported"
+     ],
+     [
+      "wants to refuse without hurting the speaker",
+      "opposite"
+     ],
+     [
+      "is embarrassed by attention from a stranger",
+      "plausible"
+     ]
+    ],
     "evidence": [
      "s1"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "inferred",
+    "explain": "He calls his face common, yet his looks are 'improved with a glow of delight' and he says he will 'feel honored.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 2, 'operation' most nearly means",
+    "answer": "process",
     "lures": [
-     {
-      "choice": "is offended that a stranger wants to study his face so closely",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "believes his face is too plain to be of any real use",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "fears that his wife will be angry about the request",
-      "obviousWithoutReading": false
-     }
+     [
+      "surgery",
+      "plausible"
+     ],
+     [
+      "enterprise",
+      "close"
+     ],
+     [
+      "control",
+      "plausible"
+     ]
     ],
-    "note": "'His looks improved with a glow of delight' and 'I shall feel honored' show he is pleased, while 'commonest order' is the modesty. 'Too plain to be of any use' is a good lure built on his self-description, but his agreement rules it out. The wife lure misreads a polite condition about delay as fear of anger."
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Casaubon is talking about the time it will take to use his face for 'some traits for the angelical doctor,' so 'operation' means the process of doing that work."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, Mr. Casaubon will agree to the request only if",
+    "answer": "it is brief and his wife does not mind the wait",
+    "lures": [
+     [
+      "it is brief and his wife can come along too",
+      "half-right"
+     ],
+     [
+      "his face is shown as handsome rather than plain",
+      "plausible"
+     ],
+     [
+      "his wife is the one who chooses when it happens",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 2 sets two conditions: 'if the operation will not be a lengthy one; and if Mrs. Casaubon will not object to the delay.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "is modest in words though annoyed by the request",
+       "half-right"
+      ],
+      [
+       "thinks the painter is being modest about his own skill",
+       "reversed"
+      ],
+      [
+       "worries that the sitting may keep his wife waiting",
+       "true-irrelevant"
+      ],
+      [
+       "is humble about every one of his own achievements",
+       "scope"
+      ],
+      [
+       "is pleased by the request but suspects mockery",
+       "half-right"
+      ],
+      [
+       "fears the painting will make him look foolish",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "delay",
+       "true-irrelevant"
+      ],
+      [
+       "honor",
+       "true-irrelevant"
+      ],
+      [
+       "portrait",
+       "scope"
+      ],
+      [
+       "model",
+       "reversed"
+      ],
+      [
+       "campaign",
+       "plausible"
+      ],
+      [
+       "function",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "it is brief and the painter pays him well",
+       "half-right"
+      ],
+      [
+       "the painter does not mind waiting for him",
+       "reversed"
+      ],
+      [
+       "his face can lend traits to the angelical doctor",
+       "true-irrelevant"
+      ],
+      [
+       "his wife does not object to the plan",
+       "scope"
+      ],
+      [
+       "the portrait is finished before they leave Rome",
+       "plausible"
+      ],
+      [
+       "it is lengthy but his wife does not object",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "is modest in words though annoyed by the request",
+     "thinks the painter is being modest about his own skill",
+     "is pleased by the request but suspects mockery",
+     "worries that the sitting may keep his wife waiting",
+     "is embarrassed by attention from a stranger",
+     "wants to refuse without hurting the speaker",
+     "is humble about every one of his own achievements",
+     "fears the painting will make him look foolish",
+     "is modest in words though pleased by the request",
+     "honestly thinks his face is too plain to be useful"
+    ],
+    "probs": [
+     0.03,
+     0.02,
+     0.05,
+     0.03,
+     0.04,
+     0.03,
+     0.02,
+     0.02,
+     0.72,
+     0.04
+    ]
    },
    {
     "n": 2,
-    "choice": "polite and formal modesty",
+    "options": [
+     "campaign",
+     "control",
+     "delay",
+     "honor",
+     "model",
+     "portrait",
+     "function",
+     "surgery",
+     "process",
+     "enterprise"
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.03,
+     0.01,
+     0.01,
+     0.05,
+     0.08,
+     0.03,
+     0.65,
+     0.1
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "his face can lend traits to the angelical doctor",
+     "his face is shown as handsome rather than plain",
+     "it is brief and his wife does not mind the wait",
+     "it is brief and his wife can come along too",
+     "his wife is the one who chooses when it happens",
+     "the portrait is finished before they leave Rome",
+     "it is lengthy but his wife does not object",
+     "it is brief and the painter pays him well",
+     "the painter does not mind waiting for him",
+     "his wife does not object to the plan"
+    ],
+    "probs": [
+     0.06,
+     0.01,
+     0.6,
+     0.04,
+     0.03,
+     0.02,
+     0.02,
+     0.01,
+     0.03,
+     0.18
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Short public-domain passage from George Eliot's Middlemarch; vocabulary such as 'physiognomy' and 'angelical doctor' is demanding but suits SAT-level readers.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "is modest in words though pleased by the request",
     "evidence": [
      "s1"
     ],
@@ -383,23 +841,55 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "bitter and angry self-contempt",
-      "obviousWithoutReading": false
+      "choice": "is modest in words though annoyed by the request",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "careless and joking playfulness",
-      "obviousWithoutReading": false
+      "choice": "is pleased by the request but suspects mockery",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "cold and suspicious distrust",
-      "obviousWithoutReading": true
+      "choice": "honestly thinks his face is too plain to be useful",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The self-deprecating words come alongside 'glow of delight' and 'I shall feel honored', so the tone is courteous modesty, not bitterness. 'Cold and suspicious distrust' has nothing to do with a man describing his own face as common, so it can be eliminated from the quoted words in the prompt alone. Consider replacing it with a lure tied to the description, such as 'proud and boastful vanity'."
+    "note": "'His looks improved with a glow of delight' shows he is pleased while his words run himself down. That gap between what is said and what is meant is exactly the skill named. Lure A: a careless reader may mistake the conditions in s2 for reluctance. Lure B: a careless reader may misread 'You astonish me' as suspicion. Lure D: this is the literal reading of his words, but it is contradicted because he offers his face as possibly 'of any use' and says he would be honored."
+   },
+   {
+    "n": 2,
+    "choice": "process",
+    "evidence": [
+     "s2",
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "delay",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "portrait",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "enterprise",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "In context, 'operation' means the act of sketching his features, so 'process' is best. 'Delay' tempts because it appears in the same sentence. 'Portrait' tempts because it names the end product rather than the act. 'Enterprise' is a real sense of 'operation' (a business venture) and is the strongest lure. It carries a sense of a large undertaking or venture that does not fit a brief sitting, but if reviewers find it too close to 'process', consider replacing it with a clearly distinct sense such as 'surgery'. 'Surgery' would also be a good fit for a multiple-meaning item."
    },
    {
     "n": 3,
-    "choice": "He agrees only if the work is short and his wife accepts the delay.",
+    "choice": "it is brief and his wife does not mind the wait",
     "evidence": [
      "s2"
     ],
@@ -408,19 +898,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He agrees as long as the work takes all the time it needs.",
-      "obviousWithoutReading": false
+      "choice": "his face can lend traits to the angelical doctor",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He agrees only if his wife also takes part in the work with him.",
-      "obviousWithoutReading": false
+      "choice": "it is brief and his wife can come along too",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He refuses because his wife has already objected to the long delay.",
-      "obviousWithoutReading": false
+      "choice": "his wife does not object to the plan",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Sentence 2 sets two conditions: the session must be short, and Mrs. Casaubon must not object to the delay. The other choices reverse the first condition, invent the wife taking part, or turn a conditional agreement into a refusal. Because the prompt quotes the whole sentence, the question can be answered from the prompt alone, which is normal for this skill."
+    "note": "S2 ('That is to say, if...') states two conditions: the sitting must be short, and Mrs. Casaubon must not object to the delay. The key states both. Choice D gives only one of the two conditions, so 'only if' rules it out. Choice C invents a detail. Caution on choice A: s1 is also phrased as a conditional ('if my poor physiognomy... can be of any use'). A strict reader could argue A is a stated condition. It reads as a polite formula about the painter's judgment, not as Casaubon's own requirement, but consider replacing A with a lure that has no 'if' clause in the text, such as 'the painter finishes before evening'."
    }
   ]
  },
@@ -428,8 +921,9 @@
  "noPassage": [
   {
    "id": "middlemarch-t7-008#1",
-   "choice": "polite and formal modesty",
-   "confidence": 0.6,
+   "choice": "process",
+   "confidence": 0.55,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -437,8 +931,9 @@
   },
   {
    "id": "middlemarch-t7-008#2",
-   "choice": "He agrees only if the work is short and his wife accepts the delay.",
-   "confidence": 0.85,
+   "choice": "his wife does not object to the plan",
+   "confidence": 0.35,
+   "basis": "guess",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -446,10 +941,43 @@
   },
   {
    "id": "middlemarch-t7-008#0",
-   "choice": "is pleased by the request despite his modest words about himself",
-   "confidence": 0.8,
+   "choice": "is modest in words though pleased by the request",
+   "confidence": 0.7,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "middlemarch-t7-008#0",
+   "choice": "is modest in words though pleased by the request",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "middlemarch-t7-008#1",
+   "choice": "process",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "middlemarch-t7-008#2",
+   "choice": "it is brief and his wife does not mind the wait",
+   "confidence": 0.3,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

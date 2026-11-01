@@ -1,6 +1,7 @@
 {
  "id": "voyage-of-the-beagle-t6-015",
  "band": "T6",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -233,58 +234,302 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": [
+      "s1 uses dated racial language ('three-fourths of Indian blood') and judges people by complexion and height. It is not a slur, but it is a 19th-century racial classification and needs a short historical-context note.",
+      "s2 and s6 make condescending judgments about the inhabitants ('humble', 'the arts... are in the rudest state'). These suit a discussion of the author's viewpoint at this age. No violence, romance or frightening content."
+     ]
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T6",
+      "evidence": [
+       "s4"
+      ],
+      "why": "The text directly states why pigs, potatoes and fish are the main foods: there is little pasture for larger animals."
+     },
+     {
+      "skill": "details.cite-evidence@T6",
+      "evidence": [
+       "s11",
+       "s12",
+       "s13"
+      ],
+      "why": "The claim that people trade goods instead of money is shown by the specific example of carrying a plank to swap for wine."
+     },
+     {
+      "skill": "words.multiple-meaning@T6",
+      "evidence": [
+       "s3",
+       "s7"
+      ],
+      "why": "'Rank' has several common meanings; fertile soil and impenetrable forests show it means thick, overgrown growth here."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T6",
+      "prompt": "According to the text, why are pigs, potatoes, and fish the main foods of the inhabitants?",
+      "answer": "There is very little pasture for larger animals.",
+      "lures": [
+       [
+        "The climate provides plenty of sunshine for crops.",
+        "opposite"
+       ],
+       [
+        "The thick forests are full of game to hunt.",
+        "plausible"
+       ],
+       [
+        "The people are too poor to buy other foods.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 4 says there is little pasture for larger animals, so food is pigs, potatoes and fish."
+     },
+     {
+      "skill": "details.cite-evidence@T6",
+      "prompt": "Which quotation from the text best supports the idea that people often pay for things with goods instead of money?",
+      "answer": "\"carrying a plank to exchange for a bottle of wine\"",
+      "lures": [
+       [
+        "\"the staple articles of food are pigs, potatoes, and fish\"",
+        "word-match"
+       ],
+       [
+        "\"the land is nowhere cultivated except near the coast\"",
+        "plausible"
+       ],
+       [
+        "\"which each family makes for itself, and dyes with indigo\"",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s12"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 12 shows a man trading a plank, not money, for wine."
+     },
+     {
+      "skill": "words.multiple-meaning@T6",
+      "prompt": "As it is used in sentence 3, the word \"rank\" most nearly means",
+      "answer": "thick and growing wildly",
+      "lures": [
+       [
+        "thin and patchy",
+        "opposite"
+       ],
+       [
+        "strong and foul-smelling",
+        "plausible"
+       ],
+       [
+        "set out in neat rows",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s7"
+      ],
+      "kind": "inferred",
+      "explain": "The fertile soil in sentence 3 and the impenetrable forests in sentence 7 show the plants grow thick and wild."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The passage is Darwin's description of Chiloé from The Voyage of the Beagle. Sentence 1 sizes people up by 'complexion,' 'low stature,' and 'three-fourths of Indian blood,' and s10 says 'lower orders.' This is dated racial and class language. It is acceptable for ages 14-16 as a historical primary source, but a brief note on its era and outlook would help. No question depends on s1.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "There is very little pasture for the larger quadrupeds.",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The people are too poor to buy other foods.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The climate provides plenty of sunshine for crops.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The thick forests are full of game to hunt.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The 'in consequence' in s4 states the cause directly. The poverty lure works because s10 calls the people poor, but s10 also says they have 'plenty to eat.' The sunshine lure is contradicted by s3. Fix needed: the 'choice' value above should read exactly 'There is very little pasture for larger animals.' (the key paraphrases s4)."
+     },
+     {
+      "n": 2,
+      "choice": "\"carrying a plank to exchange for a bottle of wine\"",
+      "evidence": [
+       "s12",
+       "s13"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "\"the staple articles of food are pigs, potatoes, and fish\"",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "\"which each family makes for itself, and dyes with indigo\"",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "\"the land is nowhere cultivated except near the coast\"",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "The key is correct, but this item can be answered without reading. The key is the only choice that mentions trading ('exchange'), and the other three plainly have nothing to do with paying for things. Suggested fix: use lures that touch on money or poverty, such as \"the people are very poor\" (s10), \"there is no demand for labour\" (s10), or \"cannot scrape together money sufficient to purchase even the smallest luxuries\" (s10). These are related to the idea but do not show payment in goods. Another option is to paraphrase the prompt so it does not echo 'exchange.'"
+     },
+     {
+      "n": 3,
+      "choice": "thick and growing wildly",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "thin and patchy",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "strong and foul-smelling",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "set out in neat rows",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "This is a good multiple-meaning item. 'Strong and foul-smelling' and 'set out in neat rows' are real meanings of rank / a rank, so they work well as lures. In s3, 'fertile soil' supporting the growth rules out 'thin and patchy,' and s7 ('forests are so impenetrable') confirms the overgrowth."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "voyage-of-the-beagle-t6-015#0",
+     "choice": "There is very little pasture for larger animals.",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "voyage-of-the-beagle-t6-015#1",
+     "choice": "\"carrying a plank to exchange for a bottle of wine\"",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "voyage-of-the-beagle-t6-015#2",
+     "choice": "thick and growing wildly",
+     "confidence": 0.7,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ],
+   "retag": {
+    "1": {
+     "from": "details.cite-evidence@T6",
+     "target": "details.cite-evidence@T6",
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
    "issues": [
-    "s1 uses dated racial language ('three-fourths of Indian blood') and judges people by complexion and height. It is not a slur, but it is a 19th-century racial classification and needs a short historical-context note.",
-    "s2 and s6 make condescending judgments about the inhabitants ('humble', 'the arts... are in the rudest state'). These suit a discussion of the author's viewpoint at this age. No violence, romance or frightening content."
+    "s1 uses an outdated racial label ('three-fourths of Indian blood'), judging people by skin color and height. It is not a slur, but readers should be told this is 19th-century thinking.",
+    "s6 calls the local skills 'in the rudest state', a judgment typical of a European visitor of that era. It is mild and suitable for this age with a short note on context."
    ]
   },
   "skills": [
    {
-    "skill": "details.key-details@T6",
+    "skill": "characters.sequence-cause@T6",
     "evidence": [
      "s4"
     ],
-    "why": "The text directly states why pigs, potatoes and fish are the main foods: there is little pasture for larger animals."
+    "why": "Sentence 4 says outright that little pasture leads ('in consequence') to pigs, potatoes and fish being the main foods."
    },
    {
-    "skill": "details.cite-evidence@T6",
+    "skill": "words.multiple-meaning@T6",
+    "evidence": [
+     "s3"
+    ],
+    "why": "'Rank' has several meanings, and only 'thick and fast-growing' fits 'fertile soil... supports a rank vegetation'."
+   },
+   {
+    "skill": "infer.strongest-inference@T6",
     "evidence": [
      "s11",
      "s12",
      "s13"
     ],
-    "why": "The claim that people trade goods instead of money is shown by the specific example of carrying a plank to swap for wine."
-   },
-   {
-    "skill": "words.multiple-meaning@T6",
-    "evidence": [
-     "s3",
-     "s7"
-    ],
-    "why": "'Rank' has several common meanings; fertile soil and impenetrable forests show it means thick, overgrown growth here."
+    "why": "The charcoal and plank examples let readers work out that money is scarce and people trade goods directly."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T6",
-    "prompt": "According to the text, why are pigs, potatoes, and fish the main foods of the inhabitants?",
-    "answer": "There is very little pasture for larger animals.",
+    "skill": "characters.sequence-cause@T6",
+    "prompt": "According to the passage, why are pigs, potatoes, and fish the main foods?",
+    "answer": "There is very little pasture for large animals to graze.",
     "lures": [
      [
-      "The climate provides plenty of sunshine for crops.",
-      "opposite"
+      "The forests are too thick to clear for farming inland.",
+      "true-irrelevant"
      ],
      [
-      "The thick forests are full of game to hunt.",
-      "plausible"
+      "There is little pasture, so cattle are kept in the forests instead.",
+      "half-right"
      ],
      [
-      "The people are too poor to buy other foods.",
+      "The thick forests keep people from hunting wild game.",
       "plausible"
      ]
     ],
@@ -292,56 +537,57 @@
      "s4"
     ],
     "kind": "stated",
-    "explain": "Sentence 4 says there is little pasture for larger animals, so food is pigs, potatoes and fish."
-   },
-   {
-    "skill": "details.cite-evidence@T6",
-    "prompt": "Which quotation from the text best supports the idea that people often pay for things with goods instead of money?",
-    "answer": "\"carrying a plank to exchange for a bottle of wine\"",
-    "lures": [
-     [
-      "\"the staple articles of food are pigs, potatoes, and fish\"",
-      "word-match"
-     ],
-     [
-      "\"the land is nowhere cultivated except near the coast\"",
-      "plausible"
-     ],
-     [
-      "\"which each family makes for itself, and dyes with indigo\"",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s12"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 12 shows a man trading a plank, not money, for wine."
+    "explain": "Sentence 4 says there is little pasture for larger animals and, 'in consequence,' pigs, potatoes, and fish are the main foods."
    },
    {
     "skill": "words.multiple-meaning@T6",
-    "prompt": "As it is used in sentence 3, the word \"rank\" most nearly means",
-    "answer": "thick and growing wildly",
+    "prompt": "As used in sentence 3, the word \"rank\" most nearly means",
+    "answer": "thick and fast-growing",
     "lures": [
      [
-      "thin and patchy",
-      "opposite"
+      "thick but carefully planted",
+      "half-right"
      ],
      [
-      "strong and foul-smelling",
-      "plausible"
+      "living and growing",
+      "scope"
      ],
      [
-      "set out in neat rows",
+      "strong-smelling and spoiled",
       "plausible"
      ]
     ],
     "evidence": [
-     "s3",
-     "s7"
+     "s3"
     ],
     "kind": "inferred",
-    "explain": "The fertile soil in sentence 3 and the impenetrable forests in sentence 7 show the plants grow thick and wild."
+    "explain": "Sentence 3 says the fertile soil supports the plants, so 'rank' must mean growing thickly."
+   },
+   {
+    "skill": "infer.strongest-inference@T6",
+    "prompt": "Which conclusion do sentences 11 to 13 most strongly support?",
+    "answer": "Money is scarce, so people often trade goods for goods.",
+    "lures": [
+     [
+      "People trade goods for goods, so they have no need for money.",
+      "reversed"
+     ],
+     [
+      "Money is scarce, so people rarely buy or sell anything at all.",
+      "half-right"
+     ],
+     [
+      "Poor communities everywhere trade goods instead of using money.",
+      "scope"
+     ]
+    ],
+    "evidence": [
+     "s11",
+     "s12",
+     "s13"
+    ],
+    "kind": "inferred",
+    "explain": "People pay with charcoal and a plank, and tradesmen must resell what they take in, which shows that money is scarce and goods are swapped."
    }
   ]
  },
@@ -356,13 +602,268 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "characters.sequence-cause@T6",
+    "prompt": "According to the passage, why are pigs, potatoes, and fish the main foods?",
+    "answer": "There is very little pasture for large animals to graze.",
+    "lures": [
+     [
+      "The volcanic soil is too poor for most crops to grow.",
+      "opposite"
+     ],
+     [
+      "The thick forests keep people from hunting wild game.",
+      "plausible"
+     ],
+     [
+      "The people are too poor to buy any other kind of food.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 4 says there is little pasture for larger animals and, 'in consequence,' pigs, potatoes, and fish are the main foods."
+   },
+   {
+    "skill": "words.multiple-meaning@T6",
+    "prompt": "As used in sentence 3, the word \"rank\" most nearly means",
+    "answer": "thick and fast-growing",
+    "lures": [
+     [
+      "strong-smelling and spoiled",
+      "plausible"
+     ],
+     [
+      "arranged by level or grade",
+      "word-match"
+     ],
+     [
+      "thin and poorly growing",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 3 says the fertile soil supports the plants, so 'rank' must mean growing thickly."
+   },
+   {
+    "skill": "infer.strongest-inference@T6",
+    "prompt": "Which conclusion do sentences 11 to 13 most strongly support?",
+    "answer": "Money is scarce, so people often trade goods for goods.",
+    "lures": [
+     [
+      "Money is scarce, so tradesmen often give goods away free.",
+      "half-right"
+     ],
+     [
+      "Charcoal and planks are the most valuable goods there.",
+      "word-match"
+     ],
+     [
+      "Tradesmen refuse to sell anything to the poorer people.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s11",
+     "s12",
+     "s13"
+    ],
+    "kind": "inferred",
+    "explain": "People pay with charcoal and a plank, and tradesmen must resell what they take in, which shows that money is scarce and goods are swapped."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The forests are too thick to clear for farming inland.",
+       "true-irrelevant"
+      ],
+      [
+       "There is little pasture, so cattle are kept in the forests instead.",
+       "half-right"
+      ],
+      [
+       "Raising so many pigs has left no pasture for larger animals.",
+       "reversed"
+      ],
+      [
+       "The climate is too harsh to grow any kind of food at all.",
+       "scope"
+      ],
+      [
+       "The swampy soil makes most inland paths nearly impossible to travel.",
+       "true-irrelevant"
+      ],
+      [
+       "Local custom forbids the people from eating beef or mutton.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "rich in decayed volcanic rock",
+       "true-irrelevant"
+      ],
+      [
+       "thick but carefully planted",
+       "half-right"
+      ],
+      [
+       "making the soil fertile",
+       "reversed"
+      ],
+      [
+       "living and growing",
+       "scope"
+      ],
+      [
+       "needing much sunshine to ripen",
+       "word-match"
+      ],
+      [
+       "rough and thorny",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "Money is scarce, so people rarely buy or sell anything at all.",
+       "half-right"
+      ],
+      [
+       "People trade goods for goods, so they have no need for money.",
+       "reversed"
+      ],
+      [
+       "Poor communities everywhere trade goods instead of using money.",
+       "scope"
+      ],
+      [
+       "There is no demand for labour, so workers stay poor.",
+       "true-irrelevant"
+      ],
+      [
+       "One man used a bag of charcoal to buy a small item.",
+       "too-narrow"
+      ],
+      [
+       "Visiting ships bring in most of the money that circulates there.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The thick forests keep people from hunting wild game.",
+     "The forests are too thick to clear for farming inland.",
+     "Raising so many pigs has left no pasture for larger animals.",
+     "There is very little pasture for large animals to graze.",
+     "The climate is too harsh to grow any kind of food at all.",
+     "Local custom forbids the people from eating beef or mutton.",
+     "The people are too poor to buy any other kind of food.",
+     "There is little pasture, so cattle are kept in the forests instead.",
+     "The swampy soil makes most inland paths nearly impossible to travel.",
+     "The volcanic soil is too poor for most crops to grow."
+    ],
+    "probs": [
+     0.04,
+     0.08,
+     0.03,
+     0.7,
+     0.01,
+     0.01,
+     0.03,
+     0.05,
+     0.02,
+     0.03
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "needing much sunshine to ripen",
+     "thin and poorly growing",
+     "rich in decayed volcanic rock",
+     "thick but carefully planted",
+     "making the soil fertile",
+     "arranged by level or grade",
+     "strong-smelling and spoiled",
+     "thick and fast-growing",
+     "living and growing",
+     "rough and thorny"
+    ],
+    "probs": [
+     0.01,
+     0.02,
+     0.02,
+     0.04,
+     0.02,
+     0.03,
+     0.08,
+     0.72,
+     0.03,
+     0.03
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "Charcoal and planks are the most valuable goods there.",
+     "Money is scarce, so people often trade goods for goods.",
+     "There is no demand for labour, so workers stay poor.",
+     "Visiting ships bring in most of the money that circulates there.",
+     "Money is scarce, so tradesmen often give goods away free.",
+     "Poor communities everywhere trade goods instead of using money.",
+     "People trade goods for goods, so they have no need for money.",
+     "Tradesmen refuse to sell anything to the poorer people.",
+     "One man used a bag of charcoal to buy a small item.",
+     "Money is scarce, so people rarely buy or sell anything at all."
+    ],
+    "probs": [
+     0.02,
+     0.78,
+     0.03,
+     0.02,
+     0.01,
+     0.03,
+     0.04,
+     0.01,
+     0.03,
+     0.03
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage is Darwin's description of Chiloé from The Voyage of the Beagle. Sentence 1 sizes people up by 'complexion,' 'low stature,' and 'three-fourths of Indian blood,' and s10 says 'lower orders.' This is dated racial and class language. It is acceptable for ages 14-16 as a historical primary source, but a brief note on its era and outlook would help. No question depends on s1.",
+  "appropriateNote": "Suitable for grades 9 to 10 as a historical travel account (Darwin, describing Chiloé). Sentence 1 uses dated racial wording ('three-fourths of Indian blood'), and sentence 6 calls the people's skills 'in the rudest state,' a condescending view. Neither is needed for any question. Consider a short note framing this as a 19th-century outsider's view, or starting the excerpt at s2. 'Circulating medium' (s11) may need a gloss, though s12 to s13 make the meaning clear.",
   "questions": [
    {
     "n": 1,
-    "choice": "There is very little pasture for the larger quadrupeds.",
+    "choice": "There is very little pasture for large animals to graze.",
     "evidence": [
      "s4"
     ],
@@ -371,49 +872,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The people are too poor to buy other foods.",
-      "obviousWithoutReading": false
+      "choice": "The thick forests keep people from hunting wild game.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The climate provides plenty of sunshine for crops.",
-      "obviousWithoutReading": false
+      "choice": "The forests are too thick to clear for farming inland.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The thick forests are full of game to hunt.",
-      "obviousWithoutReading": false
+      "choice": "There is little pasture, so cattle are kept in the forests instead.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The 'in consequence' in s4 states the cause directly. The poverty lure works because s10 calls the people poor, but s10 also says they have 'plenty to eat.' The sunshine lure is contradicted by s3. Fix needed: the 'choice' value above should read exactly 'There is very little pasture for larger animals.' (the key paraphrases s4)."
+    "note": "The key is clearly supported by s4 ('in consequence'). Lure 2 is a true statement from s7 but does not answer the question asked, which makes it a strong distractor. Lure 3 starts with the correct cause and adds an invented result. Lure 1 borrows the forest idea from s7, but the text never mentions hunting. The key closely paraphrases s4, so this tests locating a stated cause more than reasoning about one. That is acceptable for the skill."
    },
    {
     "n": 2,
-    "choice": "\"carrying a plank to exchange for a bottle of wine\"",
-    "evidence": [
-     "s12",
-     "s13"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "\"the staple articles of food are pigs, potatoes, and fish\"",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "\"which each family makes for itself, and dyes with indigo\"",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "\"the land is nowhere cultivated except near the coast\"",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": "The key is correct, but this item can be answered without reading. The key is the only choice that mentions trading ('exchange'), and the other three plainly have nothing to do with paying for things. Suggested fix: use lures that touch on money or poverty, such as \"the people are very poor\" (s10), \"there is no demand for labour\" (s10), or \"cannot scrape together money sufficient to purchase even the smallest luxuries\" (s10). These are related to the idea but do not show payment in goods. Another option is to paraphrase the prompt so it does not echo 'exchange.'"
-   },
-   {
-    "n": 3,
-    "choice": "thick and growing wildly",
+    "choice": "thick and fast-growing",
     "evidence": [
      "s3"
     ],
@@ -422,19 +900,52 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "thin and patchy",
-      "obviousWithoutReading": false
+      "choice": "thick but carefully planted",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "strong and foul-smelling",
-      "obviousWithoutReading": false
+      "choice": "strong-smelling and spoiled",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "set out in neat rows",
-      "obviousWithoutReading": false
+      "choice": "living and growing",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "This is a good multiple-meaning item. 'Strong and foul-smelling' and 'set out in neat rows' are real meanings of rank / a rank, so they work well as lures. In s3, 'fertile soil' supporting the growth rules out 'thin and patchy,' and s7 ('forests are so impenetrable') confirms the overgrowth."
+    "note": "The context (fertile volcanic soil, impenetrable forests in s7) supports 'luxuriant, overgrown.' 'Strong-smelling and spoiled' is the other common meaning of 'rank,' which makes it a good multiple-meaning lure. 'Living and growing' is too weak, since it misses the sense of excess, but a careless reader could pick it. 'Carefully planted' clashes with 'rank' and with s7's uncultivated land."
+   },
+   {
+    "n": 3,
+    "choice": "Money is scarce, so people often trade goods for goods.",
+    "evidence": [
+     "s11",
+     "s12",
+     "s13"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Poor communities everywhere trade goods instead of using money.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "People trade goods for goods, so they have no need for money.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Money is scarce, so people rarely buy or sell anything at all.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The key follows directly from s11 (shortage of money), s12 (charcoal and plank used as payment), and s13 (tradesmen resell goods they take in exchange). Lure 1 overgeneralizes to 'everywhere,' and test-savvy students may rule it out on that basis alone. Lure 2 reverses the cause and conflicts with s10, where people cannot get enough money. Lure 3 contradicts s12 to s13, which show active buying and exchange. Understanding s11 depends on knowing what 'circulating medium' means, though the examples make it clear."
    }
   ]
  },
@@ -442,8 +953,9 @@
  "noPassage": [
   {
    "id": "voyage-of-the-beagle-t6-015#0",
-   "choice": "There is very little pasture for larger animals.",
+   "choice": "There is very little pasture for large animals to graze.",
    "confidence": 0.4,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -451,8 +963,9 @@
   },
   {
    "id": "voyage-of-the-beagle-t6-015#1",
-   "choice": "\"carrying a plank to exchange for a bottle of wine\"",
-   "confidence": 0.9,
+   "choice": "thick and fast-growing",
+   "confidence": 0.55,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -460,23 +973,45 @@
   },
   {
    "id": "voyage-of-the-beagle-t6-015#2",
-   "choice": "thick and growing wildly",
-   "confidence": 0.7,
+   "choice": "Money is scarce, so people often trade goods for goods.",
+   "confidence": 0.6,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "medium"
    }
   }
  ],
- "retag": {
-  "1": {
-   "from": "details.cite-evidence@T6",
-   "target": "details.cite-evidence@T6",
+ "noPassage2": [
+  {
+   "id": "voyage-of-the-beagle-t6-015#0",
+   "choice": "There is very little pasture for large animals to graze.",
+   "confidence": 0.8,
+   "basis": "knowledge",
    "model": {
     "model": "haiku",
-    "effort": "low"
-   },
-   "graphVersion": 2
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "voyage-of-the-beagle-t6-015#1",
+   "choice": "thick and fast-growing",
+   "confidence": 0.8,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "voyage-of-the-beagle-t6-015#2",
+   "choice": "Money is scarce, so people often trade goods for goods.",
+   "confidence": 0.7,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
   }
- }
+ ]
 }

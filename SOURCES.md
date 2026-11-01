@@ -870,10 +870,13 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `adventures-of-sherlock-holmes-t6-004` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | “THE RED-HEADED LEAGUE IS DISSOLVED. October 9, 1890.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
 | `adventures-of-sherlock-holmes-t6-005` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | III. A CASE OF IDENTITY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
 | `adventures-of-sherlock-holmes-t6-006` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | III. A CASE OF IDENTITY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
+| `adventures-of-sherlock-holmes-t6-007` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | III. A CASE OF IDENTITY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
+| `adventures-of-sherlock-holmes-t6-008` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | IV. THE BOSCOMBE VALLEY MYSTERY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
 | `adventures-of-sherlock-holmes-t6-009` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | V. THE FIVE ORANGE PIPS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
 | `adventures-of-sherlock-holmes-t6-010` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | VI. THE MAN WITH THE TWISTED LIP | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
 | `adventures-of-sherlock-holmes-t6-011` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | VI. THE MAN WITH THE TWISTED LIP | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
 | `adventures-of-sherlock-holmes-t6-012` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | VI. THE MAN WITH THE TWISTED LIP | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
+| `adventures-of-sherlock-holmes-t6-013` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | VII. THE ADVENTURE OF THE BLUE CARBUNCLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | modern spelling: any one → anyone |
 | `adventures-of-sherlock-holmes-t6-014` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | VII. THE ADVENTURE OF THE BLUE CARBUNCLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
 | `adventures-of-sherlock-holmes-t6-015` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | VII. THE ADVENTURE OF THE BLUE CARBUNCLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
 | `adventures-of-sherlock-holmes-t6-016` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | VIII. THE ADVENTURE OF THE SPECKLED BAND | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
@@ -882,6 +885,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `adventures-of-sherlock-holmes-t6-019` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | IX. THE ADVENTURE OF THE ENGINEER’S THUMB | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
 | `adventures-of-sherlock-holmes-t6-020` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | “‘ROBERT ST. SIMON.’ | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
 | `adventures-of-sherlock-holmes-t6-021` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | XI. THE ADVENTURE OF THE BERYL CORONET | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
+| `adventures-of-sherlock-holmes-t6-022` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | XI. THE ADVENTURE OF THE BERYL CORONET | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
 | `adventures-of-sherlock-holmes-t6-023` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | XI. THE ADVENTURE OF THE BERYL CORONET | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
 | `adventures-of-sherlock-holmes-t6-024` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | “VIOLET HUNTER.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
 | `adventures-of-sherlock-holmes-t6-025` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | “HUNTER.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
@@ -908,7 +912,9 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `call-of-the-wild-t6-011` | T6 | *The call of the wild*, Jack London | Chapter V. The Toil of Trace and Trail | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-012` | T6 | *The call of the wild*, Jack London | Chapter V. The Toil of Trace and Trail | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-013` | T6 | *The call of the wild*, Jack London | Chapter V. The Toil of Trace and Trail | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
+| `call-of-the-wild-t6-014` | T6 | *The call of the wild*, Jack London | Chapter VI. For the Love of a Man | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-015` | T6 | *The call of the wild*, Jack London | Chapter VI. For the Love of a Man | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
+| `call-of-the-wild-t6-016` | T6 | *The call of the wild*, Jack London | Chapter VI. For the Love of a Man | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-017` | T6 | *The call of the wild*, Jack London | Chapter VI. For the Love of a Man | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-018` | T6 | *The call of the wild*, Jack London | “Now, MUSH!” | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-019` | T6 | *The call of the wild*, Jack London | Chapter VII. The Sounding of the Call | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
@@ -917,6 +923,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `call-of-the-wild-t6-022` | T6 | *The call of the wild*, Jack London | Chapter VII. The Sounding of the Call | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-023` | T6 | *The call of the wild*, Jack London | Chapter VII. The Sounding of the Call | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `call-of-the-wild-t6-024` | T6 | *The call of the wild*, Jack London | Chapter VII. The Sounding of the Call | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
+| `call-of-the-wild-t6-025` | T6 | *The call of the wild*, Jack London | Chapter VII. The Sounding of the Call | [Project Gutenberg](https://www.gutenberg.org/ebooks/215) | none |
 | `chemical-history-of-a-candle-t6-001` | T6 | *The Chemical History of a Candle*, Michael Faraday | A CANDLE: BRIGHTNESS OF THE FLAME—AIR NECESSARY FOR COMBUSTION—PRODUCTION OF WAT | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | none |
 | `chemical-history-of-a-candle-t6-002` | T6 | *The Chemical History of a Candle*, Michael Faraday | PRODUCTS: WATER FROM THE COMBUSTION—NATURE OF WATER—A COMPOUND—HYDROGEN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | removed a bracketed note or footnote marker |
 | `chemical-history-of-a-candle-t6-003` | T6 | *The Chemical History of a Candle*, Michael Faraday | PRODUCTS: WATER FROM THE COMBUSTION—NATURE OF WATER—A COMPOUND—HYDROGEN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | none |
@@ -931,20 +938,24 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `chemical-history-of-a-candle-t6-012` | T6 | *The Chemical History of a Candle*, Michael Faraday | SUGAR. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | none |
 | `chemical-history-of-a-candle-t6-013` | T6 | *The Chemical History of a Candle*, Michael Faraday | LECTURE ON PLATINUM. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | none |
 | `christmas-carol-t6-001` | T6 | *A Christmas Carol in Prose; Being a Ghost Story of Christmas*, Charles Dickens | STAVE I: MARLEY'S GHOST | [Project Gutenberg](https://www.gutenberg.org/ebooks/46) | none |
-| `christmas-carol-t6-002` | T6 | *A Christmas Carol in Prose; Being a Ghost Story of Christmas*, Charles Dickens | STAVE I: MARLEY'S GHOST | [Project Gutenberg](https://www.gutenberg.org/ebooks/46) | none |
 | `christmas-carol-t6-003` | T6 | *A Christmas Carol in Prose; Being a Ghost Story of Christmas*, Charles Dickens | STAVE I: MARLEY'S GHOST | [Project Gutenberg](https://www.gutenberg.org/ebooks/46) | none |
+| `christmas-carol-t6-004` | T6 | *A Christmas Carol in Prose; Being a Ghost Story of Christmas*, Charles Dickens | STAVE I: MARLEY'S GHOST | [Project Gutenberg](https://www.gutenberg.org/ebooks/46) | none |
 | `christmas-carol-t6-005` | T6 | *A Christmas Carol in Prose; Being a Ghost Story of Christmas*, Charles Dickens | STAVE II: THE FIRST OF THE THREE SPIRITS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46) | none |
 | `christmas-carol-t6-006` | T6 | *A Christmas Carol in Prose; Being a Ghost Story of Christmas*, Charles Dickens | STAVE II: THE FIRST OF THE THREE SPIRITS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46) | none |
 | `christmas-carol-t6-007` | T6 | *A Christmas Carol in Prose; Being a Ghost Story of Christmas*, Charles Dickens | STAVE II: THE FIRST OF THE THREE SPIRITS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46) | none |
 | `christmas-carol-t6-008` | T6 | *A Christmas Carol in Prose; Being a Ghost Story of Christmas*, Charles Dickens | STAVE III: THE SECOND OF THE THREE SPIRITS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46) | none |
 | `christmas-carol-t6-009` | T6 | *A Christmas Carol in Prose; Being a Ghost Story of Christmas*, Charles Dickens | STAVE IV: THE LAST OF THE SPIRITS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46) | none |
+| `christmas-carol-t6-010` | T6 | *A Christmas Carol in Prose; Being a Ghost Story of Christmas*, Charles Dickens | STAVE IV: THE LAST OF THE SPIRITS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46) | modern spelling: any one → anyone |
 | `christmas-carol-t6-011` | T6 | *A Christmas Carol in Prose; Being a Ghost Story of Christmas*, Charles Dickens | STAVE IV: THE LAST OF THE SPIRITS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46) | modern spelling: every one → everyone |
+| `frankenstein-t6-001` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | R.W. | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
 | `frankenstein-t6-002` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | R.W. | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
 | `frankenstein-t6-003` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 2 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
+| `frankenstein-t6-004` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 3 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
 | `frankenstein-t6-005` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 5 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
 | `frankenstein-t6-006` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 7 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
 | `frankenstein-t6-007` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 7 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
 | `frankenstein-t6-008` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 7 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
+| `frankenstein-t6-009` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 8 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
 | `frankenstein-t6-010` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 9 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
 | `frankenstein-t6-011` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 10 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
 | `frankenstein-t6-012` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 12 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
@@ -955,8 +966,11 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `frankenstein-t6-017` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 19 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
 | `frankenstein-t6-018` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 20 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
 | `frankenstein-t6-019` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 21 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
-| `frankenstein-t6-022` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 23 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
+| `frankenstein-t6-020` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 21 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
+| `frankenstein-t6-021` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 22 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
+| `frankenstein-t6-023` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 24 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
 | `frankenstein-t6-024` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 24 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
+| `frankenstein-t6-025` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 24 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
 | `jekyll-and-hyde-t6-001` | T6 | *The strange case of Dr. Jekyll and Mr. Hyde*, Robert Louis Stevenson | SEARCH FOR MR. HYDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/43) | none |
 | `jekyll-and-hyde-t6-002` | T6 | *The strange case of Dr. Jekyll and Mr. Hyde*, Robert Louis Stevenson | SEARCH FOR MR. HYDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/43) | none |
 | `jekyll-and-hyde-t6-003` | T6 | *The strange case of Dr. Jekyll and Mr. Hyde*, Robert Louis Stevenson | THE CAREW MURDER CASE | [Project Gutenberg](https://www.gutenberg.org/ebooks/43) | none |
@@ -971,21 +985,27 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `jekyll-and-hyde-t6-012` | T6 | *The strange case of Dr. Jekyll and Mr. Hyde*, Robert Louis Stevenson | HENRY JEKYLL’S FULL STATEMENT OF THE CASE | [Project Gutenberg](https://www.gutenberg.org/ebooks/43) | none |
 | `narrative-of-frederick-douglass-t6-001` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | LETTER FROM WENDELL PHILLIPS, ESQ. | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
 | `narrative-of-frederick-douglass-t6-002` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | LETTER FROM WENDELL PHILLIPS, ESQ. | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
+| `narrative-of-frederick-douglass-t6-003` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER I | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
 | `narrative-of-frederick-douglass-t6-004` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER I | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
 | `narrative-of-frederick-douglass-t6-005` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER II | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
 | `narrative-of-frederick-douglass-t6-006` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER II | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
 | `narrative-of-frederick-douglass-t6-007` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER III | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
 | `narrative-of-frederick-douglass-t6-008` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER III | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
-| `narrative-of-frederick-douglass-t6-009` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER IV | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
 | `narrative-of-frederick-douglass-t6-010` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
+| `narrative-of-frederick-douglass-t6-011` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER VI | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
+| `narrative-of-frederick-douglass-t6-012` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER VII | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | modern spelling: any one → anyone |
 | `narrative-of-frederick-douglass-t6-013` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER VII | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
+| `narrative-of-frederick-douglass-t6-014` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER VII | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | modern spelling: any one → anyone |
+| `narrative-of-frederick-douglass-t6-015` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER VIII | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
 | `narrative-of-frederick-douglass-t6-016` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER X | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | modern spelling: any one → anyone |
+| `narrative-of-frederick-douglass-t6-017` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER X | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
 | `narrative-of-frederick-douglass-t6-018` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER X | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | modern spelling: to-day → today |
 | `narrative-of-frederick-douglass-t6-019` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER X | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
 | `narrative-of-frederick-douglass-t6-020` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER X | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
 | `narrative-of-frederick-douglass-t6-021` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER XI | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
 | `narrative-of-frederick-douglass-t6-022` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER XI | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
 | `narrative-of-frederick-douglass-t6-023` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | “JAMES W. C. PENNINGTON “New York, Sept. 15, 1838” | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | modern spelling: any one → anyone |
+| `narrative-of-frederick-douglass-t6-024` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | “JAMES W. C. PENNINGTON “New York, Sept. 15, 1838” | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
 | `narrative-of-frederick-douglass-t6-025` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | “JAMES W. C. PENNINGTON “New York, Sept. 15, 1838” | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | removed a bracketed note or footnote marker |
 | `red-badge-of-courage-t6-001` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
 | `red-badge-of-courage-t6-002` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
@@ -996,6 +1016,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `red-badge-of-courage-t6-007` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
 | `red-badge-of-courage-t6-008` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
 | `red-badge-of-courage-t6-009` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
+| `red-badge-of-courage-t6-010` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
 | `red-badge-of-courage-t6-011` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
 | `red-badge-of-courage-t6-012` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
 | `red-badge-of-courage-t6-013` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
@@ -1009,6 +1030,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `red-badge-of-courage-t6-021` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
 | `red-badge-of-courage-t6-022` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
 | `red-badge-of-courage-t6-023` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
+| `red-badge-of-courage-t6-024` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
 | `red-badge-of-courage-t6-025` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
 | `time-machine-t6-001` | T6 | *The Time Machine*, H. G. Wells | I. Introduction | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
 | `time-machine-t6-002` | T6 | *The Time Machine*, H. G. Wells | II. The Machine | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
@@ -1027,12 +1049,16 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `time-machine-t6-015` | T6 | *The Time Machine*, H. G. Wells | IX. The Morlocks | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
 | `time-machine-t6-016` | T6 | *The Time Machine*, H. G. Wells | IX. The Morlocks | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
 | `time-machine-t6-017` | T6 | *The Time Machine*, H. G. Wells | X. When Night Came | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
+| `time-machine-t6-018` | T6 | *The Time Machine*, H. G. Wells | XI. The Palace of Green Porcelain | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
 | `time-machine-t6-019` | T6 | *The Time Machine*, H. G. Wells | XII. In the Darkness | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
 | `time-machine-t6-020` | T6 | *The Time Machine*, H. G. Wells | XII. In the Darkness | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
 | `time-machine-t6-021` | T6 | *The Time Machine*, H. G. Wells | XII. In the Darkness | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
 | `time-machine-t6-022` | T6 | *The Time Machine*, H. G. Wells | XIV. The Further Vision | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
+| `time-machine-t6-023` | T6 | *The Time Machine*, H. G. Wells | XIV. The Further Vision | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
 | `time-machine-t6-024` | T6 | *The Time Machine*, H. G. Wells | XIV. The Further Vision | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
 | `time-machine-t6-025` | T6 | *The Time Machine*, H. G. Wells | XIV. The Further Vision | [Project Gutenberg](https://www.gutenberg.org/ebooks/35) | none |
+| `up-from-slavery-t6-001` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter I. A Slave Among Slaves | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `up-from-slavery-t6-002` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter I. A Slave Among Slaves | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
 | `up-from-slavery-t6-003` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter I. A Slave Among Slaves | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
 | `up-from-slavery-t6-004` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter II. Boyhood Days | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
 | `up-from-slavery-t6-005` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter III. The Struggle For An Education | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | modern spelling: any one → anyone |
@@ -1050,7 +1076,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `up-from-slavery-t6-017` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter X. A Harder Task Than Making Bricks Without Straw | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
 | `up-from-slavery-t6-018` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter X. A Harder Task Than Making Bricks Without Straw | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
 | `up-from-slavery-t6-019` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter X. A Harder Task Than Making Bricks Without Straw | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
-| `up-from-slavery-t6-020` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter X. A Harder Task Than Making Bricks Without Straw | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
 | `up-from-slavery-t6-021` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter X. A Harder Task Than Making Bricks Without Straw | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
 | `up-from-slavery-t6-022` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter XII. Raising Money | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
 | `up-from-slavery-t6-023` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter XIII. Two Thousand Miles For A Five-Minute Speech | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | modern spelling: to-morrow → tomorrow |
@@ -1077,8 +1102,10 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `voyage-of-the-beagle-t6-020` | T6 | *The Voyage of the Beagle*, Charles Darwin | GALAPAGOS ARCHIPELAGO | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
 | `voyage-of-the-beagle-t6-021` | T6 | *The Voyage of the Beagle*, Charles Darwin | TAHITI AND NEW ZEALAND | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | modern spelling: every one → everyone |
 | `voyage-of-the-beagle-t6-022` | T6 | *The Voyage of the Beagle*, Charles Darwin | TAHITI AND NEW ZEALAND | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
+| `voyage-of-the-beagle-t6-023` | T6 | *The Voyage of the Beagle*, Charles Darwin | TAHITI AND NEW ZEALAND | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
 | `voyage-of-the-beagle-t6-024` | T6 | *The Voyage of the Beagle*, Charles Darwin | AUSTRALIA | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
 | `voyage-of-the-beagle-t6-025` | T6 | *The Voyage of the Beagle*, Charles Darwin | MAURITIUS TO ENGLAND | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
+| `war-of-the-worlds-t6-001` | T6 | *The war of the worlds*, H. G. Wells | I. THE EVE OF THE WAR. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
 | `war-of-the-worlds-t6-002` | T6 | *The war of the worlds*, H. G. Wells | IV. THE CYLINDER OPENS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
 | `war-of-the-worlds-t6-003` | T6 | *The war of the worlds*, H. G. Wells | V. THE HEAT-RAY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
 | `war-of-the-worlds-t6-004` | T6 | *The war of the worlds*, H. G. Wells | VI. THE HEAT-RAY IN THE CHOBHAM ROAD. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
@@ -1086,7 +1113,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `war-of-the-worlds-t6-006` | T6 | *The war of the worlds*, H. G. Wells | X. IN THE STORM. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
 | `war-of-the-worlds-t6-007` | T6 | *The war of the worlds*, H. G. Wells | X. IN THE STORM. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
 | `war-of-the-worlds-t6-008` | T6 | *The war of the worlds*, H. G. Wells | XI. AT THE WINDOW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
-| `war-of-the-worlds-t6-009` | T6 | *The war of the worlds*, H. G. Wells | XI. AT THE WINDOW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
 | `war-of-the-worlds-t6-010` | T6 | *The war of the worlds*, H. G. Wells | XII. WHAT I SAW OF THE DESTRUCTION OF WEYBRIDGE AND SHEPPERTON. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
 | `war-of-the-worlds-t6-011` | T6 | *The war of the worlds*, H. G. Wells | XII. WHAT I SAW OF THE DESTRUCTION OF WEYBRIDGE AND SHEPPERTON. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
 | `war-of-the-worlds-t6-012` | T6 | *The war of the worlds*, H. G. Wells | XII. WHAT I SAW OF THE DESTRUCTION OF WEYBRIDGE AND SHEPPERTON. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
@@ -1099,6 +1125,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `war-of-the-worlds-t6-019` | T6 | *The war of the worlds*, H. G. Wells | II. WHAT WE SAW FROM THE RUINED HOUSE. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
 | `war-of-the-worlds-t6-020` | T6 | *The war of the worlds*, H. G. Wells | III. THE DAYS OF IMPRISONMENT. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
 | `war-of-the-worlds-t6-021` | T6 | *The war of the worlds*, H. G. Wells | III. THE DAYS OF IMPRISONMENT. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
+| `war-of-the-worlds-t6-022` | T6 | *The war of the worlds*, H. G. Wells | V. THE STILLNESS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
 | `war-of-the-worlds-t6-023` | T6 | *The war of the worlds*, H. G. Wells | VI. THE WORK OF FIFTEEN DAYS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
 | `war-of-the-worlds-t6-024` | T6 | *The war of the worlds*, H. G. Wells | VII. THE MAN ON PUTNEY HILL. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
 | `war-of-the-worlds-t6-025` | T6 | *The war of the worlds*, H. G. Wells | VIII. DEAD LONDON. | [Project Gutenberg](https://www.gutenberg.org/ebooks/36) | none |
@@ -1115,7 +1142,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `age-of-innocence-t7-011` | T7 | *The Age of Innocence*, Edith Wharton | XVI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/541) | none |
 | `age-of-innocence-t7-012` | T7 | *The Age of Innocence*, Edith Wharton | XVI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/541) | none |
 | `age-of-innocence-t7-013` | T7 | *The Age of Innocence*, Edith Wharton | XVII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/541) | none |
-| `age-of-innocence-t7-014` | T7 | *The Age of Innocence*, Edith Wharton | XVIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/541) | none |
 | `age-of-innocence-t7-015` | T7 | *The Age of Innocence*, Edith Wharton | XIX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/541) | none |
 | `age-of-innocence-t7-016` | T7 | *The Age of Innocence*, Edith Wharton | XX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/541) | none |
 | `age-of-innocence-t7-017` | T7 | *The Age of Innocence*, Edith Wharton | XXI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/541) | none |
@@ -1146,13 +1172,17 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `declaration-of-independence-t7-001` | T7 | *The Declaration of Independence of the United States of America*, Thomas Jefferson | IN CONGRESS, July 4, 1776 | [Project Gutenberg](https://www.gutenberg.org/ebooks/1) | none |
 | `declaration-of-independence-t7-002` | T7 | *The Declaration of Independence of the United States of America*, Thomas Jefferson | IN CONGRESS, July 4, 1776 | [Project Gutenberg](https://www.gutenberg.org/ebooks/1) | none |
 | `declaration-of-independence-t7-003` | T7 | *The Declaration of Independence of the United States of America*, Thomas Jefferson | IN CONGRESS, July 4, 1776 | [Project Gutenberg](https://www.gutenberg.org/ebooks/1) | none |
+| `declaration-of-sentiments-t7-001` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
 | `declaration-of-sentiments-t7-002` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
 | `declaration-of-sentiments-t7-003` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
 | `declaration-of-sentiments-t7-004` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
 | `declaration-of-sentiments-t7-005` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
+| `declaration-of-sentiments-t7-006` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
 | `declaration-of-sentiments-t7-007` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
 | `declaration-of-sentiments-t7-008` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
 | `declaration-of-sentiments-t7-009` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
+| `declaration-of-sentiments-t7-010` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
+| `declaration-of-sentiments-t7-011` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
 | `declaration-of-sentiments-t7-012` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
 | `emerson-essays-first-series-t7-001` | T7 | *Essays — First Series*, Ralph Waldo Emerson | HISTORY | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
 | `emerson-essays-first-series-t7-002` | T7 | *Essays — First Series*, Ralph Waldo Emerson | HISTORY | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
@@ -1160,6 +1190,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `emerson-essays-first-series-t7-004` | T7 | *Essays — First Series*, Ralph Waldo Emerson | HISTORY | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
 | `emerson-essays-first-series-t7-005` | T7 | *Essays — First Series*, Ralph Waldo Emerson | HISTORY | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
 | `emerson-essays-first-series-t7-006` | T7 | *Essays — First Series*, Ralph Waldo Emerson | HISTORY | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | modern spelling: to-day → today |
+| `emerson-essays-first-series-t7-007` | T7 | *Essays — First Series*, Ralph Waldo Emerson | HISTORY | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
 | `emerson-essays-first-series-t7-008` | T7 | *Essays — First Series*, Ralph Waldo Emerson | SELF-RELIANCE | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
 | `emerson-essays-first-series-t7-009` | T7 | *Essays — First Series*, Ralph Waldo Emerson | SELF-RELIANCE | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
 | `emerson-essays-first-series-t7-010` | T7 | *Essays — First Series*, Ralph Waldo Emerson | COMPENSATION | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
@@ -1213,6 +1244,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `emma-t7-028` | T7 | *Emma*, Jane Austen | CHAPTER XV | [Project Gutenberg](https://www.gutenberg.org/ebooks/158) | none |
 | `emma-t7-029` | T7 | *Emma*, Jane Austen | CHAPTER XVI | [Project Gutenberg](https://www.gutenberg.org/ebooks/158) | none |
 | `emma-t7-030` | T7 | *Emma*, Jane Austen | CHAPTER XVIII | [Project Gutenberg](https://www.gutenberg.org/ebooks/158) | none |
+| `federalist-papers-t7-001` | T7 | *The Federalist Papers*, Alexander Hamilton | JAY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
 | `federalist-papers-t7-002` | T7 | *The Federalist Papers*, Alexander Hamilton | JAY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
 | `federalist-papers-t7-003` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
 | `federalist-papers-t7-004` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
@@ -1242,6 +1274,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `federalist-papers-t7-028` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
 | `federalist-papers-t7-029` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
 | `federalist-papers-t7-030` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
+| `gettysburg-address-t7-001` | T7 | *Lincoln's Gettysburg Address*, Abraham Lincoln |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/4) | none |
 | `great-expectations-t7-001` | T7 | *Great Expectations*, Charles Dickens | “MI DEER JO i OPE U R KRWITE WELL i OPE i SHAL SON B HABELL 4 2 TEEDGE U JO AN T | [Project Gutenberg](https://www.gutenberg.org/ebooks/1400) | none |
 | `great-expectations-t7-002` | T7 | *Great Expectations*, Charles Dickens | “MI DEER JO i OPE U R KRWITE WELL i OPE i SHAL SON B HABELL 4 2 TEEDGE U JO AN T | [Project Gutenberg](https://www.gutenberg.org/ebooks/1400) | none |
 | `great-expectations-t7-003` | T7 | *Great Expectations*, Charles Dickens | “MI DEER JO i OPE U R KRWITE WELL i OPE i SHAL SON B HABELL 4 2 TEEDGE U JO AN T | [Project Gutenberg](https://www.gutenberg.org/ebooks/1400) | none |
@@ -1286,7 +1319,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `jacob-s-room-t7-012` | T7 | *Jacob's Room*, Virginia Woolf | CHAPTER FIVE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5670) | none |
 | `jacob-s-room-t7-013` | T7 | *Jacob's Room*, Virginia Woolf | CHAPTER SIX | [Project Gutenberg](https://www.gutenberg.org/ebooks/5670) | none |
 | `jacob-s-room-t7-014` | T7 | *Jacob's Room*, Virginia Woolf | CHAPTER SEVEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/5670) | none |
-| `jacob-s-room-t7-015` | T7 | *Jacob's Room*, Virginia Woolf | CHAPTER NINE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5670) | none |
 | `jacob-s-room-t7-016` | T7 | *Jacob's Room*, Virginia Woolf | CHAPTER NINE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5670) | none |
 | `jacob-s-room-t7-017` | T7 | *Jacob's Room*, Virginia Woolf | CHAPTER NINE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5670) | none |
 | `jacob-s-room-t7-018` | T7 | *Jacob's Room*, Virginia Woolf | CHAPTER TEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/5670) | none |
@@ -1304,6 +1336,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `jacob-s-room-t7-030` | T7 | *Jacob's Room*, Virginia Woolf | CHAPTER THIRTEEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/5670) | none |
 | `lincoln-second-inaugural-t7-001` | T7 | *Abraham Lincoln's Second Inaugural Address*, Abraham Lincoln |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/8) | none |
 | `lincoln-second-inaugural-t7-002` | T7 | *Abraham Lincoln's Second Inaugural Address*, Abraham Lincoln |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/8) | none |
+| `lincoln-second-inaugural-t7-003` | T7 | *Abraham Lincoln's Second Inaugural Address*, Abraham Lincoln |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/8) | none |
 | `middlemarch-t7-001` | T7 | *Middlemarch*, George Eliot | CHAPTER III. | [Project Gutenberg](https://www.gutenberg.org/ebooks/145) | none |
 | `middlemarch-t7-002` | T7 | *Middlemarch*, George Eliot | CHAPTER VII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/145) | none |
 | `middlemarch-t7-003` | T7 | *Middlemarch*, George Eliot | CHAPTER X. | [Project Gutenberg](https://www.gutenberg.org/ebooks/145) | none |
@@ -1335,23 +1368,26 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `middlemarch-t7-029` | T7 | *Middlemarch*, George Eliot | CHAPTER LXXX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/145) | none |
 | `middlemarch-t7-030` | T7 | *Middlemarch*, George Eliot | CHAPTER LXXXIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/145) | none |
 | `on-liberty-t7-001` | T7 | *On Liberty*, John Stuart Mill | III. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
+| `on-liberty-t7-002` | T7 | *On Liberty*, John Stuart Mill | APPLICATIONS 177 | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
 | `on-liberty-t7-003` | T7 | *On Liberty*, John Stuart Mill | INTRODUCTORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
 | `on-liberty-t7-004` | T7 | *On Liberty*, John Stuart Mill | INTRODUCTORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
 | `on-liberty-t7-005` | T7 | *On Liberty*, John Stuart Mill | OF THE LIBERTY OF THOUGHT AND DISCUSSION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
+| `on-liberty-t7-006` | T7 | *On Liberty*, John Stuart Mill | OF THE LIBERTY OF THOUGHT AND DISCUSSION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
 | `on-liberty-t7-007` | T7 | *On Liberty*, John Stuart Mill | OF THE LIBERTY OF THOUGHT AND DISCUSSION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | modern spelling: any one → anyone |
 | `on-liberty-t7-008` | T7 | *On Liberty*, John Stuart Mill | OF THE LIBERTY OF THOUGHT AND DISCUSSION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
 | `on-liberty-t7-009` | T7 | *On Liberty*, John Stuart Mill | OF INDIVIDUALITY, AS ONE OF THE ELEMENTS OF WELL-BEING. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
 | `on-liberty-t7-010` | T7 | *On Liberty*, John Stuart Mill | OF THE LIMITS TO THE AUTHORITY OF SOCIETY OVER THE INDIVIDUAL. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
 | `on-liberty-t7-011` | T7 | *On Liberty*, John Stuart Mill | OF THE LIMITS TO THE AUTHORITY OF SOCIETY OVER THE INDIVIDUAL. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
+| `on-liberty-t7-012` | T7 | *On Liberty*, John Stuart Mill | OF THE LIMITS TO THE AUTHORITY OF SOCIETY OVER THE INDIVIDUAL. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
 | `on-liberty-t7-013` | T7 | *On Liberty*, John Stuart Mill | APPLICATIONS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
 | `on-liberty-t7-014` | T7 | *On Liberty*, John Stuart Mill | APPLICATIONS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
 | `on-liberty-t7-015` | T7 | *On Liberty*, John Stuart Mill | APPLICATIONS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
 | `origin-of-species-t7-001` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | LONDON: JOHN MURRAY, ALBEMARLE STREET. 1859. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `origin-of-species-t7-002` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | INTRODUCTION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `origin-of-species-t7-003` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER I. VARIATION UNDER DOMESTICATION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
+| `origin-of-species-t7-004` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER II. VARIATION UNDER NATURE. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `origin-of-species-t7-005` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER III. STRUGGLE FOR EXISTENCE. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `origin-of-species-t7-006` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER III. STRUGGLE FOR EXISTENCE. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
-| `origin-of-species-t7-007` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER IV. NATURAL SELECTION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | modern spelling: any one → anyone |
 | `origin-of-species-t7-008` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER IV. NATURAL SELECTION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `origin-of-species-t7-009` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER V. LAWS OF VARIATION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `origin-of-species-t7-010` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER V. LAWS OF VARIATION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
@@ -1420,8 +1456,8 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `pride-and-prejudice-t7-013` | T7 | *Pride and Prejudice*, Jane Austen | CHAPTER XXIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1342) | none |
 | `pride-and-prejudice-t7-014` | T7 | *Pride and Prejudice*, Jane Austen | CHAPTER XXVII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1342) | none |
 | `pride-and-prejudice-t7-015` | T7 | *Pride and Prejudice*, Jane Austen | CHAPTER XXIX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1342) | none |
+| `pride-and-prejudice-t7-016` | T7 | *Pride and Prejudice*, Jane Austen | CHAPTER XXXI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1342) | none |
 | `pride-and-prejudice-t7-017` | T7 | *Pride and Prejudice*, Jane Austen | CHAPTER XXXIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1342) | none |
-| `pride-and-prejudice-t7-018` | T7 | *Pride and Prejudice*, Jane Austen | CHAPTER XXXVIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1342) | none |
 | `pride-and-prejudice-t7-019` | T7 | *Pride and Prejudice*, Jane Austen | CHAPTER XLI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1342) | none |
 | `pride-and-prejudice-t7-020` | T7 | *Pride and Prejudice*, Jane Austen | CHAPTER XLIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1342) | none |
 | `pride-and-prejudice-t7-021` | T7 | *Pride and Prejudice*, Jane Austen | CHAPTER XLIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1342) | none |
@@ -1436,6 +1472,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `pride-and-prejudice-t7-030` | T7 | *Pride and Prejudice*, Jane Austen | CHAPTER LIX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1342) | none |
 | `scarlet-letter-t7-001` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | INTRODUCTORY TO “THE SCARLET LETTER.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-002` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | INTRODUCTORY TO “THE SCARLET LETTER.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
+| `scarlet-letter-t7-003` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE RECOGNITION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-004` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE RECOGNITION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-005` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE INTERVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-006` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE INTERVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
@@ -1446,6 +1483,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `scarlet-letter-t7-011` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE ELF-CHILD AND THE MINISTER. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-012` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE ELF-CHILD AND THE MINISTER. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-013` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE ELF-CHILD AND THE MINISTER. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
+| `scarlet-letter-t7-014` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE LEECH. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-015` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE LEECH AND HIS PATIENT. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-016` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE MINISTER’S VIGIL. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-017` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE MINISTER’S VIGIL. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
@@ -1462,14 +1500,24 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `scarlet-letter-t7-028` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE PROCESSION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-029` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE REVELATION OF THE SCARLET LETTER. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-030` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | CONCLUSION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
+| `us-constitution-t7-001` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `us-constitution-t7-002` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `us-constitution-t7-003` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
 | `us-constitution-t7-004` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `us-constitution-t7-005` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `us-constitution-t7-006` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `us-constitution-t7-007` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
 | `us-constitution-t7-008` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
 | `us-constitution-t7-009` | T7 | *The United States Constitution*, United States | ARTICLE 2 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `us-constitution-t7-010` | T7 | *The United States Constitution*, United States | ARTICLE 2 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `us-constitution-t7-011` | T7 | *The United States Constitution*, United States | ARTICLE 2 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
 | `us-constitution-t7-012` | T7 | *The United States Constitution*, United States | ARTICLE THREE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
-| `walden-t7-001` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
+| `us-constitution-t7-013` | T7 | *The United States Constitution*, United States | ARTICLE SIX | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
 | `walden-t7-002` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `walden-t7-003` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `walden-t7-004` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
+| `walden-t7-005` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
+| `walden-t7-006` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `walden-t7-007` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `walden-t7-008` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `walden-t7-009` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
@@ -1486,13 +1534,52 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `walden-t7-020` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `walden-t7-021` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `walden-t7-022` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
+| `walden-t7-023` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
+| `walden-t7-024` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `walden-t7-025` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
+| `walden-t7-026` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
+| `us-constitution-t7-preamble` | T7 | *The United States Constitution*, United States | preamble | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `declaration-of-sentiments-t7-001` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
+| `declaration-of-independence-t7-002` | T7 | *The Declaration of Independence of the United States of America*, Thomas Jefferson | IN CONGRESS, July 4, 1776 | [Project Gutenberg](https://www.gutenberg.org/ebooks/1) | none |
+| `declaration-of-sentiments-t7-001` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
+| `declaration-of-independence-t7-002` | T7 | *The Declaration of Independence of the United States of America*, Thomas Jefferson | IN CONGRESS, July 4, 1776 | [Project Gutenberg](https://www.gutenberg.org/ebooks/1) | none |
+| `civil-disobedience-t7-001` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
+| `on-liberty-t7-003` | T7 | *On Liberty*, John Stuart Mill | INTRODUCTORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
+| `civil-disobedience-t7-001` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
+| `on-liberty-t7-003` | T7 | *On Liberty*, John Stuart Mill | INTRODUCTORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
+| `civil-disobedience-t7-001` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
+| `on-liberty-t7-003` | T7 | *On Liberty*, John Stuart Mill | INTRODUCTORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
+| `civil-disobedience-t7-010` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
+| `on-liberty-t7-014` | T7 | *On Liberty*, John Stuart Mill | APPLICATIONS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
+| `narrative-of-frederick-douglass-t6-015` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER VIII | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
+| `lincoln-second-inaugural-t7-003` | T7 | *Abraham Lincoln's Second Inaugural Address*, Abraham Lincoln |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/8) | none |
+| `narrative-of-frederick-douglass-t6-015` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER VIII | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
+| `lincoln-second-inaugural-t7-003` | T7 | *Abraham Lincoln's Second Inaugural Address*, Abraham Lincoln |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/8) | none |
+| `emerson-essays-first-series-t7-023` | T7 | *Essays — First Series*, Ralph Waldo Emerson | HEROISM | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | modern spelling: any one → anyone |
 | `walden-t7-026` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `voyage-of-the-beagle-t6-020` | T6 | *The Voyage of the Beagle*, Charles Darwin | GALAPAGOS ARCHIPELAGO | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
 | `origin-of-species-t7-009` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER V. LAWS OF VARIATION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
-| `aesop-for-children-t2-004` | T2 | *The Aesop for Children*, Aesop | THE WOLF AND THE CRANE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
-| `fifty-famous-people-t2-e005` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | II | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
-| `story-of-miss-moppet-t2-001` | T2 | *The Story of Miss Moppet*, Beatrix Potter | FREDERICK WARNE | [Project Gutenberg](https://www.gutenberg.org/ebooks/14848) | none |
-| `aesop-for-children-t2-005` | T2 | *The Aesop for Children*, Aesop | THE LION AND THE MOUSE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `federalist-papers-t7-012` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
+| `us-constitution-t7-006` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `federalist-papers-t7-012` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
+| `us-constitution-t7-006` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `federalist-papers-t7-023` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
+| `us-constitution-t7-004` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `federalist-papers-t7-023` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
+| `us-constitution-t7-004` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `narrative-of-frederick-douglass-t6-012` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER VII | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | modern spelling: any one → anyone |
+| `lincoln-speeches-and-letters-t5-008` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `narrative-of-frederick-douglass-t6-012` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER VII | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | modern spelling: any one → anyone |
+| `lincoln-speeches-and-letters-t5-008` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `red-badge-of-courage-t6-021` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
+| `lincoln-speeches-and-letters-t5-024` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | ABRAHAM LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `red-badge-of-courage-t6-021` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
+| `lincoln-speeches-and-letters-t5-024` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | ABRAHAM LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `voyage-of-the-beagle-t6-009` | T6 | *The Voyage of the Beagle*, Charles Darwin | BANDA ORIENTAL AND PATAGONIA | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
+| `fabre-life-of-the-spider-t5-013` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER VII: THE SPIDERS' EXODUS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
+| `voyage-of-the-beagle-t6-009` | T6 | *The Voyage of the Beagle*, Charles Darwin | BANDA ORIENTAL AND PATAGONIA | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
+| `fabre-life-of-the-spider-t5-013` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER VII: THE SPIDERS' EXODUS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
+| `up-from-slavery-t6-018` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter X. A Harder Task Than Making Bricks Without Straw | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `lincoln-speeches-and-letters-t5-004` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: any one → anyone |
 
 <!-- end mined passages -->

@@ -1,6 +1,7 @@
 {
  "id": "scarlet-letter-t7-014",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -227,6 +228,167 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The minister's conditional sentence ('were I worthier... I could be better content...') is old-fashioned and tricky to paraphrase, so it suits a question about what the sentence means."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The minister's feeling is shown, not named. He puts his hand to his heart, a flush of pain crosses his brow, and he says he is not worthy, so readers can infer he feels inner distress."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "What does the minister most nearly mean when he says, \"were I worthier to walk there, I could be better content to toil here\"?",
+      "answer": "If he deserved that other place more, he would be happier working where he is.",
+      "lures": [
+       [
+        "Because he is happy working here, he feels he deserves that other place.",
+        "opposite"
+       ],
+       [
+        "He would rather walk to that other place than keep working here.",
+        "literal"
+       ],
+       [
+        "He thinks he works too hard here to ever reach that other place.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The conditional 'were I worthier... I could be better content to toil here' means more worthiness would bring more contentment in his work."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the text, the minister's words and gestures most strongly suggest that he",
+      "answer": "is troubled by a feeling that he is not good enough.",
+      "lures": [
+       [
+        "is calmly confident that he has earned his place.",
+        "opposite"
+       ],
+       [
+        "is suffering from a sudden illness of the heart.",
+        "literal"
+       ],
+       [
+        "is angry at the person who spoke just before him.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "His hand on his heart, the 'flush of pain,' and his wish to be 'worthier' together point to inner distress about his own worth."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A short excerpt from The Scarlet Letter. The old-fashioned inverted conditional ('were I worthier') suits SAT readers and is the point of Q1. The text never says what 'there' refers to (heaven, in the novel), but both questions avoid needing it.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "If he deserved that other place more, he would be happier working where he is.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He would rather walk to that other place than keep working here.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Because he is happy working here, he feels he deserves that other place.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He thinks he works too hard here to ever reach that other place.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Correctly tests decoding the inverted subjunctive 'were I worthier' as 'if I were worthier.' Choice C reverses cause and effect. Choice A misreads 'walk' literally as a preference. Choice D invents a claim about overwork. Each lure is a plausible misreading rather than an absurd one."
+     },
+     {
+      "n": 2,
+      "choice": "is troubled by a feeling that he is not good enough.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "is suffering from a sudden illness of the heart.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "is calmly confident that he has earned his place.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "is angry at the person who spoke just before him.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Were I worthier' plus the pained gesture supports a sense of unworthiness. Choice A is a good literal-reading trap: the hand to the heart and the 'flush of pain' are emotional, not medical, and nothing points to illness. Choice B contradicts 'worthier.' Choice C overreads 'Nay' as anger, but the text shows pain, not hostility. Still, a careful student might wonder whether A can be fully excluded. Consider replacing it with a lure less tied to the gesture, or make the stem say 'feelings' to sharpen the distinction."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "scarlet-letter-t7-014#0",
+     "choice": "If he deserved that other place more, he would be happier working where he is.",
+     "confidence": 0.75,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "scarlet-letter-t7-014#1",
+     "choice": "is troubled by a feeling that he is not good enough.",
+     "confidence": 0.7,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -240,32 +402,39 @@
     "evidence": [
      "s1"
     ],
-    "why": "The minister's conditional sentence ('were I worthier... I could be better content...') is old-fashioned and tricky to paraphrase, so it suits a question about what the sentence means."
+    "why": "The minister's reply is a tricky inverted conditional ('were I worthier... I could be better content'), so a paraphrase question is natural."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence states exactly how the minister shows his feeling: hand to his heart, a flush of pain over his brow."
    },
    {
     "skill": "infer.strongest-inference@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The minister's feeling is shown, not named. He puts his hand to his heart, a flush of pain crosses his brow, and he says he is not worthy, so readers can infer he feels inner distress."
+    "why": "His words and gesture together support the conclusion that he feels unworthy of the place he longs for, which is implied but not said outright."
    }
   ],
   "questions": [
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "What does the minister most nearly mean when he says, \"were I worthier to walk there, I could be better content to toil here\"?",
-    "answer": "If he deserved that other place more, he would be happier working where he is.",
+    "prompt": "Which choice best states what the minister means when he says, \"were I worthier to walk there, I could be better content to toil here\"?",
+    "answer": "Feeling more worthy of that place would help him accept his work here.",
     "lures": [
      [
-      "Because he is happy working here, he feels he deserves that other place.",
-      "opposite"
+      "Being content with his work here would make him worthy of that place.",
+      "reversed"
      ],
      [
-      "He would rather walk to that other place than keep working here.",
-      "literal"
+      "Working harder here would make him worthy of going to that place.",
+      "reversed"
      ],
      [
-      "He thinks he works too hard here to ever reach that other place.",
+      "He would rather walk in that place than keep working in this one.",
       "plausible"
      ]
     ],
@@ -273,23 +442,47 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The conditional 'were I worthier... I could be better content to toil here' means more worthiness would bring more contentment in his work."
+    "explain": "He says that if he were worthier of 'there,' he could be more content to work 'here.'"
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, how does the minister show his feelings as he speaks?",
+    "answer": "He puts his hand to his heart as pain crosses his face.",
+    "lures": [
+     [
+      "He says he could be better content to toil where he is.",
+      "true-irrelevant"
+     ],
+     [
+      "He shows strong feeling through both his words and his body.",
+      "scope"
+     ],
+     [
+      "He clasps his hands together as tears fill his eyes.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text says he speaks 'putting his hand to his heart, with a flush of pain flitting over his brow.'"
    },
    {
     "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the text, the minister's words and gestures most strongly suggest that he",
-    "answer": "is troubled by a feeling that he is not good enough.",
+    "prompt": "Based on the text, what can most reasonably be inferred about the minister?",
+    "answer": "He feels unworthy of the place he would like to go.",
     "lures": [
      [
-      "is calmly confident that he has earned his place.",
-      "opposite"
+      "He is a young minister who speaks of toiling where he is.",
+      "true-irrelevant"
      ],
      [
-      "is suffering from a sudden illness of the heart.",
-      "literal"
+      "He feels unworthy of everything and everyone around him.",
+      "scope"
      ],
      [
-      "is angry at the person who spoke just before him.",
+      "He has done something wrong that he wants to confess.",
       "plausible"
      ]
     ],
@@ -297,7 +490,7 @@
      "s1"
     ],
     "kind": "inferred",
-    "explain": "His hand on his heart, the 'flush of pain,' and his wish to be 'worthier' together point to inner distress about his own worth."
+    "explain": "He wishes he were 'worthier to walk there' and shows pain, which suggests he feels he does not deserve it."
    }
   ]
  },
@@ -312,38 +505,266 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "A short excerpt from The Scarlet Letter. The old-fashioned inverted conditional ('were I worthier') suits SAT readers and is the point of Q1. The text never says what 'there' refers to (heaven, in the novel), but both questions avoid needing it.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "If he deserved that other place more, he would be happier working where he is.",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states what the minister means when he says, \"were I worthier to walk there, I could be better content to toil here\"?",
+    "answer": "Feeling more worthy of that place would help him accept his work here.",
+    "lures": [
+     [
+      "Working harder here would make him worthy of going to that place.",
+      "reversed"
+     ],
+     [
+      "He is content with his work here and has no wish to go there.",
+      "opposite"
+     ],
+     [
+      "He would rather walk in that place than keep working in this one.",
+      "plausible"
+     ]
+    ],
     "evidence": [
      "s1"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "stated",
+    "explain": "He says that if he were worthier of 'there,' he could be more content to work 'here.'"
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, how does the minister show his feelings as he speaks?",
+    "answer": "He puts his hand to his heart as pain crosses his face.",
     "lures": [
-     {
-      "choice": "He would rather walk to that other place than keep working here.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Because he is happy working here, he feels he deserves that other place.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He thinks he works too hard here to ever reach that other place.",
-      "obviousWithoutReading": false
-     }
+     [
+      "He clasps his hands together as tears fill his eyes.",
+      "plausible"
+     ],
+     [
+      "He turns away from the listener as his face goes pale.",
+      "plausible"
+     ],
+     [
+      "He puts his hand on his brow as he flushes with anger.",
+      "word-match"
+     ]
     ],
-    "note": "Correctly tests decoding the inverted subjunctive 'were I worthier' as 'if I were worthier.' Choice C reverses cause and effect. Choice A misreads 'walk' literally as a preference. Choice D invents a claim about overwork. Each lure is a plausible misreading rather than an absurd one."
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text says he speaks 'putting his hand to his heart, with a flush of pain flitting over his brow.'"
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on the text, what can most reasonably be inferred about the minister?",
+    "answer": "He feels unworthy of the place he would like to go.",
+    "lures": [
+     [
+      "He believes his hard work has earned him a reward.",
+      "opposite"
+     ],
+     [
+      "He is angry that others do not value his work here.",
+      "plausible"
+     ],
+     [
+      "He has done something wrong that he wants to confess.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "He wishes he were 'worthier to walk there' and shows pain, which suggests he feels he does not deserve it."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He puts his hand to his heart as pain flits across his brow.",
+       "true-irrelevant"
+      ],
+      [
+       "Feeling worthier in any way would make every part of life easier.",
+       "scope"
+      ],
+      [
+       "Feeling more worthy of that place would make him quit his work here.",
+       "half-right"
+      ],
+      [
+       "Being content with his work here would make him worthy of that place.",
+       "reversed"
+      ],
+      [
+       "Being allowed to go to that place would help him accept his work here.",
+       "close"
+      ],
+      [
+       "He thinks his listener is far more worthy of that place than he is.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "He says he could be better content to toil where he is.",
+       "true-irrelevant"
+      ],
+      [
+       "He shows strong feeling through both his words and his body.",
+       "scope"
+      ],
+      [
+       "He puts his hand to his heart as a smile crosses his face.",
+       "half-right"
+      ],
+      [
+       "His listener puts a hand to her heart as pain crosses her face.",
+       "reversed"
+      ],
+      [
+       "He walks there to toil as a flush rises across his brow.",
+       "word-match"
+      ],
+      [
+       "He lowers his voice to a whisper as pain crosses his face.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "He is a young minister who speaks of toiling where he is.",
+       "true-irrelevant"
+      ],
+      [
+       "He feels unworthy of everything and everyone around him.",
+       "scope"
+      ],
+      [
+       "He feels unworthy of that place, so he refuses to work here.",
+       "half-right"
+      ],
+      [
+       "He feels that place is unworthy of someone like himself.",
+       "reversed"
+      ],
+      [
+       "He is sure he will never be allowed to go to that place.",
+       "close"
+      ],
+      [
+       "He longs to leave his church for a quieter life elsewhere.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Feeling more worthy of that place would help him accept his work here.",
+     "He thinks his listener is far more worthy of that place than he is.",
+     "He puts his hand to his heart as pain flits across his brow.",
+     "Being content with his work here would make him worthy of that place.",
+     "Feeling worthier in any way would make every part of life easier.",
+     "Being allowed to go to that place would help him accept his work here.",
+     "Feeling more worthy of that place would make him quit his work here.",
+     "He is content with his work here and has no wish to go there.",
+     "He would rather walk in that place than keep working in this one.",
+     "Working harder here would make him worthy of going to that place."
+    ],
+    "probs": [
+     0.72,
+     0.02,
+     0.01,
+     0.06,
+     0.02,
+     0.05,
+     0.01,
+     0.01,
+     0.05,
+     0.05
+    ]
    },
    {
     "n": 2,
-    "choice": "is troubled by a feeling that he is not good enough.",
+    "options": [
+     "He clasps his hands together as tears fill his eyes.",
+     "He puts his hand to his heart as pain crosses his face.",
+     "He puts his hand on his brow as he flushes with anger.",
+     "He lowers his voice to a whisper as pain crosses his face.",
+     "His listener puts a hand to her heart as pain crosses her face.",
+     "He puts his hand to his heart as a smile crosses his face.",
+     "He walks there to toil as a flush rises across his brow.",
+     "He says he could be better content to toil where he is.",
+     "He shows strong feeling through both his words and his body.",
+     "He turns away from the listener as his face goes pale."
+    ],
+    "probs": [
+     0.04,
+     0.78,
+     0.03,
+     0.03,
+     0.02,
+     0.02,
+     0.01,
+     0.03,
+     0.03,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "He feels unworthy of everything and everyone around him.",
+     "He believes his hard work has earned him a reward.",
+     "He is sure he will never be allowed to go to that place.",
+     "He is angry that others do not value his work here.",
+     "He has done something wrong that he wants to confess.",
+     "He longs to leave his church for a quieter life elsewhere.",
+     "He feels unworthy of that place, so he refuses to work here.",
+     "He feels unworthy of the place he would like to go.",
+     "He is a young minister who speaks of toiling where he is.",
+     "He feels that place is unworthy of someone like himself."
+    ],
+    "probs": [
+     0.04,
+     0.02,
+     0.04,
+     0.01,
+     0.05,
+     0.04,
+     0.01,
+     0.73,
+     0.04,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "A single public-domain sentence with mature but readable diction for ages 16-18. 'There' and 'here' have no stated referents. Q1 and Q3 handle this with 'that place' and 'the place,' so it does not block comprehension.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Feeling more worthy of that place would help him accept his work here.",
     "evidence": [
      "s1"
     ],
@@ -352,39 +773,142 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "is suffering from a sudden illness of the heart.",
-      "obviousWithoutReading": false
+      "choice": "Being content with his work here would make him worthy of that place.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "is calmly confident that he has earned his place.",
-      "obviousWithoutReading": false
+      "choice": "He would rather walk in that place than keep working in this one.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "is angry at the person who spoke just before him.",
-      "obviousWithoutReading": false
+      "choice": "Working harder here would make him worthy of going to that place.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "'Were I worthier' plus the pained gesture supports a sense of unworthiness. Choice A is a good literal-reading trap: the hand to the heart and the 'flush of pain' are emotional, not medical, and nothing points to illness. Choice B contradicts 'worthier.' Choice C overreads 'Nay' as anger, but the text shows pain, not hostility. Still, a careful student might wonder whether A can be fully excluded. Consider replacing it with a lure less tied to the gesture, or make the stem say 'feelings' to sharpen the distinction."
+    "note": "Sound item. The key paraphrases the conditional correctly. B reverses cause and effect, C invents a preference he never states, and D adds a 'work harder' idea the text does not contain."
+   },
+   {
+    "n": 2,
+    "choice": "He puts his hand to his heart as pain crosses his face.",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "He clasps his hands together as tears fill his eyes.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "He says he could be better content to toil where he is.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He shows strong feeling through both his words and his body.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Two answers are defensible. D is a true summary: he shows feeling in what he says and in his gesture and flushed brow, so a student could defend it. C is also arguably defensible, because his words do express feeling. Fix: change the stem to ask what physical action accompanies his words, and replace D with a false detail (e.g., 'He turns away and lowers his voice.'). A is fully invented, so only a very careless reader would pick it."
+   },
+   {
+    "n": 3,
+    "choice": "He feels unworthy of the place he would like to go.",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "He feels unworthy of everything and everyone around him.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He has done something wrong that he wants to confess.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He is a young minister who speaks of toiling where he is.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "D is literally true from the text ('the young minister' speaks of toiling 'here'). A stated fact is still supported by the text, so a student could defend it on an 'inferred' item. Replace D with an unsupported inference (e.g., 'He is eager to leave his work as soon as possible.'). A overgeneralizes and B goes beyond this text alone; both are good lures. 'The place he would like to go' is a slight stretch: the text implies he wants to be worthier of walking there, not plainly that he wants to go, but the key is still the best-supported choice."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "scarlet-letter-t7-014#0",
-   "choice": "If he deserved that other place more, he would be happier working where he is.",
-   "confidence": 0.75,
+   "id": "scarlet-letter-t7-014#1",
+   "choice": "He puts his hand to his heart as pain crosses his face.",
+   "confidence": 0.5,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
    }
   },
   {
-   "id": "scarlet-letter-t7-014#1",
-   "choice": "is troubled by a feeling that he is not good enough.",
-   "confidence": 0.7,
+   "id": "scarlet-letter-t7-014#0",
+   "choice": "Feeling more worthy of that place would help him accept his work here.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "scarlet-letter-t7-014#2",
+   "choice": "He feels unworthy of the place he would like to go.",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "scarlet-letter-t7-014#0",
+   "choice": "Feeling more worthy of that place would help him accept his work here.",
+   "confidence": 0.7,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "scarlet-letter-t7-014#1",
+   "choice": "He puts his hand to his heart as pain crosses his face.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "scarlet-letter-t7-014#2",
+   "choice": "He feels unworthy of the place he would like to go.",
+   "confidence": 0.7,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

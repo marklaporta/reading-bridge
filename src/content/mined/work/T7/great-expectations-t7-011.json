@@ -1,6 +1,7 @@
 {
  "id": "great-expectations-t7-011",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -228,6 +229,233 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s4"
+      ],
+      "why": "'Apprehend' has several meanings (arrest, fear, suppose), and here Herbert uses it to mean 'suppose' or 'believe.'"
+     },
+     {
+      "skill": "pov.stated-vs-meant@T7",
+      "evidence": [
+       "s6"
+      ],
+      "why": "Herbert's remark about society not expecting one to turn the glass 'bottom upwards with the rim on one's nose' is a polite, indirect way of correcting Pip's table manners."
+     },
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s1",
+       "s3"
+      ],
+      "why": "The text states outright that the father married his second wife privately because he was proud."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in sentence 4 (\"I apprehend he first told his daughter what he had done\"), \"apprehend\" most nearly means",
+      "answer": "suppose",
+      "lures": [
+       [
+        "seize",
+        "plausible"
+       ],
+       [
+        "dread",
+        "close"
+       ],
+       [
+        "remember",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "Herbert is guessing at what the father did, so 'apprehend' here means 'suppose' or 'believe.'"
+     },
+     {
+      "skill": "pov.stated-vs-meant@T7",
+      "prompt": "In the last sentence, Herbert's comment about how society expects one to empty a glass is most likely meant to",
+      "answer": "gently correct the way Pip drinks his wine",
+      "lures": [
+       [
+        "urge Pip to stop drinking wine at dinner",
+        "close"
+       ],
+       [
+        "praise Pip for following polite custom closely",
+        "opposite"
+       ],
+       [
+        "describe how society treated Miss Havisham's family",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s6"
+      ],
+      "kind": "inferred",
+      "explain": "Herbert offers more wine and politely says no one expects the glass tipped up to one's nose, hinting that Pip is drinking too awkwardly."
+     },
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, why did the father Herbert describes marry his second wife privately?",
+      "answer": "Because he was proud",
+      "lures": [
+       [
+        "Because his daughter objected",
+        "plausible"
+       ],
+       [
+        "Because his son was undutiful",
+        "other-character"
+       ],
+       [
+        "Because his wife was ill",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 3 says he married his second wife privately 'because he was proud.'"
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain excerpt from Dickens's Great Expectations. The content (family history, inheritance, wine at dinner) suits readers aged 16 to 18.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "suppose",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "dread",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "seize",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "remember",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "A good multiple-meaning item. 'Seize' (as in arrest) is a real meaning of 'apprehend', which makes it a strong lure. In context the speaker is guessing at events, so 'suppose' is the only fit."
+     },
+     {
+      "n": 2,
+      "choice": "gently correct the way Pip drinks his wine",
+      "evidence": [
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "praise Pip for following polite custom closely",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "describe how society treated Miss Havisham's family",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "urge Pip to stop drinking wine at dinner",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The prompt names 'Herbert' and 'Pip', but the excerpt only shows 'I' and 'Handel'. Suggest 'the speaker' and 'the narrator', or add a brief intro. The lure 'describe how society treated Miss Havisham's family' does not fit a prompt about emptying a glass, so it can be ruled out from the prompt alone. 'Urge Pip to stop drinking' is contradicted by 'Take another glass of wine.' The tested skill (the comment is phrased as a general remark but is meant as a correction) is well targeted."
+     },
+     {
+      "n": 3,
+      "choice": "Because he was proud",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Because his wife was ill",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Because his son was undutiful",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Because his daughter objected",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The answer is stated word for word in s3 ('because he was proud'), and s1 to s2 also stress pride. This makes the item very easy for SAT readers, though it is valid as a key-details question. The prompt again names 'Herbert', who is not named in the excerpt; suggest 'the speaker'."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-011#0",
+     "choice": "suppose",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-011#2",
+     "choice": "Because his daughter objected",
+     "confidence": 0.25,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-011#1",
+     "choice": "gently correct the way Pip drinks his wine",
+     "confidence": 0.9,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -237,100 +465,101 @@
   },
   "skills": [
    {
-    "skill": "words.multiple-meaning@T7",
-    "evidence": [
-     "s4"
-    ],
-    "why": "'Apprehend' has several meanings (arrest, fear, suppose), and here Herbert uses it to mean 'suppose' or 'believe.'"
-   },
-   {
     "skill": "pov.stated-vs-meant@T7",
     "evidence": [
      "s6"
     ],
-    "why": "Herbert's remark about society not expecting one to turn the glass 'bottom upwards with the rim on one's nose' is a polite, indirect way of correcting Pip's table manners."
+    "why": "Herbert's remark about 'society' not expecting a glass turned 'bottom upwards with the rim on one's nose' is a polite, indirect way of correcting Pip's table manners."
    },
    {
-    "skill": "details.key-details@T7",
+    "skill": "words.multiple-meaning@T7",
     "evidence": [
-     "s1",
-     "s3"
+     "s4"
     ],
-    "why": "The text states outright that the father married his second wife privately because he was proud."
+    "why": "'Apprehend' has several meanings (arrest, dread, understand). In context it means 'suppose', since Herbert is guessing at events he did not see."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "evidence": [
+     "s5",
+     "s6"
+    ],
+    "why": "s5 describes the son's bad conduct, and s6 says 'At last his father disinherited him,' a clear cause and effect."
    }
   ],
   "questions": [
    {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in sentence 4 (\"I apprehend he first told his daughter what he had done\"), \"apprehend\" most nearly means",
-    "answer": "suppose",
-    "lures": [
-     [
-      "seize",
-      "plausible"
-     ],
-     [
-      "dread",
-      "close"
-     ],
-     [
-      "remember",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s4"
-    ],
-    "kind": "inferred",
-    "explain": "Herbert is guessing at what the father did, so 'apprehend' here means 'suppose' or 'believe.'"
-   },
-   {
     "skill": "pov.stated-vs-meant@T7",
-    "prompt": "In the last sentence, Herbert's comment about how society expects one to empty a glass is most likely meant to",
-    "answer": "gently correct the way Pip drinks his wine",
+    "prompt": "In the last sentence of the passage, Herbert is mainly hinting that Pip should",
+    "answer": "stop tipping his glass so far up when he drinks",
     "lures": [
      [
-      "urge Pip to stop drinking wine at dinner",
-      "close"
+      "take another glass of wine before the story goes on",
+      "true-irrelevant"
      ],
      [
-      "praise Pip for following polite custom closely",
-      "opposite"
+      "stop tipping his glass so far up and drink no more wine",
+      "half-right"
      ],
      [
-      "describe how society treated Miss Havisham's family",
-      "word-match"
+      "change all of his table manners before he dines in society",
+      "scope"
      ]
     ],
     "evidence": [
      "s6"
     ],
     "kind": "inferred",
-    "explain": "Herbert offers more wine and politely says no one expects the glass tipped up to one's nose, hinting that Pip is drinking too awkwardly."
+    "explain": "Herbert offers more wine but says no one expects a glass turned 'bottom upwards with the rim on one's nose,' a polite way of saying Pip drinks too eagerly."
    },
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, why did the father Herbert describes marry his second wife privately?",
-    "answer": "Because he was proud",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 4 (\"I apprehend he first told his daughter\"), \"apprehend\" most nearly means",
+    "answer": "suppose",
     "lures": [
      [
-      "Because his daughter objected",
-      "plausible"
+      "know",
+      "scope"
      ],
      [
-      "Because his son was undutiful",
-      "other-character"
+      "suppose fearfully",
+      "half-right"
      ],
      [
-      "Because his wife was ill",
-      "plausible"
+      "grasp",
+      "close"
      ]
     ],
     "evidence": [
-     "s3"
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "Herbert is guessing at what happened after the wife died, so 'apprehend' means he supposes it, not that he remembers it."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to Herbert, what led the father to disinherit his son?",
+    "answer": "the son's wild, wasteful, and disobedient behavior as a young man",
+    "lures": [
+     [
+      "the son's single act of disobedience toward his father's wishes",
+      "scope"
+     ],
+     [
+      "the son's wild, wasteful ways, which began after his father's death",
+      "half-right"
+     ],
+     [
+      "the father's great pride after his second wife died",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s5",
+     "s6"
     ],
     "kind": "stated",
-    "explain": "Sentence 3 says he married his second wife privately 'because he was proud.'"
+    "explain": "Sentence 5 says the son turned out 'riotous, extravagant, undutiful,' and sentence 6 says 'At last his father disinherited him.'"
    }
   ]
  },
@@ -345,12 +574,294 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.stated-vs-meant@T7",
+    "prompt": "In the last sentence of the passage, Herbert is mainly hinting that Pip should",
+    "answer": "stop tipping his glass so far up when he drinks",
+    "lures": [
+     [
+      "drink his wine faster so that he keeps up",
+      "opposite"
+     ],
+     [
+      "refuse any more wine for the rest of the evening",
+      "plausible"
+     ],
+     [
+      "worry less about what society expects of him",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s6"
+    ],
+    "kind": "inferred",
+    "explain": "Herbert offers more wine but says no one expects a glass turned 'bottom upwards with the rim on one's nose,' a polite way of saying Pip drinks too eagerly."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 4 (\"I apprehend he first told his daughter\"), \"apprehend\" most nearly means",
+    "answer": "suppose",
+    "lures": [
+     [
+      "arrest",
+      "plausible"
+     ],
+     [
+      "dread",
+      "plausible"
+     ],
+     [
+      "recall",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "Herbert is guessing at what happened after the wife died, so 'apprehend' means he supposes it, not that he remembers it."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to Herbert, what led the father to disinherit his son?",
+    "answer": "the son's wild, wasteful, and disobedient behavior as a young man",
+    "lures": [
+     [
+      "the son's secret marriage to a woman below his rank",
+      "other-character"
+     ],
+     [
+      "the daughter's demand that she receive the whole fortune",
+      "plausible"
+     ],
+     [
+      "the father's great pride after his second wife died",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s5",
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 5 says the son turned out 'riotous, extravagant, undutiful,' and sentence 6 says 'At last his father disinherited him.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "take another glass of wine before the story goes on",
+       "true-irrelevant"
+      ],
+      [
+       "change all of his table manners before he dines in society",
+       "scope"
+      ],
+      [
+       "stop tipping his glass so far up and drink no more wine",
+       "half-right"
+      ],
+      [
+       "excuse Herbert for emptying his own glass so completely",
+       "reversed"
+      ],
+      [
+       "be more careful to finish every drop left in his glass",
+       "opposite"
+      ],
+      [
+       "stop interrupting while the family history is being told",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "confess",
+       "true-irrelevant"
+      ],
+      [
+       "know",
+       "scope"
+      ],
+      [
+       "suppose fearfully",
+       "half-right"
+      ],
+      [
+       "inform",
+       "reversed"
+      ],
+      [
+       "grasp",
+       "close"
+      ],
+      [
+       "anticipate",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "the son's coming to live in the family house after the death",
+       "true-irrelevant"
+      ],
+      [
+       "the son's single act of disobedience toward his father's wishes",
+       "scope"
+      ],
+      [
+       "the son's wild, wasteful ways, which began after his father's death",
+       "half-right"
+      ],
+      [
+       "the son's anger at being kept from his father's fortune",
+       "reversed"
+      ],
+      [
+       "the son's jealousy of the daughter as the favored heir",
+       "plausible"
+      ],
+      [
+       "the father's own riotous and extravagant spending as a young man",
+       "other-character"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "be more careful to finish every drop left in his glass",
+     "take another glass of wine before the story goes on",
+     "excuse Herbert for emptying his own glass so completely",
+     "refuse any more wine for the rest of the evening",
+     "change all of his table manners before he dines in society",
+     "stop tipping his glass so far up when he drinks",
+     "stop tipping his glass so far up and drink no more wine",
+     "worry less about what society expects of him",
+     "stop interrupting while the family history is being told",
+     "drink his wine faster so that he keeps up"
+    ],
+    "probs": [
+     0.03,
+     0.06,
+     0.02,
+     0.01,
+     0.03,
+     0.75,
+     0.05,
+     0.02,
+     0.01,
+     0.02
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "know",
+     "confess",
+     "dread",
+     "grasp",
+     "arrest",
+     "inform",
+     "recall",
+     "suppose",
+     "anticipate",
+     "suppose fearfully"
+    ],
+    "probs": [
+     0.04,
+     0.01,
+     0.02,
+     0.04,
+     0.01,
+     0.01,
+     0.01,
+     0.8,
+     0.03,
+     0.03
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "the father's own riotous and extravagant spending as a young man",
+     "the father's great pride after his second wife died",
+     "the son's coming to live in the family house after the death",
+     "the son's single act of disobedience toward his father's wishes",
+     "the daughter's demand that she receive the whole fortune",
+     "the son's wild, wasteful, and disobedient behavior as a young man",
+     "the son's anger at being kept from his father's fortune",
+     "the son's wild, wasteful ways, which began after his father's death",
+     "the son's secret marriage to a woman below his rank",
+     "the son's jealousy of the daughter as the favored heir"
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.01,
+     0.03,
+     0.01,
+     0.85,
+     0.01,
+     0.03,
+     0.01,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain excerpt from Dickens's Great Expectations. The content (family history, inheritance, wine at dinner) suits readers aged 16 to 18.",
+  "appropriateNote": "This is a public-domain excerpt from Great Expectations, and the content suits ages 16-18. The passage never names the speaker as Herbert, and it calls the listener 'Handel', not Pip. Q1 and Q3 use the names 'Herbert' and 'Pip', which a reader working only from the excerpt cannot match to the speakers. Add a short intro line, such as 'Herbert Pocket, who calls Pip \"Handel,\" tells Pip about Miss Havisham's family,' or use the names the passage itself gives.",
   "questions": [
    {
     "n": 1,
+    "choice": "stop tipping his glass so far up when he drinks",
+    "evidence": [
+     "s6"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "take another glass of wine before the story goes on",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "change all of his table manners before he dines in society",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "stop tipping his glass so far up and drink no more wine",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "This is a good test of stated versus meant. The surface offer, 'Take another glass,' is the lure, and the real meaning is a polite correction of Pip's habit of draining his glass. Choice D is ruled out because Herbert actually invites Pip to drink more. Choice B overgeneralizes, since only one habit is mentioned. One concern: C and D begin with the same words, which hints that one of the two is the key. The name 'Pip' does not appear in the passage (see appropriateNote)."
+   },
+   {
+    "n": 2,
     "choice": "suppose",
     "evidence": [
      "s4"
@@ -360,24 +871,28 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "dread",
-      "obviousWithoutReading": false
+      "choice": "know",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "seize",
-      "obviousWithoutReading": false
+      "choice": "grasp",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "remember",
-      "obviousWithoutReading": false
+      "choice": "suppose fearfully",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "A good multiple-meaning item. 'Seize' (as in arrest) is a real meaning of 'apprehend', which makes it a strong lure. In context the speaker is guessing at events, so 'suppose' is the only fit."
+    "note": "Herbert is guessing about a private event, since the marriage was secret (s3), so 'suppose' fits and 'know' is too certain. 'Grasp' is the familiar 'understand' meaning of the word, and it does not fit as a substitute here. 'Suppose fearfully' plays on the sense of 'apprehension' as dread, but nothing in the sentence suggests fear. These are strong distractors for multiple meaning. Again, the key and a lure share a stem ('suppose'), which is a mild giveaway."
    },
    {
-    "n": 2,
-    "choice": "gently correct the way Pip drinks his wine",
+    "n": 3,
+    "choice": "the son's wild, wasteful, and disobedient behavior as a young man",
     "evidence": [
+     "s5",
      "s6"
     ],
     "oneAnswer": true,
@@ -385,53 +900,32 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "praise Pip for following polite custom closely",
-      "obviousWithoutReading": false
+      "choice": "the father's great pride after his second wife died",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "describe how society treated Miss Havisham's family",
-      "obviousWithoutReading": true
+      "choice": "the son's single act of disobedience toward his father's wishes",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "urge Pip to stop drinking wine at dinner",
-      "obviousWithoutReading": false
+      "choice": "the son's wild, wasteful ways, which began after his father's death",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
      }
     ],
-    "note": "The prompt names 'Herbert' and 'Pip', but the excerpt only shows 'I' and 'Handel'. Suggest 'the speaker' and 'the narrator', or add a brief intro. The lure 'describe how society treated Miss Havisham's family' does not fit a prompt about emptying a glass, so it can be ruled out from the prompt alone. 'Urge Pip to stop drinking' is contradicted by 'Take another glass of wine.' The tested skill (the comment is phrased as a general remark but is meant as a correction) is well targeted."
-   },
-   {
-    "n": 3,
-    "choice": "Because he was proud",
-    "evidence": [
-     "s3"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Because his wife was ill",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Because his son was undutiful",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Because his daughter objected",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The answer is stated word for word in s3 ('because he was proud'), and s1 to s2 also stress pride. This makes the item very easy for SAT readers, though it is valid as a key-details question. The prompt again names 'Herbert', who is not named in the excerpt; suggest 'the speaker'."
+    "note": "The key paraphrases 'riotous, extravagant, undutiful' (s5), followed by 'At last his father disinherited him' (s6). Choice A is tempting because pride is mentioned, but in s3 pride explains the secret marriage, not the disinheritance. Choice B's 'single act' contradicts the list of behaviors in s5. Choice D is impossible on its face, because a father cannot disinherit a son for conduct that began after the father died, so it can be eliminated without reading the passage. Replace D with a plausible lure, for example 'the son's anger at learning of his father's secret marriage'. The name 'Herbert' does not appear in the passage."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "great-expectations-t7-011#0",
+   "id": "great-expectations-t7-011#1",
    "choice": "suppose",
-   "confidence": 0.9,
+   "confidence": 0.75,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -439,19 +933,53 @@
   },
   {
    "id": "great-expectations-t7-011#2",
-   "choice": "Because his daughter objected",
-   "confidence": 0.25,
+   "choice": "the son's wild, wasteful, and disobedient behavior as a young man",
+   "confidence": 0.3,
+   "basis": "guess",
    "model": {
     "model": "sonnet",
     "effort": "medium"
    }
   },
   {
-   "id": "great-expectations-t7-011#1",
-   "choice": "gently correct the way Pip drinks his wine",
-   "confidence": 0.9,
+   "id": "great-expectations-t7-011#0",
+   "choice": "stop tipping his glass so far up when he drinks",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "great-expectations-t7-011#0",
+   "choice": "stop tipping his glass so far up when he drinks",
+   "confidence": 0.5,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-011#1",
+   "choice": "suppose",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-011#2",
+   "choice": "the son's single act of disobedience toward his father's wishes",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

@@ -1,6 +1,7 @@
 {
  "id": "middlemarch-t7-020",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -229,6 +230,235 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The first sentence is long and uses a tricky comparison ('not stronger in Raffles than'), so it suits a paraphrase question."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "Sentence 1 says Raffles feeds on any sign of annoyance, and sentence 2 says objection was useless. Together they support the idea that Bulstrode's calm hides his displeasure."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Cue' has several meanings (signal, billiard stick, actor's line), and the context clearly selects 'signal.'"
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main meaning of the first sentence?",
+      "answer": "Raffles liked tormenting Bulstrode as much as drinking, and any irritation encouraged him.",
+      "lures": [
+       [
+        "Raffles drank more cognac whenever Bulstrode showed him even a hint of annoyance.",
+        "word-match"
+       ],
+       [
+        "Bulstrode wanted cognac more than he wanted to stop Raffles from tormenting him.",
+        "other-character"
+       ],
+       [
+        "Raffles cared far more about drinking cognac than about bothering Bulstrode.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says the desire for cognac was 'not stronger' than the desire to torment, and that annoyance 'served him as a fresh cue.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the text, Bulstrode's \"resolute air of quietude\" most likely suggests that he",
+      "answer": "accepted Raffles's stay but kept his annoyance hidden",
+      "lures": [
+       [
+        "was truly glad to have Raffles as a guest",
+        "plausible"
+       ],
+       [
+        "meant to keep arguing until Raffles agreed to leave",
+        "opposite"
+       ],
+       [
+        "no longer felt any annoyance about Raffles at all",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Objection was useless and annoyance only spurred Raffles on, so Bulstrode calmly arranged the guest's room while concealing his feelings."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the first sentence, \"cue\" most nearly means",
+      "answer": "signal",
+      "lures": [
+       [
+        "rod",
+        "plausible"
+       ],
+       [
+        "line",
+        "close"
+       ],
+       [
+        "pause",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "A hint of annoyance served Raffles as a fresh signal to keep tormenting Bulstrode."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Raffles liked tormenting Bulstrode as much as drinking, and any irritation encouraged him.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Bulstrode wanted cognac more than he wanted to stop Raffles from tormenting him.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Raffles drank more cognac whenever Bulstrode showed him even a hint of annoyance.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Raffles cared far more about drinking cognac than about bothering Bulstrode.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key fits: cognac desire 'not stronger' than the desire to torment, and annoyance served as a 'fresh cue'. The sentence's main clause is about what Bulstrode 'had not yet fully learned', and the key leaves out that framing. Consider 'Bulstrode did not yet fully realize that Raffles...' so the key states the main meaning more fully. 'As much as' is a fair reading of 'not stronger than'. A gives the cognac desire to the wrong man, C reverses the cause, and D reverses the comparison."
+     },
+     {
+      "n": 2,
+      "choice": "accepted Raffles's stay but kept his annoyance hidden",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "meant to keep arguing until Raffles agreed to leave",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "was truly glad to have Raffles as a guest",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "no longer felt any annoyance about Raffles at all",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s2 says further objection was useless and Bulstrode gave orders for the guest's lodging, which rules out A. 'Air' points to an outward show and 'resolute' to deliberate effort. s1 shows that visible annoyance only encourages Raffles. Together these support hidden annoyance over D. B has no support. D is the strongest lure, but the wording 'air of' separates the two choices well enough."
+     },
+     {
+      "n": 3,
+      "choice": "signal",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "rod",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "line",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "pause",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Annoyance serves Raffles as a prompt to torment again, so the meaning is 'signal'. 'Rod' (a billiard cue) is a good other-meaning lure for this skill. 'Line' echoes the theatrical sense, but annoyance is not a spoken line, so it is not defensible here. 'Pause' is not a meaning of 'cue'. It is still a plausible-sounding wrong answer rather than an absurd one."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "middlemarch-t7-020#0",
+     "choice": "Raffles cared far more about drinking cognac than about bothering Bulstrode.",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "middlemarch-t7-020#2",
+     "choice": "signal",
+     "confidence": 0.75,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "middlemarch-t7-020#1",
+     "choice": "accepted Raffles's stay but kept his annoyance hidden",
+     "confidence": 0.7,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -242,89 +472,87 @@
     "evidence": [
      "s1"
     ],
-    "why": "The first sentence is long and uses a tricky comparison ('not stronger in Raffles than'), so it suits a paraphrase question."
+    "why": "Sentence 1 is long and tricky: a 'not stronger than' comparison plus the idea that annoyance encourages Raffles."
    },
    {
     "skill": "infer.strongest-inference@T7",
     "evidence": [
-     "s1",
      "s2"
     ],
-    "why": "Sentence 1 says Raffles feeds on any sign of annoyance, and sentence 2 says objection was useless. Together they support the idea that Bulstrode's calm hides his displeasure."
+    "why": "Sentence 2 shows through action and manner, without saying it outright, that Bulstrode has given in and is hiding his feelings."
    },
    {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "'Cue' has several meanings (signal, billiard stick, actor's line), and the context clearly selects 'signal.'"
+    "why": "'Cue' has several meanings. Here it means a prompt or signal that urges Raffles on."
    }
   ],
   "questions": [
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main meaning of the first sentence?",
-    "answer": "Raffles liked tormenting Bulstrode as much as drinking, and any irritation encouraged him.",
+    "prompt": "Which choice best states the meaning of sentence 1?",
+    "answer": "Bulstrode did not yet fully see that Raffles liked tormenting him at least as much as drinking, and that annoyance only spurred him on.",
     "lures": [
      [
-      "Raffles drank more cognac whenever Bulstrode showed him even a hint of annoyance.",
-      "word-match"
+      "Bulstrode did not yet fully see that Raffles liked tormenting him at least as much as drinking, and that hiding his annoyance would anger him.",
+      "half-right"
      ],
      [
-      "Bulstrode wanted cognac more than he wanted to stop Raffles from tormenting him.",
-      "other-character"
+      "Bulstrode did not yet fully see that heavy drinkers often enjoy hurting others, and that any show of feeling makes them worse.",
+      "scope"
      ],
      [
-      "Raffles cared far more about drinking cognac than about bothering Bulstrode.",
-      "opposite"
+      "Bulstrode did not yet fully see how strong Raffles's desire for cognac was, or how hard it would be for Raffles to control it.",
+      "scope"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "Sentence 1 says the desire for cognac was 'not stronger' than the desire to torment, and that annoyance 'served him as a fresh cue.'"
+    "explain": "Sentence 1 says Raffles's wish for cognac was 'not stronger' than his wish to torment, and that 'a hint of annoyance always served him as a fresh cue.'"
    },
    {
     "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the text, Bulstrode's \"resolute air of quietude\" most likely suggests that he",
-    "answer": "accepted Raffles's stay but kept his annoyance hidden",
+    "prompt": "Based on sentence 2, what can most reasonably be inferred about Mr. Bulstrode?",
+    "answer": "He has stopped objecting and is letting Raffles stay, though he keeps his feelings hidden.",
     "lures": [
      [
-      "was truly glad to have Raffles as a guest",
+      "He has given up resisting Raffles in every matter and will now do whatever Raffles demands.",
+      "scope"
+     ],
+     [
+      "He has stopped objecting and is letting Raffles stay, since he now believes Raffles means no harm.",
+      "half-right"
+     ],
+     [
+      "He has stopped objecting because he fears Raffles will reveal his past to the whole town.",
       "plausible"
-     ],
-     [
-      "meant to keep arguing until Raffles agreed to leave",
-      "opposite"
-     ],
-     [
-      "no longer felt any annoyance about Raffles at all",
-      "close"
      ]
     ],
     "evidence": [
-     "s1",
      "s2"
     ],
     "kind": "inferred",
-    "explain": "Objection was useless and annoyance only spurred Raffles on, so Bulstrode calmly arranged the guest's room while concealing his feelings."
+    "explain": "Sentence 2 says 'further objection was useless,' and he gives orders for the guest with 'a resolute air of quietude,' which suggests a calm surface over feelings he holds back."
    },
    {
     "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the first sentence, \"cue\" most nearly means",
-    "answer": "signal",
+    "prompt": "As used in sentence 1, \"cue\" most nearly means",
+    "answer": "prompt to keep going",
     "lures": [
      [
-      "rod",
-      "plausible"
+      "sign of Bulstrode's annoyance",
+      "true-irrelevant"
      ],
      [
-      "line",
-      "close"
+      "any kind of signal at all",
+      "scope"
      ],
      [
-      "pause",
+      "reason to have a drink",
       "plausible"
      ]
     ],
@@ -332,7 +560,7 @@
      "s1"
     ],
     "kind": "inferred",
-    "explain": "A hint of annoyance served Raffles as a fresh signal to keep tormenting Bulstrode."
+    "explain": "In sentence 1, Bulstrode's annoyance acts as a 'fresh cue' for Raffles, a signal that urges him to keep tormenting."
    }
   ]
  },
@@ -347,13 +575,266 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the meaning of sentence 1?",
+    "answer": "Bulstrode did not yet fully see that Raffles liked tormenting him at least as much as drinking, and that annoyance only spurred him on.",
+    "lures": [
+     [
+      "Bulstrode did not yet fully see that Raffles cared far more about drinking than tormenting, and that showing annoyance would make him back off.",
+      "opposite"
+     ],
+     [
+      "Bulstrode did not yet fully see that Raffles liked tormenting him at least as much as drinking, and that a drink would always calm him down.",
+      "half-right"
+     ],
+     [
+      "Raffles did not yet fully see that Bulstrode was truly annoyed, and so he kept asking for cognac to test him further.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 1 says Raffles's wish for cognac was 'not stronger' than his wish to torment, and that 'a hint of annoyance always served him as a fresh cue.'"
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on sentence 2, what can most reasonably be inferred about Mr. Bulstrode?",
+    "answer": "He has stopped objecting and is letting Raffles stay, though he keeps his feelings hidden.",
+    "lures": [
+     [
+      "He keeps objecting to Raffles staying and plans to send him away soon.",
+      "opposite"
+     ],
+     [
+      "He is pleased to have a guest and wants the housekeeper to welcome him.",
+      "plausible"
+     ],
+     [
+      "He has stopped objecting and is letting Raffles stay, since he now believes Raffles means no harm.",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 2 says 'further objection was useless,' and he gives orders for the guest with 'a resolute air of quietude,' which suggests a calm surface over feelings he holds back."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 1, \"cue\" most nearly means",
+    "answer": "prompt to keep going",
+    "lures": [
+     [
+      "warning to stop now",
+      "opposite"
+     ],
+     [
+      "reason to have a drink",
+      "plausible"
+     ],
+     [
+      "line spoken in a play",
+      "literal"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "In sentence 1, Bulstrode's annoyance acts as a 'fresh cue' for Raffles, a signal that urges him to keep tormenting."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Bulstrode saw that further objection was useless, and he calmly told the housekeeper to make a room ready for his guest.",
+       "true-irrelevant"
+      ],
+      [
+       "Bulstrode did not yet fully see how strong Raffles's desire for cognac was, or how hard it would be for Raffles to control it.",
+       "scope"
+      ],
+      [
+       "Bulstrode did not yet fully see that Raffles liked tormenting him at least as much as drinking, and that hiding his annoyance would anger him.",
+       "half-right"
+      ],
+      [
+       "Bulstrode did not yet fully see that he himself enjoyed tormenting Raffles, and that Raffles's annoyance only spurred him on.",
+       "reversed"
+      ],
+      [
+       "Bulstrode did not yet fully see that heavy drinkers often enjoy hurting others, and that any show of feeling makes them worse.",
+       "scope"
+      ],
+      [
+       "Bulstrode did not yet fully see that Raffles knew his secrets, and that the scandal Raffles could cause was close at hand.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "He has not yet learned that Raffles enjoys tormenting him even more than he enjoys drinking cognac.",
+       "true-irrelevant"
+      ],
+      [
+       "He has stopped objecting and is letting Raffles stay, though he shows the housekeeper how angry he is.",
+       "half-right"
+      ],
+      [
+       "Raffles has stopped objecting to Bulstrode's terms and agrees to stay, though he keeps his feelings hidden.",
+       "reversed"
+      ],
+      [
+       "He gives the housekeeper orders about the guest's room and has nothing else on his mind.",
+       "scope"
+      ],
+      [
+       "He has given up resisting Raffles in every matter and will now do whatever Raffles demands.",
+       "scope"
+      ],
+      [
+       "He has stopped objecting because he fears Raffles will reveal his past to the whole town.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "sign of Bulstrode's annoyance",
+       "true-irrelevant"
+      ],
+      [
+       "prompt for Bulstrode to object",
+       "reversed"
+      ],
+      [
+       "prompt to calm himself down",
+       "half-right"
+      ],
+      [
+       "any kind of signal at all",
+       "scope"
+      ],
+      [
+       "hint of a hidden meaning",
+       "close"
+      ],
+      [
+       "stick used in billiards",
+       "literal"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Bulstrode did not yet fully see that Raffles liked tormenting him at least as much as drinking, and that hiding his annoyance would anger him.",
+     "Bulstrode saw that further objection was useless, and he calmly told the housekeeper to make a room ready for his guest.",
+     "Bulstrode did not yet fully see how strong Raffles's desire for cognac was, or how hard it would be for Raffles to control it.",
+     "Bulstrode did not yet fully see that heavy drinkers often enjoy hurting others, and that any show of feeling makes them worse.",
+     "Bulstrode did not yet fully see that Raffles knew his secrets, and that the scandal Raffles could cause was close at hand.",
+     "Bulstrode did not yet fully see that Raffles liked tormenting him at least as much as drinking, and that a drink would always calm him down.",
+     "Bulstrode did not yet fully see that Raffles cared far more about drinking than tormenting, and that showing annoyance would make him back off.",
+     "Bulstrode did not yet fully see that he himself enjoyed tormenting Raffles, and that Raffles's annoyance only spurred him on.",
+     "Bulstrode did not yet fully see that Raffles liked tormenting him at least as much as drinking, and that annoyance only spurred him on.",
+     "Raffles did not yet fully see that Bulstrode was truly annoyed, and so he kept asking for cognac to test him further."
+    ],
+    "probs": [
+     0.04,
+     0.02,
+     0.03,
+     0.04,
+     0.03,
+     0.02,
+     0.02,
+     0.02,
+     0.76,
+     0.02
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "He has stopped objecting because he fears Raffles will reveal his past to the whole town.",
+     "Raffles has stopped objecting to Bulstrode's terms and agrees to stay, though he keeps his feelings hidden.",
+     "He is pleased to have a guest and wants the housekeeper to welcome him.",
+     "He has not yet learned that Raffles enjoys tormenting him even more than he enjoys drinking cognac.",
+     "He has stopped objecting and is letting Raffles stay, since he now believes Raffles means no harm.",
+     "He keeps objecting to Raffles staying and plans to send him away soon.",
+     "He has stopped objecting and is letting Raffles stay, though he keeps his feelings hidden.",
+     "He has given up resisting Raffles in every matter and will now do whatever Raffles demands.",
+     "He has stopped objecting and is letting Raffles stay, though he shows the housekeeper how angry he is.",
+     "He gives the housekeeper orders about the guest's room and has nothing else on his mind."
+    ],
+    "probs": [
+     0.05,
+     0.02,
+     0.01,
+     0.03,
+     0.03,
+     0.01,
+     0.75,
+     0.04,
+     0.03,
+     0.03
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "any kind of signal at all",
+     "prompt to calm himself down",
+     "hint of a hidden meaning",
+     "stick used in billiards",
+     "warning to stop now",
+     "prompt to keep going",
+     "reason to have a drink",
+     "line spoken in a play",
+     "prompt for Bulstrode to object",
+     "sign of Bulstrode's annoyance"
+    ],
+    "probs": [
+     0.03,
+     0.02,
+     0.03,
+     0.01,
+     0.02,
+     0.75,
+     0.03,
+     0.02,
+     0.02,
+     0.07
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Public-domain passage (Eliot, Middlemarch). The content and vocabulary suit SAT readers. 'Cognac,' 'quietude,' and 'resolute air' are within range for ages 16 to 18.",
   "questions": [
    {
     "n": 1,
-    "choice": "Raffles liked tormenting Bulstrode as much as drinking, and any irritation encouraged him.",
+    "choice": "Bulstrode did not yet fully see that Raffles liked tormenting him at least as much as drinking, and that annoyance only spurred him on.",
     "evidence": [
      "s1"
     ],
@@ -362,25 +843,27 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Bulstrode wanted cognac more than he wanted to stop Raffles from tormenting him.",
-      "obviousWithoutReading": false
+      "choice": "Bulstrode did not yet fully see that Raffles liked tormenting him at least as much as drinking, and that hiding his annoyance would anger him.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Raffles drank more cognac whenever Bulstrode showed him even a hint of annoyance.",
-      "obviousWithoutReading": false
+      "choice": "Bulstrode did not yet fully see how strong Raffles's desire for cognac was, or how hard it would be for Raffles to control it.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Raffles cared far more about drinking cognac than about bothering Bulstrode.",
-      "obviousWithoutReading": false
+      "choice": "Bulstrode did not yet fully see that heavy drinkers often enjoy hurting others, and that any show of feeling makes them worse.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key fits: cognac desire 'not stronger' than the desire to torment, and annoyance served as a 'fresh cue'. The sentence's main clause is about what Bulstrode 'had not yet fully learned', and the key leaves out that framing. Consider 'Bulstrode did not yet fully realize that Raffles...' so the key states the main meaning more fully. 'As much as' is a fair reading of 'not stronger than'. A gives the cognac desire to the wrong man, C reverses the cause, and D reverses the comparison."
+    "note": "The key correctly reads 'not stronger' as 'at least as strong' and 'fresh cue' as encouragement. A reverses the annoyance clause. B fixates on cognac. C overgeneralizes to all heavy drinkers. Good, close lures."
    },
    {
     "n": 2,
-    "choice": "accepted Raffles's stay but kept his annoyance hidden",
+    "choice": "He has stopped objecting and is letting Raffles stay, though he keeps his feelings hidden.",
     "evidence": [
-     "s1",
      "s2"
     ],
     "oneAnswer": true,
@@ -388,73 +871,114 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "meant to keep arguing until Raffles agreed to leave",
-      "obviousWithoutReading": false
+      "choice": "He has stopped objecting because he fears Raffles will reveal his past to the whole town.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "was truly glad to have Raffles as a guest",
-      "obviousWithoutReading": false
+      "choice": "He has stopped objecting and is letting Raffles stay, since he now believes Raffles means no harm.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "no longer felt any annoyance about Raffles at all",
-      "obviousWithoutReading": false
+      "choice": "He has given up resisting Raffles in every matter and will now do whatever Raffles demands.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s2 says further objection was useless and Bulstrode gave orders for the guest's lodging, which rules out A. 'Air' points to an outward show and 'resolute' to deliberate effort. s1 shows that visible annoyance only encourages Raffles. Together these support hidden annoyance over D. B has no support. D is the strongest lure, but the wording 'air of' separates the two choices well enough."
+    "note": "The key is supported by 'further objection was useless,' 'accommodation of the guest,' and 'resolute air of quietude.' A depends on knowledge of the novel that this excerpt does not support. Readers who know Middlemarch may find it tempting, but it is not inferable here. B is contradicted by s1, though a careless reader might take 'quietude' to mean he is at ease. D overgeneralizes from a single decision."
    },
    {
     "n": 3,
-    "choice": "signal",
+    "choice": "prompt to keep going",
     "evidence": [
      "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "rod",
-      "obviousWithoutReading": false
+      "choice": "any kind of signal at all",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
      },
      {
-      "choice": "line",
-      "obviousWithoutReading": false
+      "choice": "reason to have a drink",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "pause",
-      "obviousWithoutReading": false
+      "choice": "sign of Bulstrode's annoyance",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Annoyance serves Raffles as a prompt to torment again, so the meaning is 'signal'. 'Rod' (a billiard cue) is a good other-meaning lure for this skill. 'Line' echoes the theatrical sense, but annoyance is not a spoken line, so it is not defensible here. 'Pause' is not a meaning of 'cue'. It is still a plausible-sounding wrong answer rather than an absurd one."
+    "note": "The key is defensible. Bulstrode's annoyance acts as a fresh prompt for Raffles to continue tormenting him. D names what the cue refers to (the hint of annoyance) rather than what the word means. Substituting it gives a circular sentence, so it is wrong, but it is a fair lure. The skill fit is weak. A multiple-meaning item should contrast other real senses of 'cue,' such as a billiard stick or an actor's line signaling an entrance. Here the distractors are context misreadings instead. A is also flagged as wrong by its 'at all' wording. Suggested replacements: 'long stick used in billiards' and/or 'line that signals an actor's entrance.'"
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "middlemarch-t7-020#0",
-   "choice": "Raffles cared far more about drinking cognac than about bothering Bulstrode.",
-   "confidence": 0.3,
+   "id": "middlemarch-t7-020#2",
+   "choice": "prompt to keep going",
+   "confidence": 0.5,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
     "effort": "medium"
    }
   },
   {
-   "id": "middlemarch-t7-020#2",
-   "choice": "signal",
-   "confidence": 0.75,
+   "id": "middlemarch-t7-020#0",
+   "choice": "Bulstrode did not yet fully see that Raffles liked tormenting him at least as much as drinking, and that annoyance only spurred him on.",
+   "confidence": 0.65,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "medium"
    }
   },
   {
    "id": "middlemarch-t7-020#1",
-   "choice": "accepted Raffles's stay but kept his annoyance hidden",
-   "confidence": 0.7,
+   "choice": "He has stopped objecting and is letting Raffles stay, though he keeps his feelings hidden.",
+   "confidence": 0.55,
+   "basis": "wording",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "middlemarch-t7-020#0",
+   "choice": "Bulstrode did not yet fully see that Raffles liked tormenting him at least as much as drinking, and that annoyance only spurred him on.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "middlemarch-t7-020#1",
+   "choice": "He has stopped objecting and is letting Raffles stay, though he keeps his feelings hidden.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "middlemarch-t7-020#2",
+   "choice": "any kind of signal at all",
+   "confidence": 0.4,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

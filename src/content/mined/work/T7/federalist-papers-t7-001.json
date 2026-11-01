@@ -1,6 +1,7 @@
 {
  "id": "federalist-papers-t7-001",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -227,6 +228,246 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence s2 states exactly what Louis XIV demanded of Genoa."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "why": "The passage implies that Genoa was humiliated because it was weak, which powerful nations would not have accepted."
+     },
+     {
+      "skill": "structure.text-structure@T7",
+      "evidence": [
+       "s4"
+      ],
+      "why": "The closing rhetorical question does a clear job: it shows that only a weak state would be treated this way."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, what did Louis XIV demand of Genoa?",
+      "answer": "that its Doge and four senators come to France to ask pardon",
+      "lures": [
+       [
+        "that Genoa pay France a large sum to keep the peace",
+        "plausible"
+       ],
+       [
+        "that Genoa send its Doge to Spain to seek new terms",
+        "word-match"
+       ],
+       [
+        "that Genoa hand over its senators to be held in France",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence s2 says he demanded that the Doge and four senators go to France to ask his pardon."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "The passage most strongly suggests that Genoa accepted Louis XIV's demand mainly because Genoa was",
+      "answer": "too weak to refuse a demand a strong nation would reject",
+      "lures": [
+       [
+        "allied with Spain and Britain against the French crown",
+        "plausible"
+       ],
+       [
+        "more powerful than France but eager to avoid a long war",
+        "opposite"
+       ],
+       [
+        "guilty of a crime that every European nation condemned",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "Genoa 'was obliged to submit,' and s4 suggests that no powerful nation would have been asked to accept such humiliation."
+     },
+     {
+      "skill": "structure.text-structure@T7",
+      "prompt": "The question in the last sentence of the passage mainly serves to",
+      "answer": "suggest that powerful nations would never face such treatment",
+      "lures": [
+       [
+        "ask readers to decide whether Genoa should have submitted",
+        "plausible"
+       ],
+       [
+        "show that Spain and Britain were also humbled by Louis",
+        "opposite"
+       ],
+       [
+        "explain why the Doge brought four senators with him",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "The rhetorical question in s4 implies that Louis would never have demanded or received such humiliation from a powerful nation."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "that its Doge and four senators come to France to ask pardon",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "that Genoa send its Doge to Spain to seek new terms",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "that Genoa hand over its senators to be held in France",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "that Genoa pay France a large sum to keep the peace",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Sentence 2 states the demand directly. The Spain lure uses a name from s4, and the senators lure distorts s2, so both work as text-based distractors."
+     },
+     {
+      "n": 2,
+      "choice": "too weak to refuse a demand a strong nation would reject",
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "allied with Spain and Britain against the French crown",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "guilty of a crime that every European nation condemned",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "more powerful than France but eager to avoid a long war",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Getting the answer means combining 'obliged to submit' (s3) with the rhetorical contrast to POWERFUL nations (s4), which is a real inference. The 'more powerful than France' lure contradicts s4's implication, and the 'avoid war' half echoes 'for the sake of peace'. It is a good lure."
+     },
+     {
+      "n": 3,
+      "choice": "suggest that powerful nations would never face such treatment",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "show that Spain and Britain were also humbled by Louis",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "ask readers to decide whether Genoa should have submitted",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "explain why the Doge brought four senators with him",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "This tests the function of a rhetorical question, which is a structure skill. The 'ask readers to decide' lure is a fair trap for readers who take the question literally. The key overlaps somewhat with Q2's reasoning, but the two questions stay distinct."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "federalist-papers-t7-001#0",
+     "choice": "that its Doge and four senators come to France to ask pardon",
+     "confidence": 0.8,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-001#1",
+     "choice": "too weak to refuse a demand a strong nation would reject",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "federalist-papers-t7-001#2",
+     "choice": "suggest that powerful nations would never face such treatment",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "retag": {
+    "2": {
+     "from": "structure.text-structure@T7",
+     "target": "structure.text-structure@T7",
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
@@ -238,99 +479,103 @@
    {
     "skill": "details.key-details@T7",
     "evidence": [
-     "s2"
+     "s3"
     ],
-    "why": "Sentence s2 states exactly what Louis XIV demanded of Genoa."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "evidence": [
-     "s3",
-     "s4"
-    ],
-    "why": "The passage implies that Genoa was humiliated because it was weak, which powerful nations would not have accepted."
+    "why": "Sentence 3 directly states why Genoa gave in to Louis XIV's demand."
    },
    {
     "skill": "structure.text-structure@T7",
     "evidence": [
      "s4"
     ],
-    "why": "The closing rhetorical question does a clear job: it shows that only a weak state would be treated this way."
+    "why": "The closing rhetorical question changes the Genoa story into a point about weak and powerful nations."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "evidence": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "why": "The example, together with the closing question, supports the unstated conclusion that weakness invites humiliation."
    }
   ],
   "questions": [
    {
     "skill": "details.key-details@T7",
-    "prompt": "According to the text, what did Louis XIV demand of Genoa?",
-    "answer": "that its Doge and four senators come to France to ask pardon",
+    "prompt": "According to the text, why did the leaders of Genoa agree to Louis XIV's demand?",
+    "answer": "They wanted to keep the peace with France.",
     "lures": [
      [
-      "that Genoa pay France a large sum to keep the peace",
-      "plausible"
+      "Louis demanded that their Doge and four senators come to France.",
+      "true-irrelevant"
      ],
      [
-      "that Genoa send its Doge to Spain to seek new terms",
-      "word-match"
+      "They wanted to keep the peace with every nation in Europe.",
+      "scope"
      ],
      [
-      "that Genoa hand over its senators to be held in France",
-      "close"
+      "They wanted peace with France and a share of its power.",
+      "half-right"
      ]
     ],
     "evidence": [
-     "s2"
+     "s3"
     ],
     "kind": "stated",
-    "explain": "Sentence s2 says he demanded that the Doge and four senators go to France to ask his pardon."
+    "explain": "Sentence 3 says they submitted to it for the sake of peace."
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "What is the main function of the final sentence of the passage?",
+    "answer": "It suggests Louis treated Genoa this way only because Genoa was weak.",
+    "lures": [
+     [
+      "It suggests that every king in history bullied each weaker nation.",
+      "scope"
+     ],
+     [
+      "It suggests Louis singled out Genoa, though Genoa did nothing wrong.",
+      "half-right"
+     ],
+     [
+      "It asks the reader to decide whether Spain and Britain were powerful.",
+      "literal"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "The question implies that Louis would never ask this of a powerful nation, so Genoa's weakness explains the insult."
    },
    {
     "skill": "infer.strongest-inference@T7",
-    "prompt": "The passage most strongly suggests that Genoa accepted Louis XIV's demand mainly because Genoa was",
-    "answer": "too weak to refuse a demand a strong nation would reject",
+    "prompt": "Which conclusion does the passage most strongly support?",
+    "answer": "Powerful nations are spared insults that weaker nations must accept.",
     "lures": [
      [
-      "allied with Spain and Britain against the French crown",
-      "plausible"
+      "Genoa sent its Doge and four senators to France in 1685.",
+      "true-irrelevant"
      ],
      [
-      "more powerful than France but eager to avoid a long war",
-      "opposite"
+      "Every nation must sometimes accept insults in order to keep peace.",
+      "scope"
      ],
      [
-      "guilty of a crime that every European nation condemned",
+      "Small states stay safest by making trade deals with strong ones.",
       "plausible"
      ]
     ],
     "evidence": [
+     "s1",
+     "s2",
      "s3",
      "s4"
     ],
     "kind": "inferred",
-    "explain": "Genoa 'was obliged to submit,' and s4 suggests that no powerful nation would have been asked to accept such humiliation."
-   },
-   {
-    "skill": "structure.text-structure@T7",
-    "prompt": "The question in the last sentence of the passage mainly serves to",
-    "answer": "suggest that powerful nations would never face such treatment",
-    "lures": [
-     [
-      "ask readers to decide whether Genoa should have submitted",
-      "plausible"
-     ],
-     [
-      "show that Spain and Britain were also humbled by Louis",
-      "opposite"
-     ],
-     [
-      "explain why the Doge brought four senators with him",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s4"
-    ],
-    "kind": "inferred",
-    "explain": "The rhetorical question in s4 implies that Louis would never have demanded or received such humiliation from a powerful nation."
+    "explain": "Genoa had to accept a humiliation, and sentence 4 suggests that no powerful nation would have been asked to do the same."
    }
   ]
  },
@@ -345,14 +590,271 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, why did the leaders of Genoa agree to Louis XIV's demand?",
+    "answer": "They wanted to keep the peace with France.",
+    "lures": [
+     [
+      "They hoped to gain new trade rights in France.",
+      "plausible"
+     ],
+     [
+      "They had been ordered to by Spain and Britain.",
+      "word-match"
+     ],
+     [
+      "They wanted to prove Genoa was a powerful state.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 3 says they submitted to it for the sake of peace."
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "What is the main function of the final sentence of the passage?",
+    "answer": "It suggests Louis treated Genoa this way only because Genoa was weak.",
+    "lures": [
+     [
+      "It asks the reader to decide whether Spain and Britain were powerful.",
+      "literal"
+     ],
+     [
+      "It describes a time when Spain and Britain also apologized to France.",
+      "opposite"
+     ],
+     [
+      "It calls on the American states to unite into one strong nation.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "The question implies that Louis would never ask this of a powerful nation, so Genoa's weakness explains the insult."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Which conclusion does the passage most strongly support?",
+    "answer": "Powerful nations are spared insults that weaker nations must accept.",
+    "lures": [
+     [
+      "Louis XIV demanded the same kind of apology from Spain and Britain.",
+      "opposite"
+     ],
+     [
+      "Genoa's Doge traveled to France alone to ask Louis for pardon.",
+      "close"
+     ],
+     [
+      "Small states stay safest by making trade deals with strong ones.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "Genoa had to accept a humiliation, and sentence 4 suggests that no powerful nation would have been asked to do the same."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Louis demanded that their Doge and four senators come to France.",
+       "true-irrelevant"
+      ],
+      [
+       "They wanted to keep the peace with every nation in Europe.",
+       "scope"
+      ],
+      [
+       "They wanted peace with France and a share of its power.",
+       "half-right"
+      ],
+      [
+       "Louis XIV wanted to keep the peace with Genoa's leaders.",
+       "reversed"
+      ],
+      [
+       "They wanted to show that Genoa would not bow to France.",
+       "opposite"
+      ],
+      [
+       "They honored Louis XIV as the rightful ruler of Genoa.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "It names the officials Genoa sent to France to ask pardon.",
+       "true-irrelevant"
+      ],
+      [
+       "It suggests that every king in history bullied each weaker nation.",
+       "scope"
+      ],
+      [
+       "It suggests Louis singled out Genoa, though Genoa did nothing wrong.",
+       "half-right"
+      ],
+      [
+       "It suggests Genoa was humbled this way only because Louis was weak.",
+       "reversed"
+      ],
+      [
+       "It suggests Louis would have treated any nation in exactly this way.",
+       "opposite"
+      ],
+      [
+       "It lists Spain and Britain as nations that had offended France.",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "Genoa sent its Doge and four senators to France in 1685.",
+       "true-irrelevant"
+      ],
+      [
+       "Every nation must sometimes accept insults in order to keep peace.",
+       "scope"
+      ],
+      [
+       "Weak nations must accept insults, but they always gain by it.",
+       "half-right"
+      ],
+      [
+       "Weak nations are spared insults that powerful nations must accept.",
+       "reversed"
+      ],
+      [
+       "Louis XIV was the most feared and admired ruler of his age.",
+       "plausible"
+      ],
+      [
+       "Any nation that offends a king will be forced to apologize.",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "They had been ordered to by Spain and Britain.",
+     "They wanted to show that Genoa would not bow to France.",
+     "They honored Louis XIV as the rightful ruler of Genoa.",
+     "They wanted to prove Genoa was a powerful state.",
+     "They wanted to keep the peace with France.",
+     "They wanted to keep the peace with every nation in Europe.",
+     "They hoped to gain new trade rights in France.",
+     "They wanted peace with France and a share of its power.",
+     "Louis XIV wanted to keep the peace with Genoa's leaders.",
+     "Louis demanded that their Doge and four senators come to France."
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.01,
+     0.01,
+     0.8,
+     0.04,
+     0.01,
+     0.03,
+     0.01,
+     0.05
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "It suggests Louis treated Genoa this way only because Genoa was weak.",
+     "It lists Spain and Britain as nations that had offended France.",
+     "It suggests that every king in history bullied each weaker nation.",
+     "It suggests Louis would have treated any nation in exactly this way.",
+     "It names the officials Genoa sent to France to ask pardon.",
+     "It asks the reader to decide whether Spain and Britain were powerful.",
+     "It suggests Genoa was humbled this way only because Louis was weak.",
+     "It describes a time when Spain and Britain also apologized to France.",
+     "It suggests Louis singled out Genoa, though Genoa did nothing wrong.",
+     "It calls on the American states to unite into one strong nation."
+    ],
+    "probs": [
+     0.85,
+     0.01,
+     0.02,
+     0.02,
+     0.01,
+     0.03,
+     0.02,
+     0.01,
+     0.02,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "Genoa sent its Doge and four senators to France in 1685.",
+     "Weak nations are spared insults that powerful nations must accept.",
+     "Louis XIV was the most feared and admired ruler of his age.",
+     "Weak nations must accept insults, but they always gain by it.",
+     "Genoa's Doge traveled to France alone to ask Louis for pardon.",
+     "Louis XIV demanded the same kind of apology from Spain and Britain.",
+     "Any nation that offends a king will be forced to apologize.",
+     "Every nation must sometimes accept insults in order to keep peace.",
+     "Powerful nations are spared insults that weaker nations must accept.",
+     "Small states stay safest by making trade deals with strong ones."
+    ],
+    "probs": [
+     0.04,
+     0.01,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.02,
+     0.03,
+     0.83,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Short historical passage with a clear rhetorical point. The older wording ('endeavored to appease', 'the like humiliation') suits SAT readers, and 'Doge' is glossed in the text.",
   "questions": [
    {
     "n": 1,
-    "choice": "that its Doge and four senators come to France to ask pardon",
+    "choice": "They wanted to keep the peace with France.",
     "evidence": [
+     "s3",
      "s2"
     ],
     "oneAnswer": true,
@@ -360,70 +862,81 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "that Genoa send its Doge to Spain to seek new terms",
-      "obviousWithoutReading": false
+      "choice": "They wanted to keep the peace with every nation in Europe.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "that Genoa hand over its senators to be held in France",
-      "obviousWithoutReading": false
+      "choice": "They wanted peace with France and a share of its power.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "that Genoa pay France a large sum to keep the peace",
-      "obviousWithoutReading": false
+      "choice": "Louis demanded that their Doge and four senators come to France.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Sentence 2 states the demand directly. The Spain lure uses a name from s4, and the senators lure distorts s2, so both work as text-based distractors."
+    "note": "s3 says only 'for the sake of peace', but the context (appeasing Louis) clearly makes it peace with France. Choice B overextends this. Choice D restates the demand instead of the reason for agreeing. It is true but does not answer 'why', so it is defensibly wrong."
    },
    {
     "n": 2,
-    "choice": "too weak to refuse a demand a strong nation would reject",
+    "choice": "It suggests Louis treated Genoa this way only because Genoa was weak.",
     "evidence": [
-     "s3",
-     "s4"
+     "s4",
+     "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "allied with Spain and Britain against the French crown",
-      "obviousWithoutReading": false
+      "choice": "It suggests that every king in history bullied each weaker nation.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "guilty of a crime that every European nation condemned",
-      "obviousWithoutReading": false
+      "choice": "It asks the reader to decide whether Spain and Britain were powerful.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "more powerful than France but eager to avoid a long war",
-      "obviousWithoutReading": false
+      "choice": "It suggests Louis singled out Genoa, though Genoa did nothing wrong.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Getting the answer means combining 'obliged to submit' (s3) with the rhetorical contrast to POWERFUL nations (s4), which is a real inference. The 'more powerful than France' lure contradicts s4's implication, and the 'avoid war' half echoes 'for the sake of peace'. It is a good lure."
+    "note": "Good function question. s1 ('having offended') rules out D. C mistakes a rhetorical question for a real one. B is a sweeping overgeneralization ('every king in history') that few readers would choose."
    },
    {
     "n": 3,
-    "choice": "suggest that powerful nations would never face such treatment",
+    "choice": "Powerful nations are spared insults that weaker nations must accept.",
     "evidence": [
-     "s4"
+     "s4",
+     "s2",
+     "s3"
     ],
-    "oneAnswer": true,
+    "oneAnswer": false,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "show that Spain and Britain were also humbled by Louis",
-      "obviousWithoutReading": false
+      "choice": "Genoa sent its Doge and four senators to France in 1685.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "ask readers to decide whether Genoa should have submitted",
-      "obviousWithoutReading": false
+      "choice": "Every nation must sometimes accept insults in order to keep peace.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "explain why the Doge brought four senators with him",
-      "obviousWithoutReading": false
+      "choice": "Small states stay safest by making trade deals with strong ones.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "This tests the function of a rhetorical question, which is a structure skill. The 'ask readers to decide' lure is a fair trap for readers who take the question literally. The key overlaps somewhat with Q2's reasoning, but the two questions stay distinct."
+    "note": "Choice A is a problem. s2 states the demand, s3 says Genoa 'were obliged to submit to it', and s1 places these events in 1685, so A is directly and strongly supported by the text. A student can defend A as 'most strongly supported', arguably more strongly than C, which slightly generalizes from Louis's conduct to 'powerful nations' in general. Replace A with a false or unsupported detail, for example one with the wrong number of senators or one claiming Genoa refused, so that C is the only defensible answer. As written, A is also a literal-detail option, so the item does not cleanly isolate the inference skill. Consider rewording C to 'Louis would not have demanded such a humiliation from a powerful nation' to tie it more closely to s4."
    }
   ]
  },
@@ -431,8 +944,9 @@
  "noPassage": [
   {
    "id": "federalist-papers-t7-001#0",
-   "choice": "that its Doge and four senators come to France to ask pardon",
-   "confidence": 0.8,
+   "choice": "They wanted to keep the peace with France.",
+   "confidence": 0.5,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -440,8 +954,9 @@
   },
   {
    "id": "federalist-papers-t7-001#1",
-   "choice": "too weak to refuse a demand a strong nation would reject",
-   "confidence": 0.85,
+   "choice": "It suggests Louis treated Genoa this way only because Genoa was weak.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
@@ -449,16 +964,49 @@
   },
   {
    "id": "federalist-papers-t7-001#2",
-   "choice": "suggest that powerful nations would never face such treatment",
-   "confidence": 0.85,
+   "choice": "Powerful nations are spared insults that weaker nations must accept.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
    }
   }
  ],
+ "noPassage2": [
+  {
+   "id": "federalist-papers-t7-001#0",
+   "choice": "They wanted to keep the peace with France.",
+   "confidence": 0.75,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-001#1",
+   "choice": "It suggests Louis treated Genoa this way only because Genoa was weak.",
+   "confidence": 0.5,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "federalist-papers-t7-001#2",
+   "choice": "Powerful nations are spared insults that weaker nations must accept.",
+   "confidence": 0.7,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  }
+ ],
  "retag": {
-  "2": {
+  "1": {
    "from": "structure.text-structure@T7",
    "target": "structure.text-structure@T7",
    "model": {

@@ -1,6 +1,7 @@
 {
  "id": "persuasion-t7-014",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -230,6 +231,243 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The text directly states why the surgeon is not hopeless: he has seen worse injuries recovered from."
+     },
+     {
+      "skill": "details.cite-evidence@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "Several short quotations from the passage compete as evidence, and only one shows the surgeon expects recovery."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "'Sick' in 'sick with horror' means emotionally overcome, not physically ill, which context makes clear."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, why was the surgeon not hopeless about the injury?",
+      "answer": "He had seen patients recover from worse injuries.",
+      "lures": [
+       [
+        "He found that the head had not been hurt at all.",
+        "opposite"
+       ],
+       [
+        "He had arrived quickly enough to begin treatment at once.",
+        "word-match"
+       ],
+       [
+        "He saw that the patient was already awake and speaking.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 3 says he had seen greater injuries recovered from, so he was by no means hopeless."
+     },
+     {
+      "skill": "details.cite-evidence@T7",
+      "prompt": "Which quotation from the text best shows that the surgeon expected the patient might recover?",
+      "answer": "\"he had seen greater injuries recovered from\"",
+      "lures": [
+       [
+        "\"The head had received a severe contusion\"",
+        "opposite"
+       ],
+       [
+        "\"They were sick with horror, while he examined\"",
+        "other-character"
+       ],
+       [
+        "\"with them almost before it had seemed possible\"",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Only the surgeon's experience with recovery from greater injuries shows he expected this patient could recover too."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in sentence 2, \"sick\" most nearly means",
+      "answer": "deeply upset",
+      "lures": [
+       [
+        "physically ill",
+        "literal"
+       ],
+       [
+        "extremely tired",
+        "plausible"
+       ],
+       [
+        "openly disgusted",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "They are 'sick with horror' while the surgeon examines the patient, so the word describes strong fear and distress, not illness."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A short Austen passage (Persuasion) about a surgeon examining a head injury. No graphic detail; suitable for ages 16–18.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He had seen patients recover from worse injuries.",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He saw that the patient was already awake and speaking.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He had arrived quickly enough to begin treatment at once.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He found that the head had not been hurt at all.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s3 states the reason directly: 'he had seen greater injuries recovered from.' The 'arrived quickly' lure draws on s1, which the text does not link to his hope. 'Not hurt at all' contradicts 'severe contusion.' Cross-question problem: this correct answer paraphrases the correct quotation in Q2, so each question gives away the other. Consider changing one of them."
+     },
+     {
+      "n": 2,
+      "choice": "\"he had seen greater injuries recovered from\"",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "\"They were sick with horror, while he examined\"",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "\"with them almost before it had seemed possible\"",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "\"The head had received a severe contusion\"",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only the keyed quotation supports an expectation of recovery. The other quotations show the onlookers' fear, how quickly the surgeon arrived, and how severe the injury was. The stem asks what the surgeon expected, and the keyed quotation is clearly the best fit. As noted in Q1, the two questions clue each other."
+     },
+     {
+      "n": 3,
+      "choice": "deeply upset",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "openly disgusted",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "extremely tired",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "physically ill",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "In 'sick with horror,' 'sick' describes emotional distress, not illness. 'Physically ill' is the literal-meaning lure, and it is fair for a multiple-meaning item. A very literal reader might argue for nausea, but the context (horror, waiting while he examined) points to 'deeply upset.' 'Openly disgusted' fails because the feeling is horror, not disgust, and nothing in the text says it was 'open.'"
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "persuasion-t7-014#0",
+     "choice": "He had seen patients recover from worse injuries.",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-014#1",
+     "choice": "\"he had seen greater injuries recovered from\"",
+     "confidence": 0.85,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-014#2",
+     "choice": "deeply upset",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ],
+   "retag": {
+    "1": {
+     "from": "details.cite-evidence@T7",
+     "target": "details.cite-evidence@T7",
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
@@ -239,99 +477,101 @@
   },
   "skills": [
    {
-    "skill": "details.key-details@T7",
-    "evidence": [
-     "s3"
-    ],
-    "why": "The text directly states why the surgeon is not hopeless: he has seen worse injuries recovered from."
-   },
-   {
-    "skill": "details.cite-evidence@T7",
-    "evidence": [
-     "s3"
-    ],
-    "why": "Several short quotations from the passage compete as evidence, and only one shows the surgeon expects recovery."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
+    "skill": "sentences.linking-words@T7",
     "evidence": [
      "s2"
     ],
-    "why": "'Sick' in 'sick with horror' means emotionally overcome, not physically ill, which context makes clear."
+    "why": "In s2, 'but' sets the others' horror against the surgeon's hope, a clear contrast a question can target."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "evidence": [
+     "s3"
+    ],
+    "why": "S3 gives the reason the surgeon is not hopeless: he had seen worse injuries heal."
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "why": "S3 expands on s2 by giving the grounds for the surgeon's hopeful view, so its job in the passage is clear."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, why was the surgeon not hopeless about the injury?",
-    "answer": "He had seen patients recover from worse injuries.",
+    "skill": "sentences.linking-words@T7",
+    "prompt": "As used in sentence 2, the word \"but\" mainly shows",
+    "answer": "a contrast between the others' horror and the surgeon's hope",
     "lures": [
      [
-      "He found that the head had not been hurt at all.",
-      "opposite"
+      "a contrast between the surgeon's horror and the others' hope",
+      "reversed"
      ],
      [
-      "He had arrived quickly enough to begin treatment at once.",
-      "word-match"
+      "a contrast between the others' horror and the surgeon's quiet doubt",
+      "half-right"
      ],
      [
-      "He saw that the patient was already awake and speaking.",
+      "a contrast between the surgeon's cheerful words and his hidden fears",
       "plausible"
-     ]
-    ],
-    "evidence": [
-     "s3"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 3 says he had seen greater injuries recovered from, so he was by no means hopeless."
-   },
-   {
-    "skill": "details.cite-evidence@T7",
-    "prompt": "Which quotation from the text best shows that the surgeon expected the patient might recover?",
-    "answer": "\"he had seen greater injuries recovered from\"",
-    "lures": [
-     [
-      "\"The head had received a severe contusion\"",
-      "opposite"
-     ],
-     [
-      "\"They were sick with horror, while he examined\"",
-      "other-character"
-     ],
-     [
-      "\"with them almost before it had seemed possible\"",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s3"
-    ],
-    "kind": "stated",
-    "explain": "Only the surgeon's experience with recovery from greater injuries shows he expected this patient could recover too."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in sentence 2, \"sick\" most nearly means",
-    "answer": "deeply upset",
-    "lures": [
-     [
-      "physically ill",
-      "literal"
-     ],
-     [
-      "extremely tired",
-      "plausible"
-     ],
-     [
-      "openly disgusted",
-      "close"
      ]
     ],
     "evidence": [
      "s2"
     ],
     "kind": "inferred",
-    "explain": "They are 'sick with horror' while the surgeon examines the patient, so the word describes strong fear and distress, not illness."
+    "explain": "Before 'but' the others are 'sick with horror', and after it the surgeon 'was not hopeless', which is a contrast."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the passage, why was the surgeon not hopeless about the injury?",
+    "answer": "He had seen people recover from worse injuries before.",
+    "lures": [
+     [
+      "He wanted to keep the others calm by speaking cheerfully.",
+      "reversed"
+     ],
+     [
+      "He saw that the head had received a severe contusion.",
+      "true-irrelevant"
+     ],
+     [
+      "The blow to the head turned out to be quite mild.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 3 says he 'had seen greater injuries recovered from', even though the injury was severe."
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "Which choice best describes the function of sentence 3 in the passage?",
+    "answer": "It gives the reasons behind the surgeon's hopeful view.",
+    "lures": [
+     [
+      "It gives the surgeon's hopeful view, then admits it is mistaken.",
+      "half-right"
+     ],
+     [
+      "It describes the others' horror while the surgeon examined.",
+      "true-irrelevant"
+     ],
+     [
+      "It notes only that the head had received a severe contusion.",
+      "too-narrow"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 2 says he was not hopeless, and sentence 3 explains why: he had seen worse injuries recovered from."
    }
   ]
  },
@@ -346,123 +586,422 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "A short Austen passage (Persuasion) about a surgeon examining a head injury. No graphic detail; suitable for ages 16–18.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "He had seen patients recover from worse injuries.",
-    "evidence": [
-     "s3"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "skill": "sentences.linking-words@T7",
+    "prompt": "As used in sentence 2, the word \"but\" mainly shows",
+    "answer": "a contrast between the others' horror and the surgeon's hope",
     "lures": [
-     {
-      "choice": "He saw that the patient was already awake and speaking.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He had arrived quickly enough to begin treatment at once.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He found that the head had not been hurt at all.",
-      "obviousWithoutReading": false
-     }
+     [
+      "a cause linking the surgeon's exam to the others' horror",
+      "plausible"
+     ],
+     [
+      "an agreement between the others' horror and the surgeon's view",
+      "opposite"
+     ],
+     [
+      "a shift in time from the surgeon's arrival to his exam",
+      "true-irrelevant"
+     ]
     ],
-    "note": "s3 states the reason directly: 'he had seen greater injuries recovered from.' The 'arrived quickly' lure draws on s1, which the text does not link to his hope. 'Not hurt at all' contradicts 'severe contusion.' Cross-question problem: this correct answer paraphrases the correct quotation in Q2, so each question gives away the other. Consider changing one of them."
-   },
-   {
-    "n": 2,
-    "choice": "\"he had seen greater injuries recovered from\"",
-    "evidence": [
-     "s3"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "\"They were sick with horror, while he examined\"",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "\"with them almost before it had seemed possible\"",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "\"The head had received a severe contusion\"",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Only the keyed quotation supports an expectation of recovery. The other quotations show the onlookers' fear, how quickly the surgeon arrived, and how severe the injury was. The stem asks what the surgeon expected, and the keyed quotation is clearly the best fit. As noted in Q1, the two questions clue each other."
-   },
-   {
-    "n": 3,
-    "choice": "deeply upset",
     "evidence": [
      "s2"
     ],
+    "kind": "inferred",
+    "explain": "Before 'but' the others are 'sick with horror', and after it the surgeon 'was not hopeless', which is a contrast."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the passage, why was the surgeon not hopeless about the injury?",
+    "answer": "He had seen people recover from worse injuries before.",
+    "lures": [
+     [
+      "The blow to the head turned out to be quite mild.",
+      "opposite"
+     ],
+     [
+      "He wanted to keep the others calm by speaking cheerfully.",
+      "reversed"
+     ],
+     [
+      "He arrived quickly, before the injury could get worse.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 3 says he 'had seen greater injuries recovered from', even though the injury was severe."
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "Which choice best describes the function of sentence 3 in the passage?",
+    "answer": "It gives the reasons behind the surgeon's hopeful view.",
+    "lures": [
+     [
+      "It shows that the others' horror was fully justified.",
+      "opposite"
+     ],
+     [
+      "It describes how quickly the surgeon came to help.",
+      "true-irrelevant"
+     ],
+     [
+      "It suggests that the surgeon's cheer hid his true doubts.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 2 says he was not hopeless, and sentence 3 explains why: he had seen worse injuries recovered from."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "a contrast between the surgeon's horror and the others' hope",
+       "reversed"
+      ],
+      [
+       "a contrast between the others' horror and the surgeon's quiet doubt",
+       "half-right"
+      ],
+      [
+       "a contrast between the severe contusion and the greater injuries",
+       "true-irrelevant"
+      ],
+      [
+       "a contrast between everyone's fear and hope across the whole chapter",
+       "scope"
+      ],
+      [
+       "a contrast between the surgeon's cheerful words and his hidden fears",
+       "plausible"
+      ],
+      [
+       "a contrast between how fast the surgeon came and how slowly he examined",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "The others' hopeful mood convinced him the injury was minor.",
+       "reversed"
+      ],
+      [
+       "He had seen worse injuries, though none of them had recovered.",
+       "half-right"
+      ],
+      [
+       "The others were sick with horror while he examined her.",
+       "true-irrelevant"
+      ],
+      [
+       "He had long experience treating every kind of injury successfully.",
+       "scope"
+      ],
+      [
+       "He found that the swelling on the head was already going down.",
+       "plausible"
+      ],
+      [
+       "He saw that the head had received a severe contusion.",
+       "true-irrelevant"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "It shows that the others' hope shaped the surgeon's own view.",
+       "reversed"
+      ],
+      [
+       "It gives the surgeon's hopeful view, then admits it is mistaken.",
+       "half-right"
+      ],
+      [
+       "It describes the others' horror while the surgeon examined.",
+       "true-irrelevant"
+      ],
+      [
+       "It sums up the whole accident and its final outcome.",
+       "scope"
+      ],
+      [
+       "It notes only that the head had received a severe contusion.",
+       "too-narrow"
+      ],
+      [
+       "It hints that the injured girl will be changed by the fall.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "a shift in time from the surgeon's arrival to his exam",
+     "an agreement between the others' horror and the surgeon's view",
+     "a contrast between the surgeon's horror and the others' hope",
+     "a contrast between the surgeon's cheerful words and his hidden fears",
+     "a contrast between the others' horror and the surgeon's quiet doubt",
+     "a cause linking the surgeon's exam to the others' horror",
+     "a contrast between how fast the surgeon came and how slowly he examined",
+     "a contrast between the others' horror and the surgeon's hope",
+     "a contrast between the severe contusion and the greater injuries",
+     "a contrast between everyone's fear and hope across the whole chapter"
+    ],
+    "probs": [
+     0.02,
+     0.01,
+     0.04,
+     0.03,
+     0.04,
+     0.01,
+     0.01,
+     0.8,
+     0.02,
+     0.02
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "He arrived quickly, before the injury could get worse.",
+     "The others were sick with horror while he examined her.",
+     "He wanted to keep the others calm by speaking cheerfully.",
+     "The blow to the head turned out to be quite mild.",
+     "He found that the swelling on the head was already going down.",
+     "He had seen worse injuries, though none of them had recovered.",
+     "He saw that the head had received a severe contusion.",
+     "The others' hopeful mood convinced him the injury was minor.",
+     "He had seen people recover from worse injuries before.",
+     "He had long experience treating every kind of injury successfully."
+    ],
+    "probs": [
+     0.02,
+     0.01,
+     0.03,
+     0.02,
+     0.02,
+     0.01,
+     0.03,
+     0.01,
+     0.83,
+     0.02
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "It describes the others' horror while the surgeon examined.",
+     "It suggests that the surgeon's cheer hid his true doubts.",
+     "It hints that the injured girl will be changed by the fall.",
+     "It notes only that the head had received a severe contusion.",
+     "It shows that the others' hope shaped the surgeon's own view.",
+     "It sums up the whole accident and its final outcome.",
+     "It gives the reasons behind the surgeon's hopeful view.",
+     "It describes how quickly the surgeon came to help.",
+     "It gives the surgeon's hopeful view, then admits it is mistaken.",
+     "It shows that the others' horror was fully justified."
+    ],
+    "probs": [
+     0.02,
+     0.03,
+     0.02,
+     0.04,
+     0.01,
+     0.01,
+     0.8,
+     0.01,
+     0.04,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The passage describes a medical emergency calmly, with no graphic detail, so it suits readers aged 16 to 18. Words like 'contusion' and the inverted phrasing 'greater injuries recovered from' are fitting SAT-level challenges.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "a contrast between the others' horror and the surgeon's hope",
+    "evidence": [
+     "s2",
+     "s3"
+    ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "openly disgusted",
-      "obviousWithoutReading": false
+      "choice": "a contrast between the surgeon's horror and the others' hope",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "extremely tired",
-      "obviousWithoutReading": false
+      "choice": "a contrast between the surgeon's cheerful words and his hidden fears",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "physically ill",
-      "obviousWithoutReading": false
+      "choice": "a contrast between the others' horror and the surgeon's quiet doubt",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "In 'sick with horror,' 'sick' describes emotional distress, not illness. 'Physically ill' is the literal-meaning lure, and it is fair for a multiple-meaning item. A very literal reader might argue for nausea, but the context (horror, waiting while he examined) points to 'deeply upset.' 'Openly disgusted' fails because the feeling is horror, not disgust, and nothing in the text says it was 'open.'"
+    "note": "'They were sick with horror ... but he was not hopeless' sets the others' horror against the surgeon's hope, and s3 ('by no means hopeless') confirms it. Choice A swaps who feels what, so careless readers may pick it. Choices B and C misread the double negative 'not hopeless' as hidden doubt, which the text rules out because he 'spoke cheerfully'. The question is fairly easy for SAT level but acceptable."
+   },
+   {
+    "n": 2,
+    "choice": "He had seen people recover from worse injuries before.",
+    "evidence": [
+     "s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "He wanted to keep the others calm by speaking cheerfully.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "The blow to the head turned out to be quite mild.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He saw that the head had received a severe contusion.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "S3 gives the reason directly: 'he had seen greater injuries recovered from'. Choice A treats the cheerful speech, which results from his hope, as its cause. Choice B contradicts 'severe'. Choice C copies text but names a reason for worry, not hope; test-savvy students may reject it on logic alone, though careless readers may grab it because it matches the text word for word."
+   },
+   {
+    "n": 3,
+    "choice": "It gives the reasons behind the surgeon's hopeful view.",
+    "evidence": [
+     "s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "It describes the others' horror while the surgeon examined.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "It notes only that the head had received a severe contusion.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "It gives the surgeon's hopeful view, then admits it is mistaken.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "S3 explains why the surgeon is hopeful: the injury is severe, but he has seen worse injuries heal. It then restates his hope ('by no means hopeless; he spoke cheerfully'). Choice A describes sentence 2, not sentence 3. Choice B is ruled out by 'only'. Choice D is unsupported because nothing is retracted. One minor issue: 'reasons' is plural while the text gives essentially one reason; changing it to 'explains the basis for' would be tighter, but the answer is still clearly correct."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "persuasion-t7-014#0",
-   "choice": "He had seen patients recover from worse injuries.",
+   "id": "persuasion-t7-014#1",
+   "choice": "He had seen people recover from worse injuries before.",
    "confidence": 0.6,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
    }
   },
   {
-   "id": "persuasion-t7-014#1",
-   "choice": "\"he had seen greater injuries recovered from\"",
+   "id": "persuasion-t7-014#0",
+   "choice": "a contrast between the others' horror and the surgeon's hope",
    "confidence": 0.85,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "medium"
    }
   },
   {
    "id": "persuasion-t7-014#2",
-   "choice": "deeply upset",
-   "confidence": 0.6,
+   "choice": "It gives the reasons behind the surgeon's hopeful view.",
+   "confidence": 0.65,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "persuasion-t7-014#0",
+   "choice": "a contrast between the others' horror and the surgeon's hope",
+   "confidence": 0.7,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-014#1",
+   "choice": "He had seen people recover from worse injuries before.",
+   "confidence": 0.5,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-014#2",
+   "choice": "It gives the reasons behind the surgeon's hopeful view.",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }
  ],
  "retag": {
-  "1": {
-   "from": "details.cite-evidence@T7",
-   "target": "details.cite-evidence@T7",
+  "2": {
+   "from": "structure.text-structure@T7",
+   "target": "structure.text-structure@T7",
    "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    },
    "graphVersion": 2

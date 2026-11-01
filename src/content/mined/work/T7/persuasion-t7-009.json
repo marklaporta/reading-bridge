@@ -1,6 +1,7 @@
 {
  "id": "persuasion-t7-009",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -184,6 +185,232 @@
      "effort": "high"
     }
    }
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "Sentence 1 is long and complex: it compares how much it matters that Wentworth decides soon with how much it matters which sister he picks. Restating it is a natural, fair task."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "Sentence 3 hedges with sympathy for Charles Hayter. It still implies that if Henrietta's feelings have changed, the change should be made known quickly."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "'Delicacy' has several common meanings (fragility, a fine food, sensitivity). Here it clearly means sensitivity to others' feelings and conduct."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of sentence 1?",
+      "answer": "She cared less about which sister he chose than about his deciding soon.",
+      "lures": [
+       [
+        "She cared less about his deciding soon than about which sister he chose.",
+        "opposite"
+       ],
+       [
+        "She thought he should choose Henrietta because Louisa had hurt his honour.",
+        "plausible"
+       ],
+       [
+        "She feared that neither sister would make him an affectionate, good-humoured wife.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says it was 'of more consequence' that he know his own mind early than that he prefer one sister to the other."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on sentence 3, what does she most likely believe about Henrietta and Charles Hayter?",
+      "answer": "If Henrietta's feelings have changed, he should be told without delay.",
+      "lures": [
+       [
+        "Henrietta should hide her change of feelings to spare him any pain.",
+        "opposite"
+       ],
+       [
+        "Henrietta will soon realize she still prefers him to Captain Wentworth.",
+        "plausible"
+       ],
+       [
+        "Charles Hayter has behaved lightly and caused Henrietta to suffer.",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 3 says that if Henrietta was mistaken in her feelings, 'the alteration could not be understood too soon.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in sentence 3, \"delicacy\" most nearly means",
+      "answer": "sensitivity",
+      "lures": [
+       [
+        "fragility",
+        "close"
+       ],
+       [
+        "weakness",
+        "plausible"
+       ],
+       [
+        "precision",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Her delicacy 'must be pained by any lightness of conduct,' so it means a sensitive regard for proper behaviour and feelings."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain passage from Austen's Persuasion. The formal syntax is demanding but suits SAT readers aged 16 to 18. The pronoun 'she' (Anne) is never named, but that does not block any question.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "She cared less about which sister he chose than about his deciding soon.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "She thought he should choose Henrietta because Louisa had hurt his honour.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She feared that neither sister would make him an affectionate, good-humoured wife.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She cared less about his deciding soon than about which sister he chose.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "In s1, 'deemed it of more consequence that he should know his own mind early enough... than that he should prefer Henrietta to Louisa' directly supports the key. D is an exact reversal, which works well as a close-reading lure. B contradicts s2, but it still works as a lure for a sentence-1 question."
+     },
+     {
+      "n": 2,
+      "choice": "If Henrietta's feelings have changed, he should be told without delay.",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Charles Hayter has behaved lightly and caused Henrietta to suffer.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Henrietta should hide her change of feelings to spare him any pain.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Henrietta will soon realize she still prefers him to Captain Wentworth.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key rests on 'the alteration could not be understood too soon.' 'Understood' is slightly open: it could mean recognized by Henrietta herself or made clear to Charles. Making it clear to him is the strongest inference, so the key holds. B wrongly gives the 'lightness of conduct' to Charles, C is the opposite of the text, and D has no support. Optional fix: reword the key to 'If Henrietta's feelings have changed, this should be made clear as soon as possible.'"
+     },
+     {
+      "n": 3,
+      "choice": "sensitivity",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "precision",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "fragility",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "weakness",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "In s3, 'delicacy which must be pained by any lightness of conduct' shows a moral or emotional sensitivity. 'Precision' and 'fragility' are real other senses of the word, which makes them good multiple-meaning lures. 'Weakness' is a little looser but still a plausible trap."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "persuasion-t7-009#0",
+     "choice": "She cared less about which sister he chose than about his deciding soon.",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-009#2",
+     "choice": "sensitivity",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-009#1",
+     "choice": "If Henrietta's feelings have changed, he should be told without delay.",
+     "confidence": 0.75,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -197,95 +424,95 @@
     "evidence": [
      "s1"
     ],
-    "why": "Sentence 1 is long and complex: it compares how much it matters that Wentworth decides soon with how much it matters which sister he picks. Restating it is a natural, fair task."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "evidence": [
-     "s3"
-    ],
-    "why": "Sentence 3 hedges with sympathy for Charles Hayter. It still implies that if Henrietta's feelings have changed, the change should be made known quickly."
+    "why": "Sentence 1 is a long comparison ('of more consequence... than') that readers must restate in plain words."
    },
    {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s3"
     ],
-    "why": "'Delicacy' has several common meanings (fragility, a fine food, sensitivity). Here it clearly means sensitivity to others' feelings and conduct."
+    "why": "'Lightness of conduct' uses 'lightness' in a less common sense (careless or fickle behavior) that context makes clear."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "evidence": [
+     "s2"
+    ],
+    "why": "Sentence 2 directly states her view that either sister would make a good wife."
    }
   ],
   "questions": [
    {
     "skill": "sentences.sentence-meaning@T7",
     "prompt": "Which choice best states the main point of sentence 1?",
-    "answer": "She cared less about which sister he chose than about his deciding soon.",
+    "answer": "She cares more that he decides early than which sister he chooses.",
     "lures": [
      [
-      "She cared less about his deciding soon than about which sister he chose.",
-      "opposite"
+      "The sisters care more that he decides early than which one he picks.",
+      "reversed"
      ],
      [
-      "She thought he should choose Henrietta because Louisa had hurt his honour.",
-      "plausible"
+      "She believes either sister would make him an affectionate, good-humoured wife.",
+      "true-irrelevant"
      ],
      [
-      "She feared that neither sister would make him an affectionate, good-humoured wife.",
-      "word-match"
+      "She thinks which sister he chooses matters more than his timing.",
+      "reversed"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "stated",
-    "explain": "Sentence 1 says it was 'of more consequence' that he know his own mind early than that he prefer one sister to the other."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on sentence 3, what does she most likely believe about Henrietta and Charles Hayter?",
-    "answer": "If Henrietta's feelings have changed, he should be told without delay.",
-    "lures": [
-     [
-      "Henrietta should hide her change of feelings to spare him any pain.",
-      "opposite"
-     ],
-     [
-      "Henrietta will soon realize she still prefers him to Captain Wentworth.",
-      "plausible"
-     ],
-     [
-      "Charles Hayter has behaved lightly and caused Henrietta to suffer.",
-      "other-character"
-     ]
-    ],
-    "evidence": [
-     "s3"
-    ],
     "kind": "inferred",
-    "explain": "Sentence 3 says that if Henrietta was mistaken in her feelings, 'the alteration could not be understood too soon.'"
+    "explain": "Sentence 1 says it is 'of more consequence' that he know his own mind early than that he prefer one sister to the other."
    },
    {
     "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in sentence 3, \"delicacy\" most nearly means",
-    "answer": "sensitivity",
+    "prompt": "As used in sentence 3, \"lightness\" most nearly means",
+    "answer": "carelessness",
     "lures": [
      [
-      "fragility",
+      "delicacy",
+      "true-irrelevant"
+     ],
+     [
+      "conduct",
+      "scope"
+     ],
+     [
+      "cheerfulness",
       "close"
-     ],
-     [
-      "weakness",
-      "plausible"
-     ],
-     [
-      "precision",
-      "plausible"
      ]
     ],
     "evidence": [
      "s3"
     ],
     "kind": "inferred",
-    "explain": "Her delicacy 'must be pained by any lightness of conduct,' so it means a sensitive regard for proper behaviour and feelings."
+    "explain": "'Lightness of conduct' that would pain her sense of delicacy and cause suffering means careless, fickle behavior."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, what does she think of Henrietta and Louisa as possible wives for Captain Wentworth?",
+    "answer": "Either one would likely make him a loving, cheerful wife.",
+    "lures": [
+     [
+      "Captain Wentworth thinks either one would make him a loving wife.",
+      "reversed"
+     ],
+     [
+      "He should decide early so he does not endanger either one's happiness.",
+      "true-irrelevant"
+     ],
+     [
+      "Louisa would suit him better, though Henrietta would also do well.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 2 says either of them would 'in all probability' make him 'an affectionate, good-humoured wife.'"
    }
   ]
  },
@@ -300,13 +527,266 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of sentence 1?",
+    "answer": "She cares more that he decides early than which sister he chooses.",
+    "lures": [
+     [
+      "She hopes he will soon choose Louisa instead of Henrietta.",
+      "plausible"
+     ],
+     [
+      "She thinks which sister he chooses matters more than his timing.",
+      "reversed"
+     ],
+     [
+      "She wants him to decide early so he can marry Henrietta.",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 1 says it is 'of more consequence' that he know his own mind early than that he prefer one sister to the other."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 3, \"lightness\" most nearly means",
+    "answer": "carelessness",
+    "lures": [
+     [
+      "weightlessness",
+      "literal"
+     ],
+     [
+      "cheerfulness",
+      "close"
+     ],
+     [
+      "gentleness",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "'Lightness of conduct' that would pain her sense of delicacy and cause suffering means careless, fickle behavior."
+   },
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, what does she think of Henrietta and Louisa as possible wives for Captain Wentworth?",
+    "answer": "Either one would likely make him a loving, cheerful wife.",
+    "lures": [
+     [
+      "Only Louisa would likely make him a loving, cheerful wife.",
+      "plausible"
+     ],
+     [
+      "Neither one would likely make him a loving, cheerful wife.",
+      "opposite"
+     ],
+     [
+      "Either one would likely be hurt if he chose her sister.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 2 says either of them would 'in all probability' make him 'an affectionate, good-humoured wife.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "She believes either sister would make him an affectionate, good-humoured wife.",
+       "true-irrelevant"
+      ],
+      [
+       "She cares that he decides early, mainly to spare Charles Hayter's feelings.",
+       "half-right"
+      ],
+      [
+       "The sisters care more that he decides early than which one he picks.",
+       "reversed"
+      ],
+      [
+       "She thinks every courtship should be settled quickly and honorably.",
+       "scope"
+      ],
+      [
+       "She cares more that he chooses wisely than that he chooses early.",
+       "close"
+      ],
+      [
+       "She worries that his delay has already damaged his good name.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "delicacy",
+       "true-irrelevant"
+      ],
+      [
+       "sympathy",
+       "true-irrelevant"
+      ],
+      [
+       "conduct",
+       "scope"
+      ],
+      [
+       "suffering",
+       "reversed"
+      ],
+      [
+       "brightness",
+       "literal"
+      ],
+      [
+       "steadiness",
+       "opposite"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "Either one would likely make him a loving but rather dull wife.",
+       "half-right"
+      ],
+      [
+       "Captain Wentworth thinks either one would make him a loving wife.",
+       "reversed"
+      ],
+      [
+       "He should decide early so he does not endanger either one's happiness.",
+       "true-irrelevant"
+      ],
+      [
+       "Any young woman of good family would likely make him a loving wife.",
+       "scope"
+      ],
+      [
+       "Henrietta may be mistaken about her feelings for Charles Hayter.",
+       "other-character"
+      ],
+      [
+       "Louisa would suit him better, though Henrietta would also do well.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "She cares more that he chooses wisely than that he chooses early.",
+     "She thinks every courtship should be settled quickly and honorably.",
+     "She cares that he decides early, mainly to spare Charles Hayter's feelings.",
+     "She wants him to decide early so he can marry Henrietta.",
+     "The sisters care more that he decides early than which one he picks.",
+     "She hopes he will soon choose Louisa instead of Henrietta.",
+     "She thinks which sister he chooses matters more than his timing.",
+     "She worries that his delay has already damaged his good name.",
+     "She cares more that he decides early than which sister he chooses.",
+     "She believes either sister would make him an affectionate, good-humoured wife."
+    ],
+    "probs": [
+     0.03,
+     0.04,
+     0.04,
+     0.03,
+     0.08,
+     0.02,
+     0.04,
+     0.03,
+     0.62,
+     0.07
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "conduct",
+     "gentleness",
+     "brightness",
+     "delicacy",
+     "sympathy",
+     "weightlessness",
+     "suffering",
+     "carelessness",
+     "steadiness",
+     "cheerfulness"
+    ],
+    "probs": [
+     0.03,
+     0.04,
+     0.03,
+     0.04,
+     0.02,
+     0.03,
+     0.01,
+     0.6,
+     0.03,
+     0.17
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "Neither one would likely make him a loving, cheerful wife.",
+     "Any young woman of good family would likely make him a loving wife.",
+     "Henrietta may be mistaken about her feelings for Charles Hayter.",
+     "Louisa would suit him better, though Henrietta would also do well.",
+     "He should decide early so he does not endanger either one's happiness.",
+     "Captain Wentworth thinks either one would make him a loving wife.",
+     "Either one would likely make him a loving but rather dull wife.",
+     "Either one would likely make him a loving, cheerful wife.",
+     "Only Louisa would likely make him a loving, cheerful wife.",
+     "Either one would likely be hurt if he chose her sister."
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.02,
+     0.04,
+     0.04,
+     0.05,
+     0.03,
+     0.72,
+     0.03,
+     0.03
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain passage from Austen's Persuasion. The formal syntax is demanding but suits SAT readers aged 16 to 18. The pronoun 'she' (Anne) is never named, but that does not block any question.",
+  "appropriateNote": "An excerpt from Austen's Persuasion that suits SAT readers. The pronoun 'she' (Anne) is never named, but no question depends on knowing who she is.",
   "questions": [
    {
     "n": 1,
-    "choice": "She cared less about which sister he chose than about his deciding soon.",
+    "choice": "She cares more that he decides early than which sister he chooses.",
     "evidence": [
      "s1"
     ],
@@ -315,23 +795,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "She thought he should choose Henrietta because Louisa had hurt his honour.",
-      "obviousWithoutReading": false
+      "choice": "The sisters care more that he decides early than which one he picks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "She feared that neither sister would make him an affectionate, good-humoured wife.",
-      "obviousWithoutReading": false
+      "choice": "She thinks which sister he chooses matters more than his timing.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "She cared less about his deciding soon than about which sister he chose.",
-      "obviousWithoutReading": false
+      "choice": "She believes either sister would make him an affectionate, good-humoured wife.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "In s1, 'deemed it of more consequence that he should know his own mind early enough... than that he should prefer Henrietta to Louisa' directly supports the key. D is an exact reversal, which works well as a close-reading lure. B contradicts s2, but it still works as a lure for a sentence-1 question."
+    "note": "Lure A gives the view to the wrong person, and lure B reverses the priority. Lure D is true, but it comes from s2, not s1, and nearly repeats the key for Q3."
    },
    {
     "n": 2,
-    "choice": "If Henrietta's feelings have changed, he should be told without delay.",
+    "choice": "carelessness",
     "evidence": [
      "s3"
     ],
@@ -340,62 +823,60 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Charles Hayter has behaved lightly and caused Henrietta to suffer.",
-      "obviousWithoutReading": false
+      "choice": "conduct",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
      },
      {
-      "choice": "Henrietta should hide her change of feelings to spare him any pain.",
-      "obviousWithoutReading": false
+      "choice": "delicacy",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Henrietta will soon realize she still prefers him to Captain Wentworth.",
-      "obviousWithoutReading": false
+      "choice": "cheerfulness",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key rests on 'the alteration could not be understood too soon.' 'Understood' is slightly open: it could mean recognized by Henrietta herself or made clear to Charles. Making it clear to him is the strongest inference, so the key holds. B wrongly gives the 'lightness of conduct' to Charles, C is the opposite of the text, and D has no support. Optional fix: reword the key to 'If Henrietta's feelings have changed, this should be made clear as soon as possible.'"
+    "note": "'Lightness of conduct' means frivolous or fickle behavior, so 'carelessness' is a fair fit. 'Cheerfulness' is a real other meaning of the word and makes a good multiple-meaning lure. 'Conduct' is the word right next to it, not a meaning of 'lightness', so it is weak. A choice like 'fickleness' or 'frivolity' would be more exact than 'carelessness'."
    },
    {
     "n": 3,
-    "choice": "sensitivity",
+    "choice": "Either one would likely make him a loving, cheerful wife.",
     "evidence": [
-     "s3"
+     "s2"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "precision",
-      "obviousWithoutReading": false
+      "choice": "Louisa would suit him better, though Henrietta would also do well.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "fragility",
-      "obviousWithoutReading": false
+      "choice": "He should decide early so he does not endanger either one's happiness.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "weakness",
-      "obviousWithoutReading": false
+      "choice": "Captain Wentworth thinks either one would make him a loving wife.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "In s3, 'delicacy which must be pained by any lightness of conduct' shows a moral or emotional sensitivity. 'Precision' and 'fragility' are real other senses of the word, which makes them good multiple-meaning lures. 'Weakness' is a little looser but still a plausible trap."
+    "note": "Lure C differs from the key only in whose opinion it is, which makes it a good careful-reading test. Lure B is accurate to s1 but does not answer the question about them as wives. Lure A goes against s1's indifference to which sister he picks."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "persuasion-t7-009#0",
-   "choice": "She cared less about which sister he chose than about his deciding soon.",
-   "confidence": 0.3,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
    "id": "persuasion-t7-009#2",
-   "choice": "sensitivity",
-   "confidence": 0.5,
+   "choice": "Either one would likely make him a loving, cheerful wife.",
+   "confidence": 0.4,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -403,10 +884,53 @@
   },
   {
    "id": "persuasion-t7-009#1",
-   "choice": "If Henrietta's feelings have changed, he should be told without delay.",
-   "confidence": 0.75,
+   "choice": "cheerfulness",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-009#0",
+   "choice": "She cares more that he decides early than which sister he chooses.",
+   "confidence": 0.45,
+   "basis": "wording",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "persuasion-t7-009#0",
+   "choice": "She cares more that he decides early than which sister he chooses.",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-009#1",
+   "choice": "cheerfulness",
+   "confidence": 0.5,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-009#2",
+   "choice": "Either one would likely make him a loving, cheerful wife.",
+   "confidence": 0.5,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

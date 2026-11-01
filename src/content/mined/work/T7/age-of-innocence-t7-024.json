@@ -1,6 +1,7 @@
 {
  "id": "age-of-innocence-t7-024",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -231,6 +232,235 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The speaker directly states why Newland must go to Washington."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The second sentence is long and builds its reasoning through several clauses and a tag question, so it suits a paraphrase question."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The speaker addresses her mother and aunt and gives reasons that Newland should not cancel his trip. This supports an inference about what she is doing."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, why is Newland going to Washington?",
+      "answer": "to handle a patent lawsuit before the Supreme Court",
+      "lures": [
+       [
+        "to meet Ellen, who will be arriving there soon",
+        "opposite"
+       ],
+       [
+        "to bring Uncle Lovell home by tomorrow night",
+        "word-match"
+       ],
+       [
+        "to care for Granny while her health improves",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says Newland must go to Washington about a patent lawsuit coming before the Supreme Court."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of the second sentence (\"I suppose Uncle Lovell... does it?\")?",
+      "answer": "Since Uncle Lovell returns soon and Granny is recovering, Newland need not cancel his business trip.",
+      "lures": [
+       [
+        "Since Granny is still unwell, Newland ought to stay home rather than travel for the firm.",
+        "opposite"
+       ],
+       [
+        "Uncle Lovell should give up an important engagement so he can return to care for Granny.",
+        "other-character"
+       ],
+       [
+        "Since Ellen is traveling soon, Newland should delay his trip until after she has arrived.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "The speaker says Uncle Lovell will be back and Granny is improving, so it is not right to ask Newland to give up his engagement."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the passage, it can most reasonably be inferred that the speaker is",
+      "answer": "explaining to her family why Newland's absence is acceptable",
+      "lures": [
+       [
+        "objecting to Newland's decision to leave during Granny's illness",
+        "opposite"
+       ],
+       [
+        "asking Newland to postpone his journey until Ellen returns",
+        "plausible"
+       ],
+       [
+        "complaining that the firm demands too much of Newland's time",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "She turns to her mother and aunt and gives reasons that Newland should not give up his important engagement."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "to handle a patent lawsuit before the Supreme Court",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "to bring Uncle Lovell home by tomorrow night",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "to meet Ellen, who will be arriving there soon",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "to care for Granny while her health improves",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Directly stated in s1. Each lure reuses a name from the passage, so it fits the passage without being correct."
+     },
+     {
+      "n": 2,
+      "choice": "Since Uncle Lovell returns soon and Granny is recovering, Newland need not cancel his business trip.",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Since Ellen is traveling soon, Newland should delay his trip until after she has arrived.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Since Granny is still unwell, Newland ought to stay home rather than travel for the firm.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Uncle Lovell should give up an important engagement so he can return to care for Granny.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The rhetorical tag '--does it?' signals that she expects agreement that he should go. Choice B reverses her point. Choice D wrongly assigns the 'engagement' to Uncle Lovell."
+     },
+     {
+      "n": 3,
+      "choice": "explaining to her family why Newland's absence is acceptable",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "complaining that the firm demands too much of Newland's time",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "objecting to Newland's decision to leave during Granny's illness",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "asking Newland to postpone his journey until Ellen returns",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "She turns to her mother and aunt (s1) and gives reasons that justify the trip (s2). This choice overlaps somewhat with Q2's answer but remains a valid inference. In choice D, 'returns' is slightly loose, because Ellen is arriving rather than returning, but the choice is clearly wrong either way."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "age-of-innocence-t7-024#0",
+     "choice": "to handle a patent lawsuit before the Supreme Court",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "age-of-innocence-t7-024#1",
+     "choice": "Since Uncle Lovell returns soon and Granny is recovering, Newland need not cancel his business trip.",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "age-of-innocence-t7-024#2",
+     "choice": "explaining to her family why Newland's absence is acceptable",
+     "confidence": 0.45,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -244,64 +474,87 @@
     "evidence": [
      "s1"
     ],
-    "why": "The speaker directly states why Newland must go to Washington."
+    "why": "The speaker states directly why Newland must go to Washington."
    },
    {
-    "skill": "sentences.sentence-meaning@T7",
+    "skill": "characters.sequence-cause@T7",
     "evidence": [
      "s2"
     ],
-    "why": "The second sentence is long and builds its reasoning through several clauses and a tag question, so it suits a paraphrase question."
+    "why": "The speaker gives two reasons why asking Newland to stay would not seem right."
    },
    {
-    "skill": "infer.strongest-inference@T7",
+    "skill": "words.multiple-meaning@T7",
     "evidence": [
-     "s1",
      "s2"
     ],
-    "why": "The speaker addresses her mother and aunt and gives reasons that Newland should not cancel his trip. This supports an inference about what she is doing."
+    "why": "'Engagement' has several meanings, and the context 'for the firm' fixes one of them."
    }
   ],
   "questions": [
    {
     "skill": "details.key-details@T7",
     "prompt": "According to the text, why is Newland going to Washington?",
-    "answer": "to handle a patent lawsuit before the Supreme Court",
+    "answer": "to handle a patent law-suit coming before the Supreme Court",
     "lures": [
      [
-      "to meet Ellen, who will be arriving there soon",
-      "opposite"
+      "to argue the patent case himself before the Supreme Court justices",
+      "scope"
      ],
      [
-      "to bring Uncle Lovell home by tomorrow night",
-      "word-match"
+      "to handle a patent law-suit his own family has brought",
+      "half-right"
      ],
      [
-      "to care for Granny while her health improves",
-      "other-character"
+      "to meet Ellen, who is traveling to Washington as well",
+      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "Sentence 1 says Newland must go to Washington about a patent lawsuit coming before the Supreme Court."
+    "explain": "Sentence 1 says Newland is going about a patent law-suit coming up before the Supreme Court."
    },
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main point of the second sentence (\"I suppose Uncle Lovell... does it?\")?",
-    "answer": "Since Uncle Lovell returns soon and Granny is recovering, Newland need not cancel his business trip.",
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the speaker, why does it not seem right to ask Newland to give up his trip?",
+    "answer": "Uncle Lovell will be back soon, and Granny is improving",
     "lures": [
      [
-      "Since Granny is still unwell, Newland ought to stay home rather than travel for the firm.",
-      "opposite"
+      "Uncle Lovell will be back soon, and Ellen can watch Granny",
+      "half-right"
      ],
      [
-      "Uncle Lovell should give up an important engagement so he can return to care for Granny.",
-      "other-character"
+      "Granny is improving because Uncle Lovell has come back",
+      "reversed"
      ],
      [
-      "Since Ellen is traveling soon, Newland should delay his trip until after she has arrived.",
+      "her mother and aunt can care for Granny while he is away",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 2 says Uncle Lovell will be back by tomorrow night and Granny is improving so much."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the second sentence, \"engagement\" most nearly means",
+    "answer": "business duty",
+    "lures": [
+     [
+      "family obligation",
+      "reversed"
+     ],
+     [
+      "steady employment",
+      "scope"
+     ],
+     [
+      "social visit",
       "plausible"
      ]
     ],
@@ -309,32 +562,7 @@
      "s2"
     ],
     "kind": "inferred",
-    "explain": "The speaker says Uncle Lovell will be back and Granny is improving, so it is not right to ask Newland to give up his engagement."
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the passage, it can most reasonably be inferred that the speaker is",
-    "answer": "explaining to her family why Newland's absence is acceptable",
-    "lures": [
-     [
-      "objecting to Newland's decision to leave during Granny's illness",
-      "opposite"
-     ],
-     [
-      "asking Newland to postpone his journey until Ellen returns",
-      "plausible"
-     ],
-     [
-      "complaining that the firm demands too much of Newland's time",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "kind": "inferred",
-    "explain": "She turns to her mother and aunt and gives reasons that Newland should not give up his important engagement."
+    "explain": "The phrase 'an important engagement for the firm' shows it is a work duty."
    }
   ]
  },
@@ -349,13 +577,266 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, why is Newland going to Washington?",
+    "answer": "to handle a patent law-suit coming before the Supreme Court",
+    "lures": [
+     [
+      "to meet Ellen, who is traveling to Washington as well",
+      "plausible"
+     ],
+     [
+      "to bring Uncle Lovell back home in time for tomorrow night",
+      "word-match"
+     ],
+     [
+      "to find a new doctor for Granny, who has been very ill",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 1 says Newland is going about a patent law-suit coming up before the Supreme Court."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the speaker, why does it not seem right to ask Newland to give up his trip?",
+    "answer": "Uncle Lovell will be back soon, and Granny is improving",
+    "lures": [
+     [
+      "Ellen will be in Washington to help him with the case",
+      "plausible"
+     ],
+     [
+      "her mother and aunt have already agreed that he should go",
+      "plausible"
+     ],
+     [
+      "Granny has asked him not to change his plans for her",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 2 says Uncle Lovell will be back by tomorrow night and Granny is improving so much."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the second sentence, \"engagement\" most nearly means",
+    "answer": "business duty",
+    "lures": [
+     [
+      "marriage promise",
+      "plausible"
+     ],
+     [
+      "armed fight",
+      "plausible"
+     ],
+     [
+      "personal interest",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "The phrase 'an important engagement for the firm' shows it is a work duty."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "to escape the family's wish that he stay home with Granny",
+       "reversed"
+      ],
+      [
+       "because Uncle Lovell will be back home by tomorrow night",
+       "true-irrelevant"
+      ],
+      [
+       "to handle a patent law-suit his own family has brought",
+       "half-right"
+      ],
+      [
+       "to argue the patent case himself before the Supreme Court justices",
+       "scope"
+      ],
+      [
+       "because his mother and aunt insisted he represent the family",
+       "reversed"
+      ],
+      [
+       "to seek a government post in the capital after the trial",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "Uncle Lovell will be back soon, and Ellen can watch Granny",
+       "half-right"
+      ],
+      [
+       "Newland himself insists that the firm cannot spare him at all",
+       "reversed"
+      ],
+      [
+       "Newland and Ellen will cross each other on the way",
+       "true-irrelevant"
+      ],
+      [
+       "family matters should never come before a man's career",
+       "scope"
+      ],
+      [
+       "Granny is improving because Uncle Lovell has come back",
+       "reversed"
+      ],
+      [
+       "her mother and aunt can care for Granny while he is away",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "court ruling",
+       "true-irrelevant"
+      ],
+      [
+       "family obligation",
+       "reversed"
+      ],
+      [
+       "steady employment",
+       "scope"
+      ],
+      [
+       "firm's celebration",
+       "half-right"
+      ],
+      [
+       "social visit",
+       "plausible"
+      ],
+      [
+       "Washington journey",
+       "true-irrelevant"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "to handle a patent law-suit coming before the Supreme Court",
+     "to escape the family's wish that he stay home with Granny",
+     "because Uncle Lovell will be back home by tomorrow night",
+     "to seek a government post in the capital after the trial",
+     "to meet Ellen, who is traveling to Washington as well",
+     "to find a new doctor for Granny, who has been very ill",
+     "to bring Uncle Lovell back home in time for tomorrow night",
+     "to handle a patent law-suit his own family has brought",
+     "to argue the patent case himself before the Supreme Court justices",
+     "because his mother and aunt insisted he represent the family"
+    ],
+    "probs": [
+     0.5,
+     0.03,
+     0.03,
+     0.03,
+     0.03,
+     0.02,
+     0.02,
+     0.1,
+     0.22,
+     0.02
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "Newland and Ellen will cross each other on the way",
+     "Granny is improving because Uncle Lovell has come back",
+     "her mother and aunt can care for Granny while he is away",
+     "Uncle Lovell will be back soon, and Granny is improving",
+     "Granny has asked him not to change his plans for her",
+     "Newland himself insists that the firm cannot spare him at all",
+     "Ellen will be in Washington to help him with the case",
+     "family matters should never come before a man's career",
+     "Uncle Lovell will be back soon, and Ellen can watch Granny",
+     "her mother and aunt have already agreed that he should go"
+    ],
+    "probs": [
+     0.02,
+     0.06,
+     0.06,
+     0.5,
+     0.03,
+     0.04,
+     0.03,
+     0.03,
+     0.2,
+     0.03
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "personal interest",
+     "court ruling",
+     "business duty",
+     "steady employment",
+     "marriage promise",
+     "armed fight",
+     "family obligation",
+     "social visit",
+     "firm's celebration",
+     "Washington journey"
+    ],
+    "probs": [
+     0.04,
+     0.03,
+     0.5,
+     0.06,
+     0.03,
+     0.01,
+     0.2,
+     0.07,
+     0.01,
+     0.05
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
   "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "to handle a patent lawsuit before the Supreme Court",
+    "choice": "to handle a patent law-suit coming before the Supreme Court",
     "evidence": [
      "s1"
     ],
@@ -364,23 +845,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "to bring Uncle Lovell home by tomorrow night",
-      "obviousWithoutReading": false
+      "choice": "to meet Ellen, who is traveling to Washington as well",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "to meet Ellen, who will be arriving there soon",
-      "obviousWithoutReading": false
+      "choice": "to handle a patent law-suit his own family has brought",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "to care for Granny while her health improves",
-      "obviousWithoutReading": false
+      "choice": "to argue the patent case himself before the Supreme Court justices",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Directly stated in s1. Each lure reuses a name from the passage, so it fits the passage without being correct."
+    "note": "Only the first choice is supported. 'Cross each other on the way' means Ellen and Newland will miss each other, not meet. The suit is 'for the firm' (s2), not his family's. The text never says he will argue the case himself."
    },
    {
     "n": 2,
-    "choice": "Since Uncle Lovell returns soon and Granny is recovering, Newland need not cancel his business trip.",
+    "choice": "Uncle Lovell will be back soon, and Granny is improving",
     "evidence": [
      "s2"
     ],
@@ -389,25 +873,27 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Since Ellen is traveling soon, Newland should delay his trip until after she has arrived.",
-      "obviousWithoutReading": false
+      "choice": "Granny is improving because Uncle Lovell has come back",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Since Granny is still unwell, Newland ought to stay home rather than travel for the firm.",
-      "obviousWithoutReading": false
+      "choice": "her mother and aunt can care for Granny while he is away",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Uncle Lovell should give up an important engagement so he can return to care for Granny.",
-      "obviousWithoutReading": false
+      "choice": "Uncle Lovell will be back soon, and Ellen can watch Granny",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The rhetorical tag '--does it?' signals that she expects agreement that he should go. Choice B reverses her point. Choice D wrongly assigns the 'engagement' to Uncle Lovell."
+    "note": "The speaker gives two reasons in s2: Uncle Lovell will be back by tomorrow night, and Granny is improving. The first lure invents a cause-and-effect link and has Lovell already back. The mother and aunt are only listeners. Ellen is never said to be watching Granny."
    },
    {
     "n": 3,
-    "choice": "explaining to her family why Newland's absence is acceptable",
+    "choice": "business duty",
     "evidence": [
-     "s1",
      "s2"
     ],
     "oneAnswer": true,
@@ -415,19 +901,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "complaining that the firm demands too much of Newland's time",
-      "obviousWithoutReading": false
+      "choice": "steady employment",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "objecting to Newland's decision to leave during Granny's illness",
-      "obviousWithoutReading": false
+      "choice": "family obligation",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "asking Newland to postpone his journey until Ellen returns",
-      "obviousWithoutReading": false
+      "choice": "social visit",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "She turns to her mother and aunt (s1) and gives reasons that justify the trip (s2). This choice overlaps somewhat with Q2's answer but remains a valid inference. In choice D, 'returns' is slightly loose, because Ellen is arriving rather than returning, but the choice is clearly wrong either way."
+    "note": "'An important engagement for the firm' points clearly to a business duty. 'Social visit' is the common everyday meaning, and the family setting makes 'family obligation' tempting, but 'for the firm' rules both out. 'Steady employment' does not fit a single trip."
    }
   ]
  },
@@ -435,8 +924,9 @@
  "noPassage": [
   {
    "id": "age-of-innocence-t7-024#0",
-   "choice": "to handle a patent lawsuit before the Supreme Court",
-   "confidence": 0.6,
+   "choice": "to handle a patent law-suit coming before the Supreme Court",
+   "confidence": 0.5,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -444,8 +934,9 @@
   },
   {
    "id": "age-of-innocence-t7-024#1",
-   "choice": "Since Uncle Lovell returns soon and Granny is recovering, Newland need not cancel his business trip.",
-   "confidence": 0.6,
+   "choice": "Uncle Lovell will be back soon, and Granny is improving",
+   "confidence": 0.5,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -453,10 +944,43 @@
   },
   {
    "id": "age-of-innocence-t7-024#2",
-   "choice": "explaining to her family why Newland's absence is acceptable",
-   "confidence": 0.45,
+   "choice": "business duty",
+   "confidence": 0.6,
+   "basis": "recall",
    "model": {
-    "model": "opus",
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "age-of-innocence-t7-024#0",
+   "choice": "to handle a patent law-suit coming before the Supreme Court",
+   "confidence": 0.5,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "age-of-innocence-t7-024#1",
+   "choice": "Uncle Lovell will be back soon, and Ellen can watch Granny",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "age-of-innocence-t7-024#2",
+   "choice": "business duty",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

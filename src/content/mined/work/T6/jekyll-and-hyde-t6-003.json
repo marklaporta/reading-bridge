@@ -1,6 +1,7 @@
 {
  "id": "jekyll-and-hyde-t6-003",
  "band": "T6",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -230,6 +231,237 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T6",
+      "evidence": [
+       "s11"
+      ],
+      "why": "The text states plainly what the inspector pulled from the ashes."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "evidence": [
+       "s10",
+       "s11",
+       "s12"
+      ],
+      "why": "Ransacked rooms, burned papers and a fled owner support one strong conclusion."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T6",
+      "evidence": [
+       "s11"
+      ],
+      "why": "A long, multi-clause sentence that can be restated plainly."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T6",
+      "prompt": "According to the text, what did the inspector find among the ashes on the hearth?",
+      "answer": "The butt end of a green cheque book",
+      "lures": [
+       [
+        "The other half of a broken walking stick",
+        "word-match"
+       ],
+       [
+        "A pile of several thousand gold pounds",
+        "plausible"
+       ],
+       [
+        "An elegant silver plate and fine napery",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s11"
+      ],
+      "kind": "stated",
+      "explain": "Sentence s11 says the inspector disinterred the butt end of a green cheque book from the embers."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "Which conclusion does the text most strongly support?",
+      "answer": "Hyde left his rooms suddenly and tried to destroy evidence.",
+      "lures": [
+       [
+        "Hyde meant to stay in the house for a long time.",
+        "opposite"
+       ],
+       [
+        "Hyde was too poor to keep his rooms in order.",
+        "plausible"
+       ],
+       [
+        "Hyde came back to the rooms to hide his money.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s10",
+       "s11",
+       "s12"
+      ],
+      "kind": "inferred",
+      "explain": "The hurriedly ransacked rooms and the pile of grey ashes from burned papers show a rushed attempt to destroy evidence before leaving."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T6",
+      "prompt": "What does sentence [s11] mean?",
+      "answer": "The inspector found evidence that survived the fire, which confirmed his suspicions and pleased him.",
+      "lures": [
+       [
+        "The inspector burned the cheque book and stick to cover up his own suspicions.",
+        "opposite"
+       ],
+       [
+        "The inspector was upset that the fire had destroyed every scrap of paper.",
+        "opposite"
+       ],
+       [
+        "The inspector hid the cheque book behind the door so nobody would find it.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s11"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence says the surviving cheque book and the stick clinched his suspicions, and he declared himself delighted."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The butt end of a green cheque book",
+      "evidence": [
+       "s11"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "An elegant silver plate and fine napery",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The other half of a broken walking stick",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A pile of several thousand gold pounds",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The stick's other half was found behind the door (s11), not in the ashes; only the cheque book butt came from the embers."
+     },
+     {
+      "n": 2,
+      "choice": "Hyde left his rooms suddenly and tried to destroy evidence.",
+      "evidence": [
+       "s10",
+       "s11"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Hyde came back to the rooms to hide his money.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Hyde meant to stay in the house for a long time.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Hyde was too poor to keep his rooms in order.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Hurried ransacking, burned papers, and inside-out pockets point to a sudden departure and attempt to destroy evidence."
+     },
+     {
+      "n": 3,
+      "choice": "The inspector found evidence that survived the fire, which confirmed his suspicions and pleased him.",
+      "evidence": [
+       "s11"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The inspector hid the cheque book behind the door so nobody would find it.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The inspector was upset that the fire had destroyed every scrap of paper.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The inspector burned the cheque book and stick to cover up his own suspicions.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "jekyll-and-hyde-t6-003#2",
+     "choice": "The inspector found evidence that survived the fire, which confirmed his suspicions and pleased him.",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "jekyll-and-hyde-t6-003#0",
+     "choice": "The butt end of a green cheque book",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "jekyll-and-hyde-t6-003#1",
+     "choice": "Hyde left his rooms suddenly and tried to destroy evidence.",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -241,101 +473,105 @@
    {
     "skill": "details.key-details@T6",
     "evidence": [
-     "s11"
+     "s8"
     ],
-    "why": "The text states plainly what the inspector pulled from the ashes."
+    "why": "Sentence 8 states plainly how much of the house Mr. Hyde used and how those rooms were furnished, which supports a fair 'according to the text' question."
+   },
+   {
+    "skill": "sentences.linking-words@T6",
+    "evidence": [
+     "s9",
+     "s10"
+    ],
+    "why": "'However' in sentence 10 sets the ransacked state of the rooms against the fine furnishings described just before it."
    },
    {
     "skill": "infer.strongest-inference@T6",
     "evidence": [
-     "s10",
-     "s11",
-     "s12"
+     "s1",
+     "s3",
+     "s4",
+     "s6"
     ],
-    "why": "Ransacked rooms, burned papers and a fled owner support one strong conclusion."
-   },
-   {
-    "skill": "sentences.sentence-meaning@T6",
-    "evidence": [
-     "s11"
-    ],
-    "why": "A long, multi-clause sentence that can be restated plainly."
+    "why": "The woman's 'odious joy' at Hyde being in trouble and the inspector's remark let readers infer how she feels about Hyde, though the text never says so directly."
    }
   ],
   "questions": [
    {
     "skill": "details.key-details@T6",
-    "prompt": "According to the text, what did the inspector find among the ashes on the hearth?",
-    "answer": "The butt end of a green cheque book",
+    "prompt": "According to the text, how much of the house had Mr. Hyde used?",
+    "answer": "only a couple of rooms, which were well furnished",
     "lures": [
      [
-      "The other half of a broken walking stick",
-      "word-match"
+      "only a couple of rooms, which Jekyll had furnished for him",
+      "half-right"
      ],
      [
-      "A pile of several thousand gold pounds",
-      "plausible"
+      "only a couple of rooms, which were bare and dusty",
+      "half-right"
      ],
      [
-      "An elegant silver plate and fine napery",
-      "other-character"
+      "the whole house, furnished with luxury and good taste",
+      "scope"
      ]
     ],
     "evidence": [
-     "s11"
+     "s8"
     ],
     "kind": "stated",
-    "explain": "Sentence s11 says the inspector disinterred the butt end of a green cheque book from the embers."
+    "explain": "Sentence 8 says Hyde 'had only used a couple of rooms' that were 'furnished with luxury and good taste.'"
    },
    {
-    "skill": "infer.strongest-inference@T6",
-    "prompt": "Which conclusion does the text most strongly support?",
-    "answer": "Hyde left his rooms suddenly and tried to destroy evidence.",
+    "skill": "sentences.linking-words@T6",
+    "prompt": "In sentence 10, what does the word 'however' show?",
+    "answer": "The rooms' messy state contrasts with their fine furnishings.",
     "lures": [
      [
-      "Hyde meant to stay in the house for a long time.",
-      "opposite"
+      "The rooms' messy state shows the furnishings were cheap.",
+      "half-right"
      ],
      [
-      "Hyde was too poor to keep his rooms in order.",
-      "plausible"
+      "The rooms were searched because their furnishings were so fine.",
+      "reversed"
      ],
      [
-      "Hyde came back to the rooms to hide his money.",
+      "The rooms' fine furnishings were wrecked beyond repair.",
       "close"
      ]
     ],
     "evidence": [
-     "s10",
-     "s11",
-     "s12"
+     "s9",
+     "s10"
     ],
     "kind": "inferred",
-    "explain": "The hurriedly ransacked rooms and the pile of grey ashes from burned papers show a rushed attempt to destroy evidence before leaving."
+    "explain": "Sentence 9 describes elegant furnishings, and 'however' in sentence 10 turns to the rooms being 'recently and hurriedly ransacked.'"
    },
    {
-    "skill": "sentences.sentence-meaning@T6",
-    "prompt": "What does sentence [s11] mean?",
-    "answer": "The inspector found evidence that survived the fire, which confirmed his suspicions and pleased him.",
+    "skill": "infer.strongest-inference@T6",
+    "prompt": "Which conclusion about the old woman's feelings toward Mr. Hyde does the text support most strongly?",
+    "answer": "She dislikes him and is pleased to hear he is in trouble.",
     "lures": [
      [
-      "The inspector burned the cheque book and stick to cover up his own suspicions.",
-      "opposite"
+      "She dislikes him and fears he will punish her for talking.",
+      "half-right"
      ],
      [
-      "The inspector was upset that the fire had destroyed every scrap of paper.",
-      "opposite"
+      "She dislikes him but refuses to let the men search.",
+      "half-right"
      ],
      [
-      "The inspector hid the cheque book behind the door so nobody would find it.",
-      "word-match"
+      "She is fond of him and is worried about his safety.",
+      "opposite"
      ]
     ],
     "evidence": [
-     "s11"
+     "s1",
+     "s3",
+     "s4",
+     "s6"
     ],
     "kind": "inferred",
-    "explain": "The sentence says the surviving cheque book and the stick clinched his suspicions, and he declared himself delighted."
+    "explain": "Her 'flash of odious joy' at 'he is in trouble!' and the inspector's remark that Hyde isn't 'very popular' show she dislikes him, while she still asks 'What has he done?'"
    }
   ]
  },
@@ -350,103 +586,364 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "details.key-details@T6",
+    "prompt": "According to the text, how much of the house had Mr. Hyde used?",
+    "answer": "only a couple of rooms, which were well furnished",
+    "lures": [
+     [
+      "nearly every room, all of them plainly furnished",
+      "opposite"
+     ],
+     [
+      "only a couple of rooms, which were bare and dusty",
+      "half-right"
+     ],
+     [
+      "the whole house, which he shared with the old woman",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 8 says Hyde 'had only used a couple of rooms' that were 'furnished with luxury and good taste.'"
+   },
+   {
+    "skill": "sentences.linking-words@T6",
+    "prompt": "In sentence 10, what does the word 'however' show?",
+    "answer": "The rooms' messy state contrasts with their fine furnishings.",
+    "lures": [
+     [
+      "The rooms were searched because their furnishings were so fine.",
+      "reversed"
+     ],
+     [
+      "The rooms' messy state happened long before the men arrived.",
+      "opposite"
+     ],
+     [
+      "The picture on the wall was a gift from Henry Jekyll.",
+      "true-irrelevant"
+     ]
+    ],
+    "evidence": [
+     "s9",
+     "s10"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 9 describes elegant furnishings, and 'however' in sentence 10 turns to the rooms being 'recently and hurriedly ransacked.'"
+   },
+   {
+    "skill": "infer.strongest-inference@T6",
+    "prompt": "Which conclusion about the old woman's feelings toward Mr. Hyde does the text support most strongly?",
+    "answer": "She dislikes him and is pleased to hear he is in trouble.",
+    "lures": [
+     [
+      "She is fond of him and is worried about his safety.",
+      "opposite"
+     ],
+     [
+      "She already knows exactly which crime he has committed.",
+      "plausible"
+     ],
+     [
+      "She dislikes him but refuses to let the men search.",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s3",
+     "s4",
+     "s6"
+    ],
+    "kind": "inferred",
+    "explain": "Her 'flash of odious joy' at 'he is in trouble!' and the inspector's remark that Hyde isn't 'very popular' show she dislikes him, while she still asks 'What has he done?'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "the hearth, where many papers had been burned",
+       "true-irrelevant"
+      ],
+      [
+       "the whole house, furnished with luxury and good taste",
+       "scope"
+      ],
+      [
+       "only a couple of rooms, which Jekyll had furnished for him",
+       "half-right"
+      ],
+      [
+       "most rooms, leaving only a couple for the old woman",
+       "reversed"
+      ],
+      [
+       "a single room, used mainly for storing his papers",
+       "plausible"
+      ],
+      [
+       "about half the rooms, which were well furnished",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "The inspector found part of a green cheque book.",
+       "true-irrelevant"
+      ],
+      [
+       "Everything in the passage contrasts with what came before.",
+       "scope"
+      ],
+      [
+       "The rooms' messy state shows the furnishings were cheap.",
+       "half-right"
+      ],
+      [
+       "The fine furnishings were added after the rooms were searched.",
+       "reversed"
+      ],
+      [
+       "The inspector is surprised Hyde lived in such comfort.",
+       "plausible"
+      ],
+      [
+       "The rooms' fine furnishings were wrecked beyond repair.",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "She is the only person still living in the house.",
+       "true-irrelevant"
+      ],
+      [
+       "She dislikes everyone, including Utterson and the inspector.",
+       "scope"
+      ],
+      [
+       "She dislikes him and fears he will punish her for talking.",
+       "half-right"
+      ],
+      [
+       "He dislikes her and is pleased to hear she is in trouble.",
+       "reversed"
+      ],
+      [
+       "She is mildly curious about him but feels little either way.",
+       "close"
+      ],
+      [
+       "The text does not show how she feels about him.",
+       "not-in-text"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
    {
     "n": 1,
-    "choice": "The butt end of a green cheque book",
-    "evidence": [
-     "s11"
+    "options": [
+     "the whole house, which he shared with the old woman",
+     "a single room, used mainly for storing his papers",
+     "the hearth, where many papers had been burned",
+     "nearly every room, all of them plainly furnished",
+     "the whole house, furnished with luxury and good taste",
+     "only a couple of rooms, which Jekyll had furnished for him",
+     "about half the rooms, which were well furnished",
+     "most rooms, leaving only a couple for the old woman",
+     "only a couple of rooms, which were bare and dusty",
+     "only a couple of rooms, which were well furnished"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "An elegant silver plate and fine napery",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The other half of a broken walking stick",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "A pile of several thousand gold pounds",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The stick's other half was found behind the door (s11), not in the ashes; only the cheque book butt came from the embers."
+    "probs": [
+     0.01,
+     0.02,
+     0.02,
+     0.01,
+     0.03,
+     0.08,
+     0.03,
+     0.02,
+     0.03,
+     0.75
+    ]
    },
    {
     "n": 2,
-    "choice": "Hyde left his rooms suddenly and tried to destroy evidence.",
-    "evidence": [
-     "s10",
-     "s11"
+    "options": [
+     "The inspector is surprised Hyde lived in such comfort.",
+     "Everything in the passage contrasts with what came before.",
+     "The picture on the wall was a gift from Henry Jekyll.",
+     "The rooms' messy state happened long before the men arrived.",
+     "The rooms' messy state contrasts with their fine furnishings.",
+     "The rooms' messy state shows the furnishings were cheap.",
+     "The rooms' fine furnishings were wrecked beyond repair.",
+     "The rooms were searched because their furnishings were so fine.",
+     "The inspector found part of a green cheque book.",
+     "The fine furnishings were added after the rooms were searched."
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Hyde came back to the rooms to hide his money.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Hyde meant to stay in the house for a long time.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Hyde was too poor to keep his rooms in order.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Hurried ransacking, burned papers, and inside-out pockets point to a sudden departure and attempt to destroy evidence."
+    "probs": [
+     0.03,
+     0.02,
+     0.01,
+     0.03,
+     0.8,
+     0.03,
+     0.04,
+     0.02,
+     0.01,
+     0.01
+    ]
    },
    {
     "n": 3,
-    "choice": "The inspector found evidence that survived the fire, which confirmed his suspicions and pleased him.",
+    "options": [
+     "The text does not show how she feels about him.",
+     "He dislikes her and is pleased to hear she is in trouble.",
+     "She dislikes him but refuses to let the men search.",
+     "She already knows exactly which crime he has committed.",
+     "She is mildly curious about him but feels little either way.",
+     "She dislikes him and fears he will punish her for talking.",
+     "She dislikes him and is pleased to hear he is in trouble.",
+     "She is fond of him and is worried about his safety.",
+     "She is the only person still living in the house.",
+     "She dislikes everyone, including Utterson and the inspector."
+    ],
+    "probs": [
+     0.02,
+     0.01,
+     0.03,
+     0.01,
+     0.03,
+     0.06,
+     0.78,
+     0.03,
+     0.01,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The passage is from Stevenson's 'Strange Case of Dr Jekyll and Mr Hyde'. It mentions a murder and a police search but nothing graphic, so it suits ages 14 to 16.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "only a couple of rooms, which were well furnished",
     "evidence": [
-     "s11"
+     "s8",
+     "s9"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The inspector hid the cheque book behind the door so nobody would find it.",
-      "obviousWithoutReading": false
+      "choice": "the whole house, furnished with luxury and good taste",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The inspector was upset that the fire had destroyed every scrap of paper.",
-      "obviousWithoutReading": false
+      "choice": "only a couple of rooms, which Jekyll had furnished for him",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The inspector burned the cheque book and stick to cover up his own suspicions.",
-      "obviousWithoutReading": false
+      "choice": "only a couple of rooms, which were bare and dusty",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": ""
+    "note": "Strong lures. 'The whole extent of the house' in s8 makes the first lure tempting. The Jekyll lure is wrong for two reasons: only the picture is linked to Jekyll, and only as Utterson's guess ('as Utterson supposed'), not as fact."
+   },
+   {
+    "n": 2,
+    "choice": "The rooms' messy state contrasts with their fine furnishings.",
+    "evidence": [
+     "s9",
+     "s10"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "The rooms' messy state shows the furnishings were cheap.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "The rooms' fine furnishings were wrecked beyond repair.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "The rooms were searched because their furnishings were so fine.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The word 'contrasts' appears only in the key, and contrast is what 'however' signals. A test-savvy student could match the two without reading. Consider rewording the key, for example 'The rooms' fine furnishings are set against their ransacked state.'"
+   },
+   {
+    "n": 3,
+    "choice": "She dislikes him and is pleased to hear he is in trouble.",
+    "evidence": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "She dislikes him but refuses to let the men search.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "She dislikes him and fears he will punish her for talking.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "She is fond of him and is worried about his safety.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "'A flash of odious joy' makes the answer nearly explicit, so the inference load is light. Readers this age may not know 'odious', but the word 'joy' still carries the meaning. The 'fond of him' lure catches readers who take 'he is in trouble! What has he done?' as concern."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "jekyll-and-hyde-t6-003#2",
-   "choice": "The inspector found evidence that survived the fire, which confirmed his suspicions and pleased him.",
-   "confidence": 0.6,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
    "id": "jekyll-and-hyde-t6-003#0",
-   "choice": "The butt end of a green cheque book",
-   "confidence": 0.4,
+   "choice": "only a couple of rooms, which were well furnished",
+   "confidence": 0.5,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -454,10 +951,53 @@
   },
   {
    "id": "jekyll-and-hyde-t6-003#1",
-   "choice": "Hyde left his rooms suddenly and tried to destroy evidence.",
-   "confidence": 0.85,
+   "choice": "The rooms' messy state contrasts with their fine furnishings.",
+   "confidence": 0.82,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "jekyll-and-hyde-t6-003#2",
+   "choice": "She dislikes him and is pleased to hear he is in trouble.",
+   "confidence": 0.88,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "jekyll-and-hyde-t6-003#0",
+   "choice": "only a couple of rooms, which were well furnished",
+   "confidence": 0.6,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "jekyll-and-hyde-t6-003#1",
+   "choice": "The rooms' messy state contrasts with their fine furnishings.",
+   "confidence": 0.8,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "jekyll-and-hyde-t6-003#2",
+   "choice": "She dislikes him and fears he will punish her for talking.",
+   "confidence": 0.5,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

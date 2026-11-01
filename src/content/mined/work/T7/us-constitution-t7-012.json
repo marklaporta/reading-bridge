@@ -1,6 +1,7 @@
 {
  "id": "us-constitution-t7-012",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -227,6 +228,232 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The single long, formal sentence grants a power and then limits it, so a paraphrase question is natural."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Work' is used in an older sense meaning 'cause' or 'bring about,' not 'labor.'"
+     },
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence states when forfeiture is allowed, which supports a direct detail question."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of the sentence?",
+      "answer": "Congress sets treason's punishment, but certain penalties cannot outlast the guilty person's life.",
+      "lures": [
+       [
+        "Congress sets treason's punishment, and its penalties may continue after the guilty person dies.",
+        "opposite"
+       ],
+       [
+        "Courts set treason's punishment, but Congress may limit how long its penalties last.",
+        "plausible"
+       ],
+       [
+        "Congress must punish treason with the loss of property during the guilty person's life.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence gives Congress the power to punish treason, and the word 'but' introduces a limit tied to 'the Life of the Person attainted.'"
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the text, \"work\" most nearly means",
+      "answer": "cause",
+      "lures": [
+       [
+        "labor",
+        "plausible"
+       ],
+       [
+        "operate",
+        "close"
+       ],
+       [
+        "succeed",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "An attainder that does not 'work Corruption of Blood' is one that does not cause or bring about that result."
+     },
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, forfeiture as a punishment for treason is allowed only",
+      "answer": "during the life of the person attainted",
+      "lures": [
+       [
+        "after the death of the person attainted",
+        "opposite"
+       ],
+       [
+        "when Congress has declared a war",
+        "plausible"
+       ],
+       [
+        "against the family of the person attainted",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says there is no forfeiture 'except during the Life of the Person attainted.'"
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Article III, Section 3 of the U.S. Constitution, public domain. Founding documents are standard SAT material. 'Attainder' and 'Corruption of Blood' are hard terms, but students can still answer every question without defining them.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Congress sets treason's punishment, but certain penalties cannot outlast the guilty person's life.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Congress sets treason's punishment, and its penalties may continue after the guilty person dies.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Courts set treason's punishment, but Congress may limit how long its penalties last.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Congress must punish treason with the loss of property during the guilty person's life.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only the correct choice keeps both parts of the sentence: Congress's power, and the limit that penalties end with the person's life. The first lure reverses the limit, the second gives the power to courts, and the fourth turns permission into a requirement."
+     },
+     {
+      "n": 2,
+      "choice": "cause",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "labor",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "succeed",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "operate",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Work Corruption of Blood, or Forfeiture' means to bring about or cause these results. 'Operate' is the closest lure but does not take an object the way 'work' does here, so it does not fit. This is a good test of a word with several meanings."
+     },
+     {
+      "n": 3,
+      "choice": "during the life of the person attainted",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "after the death of the person attainted",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "against the family of the person attainted",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "when Congress has declared a war",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The correct answer nearly copies the text's wording ('except during the Life of the Person attainted'), so this question is easy for this age. It also overlaps with Q1's correct answer, so a student who gets one right gets a hint for the other. 'When Congress has declared a war' is off-topic and weaker than the other lures, but it is still plausible to someone who has not read the text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "us-constitution-t7-012#0",
+     "choice": "Congress sets treason's punishment, but certain penalties cannot outlast the guilty person's life.",
+     "confidence": 0.8,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "us-constitution-t7-012#1",
+     "choice": "cause",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "us-constitution-t7-012#2",
+     "choice": "during the life of the person attainted",
+     "confidence": 0.8,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -240,95 +467,95 @@
     "evidence": [
      "s1"
     ],
-    "why": "The single long, formal sentence grants a power and then limits it, so a paraphrase question is natural."
+    "why": "The single long, old-fashioned sentence gives a power and then limits it, so a reader can be asked to restate it plainly."
    },
    {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "'Work' is used in an older sense meaning 'cause' or 'bring about,' not 'labor.'"
+    "why": "In 'shall work Corruption of Blood,' the word 'work' means 'cause' or 'bring about,' not its everyday meaning of 'labor.'"
    },
    {
-    "skill": "details.key-details@T7",
+    "skill": "sentences.linking-words@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence states when forfeiture is allowed, which supports a direct detail question."
+    "why": "The word 'but' turns from a power given to Congress to a limit on that power."
    }
   ],
   "questions": [
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main point of the sentence?",
-    "answer": "Congress sets treason's punishment, but certain penalties cannot outlast the guilty person's life.",
+    "prompt": "Which choice best states the meaning of the sentence?",
+    "answer": "Congress may set the penalty for treason, but taking property is allowed only during the guilty person's life.",
     "lures": [
      [
-      "Congress sets treason's punishment, and its penalties may continue after the guilty person dies.",
-      "opposite"
+      "Congress may set the penalty for treason, but taking property is allowed only after the guilty person's death.",
+      "reversed"
      ],
      [
-      "Courts set treason's punishment, but Congress may limit how long its penalties last.",
-      "plausible"
+      "The courts may set the penalty for treason, but taking property is allowed only during the guilty person's life.",
+      "reversed"
      ],
      [
-      "Congress must punish treason with the loss of property during the guilty person's life.",
-      "word-match"
+      "Congress may set the penalty for treason, but it may never take any of a traitor's property.",
+      "close"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The sentence gives Congress the power to punish treason, and the word 'but' introduces a limit tied to 'the Life of the Person attainted.'"
+    "explain": "The sentence gives Congress the power to punish treason but forbids forfeiture 'except during the Life of the Person attainted.'"
    },
    {
     "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the text, \"work\" most nearly means",
+    "prompt": "As used in the text, the word \"work\" in \"shall work Corruption of Blood\" most nearly means",
     "answer": "cause",
     "lures": [
      [
-      "labor",
-      "plausible"
+      "punish",
+      "true-irrelevant"
+     ],
+     [
+      "require",
+      "scope"
      ],
      [
       "operate",
       "close"
-     ],
-     [
-      "succeed",
-      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "An attainder that does not 'work Corruption of Blood' is one that does not cause or bring about that result."
+    "explain": "The sentence says a treason judgment may not bring about Corruption of Blood, so 'work' means 'cause.'"
    },
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, forfeiture as a punishment for treason is allowed only",
-    "answer": "during the life of the person attainted",
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In the sentence, the word \"but\" mainly introduces",
+    "answer": "a limit on the power just given to Congress",
     "lures": [
      [
-      "after the death of the person attainted",
-      "opposite"
+      "a limit on Congress that forbids any loss of property at all",
+      "half-right"
      ],
      [
-      "when Congress has declared a war",
-      "plausible"
+      "a limit on every power the Constitution gives to Congress",
+      "scope"
      ],
      [
-      "against the family of the person attainted",
-      "close"
+      "a limit placed on the guilty person rather than on Congress",
+      "reversed"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "stated",
-    "explain": "The text says there is no forfeiture 'except during the Life of the Person attainted.'"
+    "kind": "inferred",
+    "explain": "After 'but,' the sentence says what a treason punishment may not do, which limits Congress's power."
    }
   ]
  },
@@ -343,13 +570,266 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the meaning of the sentence?",
+    "answer": "Congress may set the penalty for treason, but taking property is allowed only during the guilty person's life.",
+    "lures": [
+     [
+      "Congress may set the penalty for treason, and the guilty person's property may be taken forever.",
+      "opposite"
+     ],
+     [
+      "The courts may set the penalty for treason, but taking property is allowed only during the guilty person's life.",
+      "reversed"
+     ],
+     [
+      "Congress may define treason, but no one can be found guilty of it without two witnesses.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence gives Congress the power to punish treason but forbids forfeiture 'except during the Life of the Person attainted.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the text, the word \"work\" in \"shall work Corruption of Blood\" most nearly means",
+    "answer": "cause",
+    "lures": [
+     [
+      "labor",
+      "plausible"
+     ],
+     [
+      "operate",
+      "close"
+     ],
+     [
+      "earn",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The sentence says a treason judgment may not bring about Corruption of Blood, so 'work' means 'cause.'"
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In the sentence, the word \"but\" mainly introduces",
+    "answer": "a limit on the power just given to Congress",
+    "lures": [
+     [
+      "the reason that power was given to Congress",
+      "plausible"
+     ],
+     [
+      "an example of a punishment Congress may choose",
+      "word-match"
+     ],
+     [
+      "a power added to the one just given to Congress",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "After 'but,' the sentence says what a treason punishment may not do, which limits Congress's power."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Congress may set the penalty for treason, but taking property is allowed only after the guilty person's death.",
+       "reversed"
+      ],
+      [
+       "Congress may set the penalty for treason, but the guilty person's heirs must share in that penalty.",
+       "half-right"
+      ],
+      [
+       "Congress may set the penalty for every federal crime, but taking property is allowed only during life.",
+       "scope"
+      ],
+      [
+       "The sentence uses old legal terms such as attainder, corruption of blood, and forfeiture.",
+       "true-irrelevant"
+      ],
+      [
+       "Congress may set the penalty for treason, but it may never take any of a traitor's property.",
+       "close"
+      ],
+      [
+       "Congress may punish treason only by death, and no lighter penalty is allowed.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "prevent",
+       "reversed"
+      ],
+      [
+       "punish",
+       "true-irrelevant"
+      ],
+      [
+       "require",
+       "scope"
+      ],
+      [
+       "allow",
+       "scope"
+      ],
+      [
+       "function",
+       "literal"
+      ],
+      [
+       "forfeit",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "a limit placed on the guilty person rather than on Congress",
+       "reversed"
+      ],
+      [
+       "a limit on Congress that forbids any loss of property at all",
+       "half-right"
+      ],
+      [
+       "a limit on every power the Constitution gives to Congress",
+       "scope"
+      ],
+      [
+       "the old legal terms used for punishing a convicted traitor",
+       "true-irrelevant"
+      ],
+      [
+       "a statement that the power just given to Congress has no limits",
+       "opposite"
+      ],
+      [
+       "a definition of the crime that Congress is allowed to punish",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Congress may define treason, but no one can be found guilty of it without two witnesses.",
+     "Congress may punish treason only by death, and no lighter penalty is allowed.",
+     "The sentence uses old legal terms such as attainder, corruption of blood, and forfeiture.",
+     "Congress may set the penalty for treason, but it may never take any of a traitor's property.",
+     "Congress may set the penalty for treason, but taking property is allowed only after the guilty person's death.",
+     "Congress may set the penalty for every federal crime, but taking property is allowed only during life.",
+     "Congress may set the penalty for treason, but taking property is allowed only during the guilty person's life.",
+     "Congress may set the penalty for treason, and the guilty person's property may be taken forever.",
+     "The courts may set the penalty for treason, but taking property is allowed only during the guilty person's life.",
+     "Congress may set the penalty for treason, but the guilty person's heirs must share in that penalty."
+    ],
+    "probs": [
+     0.01,
+     0.01,
+     0.01,
+     0.03,
+     0.04,
+     0.02,
+     0.82,
+     0.01,
+     0.03,
+     0.02
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "earn",
+     "allow",
+     "cause",
+     "labor",
+     "require",
+     "punish",
+     "function",
+     "operate",
+     "forfeit",
+     "prevent"
+    ],
+    "probs": [
+     0.01,
+     0.02,
+     0.85,
+     0.01,
+     0.02,
+     0.02,
+     0.01,
+     0.03,
+     0.02,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "a limit on the power just given to Congress",
+     "a power added to the one just given to Congress",
+     "a limit on every power the Constitution gives to Congress",
+     "the old legal terms used for punishing a convicted traitor",
+     "a definition of the crime that Congress is allowed to punish",
+     "a statement that the power just given to Congress has no limits",
+     "a limit on Congress that forbids any loss of property at all",
+     "a limit placed on the guilty person rather than on Congress",
+     "an example of a punishment Congress may choose",
+     "the reason that power was given to Congress"
+    ],
+    "probs": [
+     0.86,
+     0.01,
+     0.03,
+     0.02,
+     0.01,
+     0.01,
+     0.03,
+     0.02,
+     0.005,
+     0.005
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Article III, Section 3 of the U.S. Constitution, public domain. Founding documents are standard SAT material. 'Attainder' and 'Corruption of Blood' are hard terms, but students can still answer every question without defining them.",
+  "appropriateNote": "This is a real founding-document passage (U.S. Constitution, Art. III, Sec. 3), which suits SAT practice. 'Attainder' and 'Corruption of Blood' are archaic legal terms that may puzzle some 16–18 readers, but none of the questions depends on defining them, so they should not block comprehension.",
   "questions": [
    {
     "n": 1,
-    "choice": "Congress sets treason's punishment, but certain penalties cannot outlast the guilty person's life.",
+    "choice": "Congress may set the penalty for treason, but taking property is allowed only during the guilty person's life.",
     "evidence": [
      "s1"
     ],
@@ -358,19 +838,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Congress sets treason's punishment, and its penalties may continue after the guilty person dies.",
-      "obviousWithoutReading": false
+      "choice": "Congress may set the penalty for treason, but it may never take any of a traitor's property.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Courts set treason's punishment, but Congress may limit how long its penalties last.",
-      "obviousWithoutReading": false
+      "choice": "Congress may set the penalty for treason, but taking property is allowed only after the guilty person's death.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Congress must punish treason with the loss of property during the guilty person's life.",
-      "obviousWithoutReading": false
+      "choice": "The courts may set the penalty for treason, but taking property is allowed only during the guilty person's life.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "Only the correct choice keeps both parts of the sentence: Congress's power, and the limit that penalties end with the person's life. The first lure reverses the limit, the second gives the power to courts, and the fourth turns permission into a requirement."
+    "note": "The key leaves out the 'Corruption of Blood' clause, but 'best states' covers that simplification. A comes from stopping at 'no...Forfeiture' and missing the 'except' clause. B reverses 'during the Life.' D is ruled out by 'The Congress shall have power,' though a careful reader would not fall for it. 'Forfeiture' becomes 'taking property' here; that is accurate, but it asks the reader to know the term."
    },
    {
     "n": 2,
@@ -383,23 +866,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "labor",
-      "obviousWithoutReading": false
+      "choice": "require",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "succeed",
-      "obviousWithoutReading": false
+      "choice": "punish",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
       "choice": "operate",
-      "obviousWithoutReading": false
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "'Work Corruption of Blood, or Forfeiture' means to bring about or cause these results. 'Operate' is the closest lure but does not take an object the way 'work' does here, so it does not fit. This is a good test of a word with several meanings."
+    "note": "'Work' here means bring about or produce, so 'cause' is the only fit. 'Operate' is the most common everyday meaning of 'work' and makes a good multiple-meaning distractor. 'Punish' tempts because the sentence is about punishment. None of the choices gives itself away without the text."
    },
    {
     "n": 3,
-    "choice": "during the life of the person attainted",
+    "choice": "a limit on the power just given to Congress",
     "evidence": [
      "s1"
     ],
@@ -408,48 +894,86 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "after the death of the person attainted",
-      "obviousWithoutReading": false
+      "choice": "a limit on every power the Constitution gives to Congress",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "against the family of the person attainted",
-      "obviousWithoutReading": false
+      "choice": "a limit on Congress that forbids any loss of property at all",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "when Congress has declared a war",
-      "obviousWithoutReading": false
+      "choice": "a limit placed on the guilty person rather than on Congress",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The correct answer nearly copies the text's wording ('except during the Life of the Person attainted'), so this question is easy for this age. It also overlaps with Q1's correct answer, so a student who gets one right gets a hint for the other. 'When Congress has declared a war' is off-topic and weaker than the other lures, but it is still plausible to someone who has not read the text."
+    "note": "'But' qualifies the power to declare the punishment of treason by restricting what that punishment may do. B overgeneralizes past this one clause. C repeats the misreading that ignores 'except during the Life.' D tempts because the clause names 'the Person attainted,' but the restriction falls on the punishment Congress may set, not on the person. A test-wise reader might be wary of the absolute 'every' in B and 'any...at all' in C, but neither is absurd."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "us-constitution-t7-012#0",
-   "choice": "Congress sets treason's punishment, but certain penalties cannot outlast the guilty person's life.",
+   "id": "us-constitution-t7-012#1",
+   "choice": "cause",
    "confidence": 0.8,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "us-constitution-t7-012#0",
+   "choice": "Congress may set the penalty for treason, but taking property is allowed only during the guilty person's life.",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "us-constitution-t7-012#2",
+   "choice": "a limit on the power just given to Congress",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "us-constitution-t7-012#0",
+   "choice": "Congress may set the penalty for treason, but taking property is allowed only during the guilty person's life.",
+   "confidence": 0.7,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   },
   {
    "id": "us-constitution-t7-012#1",
    "choice": "cause",
-   "confidence": 0.4,
+   "confidence": 0.8,
+   "basis": "knowledge",
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "medium"
    }
   },
   {
    "id": "us-constitution-t7-012#2",
-   "choice": "during the life of the person attainted",
+   "choice": "a limit on the power just given to Congress",
    "confidence": 0.8,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "medium"
    }
   }

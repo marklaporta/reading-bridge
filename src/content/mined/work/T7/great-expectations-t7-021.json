@@ -1,6 +1,7 @@
 {
  "id": "great-expectations-t7-021",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -227,6 +228,234 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence 2 states plainly what the guest asks for before bed."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "why": "The narrator helps politely, but his blood running cold shows a hidden unease the reader must infer."
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The idiom 'my blood again ran cold' shapes a tone of dread and does not mean a literal chill."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, what does the guest ask the narrator for before going to bed?",
+      "answer": "some of the narrator's linen to wear the next morning",
+      "lures": [
+       [
+        "a candle to light his way up the staircase",
+        "plausible"
+       ],
+       [
+        "a key to lock the door of Herbert's room",
+        "word-match"
+       ],
+       [
+        "something to eat and drink before going to sleep",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 says he asked for some of the narrator's 'gentleman's linen' to put on in the morning."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the passage, the narrator's feelings toward his guest are best described as",
+      "answer": "uneasy and fearful, though outwardly helpful",
+      "lures": [
+       [
+        "warm and openly glad to have him there",
+        "opposite"
+       ],
+       [
+        "bored and indifferent to his comfort",
+        "plausible"
+       ],
+       [
+        "annoyed that he must lend out his linen",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "He lays out the linen for the guest, yet his blood 'ran cold' at the guest's touch, which shows fear behind his polite actions."
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "prompt": "In sentence 3, the phrase \"my blood again ran cold\" mainly serves to",
+      "answer": "convey the narrator's dread at the guest's touch",
+      "lures": [
+       [
+        "show that Herbert's room was cold at night",
+        "literal"
+       ],
+       [
+        "suggest that the narrator had fallen ill",
+        "plausible"
+       ],
+       [
+        "convey the narrator's delight at the friendly gesture",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "The phrase comes right as the guest takes both his hands, so it expresses the narrator's horror and is not about real cold."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain excerpt from Dickens's Great Expectations. The content is mild and the vocabulary suits readers aged 16-18. The phrase \"gentleman's linen\" is old-fashioned, but the context makes it understandable.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "some of the narrator's linen to wear the next morning",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "a candle to light his way up the staircase",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "a key to lock the door of Herbert's room",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "something to eat and drink before going to sleep",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Sentence 2 states this directly. All three lures are things a bedtime guest might plausibly ask for, so they work well."
+     },
+     {
+      "n": 2,
+      "choice": "uneasy and fearful, though outwardly helpful",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "annoyed that he must lend out his linen",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "bored and indifferent to his comfort",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "warm and openly glad to have him there",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "\"My blood again ran cold\" supports the fear. The narrator bringing out the linen and laying it ready supports the outward helpfulness. Both points come from s3, so only one choice is defensible. This question rests on the same phrase as Q3, so the two overlap. A student who answers one correctly is likely to answer the other correctly too."
+     },
+     {
+      "n": 3,
+      "choice": "convey the narrator's dread at the guest's touch",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "convey the narrator's delight at the friendly gesture",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "suggest that the narrator had fallen ill",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "show that Herbert's room was cold at night",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "The prompt quotes the phrase, and most students this age know the idiom \"blood ran cold\" means fear. So many could answer this from the idiom alone without using the passage. The \"room was cold\" lure is a literal misreading that readers this age would dismiss easily. It would be stronger to replace it with a passage-based lure, such as dread caused by the guest's request for linen rather than by his touch. That would make the question depend on what triggers the reaction in s3. The question also repeats the evidence used in Q2."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-021#0",
+     "choice": "something to eat and drink before going to sleep",
+     "confidence": 0.2,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-021#2",
+     "choice": "convey the narrator's dread at the guest's touch",
+     "confidence": 0.75,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-021#1",
+     "choice": "uneasy and fearful, though outwardly helpful",
+     "confidence": 0.8,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -240,7 +469,14 @@
     "evidence": [
      "s2"
     ],
-    "why": "Sentence 2 states plainly what the guest asks for before bed."
+    "why": "Sentence 2 states plainly what the man asks the narrator for before bed."
+   },
+   {
+    "skill": "words.word-choice@T7",
+    "evidence": [
+     "s3"
+    ],
+    "why": "The figurative phrase 'my blood again ran cold' sets a tone of dread that a reader must interpret rather than read literally."
    },
    {
     "skill": "infer.strongest-inference@T7",
@@ -248,32 +484,25 @@
      "s2",
      "s3"
     ],
-    "why": "The narrator helps politely, but his blood running cold shows a hidden unease the reader must infer."
-   },
-   {
-    "skill": "words.word-choice@T7",
-    "evidence": [
-     "s3"
-    ],
-    "why": "The idiom 'my blood again ran cold' shapes a tone of dread and does not mean a literal chill."
+    "why": "The narrator never names his feeling about the man's warmth, but his cold reaction to the handclasp supports a clear conclusion."
    }
   ],
   "questions": [
    {
     "skill": "details.key-details@T7",
-    "prompt": "According to the text, what does the guest ask the narrator for before going to bed?",
+    "prompt": "According to the text, what does the man ask the narrator for before going to bed?",
     "answer": "some of the narrator's linen to wear the next morning",
     "lures": [
      [
-      "a candle to light his way up the staircase",
-      "plausible"
+      "some of the narrator's linen to keep for himself afterward",
+      "half-right"
      ],
      [
-      "a key to lock the door of Herbert's room",
-      "word-match"
+      "a full gentleman's suit of clothes for the next morning",
+      "scope"
      ],
      [
-      "something to eat and drink before going to sleep",
+      "a promise that the narrator would wake him early",
       "plausible"
      ]
     ],
@@ -281,24 +510,48 @@
      "s2"
     ],
     "kind": "stated",
-    "explain": "Sentence 2 says he asked for some of the narrator's 'gentleman's linen' to put on in the morning."
+    "explain": "Sentence 2 says he asked for some of the narrator's \"gentleman's linen\" to put on in the morning."
+   },
+   {
+    "skill": "words.word-choice@T7",
+    "prompt": "As used in sentence 3, the phrase \"my blood again ran cold\" mainly suggests that the narrator",
+    "answer": "feels a sudden dread when the man touches him",
+    "lures": [
+     [
+      "feels dread about everything that has happened that day",
+      "scope"
+     ],
+     [
+      "feels a sudden dread when the man refuses his linen",
+      "half-right"
+     ],
+     [
+      "grows chilled because the room is shut off",
+      "literal"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "The narrator's blood runs cold at the moment the man takes him by both hands, which signals fear or dread, not actual cold."
    },
    {
     "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the passage, the narrator's feelings toward his guest are best described as",
-    "answer": "uneasy and fearful, though outwardly helpful",
+    "prompt": "Based on the passage, which conclusion is most strongly supported?",
+    "answer": "The narrator is uneasy when the man shows him warmth.",
     "lures": [
      [
-      "warm and openly glad to have him there",
+      "The man is uneasy when the narrator shows him warmth.",
+      "reversed"
+     ],
+     [
+      "The narrator is uneasy, so he sends the man away that night.",
+      "half-right"
+     ],
+     [
+      "The narrator gladly returns the man's warm good-night.",
       "opposite"
-     ],
-     [
-      "bored and indifferent to his comfort",
-      "plausible"
-     ],
-     [
-      "annoyed that he must lend out his linen",
-      "word-match"
      ]
     ],
     "evidence": [
@@ -306,31 +559,7 @@
      "s3"
     ],
     "kind": "inferred",
-    "explain": "He lays out the linen for the guest, yet his blood 'ran cold' at the guest's touch, which shows fear behind his polite actions."
-   },
-   {
-    "skill": "words.word-choice@T7",
-    "prompt": "In sentence 3, the phrase \"my blood again ran cold\" mainly serves to",
-    "answer": "convey the narrator's dread at the guest's touch",
-    "lures": [
-     [
-      "show that Herbert's room was cold at night",
-      "literal"
-     ],
-     [
-      "suggest that the narrator had fallen ill",
-      "plausible"
-     ],
-     [
-      "convey the narrator's delight at the friendly gesture",
-      "opposite"
-     ]
-    ],
-    "evidence": [
-     "s3"
-    ],
-    "kind": "inferred",
-    "explain": "The phrase comes right as the guest takes both his hands, so it expresses the narrator's horror and is not about real cold."
+    "explain": "The narrator helps the man, but his blood runs cold when the man warmly takes both his hands, which shows he is uneasy."
    }
   ]
  },
@@ -345,9 +574,263 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, what does the man ask the narrator for before going to bed?",
+    "answer": "some of the narrator's linen to wear the next morning",
+    "lures": [
+     [
+      "a room shut off from the staircase for the night",
+      "true-irrelevant"
+     ],
+     [
+      "a promise that the narrator would wake him early",
+      "plausible"
+     ],
+     [
+      "some money to buy gentleman's clothes in the morning",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 2 says he asked for some of the narrator's \"gentleman's linen\" to put on in the morning."
+   },
+   {
+    "skill": "words.word-choice@T7",
+    "prompt": "As used in sentence 3, the phrase \"my blood again ran cold\" mainly suggests that the narrator",
+    "answer": "feels a sudden dread when the man touches him",
+    "lures": [
+     [
+      "grows chilled because the room is shut off",
+      "literal"
+     ],
+     [
+      "feels warm fondness as they say good-night",
+      "opposite"
+     ],
+     [
+      "grows tired after their long talk that night",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "The narrator's blood runs cold at the moment the man takes him by both hands, which signals fear or dread, not actual cold."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on the passage, which conclusion is most strongly supported?",
+    "answer": "The narrator is uneasy when the man shows him warmth.",
+    "lures": [
+     [
+      "The narrator gladly returns the man's warm good-night.",
+      "opposite"
+     ],
+     [
+      "The man is uneasy about sleeping in the narrator's rooms.",
+      "reversed"
+     ],
+     [
+      "The man is too proud to accept the narrator's help.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "The narrator helps the man, but his blood runs cold when the man warmly takes both his hands, which shows he is uneasy."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "a good-night clasp of both of the narrator's hands",
+       "true-irrelevant"
+      ],
+      [
+       "a full gentleman's suit of clothes for the next morning",
+       "scope"
+      ],
+      [
+       "some of the narrator's linen to keep for himself afterward",
+       "half-right"
+      ],
+      [
+       "a chance to lend the narrator his own linen for morning",
+       "reversed"
+      ],
+      [
+       "an answer on whether the narrator would go to bed soon",
+       "reversed"
+      ],
+      [
+       "a candle to light his way down the staircase at night",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "lays out linen for the man to wear in the morning",
+       "true-irrelevant"
+      ],
+      [
+       "feels dread about everything that has happened that day",
+       "scope"
+      ],
+      [
+       "feels a sudden dread when the man refuses his linen",
+       "half-right"
+      ],
+      [
+       "makes the man feel dread by taking both his hands",
+       "reversed"
+      ],
+      [
+       "feels mild annoyance at the man's late-night request",
+       "close"
+      ],
+      [
+       "feels relief that their long conversation is finally over",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "The narrator is uneasy with anyone who stays in his rooms.",
+       "scope"
+      ],
+      [
+       "The narrator is uneasy only about lending out his linen.",
+       "scope"
+      ],
+      [
+       "The narrator is uneasy, so he sends the man away that night.",
+       "half-right"
+      ],
+      [
+       "The man is uneasy when the narrator shows him warmth.",
+       "reversed"
+      ],
+      [
+       "The two men have just become close and trusted friends.",
+       "plausible"
+      ],
+      [
+       "The narrator is indifferent when the man shows him warmth.",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "a chance to lend the narrator his own linen for morning",
+     "some of the narrator's linen to wear the next morning",
+     "a promise that the narrator would wake him early",
+     "a candle to light his way down the staircase at night",
+     "some of the narrator's linen to keep for himself afterward",
+     "a full gentleman's suit of clothes for the next morning",
+     "a good-night clasp of both of the narrator's hands",
+     "a room shut off from the staircase for the night",
+     "some money to buy gentleman's clothes in the morning",
+     "an answer on whether the narrator would go to bed soon"
+    ],
+    "probs": [
+     0.02,
+     0.8,
+     0.02,
+     0.02,
+     0.04,
+     0.03,
+     0.02,
+     0.01,
+     0.02,
+     0.02
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "feels dread about everything that has happened that day",
+     "feels a sudden dread when the man refuses his linen",
+     "grows chilled because the room is shut off",
+     "feels relief that their long conversation is finally over",
+     "lays out linen for the man to wear in the morning",
+     "feels warm fondness as they say good-night",
+     "feels a sudden dread when the man touches him",
+     "grows tired after their long talk that night",
+     "feels mild annoyance at the man's late-night request",
+     "makes the man feel dread by taking both his hands"
+    ],
+    "probs": [
+     0.08,
+     0.03,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.8,
+     0.01,
+     0.02,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "The narrator is uneasy when the man shows him warmth.",
+     "The narrator is uneasy, so he sends the man away that night.",
+     "The narrator is uneasy only about lending out his linen.",
+     "The narrator is indifferent when the man shows him warmth.",
+     "The man is uneasy when the narrator shows him warmth.",
+     "The narrator gladly returns the man's warm good-night.",
+     "The man is too proud to accept the narrator's help.",
+     "The man is uneasy about sleeping in the narrator's rooms.",
+     "The two men have just become close and trusted friends.",
+     "The narrator is uneasy with anyone who stays in his rooms."
+    ],
+    "probs": [
+     0.8,
+     0.03,
+     0.02,
+     0.02,
+     0.04,
+     0.02,
+     0.01,
+     0.02,
+     0.02,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain excerpt from Dickens's Great Expectations. The content is mild and the vocabulary suits readers aged 16-18. The phrase \"gentleman's linen\" is old-fashioned, but the context makes it understandable.",
+  "appropriateNote": "Public-domain passage (Dickens, Great Expectations) suits ages 16-18. Some wording is dated, such as \"gentleman's linen\" and the long first sentence, but it is understandable at this level. In s1, \"him\" could briefly be misread as Herbert because the room is Herbert's. The questions avoid this by saying \"the man\".",
   "questions": [
    {
     "n": 1,
@@ -360,23 +843,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "a candle to light his way up the staircase",
-      "obviousWithoutReading": false
+      "choice": "a promise that the narrator would wake him early",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "a key to lock the door of Herbert's room",
-      "obviousWithoutReading": false
+      "choice": "some of the narrator's linen to keep for himself afterward",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "something to eat and drink before going to sleep",
-      "obviousWithoutReading": false
+      "choice": "a full gentleman's suit of clothes for the next morning",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Sentence 2 states this directly. All three lures are things a bedtime guest might plausibly ask for, so they work well."
+    "note": "s2 says the linen is \"to put on in the morning\". Choice C wrongly adds \"keep afterward\". Choice D inflates \"gentleman's linen\" into a full suit. Both are good near-miss lures. Choice B has no basis in the text and is weak but acceptable."
    },
    {
     "n": 2,
-    "choice": "uneasy and fearful, though outwardly helpful",
+    "choice": "feels a sudden dread when the man touches him",
     "evidence": [
      "s3"
     ],
@@ -385,23 +871,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "annoyed that he must lend out his linen",
-      "obviousWithoutReading": false
+      "choice": "feels dread about everything that has happened that day",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "bored and indifferent to his comfort",
-      "obviousWithoutReading": false
+      "choice": "feels a sudden dread when the man refuses his linen",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "warm and openly glad to have him there",
-      "obviousWithoutReading": false
+      "choice": "grows chilled because the room is shut off",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
      }
     ],
-    "note": "\"My blood again ran cold\" supports the fear. The narrator bringing out the linen and laying it ready supports the outward helpfulness. Both points come from s3, so only one choice is defensible. This question rests on the same phrase as Q3, so the two overlap. A student who answers one correctly is likely to answer the other correctly too."
+    "note": "The phrase is tied directly to \"when he again took me by both hands\". Choice A is a good lure because \"again\" hints at earlier dread, but the trigger here is the touch. Choice B contradicts s3: the man accepts the linen. Choice C is a literal reading of the idiom. A test-wise student who knows \"blood ran cold\" means fear can rule it out without the passage. It may still catch careless readers who connect it to the shut-off room in s1. Note that this correct answer largely gives away Q3's answer, so the two items cue each other."
    },
    {
     "n": 3,
-    "choice": "convey the narrator's dread at the guest's touch",
+    "choice": "The narrator is uneasy when the man shows him warmth.",
     "evidence": [
      "s3"
     ],
@@ -410,19 +899,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "convey the narrator's delight at the friendly gesture",
-      "obviousWithoutReading": false
+      "choice": "The narrator is uneasy, so he sends the man away that night.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "suggest that the narrator had fallen ill",
-      "obviousWithoutReading": false
+      "choice": "The man is uneasy when the narrator shows him warmth.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "show that Herbert's room was cold at night",
-      "obviousWithoutReading": true
+      "choice": "The narrator gladly returns the man's warm good-night.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The prompt quotes the phrase, and most students this age know the idiom \"blood ran cold\" means fear. So many could answer this from the idiom alone without using the passage. The \"room was cold\" lure is a literal misreading that readers this age would dismiss easily. It would be stronger to replace it with a passage-based lure, such as dread caused by the guest's request for linen rather than by his touch. That would make the question depend on what triggers the reaction in s3. The question also repeats the evidence used in Q2."
+    "note": "The man's warm gesture (taking both hands for good-night) makes the narrator's blood run cold, so the narrator is uneasy. Choice B adds an unsupported and contradicted action: the narrator lays out linen and the man goes to bed in the rooms. Choice C swaps the roles. Choice D reverses the narrator's feeling. The item overlaps heavily with Q2. Consider testing a different inference, for example that the man plans to stay the night, which s2 supports."
    }
   ]
  },
@@ -430,17 +922,9 @@
  "noPassage": [
   {
    "id": "great-expectations-t7-021#0",
-   "choice": "something to eat and drink before going to sleep",
-   "confidence": 0.2,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "great-expectations-t7-021#2",
-   "choice": "convey the narrator's dread at the guest's touch",
-   "confidence": 0.75,
+   "choice": "some of the narrator's linen to wear the next morning",
+   "confidence": 0.4,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -448,10 +932,53 @@
   },
   {
    "id": "great-expectations-t7-021#1",
-   "choice": "uneasy and fearful, though outwardly helpful",
-   "confidence": 0.8,
+   "choice": "feels a sudden dread when the man touches him",
+   "confidence": 0.3,
+   "basis": "guess",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-021#2",
+   "choice": "The narrator is uneasy when the man shows him warmth.",
+   "confidence": 0.7,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "great-expectations-t7-021#0",
+   "choice": "some of the narrator's linen to wear the next morning",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-021#1",
+   "choice": "feels a sudden dread when the man touches him",
+   "confidence": 0.45,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-021#2",
+   "choice": "The narrator is uneasy when the man shows him warmth.",
+   "confidence": 0.5,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

@@ -1,6 +1,7 @@
 {
  "id": "frankenstein-t6-006",
  "band": "T6",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -238,116 +239,364 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T6",
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "why": "The text states plainly when and where the family walked, allowing a fair when/where question."
+     },
+     {
+      "skill": "central.main-idea@T6",
+      "evidence": [
+       "s7",
+       "s8",
+       "s9",
+       "s10"
+      ],
+      "why": "The letter is mostly about breaking terrible news, which can be summarized as its central point."
+     },
+     {
+      "skill": "structure.text-structure@T6",
+      "evidence": [
+       "s10"
+      ],
+      "why": "Sentence s10 clearly functions as a hinge from the announcement to the account of events."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T6",
+      "prompt": "According to the text, when did the family take their walk?",
+      "answer": "On Thursday, the seventh of May",
+      "lures": [
+       [
+        "On Monday, the first of May",
+        "close"
+       ],
+       [
+        "On a cold winter's morning",
+        "opposite"
+       ],
+       [
+        "On a stormy night in June",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "kind": "stated",
+      "explain": "Sentence s11 says the walk was 'Last Thursday (May 7th),' and s12 notes the warm evening."
+     },
+     {
+      "skill": "central.main-idea@T6",
+      "prompt": "What is the letter from Victor's father mainly about?",
+      "answer": "Breaking the news that William has been murdered",
+      "lures": [
+       [
+        "Fixing the exact date of Victor's return home",
+        "too-narrow"
+       ],
+       [
+        "Describing a pleasant family walk outdoors",
+        "too-narrow"
+       ],
+       [
+        "Explaining why the father could not write sooner",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s7",
+       "s8",
+       "s9",
+       "s10"
+      ],
+      "kind": "inferred",
+      "explain": "The father warns of 'horrible tidings' (s7) and then states William 'is murdered' (s8–s9), which the whole letter leads up to."
+     },
+     {
+      "skill": "structure.text-structure@T6",
+      "prompt": "What does sentence [s10] do in the letter?",
+      "answer": "It signals a shift to telling how the events happened",
+      "lures": [
+       [
+        "It offers comfort and consolation to Victor",
+        "opposite"
+       ],
+       [
+        "It describes how gentle and gay William was",
+        "other-character"
+       ],
+       [
+        "It fixes the date Victor should return home",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s10"
+      ],
+      "kind": "inferred",
+      "explain": "In s10 the father says he will not console but 'simply relate the circumstances,' moving the letter into the account of events."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Questions suit ages 14-16 and rest on the public-domain text.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "On Thursday, the seventh of May",
+      "evidence": [
+       "s11"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "On a stormy night in June",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "On a cold winter's morning",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "On Monday, the first of May",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s11 explicitly dates the walk."
+     },
+     {
+      "n": 2,
+      "choice": "Breaking the news that William has been murdered",
+      "evidence": [
+       "s8",
+       "s9"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Explaining why the father could not write sooner",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Fixing the exact date of Victor's return home",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Describing a pleasant family walk outdoors",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The letter's central purpose is to convey William's murder; other options are minor or rejected details."
+     },
+     {
+      "n": 3,
+      "choice": "It signals a shift to telling how the events happened",
+      "evidence": [
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It fixes the date Victor should return home",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It offers comfort and consolation to Victor",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It describes how gentle and gay William was",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s10 refuses to console and promises to relate the circumstances, marking a structural transition."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "frankenstein-t6-006#0",
+     "choice": "On Thursday, the seventh of May",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "frankenstein-t6-006#1",
+     "choice": "Breaking the news that William has been murdered",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "frankenstein-t6-006#2",
+     "choice": "It signals a shift to telling how the events happened",
+     "confidence": 0.4,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "retag": {
+    "2": {
+     "from": "structure.text-structure@T6",
+     "target": "structure.text-structure@T6",
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "The letter reports that a young child has been murdered. The tone is grief, and no violence is described, so it suits ages 14 to 16."
+   ]
   },
   "skills": [
    {
-    "skill": "details.key-details@T6",
+    "skill": "words.non-literal@T6",
     "evidence": [
-     "s11",
-     "s12"
+     "s2",
+     "s3",
+     "s4"
     ],
-    "why": "The text states plainly when and where the family walked, allowing a fair when/where question."
-   },
-   {
-    "skill": "central.main-idea@T6",
-    "evidence": [
-     "s7",
-     "s8",
-     "s9",
-     "s10"
-    ],
-    "why": "The letter is mostly about breaking terrible news, which can be summarized as its central point."
+    "why": "The phrase 'a cruel kindness' cannot mean what it literally says. Sentences 2 and 4 show that a short, gentle note would leave Victor unprepared for a shock."
    },
    {
     "skill": "structure.text-structure@T6",
     "evidence": [
-     "s10"
+     "s9",
+     "s10",
+     "s11"
     ],
-    "why": "Sentence s10 clearly functions as a hinge from the announcement to the account of events."
+    "why": "Sentence 10 turns the letter from emotional outburst to a step-by-step account of the evening, which makes a clear 'what does this sentence do' question."
+   },
+   {
+    "skill": "details.key-details@T6",
+    "evidence": [
+     "s15"
+    ],
+    "why": "Sentence 15 states exactly what Ernest told the family about William, a clear 'what happened' detail."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T6",
-    "prompt": "According to the text, when did the family take their walk?",
-    "answer": "On Thursday, the seventh of May",
+    "skill": "words.non-literal@T6",
+    "prompt": "In his letter, the father says that writing only a few lines \"would be a cruel kindness.\" What does he mean?",
+    "answer": "A short note would seem kind but leave Victor unready for the shock",
     "lures": [
      [
-      "On Monday, the first of May",
-      "close"
+      "A short note would seem kind but would make Victor return too soon",
+      "half-right"
      ],
      [
-      "On a cold winter's morning",
-      "opposite"
+      "A long letter would seem kind but would only deepen Victor's grief",
+      "reversed"
      ],
      [
-      "On a stormy night in June",
-      "plausible"
+      "Writing briefly would be gentle, but Victor would think his father cold",
+      "half-right"
      ]
     ],
     "evidence": [
-     "s11",
-     "s12"
-    ],
-    "kind": "stated",
-    "explain": "Sentence s11 says the walk was 'Last Thursday (May 7th),' and s12 notes the warm evening."
-   },
-   {
-    "skill": "central.main-idea@T6",
-    "prompt": "What is the letter from Victor's father mainly about?",
-    "answer": "Breaking the news that William has been murdered",
-    "lures": [
-     [
-      "Fixing the exact date of Victor's return home",
-      "too-narrow"
-     ],
-     [
-      "Describing a pleasant family walk outdoors",
-      "too-narrow"
-     ],
-     [
-      "Explaining why the father could not write sooner",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s7",
-     "s8",
-     "s9",
-     "s10"
+     "s2",
+     "s3",
+     "s4"
     ],
     "kind": "inferred",
-    "explain": "The father warns of 'horrible tidings' (s7) and then states William 'is murdered' (s8–s9), which the whole letter leads up to."
+    "explain": "Sentences 2 to 4 show the father fears Victor would come home expecting joy and find 'tears and wretchedness' instead."
    },
    {
     "skill": "structure.text-structure@T6",
-    "prompt": "What does sentence [s10] do in the letter?",
-    "answer": "It signals a shift to telling how the events happened",
+    "prompt": "What does sentence 10 (\"I will not attempt to console you; but will simply relate the circumstances of the transaction\") do in the letter?",
+    "answer": "It shifts from grief to a plain account of events",
     "lures": [
      [
-      "It offers comfort and consolation to Victor",
-      "opposite"
+      "It shifts from a plain account of events to open grief",
+      "reversed"
      ],
      [
-      "It describes how gentle and gay William was",
-      "other-character"
+      "It shows the father's love for William's smiles and gentle ways",
+      "true-irrelevant"
      ],
      [
-      "It fixes the date Victor should return home",
-      "other-character"
+      "It warns Victor that the details ahead are too painful to read",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s10"
+     "s9",
+     "s10",
+     "s11"
     ],
     "kind": "inferred",
-    "explain": "In s10 the father says he will not console but 'simply relate the circumstances,' moving the letter into the account of events."
+    "explain": "After the outburst in sentence 9, the father says he will just tell what happened, and sentence 11 begins that account with the walk."
+   },
+   {
+    "skill": "details.key-details@T6",
+    "prompt": "According to the letter, what did Ernest tell the family when he came back?",
+    "answer": "that William had run off to hide and never came back",
+    "lures": [
+     [
+      "that William had run off to hide and then gone home alone",
+      "half-right"
+     ],
+     [
+      "that he had been playing with his brother before dusk fell",
+      "scope"
+     ],
+     [
+      "that Ernest had run off to hide and William searched for him",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s15"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 15 says William 'had run away to hide himself' and that Ernest searched and waited, 'but that he did not return.'"
    }
   ]
  },
@@ -362,14 +611,304 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "words.non-literal@T6",
+    "prompt": "In his letter, the father says that writing only a few lines \"would be a cruel kindness.\" What does he mean?",
+    "answer": "A short note would seem kind but leave Victor unready for the shock",
+    "lures": [
+     [
+      "A short note would be rude because Victor deserves a long letter",
+      "plausible"
+     ],
+     [
+      "Telling Victor the truth at all would be cruel, so he will hide it",
+      "opposite"
+     ],
+     [
+      "Victor has been cruel by staying away, yet the family stays kind",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "Sentences 2 to 4 show the father fears Victor would come home expecting joy and find 'tears and wretchedness' instead."
+   },
+   {
+    "skill": "structure.text-structure@T6",
+    "prompt": "What does sentence 10 (\"I will not attempt to console you; but will simply relate the circumstances of the transaction\") do in the letter?",
+    "answer": "It shifts from grief to a plain account of events",
+    "lures": [
+     [
+      "It comforts Victor by saying William is now at peace",
+      "opposite"
+     ],
+     [
+      "It reveals who the father believes is guilty of the murder",
+      "plausible"
+     ],
+     [
+      "It repeats the shocking news that William has been murdered",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s9",
+     "s10",
+     "s11"
+    ],
+    "kind": "inferred",
+    "explain": "After the outburst in sentence 9, the father says he will just tell what happened, and sentence 11 begins that account with the walk."
+   },
+   {
+    "skill": "details.key-details@T6",
+    "prompt": "According to the letter, what did Ernest tell the family when he came back?",
+    "answer": "that William had run off to hide and never came back",
+    "lures": [
+     [
+      "that William had walked home ahead of the rest",
+      "plausible"
+     ],
+     [
+      "that a stranger had led William away from the park",
+      "plausible"
+     ],
+     [
+      "that the two boys had gotten lost together in the dark",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s15"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 15 says William 'had run away to hide himself' and that Ernest searched and waited, 'but that he did not return.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Victor has been waiting impatiently for news of when to come home",
+       "true-irrelevant"
+      ],
+      [
+       "Bad news always hurts, however gently or briefly it is delivered",
+       "scope"
+      ],
+      [
+       "A short note would seem kind but would make Victor return too soon",
+       "half-right"
+      ],
+      [
+       "A long letter would seem kind but would only deepen Victor's grief",
+       "reversed"
+      ],
+      [
+       "Writing briefly would be gentle, but Victor would think his father cold",
+       "half-right"
+      ],
+      [
+       "A short note would be kind because Victor dislikes long, sad letters",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "It shows the father's love for William's smiles and gentle ways",
+       "true-irrelevant"
+      ],
+      [
+       "It tells the whole story of how William came to be murdered",
+       "scope"
+      ],
+      [
+       "It shifts from grief to blaming Victor for being away so long",
+       "half-right"
+      ],
+      [
+       "It shifts from a plain account of events to open grief",
+       "reversed"
+      ],
+      [
+       "It warns Victor that the details ahead are too painful to read",
+       "plausible"
+      ],
+      [
+       "It explains the transaction the father made in Plainpalais",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "that the evening was warm and the walk ran longer than usual",
+       "true-irrelevant"
+      ],
+      [
+       "that he had been playing with his brother before dusk fell",
+       "scope"
+      ],
+      [
+       "that William had run off to hide and then gone home alone",
+       "half-right"
+      ],
+      [
+       "that Ernest had run off to hide and William searched for him",
+       "reversed"
+      ],
+      [
+       "that he had rested on a seat waiting for the others to return",
+       "other-character"
+      ],
+      [
+       "that he had heard William cry out somewhere in the dark",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "A short note would seem kind but leave Victor unready for the shock",
+     "A short note would be rude because Victor deserves a long letter",
+     "A long letter would seem kind but would only deepen Victor's grief",
+     "Telling Victor the truth at all would be cruel, so he will hide it",
+     "Victor has been cruel by staying away, yet the family stays kind",
+     "Victor has been waiting impatiently for news of when to come home",
+     "Bad news always hurts, however gently or briefly it is delivered",
+     "A short note would seem kind but would make Victor return too soon",
+     "Writing briefly would be gentle, but Victor would think his father cold",
+     "A short note would be kind because Victor dislikes long, sad letters"
+    ],
+    "probs": [
+     0.8,
+     0.02,
+     0.03,
+     0.02,
+     0.01,
+     0.02,
+     0.02,
+     0.04,
+     0.03,
+     0.01
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "It shifts from grief to blaming Victor for being away so long",
+     "It shifts from grief to a plain account of events",
+     "It warns Victor that the details ahead are too painful to read",
+     "It shows the father's love for William's smiles and gentle ways",
+     "It shifts from a plain account of events to open grief",
+     "It comforts Victor by saying William is now at peace",
+     "It tells the whole story of how William came to be murdered",
+     "It explains the transaction the father made in Plainpalais",
+     "It reveals who the father believes is guilty of the murder",
+     "It repeats the shocking news that William has been murdered"
+    ],
+    "probs": [
+     0.01,
+     0.9,
+     0.02,
+     0.01,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.005,
+     0.005
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "that a stranger had led William away from the park",
+     "that he had been playing with his brother before dusk fell",
+     "that William had run off to hide and never came back",
+     "that Ernest had run off to hide and William searched for him",
+     "that he had heard William cry out somewhere in the dark",
+     "that he had rested on a seat waiting for the others to return",
+     "that William had walked home ahead of the rest",
+     "that the evening was warm and the walk ran longer than usual",
+     "that the two boys had gotten lost together in the dark",
+     "that William had run off to hide and then gone home alone"
+    ],
+    "probs": [
+     0.01,
+     0.03,
+     0.85,
+     0.02,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.04
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Questions suit ages 14-16 and rest on the public-domain text.",
+  "appropriateNote": "A passage from Frankenstein. It reports a child's murder without graphic detail, which suits grades 9–10. The old-fashioned wording ('rendered you callous', 'transaction') is readable at this level.",
   "questions": [
    {
     "n": 1,
-    "choice": "On Thursday, the seventh of May",
+    "choice": "A short note would seem kind but leave Victor unready for the shock",
     "evidence": [
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "A long letter would seem kind but would only deepen Victor's grief",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "A short note would seem kind but would make Victor return too soon",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Writing briefly would be gentle, but Victor would think his father cold",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "s2 says a brief note would only give the date. s4 says Victor would then expect a glad welcome and find tears instead. So the 'kindness' of sparing him now is cruel because it leaves him unprepared. Only the first choice fits."
+   },
+   {
+    "n": 2,
+    "choice": "It shifts from grief to a plain account of events",
+    "evidence": [
+     "s8",
+     "s9",
+     "s10",
      "s11"
     ],
     "oneAnswer": true,
@@ -377,70 +916,50 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "On a stormy night in June",
-      "obviousWithoutReading": false
+      "choice": "It warns Victor that the details ahead are too painful to read",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "On a cold winter's morning",
-      "obviousWithoutReading": false
+      "choice": "It shows the father's love for William's smiles and gentle ways",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "On Monday, the first of May",
-      "obviousWithoutReading": false
+      "choice": "It shifts from a plain account of events to open grief",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s11 explicitly dates the walk."
-   },
-   {
-    "n": 2,
-    "choice": "Breaking the news that William has been murdered",
-    "evidence": [
-     "s8",
-     "s9"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Explaining why the father could not write sooner",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Fixing the exact date of Victor's return home",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Describing a pleasant family walk outdoors",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The letter's central purpose is to convey William's murder; other options are minor or rejected details."
+    "note": "s8–s9 are grief-stricken outbursts. s10 announces a factual retelling, and s11 onward delivers it. Choice D reverses the direction. Choice C describes s8, not s10. Minor issue: the key and D are near mirror images, so test-savvy students may narrow to those two without reading. That is acceptable, though."
    },
    {
     "n": 3,
-    "choice": "It signals a shift to telling how the events happened",
+    "choice": "that William had run off to hide and never came back",
     "evidence": [
-     "s10"
+     "s15"
     ],
-    "oneAnswer": true,
+    "oneAnswer": false,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "It fixes the date Victor should return home",
-      "obviousWithoutReading": false
+      "choice": "that he had been playing with his brother before dusk fell",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It offers comfort and consolation to Victor",
-      "obviousWithoutReading": false
+      "choice": "that Ernest had run off to hide and William searched for him",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It describes how gentle and gay William was",
-      "obviousWithoutReading": false
+      "choice": "that William had run off to hide and then gone home alone",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "s10 refuses to console and promises to relate the circumstances, marking a structural transition."
+    "note": "Choice A is partly true: s15 says Ernest told them 'he had been playing with him'. Only the added 'before dusk fell' is unsupported, and even that is loosely consistent with s13. A student could reasonably defend A as something Ernest told the family, so the item does not have exactly one defensible answer. Revise A to contain a clear factual error, e.g. 'that he had been playing with William near the lake'. Alternatively, ask what Ernest said happened to William. Also, the key's 'never came back' slightly overstates s15's 'he did not return'. It is acceptable, but 'did not come back' matches the text more closely."
    }
   ]
  },
@@ -448,17 +967,9 @@
  "noPassage": [
   {
    "id": "frankenstein-t6-006#0",
-   "choice": "On Thursday, the seventh of May",
-   "confidence": 0.3,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "frankenstein-t6-006#1",
-   "choice": "Breaking the news that William has been murdered",
+   "choice": "A short note would seem kind but leave Victor unready for the shock",
    "confidence": 0.6,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -466,16 +977,59 @@
   },
   {
    "id": "frankenstein-t6-006#2",
-   "choice": "It signals a shift to telling how the events happened",
-   "confidence": 0.4,
+   "choice": "that William had run off to hide and never came back",
+   "confidence": 0.5,
+   "basis": "recall",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "frankenstein-t6-006#1",
+   "choice": "It shifts from grief to a plain account of events",
+   "confidence": 0.85,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
    }
   }
  ],
+ "noPassage2": [
+  {
+   "id": "frankenstein-t6-006#0",
+   "choice": "A short note would seem kind but leave Victor unready for the shock",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "frankenstein-t6-006#1",
+   "choice": "It shifts from grief to a plain account of events",
+   "confidence": 0.7,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "frankenstein-t6-006#2",
+   "choice": "that William had run off to hide and then gone home alone",
+   "confidence": 0.4,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  }
+ ],
  "retag": {
-  "2": {
+  "1": {
    "from": "structure.text-structure@T6",
    "target": "structure.text-structure@T6",
    "model": {

@@ -1,6 +1,7 @@
 {
  "id": "origin-of-species-t7-010",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -230,6 +231,246 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "Sentence 2 is long and complex, with a counterfactual ('would seriously have shaken... had not'), so a question about its meaning is natural."
+     },
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "Sentence 1 states directly why Darwin paid particular attention to birds."
+     },
+     {
+      "skill": "structure.text-structure@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "Sentence 2 admits a limit to the rule's support after sentence 1 confirms it, then explains why that limit is not decisive."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main idea of the second sentence?",
+      "answer": "Darwin's belief in the rule is not seriously weakened, since plants are too variable to compare easily.",
+      "lures": [
+       [
+        "Darwin's belief in the rule has been seriously weakened, since he cannot show that it applies to plants.",
+        "opposite"
+       ],
+       [
+        "Darwin's belief in the rule is strengthened, since plants show the same pattern that birds clearly show.",
+        "plausible"
+       ],
+       [
+        "Darwin's belief in the rule is unaffected, since plants vary too little to show any useful differences.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Darwin says the lack of support from plants 'would seriously have shaken' his belief, but did not, because 'the great variability in plants' made comparison difficult."
+     },
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, why did Darwin pay particular attention to birds?",
+      "answer": "Birds within one country vary very little.",
+      "lures": [
+       [
+        "Birds within one country vary a great deal.",
+        "opposite"
+       ],
+       [
+        "Birds are easier to compare than most animals.",
+        "plausible"
+       ],
+       [
+        "Birds had already been studied more than plants.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says he attended to birds because they 'vary in a remarkably small degree' within the same country."
+     },
+     {
+      "skill": "structure.text-structure@T7",
+      "prompt": "Which choice best describes the function of the second sentence in the text as a whole?",
+      "answer": "It admits a gap in the evidence for the rule and explains why that gap is not decisive.",
+      "lures": [
+       [
+        "It offers plants as stronger evidence for the rule than the birds described before.",
+        "opposite"
+       ],
+       [
+        "It rejects the rule after showing that plants fail to follow it in any way.",
+        "close"
+       ],
+       [
+        "It describes how plants and birds differ in the places where they are found.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "After sentence 1 says the rule holds for birds, sentence 2 admits Darwin 'cannot make out that it applies to plants' and blames the difficulty of comparing plants' variability."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Public-domain scientific prose suited to 16-18. Two context gaps: the excerpt never says what 'the rule' is, and it never names Darwin, though every question attributes it to him. None of the questions depends on the rule's content. Make sure the author attribution appears with the passage.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Darwin's belief in the rule is not seriously weakened, since plants are too variable to compare easily.",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Darwin's belief in the rule has been seriously weakened, since he cannot show that it applies to plants.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Darwin's belief in the rule is strengthened, since plants show the same pattern that birds clearly show.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Darwin's belief in the rule is unaffected, since plants vary too little to show any useful differences.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The counterfactual 'would seriously have shaken... had not' is the key. Lure A misreads that structure, which makes it a strong, fair distractor. Lure D reverses the reason (plants vary greatly, not too little)."
+     },
+     {
+      "n": 2,
+      "choice": "Birds within one country vary very little.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Birds within one country vary a great deal.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Birds had already been studied more than plants.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Birds are easier to compare than most animals.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Directly stated in s1 ('vary in a remarkably small degree'). Lure A is the direct opposite. Lures B and D are plausible but unsupported."
+     },
+     {
+      "n": 3,
+      "choice": "It admits a gap in the evidence for the rule and explains why that gap is not decisive.",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It offers plants as stronger evidence for the rule than the birds described before.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It rejects the rule after showing that plants fail to follow it in any way.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It describes how plants and birds differ in the places where they are found.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The answer correctly captures the concession-plus-qualification move. The absolute wording 'in any way' in lure C is a mild test-taking cue but not a giveaway. This question overlaps with Q1 in the understanding it rewards, though it is framed as function rather than meaning."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "origin-of-species-t7-010#0",
+     "choice": "Darwin's belief in the rule is not seriously weakened, since plants are too variable to compare easily.",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "origin-of-species-t7-010#1",
+     "choice": "Birds within one country vary very little.",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "origin-of-species-t7-010#2",
+     "choice": "It admits a gap in the evidence for the rule and explains why that gap is not decisive.",
+     "confidence": 0.5,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "retag": {
+    "2": {
+     "from": "structure.text-structure@T7",
+     "target": "structure.text-structure@T7",
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
@@ -243,97 +484,95 @@
     "evidence": [
      "s2"
     ],
-    "why": "Sentence 2 is long and complex, with a counterfactual ('would seriously have shaken... had not'), so a question about its meaning is natural."
+    "why": "Sentence 2 is long and uses a tricky 'had not' clause, so a paraphrase question is natural."
    },
    {
-    "skill": "details.key-details@T7",
+    "skill": "characters.sequence-cause@T7",
     "evidence": [
      "s1"
     ],
-    "why": "Sentence 1 states directly why Darwin paid particular attention to birds."
+    "why": "Sentence 1 gives a clear reason ('As birds... vary in a remarkably small degree') for why the author studied birds closely."
    },
    {
-    "skill": "structure.text-structure@T7",
+    "skill": "words.multiple-meaning@T7",
     "evidence": [
-     "s1",
-     "s2"
+     "s1"
     ],
-    "why": "Sentence 2 admits a limit to the rule's support after sentence 1 confirms it, then explains why that limit is not decisive."
+    "why": "'Attended to' has several common meanings, and the context points to one of them."
    }
   ],
   "questions": [
    {
     "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main idea of the second sentence?",
-    "answer": "Darwin's belief in the rule is not seriously weakened, since plants are too variable to compare easily.",
+    "prompt": "Which choice best states the main point of sentence 2?",
+    "answer": "Plants seem not to fit the rule, but their great variation makes them hard to judge.",
     "lures": [
      [
-      "Darwin's belief in the rule has been seriously weakened, since he cannot show that it applies to plants.",
-      "opposite"
+      "The rule seems to him certainly to hold good among birds in the same country.",
+      "true-irrelevant"
      ],
      [
-      "Darwin's belief in the rule is strengthened, since plants show the same pattern that birds clearly show.",
-      "plausible"
+      "Plants seem not to fit the rule, so he now trusts it only in the case of birds.",
+      "half-right"
      ],
      [
-      "Darwin's belief in the rule is unaffected, since plants vary too little to show any useful differences.",
-      "close"
+      "Birds seem not to fit the rule, but their small variation makes them hard to judge.",
+      "reversed"
      ]
     ],
     "evidence": [
      "s2"
     ],
-    "kind": "inferred",
-    "explain": "Darwin says the lack of support from plants 'would seriously have shaken' his belief, but did not, because 'the great variability in plants' made comparison difficult."
+    "kind": "stated",
+    "explain": "Sentence 2 says the rule doesn't seem to apply to plants, but this hasn't shaken his belief because plants vary so much that they are hard to compare."
    },
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, why did Darwin pay particular attention to birds?",
-    "answer": "Birds within one country vary very little.",
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the text, why did the author pay special attention to birds?",
+    "answer": "Birds in the same country vary only a small amount.",
     "lures": [
      [
-      "Birds within one country vary a great deal.",
-      "opposite"
+      "Birds in one country vary little, unlike most animals.",
+      "half-right"
      ],
      [
-      "Birds are easier to compare than most animals.",
-      "plausible"
+      "The rule held for birds, so he chose to study them.",
+      "reversed"
      ],
      [
-      "Birds had already been studied more than plants.",
-      "plausible"
+      "Plants vary so much that they are hard to compare.",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "Sentence 1 says he attended to birds because they 'vary in a remarkably small degree' within the same country."
+    "explain": "Sentence 1 says he studied birds because they 'vary in a remarkably small degree' within the same country."
    },
    {
-    "skill": "structure.text-structure@T7",
-    "prompt": "Which choice best describes the function of the second sentence in the text as a whole?",
-    "answer": "It admits a gap in the evidence for the rule and explains why that gap is not decisive.",
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 1, \"attended to\" most nearly means",
+    "answer": "studied closely",
     "lures": [
      [
-      "It offers plants as stronger evidence for the rule than the birds described before.",
-      "opposite"
+      "noticed in passing",
+      "scope"
      ],
      [
-      "It rejects the rule after showing that plants fail to follow it in any way.",
+      "studied, then rejected",
+      "half-right"
+     ],
+     [
+      "cared for",
       "close"
-     ],
-     [
-      "It describes how plants and birds differ in the places where they are found.",
-      "word-match"
      ]
     ],
     "evidence": [
-     "s1",
-     "s2"
+     "s1"
     ],
     "kind": "inferred",
-    "explain": "After sentence 1 says the rule holds for birds, sentence 2 admits Darwin 'cannot make out that it applies to plants' and blames the difficulty of comparing plants' variability."
+    "explain": "The author is checking whether a rule holds for birds, so 'attended to' means he studied them closely."
    }
   ]
  },
@@ -348,13 +587,266 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main point of sentence 2?",
+    "answer": "Plants seem not to fit the rule, but their great variation makes them hard to judge.",
+    "lures": [
+     [
+      "Plants seem not to fit the rule, and this has led him to give up the rule.",
+      "opposite"
+     ],
+     [
+      "Plants vary so much that they are hard to judge, so they surely fit the rule.",
+      "half-right"
+     ],
+     [
+      "Birds in one country vary very little, which is why he has studied them closely.",
+      "true-irrelevant"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 2 says the rule doesn't seem to apply to plants, but this hasn't shaken his belief because plants vary so much that they are hard to compare."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the text, why did the author pay special attention to birds?",
+    "answer": "Birds in the same country vary only a small amount.",
+    "lures": [
+     [
+      "Birds in the same country vary a great deal.",
+      "opposite"
+     ],
+     [
+      "Birds are much easier to collect than plants are.",
+      "plausible"
+     ],
+     [
+      "The rule had already been proven true for birds.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 1 says he studied birds because they 'vary in a remarkably small degree' within the same country."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 1, \"attended to\" most nearly means",
+    "answer": "studied closely",
+    "lures": [
+     [
+      "cared for",
+      "close"
+     ],
+     [
+      "traveled with",
+      "plausible"
+     ],
+     [
+      "waited on",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The author is checking whether a rule holds for birds, so 'attended to' means he studied them closely."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Plants seem not to fit the rule, which proves the rule is false for living things.",
+       "half-right"
+      ],
+      [
+       "Birds seem not to fit the rule, but their small variation makes them hard to judge.",
+       "reversed"
+      ],
+      [
+       "No kind of living thing can be shown to fit the rule with any real certainty.",
+       "scope"
+      ],
+      [
+       "The rule seems to him certainly to hold good among birds in the same country.",
+       "true-irrelevant"
+      ],
+      [
+       "Plants seem not to fit the rule, so he now trusts it only in the case of birds.",
+       "half-right"
+      ],
+      [
+       "Plants are easy to compare with one another, and they clearly break the rule.",
+       "opposite"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "Plants vary so much that they are hard to compare.",
+       "true-irrelevant"
+      ],
+      [
+       "The rule held for birds, so he chose to study them.",
+       "reversed"
+      ],
+      [
+       "All animals in the same country vary only a little.",
+       "scope"
+      ],
+      [
+       "Birds in one country vary little, unlike most animals.",
+       "half-right"
+      ],
+      [
+       "He could not make out that the rule applies to plants.",
+       "true-irrelevant"
+      ],
+      [
+       "Birds in different countries vary in the same way.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "noticed in passing",
+       "scope"
+      ],
+      [
+       "varied very little",
+       "true-irrelevant"
+      ],
+      [
+       "been examined by",
+       "reversed"
+      ],
+      [
+       "studied, then rejected",
+       "half-right"
+      ],
+      [
+       "listened to",
+       "literal"
+      ],
+      [
+       "written about",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Plants vary so much that they are hard to judge, so they surely fit the rule.",
+     "Birds in one country vary very little, which is why he has studied them closely.",
+     "No kind of living thing can be shown to fit the rule with any real certainty.",
+     "Plants seem not to fit the rule, but their great variation makes them hard to judge.",
+     "Plants seem not to fit the rule, and this has led him to give up the rule.",
+     "The rule seems to him certainly to hold good among birds in the same country.",
+     "Plants are easy to compare with one another, and they clearly break the rule.",
+     "Plants seem not to fit the rule, which proves the rule is false for living things.",
+     "Birds seem not to fit the rule, but their small variation makes them hard to judge.",
+     "Plants seem not to fit the rule, so he now trusts it only in the case of birds."
+    ],
+    "probs": [
+     0.03,
+     0.03,
+     0.02,
+     0.6,
+     0.03,
+     0.12,
+     0.02,
+     0.03,
+     0.04,
+     0.08
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "Birds in different countries vary in the same way.",
+     "He could not make out that the rule applies to plants.",
+     "Plants vary so much that they are hard to compare.",
+     "Birds in the same country vary a great deal.",
+     "All animals in the same country vary only a little.",
+     "Birds in the same country vary only a small amount.",
+     "The rule had already been proven true for birds.",
+     "Birds are much easier to collect than plants are.",
+     "Birds in one country vary little, unlike most animals.",
+     "The rule held for birds, so he chose to study them."
+    ],
+    "probs": [
+     0.03,
+     0.06,
+     0.06,
+     0.03,
+     0.03,
+     0.5,
+     0.04,
+     0.03,
+     0.12,
+     0.1
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "written about",
+     "studied closely",
+     "waited on",
+     "listened to",
+     "traveled with",
+     "cared for",
+     "been examined by",
+     "varied very little",
+     "noticed in passing",
+     "studied, then rejected"
+    ],
+    "probs": [
+     0.04,
+     0.72,
+     0.02,
+     0.03,
+     0.01,
+     0.06,
+     0.02,
+     0.01,
+     0.06,
+     0.03
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain scientific prose suited to 16-18. Two context gaps: the excerpt never says what 'the rule' is, and it never names Darwin, though every question attributes it to him. None of the questions depends on the rule's content. Make sure the author attribution appears with the passage.",
+  "appropriateNote": "This is a short public-domain excerpt (Darwin, On the Origin of Species) and suits ages 16-18. The excerpt never says what 'the rule' is, but none of the questions depend on knowing it.",
   "questions": [
    {
     "n": 1,
-    "choice": "Darwin's belief in the rule is not seriously weakened, since plants are too variable to compare easily.",
+    "choice": "Plants seem not to fit the rule, but their great variation makes them hard to judge.",
     "evidence": [
      "s2"
     ],
@@ -363,23 +855,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Darwin's belief in the rule has been seriously weakened, since he cannot show that it applies to plants.",
-      "obviousWithoutReading": false
+      "choice": "The rule seems to him certainly to hold good among birds in the same country.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Darwin's belief in the rule is strengthened, since plants show the same pattern that birds clearly show.",
-      "obviousWithoutReading": false
+      "choice": "Birds seem not to fit the rule, but their small variation makes them hard to judge.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Darwin's belief in the rule is unaffected, since plants vary too little to show any useful differences.",
-      "obviousWithoutReading": false
+      "choice": "Plants seem not to fit the rule, so he now trusts it only in the case of birds.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The counterfactual 'would seriously have shaken... had not' is the key. Lure A misreads that structure, which makes it a strong, fair distractor. Lure D reverses the reason (plants vary greatly, not too little)."
+    "note": "The second choice restates sentence 1, not sentence 2, which makes it a good lure. The last choice misreads the counterfactual: 'would have shaken... had not' means his belief was NOT shaken. The third choice swaps birds for plants and reverses which group varies little."
    },
    {
     "n": 2,
-    "choice": "Birds within one country vary very little.",
+    "choice": "Birds in the same country vary only a small amount.",
     "evidence": [
      "s1"
     ],
@@ -388,63 +883,60 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Birds within one country vary a great deal.",
-      "obviousWithoutReading": false
+      "choice": "Plants vary so much that they are hard to compare.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Birds had already been studied more than plants.",
-      "obviousWithoutReading": false
+      "choice": "Birds in one country vary little, unlike most animals.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Birds are easier to compare than most animals.",
-      "obviousWithoutReading": false
+      "choice": "The rule held for birds, so he chose to study them.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Directly stated in s1 ('vary in a remarkably small degree'). Lure A is the direct opposite. Lures B and D are plausible but unsupported."
+    "note": "The key is stated almost word for word in s1 ('As birds... vary in a remarkably small degree'), so the question is easy. 'Unlike most animals' is not supported by the text. 'The rule held for birds, so he chose to study them' reverses the order: he studied birds first and then found the rule held."
    },
    {
     "n": 3,
-    "choice": "It admits a gap in the evidence for the rule and explains why that gap is not decisive.",
+    "choice": "studied closely",
     "evidence": [
-     "s1",
-     "s2"
+     "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "It offers plants as stronger evidence for the rule than the birds described before.",
-      "obviousWithoutReading": false
+      "choice": "cared for",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It rejects the rule after showing that plants fail to follow it in any way.",
-      "obviousWithoutReading": false
+      "choice": "noticed in passing",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "It describes how plants and birds differ in the places where they are found.",
-      "obviousWithoutReading": false
+      "choice": "studied, then rejected",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
      }
     ],
-    "note": "The answer correctly captures the concession-plus-qualification move. The absolute wording 'in any way' in lure C is a mild test-taking cue but not a giveaway. This question overlaps with Q1 in the understanding it rewards, though it is framed as function rather than meaning."
+    "note": "'Cared for' is a good multiple-meaning lure. 'Noticed in passing' contradicts 'particularly.' 'Studied, then rejected' is a two-part phrase unlike the other choices, so a test-taker could rule it out by its form alone; consider replacing it with a single-sense distractor such as 'waited on' or 'listened to.'"
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "origin-of-species-t7-010#0",
-   "choice": "Darwin's belief in the rule is not seriously weakened, since plants are too variable to compare easily.",
-   "confidence": 0.5,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
    "id": "origin-of-species-t7-010#1",
-   "choice": "Birds within one country vary very little.",
-   "confidence": 0.6,
+   "choice": "Birds in one country vary little, unlike most animals.",
+   "confidence": 0.3,
+   "basis": "guess",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -452,23 +944,55 @@
   },
   {
    "id": "origin-of-species-t7-010#2",
-   "choice": "It admits a gap in the evidence for the rule and explains why that gap is not decisive.",
-   "confidence": 0.5,
+   "choice": "studied closely",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "origin-of-species-t7-010#0",
+   "choice": "Plants seem not to fit the rule, but their great variation makes them hard to judge.",
+   "confidence": 0.6,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
    }
   }
  ],
- "retag": {
-  "2": {
-   "from": "structure.text-structure@T7",
-   "target": "structure.text-structure@T7",
+ "noPassage2": [
+  {
+   "id": "origin-of-species-t7-010#0",
+   "choice": "Plants seem not to fit the rule, but their great variation makes them hard to judge.",
+   "confidence": 0.45,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
-   },
-   "graphVersion": 2
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "origin-of-species-t7-010#1",
+   "choice": "Birds in the same country vary only a small amount.",
+   "confidence": 0.5,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "origin-of-species-t7-010#2",
+   "choice": "studied closely",
+   "confidence": 0.8,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
   }
- }
+ ]
 }

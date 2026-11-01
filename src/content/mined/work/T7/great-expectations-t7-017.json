@@ -1,6 +1,7 @@
 {
  "id": "great-expectations-t7-017",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -231,6 +232,232 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Freely' has several meanings (openly, at no cost, willingly), and the context of being 'chary' shows it means openly here."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "s1 is a long conditional sentence: the narrator would have described the dinner if a sudden light had not interrupted him."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "'That inexplicable feeling I had had before' and the lightning comparison support the conclusion that a strange feeling he can't explain has returned."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the first sentence, \"freely\" most nearly means",
+      "answer": "openly",
+      "lures": [
+       [
+        "cheaply",
+        "plausible"
+       ],
+       [
+        "willingly",
+        "close"
+       ],
+       [
+        "rarely",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The narrator is 'chary' (cautious) about discussing his guardian, so 'too freely' means too openly."
+     },
+     {
+      "skill": "sentences.sentence-meaning@T7",
+      "prompt": "Which choice best states the main point of the first sentence?",
+      "answer": "He planned to describe a dinner but was interrupted by a bright light.",
+      "lures": [
+       [
+        "He described the whole dinner in detail before the light appeared.",
+        "opposite"
+       ],
+       [
+        "He refused to say anything about his guardian, even to her.",
+        "close"
+       ],
+       [
+        "She asked him to stop speaking about the dinner in Gerrard Street.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "He 'should have gone on' to describe the dinner 'if we had not then come into a sudden glare of gas.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the text, the narrator's experience in the gaslight was most likely",
+      "answer": "the return of a strange feeling he could not explain",
+      "lures": [
+       [
+        "the first time he had ever felt such a feeling",
+        "opposite"
+       ],
+       [
+        "an actual flash of lightning that briefly blinded him",
+        "literal"
+       ],
+       [
+        "a calm moment that let him think more clearly",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "He calls it 'that inexplicable feeling I had had before' and says it left him 'dazed' as if by lightning."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "openly",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "cheaply",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "rarely",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "willingly",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The narrator is \"chary\" (cautious) about discussing his guardian \"too freely,\" so the sense is without restraint, which is \"openly.\" \"Cheaply\" is a good lure built on the money sense of \"free.\" \"Willingly\" is close but weaker: he is wary of saying too much, not reluctant to speak at all. The word \"chary\" may be unfamiliar, but the rest of the sentence makes the meaning recoverable."
+     },
+     {
+      "n": 2,
+      "choice": "He planned to describe a dinner but was interrupted by a bright light.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He refused to say anything about his guardian, even to her.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He described the whole dinner in detail before the light appeared.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "She asked him to stop speaking about the dinner in Gerrard Street.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The \"should have... if we had not\" construction says he would have described the dinner but for the glare of gas. B overstates his caution: he avoided speaking \"too freely,\" which is not refusing to speak. C contradicts the conditional, and D has no support in the text. \"Planned\" slightly overstates \"should have gone on,\" but it is clearly the best choice."
+     },
+     {
+      "n": 3,
+      "choice": "the return of a strange feeling he could not explain",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "a calm moment that let him think more clearly",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "an actual flash of lightning that briefly blinded him",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the first time he had ever felt such a feeling",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key is nearly a direct paraphrase of \"that inexplicable feeling I had had before,\" so the question tests literal detail recall more than strongest inference. B is a good lure that tests whether the reader notices \"as if,\" but that is literal reading too. D is directly contradicted by \"had had before,\" and A is contradicted by \"dazed.\" To test inference, consider asking what the comparison to lightning suggests about the feeling's intensity or suddenness."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-017#0",
+     "choice": "openly",
+     "confidence": 0.45,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-017#1",
+     "choice": "He planned to describe a dinner but was interrupted by a bright light.",
+     "confidence": 0.25,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-017#2",
+     "choice": "the return of a strange feeling he could not explain",
+     "confidence": 0.65,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -240,43 +467,68 @@
   },
   "skills": [
    {
-    "skill": "words.multiple-meaning@T7",
-    "evidence": [
-     "s1"
-    ],
-    "why": "'Freely' has several meanings (openly, at no cost, willingly), and the context of being 'chary' shows it means openly here."
-   },
-   {
     "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "s1 is a long conditional sentence: the narrator would have described the dinner if a sudden light had not interrupted him."
+    "why": "The first sentence is long and uses an 'I should have ... if we had not' pattern that asks readers to work out what did and did not happen."
    },
    {
-    "skill": "infer.strongest-inference@T7",
+    "skill": "words.multiple-meaning@T7",
     "evidence": [
+     "s1"
+    ],
+    "why": "'Chary' is an uncommon word whose meaning, cautious, is clear from 'discussing my guardian too freely.'"
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "evidence": [
+     "s1",
      "s2"
     ],
-    "why": "'That inexplicable feeling I had had before' and the lightning comparison support the conclusion that a strange feeling he can't explain has returned."
+    "why": "Sentence 1 sets out the cause, a sudden glare of gas, and sentence 2 gives its effect: the narrator is dazed."
    }
   ],
   "questions": [
    {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the first sentence, \"freely\" most nearly means",
-    "answer": "openly",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the meaning of the first sentence?",
+    "answer": "He was careful about discussing his guardian, but a sudden bright light stopped him from describing a dinner.",
     "lures": [
      [
-      "cheaply",
-      "plausible"
+      "He was careful about discussing his guardian, even with the companion who was walking beside him.",
+      "scope"
      ],
      [
-      "willingly",
-      "close"
+      "A sudden bright light made him careful about his guardian, so he stopped describing a dinner.",
+      "reversed"
      ],
      [
-      "rarely",
+      "He was careful about discussing his guardian, so he chose to say nothing at all about a dinner.",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "The narrator says he would have been 'chary' of discussing his guardian but 'should have gone on' to the dinner 'if we had not then come into a sudden glare of gas.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the first sentence, \"chary\" most nearly means",
+    "answer": "cautious",
+    "lures": [
+     [
+      "terrified",
+      "scope"
+     ],
+     [
+      "dazed",
+      "true-irrelevant"
+     ],
+     [
+      "eager",
       "opposite"
      ]
     ],
@@ -284,55 +536,32 @@
      "s1"
     ],
     "kind": "inferred",
-    "explain": "The narrator is 'chary' (cautious) about discussing his guardian, so 'too freely' means too openly."
+    "explain": "Being chary of discussing someone 'too freely' means being careful, or cautious, about it."
    },
    {
-    "skill": "sentences.sentence-meaning@T7",
-    "prompt": "Which choice best states the main point of the first sentence?",
-    "answer": "He planned to describe a dinner but was interrupted by a bright light.",
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the passage, what caused the narrator to feel dazed for a few moments?",
+    "answer": "walking through a sudden bright glare of gas light",
     "lures": [
      [
-      "He described the whole dinner in detail before the light appeared.",
-      "opposite"
+      "walking through a sudden glare of light during a storm",
+      "half-right"
      ],
      [
-      "He refused to say anything about his guardian, even to her.",
-      "close"
+      "the glare of every gas lamp they passed that evening",
+      "scope"
      ],
      [
-      "She asked him to stop speaking about the dinner in Gerrard Street.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "He 'should have gone on' to describe the dinner 'if we had not then come into a sudden glare of gas.'"
-   },
-   {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the text, the narrator's experience in the gaslight was most likely",
-    "answer": "the return of a strange feeling he could not explain",
-    "lures": [
-     [
-      "the first time he had ever felt such a feeling",
-      "opposite"
-     ],
-     [
-      "an actual flash of lightning that briefly blinded him",
+      "being struck by a flash of lightning in the street",
       "literal"
-     ],
-     [
-      "a calm moment that let him think more clearly",
-      "opposite"
      ]
     ],
     "evidence": [
+     "s1",
      "s2"
     ],
-    "kind": "inferred",
-    "explain": "He calls it 'that inexplicable feeling I had had before' and says it left him 'dazed' as if by lightning."
+    "kind": "stated",
+    "explain": "They came into 'a sudden glare of gas,' and 'when we were out of it' he was dazed 'as if' he had been in lightning."
    }
   ]
  },
@@ -347,38 +576,267 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "openly",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the meaning of the first sentence?",
+    "answer": "He was careful about discussing his guardian, but a sudden bright light stopped him from describing a dinner.",
+    "lures": [
+     [
+      "He spoke freely about his guardian, and he finished describing the dinner before they reached a bright light.",
+      "opposite"
+     ],
+     [
+      "He was careful about discussing his guardian, so he chose to say nothing at all about a dinner.",
+      "half-right"
+     ],
+     [
+      "She was careful about discussing his guardian, and a sudden bright light stopped her from describing a dinner.",
+      "reversed"
+     ]
+    ],
     "evidence": [
      "s1"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "inferred",
+    "explain": "The narrator says he would have been 'chary' of discussing his guardian but 'should have gone on' to the dinner 'if we had not then come into a sudden glare of gas.'"
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in the first sentence, \"chary\" most nearly means",
+    "answer": "cautious",
     "lures": [
-     {
-      "choice": "cheaply",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "rarely",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "willingly",
-      "obviousWithoutReading": false
-     }
+     [
+      "eager",
+      "opposite"
+     ],
+     [
+      "fond",
+      "plausible"
+     ],
+     [
+      "proud",
+      "plausible"
+     ]
     ],
-    "note": "The narrator is \"chary\" (cautious) about discussing his guardian \"too freely,\" so the sense is without restraint, which is \"openly.\" \"Cheaply\" is a good lure built on the money sense of \"free.\" \"Willingly\" is close but weaker: he is wary of saying too much, not reluctant to speak at all. The word \"chary\" may be unfamiliar, but the rest of the sentence makes the meaning recoverable."
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Being chary of discussing someone 'too freely' means being careful, or cautious, about it."
+   },
+   {
+    "skill": "characters.sequence-cause@T7",
+    "prompt": "According to the passage, what caused the narrator to feel dazed for a few moments?",
+    "answer": "walking through a sudden bright glare of gas light",
+    "lures": [
+     [
+      "being struck by a flash of lightning in the street",
+      "literal"
+     ],
+     [
+      "remembering the dinner he had in Gerrard Street",
+      "word-match"
+     ],
+     [
+      "worrying that he had said too much about his guardian",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "They came into 'a sudden glare of gas,' and 'when we were out of it' he was dazed 'as if' he had been in lightning."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He felt an inexplicable feeling in the glare, and afterward he was dazed as if by lightning.",
+       "true-irrelevant"
+      ],
+      [
+       "He was careful about discussing his guardian, even with the companion who was walking beside him.",
+       "scope"
+      ],
+      [
+       "He was careful about discussing his guardian, so he deliberately changed the subject to a dinner.",
+       "half-right"
+      ],
+      [
+       "He was careful about discussing his guardian, but a sudden bright light made him reveal too much.",
+       "half-right"
+      ],
+      [
+       "A sudden bright light made him careful about his guardian, so he stopped describing a dinner.",
+       "reversed"
+      ],
+      [
+       "He distrusted his guardian deeply and hoped a sudden bright light would end their conversation.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "dazed",
+       "true-irrelevant"
+      ],
+      [
+       "sudden",
+       "true-irrelevant"
+      ],
+      [
+       "silent",
+       "scope"
+      ],
+      [
+       "terrified",
+       "scope"
+      ],
+      [
+       "careless",
+       "opposite"
+      ],
+      [
+       "free",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "being cautious about discussing his guardian with her",
+       "true-irrelevant"
+      ],
+      [
+       "stopping before he could describe the Gerrard Street dinner",
+       "true-irrelevant"
+      ],
+      [
+       "the glare of every gas lamp they passed that evening",
+       "scope"
+      ],
+      [
+       "walking through a sudden glare of light during a storm",
+       "half-right"
+      ],
+      [
+       "feeling dazed, which made the gas light seem like lightning",
+       "reversed"
+      ],
+      [
+       "the shock of seeing his guardian appear in the street",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He spoke freely about his guardian, and he finished describing the dinner before they reached a bright light.",
+     "He was careful about discussing his guardian, so he chose to say nothing at all about a dinner.",
+     "He distrusted his guardian deeply and hoped a sudden bright light would end their conversation.",
+     "A sudden bright light made him careful about his guardian, so he stopped describing a dinner.",
+     "He was careful about discussing his guardian, even with the companion who was walking beside him.",
+     "She was careful about discussing his guardian, and a sudden bright light stopped her from describing a dinner.",
+     "He felt an inexplicable feeling in the glare, and afterward he was dazed as if by lightning.",
+     "He was careful about discussing his guardian, so he deliberately changed the subject to a dinner.",
+     "He was careful about discussing his guardian, but a sudden bright light made him reveal too much.",
+     "He was careful about discussing his guardian, but a sudden bright light stopped him from describing a dinner."
+    ],
+    "probs": [
+     0.01,
+     0.02,
+     0.01,
+     0.03,
+     0.08,
+     0.02,
+     0.02,
+     0.02,
+     0.02,
+     0.77
+    ]
    },
    {
     "n": 2,
-    "choice": "He planned to describe a dinner but was interrupted by a bright light.",
+    "options": [
+     "fond",
+     "free",
+     "careless",
+     "dazed",
+     "eager",
+     "proud",
+     "cautious",
+     "terrified",
+     "silent",
+     "sudden"
+    ],
+    "probs": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.9,
+     0.02,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "being struck by a flash of lightning in the street",
+     "the glare of every gas lamp they passed that evening",
+     "being cautious about discussing his guardian with her",
+     "remembering the dinner he had in Gerrard Street",
+     "the shock of seeing his guardian appear in the street",
+     "worrying that he had said too much about his guardian",
+     "stopping before he could describe the Gerrard Street dinner",
+     "walking through a sudden bright glare of gas light",
+     "walking through a sudden glare of light during a storm",
+     "feeling dazed, which made the gas light seem like lightning"
+    ],
+    "probs": [
+     0.04,
+     0.03,
+     0.01,
+     0.01,
+     0.02,
+     0.01,
+     0.01,
+     0.8,
+     0.05,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Public-domain passage (Dickens, Great Expectations) with no sensitive content. The diction is old-fashioned but suitable for SAT readers aged 16 to 18.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "He was careful about discussing his guardian, but a sudden bright light stopped him from describing a dinner.",
     "evidence": [
      "s1"
     ],
@@ -387,62 +845,89 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He refused to say anything about his guardian, even to her.",
-      "obviousWithoutReading": false
+      "choice": "He was careful about discussing his guardian, so he chose to say nothing at all about a dinner.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He described the whole dinner in detail before the light appeared.",
-      "obviousWithoutReading": false
+      "choice": "A sudden bright light made him careful about his guardian, so he stopped describing a dinner.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "She asked him to stop speaking about the dinner in Gerrard Street.",
-      "obviousWithoutReading": false
+      "choice": "He was careful about discussing his guardian, even with the companion who was walking beside him.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The \"should have... if we had not\" construction says he would have described the dinner but for the glare of gas. B overstates his caution: he avoided speaking \"too freely,\" which is not refusing to speak. C contradicts the conditional, and D has no support in the text. \"Planned\" slightly overstates \"should have gone on,\" but it is clearly the best choice."
+    "note": "The key states both halves of the sentence: his caution, and the interruption that stopped him describing the dinner. Choice A contradicts the text, which says he would have gone on to describe the dinner. Choice B reverses the cause, since he was already cautious before the light. Choice C is a partial truth: 'even with her' supports it, and 'walking' is a fair inference from 'we... come into'. However, C leaves out the sentence's main point, the interrupted description, so D is clearly best. Reviewers might consider making C less accurate so that 'best' does not depend only on completeness."
    },
    {
-    "n": 3,
-    "choice": "the return of a strange feeling he could not explain",
+    "n": 2,
+    "choice": "cautious",
     "evidence": [
-     "s2"
+     "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": false,
     "lures": [
      {
-      "choice": "a calm moment that let him think more clearly",
-      "obviousWithoutReading": false
+      "choice": "dazed",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "an actual flash of lightning that briefly blinded him",
-      "obviousWithoutReading": false
+      "choice": "eager",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "the first time he had ever felt such a feeling",
-      "obviousWithoutReading": false
+      "choice": "terrified",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key is nearly a direct paraphrase of \"that inexplicable feeling I had had before,\" so the question tests literal detail recall more than strongest inference. B is a good lure that tests whether the reader notices \"as if,\" but that is literal reading too. D is directly contradicted by \"had had before,\" and A is contradicted by \"dazed.\" To test inference, consider asking what the comparison to lightning suggests about the feeling's intensity or suddenness."
+    "note": "'Chary... even with her' signals wariness, so 'cautious' is the answer. 'Dazed' is a lure drawn from s2. 'Eager' is the opposite meaning and is ruled out by 'should have been chary'. 'Terrified' is too strong for the context. The skill tag says multiple-meaning, but 'chary' has essentially one meaning. This item tests vocabulary in context, not choosing among the senses of a polysemous word, so the skill fit is weak."
+   },
+   {
+    "n": 3,
+    "choice": "walking through a sudden bright glare of gas light",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "being struck by a flash of lightning in the street",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "the glare of every gas lamp they passed that evening",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "walking through a sudden glare of light during a storm",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "s1 introduces the 'sudden glare of gas', and s2 says that when they were out of it he was dazed 'as if I had been in lightning'. The lightning is a simile, which makes A and D good misreading lures, since there was no storm and no actual lightning. B overgeneralizes from one glare to every lamp. The key adds 'walking' and 'bright', which are reasonable inferences and do not create ambiguity."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "great-expectations-t7-017#0",
-   "choice": "openly",
-   "confidence": 0.45,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
    "id": "great-expectations-t7-017#1",
-   "choice": "He planned to describe a dinner but was interrupted by a bright light.",
-   "confidence": 0.25,
+   "choice": "cautious",
+   "confidence": 0.85,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -450,10 +935,53 @@
   },
   {
    "id": "great-expectations-t7-017#2",
-   "choice": "the return of a strange feeling he could not explain",
-   "confidence": 0.65,
+   "choice": "walking through a sudden bright glare of gas light",
+   "confidence": 0.45,
+   "basis": "recall",
+   "model": {
+    "model": "sonnet",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-017#0",
+   "choice": "He was careful about discussing his guardian, so he chose to say nothing at all about a dinner.",
+   "confidence": 0.25,
+   "basis": "guess",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "great-expectations-t7-017#0",
+   "choice": "He was careful about discussing his guardian, even with the companion who was walking beside him.",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-017#1",
+   "choice": "cautious",
+   "confidence": 0.9,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-017#2",
+   "choice": "walking through a sudden bright glare of gas light",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

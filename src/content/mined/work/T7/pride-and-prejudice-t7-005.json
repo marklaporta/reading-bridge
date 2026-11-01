@@ -1,6 +1,7 @@
 {
  "id": "pride-and-prejudice-t7-005",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -235,6 +236,232 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s5"
+      ],
+      "why": "The passage states plainly what each character does in the evening, so a fair who-did-what question can be answered directly from the text."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s4"
+      ],
+      "why": "Miss Bingley watches Darcy's letter and keeps interrupting him, which supports the inference that she wants his attention, though the text never says so."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "'Mend' has several meanings (repair, sew, reform, recover). The context of the invalid shows it means recover."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, what were Mr. Hurst and Mr. Bingley doing in the evening?",
+      "answer": "playing a game of piquet",
+      "lures": [
+       [
+        "watching Mr. Darcy write a letter",
+        "other-character"
+       ],
+       [
+        "visiting the invalid upstairs",
+        "other-character"
+       ],
+       [
+        "playing cards at the loo table",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s5"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 5 says Mr. Hurst and Mr. Bingley were at piquet, while the loo table did not appear (s3)."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the text, Miss Bingley's behavior toward Mr. Darcy most strongly suggests that she",
+      "answer": "wants to keep his attention on herself",
+      "lures": [
+       [
+        "wishes he would finish his letter quickly",
+        "plausible"
+       ],
+       [
+        "is helping him write to his sister",
+        "word-match"
+       ],
+       [
+        "has little interest in what he is doing",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "She sits near him, watches his letter and repeatedly calls off his attention (s4), which shows she is seeking his notice."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the text, \"mend\" most nearly means",
+      "answer": "recover",
+      "lures": [
+       [
+        "repair",
+        "close"
+       ],
+       [
+        "sew",
+        "plausible"
+       ],
+       [
+        "reform",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "In sentence 2, 'mend' describes the invalid, who is slowly getting better, so it means recover from illness."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The passage is a public-domain excerpt from Pride and Prejudice and suits readers aged 16 to 18. 'Loo' and 'piquet' are period card games. Readers this age may not know them, but no question depends on knowing what they are.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "playing a game of piquet",
+      "evidence": [
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "watching Mr. Darcy write a letter",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "playing cards at the loo table",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "visiting the invalid upstairs",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s5 states this directly. The loo-table lure works well because s3 says the loo table did not appear. The Darcy lure borrows Miss Bingley's activity from s4."
+     },
+     {
+      "n": 2,
+      "choice": "wants to keep his attention on herself",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "wishes he would finish his letter quickly",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "has little interest in what he is doing",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "is helping him write to his sister",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "She sits near him, watches his letter, and 'repeatedly' calls off his attention, which supports the key. Interrupting him would slow the letter, which rules out 'finish quickly'. Close watching contradicts 'little interest'. 'Helping' is the closest lure because she does add messages for his sister, but 'calling off his attention' means distracting, not helping. Consider rewording that lure so it cannot be read as a reasonable paraphrase of 'messages to his sister'."
+     },
+     {
+      "n": 3,
+      "choice": "recover",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "sew",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "reform",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "repair",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The subject is 'the invalid', so 'mend' means getting better in health. The lures are all real senses of 'mend', so this is a sound multiple-meaning item. It is somewhat easy for SAT level but acceptable."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pride-and-prejudice-t7-005#0",
+     "choice": "playing a game of piquet",
+     "confidence": 0.45,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "pride-and-prejudice-t7-005#2",
+     "choice": "recover",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "pride-and-prejudice-t7-005#1",
+     "choice": "wants to keep his attention on herself",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -246,89 +473,92 @@
    {
     "skill": "details.key-details@T7",
     "evidence": [
+     "s4",
      "s5"
     ],
-    "why": "The passage states plainly what each character does in the evening, so a fair who-did-what question can be answered directly from the text."
+    "why": "The passage says exactly what each person in the drawing-room was doing, so a fair 'according to the text' question can ask about one of them."
    },
    {
-    "skill": "infer.strongest-inference@T7",
+    "skill": "sentences.linking-words@T7",
     "evidence": [
-     "s4"
+     "s1",
+     "s3"
     ],
-    "why": "Miss Bingley watches Darcy's letter and keeps interrupting him, which supports the inference that she wants his attention, though the text never says so."
+    "why": "'However' in s3 contrasts with s1's claim that the day passed much like the day before, marking one difference."
    },
    {
     "skill": "words.multiple-meaning@T7",
     "evidence": [
      "s2"
     ],
-    "why": "'Mend' has several meanings (repair, sew, reform, recover). The context of the invalid shows it means recover."
+    "why": "'Mend' has several meanings, and the context of an invalid shows it means recover from illness here."
    }
   ],
   "questions": [
    {
     "skill": "details.key-details@T7",
-    "prompt": "According to the text, what were Mr. Hurst and Mr. Bingley doing in the evening?",
-    "answer": "playing a game of piquet",
+    "prompt": "According to the text, what was Mrs. Hurst doing in the evening?",
+    "answer": "watching Mr. Hurst and Mr. Bingley play a card game",
     "lures": [
      [
-      "watching Mr. Darcy write a letter",
-      "other-character"
+      "watching Mr. Hurst and Mr. Bingley play a game of loo",
+      "half-right"
      ],
      [
-      "visiting the invalid upstairs",
-      "other-character"
+      "sitting with the invalid, who was slowly getting better",
+      "true-irrelevant"
      ],
      [
-      "playing cards at the loo table",
-      "word-match"
+      "watching Mr. Darcy write a letter to his sister",
+      "other-character"
      ]
     ],
     "evidence": [
      "s5"
     ],
     "kind": "stated",
-    "explain": "Sentence 5 says Mr. Hurst and Mr. Bingley were at piquet, while the loo table did not appear (s3)."
+    "explain": "Sentence 5 says Mr. Hurst and Mr. Bingley were at piquet and Mrs. Hurst was observing their game."
    },
    {
-    "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the text, Miss Bingley's behavior toward Mr. Darcy most strongly suggests that she",
-    "answer": "wants to keep his attention on herself",
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In sentence 3, the word \"however\" mainly shows that",
+    "answer": "one detail of the evening broke from the day before",
     "lures": [
      [
-      "wishes he would finish his letter quickly",
-      "plausible"
+      "one detail changed, since Elizabeth stayed away from the party",
+      "half-right"
      ],
      [
-      "is helping him write to his sister",
-      "word-match"
+      "the day before had lacked the card table that now appeared",
+      "reversed"
      ],
      [
-      "has little interest in what he is doing",
-      "opposite"
+      "the card table was brought out later than usual",
+      "close"
      ]
     ],
     "evidence": [
-     "s4"
+     "s1",
+     "s3"
     ],
     "kind": "inferred",
-    "explain": "She sits near him, watches his letter and repeatedly calls off his attention (s4), which shows she is seeking his notice."
+    "explain": "Sentence 1 says the day passed much like the one before, and 'however' marks the exception: the loo table did not appear."
    },
    {
     "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the text, \"mend\" most nearly means",
+    "prompt": "As used in sentence 2, \"mend\" most nearly means",
     "answer": "recover",
     "lures": [
      [
+      "nurse",
+      "reversed"
+     ],
+     [
+      "join",
+      "true-irrelevant"
+     ],
+     [
       "repair",
-      "close"
-     ],
-     [
-      "sew",
-      "plausible"
-     ],
-     [
-      "reform",
       "plausible"
      ]
     ],
@@ -336,7 +566,7 @@
      "s2"
     ],
     "kind": "inferred",
-    "explain": "In sentence 2, 'mend' describes the invalid, who is slowly getting better, so it means recover from illness."
+    "explain": "The word describes the invalid, who was slowly getting better, so 'mend' means recover from illness."
    }
   ]
  },
@@ -351,13 +581,267 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "details.key-details@T7",
+    "prompt": "According to the text, what was Mrs. Hurst doing in the evening?",
+    "answer": "watching Mr. Hurst and Mr. Bingley play a card game",
+    "lures": [
+     [
+      "playing a card game against Mr. Bingley herself",
+      "other-character"
+     ],
+     [
+      "watching Mr. Darcy write a letter to his sister",
+      "other-character"
+     ],
+     [
+      "sitting with the sick guest in her room upstairs",
+      "true-irrelevant"
+     ]
+    ],
+    "evidence": [
+     "s5"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 5 says Mr. Hurst and Mr. Bingley were at piquet and Mrs. Hurst was observing their game."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In sentence 3, the word \"however\" mainly shows that",
+    "answer": "one detail of the evening broke from the day before",
+    "lures": [
+     [
+      "the evening went exactly as the evening before had",
+      "opposite"
+     ],
+     [
+      "the card table was brought out later than usual",
+      "close"
+     ],
+     [
+      "the guests had grown bored with their usual games",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 1 says the day passed much like the one before, and 'however' marks the exception: the loo table did not appear."
+   },
+   {
+    "skill": "words.multiple-meaning@T7",
+    "prompt": "As used in sentence 2, \"mend\" most nearly means",
+    "answer": "recover",
+    "lures": [
+     [
+      "repair",
+      "plausible"
+     ],
+     [
+      "reform",
+      "close"
+     ],
+     [
+      "worsen",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "The word describes the invalid, who was slowly getting better, so 'mend' means recover from illness."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "sitting with the invalid, who was slowly getting better",
+       "true-irrelevant"
+      ],
+      [
+       "playing piquet while Mr. Hurst and Mr. Bingley watched her",
+       "reversed"
+      ],
+      [
+       "watching Mr. Hurst and Mr. Bingley play a game of loo",
+       "half-right"
+      ],
+      [
+       "watching every guest in the drawing-room that evening",
+       "scope"
+      ],
+      [
+       "sending messages through Mr. Darcy to his young sister",
+       "other-character"
+      ],
+      [
+       "waiting by the loo table for the evening's card game",
+       "word-match"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "the sick guest was still recovering, though only slowly",
+       "true-irrelevant"
+      ],
+      [
+       "Mr. Hurst and Mr. Bingley chose to play piquet instead",
+       "true-irrelevant"
+      ],
+      [
+       "the day before had lacked the card table that now appeared",
+       "reversed"
+      ],
+      [
+       "one detail changed, since Elizabeth stayed away from the party",
+       "half-right"
+      ],
+      [
+       "the whole day was quite unlike the one before it",
+       "scope"
+      ],
+      [
+       "Miss Bingley had refused to play cards with the others",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "nurse",
+       "reversed"
+      ],
+      [
+       "join",
+       "true-irrelevant"
+      ],
+      [
+       "visit",
+       "true-irrelevant"
+      ],
+      [
+       "survive",
+       "scope"
+      ],
+      [
+       "sew",
+       "literal"
+      ],
+      [
+       "continue",
+       "word-match"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "playing piquet while Mr. Hurst and Mr. Bingley watched her",
+     "playing a card game against Mr. Bingley herself",
+     "sitting with the invalid, who was slowly getting better",
+     "sending messages through Mr. Darcy to his young sister",
+     "waiting by the loo table for the evening's card game",
+     "watching every guest in the drawing-room that evening",
+     "watching Mr. Hurst and Mr. Bingley play a game of loo",
+     "watching Mr. Hurst and Mr. Bingley play a card game",
+     "watching Mr. Darcy write a letter to his sister",
+     "sitting with the sick guest in her room upstairs"
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.04,
+     0.01,
+     0.01,
+     0.02,
+     0.1,
+     0.72,
+     0.04,
+     0.02
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "the day before had lacked the card table that now appeared",
+     "Miss Bingley had refused to play cards with the others",
+     "the card table was brought out later than usual",
+     "the whole day was quite unlike the one before it",
+     "the sick guest was still recovering, though only slowly",
+     "the evening went exactly as the evening before had",
+     "one detail changed, since Elizabeth stayed away from the party",
+     "one detail of the evening broke from the day before",
+     "Mr. Hurst and Mr. Bingley chose to play piquet instead",
+     "the guests had grown bored with their usual games"
+    ],
+    "probs": [
+     0.04,
+     0.02,
+     0.03,
+     0.03,
+     0.02,
+     0.02,
+     0.05,
+     0.75,
+     0.02,
+     0.02
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "sew",
+     "join",
+     "nurse",
+     "visit",
+     "recover",
+     "reform",
+     "repair",
+     "worsen",
+     "survive",
+     "continue"
+    ],
+    "probs": [
+     0.01,
+     0.01,
+     0.03,
+     0.005,
+     0.88,
+     0.01,
+     0.03,
+     0.005,
+     0.01,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage is a public-domain excerpt from Pride and Prejudice and suits readers aged 16 to 18. 'Loo' and 'piquet' are period card games. Readers this age may not know them, but no question depends on knowing what they are.",
+  "appropriateNote": "A short, mild Austen passage (Pride and Prejudice). The style is old-fashioned but readable for ages 16-18. Terms like 'loo' and 'piquet' may be unfamiliar, but the questions can be answered without knowing them in detail.",
   "questions": [
    {
     "n": 1,
-    "choice": "playing a game of piquet",
+    "choice": "watching Mr. Hurst and Mr. Bingley play a card game",
     "evidence": [
      "s5"
     ],
@@ -366,44 +850,51 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "watching Mr. Darcy write a letter",
-      "obviousWithoutReading": false
+      "choice": "sitting with the invalid, who was slowly getting better",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "playing cards at the loo table",
-      "obviousWithoutReading": false
+      "choice": "watching Mr. Hurst and Mr. Bingley play a game of loo",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "visiting the invalid upstairs",
-      "obviousWithoutReading": false
+      "choice": "watching Mr. Darcy write a letter to his sister",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s5 states this directly. The loo-table lure works well because s3 says the loo table did not appear. The Darcy lure borrows Miss Bingley's activity from s4."
+    "note": "The key relies on the reader knowing that piquet is a card game; the text never says so. Every other choice can be ruled out, though: sitting with the invalid happened in the morning (s2), the loo table never appeared (s3), and Miss Bingley, not Mrs. Hurst, was watching Darcy's letter (s4). So the answer still stands. Consider glossing 'piquet' or rewording the key as 'watching Mr. Hurst and Mr. Bingley play piquet'."
    },
    {
     "n": 2,
-    "choice": "wants to keep his attention on herself",
+    "choice": "one detail of the evening broke from the day before",
     "evidence": [
-     "s4"
+     "s1",
+     "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "wishes he would finish his letter quickly",
-      "obviousWithoutReading": false
+      "choice": "the day before had lacked the card table that now appeared",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "has little interest in what he is doing",
-      "obviousWithoutReading": false
+      "choice": "the card table was brought out later than usual",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "is helping him write to his sister",
-      "obviousWithoutReading": false
+      "choice": "one detail changed, since Elizabeth stayed away from the party",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "She sits near him, watches his letter, and 'repeatedly' calls off his attention, which supports the key. Interrupting him would slow the letter, which rules out 'finish quickly'. Close watching contradicts 'little interest'. 'Helping' is the closest lure because she does add messages for his sister, but 'calling off his attention' means distracting, not helping. Consider rewording that lure so it cannot be read as a reasonable paraphrase of 'messages to his sister'."
+    "note": "s1 says the day passed like the one before, and 'however' in s3 marks the exception: the loo table was absent. The first lure reverses this relationship. The second invents a timing detail. The third contradicts s2, where Elizabeth joins the party. Two choices call the loo table a 'card table' without the text saying so; this is minor because neither is the key."
    },
    {
     "n": 3,
@@ -416,19 +907,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "sew",
-      "obviousWithoutReading": false
+      "choice": "join",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "reform",
-      "obviousWithoutReading": false
+      "choice": "nurse",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
       "choice": "repair",
-      "obviousWithoutReading": false
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The subject is 'the invalid', so 'mend' means getting better in health. The lures are all real senses of 'mend', so this is a sound multiple-meaning item. It is somewhat easy for SAT level but acceptable."
+    "note": "The invalid 'continued, though slowly, to mend', which means getting better in health. 'Repair' is the common everyday meaning and works well as a multiple-meaning lure. 'Nurse' fits the sickroom setting but describes the caregivers, not the invalid. 'Join' has little basis in the text."
    }
   ]
  },
@@ -436,8 +930,9 @@
  "noPassage": [
   {
    "id": "pride-and-prejudice-t7-005#0",
-   "choice": "playing a game of piquet",
-   "confidence": 0.45,
+   "choice": "watching Mr. Hurst and Mr. Bingley play a card game",
+   "confidence": 0.55,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -446,7 +941,8 @@
   {
    "id": "pride-and-prejudice-t7-005#2",
    "choice": "recover",
-   "confidence": 0.4,
+   "confidence": 0.5,
+   "basis": "wording",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -454,10 +950,43 @@
   },
   {
    "id": "pride-and-prejudice-t7-005#1",
-   "choice": "wants to keep his attention on herself",
+   "choice": "one detail of the evening broke from the day before",
    "confidence": 0.85,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "pride-and-prejudice-t7-005#0",
+   "choice": "watching Mr. Hurst and Mr. Bingley play a game of loo",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "pride-and-prejudice-t7-005#1",
+   "choice": "one detail of the evening broke from the day before",
+   "confidence": 0.25,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "pride-and-prejudice-t7-005#2",
+   "choice": "recover",
+   "confidence": 0.5,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

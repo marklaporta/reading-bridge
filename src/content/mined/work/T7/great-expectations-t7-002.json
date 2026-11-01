@@ -1,6 +1,7 @@
 {
  "id": "great-expectations-t7-002",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -233,6 +234,254 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s3",
+       "s4",
+       "s5",
+       "s6",
+       "s7"
+      ],
+      "why": "The stopped clocks, yellowed unworn shoe, and decayed bridal dress support the inference that the room has been kept unchanged since a moment long ago."
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "evidence": [
+       "s7"
+      ],
+      "why": "The words 'grave-clothes' and 'shroud' give the bridal clothing a deathlike tone, which makes a clear word-choice question."
+     },
+     {
+      "skill": "details.cite-evidence@T7",
+      "evidence": [
+       "s5"
+      ],
+      "why": "The never-worn shoe is the best quotation to support the claim that the wedding preparations stopped before they were finished, and other sentences make strong competing quotes."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Which choice is most strongly supported by the passage?",
+      "answer": "Miss Havisham has kept the room unchanged since a time long ago.",
+      "lures": [
+       [
+        "Miss Havisham has recently rearranged the room to prepare for guests.",
+        "opposite"
+       ],
+       [
+        "Miss Havisham is getting ready for a wedding that will happen soon.",
+        "plausible"
+       ],
+       [
+        "The narrator has often visited the room and knows it very well.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s4",
+       "s5",
+       "s7"
+      ],
+      "kind": "inferred",
+      "explain": "Everything 'had stopped… a long time ago' (s3), the jewel is returned to its exact spot (s4), and the white things have turned yellow (s5, s6)."
+     },
+     {
+      "skill": "words.word-choice@T7",
+      "prompt": "In sentence 7, the narrator compares the bridal dress to \"grave-clothes\" and the veil to \"a shroud\" mainly to",
+      "answer": "suggest that the bridal clothing seems closely tied to death",
+      "lures": [
+       [
+        "show that Miss Havisham is planning to attend a funeral",
+        "literal"
+       ],
+       [
+        "emphasize the fresh beauty of the white bridal dress",
+        "opposite"
+       ],
+       [
+        "suggest that the dress is merely old-fashioned in style",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s7"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 7 calls the dress 'withered' and the objects 'pale' and 'decayed', and it links them to burial clothing to create a deathlike tone."
+     },
+     {
+      "skill": "details.cite-evidence@T7",
+      "prompt": "Which quotation from the passage best supports the claim that Miss Havisham's wedding preparations were interrupted before they were finished?",
+      "answer": "\"the shoe upon it, once white, now yellow, had never been worn\"",
+      "lures": [
+       [
+        "\"the silk stocking on it, once white, now yellow, had been trodden ragged\"",
+        "close"
+       ],
+       [
+        "\"everything in the room had stopped, like the watch and the clock\"",
+        "plausible"
+       ],
+       [
+        "\"Miss Havisham put down the jewel exactly on the spot\"",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "The bridal shoe was never put on (s5), which shows that she stopped getting dressed before she finished."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "This is a public-domain excerpt from Dickens's Great Expectations with dense description and imagery of decay and death. It suits SAT readers aged 16–18. The archaic wording ('Beggar him', 'grave-clothes', 'shroud') is understandable from context or common at this level.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Miss Havisham has kept the room unchanged since a time long ago.",
+      "evidence": [
+       "s3",
+       "s4",
+       "s5",
+       "s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Miss Havisham has recently rearranged the room to prepare for guests.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The narrator has often visited the room and knows it very well.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Miss Havisham is getting ready for a wedding that will happen soon.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s3 ('everything in the room had stopped... a long time ago') and s4 (the jewel is put back on the exact spot) directly support C. s5–s7 (yellowed, decayed, withered objects) rule out A and D. 'I began to understand' and 'I noticed' show the narrator is new to the room, which rules out B."
+     },
+     {
+      "n": 2,
+      "choice": "suggest that the bridal clothing seems closely tied to death",
+      "evidence": [
+       "s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "emphasize the fresh beauty of the white bridal dress",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "suggest that the dress is merely old-fashioned in style",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "show that Miss Havisham is planning to attend a funeral",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Choice A can be eliminated from the prompt alone. 'Grave-clothes' and 'shroud' are plainly death imagery, so 'fresh beauty' is a giveaway. s7 also calls the dress 'withered' and the objects 'pale decayed'. Consider replacing A with a more plausible lure, such as one about youth or innocence being preserved. C is a reasonable literal-misreading lure."
+     },
+     {
+      "n": 3,
+      "choice": "\"the shoe upon it, once white, now yellow, had never been worn\"",
+      "evidence": [
+       "s5",
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "\"Miss Havisham put down the jewel exactly on the spot\"",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "\"the silk stocking on it, once white, now yellow, had been trodden ragged\"",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "\"everything in the room had stopped, like the watch and the clock\"",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The unworn shoe, together with s6 (one foot has no shoe), shows she stopped partway through dressing, so C is the best evidence. D is a close rival because it shows things stopped. However, it does not specifically show that wedding preparations were left unfinished, so C is clearly better. B shows long wear rather than interruption. A shows preservation of the room, not that dressing was incomplete. Because the full proof also needs s6, a stricter version could add 'together with the description of her foot' to the stem. That is optional."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "great-expectations-t7-002#1",
+     "choice": "suggest that the bridal clothing seems closely tied to death",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-002#2",
+     "choice": "\"everything in the room had stopped, like the watch and the clock\"",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "great-expectations-t7-002#0",
+     "choice": "Miss Havisham has kept the room unchanged since a time long ago.",
+     "confidence": 0.85,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ],
+   "retag": {
+    "2": {
+     "from": "details.cite-evidence@T7",
+     "target": "details.cite-evidence@T7",
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
@@ -244,104 +493,101 @@
    {
     "skill": "infer.strongest-inference@T7",
     "evidence": [
-     "s3",
-     "s4",
      "s5",
-     "s6",
-     "s7"
+     "s6"
     ],
-    "why": "The stopped clocks, yellowed unworn shoe, and decayed bridal dress support the inference that the room has been kept unchanged since a moment long ago."
+    "why": "The unworn shoe and the stocking 'trodden ragged' on the shoeless foot let readers infer that Miss Havisham has walked with only one shoe for a long time."
    },
    {
     "skill": "words.word-choice@T7",
     "evidence": [
      "s7"
     ],
-    "why": "The words 'grave-clothes' and 'shroud' give the bridal clothing a deathlike tone, which makes a clear word-choice question."
+    "why": "The words 'grave-clothes,' 'shroud,' 'pale decayed' and 'withered' give the room a deathlike tone."
    },
    {
-    "skill": "details.cite-evidence@T7",
+    "skill": "structure.text-structure@T7",
     "evidence": [
-     "s5"
+     "s3",
+     "s7"
     ],
-    "why": "The never-worn shoe is the best quotation to support the claim that the wedding preparations stopped before they were finished, and other sentences make strong competing quotes."
+    "why": "Sentence 7 gathers the earlier details of stopped, decayed objects and shows their combined effect, making the bridal dress look like burial clothing."
    }
   ],
   "questions": [
    {
     "skill": "infer.strongest-inference@T7",
-    "prompt": "Which choice is most strongly supported by the passage?",
-    "answer": "Miss Havisham has kept the room unchanged since a time long ago.",
+    "prompt": "Based on sentences 5 and 6, which choice can most reasonably be inferred about Miss Havisham?",
+    "answer": "She has walked for a long time with only one shoe on.",
     "lures": [
      [
-      "Miss Havisham has recently rearranged the room to prepare for guests.",
-      "opposite"
+      "She has let every object in her whole house fall into decay.",
+      "scope"
      ],
      [
-      "Miss Havisham is getting ready for a wedding that will happen soon.",
-      "plausible"
+      "She wore out the shoe on the table but never touched her stocking.",
+      "reversed"
      ],
      [
-      "The narrator has often visited the room and knows it very well.",
+      "She was abandoned by her groom on the day of her wedding.",
       "plausible"
+     ]
+    ],
+    "evidence": [
+     "s5",
+     "s6"
+    ],
+    "kind": "inferred",
+    "explain": "The shoe 'had never been worn,' yet the stocking on the shoeless foot is yellowed and 'trodden ragged,' so she has walked without that shoe for a long time."
+   },
+   {
+    "skill": "words.word-choice@T7",
+    "prompt": "The narrator compares the dress to 'grave-clothes' and the veil to 'a shroud' (sentence 7). These words mainly suggest that the room feels",
+    "answer": "lifeless, as if its owner were already dead.",
+    "lures": [
+     [
+      "deathlike, as if every person in it, even the boy, had died.",
+      "scope"
+     ],
+     [
+      "yellowed, as if its white things had slowly aged with time.",
+      "true-irrelevant"
+     ],
+     [
+      "funereal, as if a real burial were being held in the room.",
+      "literal"
+     ]
+    ],
+    "evidence": [
+     "s7"
+    ],
+    "kind": "inferred",
+    "explain": "Grave-clothes and a shroud are clothing for the dead, and together with 'pale decayed objects' they make the room feel deathlike."
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "Which choice best describes the function of sentence 7 in the passage?",
+    "answer": "It sums up the earlier details to show how the stillness makes the room feel deathlike.",
+    "lures": [
+     [
+      "It sums up the earlier details to show that Miss Havisham is gravely ill and near death.",
+      "half-right"
+     ],
+     [
+      "It shows how the deathlike bridal dress makes everything else in the room stand still.",
+      "reversed"
+     ],
+     [
+      "It sums up the details to show that the whole house, not just this room, has decayed.",
+      "scope"
      ]
     ],
     "evidence": [
      "s3",
-     "s4",
-     "s5",
      "s7"
     ],
     "kind": "inferred",
-    "explain": "Everything 'had stopped… a long time ago' (s3), the jewel is returned to its exact spot (s4), and the white things have turned yellow (s5, s6)."
-   },
-   {
-    "skill": "words.word-choice@T7",
-    "prompt": "In sentence 7, the narrator compares the bridal dress to \"grave-clothes\" and the veil to \"a shroud\" mainly to",
-    "answer": "suggest that the bridal clothing seems closely tied to death",
-    "lures": [
-     [
-      "show that Miss Havisham is planning to attend a funeral",
-      "literal"
-     ],
-     [
-      "emphasize the fresh beauty of the white bridal dress",
-      "opposite"
-     ],
-     [
-      "suggest that the dress is merely old-fashioned in style",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s7"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 7 calls the dress 'withered' and the objects 'pale' and 'decayed', and it links them to burial clothing to create a deathlike tone."
-   },
-   {
-    "skill": "details.cite-evidence@T7",
-    "prompt": "Which quotation from the passage best supports the claim that Miss Havisham's wedding preparations were interrupted before they were finished?",
-    "answer": "\"the shoe upon it, once white, now yellow, had never been worn\"",
-    "lures": [
-     [
-      "\"the silk stocking on it, once white, now yellow, had been trodden ragged\"",
-      "close"
-     ],
-     [
-      "\"everything in the room had stopped, like the watch and the clock\"",
-      "plausible"
-     ],
-     [
-      "\"Miss Havisham put down the jewel exactly on the spot\"",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s5"
-    ],
-    "kind": "inferred",
-    "explain": "The bridal shoe was never put on (s5), which shows that she stopped getting dressed before she finished."
+    "explain": "Sentence 7 refers back to 'this arrest of everything' from the earlier sentences and says that this stillness makes the dress look like grave-clothes."
    }
   ]
  },
@@ -356,66 +602,268 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "This is a public-domain excerpt from Dickens's Great Expectations with dense description and imagery of decay and death. It suits SAT readers aged 16–18. The archaic wording ('Beggar him', 'grave-clothes', 'shroud') is understandable from context or common at this level.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "Miss Havisham has kept the room unchanged since a time long ago.",
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on sentences 5 and 6, which choice can most reasonably be inferred about Miss Havisham?",
+    "answer": "She has walked for a long time with only one shoe on.",
+    "lures": [
+     [
+      "She recently took off a shoe that had pinched her foot.",
+      "opposite"
+     ],
+     [
+      "She keeps a spare pair of new shoes on her dressing-table.",
+      "word-match"
+     ],
+     [
+      "She was abandoned by her groom on the day of her wedding.",
+      "plausible"
+     ]
+    ],
     "evidence": [
-     "s3",
-     "s4",
      "s5",
+     "s6"
+    ],
+    "kind": "inferred",
+    "explain": "The shoe 'had never been worn,' yet the stocking on the shoeless foot is yellowed and 'trodden ragged,' so she has walked without that shoe for a long time."
+   },
+   {
+    "skill": "words.word-choice@T7",
+    "prompt": "The narrator compares the dress to 'grave-clothes' and the veil to 'a shroud' (sentence 7). These words mainly suggest that the room feels",
+    "answer": "lifeless, as if its owner were already dead.",
+    "lures": [
+     [
+      "festive, as if a wedding were about to begin.",
+      "opposite"
+     ],
+     [
+      "sacred, as if it were a place of worship.",
+      "plausible"
+     ],
+     [
+      "threatening, as if the narrator were in danger.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
      "s7"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
+    "kind": "inferred",
+    "explain": "Grave-clothes and a shroud are clothing for the dead, and together with 'pale decayed objects' they make the room feel deathlike."
+   },
+   {
+    "skill": "structure.text-structure@T7",
+    "prompt": "Which choice best describes the function of sentence 7 in the passage?",
+    "answer": "It sums up the earlier details to show how the stillness makes the room feel deathlike.",
     "lures": [
-     {
-      "choice": "Miss Havisham has recently rearranged the room to prepare for guests.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The narrator has often visited the room and knows it very well.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Miss Havisham is getting ready for a wedding that will happen soon.",
-      "obviousWithoutReading": false
-     }
+     [
+      "It explains why Miss Havisham long ago chose to stop every clock in the room.",
+      "plausible"
+     ],
+     [
+      "It returns to the card game that the narrator and Estella have begun to play.",
+      "true-irrelevant"
+     ],
+     [
+      "It adds a new detail about the room that has no link to the earlier ones.",
+      "opposite"
+     ]
     ],
-    "note": "s3 ('everything in the room had stopped... a long time ago') and s4 (the jewel is put back on the exact spot) directly support C. s5–s7 (yellowed, decayed, withered objects) rule out A and D. 'I began to understand' and 'I noticed' show the narrator is new to the room, which rules out B."
+    "evidence": [
+     "s3",
+     "s7"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 7 refers back to 'this arrest of everything' from the earlier sentences and says that this stillness makes the dress look like grave-clothes."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "She puts each jewel back on the exact spot she took it from.",
+       "true-irrelevant"
+      ],
+      [
+       "She told Estella to beat the narrator badly at their game of cards.",
+       "true-irrelevant"
+      ],
+      [
+       "She has let every object in her whole house fall into decay.",
+       "scope"
+      ],
+      [
+       "She has worn one shoe for years and cleans the other one daily.",
+       "half-right"
+      ],
+      [
+       "She wore out the shoe on the table but never touched her stocking.",
+       "reversed"
+      ],
+      [
+       "She lost the other shoe long ago and never had it replaced.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "yellowed, as if its white things had slowly aged with time.",
+       "true-irrelevant"
+      ],
+      [
+       "deathlike, as if every person in it, even the boy, had died.",
+       "scope"
+      ],
+      [
+       "lifeless, as if its owner were just about to be married.",
+       "half-right"
+      ],
+      [
+       "still, as if the old bridal dress had stopped all the clocks.",
+       "reversed"
+      ],
+      [
+       "funereal, as if a real burial were being held in the room.",
+       "literal"
+      ],
+      [
+       "gloomy, as if no candle had ever been lit inside it.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "It describes how Miss Havisham returns her jewel to the exact spot she took it from.",
+       "true-irrelevant"
+      ],
+      [
+       "It sums up the details to show that the whole house, not just this room, has decayed.",
+       "scope"
+      ],
+      [
+       "It points out that the long bridal veil has grown old, yellow, and worn over time.",
+       "scope"
+      ],
+      [
+       "It sums up the earlier details to show that Miss Havisham is gravely ill and near death.",
+       "half-right"
+      ],
+      [
+       "It shows how the deathlike bridal dress makes everything else in the room stand still.",
+       "reversed"
+      ],
+      [
+       "It shifts from the narrator's own observations to Estella's view of the decaying room.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "She told Estella to beat the narrator badly at their game of cards.",
+     "She has walked for a long time with only one shoe on.",
+     "She wore out the shoe on the table but never touched her stocking.",
+     "She was abandoned by her groom on the day of her wedding.",
+     "She lost the other shoe long ago and never had it replaced.",
+     "She has let every object in her whole house fall into decay.",
+     "She has worn one shoe for years and cleans the other one daily.",
+     "She puts each jewel back on the exact spot she took it from.",
+     "She recently took off a shoe that had pinched her foot.",
+     "She keeps a spare pair of new shoes on her dressing-table."
+    ],
+    "probs": [
+     0.01,
+     0.6,
+     0.04,
+     0.12,
+     0.04,
+     0.04,
+     0.03,
+     0.02,
+     0.07,
+     0.03
+    ]
    },
    {
     "n": 2,
-    "choice": "suggest that the bridal clothing seems closely tied to death",
-    "evidence": [
-     "s7"
+    "options": [
+     "funereal, as if a real burial were being held in the room.",
+     "lifeless, as if its owner were already dead.",
+     "sacred, as if it were a place of worship.",
+     "festive, as if a wedding were about to begin.",
+     "still, as if the old bridal dress had stopped all the clocks.",
+     "threatening, as if the narrator were in danger.",
+     "deathlike, as if every person in it, even the boy, had died.",
+     "lifeless, as if its owner were just about to be married.",
+     "gloomy, as if no candle had ever been lit inside it.",
+     "yellowed, as if its white things had slowly aged with time."
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "emphasize the fresh beauty of the white bridal dress",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "suggest that the dress is merely old-fashioned in style",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "show that Miss Havisham is planning to attend a funeral",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Choice A can be eliminated from the prompt alone. 'Grave-clothes' and 'shroud' are plainly death imagery, so 'fresh beauty' is a giveaway. s7 also calls the dress 'withered' and the objects 'pale decayed'. Consider replacing A with a more plausible lure, such as one about youth or innocence being preserved. C is a reasonable literal-misreading lure."
+    "probs": [
+     0.1,
+     0.65,
+     0.02,
+     0.01,
+     0.03,
+     0.03,
+     0.07,
+     0.02,
+     0.03,
+     0.04
+    ]
    },
    {
     "n": 3,
-    "choice": "\"the shoe upon it, once white, now yellow, had never been worn\"",
+    "options": [
+     "It shifts from the narrator's own observations to Estella's view of the decaying room.",
+     "It returns to the card game that the narrator and Estella have begun to play.",
+     "It sums up the earlier details to show that Miss Havisham is gravely ill and near death.",
+     "It explains why Miss Havisham long ago chose to stop every clock in the room.",
+     "It describes how Miss Havisham returns her jewel to the exact spot she took it from.",
+     "It points out that the long bridal veil has grown old, yellow, and worn over time.",
+     "It sums up the earlier details to show how the stillness makes the room feel deathlike.",
+     "It shows how the deathlike bridal dress makes everything else in the room stand still.",
+     "It adds a new detail about the room that has no link to the earlier ones.",
+     "It sums up the details to show that the whole house, not just this room, has decayed."
+    ],
+    "probs": [
+     0.02,
+     0.01,
+     0.08,
+     0.03,
+     0.01,
+     0.04,
+     0.7,
+     0.06,
+     0.01,
+     0.04
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Public-domain excerpt from Dickens's 'Great Expectations', suitable for ages 16-18. Words like 'beggar' (as a verb) and 'grave-clothes' are dated but clear in context.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "She has walked for a long time with only one shoe on.",
     "evidence": [
      "s5",
      "s6"
@@ -425,19 +873,79 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "\"Miss Havisham put down the jewel exactly on the spot\"",
-      "obviousWithoutReading": false
+      "choice": "She wore out the shoe on the table but never touched her stocking.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "\"the silk stocking on it, once white, now yellow, had been trodden ragged\"",
-      "obviousWithoutReading": false
+      "choice": "She was abandoned by her groom on the day of her wedding.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "\"everything in the room had stopped, like the watch and the clock\"",
-      "obviousWithoutReading": false
+      "choice": "She has let every object in her whole house fall into decay.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The unworn shoe, together with s6 (one foot has no shoe), shows she stopped partway through dressing, so C is the best evidence. D is a close rival because it shows things stopped. However, it does not specifically show that wedding preparations were left unfinished, so C is clearly better. B shows long wear rather than interruption. A shows preservation of the room, not that dressing was incomplete. Because the full proof also needs s6, a stricter version could add 'together with the description of her foot' to the stem. That is optional."
+    "note": "The unworn shoe plus the stocking 'trodden ragged' on the shoeless foot supports A. B reverses the details. C is true in the novel but is outside knowledge that s5-6 do not support, and the bridal dress in s7 makes it tempting. D overgeneralizes from one room to the whole house."
+   },
+   {
+    "n": 2,
+    "choice": "lifeless, as if its owner were already dead.",
+    "evidence": [
+     "s7"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "funereal, as if a real burial were being held in the room.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "deathlike, as if every person in it, even the boy, had died.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "yellowed, as if its white things had slowly aged with time.",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The grave-clothes and shroud images present the dress and veil as burial garments on 'the collapsed form', which suggests the owner is like a corpse. A reads the figure too literally as an actual burial. C overextends the image to the narrator. D names a color rather than a feeling, which makes it identifiable as a different kind of answer even without the text. It still tempts readers because 'yellow' appears in s5-6."
+   },
+   {
+    "n": 3,
+    "choice": "It sums up the earlier details to show how the stillness makes the room feel deathlike.",
+    "evidence": [
+     "s3",
+     "s7"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "It sums up the earlier details to show that Miss Havisham is gravely ill and near death.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "It shows how the deathlike bridal dress makes everything else in the room stand still.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "It sums up the details to show that the whole house, not just this room, has decayed.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "S7 says that without 'this arrest of everything' the dress and veil would not look so like grave-clothes and a shroud, so the stillness creates the deathlike effect. A literalizes the death imagery as illness. C reverses the cause and effect. D overgeneralizes beyond the room described in s3."
    }
   ]
  },
@@ -445,17 +953,9 @@
  "noPassage": [
   {
    "id": "great-expectations-t7-002#1",
-   "choice": "suggest that the bridal clothing seems closely tied to death",
-   "confidence": 0.9,
-   "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "great-expectations-t7-002#2",
-   "choice": "\"everything in the room had stopped, like the watch and the clock\"",
+   "choice": "lifeless, as if its owner were already dead.",
    "confidence": 0.4,
+   "basis": "guess",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -463,20 +963,63 @@
   },
   {
    "id": "great-expectations-t7-002#0",
-   "choice": "Miss Havisham has kept the room unchanged since a time long ago.",
-   "confidence": 0.85,
+   "choice": "She was abandoned by her groom on the day of her wedding.",
+   "confidence": 0.6,
+   "basis": "recall",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-002#2",
+   "choice": "It sums up the earlier details to show how the stillness makes the room feel deathlike.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "opus",
     "effort": "medium"
    }
   }
  ],
- "retag": {
-  "2": {
-   "from": "details.cite-evidence@T7",
-   "target": "details.cite-evidence@T7",
+ "noPassage2": [
+  {
+   "id": "great-expectations-t7-002#2",
+   "choice": "It sums up the earlier details to show how the stillness makes the room feel deathlike.",
+   "confidence": 0.4,
+   "basis": "knowledge",
    "model": {
     "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-002#0",
+   "choice": "She was abandoned by her groom on the day of her wedding.",
+   "confidence": 0.4,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "great-expectations-t7-002#1",
+   "choice": "lifeless, as if its owner were already dead.",
+   "confidence": 0.4,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  }
+ ],
+ "retag": {
+  "2": {
+   "from": "structure.text-structure@T7",
+   "target": "structure.text-structure@T7",
+   "model": {
+    "model": "sonnet",
     "effort": "low"
    },
    "graphVersion": 2

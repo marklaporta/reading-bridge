@@ -1,6 +1,7 @@
 {
  "id": "persuasion-t7-012",
  "band": "T7",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -230,6 +231,235 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T7",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text states outright that Captain Harville brought his friend, which was more than expected."
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "Readers can infer that Benwick joined the group but stayed subdued, from his being 'oppressed' by strangers and his spirits being unfit for mirth."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "evidence": [
+       "s2"
+      ],
+      "why": "'Spirits' has several meanings (mood, ghosts, liquor, courage), and the context shows that it means mood here."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T7",
+      "prompt": "According to the text, what did Captain Harville do that was more than had been expected?",
+      "answer": "He brought Captain Benwick along with him.",
+      "lures": [
+       [
+        "He stayed with the ladies until the next morning.",
+        "word-match"
+       ],
+       [
+        "He came to visit the ladies in the evening.",
+        "close"
+       ],
+       [
+        "He arranged for the ladies to meet some strangers.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 1 says he came 'bringing his friend also, which was more than had been expected.'"
+     },
+     {
+      "skill": "infer.strongest-inference@T7",
+      "prompt": "Based on the passage, which choice best describes Captain Benwick at the evening visit?",
+      "answer": "He came along but remained rather low and quiet.",
+      "lures": [
+       [
+        "He was cheerful and talkative with everyone there.",
+        "opposite"
+       ],
+       [
+        "He stayed away because of the many strangers.",
+        "word-match"
+       ],
+       [
+        "He came only because Harville had ordered him to.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "He 'ventured among them again,' but his spirits 'did not seem fit for the mirth of the party,' so he came yet stayed subdued."
+     },
+     {
+      "skill": "words.multiple-meaning@T7",
+      "prompt": "As used in the sentence \"his spirits certainly did not seem fit for the mirth of the party in general,\" the word \"spirits\" most nearly means",
+      "answer": "mood",
+      "lures": [
+       [
+        "courage",
+        "close"
+       ],
+       [
+        "ghosts",
+        "plausible"
+       ],
+       [
+        "liquor",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "His spirits are contrasted with the group's 'mirth,' so the word refers to his mood."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Short public-domain passage from Austen's Persuasion. The older style suits readers aged 16 to 18 and has no confusing or unsuitable content.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He brought Captain Benwick along with him.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He stayed with the ladies until the next morning.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He arranged for the ladies to meet some strangers.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He came to visit the ladies in the evening.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The phrase 'which was more than had been expected' refers to his bringing his friend. The visit itself had been promised, so choice C is a good lure. The answer is unique."
+     },
+     {
+      "n": 2,
+      "choice": "He came along but remained rather low and quiet.",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He stayed away because of the many strangers.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He was cheerful and talkative with everyone there.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He came only because Harville had ordered him to.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Ventured among them again' shows he came. 'Spirits... did not seem fit for the mirth' shows low spirits. 'Quiet' is a fair inference from his being 'oppressed by the presence of so many strangers.' Choice D has no support in the text."
+     },
+     {
+      "n": 3,
+      "choice": "mood",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "courage",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "ghosts",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "liquor",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The prompt quotes the sentence, so 'ghosts' is near-absurd even without the passage. Consider swapping it for a closer lure such as 'energy' or 'beliefs'. 'Liquor' is a sensible lure because 'party' could tempt a reader toward it. 'Courage' is plausible but wrong, since the contrast is with 'mirth.'"
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "persuasion-t7-012#0",
+     "choice": "He came to visit the ladies in the evening.",
+     "confidence": 0.25,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-012#2",
+     "choice": "mood",
+     "confidence": 0.9,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "persuasion-t7-012#1",
+     "choice": "He came along but remained rather low and quiet.",
+     "confidence": 0.7,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -239,11 +469,19 @@
   },
   "skills": [
    {
-    "skill": "details.key-details@T7",
+    "skill": "sentences.sentence-meaning@T7",
     "evidence": [
      "s1"
     ],
-    "why": "The text states outright that Captain Harville brought his friend, which was more than expected."
+    "why": "Sentence 1 is long and complex. It says who visited, that Benwick came unexpectedly, and why that was surprising, so a fair restatement question works."
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "why": "In sentence 2, 'however' contrasts Benwick's coming with the earlier belief that strangers oppressed him."
    },
    {
     "skill": "infer.strongest-inference@T7",
@@ -251,56 +489,74 @@
      "s1",
      "s2"
     ],
-    "why": "Readers can infer that Benwick joined the group but stayed subdued, from his being 'oppressed' by strangers and his spirits being unfit for mirth."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "evidence": [
-     "s2"
-    ],
-    "why": "'Spirits' has several meanings (mood, ghosts, liquor, courage), and the context shows that it means mood here."
+    "why": "Readers can infer that Benwick made an effort to join the group even though his low spirits did not match its mirth."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T7",
-    "prompt": "According to the text, what did Captain Harville do that was more than had been expected?",
-    "answer": "He brought Captain Benwick along with him.",
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main meaning of sentence 1?",
+    "answer": "Harville visited that evening and, unexpectedly, brought Benwick, who seemed uneasy around strangers.",
     "lures": [
      [
-      "He stayed with the ladies until the next morning.",
-      "word-match"
+      "Harville visited that evening and, unexpectedly, brought Benwick, whose presence seemed to oppress the strangers.",
+      "reversed"
      ],
      [
-      "He came to visit the ladies in the evening.",
-      "close"
+      "Benwick joined the group again, though his low spirits did not suit the party's general cheer.",
+      "true-irrelevant"
      ],
      [
-      "He arranged for the ladies to meet some strangers.",
-      "plausible"
+      "Benwick visited that evening and, unexpectedly, brought Harville, who seemed uneasy around strangers.",
+      "reversed"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "Sentence 1 says he came 'bringing his friend also, which was more than had been expected.'"
+    "explain": "Sentence 1 says Harville came 'bringing his friend also, which was more than had been expected,' since Benwick seemed 'oppressed by the presence of so many strangers.'"
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In sentence 2, the word \"however\" mainly shows that Benwick's coming to the visit",
+    "answer": "went against what the others had expected of him",
+    "lures": [
+     [
+      "went against expectations, since he enjoyed lively company",
+      "half-right"
+     ],
+     [
+      "went against every plan the ladies had made that day",
+      "scope"
+     ],
+     [
+      "surprised the others because he had never met them",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "'However' sets Benwick venturing 'among them again' against the earlier belief that strangers oppressed him."
    },
    {
     "skill": "infer.strongest-inference@T7",
-    "prompt": "Based on the passage, which choice best describes Captain Benwick at the evening visit?",
-    "answer": "He came along but remained rather low and quiet.",
+    "prompt": "Based on the passage, which conclusion about Captain Benwick is best supported?",
+    "answer": "He chose to join the group again despite feeling low.",
     "lures": [
      [
-      "He was cheerful and talkative with everyone there.",
-      "opposite"
+      "He came to the evening visit along with his friend Harville.",
+      "true-irrelevant"
      ],
      [
-      "He stayed away because of the many strangers.",
-      "word-match"
+      "He chose to join the group again and soon felt cheerful.",
+      "half-right"
      ],
      [
-      "He came only because Harville had ordered him to.",
+      "He hoped the evening visit would help him forget his loss.",
       "plausible"
      ]
     ],
@@ -309,31 +565,7 @@
      "s2"
     ],
     "kind": "inferred",
-    "explain": "He 'ventured among them again,' but his spirits 'did not seem fit for the mirth of the party,' so he came yet stayed subdued."
-   },
-   {
-    "skill": "words.multiple-meaning@T7",
-    "prompt": "As used in the sentence \"his spirits certainly did not seem fit for the mirth of the party in general,\" the word \"spirits\" most nearly means",
-    "answer": "mood",
-    "lures": [
-     [
-      "courage",
-      "close"
-     ],
-     [
-      "ghosts",
-      "plausible"
-     ],
-     [
-      "liquor",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "inferred",
-    "explain": "His spirits are contrasted with the group's 'mirth,' so the word refers to his mood."
+    "explain": "Sentence 2 says he 'ventured among them again,' though his spirits 'did not seem fit for the mirth of the party.'"
    }
   ]
  },
@@ -348,13 +580,268 @@
    "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "sentences.sentence-meaning@T7",
+    "prompt": "Which choice best states the main meaning of sentence 1?",
+    "answer": "Harville visited that evening and, unexpectedly, brought Benwick, who seemed uneasy around strangers.",
+    "lures": [
+     [
+      "Benwick visited that evening and, unexpectedly, brought Harville, who seemed uneasy around strangers.",
+      "reversed"
+     ],
+     [
+      "Harville visited that evening and brought Benwick, who was always glad to meet strangers.",
+      "half-right"
+     ],
+     [
+      "The ladies met again that night, though Harville and Benwick both chose to stay away.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 1 says Harville came 'bringing his friend also, which was more than had been expected,' since Benwick seemed 'oppressed by the presence of so many strangers.'"
+   },
+   {
+    "skill": "sentences.linking-words@T7",
+    "prompt": "In sentence 2, the word \"however\" mainly shows that Benwick's coming to the visit",
+    "answer": "went against what the others had expected of him",
+    "lures": [
+     [
+      "followed from how much his spirits had improved",
+      "opposite"
+     ],
+     [
+      "was planned well before Harville promised the visit",
+      "plausible"
+     ],
+     [
+      "surprised the others because he had never met them",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "'However' sets Benwick venturing 'among them again' against the earlier belief that strangers oppressed him."
+   },
+   {
+    "skill": "infer.strongest-inference@T7",
+    "prompt": "Based on the passage, which conclusion about Captain Benwick is best supported?",
+    "answer": "He chose to join the group again despite feeling low.",
+    "lures": [
+     [
+      "He shared fully in the cheerful mood of the group.",
+      "opposite"
+     ],
+     [
+      "He came only because Harville insisted that he must.",
+      "plausible"
+     ],
+     [
+      "He talked with the ladies about his favorite sad poems.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 2 says he 'ventured among them again,' though his spirits 'did not seem fit for the mirth of the party.'"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Benwick joined the group again, though his low spirits did not suit the party's general cheer.",
+       "true-irrelevant"
+      ],
+      [
+       "Harville visited that evening and brought Benwick, just as the whole party had expected him to.",
+       "half-right"
+      ],
+      [
+       "Because the nights were too dark, the ladies could not meet one another again until the next day.",
+       "scope"
+      ],
+      [
+       "Harville visited that evening and, unexpectedly, brought Benwick, whose presence seemed to oppress the strangers.",
+       "reversed"
+      ],
+      [
+       "Harville and his friend visited the ladies every evening, no matter how dark the nights became.",
+       "scope"
+      ],
+      [
+       "Harville visited that evening and brought Benwick, hoping cheerful company would ease his recent grief.",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "took place on a night too dark for the ladies to meet",
+       "true-irrelevant"
+      ],
+      [
+       "went against expectations, since he enjoyed lively company",
+       "half-right"
+      ],
+      [
+       "was the cause of the low spirits he showed there",
+       "reversed"
+      ],
+      [
+       "went against every plan the ladies had made that day",
+       "scope"
+      ],
+      [
+       "was meant to repay the ladies for their earlier kindness",
+       "plausible"
+      ],
+      [
+       "showed he had at last overcome his shyness with them",
+       "close"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "He chose to join the group again and soon felt cheerful.",
+       "half-right"
+      ],
+      [
+       "He felt low because he had chosen to join the group again.",
+       "reversed"
+      ],
+      [
+       "He came to the evening visit along with his friend Harville.",
+       "true-irrelevant"
+      ],
+      [
+       "He always prefers quiet, sad company to cheerful company.",
+       "scope"
+      ],
+      [
+       "He hoped the evening visit would help him forget his loss.",
+       "plausible"
+      ],
+      [
+       "He came reluctantly, wishing he had stayed away instead.",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Harville visited that evening and brought Benwick, just as the whole party had expected him to.",
+     "Harville and his friend visited the ladies every evening, no matter how dark the nights became.",
+     "Harville visited that evening and brought Benwick, hoping cheerful company would ease his recent grief.",
+     "Harville visited that evening and brought Benwick, who was always glad to meet strangers.",
+     "Benwick visited that evening and, unexpectedly, brought Harville, who seemed uneasy around strangers.",
+     "Benwick joined the group again, though his low spirits did not suit the party's general cheer.",
+     "Harville visited that evening and, unexpectedly, brought Benwick, whose presence seemed to oppress the strangers.",
+     "Because the nights were too dark, the ladies could not meet one another again until the next day.",
+     "The ladies met again that night, though Harville and Benwick both chose to stay away.",
+     "Harville visited that evening and, unexpectedly, brought Benwick, who seemed uneasy around strangers."
+    ],
+    "probs": [
+     0.02,
+     0.01,
+     0.03,
+     0.02,
+     0.03,
+     0.04,
+     0.08,
+     0.01,
+     0.01,
+     0.75
+    ]
+   },
+   {
+    "n": 2,
+    "options": [
+     "was planned well before Harville promised the visit",
+     "was the cause of the low spirits he showed there",
+     "went against every plan the ladies had made that day",
+     "took place on a night too dark for the ladies to meet",
+     "surprised the others because he had never met them",
+     "followed from how much his spirits had improved",
+     "was meant to repay the ladies for their earlier kindness",
+     "went against what the others had expected of him",
+     "showed he had at last overcome his shyness with them",
+     "went against expectations, since he enjoyed lively company"
+    ],
+    "probs": [
+     0.01,
+     0.02,
+     0.03,
+     0.01,
+     0.04,
+     0.03,
+     0.02,
+     0.75,
+     0.04,
+     0.05
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "He came only because Harville insisted that he must.",
+     "He talked with the ladies about his favorite sad poems.",
+     "He chose to join the group again and soon felt cheerful.",
+     "He chose to join the group again despite feeling low.",
+     "He hoped the evening visit would help him forget his loss.",
+     "He always prefers quiet, sad company to cheerful company.",
+     "He came to the evening visit along with his friend Harville.",
+     "He felt low because he had chosen to join the group again.",
+     "He shared fully in the cheerful mood of the group.",
+     "He came reluctantly, wishing he had stayed away instead."
+    ],
+    "probs": [
+     0.03,
+     0.01,
+     0.04,
+     0.65,
+     0.05,
+     0.02,
+     0.15,
+     0.02,
+     0.01,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Short public-domain passage from Austen's Persuasion. The older style suits readers aged 16 to 18 and has no confusing or unsuitable content.",
+  "appropriateNote": "Public-domain Austen passage (Persuasion). Diction such as 'morrow' and 'oppressed by the presence' suits SAT readers aged 16 to 18. No content concerns.",
   "questions": [
    {
     "n": 1,
-    "choice": "He brought Captain Benwick along with him.",
+    "choice": "Harville visited that evening and, unexpectedly, brought Benwick, who seemed uneasy around strangers.",
     "evidence": [
      "s1"
     ],
@@ -363,23 +850,26 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He stayed with the ladies until the next morning.",
-      "obviousWithoutReading": false
+      "choice": "Benwick visited that evening and, unexpectedly, brought Harville, who seemed uneasy around strangers.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He arranged for the ladies to meet some strangers.",
-      "obviousWithoutReading": false
+      "choice": "Benwick joined the group again, though his low spirits did not suit the party's general cheer.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He came to visit the ladies in the evening.",
-      "obviousWithoutReading": false
+      "choice": "Harville visited that evening and, unexpectedly, brought Benwick, whose presence seemed to oppress the strangers.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The phrase 'which was more than had been expected' refers to his bringing his friend. The visit itself had been promised, so choice C is a good lure. The answer is unique."
+    "note": "Sound item. The lures each test a distinct misreading: swapping who brought whom, using sentence 2's content instead of sentence 1's, and reversing who was oppressed. All are reasonable."
    },
    {
     "n": 2,
-    "choice": "He came along but remained rather low and quiet.",
+    "choice": "went against what the others had expected of him",
     "evidence": [
      "s1",
      "s2"
@@ -389,44 +879,51 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He stayed away because of the many strangers.",
-      "obviousWithoutReading": false
+      "choice": "went against every plan the ladies had made that day",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "He was cheerful and talkative with everyone there.",
-      "obviousWithoutReading": false
+      "choice": "surprised the others because he had never met them",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He came only because Harville had ordered him to.",
-      "obviousWithoutReading": false
+      "choice": "went against expectations, since he enjoyed lively company",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "'Ventured among them again' shows he came. 'Spirits... did not seem fit for the mirth' shows low spirits. 'Quiet' is a fair inference from his being 'oppressed by the presence of so many strangers.' Choice D has no support in the text."
+    "note": "'However' contrasts his coming with the agreed view that strangers oppressed him (s1). Choice B is ruled out by 'again'. Choice D starts correctly but gives a reason the text contradicts. Choice A ('every plan') is extreme and unsupported, so it is a weak lure."
    },
    {
     "n": 3,
-    "choice": "mood",
+    "choice": "He chose to join the group again despite feeling low.",
     "evidence": [
+     "s1",
      "s2"
     ],
-    "oneAnswer": true,
+    "oneAnswer": false,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "courage",
-      "obviousWithoutReading": false
+      "choice": "He chose to join the group again and soon felt cheerful.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "ghosts",
-      "obviousWithoutReading": true
+      "choice": "He hoped the evening visit would help him forget his loss.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "liquor",
-      "obviousWithoutReading": false
+      "choice": "He came to the evening visit along with his friend Harville.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The prompt quotes the sentence, so 'ghosts' is near-absurd even without the passage. Consider swapping it for a closer lure such as 'energy' or 'beliefs'. 'Liquor' is a sensible lure because 'party' could tempt a reader toward it. 'Courage' is plausible but wrong, since the contrast is with 'mirth.'"
+    "note": "FLAW: Choice D is stated outright in s1 (Harville came 'bringing his friend also'). It is fully supported, arguably more firmly than B, which rests on the inference that he was 'feeling low' because his spirits 'did not seem fit for mirth'. So two choices are defensible. Because D is a literal restatement, the item also does not cleanly test strongest inference. Fix: make D false or unsupported, for example 'He came to the visit only because Harville insisted.' Choice C relies on outside knowledge of the novel (Benwick's loss) that the passage does not give, which is acceptable as a lure. Choice A is contradicted by s2."
    }
   ]
  },
@@ -434,28 +931,63 @@
  "noPassage": [
   {
    "id": "persuasion-t7-012#0",
-   "choice": "He came to visit the ladies in the evening.",
-   "confidence": 0.25,
+   "choice": "Harville visited that evening and, unexpectedly, brought Benwick, who seemed uneasy around strangers.",
+   "confidence": 0.7,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
-    "effort": "medium"
-   }
-  },
-  {
-   "id": "persuasion-t7-012#2",
-   "choice": "mood",
-   "confidence": 0.9,
-   "model": {
-    "model": "sonnet",
+    "model": "opus",
     "effort": "medium"
    }
   },
   {
    "id": "persuasion-t7-012#1",
-   "choice": "He came along but remained rather low and quiet.",
+   "choice": "went against what the others had expected of him",
    "confidence": 0.7,
+   "basis": "wording",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-012#2",
+   "choice": "He chose to join the group again despite feeling low.",
+   "confidence": 0.45,
+   "basis": "guess",
+   "model": {
+    "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "persuasion-t7-012#0",
+   "choice": "Harville visited that evening and, unexpectedly, brought Benwick, who seemed uneasy around strangers.",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-012#1",
+   "choice": "went against what the others had expected of him",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "persuasion-t7-012#2",
+   "choice": "He chose to join the group again despite feeling low.",
+   "confidence": 0.6,
+   "basis": "knowledge",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }

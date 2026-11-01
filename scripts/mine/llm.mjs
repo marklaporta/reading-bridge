@@ -94,6 +94,9 @@ for (const k of Object.keys(OVERRIDES)) if (OVERRIDES[k] === undefined) delete O
 const stage = (name, band, targets) => pick(name, band, targets, OVERRIDES);
 // Passages in flight; the call limiter below decides how many model calls run at once.
 const CONCURRENCY = Number(opt('--concurrency', 12));
+// --adversarial: rewrite wrong choices a no-passage reader sees through (see adversarialLures).
+const ADVERSARIAL = flag('--adversarial');
+const ADV_ROUNDS = Number(opt('--adv-rounds', 1));
 const LURES = {
   opposite: 'the reverse of the right answer',
   close: 'close in meaning to the right answer, but not what the text supports',
@@ -104,6 +107,11 @@ const LURES = {
   plausible: 'sounds right, but the text never supports it',
   'too-narrow': 'one detail offered as the main idea',
   literal: 'reads a figure of speech word for word',
+  // SAT-style families common sense can't beat (used by --adv-select).
+  'true-irrelevant': 'accurate about the passage, often near its own words, but does not answer this question (another part, or a detail instead of the point)',
+  scope: 'the right idea, but too broad or too narrow',
+  'half-right': 'the first half matches the passage, the second half distorts it',
+  reversed: 'the relationship reversed: cause and effect swapped, or the wrong person or text holding the view',
   'thinks-stated': '(said-or-figured only) "the story said it" for something we worked out',
   'thinks-inferred': '(said-or-figured only) "we figured it out" for something the story said',
 };
@@ -383,7 +391,7 @@ Reply with JSON only:
 /** What each compare.* node asks of a pair. */
 const PAIR_HINTS = {
   'compare.across-genres': 'How the two kinds of text treat the same topic differently: what each includes, stresses or leaves out, and how its form (memoir, speech, essay, legal text, journal, novel) shapes that.',
-  'compare.cross-text': 'SAT Cross-Text Connections: quote or closely paraphrase a specific claim in one text and ask how the author of the other text would most likely respond to it, based only on what that other excerpt says.',
+  'compare.cross-text': 'SAT Cross-Text Connections: point to a claim in one text by where it is ("the claim in the last sentence of Text A", "Text B\'s main claim") without quoting or restating it, and ask how the author of the other text would most likely respond, based only on what that other excerpt says.',
   'compare.synthesis': 'SAT Rhetorical Synthesis: "A student wants to <goal: stress a difference / show a similarity / introduce Text B to a reader of Text A>, using both texts. Which choice most effectively does this?" Choices are single sentences a student might write; only one accurately uses both excerpts to meet the goal.',
 };
 
@@ -395,7 +403,7 @@ ${textOf(p)}
 
 1. SCREEN: are both texts appropriate for readers aged ${AGE[p.band]}?
 
-2. QUESTIONS: up to 3 questions on the skill ${node.id} (${node.name}: ${node.description}). ${PAIR_HINTS[node.id.split('@')[0]] ?? ''} Each needs both texts, and evidence ids come from both. Refer to the texts only as "Text A" and "Text B" (or "the author of Text A"): never name the authors or titles in the question or choices. Ask about the specific wording, details and reasoning of these two excerpts, not about the authors' well-known views or the documents' reputations: a reader who knows both authors well but has not read these excerpts must not be able to pick the answer.
+2. QUESTIONS: up to 3 questions on the skill ${node.id} (${node.name}: ${node.description}). ${PAIR_HINTS[node.id.split('@')[0]] ?? ''} Each needs both texts, and evidence ids come from both. Refer to the texts only as "Text A" and "Text B" (or "the author of Text A"): never name the authors or titles in the question or choices. Never quote either text in the question, and don't restate what a text says there: the reader must get it from the excerpts. No wrong choice may be the answer with Text A and Text B swapped. Ask about the specific wording, details and reasoning of these two excerpts, not about the authors' well-known views or the documents' reputations: a reader who knows both authors well but has not read these excerpts must not be able to pick the answer.
 ${QUESTION_RULES(p.band)}
 
 Reply with JSON only:
@@ -415,10 +423,10 @@ ${textOf(p)}
 QUESTIONS (answer each yourself from the text alone; the key is not shown):
 ${JSON.stringify(blind, null, 1)}
 
-${qs.some((q) => vocabPolicy(q.skill)) ? 'For word-meaning questions (words.*) also give: "contextDecides": true only if this passage decides the meaning, because the word is used in a less common, old-fashioned or idiomatic sense, or the passage clearly rules out a meaning a reader would otherwise pick; false if the right choice is simply the word\'s only or most common meaning. "commonLurePlausible": true if one wrong choice is the word\'s common or literal meaning and would look right to someone who has not read the text. "definitionConfirmed": true if the sentence itself confirms the right choice\'s meaning.\n\n' : ''}${qs.some((q) => String(q.skill).startsWith('conventions.')) ? 'For grammar and usage questions be stricter still: mark oneAnswer false if any second choice is acceptable in any common variety of standard English, or if the right choice depends on a style rule rather than grammar.\n\n' : ''}For each question give: the exact text of the choice you pick; the sentence ids that prove it; whether exactly one choice is defensible; whether the question and choices suit this age's reading level; whether it really tests the named skill; and for every choice you did NOT pick, whether it is obviously wrong to someone who has not read the text (absurd, off-topic, a joke, or clearly a different kind of answer).
+${qs.some((q) => vocabPolicy(q.skill)) ? 'For word-meaning questions (words.*) also give: "contextDecides": true only if this passage decides the meaning, because the word is used in a less common, old-fashioned or idiomatic sense, or the passage clearly rules out a meaning a reader would otherwise pick; false if the right choice is simply the word\'s only or most common meaning. "commonLurePlausible": true if one wrong choice is the word\'s common or literal meaning and would look right to someone who has not read the text. "definitionConfirmed": true if the sentence itself confirms the right choice\'s meaning.\n\n' : ''}${qs.some((q) => String(q.skill).startsWith('conventions.')) ? 'For grammar and usage questions be stricter still: mark oneAnswer false if any second choice is acceptable in any common variety of standard English, or if the right choice depends on a style rule rather than grammar.\n\n' : ''}For each question give: the exact text of the choice you pick; the sentence ids that prove it; whether exactly one choice is defensible; whether the question and choices suit this age's reading level; whether it really tests the named skill; and for every choice you did NOT pick, whether it is obviously wrong to someone who has not read the text (absurd, off-topic, a joke, or clearly a different kind of answer).${ADVERSARIAL ? ' Also say, for every choice you did NOT pick, whether a reader who has the text but reads it carelessly could plausibly pick it (a tempting misreading).' : ''}
 
 Reply with JSON only:
-{"appropriate":true,"appropriateNote":"","questions":[{"n":1,"choice":"<exact choice>","evidence":["s1"],"oneAnswer":true,"levelOk":true,"skillOk":true,"lures":[{"choice":"<exact text>","obviousWithoutReading":false}],"note":""}]}`;
+{"appropriate":true,"appropriateNote":"","questions":[{"n":1,"choice":"<exact choice>","evidence":["s1"],"oneAnswer":true,"levelOk":true,"skillOk":true,"lures":[{"choice":"<exact text>","obviousWithoutReading":false${ADVERSARIAL ? ',"temptingWithText":true' : ''}}],"note":""}]}`;
 }
 
 /** Names and titles that could let the no-passage check answer a pair question from reputation. */
@@ -434,12 +442,12 @@ function maskNames(text, id) {
   return out;
 }
 
-function noPassagePrompt(batch) {
+function noPassagePrompt(batch, reversed = false, basis = false) {
   return `Without any text to read, answer each multiple-choice question as best you can from general knowledge, and say how confident you are (0 to 1). Some can't be answered without the text; then guess and give low confidence.
 
-${JSON.stringify(batch.map((b) => ({ id: b.id, prompt: maskNames(b.q.prompt, b.w.id), choices: choicesOf(b.q).map((c) => maskNames(c, b.w.id)) })), null, 1)}
+${JSON.stringify(batch.map((b) => ({ id: b.id, prompt: maskNames(b.q.prompt, b.w.id), choices: (reversed ? [...choicesOf(b.q)].reverse() : choicesOf(b.q)).map((c) => maskNames(c, b.w.id)) })), null, 1)}
 
-Reply with JSON only: {"answers":[{"id":"...","choice":"<exact choice>","confidence":0.3}]}`;
+${basis ? 'Also give each answer\'s basis: "recall" if you recognise the passage or book it comes from and remember what it says, "knowledge" if general world knowledge or common sense decides it, "wording" if a clue in the question or choices gives it away, "guess" otherwise.\n\n' : ''}Reply with JSON only: {"answers":[{"id":"...","choice":"<exact choice>","confidence":0.3${basis ? ',"basis":"guess"' : ''}}]}`;
 }
 
 // ---------- code checks ----------
@@ -462,12 +470,20 @@ function wordingFk(q) {
   return 0.39 * (ws.length / parts.length) + 11.8 * (syl / Math.max(1, ws.length)) - 15.59;
 }
 
+/** A quotation of 4 or more words in the question that comes from the texts. */
+function stemQuotes(p, prompt) {
+  const text = same(numbered(p).flat().map((x) => x.text).join(' '));
+  return [...(prompt ?? '').matchAll(/["“‘']([^"”’']{12,})["”’']/g)].some((m) => wordsOf(m[1]).length >= 4 && text.includes(same(m[1])));
+}
+
 function codeProblems(p, q) {
   const ids = new Set(numbered(p).flat().map((s) => s.id));
   const out = [];
   const node = NODES.find((n) => n.id === q.skill);
   if (!node || node.band !== p.band) out.push('skill not at this band');
   if (p.pair && node && node.id !== p.node) out.push(`pair question on ${node.id}, not ${p.node}`);
+  if (p.pair && (q.lures ?? []).some((l) => same(l[0]) !== same(q.answer) && same(l[0]) === same(swapAB(q.answer)))) out.push('a wrong choice is the answer with Text A and Text B swapped');
+  if (p.pair && stemQuotes(p, q.prompt)) out.push('the question quotes the texts');
   const choices = [q.answer, ...(q.lures ?? []).map((l) => l[0])];
   if (new Set(choices.map(same)).size !== choices.length) out.push('duplicate choices');
   const two = q.skill?.startsWith('infer.said-or-figured');
@@ -494,6 +510,9 @@ async function processPassage(p) {
     w.models = { ...w.models, writer: m };
     save();
   }
+  if (ADVERSARIAL && !p.pair && w.writer.screen?.ok && w.writer.questions?.length && !w.adv?.done) {
+    await adversarialLures(p, w, save);
+  }
   const qs = (w.writer.questions ?? []).slice(0, 3).map((q) => ({ ...q, skill: normSkill(q.skill, p.band) }));
   if (!w.writer.screen?.ok || !qs.length) {
     w.done = true;
@@ -507,22 +526,168 @@ async function processPassage(p) {
     w.models = { ...w.models, reviewer: m };
     save();
   }
+  if (p.pair && !w.swap) {
+    // A/B-swap check: the same questions on the excerpts swapped and relabelled. A fair
+    // cross-text key depends on which text says what, so it should stop being the pick.
+    const m = stage('reviewer', p.band, qs.map((q) => q.skill));
+    w.swap = await claude(m, reviewerPrompt(swapped(p), qs));
+    w.models = { ...w.models, swap: m };
+    save();
+  }
   w.done = true;
   save();
   return w;
 }
 
+/** A pair with its two excerpts swapped: what was Text B is shown as Text A. */
+const swapped = (p) => ({ ...p, pair: { a: p.pair.b, b: p.pair.a } });
+/** A choice with "Text A" and "Text B" exchanged. */
+const swapAB = (t) => (t ?? '').replace(/Text ([AB])/g, (_, x) => `Text ${x === 'A' ? 'B' : 'A'}`);
+
+// ---------- adversarial wrong choices ----------
+
+/**
+ * --adversarial: before review, a no-passage reader answers each question. Where it picks
+ * the key, the writer sees its pick and reason and rewrites the wrong choices to be more
+ * tempting without the text (question and answer unchanged). Up to ADV_ROUNDS rounds.
+ * The writer's first version is kept under adv.original.
+ */
+const rotate = (xs, k) => xs.map((_, i) => xs[(i + k) % xs.length]);
+
+function advCheckPrompt(qs) {
+  return `Without any text to read, answer each multiple-choice question as best you can, and say in one short sentence what made you pick it. Also give its basis: "recall" if you recognise this passage or book and remember what it says, "knowledge" if general world knowledge or common sense decides it, "wording" if a clue in the question or choices gives it away, "guess" otherwise.
+
+${JSON.stringify(qs.map((q, n) => ({ n: n + 1, prompt: q.prompt, choices: rotate(choicesOf(q), 1) })), null, 1)}
+
+Reply with JSON only: {"answers":[{"n":1,"choice":"<exact choice>","confidence":0.3,"basis":"guess","why":"..."}]}`;
+}
+
+function advRewritePrompt(p, items) {
+  return `Real text (public domain, ${p.title} by ${p.author}) for readers aged ${AGE[p.band]} (${BAND_INFO[p.band].gradeLabel}). Sentence ids are in brackets.
+
+TEXT:
+${textOf(p)}
+
+A reader who could NOT see the text still picked the right answer to each question below, for the reason given. Rewrite the 3 wrong choices of each question so that someone without the text would find at least one of them as likely as the answer, while each stays clearly wrong once you read the cited sentences. Remove the clue the reader used: match the answer's length, grammar, specificity, tone and how reasonable it sounds; give wrong choices the same kind of general appeal the answer has; if the answer is the only "sensible" or balanced view, make the wrong choices sensible and balanced too, but contradicted or unsupported by this excerpt. Do not change the question or the answer. Each wrong choice keeps a type from: ${Object.entries(LURES).filter(([k]) => !k.startsWith('thinks-')).map(([k, v]) => `${k} (${v})`).join('; ')}.
+
+${JSON.stringify(items.map(({ n, q, a }) => ({ n, prompt: q.prompt, answer: q.answer, wrong: q.lures, evidence: q.evidence, picked: a.choice, why: a.why })), null, 1)}
+
+Reply with JSON only: {"questions":[{"n":1,"lures":[["text","type"],["text","type"],["text","type"]]}]}`;
+}
+
+/**
+ * --adv-select: over-generate and select. The writer adds 6 more wrong choices per question;
+ * a no-passage reader scores all 10 options; the 3 wrong choices it finds most likely to be
+ * right are kept. The reviewer then checks, with the text, that only the key is defensible.
+ */
+const FAMILIES = ['true-irrelevant', 'scope', 'half-right', 'reversed'];
+
+function advCandidatesPrompt(p, qs) {
+  return `Real text (public domain, ${p.title} by ${p.author}) for readers aged ${AGE[p.band]} (${BAND_INFO[p.band].gradeLabel}). Sentence ids are in brackets.
+
+TEXT:
+${textOf(p)}
+
+For each question below, write 6 MORE wrong choices, at least 4 of them from these families, all built from this passage's own content so they sound as reasonable as the answer without the text: true-irrelevant, scope, half-right, reversed (defined below). Each must be clearly wrong, or not supported, once you read this excerpt, yet as reasonable-sounding as the answer to someone who has not read it: match the answer's length, grammar, specificity and tone; prefer statements that are true of the book or author elsewhere, or that sound like sensible, balanced readings, but that this excerpt contradicts or does not support. No two wrong choices may say the same thing, and none may be a fair paraphrase of the answer. Types: ${Object.entries(LURES).filter(([k]) => !k.startsWith('thinks-')).map(([k, v]) => `${k} (${v})`).join('; ')}.
+
+${JSON.stringify(qs.map((q, i) => ({ n: i + 1, prompt: q.prompt, answer: q.answer, wrong: q.lures.map((l) => l[0]), evidence: q.evidence })), null, 1)}
+
+Reply with JSON only: {"questions":[{"n":1,"more":[["text","type"],["text","type"],["text","type"],["text","type"],["text","type"],["text","type"]]}]}`;
+}
+
+function advRankPrompt(sets) {
+  return `Without any text to read, for each multiple-choice question below give, for every option, the probability (0 to 1, summing to 1) that it is the right answer. Use whatever you can: wording, general knowledge, what sounds most reasonable.
+
+${JSON.stringify(sets.map((x) => ({ n: x.n, prompt: x.prompt, options: x.options })), null, 1)}
+
+Reply with JSON only: {"questions":[{"n":1,"probs":[0.1,0.1]}]}`;
+}
+
+async function selectLures(p, w, save) {
+  w.adv ??= { mode: 'select', original: structuredClone(w.writer.questions), rounds: [] };
+  const qs = w.writer.questions.slice(0, 3);
+  const skills = qs.map((q) => normSkill(q.skill, p.band));
+  if (!w.adv.candidates) {
+    w.adv.candidates = await claude(stage('writer', p.band, []), advCandidatesPrompt(p, qs));
+    save();
+  }
+  if (!w.adv.rank) {
+    const sets = qs.map((q, i) => {
+      const more = (w.adv.candidates.questions ?? []).find((x) => x.n === i + 1)?.more ?? [];
+      const pool = [[q.answer, 'key'], ...q.lures, ...more.filter((l) => Array.isArray(l) && l[0] && same(l[0]) !== same(q.answer))];
+      const options = pool.map((l) => l[0]).sort((a, b) => shuffleKey(a) - shuffleKey(b));
+      return { n: i + 1, prompt: q.prompt, options, pool };
+    });
+    const r = await claude(stage('blind', p.band, skills), advRankPrompt(sets));
+    w.adv.rank = sets.map((x) => ({ n: x.n, options: x.options, probs: (r.questions ?? []).find((y) => y.n === x.n)?.probs ?? [] }));
+    for (const x of sets) {
+      const probs = w.adv.rank.find((y) => y.n === x.n).probs;
+      if (probs.length !== x.options.length) continue;
+      const score = new Map(x.options.map((o, k) => [same(o), probs[k]]));
+      const wrong = x.pool.slice(1).sort((a, b) => (score.get(same(b[0])) ?? 0) - (score.get(same(a[0])) ?? 0));
+      // At least 2 of the 3 kept from the SAT-style families, then the best of the rest.
+      const keep = [];
+      const add = (l) => !keep.some((k) => same(k[0]) === same(l[0])) && keep.length < 3 && keep.push(l);
+      for (const l of wrong.filter((l) => FAMILIES.includes(l[1])).slice(0, 2)) add(l);
+      for (const l of wrong) add(l);
+      if (keep.length === 3) w.writer.questions[x.n - 1] = { ...w.writer.questions[x.n - 1], lures: keep };
+    }
+    save();
+  }
+  w.adv.done = true;
+  save();
+}
+
+async function adversarialLures(p, w, save) {
+  if (flag('--adv-select')) return selectLures(p, w, save);
+  w.adv ??= { original: structuredClone(w.writer.questions), rounds: [] };
+  const qs = () => w.writer.questions.slice(0, 3);
+  while (w.adv.rounds.length <= ADV_ROUNDS) {
+    const round = w.adv.rounds.length;
+    const skills = qs().map((q) => normSkill(q.skill, p.band));
+    const check = await claude(stage('blind', p.band, skills), advCheckPrompt(qs()));
+    // Only clues a student could use: a pick from recall of a famous text isn't fixed by rewording.
+    const picked = qs()
+      .map((q, i) => ({ n: i + 1, i, q, a: (check.answers ?? []).find((x) => x.n === i + 1) }))
+      .filter((x) => x.a && same(x.a.choice) === same(x.q.answer) && x.a.basis !== 'recall');
+    const entry = { checks: (check.answers ?? []).map((a) => ({ n: a.n, choice: a.choice, confidence: a.confidence, basis: a.basis, why: a.why, key: same(a.choice) === same(qs()[a.n - 1]?.answer) })) };
+    w.adv.rounds.push(entry);
+    save();
+    if (!picked.length || round >= ADV_ROUNDS) break;
+    const r = await claude(stage('writer', p.band, []), advRewritePrompt(p, picked));
+    entry.rewrote = [];
+    for (const x of r.questions ?? []) {
+      const it = picked.find((y) => y.n === x.n);
+      if (!it || !Array.isArray(x.lures) || x.lures.length !== 3) continue;
+      w.writer.questions[it.i] = { ...w.writer.questions[it.i], lures: x.lures };
+      entry.rewrote.push(x.n);
+    }
+    save();
+    // The final no-passage samples measure the result; no extra check round.
+    if (round + 1 >= ADV_ROUNDS) break;
+  }
+  w.adv.done = true;
+  save();
+}
+
 async function noPassageChecks(works) {
   const pending = [];
   for (const w of works) {
-    if (!w.review || w.noPassage) continue;
-    (w.writer.questions ?? []).slice(0, 3).forEach((q, i) => pending.push({ w, id: `${w.id}#${i}`, q: { ...q, skill: normSkill(q.skill, w.band) } }));
+    // Pairs get the A/B-swap check instead.
+    if (!w.review || w.id.startsWith('pair-')) continue;
+    // Adversarial runs get a second sample with the choices in reverse order (an accuracy gate).
+    const samples = w.adv ? ['noPassage', 'noPassage2'] : ['noPassage'];
+    for (const key of samples) {
+      if (w[key]) continue;
+      (w.writer.questions ?? []).slice(0, 3).forEach((q, i) => pending.push({ w, key, id: `${w.id}#${i}`, q: { ...q, skill: normSkill(q.skill, w.band) } }));
+    }
   }
   // Batch questions that share a model and effort.
   const groups = new Map();
   for (const b of pending) {
-    const m = stage('blind', b.w.band, [b.q.skill]);
-    const key = `${m.model}/${m.effort}`;
+    // The second sample is Haiku: it remembers famous texts less, so it checks a "recall" excuse.
+    const m = b.key === 'noPassage2' ? { ...stage('blind', b.w.band, [b.q.skill]), model: 'haiku' } : stage('blind', b.w.band, [b.q.skill]);
+    const key = `${m.model}/${m.effort}/${b.key}`;
     groups.set(key, [...(groups.get(key) ?? []), { ...b, m }]);
   }
   const batches = [];
@@ -530,15 +695,15 @@ async function noPassageChecks(works) {
   await Promise.all(batches.map(async (batch) => {
     let r;
     try {
-      r = await claude(batch[0].m, noPassagePrompt(batch));
+      r = await claude(batch[0].m, noPassagePrompt(batch, batch[0].key === 'noPassage2', !!batch[0].w.adv));
     } catch (e) {
       console.log(`  no-passage batch: ${String(e.message).slice(0, 100)}`);
       return;
     }
     for (const b of batch) {
       const a = (r.answers ?? []).find((x) => x.id === b.id);
-      b.w.noPassage ??= [];
-      b.w.noPassage.push({ id: b.id, choice: a?.choice, confidence: a?.confidence ?? 0, model: b.m });
+      b.w[b.key] ??= [];
+      b.w[b.key].push({ id: b.id, choice: a?.choice, confidence: a?.confidence ?? 0, ...(a?.basis ? { basis: a.basis } : {}), model: b.m });
     }
     for (const w of new Set(batch.map((b) => b.w))) fs.writeFileSync(workFile(w.id, w.band), JSON.stringify(w, null, 1));
   }));
@@ -546,11 +711,16 @@ async function noPassageChecks(works) {
 
 // ---------- verdicts and collection ----------
 
+/** How adversarial items fared on the no-passage samples, for the run log. */
+const guessStats = { missed: 0, 'second-missed': 0, 'both-picked-not-blatant': 0, failed: 0, missing: 0 };
+
 /** Every gate for every question of a passage. */
 function verdicts(p, w) {
   const qs = (w.writer?.questions ?? []).slice(0, 3).map((q) => ({ ...q, skill: normSkill(q.skill, p.band) }));
   return qs.map((q, i) => {
     const gates = {};
+    let guess;
+    let noPassageKey;
     const problems = [];
     // The content screen (scripts/mine/screen.mjs) overrides the writer's and reviewer's verdicts.
     gates.screen = !!w.writer.screen?.ok && w.review?.appropriate !== false && !SCREENED_OUT[p.id];
@@ -583,21 +753,46 @@ function verdicts(p, w) {
     const obvious = (r?.lures ?? []).filter((l) => l?.obviousWithoutReading);
     gates.lures = obvious.length === 0;
     if (!gates.lures) problems.push(`wrong choices obvious without reading: ${obvious.map((l) => `"${l.choice}"`).join(', ')}`);
-    const np = (w.noPassage ?? []).find((x) => x.id === `${w.id}#${i}`);
-    // Word-meaning skills at T0-T4 pass on passage dependence instead (README.md, "Vocabulary
-    // gate"); the no-passage result stays as a statistic. Runs from before the rule keep the old gate.
-    if (w.vocabPolicy >= 1 && vocabPolicy(q.skill)) {
-      const vocab = vocabProblems(p.band, q, r);
-      gates.vocab = vocab.length === 0;
-      problems.push(...vocab);
+    if (p.pair) {
+      // Pairs: the key must stop being the pick once the excerpts swap places.
+      const s = (w.swap?.questions ?? []).find((x) => x.n === i + 1);
+      gates.swap = !!s && same(s.choice) !== same(q.answer);
+      if (!gates.swap) problems.push(s ? 'key still picked with Text A and Text B swapped' : 'no A/B-swap check yet');
     } else {
-      gates.needsPassage = !np || !(same(np.choice) === same(q.answer) && np.confidence >= 0.6);
-      if (!gates.needsPassage) problems.push('answerable without the passage');
+      const np = (w.noPassage ?? []).find((x) => x.id === `${w.id}#${i}`);
+      const np2 = (w.noPassage2 ?? []).find((x) => x.id === `${w.id}#${i}`);
+      // Kept as a statistic whatever gate applies: did the no-passage check pick the key?
+      noPassageKey = np ? same(np.choice) === same(q.answer) : undefined;
+      if (w.vocabPolicy >= 1 && vocabPolicy(q.skill)) {
+        // Word-meaning skills at T0-T4 pass on passage dependence instead (README.md,
+        // "Vocabulary gate"). Runs from before the rule keep the old gate.
+        const vocab = vocabProblems(p.band, q, r);
+        gates.vocab = vocab.length === 0;
+        problems.push(...vocab);
+      } else if (w.adv) {
+        // A strong model reconstructs most SAT-level keys from the stem and choices, which a student
+        // can't, so this gate only catches blatant giveaways: both samples (two orders, the second on
+        // Haiku) pick the key with confidence 0.8 or more, and one of them names a wording clue.
+        // The strict two-model result is kept on the item (guess) for later calibration.
+        const k1 = same(np?.choice) === same(q.answer);
+        const k2 = same(np2?.choice) === same(q.answer);
+        const sure = (x) => (x?.confidence ?? 0) >= 0.8;
+        const blatant = k1 && k2 && sure(np) && sure(np2) && (np.basis === 'wording' || np2.basis === 'wording');
+        gates.needsPassage = !!np && !!np2 && !blatant;
+        guess = { sonnet: { key: k1, confidence: np?.confidence, basis: np?.basis }, haiku: { key: k2, confidence: np2?.confidence, basis: np2?.basis }, strictFail: k1 && k2 };
+        guessStats[!np || !np2 ? 'missing' : !k1 ? 'missed' : !k2 ? 'second-missed' : blatant ? 'failed' : 'both-picked-not-blatant']++;
+        // With the text in hand, at least 2 of the 3 wrong choices must be tempting misreadings.
+        const tempting = (r?.lures ?? []).filter((l) => l?.temptingWithText).length;
+        gates.tempting = tempting >= 2;
+        if (!gates.tempting) problems.push(`only ${tempting} of 3 wrong choices tempting with the text`);
+      } else {
+        // Runs from before the accuracy gate keep the confidence rule until they are rerun.
+        gates.needsPassage = !np || !(same(np.choice) === same(q.answer) && np.confidence >= 0.6);
+      }
+      if (gates.needsPassage === false) problems.push('answerable without the passage');
     }
     if (r?.note) problems.push(`note: ${r.note}`);
-    // Kept as a statistic whatever gate applies: did the no-passage check pick the key?
-    const noPassageKey = np ? same(np.choice) === same(q.answer) : undefined;
-    return { q, gates, passed: Object.values(gates).every(Boolean), problems, noPassageKey };
+    return { q, gates, passed: Object.values(gates).every(Boolean), problems, guess, noPassageKey };
   });
 }
 
@@ -653,8 +848,32 @@ function collect() {
           gates: v.gates,
           problems: v.problems,
           noPassageKey: v.noPassageKey,
+          ...(v.guess ? { guess: v.guess } : {}),
+          // An earlier run (under previous) not written by the adversarial writer (see below).
+          ...(w.run && !w.adv ? { oldRun: true } : {}),
         });
       });
+  }
+  // T6 and T7: items that passed in earlier runs not written by the adversarial (SAT
+  // wrong-choice) writer are retired, except on a skill where the new runs have fewer
+  // than RETIRE_KEEP_BELOW passed items yet; there they stay until new ones arrive.
+  const RETIRE_KEEP_BELOW = 8;
+  const fresh = new Map();
+  for (const i of items) if (i.passed && !i.oldRun && (i.band === 'T6' || i.band === 'T7')) fresh.set(i.target, (fresh.get(i.target) ?? 0) + 1);
+  const retired = {};
+  for (const i of items) {
+    if (!i.passed || !i.oldRun || (i.band !== 'T6' && i.band !== 'T7')) continue;
+    const r = (retired[i.target] ??= { retired: 0, kept: 0, newPassed: fresh.get(i.target) ?? 0 });
+    if (r.newPassed >= RETIRE_KEEP_BELOW) {
+      i.passed = false;
+      i.problems.push('retired: an earlier run without the SAT wrong-choice writer');
+      r.retired++;
+    } else r.kept++;
+  }
+  if (Object.keys(retired).length) {
+    const sum = (k) => Object.values(retired).reduce((a, r) => a + r[k], 0);
+    console.log(`  T6/T7 earlier non-adversarial runs: ${sum('retired')} passed items retired, ${sum('kept')} kept on skills with under ${RETIRE_KEEP_BELOW} new`);
+    for (const [id, r] of Object.entries(retired).sort()) console.log(`    ${id}: new ${r.newPassed}, retired ${r.retired}, kept ${r.kept}`);
   }
   // Hand-checked fixes last (scripts/mine/overrides.mjs); patched questions go through the code gates again.
   const overridesFile = path.join(MINED, 'overrides.json');
@@ -679,10 +898,11 @@ function collect() {
     // A pair: two titled texts, each trimmed to whole sentences.
     ...pairs.filter((p) => used.has(p.id)).map((p) => ({ id: p.id, band: p.band, title: p.title, author: p.author, words: p.pair.a.words + p.pair.b.words, texts: [entry(p.pair.a), entry(p.pair.b)] })),
   ];
-  const strip = ({ gates, problems, passed: _, rawTarget, graphVersion, noPassageKey, ...rest }) => rest;
+  const strip = ({ gates, problems, passed: _, rawTarget, graphVersion, noPassageKey, guess, oldRun, ...rest }) => rest;
   writeSources(bankPassages);
   fs.writeFileSync(path.join(MINED, 'bank.json'), JSON.stringify({ passages: bankPassages, items: passed.map(strip) }) + '\n');
   console.log(`${passages} passages done (${screened} screened out), ${items.length} questions, ${passed.length} passed`);
+  if (Object.values(guessStats).some(Boolean)) console.log('  adversarial no-passage samples:', JSON.stringify(guessStats));
   for (const [k, v] of Object.entries(gateCounts)) console.log(`  gate ${k}: ${v.pass}/${v.total}`);
   const byNode = {};
   for (const i of passed) byNode[i.target] = (byNode[i.target] ?? 0) + 1;
@@ -793,12 +1013,28 @@ if (flag('--collect')) {
     if (!w.done || !w.writer?.screen?.ok) continue;
     const failed = verdicts(p, w).some((v) => !v.passed && Object.entries(v.gates).some(([g, ok]) => !ok && (!gates.length || gates.includes(g))));
     if (!failed) continue;
-    const { writer, review, noPassage, models, graphVersion, vocabPolicy: vp, retag: _r, previous = [] } = w;
-    fs.writeFileSync(file, JSON.stringify({ id: w.id, band: w.band, previous: [...previous, { writer, review, noPassage, models, graphVersion, vocabPolicy: vp }] }, null, 1));
+    const { id: _i, band: _b, done: _d, force: _f, previous = [], ...run } = w;
+    fs.writeFileSync(file, JSON.stringify({ id: w.id, band: w.band, previous: [...previous, run] }, null, 1));
     n++;
   }
   console.log(`${n} passages to redo`);
   args.push('--run');
+} else if (flag('--rerun')) {
+  // --rerun-tag names a rerun, so a later one with a new tag can rerun the same passages again.
+  const RERUN_TAG = opt('--rerun-tag', 'rerun');
+  // --keep-tags: earlier reruns already on the current writer, left as they are.
+  const KEEP_TAGS = opt('--keep-tags', '').split(',').filter(Boolean);
+  let n = 0;
+  for (const p of selection()) {
+    const file = workFile(p.id, p.band);
+    if (!fs.existsSync(file)) continue;
+    const w = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!w.done || w.rerun === RERUN_TAG || KEEP_TAGS.includes(w.rerun)) continue; // not finished, already rerun, or kept
+    const { id: _i, band: _b, done: _d, force: _f, previous = [], ...run } = w;
+    fs.writeFileSync(file, JSON.stringify({ id: p.id, band: p.band, rerun: RERUN_TAG, previous: run.writer ? [...previous, run] : previous }, null, 1));
+    n++;
+  }
+  console.log(`${n} passages queued to rerun`);
 } else if (opt('--force-skill')) {
   // Aim the writer at named skills the free choice rarely picks. The current run moves under
   // previous (its passed items stay); the forced list is stored so an interrupted run resumes.
@@ -816,8 +1052,8 @@ if (flag('--collect')) {
     const w = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { id: p.id, band: p.band };
     if (w.force && (!w.done || w.force.join() === own.join())) continue; // queued, or already run, for these skills
     if (w.done && !w.writer?.screen?.ok) continue; // screened out
-    const { writer, review, noPassage, models, graphVersion, vocabPolicy: vp, retag: _r, previous = [], force: _f } = w;
-    const prev = writer ? [...previous, { writer, review, noPassage, models, graphVersion, vocabPolicy: vp }] : previous;
+    const { id: _i, band: _b, done: _d, force: _f, previous = [], ...run } = w;
+    const prev = run.writer ? [...previous, run] : previous;
     fs.writeFileSync(file, JSON.stringify({ id: p.id, band: p.band, force: own, previous: prev }, null, 1));
     n++;
   }
@@ -829,7 +1065,9 @@ if (flag('--collect')) {
 if (!flag('--collect') && !flag('--retag')) {
   const todo = selection().filter((p) => {
     const f = workFile(p.id, p.band);
-    return !(fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8')).done);
+    if (!fs.existsSync(f)) return true;
+    const w = JSON.parse(fs.readFileSync(f, 'utf8'));
+    return !w.done || (p.pair && w.review && !w.swap);
   });
   console.log(`${todo.length} passages to process`);
   const t0 = Date.now();

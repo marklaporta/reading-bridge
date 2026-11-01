@@ -1,6 +1,7 @@
 {
  "id": "adventures-of-sherlock-holmes-t6-017",
  "band": "T6",
+ "rerun": "full1",
  "previous": [
   {
    "writer": {
@@ -230,6 +231,235 @@
     }
    },
    "graphVersion": 1
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T6",
+      "evidence": [
+       "s3"
+      ],
+      "why": "The text states plainly that the modern right-hand block, with blinds and smoke, is where the family lived."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The simile 'like the claws of a crab' describes the shape of the two curving wings."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "evidence": [
+       "s4",
+       "s10"
+      ],
+      "why": "Scaffolding stands but no workmen, and Holmes notes no pressing need for repairs, supporting that the work may be a pretext."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T6",
+      "prompt": "According to the text, which part of the building is where the family lives?",
+      "answer": "The modern right-hand block",
+      "lures": [
+       [
+        "The high central portion",
+        "close"
+       ],
+       [
+        "The wing with boarded windows",
+        "other-character"
+       ],
+       [
+        "The end wall with scaffolding",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 3 says the right-hand block was comparatively modern and showed signs the family resided there."
+     },
+     {
+      "skill": "words.non-literal@T6",
+      "prompt": "The phrase \"like the claws of a crab\" mostly suggests that the two wings",
+      "answer": "curve outward from each side of the building",
+      "lures": [
+       [
+        "are sharp and painful to touch",
+        "literal"
+       ],
+       [
+        "snap together like a sudden trap",
+        "literal"
+       ],
+       [
+        "are covered in grey, rough shells",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 1 says the wings are 'curving' and 'thrown out on each side,' which the crab-claw image pictures."
+     },
+     {
+      "skill": "infer.strongest-inference@T6",
+      "prompt": "Which conclusion does the text support most strongly?",
+      "answer": "The repairs at the end wall may be unnecessary",
+      "lures": [
+       [
+        "The family cannot afford to fix the house",
+        "plausible"
+       ],
+       [
+        "The workmen had just finished all repairs",
+        "opposite"
+       ],
+       [
+        "Holmes plans to repair the wall himself",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s4",
+       "s10"
+      ],
+      "kind": "inferred",
+      "explain": "Scaffolding stands with no workmen (s4), and Holmes notes there is no pressing need for repairs (s10)."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The modern right-hand block",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The end wall with scaffolding",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The wing with boarded windows",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The high central portion",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s3 states blinds and smoke show the family resided in the comparatively modern right-hand block."
+     },
+     {
+      "n": 2,
+      "choice": "curve outward from each side of the building",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "are covered in grey, rough shells",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "snap together like a sudden trap",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "are sharp and painful to touch",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s1 describes the two curving wings thrown out on each side; the simile conveys their outward curving shape."
+     },
+     {
+      "n": 3,
+      "choice": "The repairs at the end wall may be unnecessary",
+      "evidence": [
+       "s4",
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The family cannot afford to fix the house",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The workmen had just finished all repairs",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Holmes plans to repair the wall himself",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s10's remark that there is no pressing need for repairs, plus s4's absence of workmen, support the inference."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "adventures-of-sherlock-holmes-t6-017#0",
+     "choice": "The modern right-hand block",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "adventures-of-sherlock-holmes-t6-017#1",
+     "choice": "curve outward from each side of the building",
+     "confidence": 0.8,
+     "model": {
+      "model": "sonnet",
+      "effort": "medium"
+     }
+    },
+    {
+     "id": "adventures-of-sherlock-holmes-t6-017#2",
+     "choice": "The repairs at the end wall may be unnecessary",
+     "confidence": 0.8,
+     "model": {
+      "model": "opus",
+      "effort": "medium"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -239,101 +469,106 @@
   },
   "skills": [
    {
-    "skill": "details.key-details@T6",
-    "evidence": [
-     "s3"
-    ],
-    "why": "The text states plainly that the modern right-hand block, with blinds and smoke, is where the family lived."
-   },
-   {
     "skill": "words.non-literal@T6",
     "evidence": [
      "s1"
     ],
-    "why": "The simile 'like the claws of a crab' describes the shape of the two curving wings."
+    "why": "The simile 'like the claws of a crab' describes the shape of the two wings and should not be read word for word."
    },
    {
-    "skill": "infer.strongest-inference@T6",
+    "skill": "details.key-details@T6",
+    "evidence": [
+     "s6",
+     "s7",
+     "s8"
+    ],
+    "why": "The text states which room the speaker sleeps in now and which rooms belong to the others."
+   },
+   {
+    "skill": "pov.stated-vs-meant@T6",
     "evidence": [
      "s4",
+     "s9",
      "s10"
     ],
-    "why": "Scaffolding stands but no workmen, and Holmes notes no pressing need for repairs, supporting that the work may be a pretext."
+    "why": "Holmes's mild remark about the end wall hints at a doubt he does not state outright."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T6",
-    "prompt": "According to the text, which part of the building is where the family lives?",
-    "answer": "The modern right-hand block",
-    "lures": [
-     [
-      "The high central portion",
-      "close"
-     ],
-     [
-      "The wing with boarded windows",
-      "other-character"
-     ],
-     [
-      "The end wall with scaffolding",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s3"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 3 says the right-hand block was comparatively modern and showed signs the family resided there."
-   },
-   {
     "skill": "words.non-literal@T6",
-    "prompt": "The phrase \"like the claws of a crab\" mostly suggests that the two wings",
-    "answer": "curve outward from each side of the building",
+    "prompt": "In sentence 1, the phrase \"like the claws of a crab\" suggests that the two wings of the building",
+    "answer": "curve outward from each side of the middle",
     "lures": [
      [
-      "are sharp and painful to touch",
-      "literal"
+      "rise high on each side of a lower middle part",
+      "reversed"
      ],
      [
-      "snap together like a sudden trap",
-      "literal"
+      "curve outward on each side and are both in ruin",
+      "half-right"
      ],
      [
-      "are covered in grey, rough shells",
-      "plausible"
+      "are shaped with pincers like a sea creature",
+      "literal"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "inferred",
-    "explain": "Sentence 1 says the wings are 'curving' and 'thrown out on each side,' which the crab-claw image pictures."
+    "explain": "Sentence 1 calls the wings 'curving' and 'thrown out on each side,' so the crab comparison describes their shape."
    },
    {
-    "skill": "infer.strongest-inference@T6",
-    "prompt": "Which conclusion does the text support most strongly?",
-    "answer": "The repairs at the end wall may be unnecessary",
+    "skill": "details.key-details@T6",
+    "prompt": "According to the text, where does the person Holmes is speaking with sleep now?",
+    "answer": "In the middle room of the wing",
     "lures": [
      [
-      "The family cannot afford to fix the house",
-      "plausible"
+      "In the middle room, beside the ruined wing",
+      "half-right"
      ],
      [
-      "The workmen had just finished all repairs",
-      "opposite"
+      "In the room at the end of the wing",
+      "true-irrelevant"
      ],
      [
-      "Holmes plans to repair the wall himself",
-      "not-in-text"
+      "In the room next to the main building",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "In sentence 8 the speaker says, 'I am now sleeping in the middle one.'"
+   },
+   {
+    "skill": "pov.stated-vs-meant@T6",
+    "prompt": "In sentence 10, what does Holmes most likely mean when he says there is no \"very pressing need for repairs at that end wall\"?",
+    "answer": "He doubts the repairs are the real reason for the move",
+    "lures": [
+     [
+      "He doubts everything the family has told him so far",
+      "scope"
+     ],
+     [
+      "He doubts the repairs are needed but trusts the move",
+      "half-right"
+     ],
+     [
+      "He feels the ruined wing needs repairs more than that wall",
+      "close"
      ]
     ],
     "evidence": [
      "s4",
+     "s9",
      "s10"
     ],
     "kind": "inferred",
-    "explain": "Scaffolding stands with no workmen (s4), and Holmes notes there is no pressing need for repairs (s10)."
+    "explain": "Holmes connects the move to the 'alterations' in sentence 9, then notes that the wall does not seem to need repairs and that no workmen are present."
    }
   ]
  },
@@ -348,38 +583,269 @@
    "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "words.non-literal@T6",
+    "prompt": "In sentence 1, the phrase \"like the claws of a crab\" suggests that the two wings of the building",
+    "answer": "curve outward from each side of the middle",
+    "lures": [
+     [
+      "are covered in rough, grey patches of growth",
+      "true-irrelevant"
+     ],
+     [
+      "look sharp and ready to snap at visitors",
+      "literal"
+     ],
+     [
+      "were built much later than the middle part",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Sentence 1 calls the wings 'curving' and 'thrown out on each side,' so the crab comparison describes their shape."
+   },
+   {
+    "skill": "details.key-details@T6",
+    "prompt": "According to the text, where does the person Holmes is speaking with sleep now?",
+    "answer": "In the middle room of the wing",
+    "lures": [
+     [
+      "In the room at the end of the wing",
+      "true-irrelevant"
+     ],
+     [
+      "In the room next to the main building",
+      "other-character"
+     ],
+     [
+      "In the central portion of the house",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "In sentence 8 the speaker says, 'I am now sleeping in the middle one.'"
+   },
+   {
+    "skill": "pov.stated-vs-meant@T6",
+    "prompt": "In sentence 10, what does Holmes most likely mean when he says there is no \"very pressing need for repairs at that end wall\"?",
+    "answer": "He doubts the repairs are the real reason for the move",
+    "lures": [
+     [
+      "He thinks the end wall should be fixed right away",
+      "opposite"
+     ],
+     [
+      "He believes the workmen stopped because of bad weather",
+      "plausible"
+     ],
+     [
+      "He feels the ruined wing needs repairs more than that wall",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s9",
+     "s10"
+    ],
+    "kind": "inferred",
+    "explain": "Holmes connects the move to the 'alterations' in sentence 9, then notes that the wall does not seem to need repairs and that no workmen are present."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "are made of the same grey, lichen-blotched stone",
+       "true-irrelevant"
+      ],
+      [
+       "curve outward from the right-hand side only",
+       "scope"
+      ],
+      [
+       "curve outward on each side and are both in ruin",
+       "half-right"
+      ],
+      [
+       "rise high on each side of a lower middle part",
+       "reversed"
+      ],
+      [
+       "are shaped with pincers like a sea creature",
+       "literal"
+      ],
+      [
+       "were added later to guard the front of the house",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "more": [
+      [
+       "Somewhere in the family's part of the house",
+       "scope"
+      ],
+      [
+       "In the middle room, beside the ruined wing",
+       "half-right"
+      ],
+      [
+       "In Dr. Roylott's room, while he uses hers",
+       "reversed"
+      ],
+      [
+       "In the middle room, since Dr. Roylott moved out",
+       "half-right"
+      ],
+      [
+       "In the room Holmes first pointed to on the lawn",
+       "word-match"
+      ],
+      [
+       "In a guest room in the main building",
+       "plausible"
+      ]
+     ]
+    },
+    {
+     "n": 3,
+     "more": [
+      [
+       "He notices that no workmen are present at the moment",
+       "true-irrelevant"
+      ],
+      [
+       "He doubts everything the family has told him so far",
+       "scope"
+      ],
+      [
+       "He doubts the repairs are needed but trusts the move",
+       "half-right"
+      ],
+      [
+       "He thinks the repairs were planned because of the move",
+       "reversed"
+      ],
+      [
+       "He accepts that she moved rooms pending the alterations",
+       "reported"
+      ],
+      [
+       "He thinks the scaffolding is unsafe and should come down",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
    {
     "n": 1,
-    "choice": "The modern right-hand block",
-    "evidence": [
-     "s3"
+    "options": [
+     "are covered in rough, grey patches of growth",
+     "curve outward from each side of the middle",
+     "look sharp and ready to snap at visitors",
+     "are shaped with pincers like a sea creature",
+     "were built much later than the middle part",
+     "are made of the same grey, lichen-blotched stone",
+     "curve outward from the right-hand side only",
+     "rise high on each side of a lower middle part",
+     "curve outward on each side and are both in ruin",
+     "were added later to guard the front of the house"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "The end wall with scaffolding",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The wing with boarded windows",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The high central portion",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "s3 states blinds and smoke show the family resided in the comparatively modern right-hand block."
+    "probs": [
+     0.01,
+     0.8,
+     0.02,
+     0.04,
+     0.01,
+     0.01,
+     0.02,
+     0.04,
+     0.03,
+     0.02
+    ]
    },
    {
     "n": 2,
-    "choice": "curve outward from each side of the building",
+    "options": [
+     "In the middle room of the wing",
+     "In a guest room in the main building",
+     "In the room next to the main building",
+     "In Dr. Roylott's room, while he uses hers",
+     "In the room Holmes first pointed to on the lawn",
+     "In the middle room, since Dr. Roylott moved out",
+     "In the room at the end of the wing",
+     "In the central portion of the house",
+     "Somewhere in the family's part of the house",
+     "In the middle room, beside the ruined wing"
+    ],
+    "probs": [
+     0.72,
+     0.02,
+     0.04,
+     0.02,
+     0.03,
+     0.04,
+     0.04,
+     0.02,
+     0.02,
+     0.05
+    ]
+   },
+   {
+    "n": 3,
+    "options": [
+     "He believes the workmen stopped because of bad weather",
+     "He thinks the scaffolding is unsafe and should come down",
+     "He thinks the end wall should be fixed right away",
+     "He doubts everything the family has told him so far",
+     "He thinks the repairs were planned because of the move",
+     "He doubts the repairs are the real reason for the move",
+     "He accepts that she moved rooms pending the alterations",
+     "He doubts the repairs are needed but trusts the move",
+     "He feels the ruined wing needs repairs more than that wall",
+     "He notices that no workmen are present at the moment"
+    ],
+    "probs": [
+     0.01,
+     0.01,
+     0.01,
+     0.04,
+     0.02,
+     0.82,
+     0.02,
+     0.03,
+     0.02,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The passage is from 'The Adventure of the Speckled Band', a standard text for grades 9 to 10. The content and vocabulary (lichen-blotched, pending the alterations) suit readers aged 14 to 16.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "curve outward from each side of the middle",
     "evidence": [
      "s1"
     ],
@@ -388,25 +854,59 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "are covered in grey, rough shells",
-      "obviousWithoutReading": false
+      "choice": "are shaped with pincers like a sea creature",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
      },
      {
-      "choice": "snap together like a sudden trap",
-      "obviousWithoutReading": false
+      "choice": "rise high on each side of a lower middle part",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "are sharp and painful to touch",
-      "obviousWithoutReading": false
+      "choice": "curve outward on each side and are both in ruin",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s1 describes the two curving wings thrown out on each side; the simile conveys their outward curving shape."
+    "note": "The answer is well supported by 'two curving wings... thrown out on each side'. The 'pincers' lure is too weak. It reads the simile literally, and anyone can rule it out because a building's wings cannot have pincers. Replace it with something plausible, such as 'look ready to collapse onto the middle'. The 'high' lure works well because s1 gives the height to the central portion, not the wings. The 'both in ruin' lure is ruled out by s2 ('In one of these wings'), but it also goes beyond what the simile suggests, so it partly tests detail rather than figurative meaning."
+   },
+   {
+    "n": 2,
+    "choice": "In the middle room of the wing",
+    "evidence": [
+     "s6",
+     "s8"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "In the room next to the main building",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In the room at the end of the wing",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In the middle room, beside the ruined wing",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The key comes from s8 ('I am now sleeping in the middle one'), with s6 setting out the order of the rooms. B is Dr. Roylott's room and C is her former room, so both are good lures. D relies on inference from s3: the bedrooms are in the right-hand, lived-in block, not beside the ruined wing. That is defensible, but the text never names the wing with the bedrooms. Consider making D more clearly false, for example 'In the middle room of the central portion'."
    },
    {
     "n": 3,
-    "choice": "The repairs at the end wall may be unnecessary",
+    "choice": "He doubts the repairs are the real reason for the move",
     "evidence": [
      "s4",
+     "s8",
+     "s9",
      "s10"
     ],
     "oneAnswer": true,
@@ -414,19 +914,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The family cannot afford to fix the house",
-      "obviousWithoutReading": false
+      "choice": "He doubts everything the family has told him so far",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The workmen had just finished all repairs",
-      "obviousWithoutReading": false
+      "choice": "He doubts the repairs are needed but trusts the move",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Holmes plans to repair the wall himself",
-      "obviousWithoutReading": false
+      "choice": "He feels the ruined wing needs repairs more than that wall",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s10's remark that there is no pressing need for repairs, plus s4's absence of workmen, support the inference."
+    "note": "This is a strong test of stated versus meant meaning. Holmes links the 'alterations' (s9) to her move into the middle room (s8), then hints that the repairs are unnecessary (s4, s10). 'Doubts everything' overstates his suspicion, and test-wise students may rule it out because of the absolute word. C contradicts itself, and 'trusts the move' is awkward wording; 'but thinks the move is reasonable' would read better. D takes the remark literally, which makes it a fair lure."
    }
   ]
  },
@@ -434,8 +937,9 @@
  "noPassage": [
   {
    "id": "adventures-of-sherlock-holmes-t6-017#0",
-   "choice": "The modern right-hand block",
-   "confidence": 0.3,
+   "choice": "curve outward from each side of the middle",
+   "confidence": 0.6,
+   "basis": "knowledge",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -443,8 +947,9 @@
   },
   {
    "id": "adventures-of-sherlock-holmes-t6-017#1",
-   "choice": "curve outward from each side of the building",
-   "confidence": 0.8,
+   "choice": "In the middle room of the wing",
+   "confidence": 0.45,
+   "basis": "recall",
    "model": {
     "model": "sonnet",
     "effort": "medium"
@@ -452,10 +957,43 @@
   },
   {
    "id": "adventures-of-sherlock-holmes-t6-017#2",
-   "choice": "The repairs at the end wall may be unnecessary",
+   "choice": "He doubts the repairs are the real reason for the move",
    "confidence": 0.8,
+   "basis": "recall",
    "model": {
     "model": "opus",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "adventures-of-sherlock-holmes-t6-017#0",
+   "choice": "curve outward from each side of the middle",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "adventures-of-sherlock-holmes-t6-017#1",
+   "choice": "In the middle room of the wing",
+   "confidence": 0.5,
+   "basis": "recall",
+   "model": {
+    "model": "haiku",
+    "effort": "medium"
+   }
+  },
+  {
+   "id": "adventures-of-sherlock-holmes-t6-017#2",
+   "choice": "He doubts the repairs are the real reason for the move",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "model": "haiku",
     "effort": "medium"
    }
   }
