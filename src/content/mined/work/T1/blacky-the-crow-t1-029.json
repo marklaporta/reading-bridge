@@ -1,0 +1,229 @@
+{
+ "id": "blacky-the-crow-t1-029",
+ "band": "T1",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "skills": [
+   {
+    "skill": "infer.feelings-from-actions@T1",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The boy grinned, an action that shows how he felt, requiring children to infer the feeling."
+   },
+   {
+    "skill": "details.find-stated@T1",
+    "evidence": [
+     "s3"
+    ],
+    "why": "The boy directly states what he thinks about his shooting ability in the final sentence."
+   },
+   {
+    "skill": "sentences.who-or-what@T1",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The passage uses the pronoun 'he' in the opening sentence, requiring readers to identify who it refers to."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "infer.feelings-from-actions@T1",
+    "prompt": "How did the boy feel when he grinned?",
+    "answer": "happy",
+    "lures": [
+     [
+      "sad",
+      "opposite"
+     ],
+     [
+      "worried",
+      "plausible"
+     ],
+     [
+      "angry",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "He grinned, which shows he felt happy."
+   },
+   {
+    "skill": "details.find-stated@T1",
+    "prompt": "What did the boy say about his shooting?",
+    "answer": "He wasn't a very good shot.",
+    "lures": [
+     [
+      "He wasn't sure about his shooting.",
+      "close"
+     ],
+     [
+      "He had never tried shooting.",
+      "not-in-text"
+     ],
+     [
+      "He was the best shot.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "The boy said this in the last sentence of the passage."
+   },
+   {
+    "skill": "sentences.who-or-what@T1",
+    "prompt": "In the first sentence, who is 'he'?",
+    "answer": "Farmer Brown's boy",
+    "lures": [
+     [
+      "Farmer Brown",
+      "other-character"
+     ],
+     [
+      "A young boy",
+      "word-match"
+     ],
+     [
+      "Farmer Brown's father",
+      "not-in-text"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The first sentence says 'Farmer Brown's boy grinned,' so 'he' is Farmer Brown's boy."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "low"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "happy",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "sad",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "angry",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "worried",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": ""
+   },
+   {
+    "n": 2,
+    "choice": "He wasn't a very good shot.",
+    "evidence": [
+     "s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "He had never tried shooting.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He was the best shot.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He wasn't sure about his shooting.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": ""
+   },
+   {
+    "n": 3,
+    "choice": "Farmer Brown's boy",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Farmer Brown's father",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "A young boy",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Farmer Brown",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'A young boy' overlaps with 'Farmer Brown's boy' in meaning but the text names him specifically as Farmer Brown's boy, making that the clearly defensible choice."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "blacky-the-crow-t1-029#1",
+   "choice": "He wasn't a very good shot.",
+   "confidence": 0.1,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "blacky-the-crow-t1-029#2",
+   "choice": "Farmer Brown's boy",
+   "confidence": 0.15,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "blacky-the-crow-t1-029#0",
+   "choice": "happy",
+   "confidence": 0.4,
+   "model": {
+    "model": "sonnet",
+    "effort": "low"
+   }
+  }
+ ]
+}

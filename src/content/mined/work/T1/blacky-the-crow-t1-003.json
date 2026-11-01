@@ -1,0 +1,232 @@
+{
+ "id": "blacky-the-crow-t1-003",
+ "band": "T1",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "skills": [
+   {
+    "skill": "infer.feelings-from-actions@T1",
+    "evidence": [
+     "s2"
+    ],
+    "why": "The text describes an action (flapping wings faster) that shows the character's emotional state without stating it directly."
+   },
+   {
+    "skill": "details.find-stated@T1",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The text directly states what the character thought: 'Perhaps there would be three!'"
+   },
+   {
+    "skill": "characters.sequence@T1",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "why": "The passage presents two events in order: first the character's thought, then the wing-flapping that resulted from it."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "infer.feelings-from-actions@T1",
+    "prompt": "How did the character feel?",
+    "answer": "excited",
+    "lures": [
+     [
+      "sad",
+      "opposite"
+     ],
+     [
+      "scared",
+      "plausible"
+     ],
+     [
+      "angry",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Flapping wings a little faster shows the character was excited."
+   },
+   {
+    "skill": "details.find-stated@T1",
+    "prompt": "What did the character think?",
+    "answer": "There might be three.",
+    "lures": [
+     [
+      "There definitely were three.",
+      "close"
+     ],
+     [
+      "There might be two.",
+      "close"
+     ],
+     [
+      "His wings flapped faster.",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text directly states 'Perhaps there would be three!' - this is what he thought."
+   },
+   {
+    "skill": "characters.sequence@T1",
+    "prompt": "What did the character do after thinking about three?",
+    "answer": "Flapped his wings a little faster.",
+    "lures": [
+     [
+      "Started thinking about many things.",
+      "plausible"
+     ],
+     [
+      "Flapped his wings more slowly.",
+      "opposite"
+     ],
+     [
+      "Looked all around the sky.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "The text shows he thought about three in s1, and then s2 shows he flapped his wings faster."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "low"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "excited",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "sad",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "angry",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "scared",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": ""
+   },
+   {
+    "n": 2,
+    "choice": "There might be three.",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "There definitely were three.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "His wings flapped faster.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "There might be two.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": ""
+   },
+   {
+    "n": 3,
+    "choice": "Flapped his wings a little faster.",
+    "evidence": [
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Started thinking about many things.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Flapped his wings more slowly.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Looked all around the sky.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "blacky-the-crow-t1-003#1",
+   "choice": "There might be three.",
+   "confidence": 0.35,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "blacky-the-crow-t1-003#2",
+   "choice": "Flapped his wings a little faster.",
+   "confidence": 0.35,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "blacky-the-crow-t1-003#0",
+   "choice": "scared",
+   "confidence": 0.2,
+   "model": {
+    "model": "sonnet",
+    "effort": "low"
+   }
+  }
+ ]
+}

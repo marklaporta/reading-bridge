@@ -23,120 +23,192 @@ Real-text questions per node come from the model stages (skill affordances, then
 
 | Node | Skill | Has questions in the app today | Mined passages at its band | Passed real-text items |
 | --- | --- | --- | --- | --- |
-| `details.find-stated@T0` | Find what the text says | yes | 523 | 3 |
-| `details.find-stated@T1` | Find what the text says | yes | 546 | 6 |
-| `details.find-stated@T2` | Find what the text says | no (coming later) | 176 | 2 |
-| `details.key-details@T2` | Key details | yes | 176 | 0 |
-| `details.key-details@T3` | Key details | yes | 127 | 0 |
-| `details.key-details@T4` | Key details | no (coming later) | 88 | 0 |
+| `details.find-stated@T0` | Find what the text says | yes | 523 | 45 |
+| `details.find-stated@T1` | Find what the text says | yes | 546 | 92 |
+| `details.find-stated@T2` | Find what the text says | no (coming later) | 176 | 29 |
+| `details.key-details@T2` | Key details | yes | 176 | 80 |
+| `details.key-details@T3` | Key details | yes | 127 | 81 |
+| `details.key-details@T4` | Key details | no (coming later) | 88 | 19 |
+| `details.key-details@T5` | Key details | no (coming later) | 330 | 152 |
+| `details.key-details@T6` | Key details | no (coming later) | 271 | 0 |
+| `details.key-details@T7` | Key details | no (coming later) | 416 | 0 |
 | `details.across-paragraphs@T3` | Details across paragraphs | yes | 127 | 0 |
-| `details.across-paragraphs@T4` | Details across paragraphs | no (coming later) | 88 | 0 |
-| `details.across-paragraphs@T5` | Details across paragraphs | no (coming later) | 330 | 0 |
-| `details.cite-evidence@T5` | Pick the best evidence | no (coming later) | 330 | 0 |
+| `details.across-paragraphs@T4` | Details across paragraphs | no (coming later) | 88 | 3 |
+| `details.across-paragraphs@T5` | Details across paragraphs | no (coming later) | 330 | 1 |
+| `details.cite-evidence@T5` | Pick the best evidence | no (coming later) | 330 | 2 |
 | `details.cite-evidence@T6` | Pick the best evidence | no (coming later) | 271 | 0 |
 | `details.cite-evidence@T7` | Pick the best evidence | no (coming later) | 416 | 0 |
-| `infer.feelings-from-actions@T1` | Feelings from actions | yes | 546 | 4 |
-| `infer.feelings-from-actions@T2` | Feelings from actions | no (coming later) | 176 | 0 |
-| `infer.said-or-figured@T2` | Said it or figured it out? | yes | 176 | 1 |
-| `infer.said-or-figured@T3` | Said it or figured it out? | no (coming later) | 127 | 0 |
-| `infer.figure-out@T2` | Figure it out | yes | 176 | 1 |
-| `infer.figure-out@T3` | Figure it out | yes | 127 | 0 |
-| `infer.figure-out@T4` | Figure it out | no (coming later) | 88 | 0 |
-| `infer.figure-out@T5` | Figure it out | no (coming later) | 330 | 0 |
-| `infer.predict@T2` | Predict what happens | yes | 176 | 0 |
-| `infer.predict@T3` | Predict what happens | no (coming later) | 127 | 0 |
-| `infer.predict@T4` | Predict what happens | no (coming later) | 88 | 0 |
-| `infer.strongest-inference@T5` | Best supported idea | no (coming later) | 330 | 0 |
+| `infer.feelings-from-actions@T1` | Feelings from actions | yes | 546 | 65 |
+| `infer.feelings-from-actions@T2` | Feelings from actions | no (coming later) | 176 | 60 |
+| `infer.said-or-figured@T2` | Said it or figured it out? | yes | 176 | 10 |
+| `infer.said-or-figured@T3` | Said it or figured it out? | no (coming later) | 127 | 16 |
+| `infer.figure-out@T2` | Figure it out | yes | 176 | 29 |
+| `infer.figure-out@T3` | Figure it out | yes | 127 | 57 |
+| `infer.figure-out@T4` | Figure it out | no (coming later) | 88 | 17 |
+| `infer.figure-out@T5` | Figure it out | no (coming later) | 330 | 128 |
+| `infer.predict@T2` | Predict what happens | yes | 176 | 16 |
+| `infer.predict@T3` | Predict what happens | no (coming later) | 127 | 4 |
+| `infer.predict@T4` | Predict what happens | no (coming later) | 88 | 3 |
+| `infer.strongest-inference@T5` | Best supported idea | no (coming later) | 330 | 43 |
 | `infer.strongest-inference@T6` | Best supported idea | no (coming later) | 271 | 0 |
 | `infer.strongest-inference@T7` | Best supported idea | no (coming later) | 416 | 0 |
-| `central.retell@T1` | Retell | no (coming later) | 546 | 1 |
+| `central.retell@T1` | Retell | no (coming later) | 546 | 6 |
 | `central.retell@T2` | Retell | no (coming later) | 176 | 0 |
-| `central.central-message@T2` | The lesson of the story | yes | 176 | 0 |
-| `central.central-message@T3` | The lesson of the story | yes | 127 | 0 |
-| `central.main-idea@T2` | Main idea | yes | 176 | 1 |
-| `central.main-idea@T3` | Main idea | yes | 127 | 0 |
+| `central.central-message@T2` | The lesson of the story | yes | 176 | 8 |
+| `central.central-message@T3` | The lesson of the story | yes | 127 | 2 |
+| `central.main-idea@T2` | Main idea | yes | 176 | 9 |
+| `central.main-idea@T3` | Main idea | yes | 127 | 5 |
 | `central.main-idea@T4` | Main idea | no (coming later) | 88 | 0 |
-| `central.main-idea@T5` | Main idea | no (coming later) | 330 | 0 |
+| `central.main-idea@T5` | Main idea | no (coming later) | 330 | 8 |
+| `central.main-idea@T6` | Main idea | no (coming later) | 271 | 0 |
+| `central.main-idea@T7` | Main idea | no (coming later) | 416 | 0 |
 | `central.summary@T4` | Summarize | no (coming later) | 88 | 0 |
 | `central.summary@T5` | Summarize | no (coming later) | 330 | 0 |
 | `central.summary@T6` | Summarize | no (coming later) | 271 | 0 |
-| `central.theme@T5` | Theme | no (coming later) | 330 | 0 |
+| `central.theme@T4` | Theme | no (coming later) | 88 | 0 |
+| `central.theme@T5` | Theme | no (coming later) | 330 | 1 |
 | `central.theme@T6` | Theme | no (coming later) | 271 | 0 |
 | `central.theme@T7` | Theme | no (coming later) | 416 | 0 |
-| `characters.who-feels@T0` | Who feels what | yes | 523 | 0 |
+| `characters.who-feels@T0` | Who feels what | yes | 523 | 2 |
 | `characters.who-feels@T1` | Who feels what | yes | 546 | 0 |
-| `characters.sequence-cause@T2` | What happens and why | yes | 176 | 0 |
-| `characters.sequence-cause@T3` | What happens and why | yes | 127 | 0 |
-| `characters.sequence-cause@T4` | What happens and why | no (coming later) | 88 | 0 |
-| `characters.traits-motives@T2` | What characters are like | yes | 176 | 2 |
-| `characters.traits-motives@T3` | What characters are like | yes | 127 | 0 |
-| `characters.traits-motives@T4` | What characters are like | no (coming later) | 88 | 0 |
-| `characters.interactions@T5` | How people and ideas change | no (coming later) | 330 | 0 |
+| `characters.sequence@T1` | What happened when | no (coming later) | 546 | 32 |
+| `characters.sequence@T2` | What happened when | no (coming later) | 176 | 6 |
+| `characters.sequence@T3` | What happened when | no (coming later) | 127 | 6 |
+| `characters.sequence@T4` | What happened when | no (coming later) | 88 | 4 |
+| `characters.sequence-cause@T2` | Why things happen | yes | 176 | 38 |
+| `characters.sequence-cause@T3` | Why things happen | yes | 127 | 30 |
+| `characters.sequence-cause@T4` | Why things happen | no (coming later) | 88 | 12 |
+| `characters.sequence-cause@T5` | Why things happen | no (coming later) | 330 | 99 |
+| `characters.sequence-cause@T6` | Why things happen | no (coming later) | 271 | 0 |
+| `characters.sequence-cause@T7` | Why things happen | no (coming later) | 416 | 0 |
+| `characters.traits-motives@T2` | What characters are like | yes | 176 | 51 |
+| `characters.traits-motives@T3` | What characters are like | yes | 127 | 62 |
+| `characters.traits-motives@T4` | What characters are like | no (coming later) | 88 | 39 |
+| `characters.interactions@T5` | How people and ideas change | no (coming later) | 330 | 36 |
 | `characters.interactions@T6` | How people and ideas change | no (coming later) | 271 | 0 |
 | `characters.interactions@T7` | How people and ideas change | no (coming later) | 416 | 0 |
-| `words.same-meaning@T0` | Words that mean the same | yes | 523 | 3 |
+| `words.same-meaning@T0` | Words that mean the same | yes | 523 | 2 |
 | `words.same-meaning@T1` | Words that mean the same | no (coming later) | 546 | 2 |
+| `words.same-meaning@T2` | Words that mean the same | no (coming later) | 176 | 0 |
+| `words.same-meaning@T3` | Words that mean the same | no (coming later) | 127 | 0 |
+| `words.same-meaning@T4` | Words that mean the same | no (coming later) | 88 | 0 |
+| `words.same-meaning@T5` | Words that mean the same | no (coming later) | 330 | 0 |
+| `words.same-meaning@T6` | Words that mean the same | no (coming later) | 271 | 0 |
+| `words.same-meaning@T7` | Words that mean the same | no (coming later) | 416 | 0 |
+| `words.word-parts@T1` | Word parts | no (coming later) | 546 | 0 |
+| `words.word-parts@T2` | Word parts | no (coming later) | 176 | 0 |
+| `words.word-parts@T3` | Word parts | no (coming later) | 127 | 0 |
+| `words.word-parts@T4` | Word parts | no (coming later) | 88 | 0 |
 | `words.non-literal@T1` | Phrases that don’t mean what they say | yes | 546 | 0 |
 | `words.non-literal@T2` | Phrases that don’t mean what they say | no (coming later) | 176 | 0 |
-| `words.non-literal@T3` | Phrases that don’t mean what they say | no (coming later) | 127 | 0 |
-| `words.non-literal@T4` | Phrases that don’t mean what they say | no (coming later) | 88 | 0 |
-| `words.context-clues@T2` | Clues to new words | yes | 176 | 1 |
+| `words.non-literal@T3` | Phrases that don’t mean what they say | no (coming later) | 127 | 2 |
+| `words.non-literal@T4` | Phrases that don’t mean what they say | no (coming later) | 88 | 4 |
+| `words.non-literal@T5` | Phrases that don’t mean what they say | no (coming later) | 330 | 10 |
+| `words.non-literal@T6` | Phrases that don’t mean what they say | no (coming later) | 271 | 0 |
+| `words.context-clues@T2` | Clues to new words | yes | 176 | 2 |
 | `words.context-clues@T3` | Clues to new words | yes | 127 | 0 |
 | `words.context-clues@T4` | Clues to new words | no (coming later) | 88 | 0 |
-| `words.context-clues@T5` | Clues to new words | no (coming later) | 330 | 0 |
-| `words.word-choice@T5` | Word choice and tone | no (coming later) | 330 | 0 |
+| `words.context-clues@T5` | Clues to new words | no (coming later) | 330 | 3 |
+| `words.multiple-meaning@T3` | Which meaning fits | no (coming later) | 127 | 0 |
+| `words.multiple-meaning@T4` | Which meaning fits | no (coming later) | 88 | 0 |
+| `words.multiple-meaning@T5` | Which meaning fits | no (coming later) | 330 | 0 |
+| `words.multiple-meaning@T6` | Which meaning fits | no (coming later) | 271 | 0 |
+| `words.multiple-meaning@T7` | Which meaning fits | no (coming later) | 416 | 0 |
+| `words.precise-word@T5` | The most precise word | no (coming later) | 330 | 0 |
+| `words.precise-word@T6` | The most precise word | no (coming later) | 271 | 0 |
+| `words.precise-word@T7` | The most precise word | no (coming later) | 416 | 0 |
+| `words.word-choice@T5` | Word choice and tone | no (coming later) | 330 | 1 |
 | `words.word-choice@T6` | Word choice and tone | no (coming later) | 271 | 0 |
 | `words.word-choice@T7` | Word choice and tone | no (coming later) | 416 | 0 |
-| `structure.text-features@T2` | Headings, captions and bold words | yes | 176 | 0 |
-| `structure.text-features@T3` | Headings, captions and bold words | no (coming later) | 127 | 0 |
-| `structure.text-features@T4` | Headings, captions and bold words | no (coming later) | 88 | 0 |
-| `structure.story-parts@T2` | Story parts | yes | 176 | 0 |
-| `structure.story-parts@T3` | Story parts | no (coming later) | 127 | 0 |
-| `structure.story-parts@T4` | Story parts | no (coming later) | 88 | 0 |
+| `sentences.who-or-what@T1` | Who or what is it? | no (coming later) | 546 | 27 |
+| `sentences.who-or-what@T2` | Who or what is it? | no (coming later) | 176 | 9 |
+| `sentences.who-or-what@T3` | Who or what is it? | no (coming later) | 127 | 4 |
+| `sentences.who-or-what@T4` | Who or what is it? | no (coming later) | 88 | 16 |
+| `sentences.linking-words@T1` | Linking words | no (coming later) | 546 | 0 |
+| `sentences.linking-words@T2` | Linking words | no (coming later) | 176 | 1 |
+| `sentences.linking-words@T3` | Linking words | no (coming later) | 127 | 0 |
+| `sentences.linking-words@T4` | Linking words | no (coming later) | 88 | 0 |
+| `sentences.linking-words@T5` | Linking words | no (coming later) | 330 | 5 |
+| `sentences.linking-words@T6` | Linking words | no (coming later) | 271 | 0 |
+| `sentences.linking-words@T7` | Linking words | no (coming later) | 416 | 0 |
+| `sentences.sentence-meaning@T2` | Long sentences | no (coming later) | 176 | 0 |
+| `sentences.sentence-meaning@T3` | Long sentences | no (coming later) | 127 | 0 |
+| `sentences.sentence-meaning@T4` | Long sentences | no (coming later) | 88 | 0 |
+| `sentences.sentence-meaning@T5` | Long sentences | no (coming later) | 330 | 1 |
+| `sentences.sentence-meaning@T6` | Long sentences | no (coming later) | 271 | 0 |
+| `sentences.sentence-meaning@T7` | Long sentences | no (coming later) | 416 | 0 |
+| `sentences.transitions@T5` | Choose the link | no (coming later) | 330 | 0 |
+| `sentences.transitions@T6` | Choose the link | no (coming later) | 271 | 0 |
+| `sentences.transitions@T7` | Choose the link | no (coming later) | 416 | 0 |
+| `structure.text-features@T2` | Headings and bold words | yes | 176 | 0 |
+| `structure.text-features@T3` | Headings and bold words | no (coming later) | 127 | 1 |
+| `structure.text-features@T4` | Headings and bold words | no (coming later) | 88 | 0 |
+| `structure.text-features@T5` | Headings and bold words | no (coming later) | 330 | 0 |
+| `structure.text-features@T6` | Headings and bold words | no (coming later) | 271 | 0 |
+| `structure.story-parts@T2` | Story parts | yes | 176 | 3 |
+| `structure.story-parts@T3` | Story parts | no (coming later) | 127 | 1 |
+| `structure.story-parts@T4` | Story parts | no (coming later) | 88 | 1 |
 | `structure.paragraph-roles@T3` | What each paragraph does | yes | 127 | 0 |
 | `structure.paragraph-roles@T4` | What each paragraph does | no (coming later) | 88 | 0 |
-| `structure.paragraph-roles@T5` | What each paragraph does | no (coming later) | 330 | 0 |
-| `structure.text-structure@T5` | How the parts fit together | no (coming later) | 330 | 0 |
-| `structure.text-structure@T6` | How the parts fit together | no (coming later) | 271 | 0 |
-| `structure.text-structure@T7` | How the parts fit together | no (coming later) | 416 | 0 |
+| `structure.paragraph-roles@T5` | What each paragraph does | no (coming later) | 330 | 1 |
+| `structure.org-patterns@T3` | How a text is organized | no (coming later) | 127 | 0 |
+| `structure.org-patterns@T4` | How a text is organized | no (coming later) | 88 | 0 |
+| `structure.org-patterns@T5` | How a text is organized | no (coming later) | 330 | 5 |
+| `structure.org-patterns@T6` | How a text is organized | no (coming later) | 271 | 0 |
+| `structure.text-structure@T5` | What a part does | no (coming later) | 330 | 2 |
+| `structure.text-structure@T6` | What a part does | no (coming later) | 271 | 0 |
+| `structure.text-structure@T7` | What a part does | no (coming later) | 416 | 0 |
 | `pov.said-vs-true@T0` | Said or true? | yes | 523 | 0 |
-| `pov.said-vs-true@T1` | Said or true? | yes | 546 | 0 |
-| `pov.who-is-telling@T1` | Who is telling the story | yes | 546 | 2 |
-| `pov.who-is-telling@T2` | Who is telling the story | no (coming later) | 176 | 0 |
+| `pov.said-vs-true@T1` | Said or true? | yes | 546 | 3 |
+| `pov.who-is-telling@T1` | Who is telling the story | yes | 546 | 13 |
+| `pov.who-is-telling@T2` | Who is telling the story | no (coming later) | 176 | 1 |
 | `pov.who-is-telling@T3` | Who is telling the story | no (coming later) | 127 | 0 |
-| `pov.fact-opinion@T2` | Facts and opinions | yes | 176 | 0 |
-| `pov.fact-opinion@T3` | Facts and opinions | no (coming later) | 127 | 0 |
-| `pov.fact-opinion@T4` | Facts and opinions | no (coming later) | 88 | 0 |
+| `pov.fact-opinion@T2` | Facts and opinions | yes | 176 | 7 |
+| `pov.fact-opinion@T3` | Facts and opinions | no (coming later) | 127 | 2 |
+| `pov.fact-opinion@T4` | Facts and opinions | no (coming later) | 88 | 2 |
+| `pov.author-purpose@T2` | Why the author wrote it | no (coming later) | 176 | 0 |
+| `pov.author-purpose@T3` | Why the author wrote it | no (coming later) | 127 | 1 |
+| `pov.author-purpose@T4` | Why the author wrote it | no (coming later) | 88 | 0 |
+| `pov.author-purpose@T5` | Why the author wrote it | no (coming later) | 330 | 0 |
+| `pov.author-purpose@T6` | Why the author wrote it | no (coming later) | 271 | 0 |
+| `pov.author-purpose@T7` | Why the author wrote it | no (coming later) | 416 | 0 |
 | `pov.author-vs-others@T4` | Author and other views | no (coming later) | 88 | 0 |
-| `pov.author-vs-others@T5` | Author and other views | no (coming later) | 330 | 0 |
+| `pov.author-vs-others@T5` | Author and other views | no (coming later) | 330 | 1 |
 | `pov.author-vs-others@T6` | Author and other views | no (coming later) | 271 | 0 |
-| `pov.stated-vs-meant@T5` | Said versus meant | no (coming later) | 330 | 0 |
+| `pov.stated-vs-meant@T5` | Said versus meant | no (coming later) | 330 | 20 |
 | `pov.stated-vs-meant@T6` | Said versus meant | no (coming later) | 271 | 0 |
 | `pov.stated-vs-meant@T7` | Said versus meant | no (coming later) | 416 | 0 |
 | `visuals.pictures@T2` | Pictures and captions | no (coming later) | 176 | 0 |
 | `visuals.pictures@T3` | Pictures and captions | no (coming later) | 127 | 0 |
 | `visuals.pictures@T4` | Pictures and captions | no (coming later) | 88 | 0 |
+| `visuals.charts-maps@T3` | Charts and maps | no (coming later) | 127 | 0 |
 | `visuals.charts-maps@T4` | Charts and maps | no (coming later) | 88 | 0 |
 | `visuals.charts-maps@T5` | Charts and maps | no (coming later) | 330 | 0 |
 | `visuals.charts-maps@T6` | Charts and maps | no (coming later) | 271 | 0 |
+| `visuals.quantitative@T5` | Data and text together | no (coming later) | 330 | 0 |
 | `visuals.quantitative@T6` | Data and text together | no (coming later) | 271 | 0 |
 | `visuals.quantitative@T7` | Data and text together | no (coming later) | 416 | 0 |
-| `argument.reasons@T3` | Reasons that support a point | no (coming later) | 127 | 0 |
+| `argument.reasons@T2` | Reasons that support a point | no (coming later) | 176 | 2 |
+| `argument.reasons@T3` | Reasons that support a point | no (coming later) | 127 | 2 |
 | `argument.reasons@T4` | Reasons that support a point | no (coming later) | 88 | 0 |
-| `argument.reasons@T5` | Reasons that support a point | no (coming later) | 330 | 0 |
+| `argument.reasons@T5` | Reasons that support a point | no (coming later) | 330 | 12 |
 | `argument.claims-evidence@T5` | Claims and evidence | no (coming later) | 330 | 0 |
 | `argument.claims-evidence@T6` | Claims and evidence | no (coming later) | 271 | 0 |
 | `argument.claims-evidence@T7` | Claims and evidence | no (coming later) | 416 | 0 |
-| `argument.evaluate@T6` | Judge an argument | no (coming later) | 271 | 0 |
-| `argument.evaluate@T7` | Judge an argument | no (coming later) | 416 | 0 |
+| `argument.evaluate@T6` | Support or weaken | no (coming later) | 271 | 0 |
+| `argument.evaluate@T7` | Support or weaken | no (coming later) | 416 | 0 |
 | `compare.two-texts@T2` | Compare two texts | yes | 176 | 0 |
 | `compare.two-texts@T3` | Compare two texts | no (coming later) | 127 | 0 |
 | `compare.two-texts@T4` | Compare two texts | no (coming later) | 88 | 0 |
 | `compare.same-theme@T4` | Same idea, different texts | no (coming later) | 88 | 0 |
-| `compare.same-theme@T5` | Same idea, different texts | no (coming later) | 330 | 0 |
-| `compare.across-genres@T5` | Across kinds of texts | no (coming later) | 330 | 0 |
-| `compare.across-genres@T6` | Across kinds of texts | no (coming later) | 271 | 0 |
-| `compare.across-genres@T7` | Across kinds of texts | no (coming later) | 416 | 0 |
+| `compare.same-theme@T5` | Same idea, different texts | no (coming later) | 330 | 1 |
+| `compare.across-genres@T5` | Two kinds of text | no (coming later) | 330 | 0 |
+| `compare.across-genres@T6` | Two kinds of text | no (coming later) | 271 | 0 |
+| `compare.across-genres@T7` | Two kinds of text | no (coming later) | 416 | 0 |
+| `compare.cross-text@T6` | One author answers another | no (coming later) | 271 | 0 |
+| `compare.cross-text@T7` | One author answers another | no (coming later) | 416 | 0 |
+| `compare.synthesis@T6` | Use notes for a goal | no (coming later) | 271 | 0 |
+| `compare.synthesis@T7` | Use notes for a goal | no (coming later) | 416 | 0 |
 
 ## Where real text is likely to fall short
 

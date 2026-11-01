@@ -1,0 +1,239 @@
+{
+ "id": "burgess-animal-book-t1-023",
+ "band": "T1",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "skills": [
+   {
+    "skill": "infer.feelings-from-actions@T1",
+    "evidence": [
+     "s2"
+    ],
+    "why": "Danny's action of laughing shows what he felt."
+   },
+   {
+    "skill": "characters.sequence@T1",
+    "evidence": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "why": "The passage shows the order: Danny shook his head first, then laughed, then Peter asked."
+   },
+   {
+    "skill": "details.find-stated@T1",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "why": "The text explicitly states Danny shook his head and began to laugh."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "infer.feelings-from-actions@T1",
+    "prompt": "How did Danny feel?",
+    "answer": "happy",
+    "lures": [
+     [
+      "sad",
+      "opposite"
+     ],
+     [
+      "scared",
+      "plausible"
+     ],
+     [
+      "tired",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Laughing shows Danny was happy."
+   },
+   {
+    "skill": "characters.sequence@T1",
+    "prompt": "What did Danny do first?",
+    "answer": "shook his head",
+    "lures": [
+     [
+      "began to laugh",
+      "close"
+     ],
+     [
+      "asked a question",
+      "other-character"
+     ],
+     [
+      "ran away fast",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "The first sentence says Danny shook his head."
+   },
+   {
+    "skill": "details.find-stated@T1",
+    "prompt": "What did Danny do?",
+    "answer": "He shook his head and laughed",
+    "lures": [
+     [
+      "He smiled and nodded at Peter",
+      "close"
+     ],
+     [
+      "He asked Peter a silly question",
+      "other-character"
+     ],
+     [
+      "He walked away down the road",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "The passage says Danny shook his head and began to laugh."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "low"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "happy",
+    "evidence": [
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "sad",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "tired",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "scared",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Laughing shows happiness."
+   },
+   {
+    "n": 2,
+    "choice": "shook his head",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "ran away fast",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "began to laugh",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "asked a question",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "s1 before s2."
+   },
+   {
+    "n": 3,
+    "choice": "He shook his head and laughed",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "He asked Peter a silly question",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He smiled and nodded at Peter",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He walked away down the road",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "burgess-animal-book-t1-023#1",
+   "choice": "shook his head",
+   "confidence": 0.1,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "burgess-animal-book-t1-023#2",
+   "choice": "He shook his head and laughed",
+   "confidence": 0.15,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "burgess-animal-book-t1-023#0",
+   "choice": "happy",
+   "confidence": 0.25,
+   "model": {
+    "model": "sonnet",
+    "effort": "low"
+   }
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "id": "old-granny-fox-t1-003",
+ "band": "T1",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "skills": [
+   {
+    "skill": "details.find-stated@T1",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The passage clearly states what Granny did: 'Over and over rolled Granny, and around and around she chased her tail.'"
+   },
+   {
+    "skill": "infer.feelings-from-actions@T1",
+    "evidence": [
+     "s1"
+    ],
+    "why": "Granny's actions of rolling over and over and chasing her tail show she was happy and playful, even though her feelings are not directly stated."
+   },
+   {
+    "skill": "characters.sequence@T1",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "why": "The passage shows two events in order: first Granny rolled and chased her tail (s1), then the snow flew up in a cloud (s2)."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.find-stated@T1",
+    "prompt": "What did Granny do?",
+    "answer": "rolled and chased her tail",
+    "lures": [
+     [
+      "played in the snow",
+      "plausible"
+     ],
+     [
+      "made the snow fly up",
+      "word-match"
+     ],
+     [
+      "ran really fast",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text says 'Over and over rolled Granny, and around and around she chased her tail.'"
+   },
+   {
+    "skill": "infer.feelings-from-actions@T1",
+    "prompt": "How did Granny feel?",
+    "answer": "happy",
+    "lures": [
+     [
+      "sad",
+      "opposite"
+     ],
+     [
+      "scared",
+      "opposite"
+     ],
+     [
+      "tired",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "inferred",
+    "explain": "Rolling over and over and chasing her tail are happy, playful actions."
+   },
+   {
+    "skill": "characters.sequence@T1",
+    "prompt": "What happened first?",
+    "answer": "Granny rolled and chased her tail",
+    "lures": [
+     [
+      "The snow flew up in a cloud",
+      "opposite"
+     ],
+     [
+      "Granny played in the snow",
+      "plausible"
+     ],
+     [
+      "Granny found something to eat",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Granny rolled and chased her tail in the first sentence, and the snow flew up in the second sentence."
+   }
+  ]
+ },
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "low"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "rolled and chased her tail",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "ran really fast",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "played in the snow",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "made the snow fly up",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Clear stated detail from s1."
+   },
+   {
+    "n": 2,
+    "choice": "happy",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "sad",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "tired",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "scared",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Rolling and chasing her tail suggests playful/happy; inference is reasonable though not stated."
+   },
+   {
+    "n": 3,
+    "choice": "Granny rolled and chased her tail",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Granny found something to eat",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "The snow flew up in a cloud",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Granny played in the snow",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "s1 happens before s2; rolling came first."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "old-granny-fox-t1-003#0",
+   "choice": "rolled and chased her tail",
+   "confidence": 0.25,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "old-granny-fox-t1-003#2",
+   "choice": "Granny played in the snow",
+   "confidence": 0.2,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "old-granny-fox-t1-003#1",
+   "choice": "sad",
+   "confidence": 0.2,
+   "model": {
+    "model": "sonnet",
+    "effort": "low"
+   }
+  }
+ ]
+}
