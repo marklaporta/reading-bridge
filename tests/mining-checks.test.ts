@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error: plain JS module used by the mining scripts
-import { choiceProblems, giveawayProblems, normSkill, trimTo } from '../scripts/mine/checks.mjs';
+import { choiceProblems, giveawayProblems, normSkill, trimTo, vocabPolicy, vocabProblems } from '../scripts/mine/checks.mjs';
 
 const q = (answer: string, lures: string[], extra: Record<string, unknown> = {}) => ({ skill: 'details.key-details@T4', prompt: 'Why does Tom leave home?', answer, lures: lures.map((l) => [l, 'plausible']), ...extra });
 
@@ -51,5 +51,29 @@ describe('question length for young readers', () => {
     expect(lengthProblems('T0', long).join(' ')).toMatch(/at most 20|longer than 4 words/);
     expect(lengthProblems('T1', long)).toEqual([]);
     expect(lengthProblems('T5', { ...long, prompt: 'x '.repeat(80) })).toEqual([]);
+  });
+});
+
+describe('vocabulary gate (passage dependence)', () => {
+  const q = (word: string) => ({ skill: 'words.same-meaning@T0', word, answer: 'happy', lures: [] });
+  it('applies to word-meaning skills at T0-T4 only', () => {
+    expect(vocabPolicy('words.context-clues@T3')).toBe(true);
+    expect(vocabPolicy('words.multiple-meaning@T4')).toBe(true);
+    expect(vocabPolicy('words.same-meaning@T5')).toBe(false);
+    expect(vocabPolicy('details.find-stated@T0')).toBe(false);
+  });
+  it('passes when the passage decides the meaning and a lure is the common meaning', () => {
+    expect(vocabProblems('T3', q('fair'), { contextDecides: true, commonLurePlausible: true })).toEqual([]);
+    expect(vocabProblems('T3', q('fair'), { contextDecides: true, commonLurePlausible: false })[0]).toMatch(/common or literal meaning/);
+    expect(vocabProblems('T3', q('fair'), { contextDecides: false, commonLurePlausible: true, definitionConfirmed: true })[0]).toMatch(/does not decide/);
+  });
+  it('at T0/T1 also passes a plain meaning the sentence confirms, beyond sight words', () => {
+    expect(vocabProblems('T0', q('cheerful'), { contextDecides: false, definitionConfirmed: true })).toEqual([]);
+    expect(vocabProblems('T0', q('look'), { contextDecides: false, definitionConfirmed: true })[0]).toMatch(/sight word/);
+    expect(vocabProblems('T2', q('cheerful'), { contextDecides: false, definitionConfirmed: true })).not.toEqual([]);
+  });
+  it('a missing or non-boolean verdict fails', () => {
+    expect(vocabProblems('T3', q('fair'), undefined)).not.toEqual([]);
+    expect(vocabProblems('T3', q('fair'), { contextDecides: 'true', commonLurePlausible: 'true' })).not.toEqual([]);
   });
 });

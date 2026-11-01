@@ -64,7 +64,10 @@ if (!repo) {
 }
 
 const { NODES, BAND_INFO, BANDS, GRAPH_VERSION } = await import(pathToFileURL(path.join(repo, 'src/graph/graph.ts')).href);
-const { normSkill, choiceProblems, giveawayProblems, lengthProblems, LENGTH_CAP, trimTo, SAID, FIGURED } = await import(pathToFileURL(path.join(repo, 'scripts/mine/checks.mjs')).href);
+const { normSkill, choiceProblems, giveawayProblems, lengthProblems, LENGTH_CAP, trimTo, SAID, FIGURED, vocabPolicy, vocabProblems } = await import(pathToFileURL(path.join(repo, 'scripts/mine/checks.mjs')).href);
+/** Runs written from this version on carry the vocabulary rule and verdicts (README.md, "Vocabulary gate"). */
+const VOCAB_POLICY = 1;
+const VOCAB_RULE = `- WORD-MEANING SKILLS (words.same-meaning, words.context-clues, words.non-literal, words.multiple-meaning, words.word-choice): ask about a word or phrase whose meaning HERE is decided by the passage: a word used in a less common sense, an old-fashioned or unusual use, or an idiom. One wrong choice must be the word's common or literal meaning, which the passage rules out. Add "word": the exact word or phrase from the text. For readers up to grade 1 (T0, T1) a plain "What does X mean here?" is also fine when X is a word a young reader is still learning (not a sight word like "look" or "big") and the sentence confirms the meaning.`;
 const { mapTarget, needsRetag, validateMap } = await import(pathToFileURL(path.join(repo, 'scripts/mine/nodemap.mjs')).href);
 const { applyOverrides } = await import(pathToFileURL(path.join(repo, 'scripts/mine/overrides.mjs')).href);
 const MAP_FILE = path.join(repo, 'scripts/mine/node-map.json');
@@ -298,6 +301,7 @@ const QUESTION_RULES = (band) => `QUESTION RULES:
 - Exactly one answer is defensible from the passage alone; no outside knowledge needed.${ANCHOR(band)}
 - Words and sentences in the question and choices are no harder than the passage's level (${BAND_INFO[band].gradeLabel}): use the band's simple, everyday words.${LENGTH_CAP[band] ? `\n- Keep it short for a young reader: the question plus all 4 choices together are at most ${LENGTH_CAP[band]} words${band === 'T0' ? ', and each choice is 1 to 4 words' : ''}.` : ''}
 - "kind" is "stated" if the text says it, "inferred" if the reader has to work it out. "explain" is one short sentence pointing to the evidence.
+${['T0', 'T1', 'T2', 'T3', 'T4'].includes(band) ? VOCAB_RULE : ''}
 
 EXAMPLES:
 ${exampleFor(band)}`;
@@ -411,7 +415,7 @@ ${textOf(p)}
 QUESTIONS (answer each yourself from the text alone; the key is not shown):
 ${JSON.stringify(blind, null, 1)}
 
-${qs.some((q) => String(q.skill).startsWith('conventions.')) ? 'For grammar and usage questions be stricter still: mark oneAnswer false if any second choice is acceptable in any common variety of standard English, or if the right choice depends on a style rule rather than grammar.\n\n' : ''}For each question give: the exact text of the choice you pick; the sentence ids that prove it; whether exactly one choice is defensible; whether the question and choices suit this age's reading level; whether it really tests the named skill; and for every choice you did NOT pick, whether it is obviously wrong to someone who has not read the text (absurd, off-topic, a joke, or clearly a different kind of answer).
+${qs.some((q) => vocabPolicy(q.skill)) ? 'For word-meaning questions (words.*) also give: "contextDecides": true only if this passage decides the meaning, because the word is used in a less common, old-fashioned or idiomatic sense, or the passage clearly rules out a meaning a reader would otherwise pick; false if the right choice is simply the word\'s only or most common meaning. "commonLurePlausible": true if one wrong choice is the word\'s common or literal meaning and would look right to someone who has not read the text. "definitionConfirmed": true if the sentence itself confirms the right choice\'s meaning.\n\n' : ''}${qs.some((q) => String(q.skill).startsWith('conventions.')) ? 'For grammar and usage questions be stricter still: mark oneAnswer false if any second choice is acceptable in any common variety of standard English, or if the right choice depends on a style rule rather than grammar.\n\n' : ''}For each question give: the exact text of the choice you pick; the sentence ids that prove it; whether exactly one choice is defensible; whether the question and choices suit this age's reading level; whether it really tests the named skill; and for every choice you did NOT pick, whether it is obviously wrong to someone who has not read the text (absurd, off-topic, a joke, or clearly a different kind of answer).
 
 Reply with JSON only:
 {"appropriate":true,"appropriateNote":"","questions":[{"n":1,"choice":"<exact choice>","evidence":["s1"],"oneAnswer":true,"levelOk":true,"skillOk":true,"lures":[{"choice":"<exact text>","obviousWithoutReading":false}],"note":""}]}`;
@@ -485,6 +489,7 @@ async function processPassage(p) {
     const m = stage('writer', p.band, []);
     // Kept exactly as generated (raw skill tags too), with the graph version they refer to.
     w.writer = await claude(m, writerPrompt(p, w.force));
+    w.vocabPolicy = VOCAB_POLICY;
     w.graphVersion = GRAPH_VERSION;
     w.models = { ...w.models, writer: m };
     save();
@@ -579,10 +584,20 @@ function verdicts(p, w) {
     gates.lures = obvious.length === 0;
     if (!gates.lures) problems.push(`wrong choices obvious without reading: ${obvious.map((l) => `"${l.choice}"`).join(', ')}`);
     const np = (w.noPassage ?? []).find((x) => x.id === `${w.id}#${i}`);
-    gates.needsPassage = !np || !(same(np.choice) === same(q.answer) && np.confidence >= 0.6);
-    if (!gates.needsPassage) problems.push('answerable without the passage');
+    // Word-meaning skills at T0-T4 pass on passage dependence instead (README.md, "Vocabulary
+    // gate"); the no-passage result stays as a statistic. Runs from before the rule keep the old gate.
+    if (w.vocabPolicy >= 1 && vocabPolicy(q.skill)) {
+      const vocab = vocabProblems(p.band, q, r);
+      gates.vocab = vocab.length === 0;
+      problems.push(...vocab);
+    } else {
+      gates.needsPassage = !np || !(same(np.choice) === same(q.answer) && np.confidence >= 0.6);
+      if (!gates.needsPassage) problems.push('answerable without the passage');
+    }
     if (r?.note) problems.push(`note: ${r.note}`);
-    return { q, gates, passed: Object.values(gates).every(Boolean), problems };
+    // Kept as a statistic whatever gate applies: did the no-passage check pick the key?
+    const noPassageKey = np ? same(np.choice) === same(q.answer) : undefined;
+    return { q, gates, passed: Object.values(gates).every(Boolean), problems, noPassageKey };
   });
 }
 
@@ -637,6 +652,7 @@ function collect() {
           passed: v.passed,
           gates: v.gates,
           problems: v.problems,
+          noPassageKey: v.noPassageKey,
         });
       });
   }
@@ -663,7 +679,7 @@ function collect() {
     // A pair: two titled texts, each trimmed to whole sentences.
     ...pairs.filter((p) => used.has(p.id)).map((p) => ({ id: p.id, band: p.band, title: p.title, author: p.author, words: p.pair.a.words + p.pair.b.words, texts: [entry(p.pair.a), entry(p.pair.b)] })),
   ];
-  const strip = ({ gates, problems, passed: _, rawTarget, graphVersion, ...rest }) => rest;
+  const strip = ({ gates, problems, passed: _, rawTarget, graphVersion, noPassageKey, ...rest }) => rest;
   writeSources(bankPassages);
   fs.writeFileSync(path.join(MINED, 'bank.json'), JSON.stringify({ passages: bankPassages, items: passed.map(strip) }) + '\n');
   console.log(`${passages} passages done (${screened} screened out), ${items.length} questions, ${passed.length} passed`);
@@ -777,8 +793,8 @@ if (flag('--collect')) {
     if (!w.done || !w.writer?.screen?.ok) continue;
     const failed = verdicts(p, w).some((v) => !v.passed && Object.entries(v.gates).some(([g, ok]) => !ok && (!gates.length || gates.includes(g))));
     if (!failed) continue;
-    const { writer, review, noPassage, models, graphVersion, retag: _r, previous = [] } = w;
-    fs.writeFileSync(file, JSON.stringify({ id: w.id, band: w.band, previous: [...previous, { writer, review, noPassage, models, graphVersion }] }, null, 1));
+    const { writer, review, noPassage, models, graphVersion, vocabPolicy: vp, retag: _r, previous = [] } = w;
+    fs.writeFileSync(file, JSON.stringify({ id: w.id, band: w.band, previous: [...previous, { writer, review, noPassage, models, graphVersion, vocabPolicy: vp }] }, null, 1));
     n++;
   }
   console.log(`${n} passages to redo`);
@@ -800,8 +816,8 @@ if (flag('--collect')) {
     const w = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { id: p.id, band: p.band };
     if (w.force && (!w.done || w.force.join() === own.join())) continue; // queued, or already run, for these skills
     if (w.done && !w.writer?.screen?.ok) continue; // screened out
-    const { writer, review, noPassage, models, graphVersion, retag: _r, previous = [], force: _f } = w;
-    const prev = writer ? [...previous, { writer, review, noPassage, models, graphVersion }] : previous;
+    const { writer, review, noPassage, models, graphVersion, vocabPolicy: vp, retag: _r, previous = [], force: _f } = w;
+    const prev = writer ? [...previous, { writer, review, noPassage, models, graphVersion, vocabPolicy: vp }] : previous;
     fs.writeFileSync(file, JSON.stringify({ id: p.id, band: p.band, force: own, previous: prev }, null, 1));
     n++;
   }

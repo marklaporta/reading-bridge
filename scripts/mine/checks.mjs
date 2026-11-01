@@ -72,3 +72,47 @@ export function lengthProblems(band, q) {
   if (band === 'T0' && choices.some((c) => wordsOf(c).length > 4)) out.push('a choice longer than 4 words at T0');
   return out;
 }
+
+// ---------- vocabulary: passage-dependence instead of the no-passage gate ----------
+
+/**
+ * Skills whose questions ask what a word or phrase means. The no-passage check can't
+ * judge them (a model knows common words and these old texts), so at T0-T4 they pass
+ * on passage dependence instead (see README.md, "Vocabulary gate").
+ */
+export const VOCAB_STEPS = ['words.same-meaning', 'words.context-clues', 'words.non-literal', 'words.multiple-meaning', 'words.word-choice'];
+export const VOCAB_BANDS = ['T0', 'T1', 'T2', 'T3', 'T4'];
+export const vocabPolicy = (skill) => {
+  const [step, band] = String(skill ?? '').split('@');
+  return VOCAB_STEPS.includes(step) && VOCAB_BANDS.includes(band);
+};
+
+/** Dolch sight words (pre-primer, primer, first grade) and nouns: a kindergarten-to-grade-1 reader already has these. */
+export const SIGHT_WORDS = new Set(
+  `a and away big blue can come down find for funny go help here i in is it jump little look make me my not one play red run said see the three to two up we where yellow you
+all am are at ate be black brown but came did do eat four get good have he into like must new no now on our out please pretty ran ride saw say she so soon that there they this too under want was well went what white who will with yes
+after again an any as ask by could every fly from give going had has her him his how just know let live may of old once open over put round some stop take thank them then think walk were when
+apple baby back ball bear bed bell bird birthday boat box boy bread brother cake car cat chair chicken children christmas coat corn cow day dog doll door duck egg eye farm farmer father feet fire fish floor flower game garden girl goodbye grass ground hand head hill home horse house kitty leg letter man men milk money morning mother name nest night paper party picture pig rabbit rain ring robin santa school seed sheep shoe sister snow song squirrel stick street sun table thing time top toy tree watch water way wind window wood`.split(/\s+/),
+);
+
+/** Whether a word or phrase goes beyond sight vocabulary (any content word outside the list, 4+ letters). */
+export function beyondSightWords(word) {
+  const ws = wordsOf(String(word ?? '').toLowerCase()).map((w) => w.replace(/(ing|ed|es|s|ly)$/, ''));
+  return ws.some((w) => w.length >= 4 && !SIGHT_WORDS.has(w) && !SIGHT_WORDS.has(w + 'e'));
+}
+
+/**
+ * The vocabulary gate, from the with-passage reviewer's verdict on one question. Passes
+ * when the passage decides the meaning (and a wrong choice is the common or literal
+ * meaning it rules out), or at T0/T1 when the sentence confirms a plain meaning of a
+ * word beyond sight vocabulary. Anything but a literal true fails.
+ */
+export function vocabProblems(band, q, r) {
+  if (r?.contextDecides === true && r?.commonLurePlausible === true) return [];
+  if ((band === 'T0' || band === 'T1') && r?.definitionConfirmed === true && beyondSightWords(q.word)) return [];
+  const why = [];
+  if (r?.contextDecides !== true) why.push('the passage does not decide the meaning (the key is the word\'s usual meaning)');
+  else if (r?.commonLurePlausible !== true) why.push('no wrong choice is the common or literal meaning');
+  if (band === 'T0' || band === 'T1') why.push(q.word ? (beyondSightWords(q.word) ? 'sentence does not confirm the meaning' : `"${q.word}" is a sight word`) : 'no word named');
+  return [`vocabulary gate: ${why.join('; ')}`];
+}

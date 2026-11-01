@@ -6,7 +6,8 @@
 // skills, with every gate unchanged. Also proposes same-topic pairs of short texts
 // for compare.two-texts@T2 (scripts/mine/pairs-young.json).
 //
-// usage: node scripts/mine/force.mjs <repo dir> [--queue]
+// usage: node scripts/mine/force.mjs <repo dir> [--queue] [--only <regex>] [--again]
+//   --only: just the skills matching the regex; --again: requeue passages already run for the same skills.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -72,6 +73,15 @@ const TARGETS = [
   ['infer.predict@T3', 16, (p) => story(p), (s) => count(/\b(would|will|going to|tomorrow|next|decided|plan)\b/gi, s)],
   ['sentences.who-or-what@T3', 16, () => true, (s) => count(PRONOUN, s) / Math.max(1, s.split(/\s+/).length) * 100],
   ['words.non-literal@T4', 16, () => true, (s) => count(FIGURE, s)],
+  // Word meaning at T1-T4 (the vocabulary gate: a word whose meaning the passage decides).
+  ['words.same-meaning@T1', 20, () => true, (s) => longWords(s, 7)],
+  ['words.same-meaning@T2', 16, () => true, (s) => longWords(s, 8)],
+  ['words.same-meaning@T3', 16, () => true, (s) => longWords(s, 8)],
+  ['words.same-meaning@T4', 16, () => true, (s) => longWords(s, 8)],
+  ['words.non-literal@T2', 16, () => true, (s) => count(FIGURE, s)],
+  ['words.non-literal@T3', 16, () => true, (s) => count(FIGURE, s)],
+  ['words.multiple-meaning@T3', 20, () => true, (s) => longWords(s, 5)],
+  ['words.multiple-meaning@T4', 20, () => true, (s) => longWords(s, 5)],
   // (3) T4's empty skills. T4 has no nonfiction book: fiction paragraphs and McGuffey's lessons.
   ['central.main-idea@T4', 16, (p) => paras(p) >= 2, (s, p) => (nonfiction(p) ? 5 : 0) + paras(p)],
   ['central.summary@T4', 16, (p) => paras(p) >= 3, (s, p) => paras(p)],
@@ -80,6 +90,9 @@ const TARGETS = [
 ];
 
 const ids = new Set(NODES.map((n) => n.id));
+const argv = process.argv.slice(3);
+const only = argv.includes('--only') ? new RegExp(argv[argv.indexOf('--only') + 1]) : null;
+const again = argv.includes('--again');
 /** The writer takes at most this many forced skills per passage. */
 const PER_PASSAGE = 3;
 const taken = new Map();
@@ -87,6 +100,7 @@ const jobs = [];
 const report = [];
 for (const [node, n, fits, score] of TARGETS) {
   if (!ids.has(node)) throw new Error(`force: unknown node ${node}`);
+  if (only && !only.test(node)) continue;
   const band = node.split('@')[1];
   const pool = ALL[band]
     .filter((p) => !screenedOut.has(p.id) && !passedOn.has(`${p.id}|${node}`) && (taken.get(p.id) ?? 0) < PER_PASSAGE && fits(p))
@@ -110,7 +124,7 @@ for (const [node, n, fits, score] of TARGETS) {
 // that share an animal or topic word in the text. The writer still decides whether a
 // fair two-text question exists.
 const TOPICS = ['fox', 'crow', 'rabbit', 'owl', 'robin', 'squirrel', 'frog', 'wolf', 'bee', 'mouse', 'cat', 'dog', 'lion', 'bird', 'snow', 'nest'];
-const short = [...ALL.T1, ...ALL.T2].filter((p) => !screenedOut.has(p.id) && p.words <= 120);
+const short = only ? [] : [...ALL.T1, ...ALL.T2].filter((p) => !screenedOut.has(p.id) && p.words <= 120);
 const pairs = [];
 const used = new Set();
 for (const t of TOPICS) {
@@ -128,7 +142,8 @@ for (const t of TOPICS) {
 }
 
 fs.writeFileSync(path.join(repo, 'scripts/mine/forced.json'), JSON.stringify(jobs, null, 1) + '\n');
-fs.writeFileSync(path.join(repo, 'scripts/mine/pairs-young.json'), JSON.stringify(pairs, null, 1) + '\n');
+// A run for some skills only leaves the pairs as they are.
+if (!only) fs.writeFileSync(path.join(repo, 'scripts/mine/pairs-young.json'), JSON.stringify(pairs, null, 1) + '\n');
 if (process.argv.includes('--queue')) {
   // As llm.mjs --force-skill: the passage's current run moves under previous.
   const byPassage = new Map();
@@ -137,9 +152,10 @@ if (process.argv.includes('--queue')) {
     const band = force[0].split('@')[1];
     const file = path.join(MINED, 'work', band, `${id}.json`);
     const w = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { id, band };
-    if (w.force && (!w.done || w.force.join() === force.join())) continue;
-    const { writer, review, noPassage, models, graphVersion, previous = [] } = w;
-    const prev = writer ? [...previous, { writer, review, noPassage, models, graphVersion }] : previous;
+    if (w.force && !w.done) continue;
+    if (w.force && w.force.join() === force.join() && !again) continue;
+    const { writer, review, noPassage, models, graphVersion, vocabPolicy, previous = [] } = w;
+    const prev = writer ? [...previous, { writer, review, noPassage, models, graphVersion, vocabPolicy }] : previous;
     fs.writeFileSync(file, JSON.stringify({ id, band, force, previous: prev }, null, 1));
   }
   fs.writeFileSync(path.join(repo, 'scripts/mine/forced-ids.txt'), [...byPassage.keys()].join(',') + '\n');

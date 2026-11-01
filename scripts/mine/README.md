@@ -80,3 +80,38 @@ Pairs for cross-text questions go in `scripts/mine/pairs.json`:
 ```
 
 `node scripts/mine/llm.mjs . --pairs` checks both ids exist and sit at the node's band or one below, trims each side to whole sentences (default 150 words at T7, 200 at T6, or `cap`), and writes `work/<band>/pair-<id>.json`. The no-passage check sees neither text. In bank.json a pair passage has `texts` (two titled sections).
+
+## 6. Gates that differ by skill
+
+### Vocabulary gate (word-meaning skills at T0 to T4)
+
+The no-passage check fails a question the model answers correctly without the text.
+For word-meaning skills that check measures the model's vocabulary, not the
+question: it knows common words and these old public-domain texts, so it rejected
+nearly every vocabulary question (44 of 47 for `words.same-meaning@T0`). For
+`words.same-meaning`, `words.context-clues`, `words.non-literal`,
+`words.multiple-meaning` and `words.word-choice` at T0 to T4 (`vocabPolicy` in
+`checks.mjs`), it is replaced by a passage-dependence gate (`vocabProblems`):
+
+- The writer asks about a word or phrase whose meaning **here** is decided by the
+  passage (a less common sense, an old-fashioned use, an idiom), names it in `word`,
+  and makes one wrong choice the word's common or literal meaning.
+- The with-passage reviewer answers `contextDecides` (the passage decides the
+  meaning; false if the key is just the word's only or most common meaning) and
+  `commonLurePlausible` (a wrong choice is the common meaning and looks right
+  without the text). Both must be literally `true`.
+- At T0 and T1 a plain "What does X mean here?" also passes when the reviewer
+  says `definitionConfirmed` (the sentence confirms the meaning) and X goes beyond
+  the Dolch sight words (`SIGHT_WORDS`, `beyondSightWords`), so it tests real
+  vocabulary growth.
+
+Every other gate is unchanged. The no-passage result is still recorded per item
+(`noPassageKey` in `items.json`) as a statistic. The rule applies to runs written
+from `vocabPolicy: 1` on (stored in the work file); earlier runs keep the old gate.
+
+Rerun the vocabulary skills with:
+
+```
+node scripts/mine/force.mjs . --only '^words\.' --queue --again
+node scripts/mine/llm.mjs . --ids "$(cat scripts/mine/forced-ids.txt)" --calls 4 --max-calls 4
+```
