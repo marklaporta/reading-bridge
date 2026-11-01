@@ -377,6 +377,22 @@ for (const band of BANDS) {
   stats[band].kept -= dropped.length;
 }
 
+// Band fit, second look: flag (don't move) passages that read harder than the next
+// band's median, so they can be considered for re-banding later.
+const median = (xs) => {
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length ? s[Math.floor(s.length / 2)] : undefined;
+};
+for (let i = 0; i < BANDS.length - 1; i++) {
+  const next = median(byBand[BANDS[i + 1]].map((p) => p.fk));
+  let n = 0;
+  for (const p of byBand[BANDS[i]]) {
+    p.aboveNextBand = next !== undefined && p.fk > next;
+    if (p.aboveNextBand) n++;
+  }
+  stats[BANDS[i]].aboveNextBand = { nextBandMedianFk: next, count: n };
+}
+
 const outDir = path.join(repoDir, 'src/content/mined');
 fs.mkdirSync(outDir, { recursive: true });
 for (const band of BANDS) fs.writeFileSync(path.join(outDir, `${band}.json`), JSON.stringify({ band, passages: byBand[band] }, null, 1) + '\n');
@@ -385,5 +401,5 @@ fs.writeFileSync(path.join(outDir, 'stats.json'), JSON.stringify(stats, null, 1)
 for (const band of BANDS) {
   const s = stats[band];
   const top = Object.entries(s.rejected).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} ${v}`).join('; ');
-  console.log(`${band}: ${s.kept} kept of ${s.candidates} candidates from ${Object.keys(s.books).length} books (${top})`);
+  console.log(`${band}: ${s.kept} kept (${s.aboveNextBand?.count ?? 0} read above the next band's median) of ${s.candidates} candidates from ${Object.keys(s.books).length} books (${top})`);
 }
