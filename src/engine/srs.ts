@@ -53,6 +53,10 @@ export interface NodeProgress {
   /** When a placement probe last asked this node, and whether one was passed. */
   probedAt?: number;
   probePassed?: boolean;
+  /** Developed by placement (a right answer on the same skill at a harder band), not by practice here. */
+  placedAt?: number;
+  /** The item whose right answer placed it. */
+  placedBy?: string;
 }
 
 export const DAY = 86_400_000;
@@ -60,6 +64,10 @@ export const DEVELOPED_P = 0.9;
 export const TESTED_OUT_P = 0.85;
 export const STRONG_WEIGHT = 0.5;
 const GROWTH = 2.3;
+/** Placement reaches at most this many bands down the same skill per right answer. */
+export const PLACE_DEPTH = 3;
+/** Placement only where the model already expects it: predicted success on the node's standard item. */
+export const PLACE_P = TESTED_OUT_P;
 /** How early in its interval a review may come and still count as passed. */
 const EARLY = 0.25;
 /** A component takes a miss against its review only with at least this share of the blame. */
@@ -211,6 +219,38 @@ export function applyAnswer(
       if (!link || !prev || (prev.status !== 'reviewing' && prev.status !== 'confirmed') || item.skills.some((t) => t.node === d)) continue;
       const intervalDays = Math.max(1, prev.intervalDays * (1 - 0.5 * link.weight));
       out[d] = { ...prev, intervalDays, due: Math.min(prev.due, prev.lastReviewAt + intervalDays * DAY) };
+    }
+  }
+  // Placement (as Math Academy's encompassings): a right answer on a skill at a harder
+  // band shows the same skill on easier texts is there. Below developed, those easier
+  // nodes are marked developed (placed) with a first review in about a day; they are
+  // confirmed only by spaced reviews, and lapse like any other. Same strand step only,
+  // down through full-weight band links, at most PLACE_DEPTH bands.
+  if (correct) {
+    let at = item.target;
+    for (let depth = 0; depth < PLACE_DEPTH; depth++) {
+      const down = NODE[at]?.prereqs.find((q) => q.kind === 'band' && q.weight >= 1);
+      if (!down) break;
+      at = down.id;
+      const lower = NODE[at];
+      if (!lower?.available) continue;
+      const prev = out[at];
+      if (prev && (prev.status === 'reviewing' || prev.status === 'confirmed')) continue;
+      // Only where the model already expects her to have it (the tested-out bar).
+      if (standardP(estimates, at, bank.standardB.get(at) ?? 0, now) < PLACE_P) continue;
+      const p: NodeProgress = prev ? { ...prev, passages: [...prev.passages], passedGaps: [...prev.passedGaps] } : fresh(now);
+      if (!prev) events.started.push(at);
+      p.status = 'reviewing';
+      p.developedAt = now;
+      p.placedAt = now;
+      p.placedBy = item.id;
+      p.speed = Math.max(1, p.speed);
+      p.intervalDays = 1;
+      p.lastReviewAt = now;
+      p.due = now + DAY;
+      p.consecutiveMisses = 0;
+      out[at] = p;
+      events.developed.push(at);
     }
   }
   // The same skill on an easier text: a right answer is its review when due (full

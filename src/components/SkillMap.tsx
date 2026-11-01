@@ -498,6 +498,12 @@ function NodePanel({ id, app, status, look, onSelect, onClose }: { id: string; a
               <dd>{when(p.due, now)}</dd>
             </>
           )}
+          {p?.placedAt !== undefined && (
+            <>
+              <dt>Placed</dt>
+              <dd>{when(p.placedAt, now)}, from a right answer on a harder text; checks will confirm it</dd>
+            </>
+          )}
         </dl>
       ) : (
         <p className="muted">Questions for this skill are coming later.</p>
