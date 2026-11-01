@@ -2,7 +2,7 @@
 // works the same with the mock (this example) or a real SDK client later.
 //
 // Shapes follow TimeBack's public docs (docs.timeback.com, beta) and Mark's notes
-// from Katya's parent pages. Field names should be checked against the SDK before
+// from a parent's view of the TimeBack pages. Field names should be checked against the SDK before
 // any real use.
 
 export const APP_NAME = 'Reading Bridge';

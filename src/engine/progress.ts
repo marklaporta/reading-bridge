@@ -19,7 +19,7 @@ export interface Progress {
 const KEY = 'reading-bridge:progress:v2';
 
 export function emptyProgress(): Progress {
-  return { learnerName: 'Katya', totalXp: 0, lessons: {} };
+  return { learnerName: 'Reader', totalXp: 0, lessons: {} };
 }
 
 export function loadProgress(): Progress {

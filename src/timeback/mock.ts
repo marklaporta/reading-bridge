@@ -91,4 +91,4 @@ export class MockTimeback implements TimebackAdapter {
   }
 }
 
-export const timeback = new MockTimeback({ id: 'local-learner-1', email: 'katya@example.local' });
+export const timeback = new MockTimeback({ id: 'local-learner-1', email: 'reader@example.local' });

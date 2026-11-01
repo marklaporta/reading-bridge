@@ -82,7 +82,7 @@ export interface AppState {
   lastSummary?: Summary;
 }
 
-export const emptyApp = (learnerName = 'Katya'): AppState => ({ version: 3, learnerName, learner: emptyLearner(), totalXp: 0, reported: [] });
+export const emptyApp = (learnerName = 'Reader'): AppState => ({ version: 3, learnerName, learner: emptyLearner(), totalXp: 0, reported: [] });
 
 export function contextOf(s: SessionRecord): SessionContext {
   return {

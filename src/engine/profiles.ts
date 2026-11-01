@@ -78,7 +78,8 @@ function makeProfile(name: string, avatar = AVATARS[0], color = COLORS[0], grade
 /**
  * The profile index, creating it on first run. The first run moves any
  * single-user progress (adaptive state, or the old lesson progress) into a first
- * profile named Katya; the old keys are left as they were.
+ * profile, named whatever the old progress called the reader ("Reader" if it
+ * had no name); the old keys are left as they were.
  */
 export function loadIndex(storage = defaultStorage(), now = Date.now(), b?: Bank): ProfileIndex {
   if (!storage) return { version: 1, profiles: [] };
@@ -89,7 +90,7 @@ export function loadIndex(storage = defaultStorage(), now = Date.now(), b?: Bank
   index.migrated = true;
   if (hadSingleUser) {
     const app = loadState(storage, now, b ?? bank());
-    const first = makeProfile(app.learnerName || 'Katya', AVATARS[0], COLORS[0], undefined, now);
+    const first = makeProfile(app.learnerName || 'Reader', AVATARS[0], COLORS[0], undefined, now);
     saveState({ ...app, learnerName: first.name }, storage, profileKey(first.id));
     index.profiles.push(first);
     index.last = first.id;
