@@ -39,6 +39,8 @@ export function wpmAt(grade: number) {
 export const DECISION = {
   /** Seconds per answer choice, for a stated (literal) answer. */
   perChoice: 2.5,
+  /** Check a second answer against the text, then submit the pair. */
+  chooseTwo: 1.5,
   inferred: 1.5,
   /** Grades 9 to SAT analysis items: structure and purpose, argument, cross-text, data. */
   analysis: 2,
@@ -61,8 +63,9 @@ export function expectedSeconds(item: Item, passageAlreadyRead: boolean, passage
   const q = item.question;
   const passageWords = words(q.sentences.map((s) => s.text).join(' ')) + tableCells(q) * WORDS_PER_CELL;
   const reading = (passageWords / wpm) * 60;
-  const questionWords = words(q.prompt) + q.choices.reduce((a, c) => a + words(c.text), 0);
+  const questionWords = words(q.prompt) + q.choices.reduce((a, c) => a + words(c.text), 0) + (Array.isArray(q.answer) ? 2 : 0); // Choose two.
   let decision = DECISION.perChoice * q.choices.length;
+  if (Array.isArray(q.answer)) decision *= DECISION.chooseTwo;
   if (q.answerKind !== 'stated') decision *= DECISION.inferred;
   if ((item.band === 'T6' || item.band === 'T7') && ANALYSIS_STRANDS.has(NODE[item.target].strand)) decision *= DECISION.analysis;
   if (item.twoTexts) decision *= DECISION.twoTexts;
@@ -71,7 +74,7 @@ export function expectedSeconds(item: Item, passageAlreadyRead: boolean, passage
 
 // Rapid guesses are judged against a floor that only catches truly impossible speeds
 // (an attentive six-year-old must never trip it): half of the words she had to read
-// at 400 words a minute plus a second. The passage counts only on its first question,
+// at 400 words a minute plus a second per action (three for choose-two). The passage counts only on its first question,
 // and not at all for a short one (T0/T1: one to a few sentences she takes in at a
 // glance), where the floor is the question and choices alone. Never under 0.75 s.
 export const FLOOR_WPM = 400;
@@ -85,8 +88,9 @@ export function rapidFloorSeconds(item: Item, passageAlreadyRead: boolean) {
   const q = item.question;
   const short = item.band === 'T0' || item.band === 'T1';
   const passageWords = passageAlreadyRead || short ? 0 : words(q.sentences.map((s) => s.text).join(' ')) + tableCells(q) * WORDS_PER_CELL;
-  const questionWords = words(q.prompt) + q.choices.reduce((a, c) => a + words(c.text), 0);
-  return Math.max(FLOOR_MIN_S, FLOOR_SHARE * (((passageWords + questionWords) / FLOOR_WPM) * 60 + FLOOR_EXTRA_S));
+  const questionWords = words(q.prompt) + q.choices.reduce((a, c) => a + words(c.text), 0) + (Array.isArray(q.answer) ? 2 : 0);
+  const actions = Array.isArray(q.answer) ? 3 : 1; // two selections and Check
+  return Math.max(FLOOR_MIN_S, FLOOR_SHARE * (((passageWords + questionWords) / FLOOR_WPM) * 60 + FLOOR_EXTRA_S * actions));
 }
 
 /**

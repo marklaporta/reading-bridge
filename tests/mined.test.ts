@@ -1,3 +1,4 @@
+import { answerIndices } from '../src/content/types';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { bank, EXCLUDED, retiredTargets, RETIRE_AT, type RawItem } from '../src/engine/items';
@@ -24,7 +25,7 @@ describe('mined real-text items', () => {
     }
     for (const item of b.items.filter((i) => i.origin === 'mined')) {
       expect(b.passages.get(item.passageId)?.sourceUrl).toMatch(/^https:\/\/www\.gutenberg\.org\/ebooks\/\d+$/);
-      expect(item.question.choices[item.question.answer].lure).toBeUndefined();
+      for (const key of answerIndices(item.question)) expect(item.question.choices[key].lure).toBeUndefined();
     }
   });
 });

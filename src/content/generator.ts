@@ -7,7 +7,7 @@ import { ACTION_CUES } from './actions';
 import { passageLesson, passageQuestion, poolSize } from './passages';
 import { IDIOMS, SCENES } from './phrases';
 import { FEELINGS, FEELINGS_WITH_SYNONYMS, NAMES, type Feeling } from './words';
-import type { Choice, LessonKind, LessonSpec, LureType, Question, Sentence, Step } from './types';
+import type { Choice, LessonKind, LessonSpec, LureType, SingleQuestion as Question, Sentence, Step } from './types';
 
 const DOESNT_SAY = "The story doesn't say";
 

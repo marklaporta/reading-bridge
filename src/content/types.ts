@@ -54,7 +54,7 @@ export interface Section {
 
 export interface Choice {
   text: string;
-  /** Absent on the correct choice. */
+  /** Absent on each correct choice. */
   lure?: LureType;
   /** Feedback shown if she picks this choice; falls back to a message for the lure type. */
   hint?: string;
@@ -65,13 +65,33 @@ export interface Question {
   sentences: Sentence[];
   prompt: string;
   choices: Choice[];
-  answer: number;
+  /** One index, or exactly two distinct indices for a choose-two question. */
+  answer: number | [number, number];
   /** Sentence ids that hold the answer; highlighted after a wrong answer. */
   evidence: string[];
   answerKind: AnswerKind;
   explanation: string;
   /** Absent for a single plain story. */
   sections?: Section[];
+}
+
+/** Builders for the original single-answer format keep their narrower return type. */
+export interface SingleQuestion extends Question {
+  answer: number;
+}
+
+export const answerIndices = (q: Pick<Question, 'answer'>): number[] => Array.isArray(q.answer) ? q.answer : [q.answer];
+
+/** A submitted answer must contain exactly the required number of distinct choices. */
+export function validPick(q: Pick<Question, 'answer' | 'choices'>, pick: number | readonly number[]) {
+  const indices = typeof pick === 'number' ? [pick] : pick;
+  return indices.length === answerIndices(q).length && new Set(indices).size === indices.length
+    && indices.every((i) => Number.isInteger(i) && i >= 0 && i < q.choices.length);
+}
+
+export function isCorrect(q: Pick<Question, 'answer' | 'choices'>, pick: number | readonly number[]) {
+  const indices = typeof pick === 'number' ? [pick] : pick;
+  return validPick(q, pick) && answerIndices(q).every((i) => indices.includes(i));
 }
 
 export type Step = 'a' | 'b' | 'c';

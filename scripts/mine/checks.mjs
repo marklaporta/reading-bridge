@@ -9,9 +9,25 @@ const same = (t) => (t ?? '').replace(/[’‘]/g, "'").replace(/[“”]/g, '"'
 /** The writer sometimes drops the band from a skill id ("words.context-clues"): add the passage's band. */
 export const normSkill = (skill, band) => (skill && !skill.includes('@') ? `${skill}@${band}` : skill);
 
-/** Every question has exactly 4 choices, said-or-figured included (no 2-choice form). */
+const answersOf = (q) => q.format === 'choose-two' ? q.answers : [q.answer];
+const choicesOf = (q) => [...answersOf(q), ...(q.lures ?? []).map((l) => l[0])];
+
+/** Four choices: one answer, or explicitly choose-two with two answers and two lures. */
 export function choiceProblems(q) {
-  const choices = [q.answer, ...(q.lures ?? []).map((l) => l[0])];
+  if (q.format === 'choose-two') {
+    if (q.answer !== undefined || !Array.isArray(q.answers) || q.answers.length !== 2
+      || !q.answers.every((a) => typeof a === 'string' && a.trim())
+      || !Array.isArray(q.lures) || q.lures.length !== 2
+      || !q.lures.every((l) => Array.isArray(l) && l.length === 2 && typeof l[0] === 'string' && l[0].trim() && typeof l[1] === 'string' && l[1])) {
+      return ['choose-two needs exactly 2 answers and 2 lures, with no single answer'];
+    }
+    if (new Set(choicesOf(q).map(same)).size !== 4) return ['choose-two needs 4 distinct choices'];
+    const band = (q.skill ?? q.target ?? '').split('@')[1];
+    if (band === 'T0' || band === 'T1') return ['choose-two starts at T2'];
+    return [];
+  }
+  if (q.format !== undefined && q.format !== 'single' || q.answers !== undefined || typeof q.answer !== 'string') return ['expected a single answer or the choose-two shape'];
+  const choices = choicesOf(q);
   if (choices.length !== 4) return [`${choices.length} choices instead of 4: redo, don't repair`];
   return [];
 }
@@ -25,12 +41,14 @@ export function giveawayProblems(passageText, q) {
   const n = (t) => wordsOf(t).length;
   const lures = (q.lures ?? []).map((l) => l[0]);
   const longestLure = Math.max(0, ...lures.map(n));
-  if (n(q.answer) > longestLure * 1.25 && n(q.answer) - longestLure >= 2) out.push(`length giveaway: answer ${n(q.answer)} words, longest wrong choice ${longestLure}`);
+  for (const answer of answersOf(q)) {
+    if (n(answer) > longestLure * 1.25 && n(answer) - longestLure >= 2) out.push(`length giveaway: answer ${n(answer)} words, longest wrong choice ${longestLure}`);
+  }
   const passage = distinctive(passageText);
   const promptWords = distinctive(q.prompt);
   const fromPassage = (t) => [...distinctive(t)].filter((w) => passage.has(w) && !promptWords.has(w));
   const intentional = (q.lures ?? []).some((l) => l[1] === 'word-match');
-  if (!intentional && fromPassage(q.answer).length > 0 && lures.every((l) => fromPassage(l).length === 0)) out.push('word giveaway: only the answer reuses the passage\'s words');
+  if (!intentional && answersOf(q).some((a) => fromPassage(a).length > 0) && lures.every((l) => fromPassage(l).length === 0)) out.push('word giveaway: only the answer reuses the passage\'s words');
   return out;
 }
 
@@ -65,7 +83,7 @@ export const LENGTH_CAP = { T0: 20, T1: 30, T2: 45, T3: 60 };
 export function lengthProblems(band, q) {
   const cap = LENGTH_CAP[band];
   if (!cap) return [];
-  const choices = [q.answer, ...(q.lures ?? []).map((l) => l[0])];
+  const choices = choicesOf(q);
   const n = wordsOf(q.prompt).length + choices.reduce((a, c) => a + wordsOf(c).length, 0);
   const out = [];
   if (n > cap) out.push(`question and choices are ${n} words; at most ${cap} at ${band}`);

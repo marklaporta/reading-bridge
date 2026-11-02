@@ -10,11 +10,12 @@ import data from '../content/data/bank.json';
 import grammar from '../content/grammar/bank.json';
 import strategy from '../content/strategy/bank.json';
 import bridge from '../content/bridge/bank.json';
+import chooseTwo from '../content/choose-two/items.json';
 import { generateLesson, LESSONS } from '../content/generator';
 import { allPassageItems, type PassageItem } from '../content/passages';
 import { ACTION_CUES } from '../content/actions';
 import { FEELINGS, NAMES } from '../content/words';
-import type { Choice, DataTable, LureType, Question } from '../content/types';
+import { answerIndices, validPick, type Choice, type DataTable, type LureType, type Question } from '../content/types';
 import { makeRng, pick, shuffle } from './rng';
 
 export interface SkillTag {
@@ -66,8 +67,8 @@ export interface Item {
   encompasses: string[];
 }
 
-/** Guessing rate: one in four, or one in two for the said-it / figured-it-out items. */
-export const guessRate = (item: Item) => (item.question.choices.length === 2 ? 0.5 : 0.25);
+/** Exactly one of the six pairs is right on a four-choice choose-two item. */
+export const guessRate = (item: Pick<Item, 'question'>) => Array.isArray(item.question.answer) ? 1 / 6 : (item.question.choices.length === 2 ? 0.5 : 0.25);
 
 // ---------- difficulty ----------
 
@@ -260,7 +261,7 @@ function toItem(raw: RawItem): Item {
     ? raw.skills.filter((t, i) => NODE[t.node] && (i === 0 || NODE[t.node].available)).slice(0, 4).map((t, i) => ({ node: t.node, weight: i === 0 ? 1 : t.weight, role: i === 0 ? 'target' : 'component', b: i === 0 ? b : +(nodeBaseB(t.node) - 0.3).toFixed(3) }))
     : tagItem(raw.target, raw.passage.band, f);
   skills[0].b = b;
-  const id = `${raw.target.split('@')[0].split('.')[1]}-${hash(raw.target + passageText(q) + q.prompt + q.choices.map((c) => c.text).sort().join('|'))}`;
+  const id = `${raw.target.split('@')[0].split('.')[1]}-${hash(raw.target + passageText(q) + q.prompt + q.choices.map((c) => c.text).sort().join('|') + (Array.isArray(q.answer) ? '|choose-two' : ''))}`;
   return {
     id,
     passageId: raw.passage.id,
@@ -433,6 +434,11 @@ interface MinedItem {
   explain: string;
 }
 
+interface ChooseTwoItem extends Omit<MinedItem, 'answer'> {
+  format: 'choose-two';
+  answers: [string, string];
+}
+
 /** Passages the content screen keeps out (unsuitable for a young reader); applied before anything else. */
 export const EXCLUDED = new Set(Object.keys((excluded as { passages: Record<string, unknown> }).passages));
 // Test-strategy questions (scripts/strategy) are real-text items in the same format,
@@ -455,9 +461,9 @@ export const MIN_ITEMS_TO_OPEN = 8;
 }
 
 
-function minedItems(): RawItem[] {
+function minedItems(items: (MinedItem | ChooseTwoItem)[] = MINED.items): RawItem[] {
   const passages = new Map(MINED.passages.map((p) => [p.id, p]));
-  return MINED.items.flatMap((m) => {
+  return items.flatMap((m) => {
     const p = passages.get(m.passageId);
     if (!p || !NODE[m.target]?.available) return [];
     // One text, or a pair's two texts, each in its own section.
@@ -470,7 +476,8 @@ function minedItems(): RawItem[] {
     const paragraphs = parts.flatMap((x) => x.paragraphs);
     const sentences = [...(p.heading ? [{ id: 'heading', text: p.heading, role: 'heading' as const }] : []), ...paragraphs.flat()];
     const rng = makeRng([...m.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7));
-    const all: Choice[] = [{ text: m.answer }, ...m.lures.map(([text, lure]) => ({ text, lure }))];
+    const keys = 'answers' in m ? m.answers : [m.answer];
+    const all: Choice[] = [...keys.map((text) => ({ text })), ...m.lures.map(([text, lure]) => ({ text, lure }))];
     const choices = shuffle(rng, all);
     const evidenceParagraphs = m.evidence.map((e) => paragraphs.findIndex((para) => para.some((s) => s.id === e)) + 1);
     return [
@@ -489,7 +496,7 @@ function minedItems(): RawItem[] {
           })),
           prompt: m.prompt,
           choices,
-          answer: choices.findIndex((c) => !c.lure),
+          answer: 'answers' in m ? choices.flatMap((c, i) => c.lure ? [] : [i]) as [number, number] : choices.findIndex((c) => !c.lure),
           evidence: m.evidence,
           answerKind: m.kind,
           explanation: m.explain,
@@ -497,6 +504,11 @@ function minedItems(): RawItem[] {
       },
     ];
   });
+}
+
+/** Handwritten questions on existing, screened public-domain excerpts. */
+function chooseTwoItems(): RawItem[] {
+  return minedItems(chooseTwo.items as unknown as ChooseTwoItem[]);
 }
 
 // ---------- data-table items (scripts/data) ----------
@@ -638,8 +650,11 @@ export function buildBank(raw: RawItem[]): Bank {
   const passages = new Map<string, PassageRecord>();
   for (const r of raw) {
     const item = toItem(r);
-    // Every question has exactly 4 choices (a 2-choice question halves the work of guessing).
-    if (byId.has(item.id) || item.question.choices.length !== 4) continue;
+    const q = item.question;
+    // Four choices; either one key or exactly two distinct keys, from T2 up.
+    if (byId.has(item.id) || q.choices.length !== 4 || !validPick(q, q.answer)
+      || (Array.isArray(q.answer) && (q.answer.length !== 2 || bandIndex(item.band) < 2))
+      || q.choices.some((c, i) => answerIndices(q).includes(i) ? !!c.lure : !c.lure)) continue;
     items.push(item);
     byId.set(item.id, item);
     passages.set(r.passage.id, r.passage);
@@ -675,8 +690,9 @@ export function t0Rung(q: Pick<Question, 'sentences' | 'choices' | 'answer'>): '
     const ws = ladderWords(t);
     return ws.length > 0 && ws.every((w) => sentence.has(w));
   };
-  if (q.choices.some((c, k) => k !== q.answer && inSentence(c.text))) return 'details.distractors@T0';
-  return inSentence(q.choices[q.answer].text) ? 'details.exact-match@T0' : 'details.fuzzy-match@T0';
+  const keys = answerIndices(q);
+  if (q.choices.some((c, k) => !keys.includes(k) && inSentence(c.text))) return 'details.distractors@T0';
+  return keys.every((k) => inSentence(q.choices[k].text)) ? 'details.exact-match@T0' : 'details.fuzzy-match@T0';
 }
 
 /**
@@ -693,7 +709,7 @@ let cached: Bank | undefined;
 /** The app's item bank, built once. */
 export function bank(): Bank {
   if (!cached) {
-    const real = [...minedItems(), ...dataItems(), ...grammarItems()];
+    const real = [...minedItems(), ...chooseTwoItems(), ...dataItems(), ...grammarItems()];
     const retired = retiredTargets(real);
     const raw = [...real, ...templateItems(), ...passageItems(), ...extraSources.flatMap((s) => s())].map(onLadder);
     cached = buildBank(raw);

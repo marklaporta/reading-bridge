@@ -1,3 +1,4 @@
+import { answerIndices } from '../src/content/types';
 import { describe, expect, it } from 'vitest';
 import { bank, t0Rung } from '../src/engine/items';
 import { NODE, NODES } from '../src/graph/graph';
@@ -27,7 +28,7 @@ describe('item skill tags', () => {
     for (const item of b.items) {
       const q = item.question;
       expect(q.choices.length, item.id).toBe(4);
-      expect(q.choices[q.answer].lure).toBeUndefined();
+      for (const key of answerIndices(q)) expect(q.choices[key].lure).toBeUndefined();
       expect(b.passages.has(item.passageId)).toBe(true);
     }
   });
