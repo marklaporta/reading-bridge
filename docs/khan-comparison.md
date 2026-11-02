@@ -27,7 +27,7 @@ Khan is a well-organised *course*, not an adaptive *engine*. Its strengths are c
 
 2. **Multiple-select "choose two" questions from T2 up.** Khan uses them from grade 2 (two things two stories share). Guessing a pair right is about 1 in 6 instead of 1 in 4, which also blunts the fast-guessing problem from the adversarial review, and SAT-style close reading benefits. Score as correct only when both are right.
 
-3. **Themed passage runs with recurring vocabulary.** Khan's units group 4-6 texts on one topic and teach 6-8 words (advantage, companion, loyal...) that recur across them. Knowledge and vocabulary carry comprehension at the G2-G3 border. Tag mined passages by topic and, when the scheduler picks new work, prefer a passage on the topic she's in for a few sessions. Gutenberg has deep topic sets (animals, weather, the sea, explorers). This changes passage choice, not mastery rules.
+3. **Themed passage runs with recurring vocabulary.** Khan's units group 4-6 texts on one topic and teach 6-8 words (advantage, companion, loyal...) that recur across them. Knowledge and vocabulary carry comprehension at the G2-G3 border. Tag mined passages by topic and, when the scheduler picks new work, prefer a passage on the topic she's in for a few sessions. Gutenberg has deep topic sets (animals, weather, the sea, explorers). This changes passage choice, not mastery rules. Implementation: [topic tags, recurring words, run rules and simulation results](themed-runs.md).
 
 4. **Poetry and drama from T2.** Khan has both in grade 2; our audit lists poetry/drama structure as missing. Public-domain children's verse (Stevenson, Rossetti, Lear, Field) and short plays are plentiful, so this serves "real PD text first" directly.
 

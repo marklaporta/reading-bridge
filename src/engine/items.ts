@@ -5,6 +5,7 @@
 // corpus (src/content/mined/), registered with registerSource().
 import { BAND_INFO, BANDS, bandIndex, GATE_WEIGHT, markAvailable, markUnavailable, NODE, NODES, nodeId, type Band, type Strand } from '../graph/graph';
 import mined from '../content/mined/bank.json';
+import { passageTopics, type TopicId } from '../content/topics';
 import reviews from '../content/t7-reviews.json';
 import { tierOf, type Tier, type TierReview } from './tiers';
 import excluded from '../content/mined/excluded.json';
@@ -34,6 +35,7 @@ export type Origin = 'template' | 'retold' | 'own-words' | 'mined' | 'data';
 /** A text in the passage pane, shared by the questions asked about it. */
 export interface PassageRecord {
   id: string;
+  topics: TopicId[];
   /** The original a variant was made from (reviews prefer a different original). */
   originalId: string;
   band: Band;
@@ -239,7 +241,7 @@ export const encompassed = (target: string) => NODE[target].prereqs.filter((p) =
 /** A question before it is tagged. */
 export interface RawItem {
   sourceId?: string;
-  passage: PassageRecord;
+  passage: Omit<PassageRecord, 'topics'> & { topics?: TopicId[] };
   target: string;
   question: Omit<Question, 'id'>;
   evidenceParagraphs?: number[];
@@ -668,7 +670,7 @@ export function buildBank(raw: RawItem[]): Bank {
       || q.choices.some((c, i) => answerIndices(q).includes(i) ? !!c.lure : !c.lure)) continue;
     items.push(item);
     byId.set(item.id, item);
-    passages.set(r.passage.id, r.passage);
+    passages.set(r.passage.id, { ...r.passage, topics: r.passage.topics ?? passageTopics(r.passage.id) });
   }
   const group = (key: (i: Item) => string) => {
     const m = new Map<string, Item[]>();

@@ -72,6 +72,8 @@ const SOURCE_ORDER: Record<Source, number> = { fresh: 0, repeat: 1, ai: 2 };
 export const NEW_P = 0.8;
 export const REVIEW_P = 0.9;
 const MAX_PER_PASSAGE = 3;
+/** A topic may replace the winning skill's item only within this much learning score. */
+export const TOPIC_PREFERENCE_WEIGHT = 0.1;
 /** Frontier nodes on harder texts get a little priority, so a strong reader climbs fast. */
 const CLIMB = 0.25;
 /**
@@ -451,12 +453,14 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
     return now - last >= FORGET_DAYS * DAY && answersSince(last) >= FORGET_ANSWERS ? 'repeat' : undefined;
   };
 
-  let best: { item: Item; cand: Candidate; score: number; p: number; source: Source } | undefined;
+  type Choice = { item: Item; score: number; rank: number; p: number; source: Source };
+  let best: { item: Item; cand: Candidate; score: number; p: number; source: Source; alternatives: Choice[] } | undefined;
   for (const c of cands) {
     // Which skill to practise is chosen by learning value alone; preferring real
     // texts only decides between items of the same skill (it must not pull her
     // back to an easier skill just because it has a real text).
-    let nodeBest: { item: Item; score: number; rank: number; p: number; source: Source } | undefined;
+    let nodeBest: Choice | undefined;
+    const alternatives: Choice[] = [];
     // While a skill is still uncertain, a slightly harder item tells us more, so a
     // strong reader places quickly; the target settles at 0.80 as the estimate firms up.
     const placing = c.mode === 'new' ? PLACEMENT_DROP * Math.max(0, Math.min(1, (estimate(state.estimates, c.node, now).variance - 0.8) / 2)) : 0;
@@ -503,11 +507,25 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       // Within a skill, the source order comes first (fresh real, then forgotten real,
       // then AI-written); among repeats, the one seen longest ago.
       const rank = score + (source === 'repeat' ? 1e-6 * (now - state.history[item.id]) / DAY : 0);
+      alternatives.push({ item, score, rank, p, source });
       if (!nodeBest || SOURCE_ORDER[source] < SOURCE_ORDER[nodeBest.source] || (source === nodeBest.source && rank > nodeBest.rank)) nodeBest = { item, score, rank, p, source };
     }
-    if (nodeBest && (!best || nodeBest.score > best.score)) best = { item: nodeBest.item, cand: c, score: nodeBest.score, p: nodeBest.p, source: nodeBest.source };
+    if (nodeBest && (!best || nodeBest.score > best.score)) best = { item: nodeBest.item, cand: c, score: nodeBest.score, p: nodeBest.p, source: nodeBest.source, alternatives };
   }
   if (!best) return undefined;
+  // Decide the skill with the original scores first. A theme cannot change that
+  // decision, the source tier, or any eligibility/step rule above. Reviews and
+  // remediation keep their original item. One-sentence foundations need identical
+  // difficulty; longer texts allow only a tiny difference. Only unread passages get a boost.
+  const topic = state.topicRun?.topic;
+  if (topic && best.cand.mode === 'new') {
+    const themed = best.alternatives.filter(x => x.source === best!.source && x.item.tier === best!.item.tier &&
+      (x.item.band === 'T0' ? x.item.b === best!.item.b : Math.abs(x.item.b - best!.item.b) <= 0.05) &&
+      best!.score - x.score <= TOPIC_PREFERENCE_WEIGHT && Math.abs(x.p - best!.p) <= 0.01 &&
+      !passageSeen(x.item.passageId) && bank.passages.get(x.item.passageId)?.topics.includes(topic))
+      .sort((a, b) => b.rank - a.rank)[0];
+    if (themed) best = { ...best, ...themed };
+  }
 
   // Fill the passage with up to two more questions on other skills she can work on.
   const planned: Planned[] = [{ itemId: best.item.id, mode: best.cand.mode, predicted: best.p, source: best.source, ...(best.cand.probe ? { probe: true } : {}), ...(best.cand.catchUp ? { catchUp: true } : {}) }];

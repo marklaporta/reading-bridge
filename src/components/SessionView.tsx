@@ -7,6 +7,7 @@ import { friendlyName, NODE } from '../graph/graph';
 import { timeback } from '../timeback/mock';
 import { hintFor, Passage, Ring } from './Passage';
 import { QuestionChoices } from './QuestionChoices';
+import { TOPICS } from '../content/topics';
 
 const AUTO_NEXT_MS = 1100;
 
@@ -20,6 +21,7 @@ interface Props {
 export function SessionView({ app, onChange, onEnd }: Props) {
   const s = app.session!;
   const b = bank();
+  const topic = app.learner.topicRun.topic ? TOPICS[app.learner.topicRun.topic] : undefined;
   const item = currentItem(s, b);
   const block = s.block;
   const latest = useRef(app);
@@ -165,6 +167,7 @@ export function SessionView({ app, onChange, onEnd }: Props) {
           </button>
         </div>
       </header>
+      {topic && <p className="topic-run">This week: {topic.label} — {topic.words.join(', ')}</p>}
 
       {s.tip ? (
         <div className="tip">

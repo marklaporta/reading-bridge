@@ -6,6 +6,7 @@ import { emptyProgress, type Progress } from './progress';
 import { bank, type Bank } from './items';
 import { emptyApp, type AppState } from './session';
 import type { NodeProgress } from './srs';
+import { emptyTopicRun } from './topics';
 import { DAY, reapplyRules, RULES_VERSION } from './srs';
 
 export const STATE_KEY = 'reading-bridge:state:v3';
@@ -61,7 +62,8 @@ function parse(raw: string | null): AppState | undefined {
   if (!raw) return undefined;
   try {
     const x = JSON.parse(raw);
-    return valid(x) ? x : undefined;
+    if (!valid(x)) return undefined;
+    return { ...x, learner: { ...x.learner, topicRun: x.learner.topicRun ?? emptyTopicRun() } };
   } catch {
     return undefined;
   }

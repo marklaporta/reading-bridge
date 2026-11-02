@@ -1,11 +1,13 @@
 // Everything the engine knows about the learner, and the one function that applies
 // an answer to it: model update, review schedule, miss log and remediation.
 import type { Bank, Item } from './items';
+import { countTopicAnswer, emptyTopicRun, type TopicRun } from './topics';
 import { adoptPrior, update, type Estimates } from './model';
 import { afterAnswer, emptyRemediation, logAnswer, type RemediationState } from './remediation';
 import { applyAnswer, noEvents, type ProgressMap, type SrsEvents } from './srs';
 
 export interface LearnerState {
+  topicRun: TopicRun;
   estimates: Estimates;
   progress: ProgressMap;
   /** When each item was last served (ms): never repeat one within 30 days. */
@@ -20,7 +22,7 @@ export interface LearnerState {
 /** How many recent answers the rolling accuracy looks at. */
 export const RECENT = 40;
 
-export const emptyLearner = (): LearnerState => ({ estimates: {}, progress: {}, history: {}, remediation: emptyRemediation(), tipsShown: [], recent: [] });
+export const emptyLearner = (): LearnerState => ({ topicRun: emptyTopicRun(), estimates: {}, progress: {}, history: {}, remediation: emptyRemediation(), tipsShown: [], recent: [] });
 
 export interface AnswerInput {
   correct: boolean;
@@ -44,10 +46,11 @@ const newId = () => `ep-${Date.now().toString(36)}-${(counter++).toString(36)}`;
 
 export function recordAnswer(state: LearnerState, item: Item, input: AnswerInput, bank: Bank): { state: LearnerState; effect: AnswerEffect } {
   const history = { ...state.history, [item.id]: input.now };
+  const topicRun = countTopicAnswer(state.topicRun ?? emptyTopicRun());
   if (input.rapid) {
     // A rapid guess tells us nothing about her reading.
     const { predicted, blame } = update(state.estimates, item, input.correct, input.now, 0);
-    return { state: { ...state, history }, effect: { predicted, blame, events: noEvents() } };
+    return { state: { ...state, history, topicRun }, effect: { predicted, blame, events: noEvents() } };
   }
   const evidence = input.slow && input.correct ? 0.7 : 1;
   // A passed probe counts on its prerequisites' word as well as its own (model.adoptPrior).
@@ -57,5 +60,5 @@ export function recordAnswer(state: LearnerState, item: Item, input: AnswerInput
   const log = logAnswer(state.remediation.log, { itemId: item.id, correct: input.correct, predicted, blame, at: input.now }, item.skills);
   const remediation = afterAnswer({ ...state.remediation, log }, { target: item.target, correct: input.correct }, estimates, progress, bank, input.now, newId);
   const recent = [...(state.recent ?? []), input.correct].slice(-RECENT);
-  return { state: { ...state, estimates, progress, history, remediation, recent }, effect: { predicted, blame, events } };
+  return { state: { ...state, estimates, progress, history, remediation, recent, topicRun }, effect: { predicted, blame, events } };
 }
