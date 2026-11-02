@@ -32,12 +32,20 @@ describe('simulation', () => {
     expect(mean(accs)).toBeLessThanOrEqual(0.88);
   });
 
-  it('difficulty never steps more than MAX_STEP_B between new-work questions in a session', () => {
+  // Up by at most MAX_STEP_B from the last new-work question; catch-up work on a lagging
+  // strand may step down any amount and doesn't move the point the step is measured from.
+  it('difficulty never steps up more than MAX_STEP_B between new-work questions in a session, nor down except to catch up', () => {
     for (const r of results)
       for (const x of r.runs) {
         for (let d = 0; d < 8; d++) {
-          const day = x.served.slice(d * 20, d * 20 + 20).filter((s) => s.mode === 'new');
-          for (let i = 1; i < day.length; i++) expect(Math.abs(day[i].item.b - day[i - 1].item.b)).toBeLessThanOrEqual(MAX_STEP_B + 1e-9);
+          let last: number | undefined;
+          for (const s of x.served.slice(d * 20, d * 20 + 20).filter((v) => v.mode === 'new')) {
+            if (last !== undefined) {
+              expect(s.item.b - last).toBeLessThanOrEqual(MAX_STEP_B + 1e-9);
+              if (!s.catchUp) expect(last - s.item.b).toBeLessThanOrEqual(MAX_STEP_B + 1e-9);
+            }
+            if (!s.catchUp) last = s.item.b;
+          }
         }
       }
   });

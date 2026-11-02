@@ -11,7 +11,7 @@
 // (a strong reader climbs fast) and a well-known one barely moves. On a miss the
 // gradient for skill k is proportional to w_k * (1 - sigma_k): blame lands mostly on
 // the weakest tagged skill.
-import { NODE } from '../graph/graph';
+import { levelNode, NODE } from '../graph/graph';
 import type { Item, SkillTag } from './items';
 import { guessRate } from './items';
 
@@ -66,7 +66,17 @@ export function estimate(est: Estimates, id: string, now = 0, depth = 0): NodeEs
     tsum += w * pe.theta;
     vsum += w * pe.variance;
   }
-  if (wsum === 0) return { theta: PRIOR_THETA, variance: PRIOR_VARIANCE, updatedAt: now };
+  if (wsum === 0) {
+    // Nothing it rests on has been measured (a strand like grammar, with no reading
+    // prerequisites): her literal understanding at the same band is the best guess, with
+    // more doubt.
+    const level = levelNode(node.band);
+    if (level !== id) {
+      const le = estimate(est, level, now, depth + 1);
+      if (le.variance < PRIOR_VARIANCE) return { theta: le.theta, variance: Math.min(PRIOR_VARIANCE, le.variance + 1), updatedAt: now };
+    }
+    return { theta: PRIOR_THETA, variance: PRIOR_VARIANCE, updatedAt: now };
+  }
   return { theta: tsum / wsum, variance: Math.min(PRIOR_VARIANCE, vsum / wsum + 0.6), updatedAt: now };
 }
 

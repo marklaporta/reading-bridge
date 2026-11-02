@@ -17,8 +17,9 @@ describe('a perfect reader', () => {
     expect(r.served.every((v) => v.correct)).toBe(true);
     for (const b of BANDS) expect(first[b], b).toBeGreaterThanOrEqual(0);
     for (let i = 1; i < BANDS.length; i++) expect(first[BANDS[i]]).toBeGreaterThan(first[BANDS[i - 1]]);
-    // About 44 since the one-sentence ladder (3 rungs of 5 right before T1).
-    expect(first.T3).toBeLessThanOrEqual(50);
+    // About 44 since the one-sentence ladder (3 rungs of 5 right before T1); about 55 with
+    // the strand balance (grammar and other strands kept in step).
+    expect(first.T3).toBeLessThanOrEqual(60);
     expect(first.T7).toBeLessThan(400);
   });
 
@@ -90,8 +91,18 @@ describe('the length cap never closes a skill', () => {
   it('average readers reach T2 within about three sessions (median of 20), and nearly all within 160 questions', () => {
     const firsts = Array.from({ length: 20 }, (_, i) => runDays(makeLearner(2.5, (i + 1) * 101), 8, 20).served.findIndex((v) => v.item.band === 'T2'));
     const sorted = firsts.map((f) => (f < 0 ? Infinity : f)).sort((a, b) => a - b);
-    // About 24 before the one-sentence ladder, about 50 with it.
-    expect(sorted[10]).toBeLessThanOrEqual(60);
+    // About 24 before the one-sentence ladder, about 50 with it, about 60 with the strand balance.
+    expect(sorted[10]).toBeLessThanOrEqual(70);
     expect(firsts.filter((f) => f < 0).length).toBeLessThanOrEqual(4);
   }, 120_000);
+});
+
+describe('strands keep in step with her reading level', () => {
+  const r = runDays(makeLearner(30, 7), 15, 40);
+  const share = (served: typeof r.served, strand: string) => served.filter((v) => v.item.strand === strand).length / served.length;
+  it('grammar (about half the SAT writing questions) gets a real share, and strategy is held to about 15% before T5', () => {
+    expect(share(r.served, 'conventions')).toBeGreaterThanOrEqual(0.1);
+    const t5 = r.served.findIndex((v) => v.item.band === 'T5');
+    expect(share(r.served.slice(0, t5 < 0 ? r.served.length : t5), 'strategy')).toBeLessThanOrEqual(0.15);
+  });
 });

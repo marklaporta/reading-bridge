@@ -45,6 +45,8 @@ export interface Served {
   probe?: boolean;
   /** Which fallback served it (scheduler.ts). */
   source?: string;
+  /** Catch-up work on a lagging strand (scheduler.ts balanceStrands). */
+  catchUp?: boolean;
   predicted: number;
   correct: boolean;
   blame: Record<string, number>;
@@ -69,7 +71,7 @@ export function runSession(l: Learner, state: LearnerState, n: number, now: numb
       const correct = l.rng() < trueP(l, item);
       const r = recordAnswer(state, item, { correct, rapid: false, slow: false, now: t, probe: planned.probe }, b);
       state = r.state;
-      served.push({ item, mode: planned.mode, probe: planned.probe, source: planned.source, predicted: r.effect.predicted, correct, blame: r.effect.blame, at: t });
+      served.push({ item, mode: planned.mode, probe: planned.probe, source: planned.source, catchUp: planned.catchUp, predicted: r.effect.predicted, correct, blame: r.effect.blame, at: t });
       ctx.answered++;
       if (correct) ctx.correct++;
       ctx.valid!++;
@@ -79,7 +81,7 @@ export function runSession(l: Learner, state: LearnerState, n: number, now: numb
       ctx.served.add(item.id);
       if (planned.mode === 'new') {
         ctx.lastNewBand = ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'].indexOf(item.band);
-        ctx.lastNewB = item.b;
+        if (!planned.catchUp) ctx.lastNewB = item.b;
       }
       l.truth[item.target] += l.learnRate;
       t += 60_000;

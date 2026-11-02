@@ -215,7 +215,7 @@ export function pick(app: AppState, choice: number, msSinceShown: number, now: n
         answers: [...s.answers, record],
         strands: [...s.strands, item.strand],
         lastNewBand: planned.mode === 'new' ? ix : s.lastNewBand,
-        lastNewB: planned.mode === 'new' ? item.b : s.lastNewB,
+        lastNewB: planned.mode === 'new' && !planned.catchUp ? item.b : s.lastNewB,
         started: uniq([...s.started, ...ev.started]),
         developed: uniq([...s.developed, ...ev.developed]),
         confirmed: uniq([...s.confirmed, ...ev.confirmed]),
