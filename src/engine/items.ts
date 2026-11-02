@@ -13,6 +13,7 @@ import grammar from '../content/grammar/bank.json';
 import strategy from '../content/strategy/bank.json';
 import bridge from '../content/bridge/bank.json';
 import chooseTwo from '../content/choose-two/items.json';
+import literature from '../content/literature/bank.json';
 import { generateLesson, LESSONS } from '../content/generator';
 import { allPassageItems, type PassageItem } from '../content/passages';
 import { ACTION_CUES } from '../content/actions';
@@ -413,6 +414,7 @@ function passageItems(): RawItem[] {
 // ---------- mined real-text items (scripts/mine) ----------
 
 interface MinedPassage {
+  format?: 'verse' | 'drama';
   id: string;
   sourcePassageId?: string;
   band: Band;
@@ -453,11 +455,12 @@ export const EXCLUDED = new Set(Object.keys((excluded as { passages: Record<stri
 // on mined passages (or SAT-length cuts of them), so they load with the mined bank.
 const STRATEGY = strategy as unknown as { passages: MinedPassage[]; items: MinedItem[] };
 const BRIDGE = bridge as unknown as { passages: MinedPassage[]; items: MinedItem[] };
+const LITERATURE = literature as unknown as { passages: MinedPassage[]; items: MinedItem[] };
 const MINED_ALL = mined as unknown as { passages: MinedPassage[]; items: MinedItem[] };
 const MINED_IDS = new Set(MINED_ALL.passages.map((p) => p.id));
 const MINED = {
-  passages: [...MINED_ALL.passages, ...STRATEGY.passages.filter((p) => !MINED_IDS.has(p.id)), ...BRIDGE.passages].filter((p) => !EXCLUDED.has(p.id)),
-  items: [...MINED_ALL.items, ...STRATEGY.items, ...BRIDGE.items].filter((i) => !EXCLUDED.has(i.passageId)),
+  passages: [...MINED_ALL.passages, ...STRATEGY.passages.filter((p) => !MINED_IDS.has(p.id)), ...BRIDGE.passages, ...LITERATURE.passages].filter((p) => !EXCLUDED.has(p.id)),
+  items: [...MINED_ALL.items, ...STRATEGY.items, ...BRIDGE.items, ...LITERATURE.items].filter((i) => !EXCLUDED.has(i.passageId)),
 };
 // Real-text items make a skill available (including ones above T3) once there are
 // enough of them to practise and check it; fewer would make the skill a bottleneck.
@@ -497,6 +500,7 @@ function minedItems(items: (MinedItem | ChooseTwoItem)[] = MINED.items): RawItem
         question: {
           sentences,
           sections: parts.map((x) => ({
+            format: p.format,
             title: `${x.t.title}, ${x.t.author}`,
             sentenceIds: [...(p.heading ? ['heading'] : []), ...x.paragraphs.flat().map((s) => s.id)],
             paragraphs: x.paragraphs.map((para) => para.map((s) => s.id)),

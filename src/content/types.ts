@@ -39,6 +39,8 @@ export interface DataTable {
 
 /** One text in the passage pane. Questions comparing two texts have two. */
 export interface Section {
+  /** Lines/stanzas or speech blocks; drama also marks directions in italics. */
+  format?: 'verse' | 'drama';
   /** Shown above the text when there are two. */
   title?: string;
   /** Stands in for a photo (nonfiction). */

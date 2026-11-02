@@ -19,8 +19,13 @@ export function hintFor(choice: Choice, q?: Question) {
 }
 
 /** Sentence text with **bold** words. */
-function Rich({ text }: { text: string }) {
-  return <>{text.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}</>;
+function Rich({ text, drama = false }: { text: string; drama?: boolean }) {
+  const parts = text.split(drama ? /(\*\*.+?\*\*|_[^_]+_)/ : /(\*\*.+?\*\*)/);
+  return <>{parts.map((part, i) => part.startsWith('**')
+    ? <strong key={i}>{part.slice(2, -2)}</strong>
+    : drama && part.startsWith('_')
+      ? <em key={i} className="stage-direction">{part.slice(1, -1)}</em>
+      : part)}</>;
 }
 
 /** The passage pane: a plain story, a fact passage with heading and picture, or two texts. */
@@ -47,12 +52,13 @@ export function Passage({ q, highlight }: { q: Question; highlight: string[] }) 
             {(section.paragraphs ?? [parts.filter((x) => !x.role).map((x) => x.id)]).map((ids, p) => (
               <p
                 key={p}
-                className={`passage-text${body > 3 || sections.length > 1 ? ' long' : ''}${section.paragraphs ? ' paragraph' : ''}`}
+                className={`passage-text${body > 3 || sections.length > 1 ? ' long' : ''}${section.paragraphs ? ' paragraph' : ''}${section.format ? ` ${section.format}` : ''}`}
               >
                 {section.numbered && <span className="paragraph-number">{p + 1}</span>}
-                {ids.map((id) => q.sentences.find((x) => x.id === id)!).map((x) => (
+                {ids.map((id) => q.sentences.find((x) => x.id === id)!).map((x, line) => (
                   <span key={x.id} className={mark(x.id)}>
-                    <Rich text={x.text} />{' '}
+                    <Rich text={x.text} drama={section.format === 'drama'} />
+                    {section.format ? (line < ids.length - 1 && <br />) : ' '}
                   </span>
                 ))}
               </p>

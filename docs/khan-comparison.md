@@ -31,7 +31,11 @@ Khan is a well-organised *course*, not an adaptive *engine*. Its strengths are c
 
 4. **Poetry and drama from T2.** Khan has both in grade 2; our audit lists poetry/drama structure as missing. Public-domain children's verse (Stevenson, Rossetti, Lear, Field) and short plays are plentiful, so this serves "real PD text first" directly.
 
+   Implemented in `astra-poetry`: `structure.poem-parts` and `structure.drama-parts` at T2–T5, gated by literal understanding at each band. The hand-reviewed literature bank has 42 poem questions on 20 passages and 40 play questions on 20 passages. Verse retains lines and stanzas (including sung verse in plays); plays distinguish speaker labels and directions. Each selection and any presentation edits are credited in `SOURCES.md`.
+
 5. **Word-part nodes (affixes, then roots) at T1 to T4.** Khan teaches affixes in G2 and word parts in G3; our audit flags morphology as missing. These are good foundational, blocking skills for vocabulary in context and are cheap to item.
+
+   Implemented in `astra-poetry`: the stable `words.word-parts` IDs now explicitly cover affixes at T1–T4 (40 new questions on 20 passages); `words.roots` starts at T3 and runs through T4 (24 questions on 12 passages), with affixes as a prerequisite. Affixes remain an ordinary skill, without an 85% foundational gate: only roots and possessives directly embed them, and general context-clue questions need not use morphology. No published IDs were renamed, so the node map needs no migration. The mining overrides and collect gates are unchanged.
 
 6. **SAT difficulty tiers inside T7, with the hardest tier required.** Khan splits each SAT skill into Foundations, Medium, Advanced and added a hardest-items Challenge unit with closely matched choices. Since "SAT ready" means a perfect score for every reader, tag T7 items by tier (how close the best lure is) and require the hard tier before a T7 node counts as confirmed.
 
