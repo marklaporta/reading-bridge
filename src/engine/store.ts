@@ -93,7 +93,7 @@ export function loadState(storage = defaultStorage(), now = Date.now(), b?: Bank
 
 /** Which nodes each old lesson worked on. */
 export const LESSON_NODES: Record<string, string[]> = {
-  L01a: ['details.find-stated@T0'],
+  L01a: ['details.exact-match@T0'],
   L02a: ['words.same-meaning@T0'],
   L03a: ['characters.who-feels@T0', 'characters.who-feels@T1'],
   L04b: ['pov.said-vs-true@T0'],

@@ -322,8 +322,9 @@ export function applyAnswer(
  * The version of the rules a skill's status was earned under. 1: anything before the
  * evidence rule (1 right to test out, then 3 right; placement on 1 right). 2: 5 right
  * on 2 passages (or what a thin skill has), placement only from a skill with that.
+ * 3: the one-sentence ladder at T0; literal understanding at T0 is earned through it.
  */
-export const RULES_VERSION = 2;
+export const RULES_VERSION = 3;
 
 /**
  * Re-apply the current rules to statuses saved under older ones: a skill marked
@@ -337,6 +338,12 @@ export function reapplyRules(progress: ProgressMap, bank: Bank): { progress: Pro
   const demoted: string[] = [];
   const holds = (id: string, p: NodeProgress | undefined) => !!p && enoughAnswers(p, bank, id);
   for (const [id, p] of Object.entries(progress)) {
+    // A skill with no questions now (literal understanding at T0, since the ladder) holds
+    // no status of its own: it stands for the skills under it.
+    if (NODE[id] && !NODE[id].available) {
+      demoted.push(id);
+      continue;
+    }
     if (p.status !== 'reviewing' && p.status !== 'confirmed') {
       out[id] = p;
       continue;

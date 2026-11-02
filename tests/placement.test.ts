@@ -13,7 +13,7 @@ const T0 = Date.UTC(2026, 0, 5);
 const high = (ids: string[]): Estimates => Object.fromEntries(ids.map((id) => [id, { theta: (b.standardB.get(id) ?? 0) + 4, variance: 0.2, updatedAt: T0 }]));
 
 describe('placement', () => {
-  const chain = ['details.key-details@T3', 'details.key-details@T2', 'details.find-stated@T2', 'details.find-stated@T1', 'details.find-stated@T0'];
+  const chain = ['details.key-details@T3', 'details.key-details@T2', 'details.find-stated@T2', 'details.find-stated@T1', 'details.exact-match@T0'];
   const items = b.byTarget.get('details.key-details@T3')!;
   // One item per passage: all but one of the right answers needed come first.
   const distinct = items.filter((i, k) => items.findIndex((j) => j.passageId === i.passageId) === k);

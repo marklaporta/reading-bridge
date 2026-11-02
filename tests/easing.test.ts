@@ -46,7 +46,7 @@ describe('easing rules', () => {
     let app = dismissTip(startSession(emptyApp(), 15, T, b));
     const s = app.session!;
     // A block planned while passing, then three valid misses: the rest is planned again.
-    const miss = (k: number): AnswerRecord => ({ itemId: `x${k}`, target: 'details.find-stated@T0', band: 'T0', mode: 'new', correct: false, rapid: false, valid: true, ms: 5000, expectedSeconds: 10, predicted: 0.8, at: T });
+    const miss = (k: number): AnswerRecord => ({ itemId: `x${k}`, target: 'details.exact-match@T0', band: 'T0', mode: 'new', correct: false, rapid: false, valid: true, ms: 5000, expectedSeconds: 10, predicted: 0.8, at: T });
     const items = [...s.block!.items, ...s.block!.items, ...s.block!.items].slice(0, 3);
     app = { ...app, session: { ...s, answers: [miss(1), miss(2), miss(3)], block: { ...s.block!, items, index: 0, eased: false } } };
     expect(eased({ ...ctx(3, 0) })).toBe(true);

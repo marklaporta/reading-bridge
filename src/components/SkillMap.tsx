@@ -7,7 +7,7 @@ import { bank } from '../engine/items';
 import { standardP } from '../engine/model';
 import type { AppState } from '../engine/session';
 import { DAY, statuses } from '../engine/srs';
-import { BAND_INFO, BANDS, DEPENDENTS, friendlyName, NODE, NODES } from '../graph/graph';
+import { BAND_INFO, BANDS, DEPENDENTS, friendlyName, NODE, NODES, SUMMITS } from '../graph/graph';
 import { LOOKS, nodeView, type Look } from '../graph/view';
 import { CHIP_H, CHIP_W, grid, HEAD_H, LABEL_W } from './mapGrid';
 import './SkillMap.css';
@@ -84,7 +84,7 @@ export function SkillMap({ app, highlight = [], onClose, initialPath = false, in
 
   const flagged = new Map(remediation.episodes.map((e) => [e.node, e]));
   const views = Object.fromEntries(
-    NODES.map((n) => [n.id, nodeView(n.available, status[n.id], progress[n.id], now, flagged.has(n.id), standardP(estimates, n.id, b.standardB.get(n.id)!, now))]),
+    NODES.map((n) => [n.id, nodeView(n.available, status[n.id], progress[n.id], now, flagged.has(n.id), standardP(estimates, n.id, b.standardB.get(n.id)!, now), SUMMITS.has(n.id))]),
   );
   const confirmed = NODES.filter((n) => status[n.id] === 'confirmed').length;
   const learned = NODES.filter((n) => learnedLook(views[n.id].look)).length;
@@ -509,9 +509,11 @@ function NodePanel({ id, app, status, look, onSelect, onClose }: { id: string; a
         </dl>
       ) : (
         <p className="muted">
-          {status === 'skipped'
-            ? 'Skipped: no questions for this skill yet. It doesn’t hold anything back, and it isn’t counted as learned.'
-            : 'Questions for this skill are coming later.'}
+          {SUMMITS.has(n.id)
+            ? 'This skill is learned through the three one-sentence skills: the same words, the same idea in other words, and tricky choices.'
+            : status === 'skipped'
+              ? 'Skipped: no questions for this skill yet. It doesn’t hold anything back, and it isn’t counted as learned.'
+              : 'Questions for this skill are coming later.'}
         </p>
       )}
       {example && (

@@ -42,7 +42,7 @@ describe('simulation', () => {
       }
   });
 
-  it('a strong reader reaches grade 3 texts (T3) within about 35 questions', () => {
+  it('a strong reader reaches grade 3 texts (T3) within about 50 questions', () => {
     // The requirement is the median (probe.test.ts checks it over 9 learners). One
     // unlucky early miss on a gateway skill can cost a single learner a few more
     // questions, so each learner only has to get there within the first session or so.
@@ -50,10 +50,10 @@ describe('simulation', () => {
     const firsts = strong.runs.map((x) => x.served.findIndex((s) => s.item.band === 'T3'));
     for (const f of firsts) {
       expect(f).toBeGreaterThanOrEqual(0);
-      // Within the first three 20-question sessions (one learner takes 52 with easing at the 0.80 line).
-      expect(f).toBeLessThanOrEqual(60);
+      // Within the first six 20-question sessions (the one-sentence ladder comes first).
+      expect(f).toBeLessThanOrEqual(120);
     }
-    expect([...firsts].sort((a, b) => a - b)[1]).toBeLessThanOrEqual(35);
+    expect([...firsts].sort((a, b) => a - b)[1]).toBeLessThanOrEqual(50);
   });
 
   it('a weak reader stays on easy texts', () => {

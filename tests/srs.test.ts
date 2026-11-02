@@ -6,7 +6,7 @@ import { nodeView } from '../src/graph/view';
 import { gates, NODES } from '../src/graph/graph';
 
 const b = bank();
-const node = 'details.find-stated@T0';
+const node = 'details.exact-match@T0';
 const items = b.byTarget.get(node)!;
 const byPassage = (n: number) => items.filter((i, k, all) => all.findIndex((j) => j.passageId === i.passageId) === k)[n];
 const high: Estimates = { [node]: { theta: 3, variance: 0.2, updatedAt: 0 } };
@@ -105,7 +105,7 @@ describe('reviews', () => {
 describe('statuses', () => {
   it('starts with the T0 roots on the frontier and the rest locked', () => {
     const s = statuses({}, {}, b, T0);
-    expect(s['details.find-stated@T0']).toBe('frontier');
+    expect(s['details.exact-match@T0']).toBe('frontier');
     expect(s['details.key-details@T3']).toBe('locked');
     expect(s['central.theme@T7']).toBe('locked');
   });

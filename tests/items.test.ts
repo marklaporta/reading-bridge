@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bank } from '../src/engine/items';
+import { bank, t0Rung } from '../src/engine/items';
 import { NODE, NODES } from '../src/graph/graph';
 
 const b = bank();
@@ -38,7 +38,7 @@ describe('item skill tags', () => {
     const reported = b.items.find((i) => i.origin !== 'data' && i.question.choices.some((c) => c.lure === 'reported') && i.target.startsWith('pov') === false);
     if (reported) expect(reported.skills.some((t) => t.node.startsWith('pov.said-vs-true'))).toBe(true);
     // A plain one-sentence item has nothing but its target.
-    const plain = b.byTarget.get('details.find-stated@T0')![0];
+    const plain = b.byTarget.get('details.exact-match@T0')![0];
     expect(plain.skills).toHaveLength(1);
   });
 
@@ -49,8 +49,26 @@ describe('item skill tags', () => {
 
   it('harder bands have harder items', () => {
     const med = (id: string) => b.standardB.get(id)!;
-    expect(med('details.find-stated@T0')).toBeLessThan(med('details.find-stated@T1'));
+    expect(med('details.exact-match@T0')).toBeLessThan(med('details.find-stated@T1'));
     expect(med('details.find-stated@T1')).toBeLessThan(med('details.key-details@T2'));
     expect(med('details.key-details@T2')).toBeLessThan(med('details.key-details@T3'));
+  });
+});
+
+describe('the one-sentence ladder (T0)', () => {
+  const q = (sentence: string, answer: string, lures: string[]) => ({ sentences: [{ id: 's1', text: sentence }], choices: [{ text: answer }, ...lures.map((text) => ({ text, lure: 'plausible' as const }))], answer: 0 });
+  it('sorts T0 literal questions by how their choices sit in the sentence', () => {
+    expect(t0Rung(q('Ann has a fan.', 'a fan', ['a hat', 'a bag', 'a pan']))).toBe('details.exact-match@T0');
+    expect(t0Rung(q('The air is cool, and we can walk in the shade.', 'in a shady place', ['in the hot sun', 'on a hill', 'in a house']))).toBe('details.fuzzy-match@T0');
+    expect(t0Rung(q('The dog ran at the nag, and the nag ran.', 'the dog', ['the nag', 'the cat', 'the boy']))).toBe('details.distractors@T0');
+  });
+  it('every rung has at least 20 questions on at least 20 passages, and literal understanding at T0 is their summit', () => {
+    for (const id of ['details.exact-match@T0', 'details.fuzzy-match@T0', 'details.distractors@T0']) {
+      const items = b.byTarget.get(id) ?? [];
+      expect(items.length, id).toBeGreaterThanOrEqual(20);
+      expect(new Set(items.map((i) => i.passageId)).size, id).toBeGreaterThanOrEqual(20);
+      for (const i of items) expect(t0Rung(i.question), i.id).toBe(id);
+    }
+    expect(b.byTarget.get('details.find-stated@T0') ?? []).toHaveLength(0);
   });
 });

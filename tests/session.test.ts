@@ -88,7 +88,7 @@ describe('expected time and XP', () => {
     // Longer T0 questions have a higher floor, as they should; the next test covers those.
     const words = (t: string) => t.split(/\s+/).filter(Boolean).length;
     const size = (i: (typeof b.items)[number]) => words(i.question.prompt) + i.question.choices.reduce((a, c) => a + words(c.text), 0) + words(i.question.sentences.map((x) => x.text).join(' '));
-    const item = [...b.byTarget.get('details.find-stated@T0')!].sort((x, y) => size(x) - size(y))[0];
+    const item = [...b.byTarget.get('details.exact-match@T0')!].sort((x, y) => size(x) - size(y))[0];
     const floor = rapidFloorSeconds(item, false);
     expect(floor).toBeLessThan(5);
     const answers = [5, 6, 7, 8, 9, 5, 6, 7, 8, 9].map((secs) => at(true, secs, expectedSeconds(item, false), floor));
@@ -109,7 +109,7 @@ describe('expected time and XP', () => {
   it('the floor is half of the words at 400 wpm plus a second, at least 0.75 s; short texts count only the question', () => {
     const words = (t: string) => t.replace(/\*\*/g, '').split(/\s+/).filter(Boolean).length;
     const qw = (i: (typeof b.items)[number]) => words(i.question.prompt) + i.question.choices.reduce((a, c) => a + words(c.text), 0);
-    const t0 = b.byTarget.get('details.find-stated@T0')![0];
+    const t0 = b.byTarget.get('details.exact-match@T0')![0];
     expect(rapidFloorSeconds(t0, false)).toBeCloseTo(Math.max(0.75, 0.5 * ((qw(t0) / 400) * 60 + 1)), 5);
     const long = b.items.find((i) => i.band === 'T3')!;
     const n = words(long.question.sentences.map((s) => s.text).join(' ')) + qw(long);
@@ -266,7 +266,7 @@ describe('migration from the lesson ladder', () => {
     const app = migrate(old, T0, b);
     expect(app.totalXp).toBe(21);
     expect(app.rulesVersion).toBe(RULES_VERSION);
-    expect(app.learner.progress['details.find-stated@T0']).toMatchObject({ status: 'developing', correct: 3 });
+    expect(app.learner.progress['details.exact-match@T0']).toMatchObject({ status: 'developing', correct: 3 });
     expect(app.learner.progress['details.key-details@T2'].status).toBe('developing');
     expect(app.learner.progress['central.main-idea@T2']).toBeUndefined();
   });
@@ -275,12 +275,12 @@ describe('migration from the lesson ladder', () => {
     const store = new MemStorage();
     store.setItem('reading-bridge:progress:v2', JSON.stringify(recordRun(emptyProgress(), 'L01a', { passed: true, accuracy: 1, xp: 2 })));
     const app = loadState(store, T0, b);
-    expect(app.learner.progress['details.find-stated@T0'].status).toBe('developing');
+    expect(app.learner.progress['details.exact-match@T0'].status).toBe('developing');
   });
 });
 
 describe('statuses saved under older rules', () => {
-  const node = 'details.find-stated@T0';
+  const node = 'details.exact-match@T0';
   const items = b.byTarget.get(node)!;
   const reviewing = (correct: number, passages: string[], extra = {}) =>
     ({ status: 'reviewing', firstSeenAt: T0, lastPracticed: T0, correct, passages, attemptsTarget: correct, seenTarget: correct, seenComponent: 0, intervalDays: 1, due: T0 + 86_400_000, lastReviewAt: T0, passedGaps: [], consecutiveMisses: 0, implicitCredit: 0, speed: 1, developedAt: T0, ...extra }) as never;
