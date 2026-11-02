@@ -129,7 +129,9 @@ const STEPS: Record<Strand, StepDef[]> = {
   ],
   words: [
     { key: 'same-meaning', name: 'Words that mean the same', description: 'Match a word to one that means the same.', tip: '“Glad” means happy. Pick the word that means the same.', from: 'T0', to: 'T7', tier: 0, needs: [['details.exact-match', 0.5]] },
-    { key: 'word-parts', name: 'Word parts', description: 'Use a prefix, suffix or root (un-, re-, -ful, -less) to work out what a word means.', tip: 'Un- means not. -ful means full of. Break the word into parts.', from: 'T1', to: 'T4', tier: 1, needs: [['words.same-meaning', 0.4]] },
+    // Keep the published word-parts ids for affixes; roots have their own ladder.
+    { key: 'word-parts', name: 'Prefixes and suffixes', description: 'Use a prefix or suffix (un-, re-, -ful, -less) and the text to work out what a word means.', tip: 'Look at the beginning and ending. Un- means not; -ful means full of. Check the meaning in the text.', from: 'T1', to: 'T4', tier: 1, needs: [['words.same-meaning', 0.4]] },
+    { key: 'roots', name: 'Roots carry meaning', description: 'Use a meaningful word root, including Latin and Greek roots, with affixes and context to explain a word in a text.', tip: 'A root carries meaning: port means carry, and tele means far. Join the parts and check the text.', from: 'T3', to: 'T4', tier: 2, needs: [['words.word-parts', 0.5], ['words.context-clues', 0.3], ['details.key-details', 0.4]] },
     { key: 'non-literal', name: 'Phrases that don’t mean what they say', description: 'Work out what an idiom, simile, metaphor or personification means in a passage.', tip: 'Some phrases don’t mean what the words say. Read the next sentence for help.', from: 'T1', to: 'T6', tier: 1, needs: [['words.same-meaning', 0.4], ['words.context-clues', 0.3], ['infer.figure-out', 0.3], ['infer.strongest-inference', 0.3]] },
     { key: 'context-clues', name: 'Clues to new words', description: 'Use the sentences around a new word to work out its meaning.', tip: 'Read the sentences around a new word. They tell you what it means.', from: 'T2', to: 'T5', tier: 2, needs: [['words.same-meaning', 0.4], ['sentences.sentence-meaning', 0.3]] },
     { key: 'harder-context', name: 'Harder words in short texts', description: 'Use context to explain unfamiliar, more advanced words before reading longer passages.', tip: 'Look for a nearby clue that explains the new word.', from: 'T2', to: 'T2', tier: 3, needs: [['words.context-clues', 0.3]] },
@@ -156,6 +158,8 @@ const STEPS: Record<Strand, StepDef[]> = {
     { key: 'modifiers', name: 'Describing words in place', description: 'Choose the order that puts a describing phrase next to what it describes.', tip: 'Who is doing the describing phrase? Put that person or thing right after it.', from: 'T5', to: 'T7', tier: 3, needs: [['sentences.sentence-meaning', 0.4], ['conventions.agreement', 0.3]], sat: 'Form, Structure, and Sense' },
   ],
   structure: [
+    { key: 'poem-parts', name: 'Lines and stanzas', description: 'Read lines and stanzas; identify rhyme, repetition and rhythm, and explain what a stanza or repeated line adds to a poem.', tip: 'A line is one row of a poem. A stanza is a group of lines. Notice the sounds and what each group adds.', from: 'T2', to: 'T5', tier: 1, needs: [['details.key-details', 0.4]] },
+    { key: 'drama-parts', name: 'Reading a play', description: 'Use the cast, scene, speaker labels, dialogue and stage directions to follow a play and explain how its parts work together.', tip: 'Names tell who speaks. Stage directions tell actors what to do. A scene heading tells where or when.', from: 'T2', to: 'T5', tier: 1, needs: [['details.key-details', 0.4]] },
     { key: 'text-features', name: 'Headings and tables', description: 'Use headings, small tables, bold words, labels, a table of contents or a glossary in a fact text.', tip: 'Read the heading and the table labels to find the facts you need.', from: 'T2', to: 'T6', tier: 0, needs: [['words.context-clues', 0.3], ['central.main-idea', 0.3]] },
     { key: 'story-parts', name: 'Story parts', description: 'Find the setting, the problem and how it ends.', tip: 'Every story has a place, a problem and an ending.', from: 'T2', to: 'T4', tier: 1, needs: [['characters.sequence', 0.4]] },
     { key: 'paragraph-roles', name: 'What each paragraph does', description: 'Tell what one paragraph is about and how it fits.', tip: 'Each paragraph has its own job. What is this one about?', from: 'T3', to: 'T5', tier: 2, needs: [['central.main-idea', 0.4]] },
@@ -246,6 +250,8 @@ export interface SkillNode {
  * above embed it, graph.ts embedded) is from 2026-11-02.
  */
 export const FOUNDATIONAL: { step: string; bands?: Band[]; bar?: 0.9 | 0.85; why: string }[] = [
+  // Affixes (words.word-parts) remain an ordinary prerequisite: roots and
+  // possessives use them, but general context-reading skills need not embed them.
   { step: 'details.exact-match', bar: 0.9, why: 'pull the answer words out of one sentence (fan-in 13; embedded by 56% of T1)' },
   { step: 'details.fuzzy-match', bar: 0.9, why: 'the same idea in other words (fan-in 8)' },
   { step: 'details.distractors', bar: 0.9, why: 'wrong choices taken from the sentence (fan-in 10)' },

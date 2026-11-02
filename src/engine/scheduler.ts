@@ -414,15 +414,18 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
   };
   // Reading load grows gradually: the longest of her last few passages.
   const recentWords = (() => {
-    // The last RECENT_PASSAGES distinct passages (a passage's questions count once).
+    // The last RECENT_PASSAGES passage visits. Consecutive questions on one
+    // passage count once, but returning to it after another text is a new visit.
+    // Otherwise short word-study revisits keep an old long passage in this
+    // window and can allow an abrupt jump back to long text.
     const seen: number[] = [];
-    const passages = new Set<string>();
+    let lastPassage: string | undefined;
     for (const [id] of Object.entries(state.history).sort((a, b) => b[1] - a[1])) {
-      if (passages.size >= RECENT_PASSAGES) break;
+      if (seen.length >= RECENT_PASSAGES) break;
       const pid = bank.byId.get(id)?.passageId;
       const w = pid ? bank.passages.get(pid)?.words : undefined;
-      if (!pid || w === undefined || passages.has(pid)) continue;
-      passages.add(pid);
+      if (!pid || w === undefined || pid === lastPassage) continue;
+      lastPassage = pid;
       seen.push(w);
     }
     return seen.length ? Math.max(...seen) : undefined;
