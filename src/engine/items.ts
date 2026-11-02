@@ -7,6 +7,7 @@ import { BAND_INFO, BANDS, bandIndex, GATE_WEIGHT, markAvailable, markUnavailabl
 import mined from '../content/mined/bank.json';
 import excluded from '../content/mined/excluded.json';
 import data from '../content/data/bank.json';
+import strategy from '../content/strategy/bank.json';
 import { generateLesson, LESSONS } from '../content/generator';
 import { allPassageItems, type PassageItem } from '../content/passages';
 import { ACTION_CUES } from '../content/actions';
@@ -428,8 +429,15 @@ interface MinedItem {
 
 /** Passages the content screen keeps out (unsuitable for a young reader); applied before anything else. */
 export const EXCLUDED = new Set(Object.keys((excluded as { passages: Record<string, unknown> }).passages));
+// Test-strategy questions (scripts/strategy) are real-text items in the same format,
+// on mined passages (or SAT-length cuts of them), so they load with the mined bank.
+const STRATEGY = strategy as unknown as { passages: MinedPassage[]; items: MinedItem[] };
 const MINED_ALL = mined as unknown as { passages: MinedPassage[]; items: MinedItem[] };
-const MINED = { passages: MINED_ALL.passages.filter((p) => !EXCLUDED.has(p.id)), items: MINED_ALL.items.filter((i) => !EXCLUDED.has(i.passageId)) };
+const MINED_IDS = new Set(MINED_ALL.passages.map((p) => p.id));
+const MINED = {
+  passages: [...MINED_ALL.passages, ...STRATEGY.passages.filter((p) => !MINED_IDS.has(p.id))].filter((p) => !EXCLUDED.has(p.id)),
+  items: [...MINED_ALL.items, ...STRATEGY.items].filter((i) => !EXCLUDED.has(i.passageId)),
+};
 // Real-text items make a skill available (including ones above T3) once there are
 // enough of them to practise and check it; fewer would make the skill a bottleneck.
 export const MIN_ITEMS_TO_OPEN = 8;
