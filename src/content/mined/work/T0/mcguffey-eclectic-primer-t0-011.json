@@ -1,6 +1,107 @@
 {
  "id": "mcguffey-eclectic-primer-t0-011",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence directly states what the man and the lad each did."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What did the man do?",
+      "answer": "sat",
+      "lures": [
+       [
+        "ran",
+        "opposite"
+       ],
+       [
+        "stood",
+        "close"
+       ],
+       [
+        "walked",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The first sentence says 'The man sat.'"
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "sat",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "ran",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "stood",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "walked",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t0-011#0",
+     "choice": "ran",
+     "confidence": 0.15,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -8,40 +109,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence directly states what the man and the lad each did."
+    "why": "The one sentence names two people and two actions. The wrong choices come from that same sentence, so only careful reading shows who ran."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What did the man do?",
-    "answer": "sat",
+    "skill": "details.distractors@T0",
+    "prompt": "Who ran?",
+    "answer": "the lad",
     "lures": [
      [
-      "ran",
-      "opposite"
+      "the man",
+      "other-character"
      ],
      [
-      "stood",
-      "close"
+      "the lad sat",
+      "half-right"
      ],
      [
-      "walked",
-      "plausible"
+      "the man ran",
+      "reversed"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The first sentence says 'The man sat.'"
+    "explain": "The sentence says \"the lad ran.\" The man sat, so the man did not run."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -59,7 +161,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "sat",
+    "choice": "the lad",
     "evidence": [
      "s1"
     ],
@@ -68,19 +170,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "ran",
+      "choice": "the lad sat",
       "obviousWithoutReading": false
      },
      {
-      "choice": "stood",
+      "choice": "the man",
       "obviousWithoutReading": false
      },
      {
-      "choice": "walked",
+      "choice": "the man ran",
       "obviousWithoutReading": false
      }
     ],
-    "note": ""
+    "note": "The text says the man sat and the lad ran, so 'the lad' is the only correct answer. The distractors reuse the text's words in swapped combinations (wrong person, wrong action), which fits the distractor skill. One flaw: 'the man ran' and 'the lad sat' are full-sentence answers to a 'Who' question, so they differ in form from the correct choice. A child could eliminate them by form alone, not by reading. 'the lad' also appears inside two choices. Consider making all choices bare noun phrases, e.g. 'the lad', 'the man', 'the dog', 'the boy'. The word 'lad' is old-fashioned but is decodable and short; it is acceptable here because the question repeats it."
    }
   ]
  },
@@ -88,8 +190,8 @@
  "noPassage": [
   {
    "id": "mcguffey-eclectic-primer-t0-011#0",
-   "choice": "ran",
-   "confidence": 0.15,
+   "choice": "the man",
+   "confidence": 0.3,
    "model": {
     "model": "haiku",
     "effort": "low"

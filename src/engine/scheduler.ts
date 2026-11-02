@@ -12,12 +12,12 @@
 // missed probe waits a day before that band is probed again. While the level node has
 // had only a few tries, the probe may also go by what its prerequisites predict, so one
 // early miss can't keep a band shut while she does well below it.
-import { BANDS, bandIndex, gates, levelNode, NODE, stepsBack } from '../graph/graph';
+import { BANDS, bandIndex, embedded, gates, levelNode, NODE, stepsBack } from '../graph/graph';
 import type { Bank, Item } from './items';
 import type { LearnerState } from './learner';
 import { estimate, predict } from './model';
 import { pausedNodes, remediationTargets } from './remediation';
-import { DAY, dueReviews, reachedBand, satisfied, STRONG_WEIGHT, statuses, type Status } from './srs';
+import { DAY, dueReviews, EMBED_FULL, reachedBand, satisfied, STRONG_WEIGHT, statuses, type Status } from './srs';
 
 export type Mode = 'new' | 'review' | 'remediation';
 
@@ -36,6 +36,8 @@ export interface Planned {
   probe?: boolean;
   /** Which fallback served it (for coverage; she sees no difference). */
   source?: Source;
+  /** Catch-up work on a lagging strand: doesn't move the difficulty the step rule measures from. */
+  catchUp?: boolean;
 }
 
 export interface Block {
@@ -71,6 +73,23 @@ export const REVIEW_P = 0.9;
 const MAX_PER_PASSAGE = 3;
 /** Frontier nodes on harder texts get a little priority, so a strong reader climbs fast. */
 const CLIMB = 0.25;
+/**
+ * Strand balance. Every strand keeps roughly in step with her reading level (the highest
+ * band where literal understanding is satisfied): a skill below it, in a strand she
+ * hasn't developed that far, gets LAG_BOOST per band of lag (up to LAG_MAX bands).
+ * Over her last SHARE_WINDOW answers, a strand running more than SHARE_SLACK above its
+ * share of the open skills is pulled down in proportion; strategy is held to
+ * STRATEGY_CAP of recent work until she reads at STRATEGY_FREE_BAND.
+ */
+export const LAG_BOOST = 0.6;
+const LAG_MAX = 3;
+/** Bands a strand may trail her reading level before it is boosted ("roughly in step"). */
+export const LAG_GRACE = 1;
+const SHARE_WINDOW = 40;
+const SHARE_SLACK = 0.1;
+const SHARE_PENALTY = 4;
+export const STRATEGY_CAP = 0.15;
+const STRATEGY_FREE_BAND = 5;
 const PLACEMENT_DROP = 0.12;
 /** Largest difficulty step (logits) between consecutive new-work questions: about one band. */
 export const MAX_STEP_B = 1.5;
@@ -107,6 +126,8 @@ interface Candidate {
   pTarget: number;
   priority: number;
   probe?: boolean;
+  /** Boosted for lagging behind her reading level: may step down in difficulty by any amount. */
+  catchUp?: boolean;
 }
 
 /**
@@ -178,10 +199,78 @@ export function candidates(state: LearnerState, bank: Bank, now: number, status 
     if (paused.has(id)) continue;
     add({ node: id, mode: 'new', pTarget: NEW_P, priority: 0.4 + CLIMB * Math.min(need, nextBand) });
   }
+  balanceStrands([...out.values()], state, bank, now, status);
   // Beside, not instead of, the node's own candidate: a probe the node isn't ready for mustn't hide it.
   const probe = probeNode(state, bank, now);
   const probes: Candidate[] = probe && !paused.has(probe) ? [{ node: probe, mode: 'new', pTarget: 0.85, priority: PROBE_PRIORITY, probe: true }] : [];
   return [...out.values(), ...probes];
+}
+
+/** The highest band where literal understanding is satisfied (-1 before T0's). */
+export function readingBand(state: LearnerState, bank: Bank, now: number) {
+  let best = -1;
+  for (let i = 0; i < BANDS.length; i++) if (satisfied(levelNode(BANDS[i]), state.progress, state.estimates, bank, now)) best = i;
+  return best;
+}
+
+/** Strand balance on new-work candidates (see LAG_BOOST): lagging strands up, over-served ones down. */
+function balanceStrands(cands: Candidate[], state: LearnerState, bank: Bank, now: number, status: Record<string, Status>) {
+  const reading = readingBand(state, bank, now);
+  // How far each strand is developed (highest band with a developed skill).
+  const developed: Record<string, number> = {};
+  for (const [id, p] of Object.entries(state.progress)) {
+    if ((p.status !== 'reviewing' && p.status !== 'confirmed') || !NODE[id]) continue;
+    developed[NODE[id].strand] = Math.max(developed[NODE[id].strand] ?? -1, bandIndex(NODE[id].band));
+  }
+  // Her recent work by strand, and each strand's share of the skills open to her now.
+  const recent = Object.entries(state.history).sort((a, b) => b[1] - a[1]).slice(0, SHARE_WINDOW);
+  const done: Record<string, number> = {};
+  for (const [id] of recent) {
+    const s = bank.byId.get(id)?.strand;
+    if (s) done[s] = (done[s] ?? 0) + 1;
+  }
+  const open: Record<string, number> = {};
+  let openAll = 0;
+  for (const [id, s] of Object.entries(status))
+    if ((s === 'frontier' || s === 'developing') && NODE[id].available) {
+      open[NODE[id].strand] = (open[NODE[id].strand] ?? 0) + 1;
+      openAll++;
+    }
+  // A lagging skill not open yet passes its lag to the open skills it waits on (as the
+  // gateway rule passes on climb value), so a strand held behind another one (grammar
+  // behind sentence skills) still moves.
+  const lagOf = (id: string) => {
+    const n = NODE[id];
+    const lag = reading - bandIndex(n.band) - LAG_GRACE;
+    return lag > 0 && (developed[n.strand] ?? -1) < reading - LAG_GRACE ? Math.min(lag, LAG_MAX) : 0;
+  };
+  const passed: Record<string, number> = {};
+  const walk = (id: string, lag: number, seen: Set<string>) => {
+    for (const g of gates(NODE[id])) {
+      if (seen.has(g.id)) continue;
+      seen.add(g.id);
+      const gs = status[g.id];
+      if ((gs === 'frontier' || gs === 'developing') && NODE[g.id].available) passed[g.id] = Math.max(passed[g.id] ?? 0, lag);
+      else if (gs === 'locked' || !NODE[g.id].available) walk(g.id, lag, seen);
+    }
+  };
+  for (const [id, s] of Object.entries(status)) if (s === 'locked' && NODE[id].available && lagOf(id) > 0) walk(id, lagOf(id), new Set());
+  for (const c of cands) {
+    if (c.mode !== 'new' || c.probe) continue;
+    const n = NODE[c.node];
+    const lag = Math.max(lagOf(c.node), passed[c.node] ?? 0);
+    if (lag > 0) {
+      c.priority += LAG_BOOST * lag;
+      c.catchUp = true;
+    }
+    if (recent.length >= 10) {
+      const share = (done[n.strand] ?? 0) / recent.length;
+      const fair = openAll ? (open[n.strand] ?? 0) / openAll : 0;
+      // Not the reading climb itself (literal understanding is the details strand).
+      if (n.strand !== 'details' && share > fair + SHARE_SLACK) c.priority -= SHARE_PENALTY * (share - fair - SHARE_SLACK);
+      if (n.strand === 'strategy' && reading < STRATEGY_FREE_BAND && share >= STRATEGY_CAP) c.priority -= 2;
+    }
+  }
 }
 
 /**
@@ -338,7 +427,9 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       if (!source) continue;
       // Smoothness by what the question demands, not by band: new work moves at most
       // MAX_STEP_B in difficulty from the last new-work question (up or down).
-      if (c.mode !== 'review' && ctx.lastNewB !== undefined && Math.abs(item.b - ctx.lastNewB) > MAX_STEP_B) continue;
+      // (Catch-up work on a lagging strand may step down any amount; never up more.)
+      if (c.mode !== 'review' && ctx.lastNewB !== undefined && item.b - ctx.lastNewB > MAX_STEP_B) continue;
+      if (c.mode !== 'review' && ctx.lastNewB !== undefined && ctx.lastNewB - item.b > MAX_STEP_B && !c.catchUp) continue;
       // Nor in length: at most LENGTH_STEP times her recent passages (the relaxed pass only prefers shorter).
       const words = bank.passages.get(item.passageId)?.words ?? 0;
       const tooLong = lengthRatio(item) > LENGTH_STEP && (words > shortest || lengthRatio(item) > LENGTH_FALLBACK);
@@ -349,9 +440,14 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       if (c.probe ? p < PROBE_P : c.mode === 'new' && p < (relaxed ? 0.35 : 0.55)) continue;
       // Remediation is meant to be easy: never below the new-work floor in the strict pass.
       if (c.mode === 'remediation' && !relaxed && p < 0.55) continue;
-      let score = c.priority - 8 * Math.abs(p - pT);
+      // Catch-up work on a lagging strand is often easier than her pitch (she reads above
+      // it): being too easy costs it a quarter as much, being too hard the same.
+      let score = c.priority - (c.catchUp && p > pT ? 2 : 8) * Math.abs(p - pT);
       // Repetition compression: other due reviews this item also covers.
-      score += 0.5 * (item.skills.filter((t) => t.role === 'component' && t.weight >= STRONG_WEIGHT && due.has(t.node)).length + item.encompasses.filter((id) => due.has(id)).length);
+      // That includes due skills the item embeds (graph.ts embedded): new work that builds on
+      // a due skill reviews it, so it needn't be re-tested on its own.
+      const covers = new Set([...item.skills.filter((t) => t.role === 'component' && t.weight >= STRONG_WEIGHT).map((t) => t.node), ...item.encompasses, ...[...embedded(item.target)].filter(([, w]) => w >= EMBED_FULL).map(([id]) => id)]);
+      score += 0.5 * [...covers].filter((id) => due.has(id)).length;
       // A due review is a short check and isn't held back much by a strand run.
       if (sameStrandRun(item.strand)) score -= c.mode === 'review' ? 0.5 : 2;
       if (sameTargetRun(item.target)) score -= SAME_SKILL_RUN;
@@ -370,10 +466,11 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
   if (!best) return undefined;
 
   // Fill the passage with up to two more questions on other skills she can work on.
-  const planned: Planned[] = [{ itemId: best.item.id, mode: best.cand.mode, predicted: best.p, source: best.source, ...(best.cand.probe ? { probe: true } : {}) }];
+  const planned: Planned[] = [{ itemId: best.item.id, mode: best.cand.mode, predicted: best.p, source: best.source, ...(best.cand.probe ? { probe: true } : {}), ...(best.cand.catchUp ? { catchUp: true } : {}) }];
   const used = new Set([best.item.target]);
   // New work after this block is measured from this question's difficulty when it is new work.
-  let newB = best.cand.mode !== 'review' ? best.item.b : ctx.lastNewB;
+  // (Remediation and review don't move it: the step rule is between new-work questions.)
+  let newB = best.cand.mode === 'new' && !best.cand.catchUp ? best.item.b : ctx.lastNewB;
   const candByNode = new Map(cands.filter((c) => !c.probe).map((c) => [c.node, c]));
   const companions = (bank.byPassage.get(best.item.passageId) ?? [])
     .filter((i) => !used.has(i.target) && sourceOf(i) !== undefined)

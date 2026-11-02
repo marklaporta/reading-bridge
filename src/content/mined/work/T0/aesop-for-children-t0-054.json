@@ -1,0 +1,168 @@
+{
+ "id": "aesop-for-children-t0-054",
+ "band": "T0",
+ "force": [
+  "details.fuzzy-match@T0",
+  "details.distractors@T0"
+ ],
+ "previous": [],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "skills": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence says what the Crane did with its wings, so a reworded answer can be checked against it."
+   },
+   {
+    "skill": "details.distractors@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence names other things, such as the wings and the sun, that can serve as tempting wrong answers to a question about where the Crane flew."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "What did the Crane do with its wings?",
+    "answer": "Opened them wide",
+    "lures": [
+     [
+      "Folded them tight",
+      "opposite"
+     ],
+     [
+      "Flapped them quickly",
+      "plausible"
+     ],
+     [
+      "Hid them behind it",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "explain": "The sentence says the Crane spread its broad wings, which means it opened them wide."
+   },
+   {
+    "skill": "details.distractors@T0",
+    "prompt": "What did the Crane fly toward?",
+    "answer": "The sun",
+    "lures": [
+     [
+      "Its broad wings",
+      "other-thing"
+     ],
+     [
+      "The ground",
+      "plausible"
+     ],
+     [
+      "The river",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "explain": "The sentence says the Crane flew up toward the sun, not toward its wings or the ground."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Both questions are short, concrete, and suitable for grade 1. Q1 requires matching 'spread... broad wings' to 'Opened them wide' (paraphrase), which fits the fuzzy-match skill. Q2 is a direct detail question.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Opened them wide",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Flapped them quickly",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Hid them behind it",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Folded them tight",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'Spread his broad wings' matches 'opened them wide'. Flapping is not stated, and folding/hiding contradict spreading. Lures are plausible without the text, so they are not obvious."
+   },
+   {
+    "n": 2,
+    "choice": "The sun",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Its broad wings",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "The river",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "The ground",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'Its broad wings' is a different kind of answer (a body part, not a destination), so it is obviously wrong. 'The river' and 'The ground' are plausible destinations for a bird, but the text says 'up toward the sun', so only the sun is correct."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "aesop-for-children-t0-054#0",
+   "choice": "Opened them wide",
+   "confidence": 0.5,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "aesop-for-children-t0-054#1",
+   "choice": "The sun",
+   "confidence": 0.3,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
+}

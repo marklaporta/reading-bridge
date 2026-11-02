@@ -2,7 +2,7 @@
  "id": "tale-of-benjamin-bunny-t0-001",
  "band": "T0",
  "force": [
-  "pov.said-vs-true@T0"
+  "details.fuzzy-match@T0"
  ],
  "previous": [
   {
@@ -261,6 +261,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "pov.said-vs-true@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "Peter's words are reported in the sentence, so a reader can tell what he said apart from what is true."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "pov.said-vs-true@T0",
+      "prompt": "What did Peter say he hoped? ",
+      "answer": "it would rain",
+      "lures": [
+       [
+        "it would not rain",
+        "opposite"
+       ],
+       [
+        "it would snow",
+        "plausible"
+       ],
+       [
+        "it was raining",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says Peter said he hoped it would rain."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "it would rain",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "it would snow",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "it was raining",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "it would not rain",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Exactly one choice matches s1, and the lures are good near-misses (snow, wrong tense, the opposite). But this is a literal recall question. It never asks the reader to separate what Peter said or hoped from what is actually true, and the text gives nothing to contrast with. For example, nothing says whether it really rained. So it does not truly test said-vs-true. A better test would ask: 'Does the story tell us if it really rained?' with choices like 'No, it only tells what Peter hoped.' Minor: the prompt has a trailing space."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "tale-of-benjamin-bunny-t0-001#0",
+     "choice": "it would not rain",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -270,29 +366,29 @@
   },
   "skills": [
    {
-    "skill": "pov.said-vs-true@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "Peter's words are reported in the sentence, so a reader can tell what he said apart from what is true."
+    "why": "Sentence s1 says Peter hoped it would rain. The answer restates 'rain' as 'water falling from clouds', so the child must match the same idea in other words."
    }
   ],
   "questions": [
    {
-    "skill": "pov.said-vs-true@T0",
-    "prompt": "What did Peter say he hoped? ",
-    "answer": "it would rain",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "What did Peter hope for?",
+    "answer": "water falling from clouds",
     "lures": [
      [
-      "it would not rain",
+      "a bright sunny day",
       "opposite"
      ],
      [
-      "it would snow",
+      "a loud noise outside",
       "plausible"
      ],
      [
-      "it was raining",
+      "a brand new hat",
       "plausible"
      ]
     ],
@@ -300,10 +396,11 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The sentence says Peter said he hoped it would rain."
+    "explain": "Sentence s1 says Peter hoped it would rain. Rain is water falling from clouds."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -311,7 +408,7 @@
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
+   "model": "sonnet",
    "effort": "low"
   }
  },
@@ -321,28 +418,28 @@
   "questions": [
    {
     "n": 1,
-    "choice": "it would rain",
+    "choice": "water falling from clouds",
     "evidence": [
      "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "it would snow",
+      "choice": "a loud noise outside",
       "obviousWithoutReading": false
      },
      {
-      "choice": "it was raining",
+      "choice": "a bright sunny day",
       "obviousWithoutReading": false
      },
      {
-      "choice": "it would not rain",
-      "obviousWithoutReading": false
+      "choice": "a brand new hat",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "Exactly one choice matches s1, and the lures are good near-misses (snow, wrong tense, the opposite). But this is a literal recall question. It never asks the reader to separate what Peter said or hoped from what is actually true, and the text gives nothing to contrast with. For example, nothing says whether it really rained. So it does not truly test said-vs-true. A better test would ask: 'Does the story tell us if it really rained?' with choices like 'No, it only tells what Peter hoped.' Minor: the prompt has a trailing space."
+    "note": "The correct choice paraphrases 'rain' as 'water falling from clouds', so it tests matching meaning rather than copying a word. This is a fair fuzzy-match item. Only one choice fits. 'A bright sunny day' is the opposite of rain but is plausible without the text, so it works as a lure."
    }
   ]
  },
@@ -350,10 +447,10 @@
  "noPassage": [
   {
    "id": "tale-of-benjamin-bunny-t0-001#0",
-   "choice": "it would not rain",
-   "confidence": 0.4,
+   "choice": "water falling from clouds",
+   "confidence": 0.3,
    "model": {
-    "model": "sonnet",
+    "model": "haiku",
     "effort": "low"
    }
   }

@@ -1,0 +1,189 @@
+{
+ "id": "mcguffey-first-reader-t0-044",
+ "band": "T0",
+ "force": [
+  "details.fuzzy-match@T0",
+  "details.distractors@T0"
+ ],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "skills": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence says where the dog is, using the words 'with Tom'. The answer restates that in other words."
+   },
+   {
+    "skill": "details.distractors@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence names a dog, a black spot, a back, and Tom. Wrong choices can reuse the black spot and the back, so only a careful reader finds the dog."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "Where is the dog?",
+    "answer": "next to Tom",
+    "lures": [
+     [
+      "far from Tom",
+      "opposite"
+     ],
+     [
+      "at the gate",
+      "plausible"
+     ],
+     [
+      "in the barn",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says the dog is 'with Tom,' which means next to him."
+   },
+   {
+    "skill": "details.distractors@T0",
+    "prompt": "Who is with Tom?",
+    "answer": "the dog",
+    "lures": [
+     [
+      "the cat",
+      "plausible"
+     ],
+     [
+      "a black spot",
+      "other-character"
+     ],
+     [
+      "his back",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says the dog is with Tom. The black spot and the back are on the dog, not with Tom."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The text is one short sentence. It is enough for two simple detail questions, and both suit grade 1 readers.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "next to Tom",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "in the barn",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "far from Tom",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "at the gate",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'With Tom' is paraphrased as 'next to Tom', which fits the fuzzy-match skill. 'Far from Tom' contradicts the text. The barn and the gate are not mentioned, so they are wrong, but a reader who hasn't read the text couldn't tell."
+   },
+   {
+    "n": 2,
+    "choice": "the dog",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "the cat",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "a black spot",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "his back",
+      "obviousWithoutReading": true
+     }
+    ],
+    "note": "'A black spot' and 'his back' are words from the sentence but are not a 'who', so they work as distractors. The cat is plausible but not in the text. The question has one answer."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "mcguffey-first-reader-t0-044#0",
+   "choice": "next to Tom",
+   "confidence": 0.3,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "mcguffey-first-reader-t0-044#1",
+   "choice": "the dog",
+   "confidence": 0.5,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
+}

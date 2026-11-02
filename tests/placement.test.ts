@@ -13,7 +13,7 @@ const T0 = Date.UTC(2026, 0, 5);
 const high = (ids: string[]): Estimates => Object.fromEntries(ids.map((id) => [id, { theta: (b.standardB.get(id) ?? 0) + 4, variance: 0.2, updatedAt: T0 }]));
 
 describe('placement', () => {
-  const chain = ['details.key-details@T3', 'details.key-details@T2', 'details.find-stated@T2', 'details.find-stated@T1', 'details.find-stated@T0'];
+  const chain = ['details.key-details@T3', 'details.key-details@T2', 'details.find-stated@T2', 'details.find-stated@T1', 'details.exact-match@T0'];
   const items = b.byTarget.get('details.key-details@T3')!;
   // One item per passage: all but one of the right answers needed come first.
   const distinct = items.filter((i, k) => items.findIndex((j) => j.passageId === i.passageId) === k);
@@ -55,15 +55,11 @@ describe('placement', () => {
     expect(Object.values(applyAnswer(primed(), item, false, T0, high(chain), b).progress).some((p) => p.placedAt)).toBe(false);
   });
 
-  it('a placed skill that misses its checks goes back to developing, like any other', () => {
-    let progress: ProgressMap = applyAnswer(primed(), item, true, T0, high(chain), b).progress;
+  it('a placed skill that fails its check goes back to developing, like any other', () => {
+    const progress: ProgressMap = applyAnswer(primed(), item, true, T0, high(chain), b).progress;
     const id = Object.keys(progress).find((k) => progress[k].placedAt !== undefined && k !== item.target)!;
     const own = b.byTarget.get(id)!;
-    let t = progress[id].due;
-    progress = applyAnswer(progress, own[0], false, t, high(chain), b).progress;
-    expect(progress[id].status).toBe('reviewing');
-    t = progress[id].due;
-    const r = applyAnswer(progress, own[1], false, t, high(chain), b);
+    const r = applyAnswer(progress, own[0], false, progress[id].due, high(chain), b);
     expect(r.progress[id].status).toBe('developing');
     expect(r.events.lapsed).toContain(id);
   });

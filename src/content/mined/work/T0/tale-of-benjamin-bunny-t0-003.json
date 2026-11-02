@@ -2,7 +2,7 @@
  "id": "tale-of-benjamin-bunny-t0-003",
  "band": "T0",
  "force": [
-  "words.same-meaning@T0"
+  "details.fuzzy-match@T0"
  ],
  "previous": [
   {
@@ -100,6 +100,104 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Scratch back' is used in a less common sense here: the cat was too surprised to hit back with its claws. The sentence makes this meaning clear."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "What does \"scratch\" mean here?",
+      "answer": "swipe",
+      "lures": [
+       [
+        "itch",
+        "literal"
+       ],
+       [
+        "hide",
+        "plausible"
+       ],
+       [
+        "purr",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The cat was too surprised to scratch back, so 'scratch' means to hit back with claws, like a swipe.",
+      "word": "scratch"
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "swipe",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "hide",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "itch",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "purr",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "Here 'scratch back' means to claw or swipe at someone in return. 'Itch' is a plausible lure because scratching is commonly linked to itching, but the sentence is about a cat reacting to something, so 'swipe' fits. The sentence supports this reading, though it does not define the word directly. Context mildly decides the meaning; the word is used in its common sense of clawing. 'swipe' is a slightly harder word for grade 1 but is acceptable. contextDecides: true (the 'scratch back' retaliation sense rules out the itch meaning); commonLurePlausible: true (itch); definitionConfirmed: false (the sentence implies but does not state the meaning)."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "tale-of-benjamin-bunny-t0-003#0",
+     "choice": "itch",
+     "confidence": 0.35,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -109,38 +207,37 @@
   },
   "skills": [
    {
-    "skill": "words.same-meaning@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "'Scratch back' is used in a less common sense here: the cat was too surprised to hit back with its claws. The sentence makes this meaning clear."
+    "why": "The sentence says a cat was too surprised to scratch back. The answer can restate 'cat' as 'kitty' and 'scratch back' as 'fight back' without copying the sentence's words."
    }
   ],
   "questions": [
    {
-    "skill": "words.same-meaning@T0",
-    "prompt": "What does \"scratch\" mean here?",
-    "answer": "swipe",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "Which animal was too surprised to fight back?",
+    "answer": "a kitty",
     "lures": [
      [
-      "itch",
-      "literal"
+      "a rabbit",
+      "other-character"
      ],
      [
-      "hide",
+      "a squirrel",
       "plausible"
      ],
      [
-      "purr",
+      "a frog",
       "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "inferred",
-    "explain": "The cat was too surprised to scratch back, so 'scratch' means to hit back with claws, like a swipe.",
-    "word": "scratch"
+    "kind": "stated",
+    "explain": "The sentence says the cat was too much surprised to scratch back, so 'kitty' means the same as cat."
    }
   ]
  },
@@ -158,11 +255,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The text is one short sentence and the question is simple. It suits grade 1.",
   "questions": [
    {
     "n": 1,
-    "choice": "swipe",
+    "choice": "a kitty",
     "evidence": [
      "s1"
     ],
@@ -171,19 +268,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "hide",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "itch",
+      "choice": "a frog",
       "obviousWithoutReading": false
      },
      {
-      "choice": "purr",
-      "obviousWithoutReading": true
+      "choice": "a rabbit",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "a squirrel",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "Here 'scratch back' means to claw or swipe at someone in return. 'Itch' is a plausible lure because scratching is commonly linked to itching, but the sentence is about a cat reacting to something, so 'swipe' fits. The sentence supports this reading, though it does not define the word directly. Context mildly decides the meaning; the word is used in its common sense of clawing. 'swipe' is a slightly harder word for grade 1 but is acceptable. contextDecides: true (the 'scratch back' retaliation sense rules out the itch meaning); commonLurePlausible: true (itch); definitionConfirmed: false (the sentence implies but does not state the meaning)."
+    "note": "The question swaps 'cat' for 'kitty' and 'scratch back' for 'fight back'. This is a fuzzy match of details. Only the cat is named in s1, so exactly one choice is defensible. Each wrong choice is a plausible animal, so none can be ruled out without reading."
    }
   ]
  },
@@ -191,8 +288,8 @@
  "noPassage": [
   {
    "id": "tale-of-benjamin-bunny-t0-003#0",
-   "choice": "itch",
-   "confidence": 0.35,
+   "choice": "a rabbit",
+   "confidence": 0.3,
    "model": {
     "model": "haiku",
     "effort": "low"

@@ -8,7 +8,7 @@ import { expectedSeconds, isRapid, rapidFloorSeconds, shouldNudge } from './expe
 import { bank, type Bank, type Item } from './items';
 import { emptyLearner, recordAnswer, type LearnerState } from './learner';
 import { eased, nextBlock, type Mode, type Planned, type SessionContext, type Source } from './scheduler';
-import { DAY, dueBy, highestBandWorked, statuses, type Status } from './srs';
+import { DAY, dueBy, highestBandWorked, RULES_VERSION, statuses, type Status } from './srs';
 import { sessionXp, type SessionXp } from './xp';
 
 export const MINUTE_CHOICES = [5, 10, 15, 20, 25] as const;
@@ -80,9 +80,11 @@ export interface AppState {
   lastAuto?: { minutes: number; xp: number; at: number };
   /** The most recent summary, for the map's "changed this session" highlight. */
   lastSummary?: Summary;
+  /** The rules its skill statuses were earned under (srs.ts RULES_VERSION); older ones are re-checked on load. */
+  rulesVersion?: number;
 }
 
-export const emptyApp = (learnerName = 'Reader'): AppState => ({ version: 3, learnerName, learner: emptyLearner(), totalXp: 0, reported: [] });
+export const emptyApp = (learnerName = 'Reader'): AppState => ({ version: 3, learnerName, learner: emptyLearner(), totalXp: 0, reported: [], rulesVersion: RULES_VERSION });
 
 export function contextOf(s: SessionRecord): SessionContext {
   return {
@@ -213,7 +215,7 @@ export function pick(app: AppState, choice: number, msSinceShown: number, now: n
         answers: [...s.answers, record],
         strands: [...s.strands, item.strand],
         lastNewBand: planned.mode === 'new' ? ix : s.lastNewBand,
-        lastNewB: planned.mode === 'new' ? item.b : s.lastNewB,
+        lastNewB: planned.mode === 'new' && !planned.catchUp ? item.b : s.lastNewB,
         started: uniq([...s.started, ...ev.started]),
         developed: uniq([...s.developed, ...ev.developed]),
         confirmed: uniq([...s.confirmed, ...ev.confirmed]),

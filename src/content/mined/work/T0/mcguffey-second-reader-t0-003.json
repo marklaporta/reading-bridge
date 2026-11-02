@@ -2,23 +2,121 @@
  "id": "mcguffey-second-reader-t0-003",
  "band": "T0",
  "force": [
-  "pov.said-vs-true@T0"
+  "details.distractors@T0"
  ],
- "previous": [],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "details.distractors@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The one sentence names Dr. Jones, the person called, and 'him', the other person in it, so a careful reader can tell them apart."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.distractors@T0",
+    "prompt": "Who was called to see him?",
+    "answer": "Dr. Jones",
+    "lures": [
+     [
+      "him",
+      "other-character"
+     ],
+     [
+      "Mr. Lee",
+      "plausible"
+     ],
+     [
+      "a nurse",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says Dr. Jones was called to see him, so Dr. Jones is the one who was called; 'him' is the person Dr. Jones was called to see."
+   }
+  ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "haiku",
    "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The one-sentence text is short and simple, suitable for grade 1.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Dr. Jones",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "him",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "a nurse",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Mr. Lee",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Only Dr. Jones is named as the one called. The choice 'him' is a plausible-looking distractor drawn from the sentence, but it is the person being visited, not the one called. Nurse and Mr. Lee are not in the text, so they are wrong, but not absurd without reading."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "mcguffey-second-reader-t0-003#0",
+   "choice": "Dr. Jones",
+   "confidence": 0.3,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
 }

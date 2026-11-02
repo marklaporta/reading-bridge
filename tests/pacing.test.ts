@@ -3,7 +3,7 @@
 // thing allowed to slow the climb.
 import { describe, expect, it } from 'vitest';
 import { BANDS } from '../src/graph/graph';
-import { EVIDENCE } from '../src/engine/srs';
+import { EVIDENCE, evidenceNeed } from '../src/engine/srs';
 import { LENGTH_FALLBACK } from '../src/engine/scheduler';
 import { bank } from '../src/engine/items';
 import { makeLearner, runDays } from './helpers/sim';
@@ -17,7 +17,9 @@ describe('a perfect reader', () => {
     expect(r.served.every((v) => v.correct)).toBe(true);
     for (const b of BANDS) expect(first[b], b).toBeGreaterThanOrEqual(0);
     for (let i = 1; i < BANDS.length; i++) expect(first[BANDS[i]]).toBeGreaterThan(first[BANDS[i - 1]]);
-    expect(first.T3).toBeLessThanOrEqual(35);
+    // About 44 since the one-sentence ladder (3 rungs of 5 right before T1); about 55 with
+    // the strand balance (grammar and other strands kept in step).
+    expect(first.T3).toBeLessThanOrEqual(60);
     expect(first.T7).toBeLessThan(400);
   });
 
@@ -27,23 +29,32 @@ describe('a perfect reader', () => {
 });
 
 describe('evidence before advancing (Mark: two right in a row is not enough)', () => {
-  const r = runDays(makeLearner(30, 3), 1, 20);
+  const r = runDays(makeLearner(30, 3), 1, 40);
 
-  it('stays on one-sentence T0 texts until literal understanding has 5 right on 2 passages', () => {
+  // Mark: confirm exact matches, then the same idea in other words, then wrong choices
+  // taken from the sentence, each on one sentence, before any longer text.
+  it('climbs the one-sentence ladder in order, each rung with 5 right on 2 passages, before T1', () => {
     const firstAbove = r.served.findIndex((v) => v.item.band !== 'T0');
-    expect(firstAbove).toBeGreaterThanOrEqual(EVIDENCE.correct);
-    const lit = r.served.slice(0, firstAbove).filter((v) => v.item.skills.some((s) => s.node === 'details.find-stated@T0' && (s.role === 'target' || s.weight >= 0.5)) && v.correct);
-    expect(lit.length).toBeGreaterThanOrEqual(EVIDENCE.correct);
-    expect(new Set(lit.map((v) => v.item.passageId)).size).toBeGreaterThanOrEqual(2);
+    expect(firstAbove).toBeGreaterThanOrEqual(3 * EVIDENCE.correct);
     for (const v of r.served.slice(0, firstAbove)) expect(v.item.question.sentences).toHaveLength(1);
+    const rungs = ['details.exact-match@T0', 'details.fuzzy-match@T0', 'details.distractors@T0'];
+    const firstOn = rungs.map((id) => r.served.findIndex((v) => v.item.target === id));
+    expect(firstOn[0]).toBeLessThan(firstOn[1]);
+    expect(firstOn[1]).toBeLessThan(firstOn[2]);
+    for (const id of rungs) {
+      const right = r.served.slice(0, firstAbove).filter((v) => v.item.target === id && v.correct);
+      expect(right.length, id).toBeGreaterThanOrEqual(EVIDENCE.correct);
+      expect(new Set(right.map((v) => v.item.passageId)).size, id).toBeGreaterThanOrEqual(2);
+    }
   });
 
-  it('no skill counts as developed on fewer than 5 right answers from 2 passages', () => {
-    for (const [, p] of Object.entries(r.state.progress)) {
+  it('no skill counts as developed on fewer right answers than it needs (5 on 2 passages, or what a thin skill has)', () => {
+    const b = bank();
+    for (const [id, p] of Object.entries(r.state.progress)) {
       if (p.status !== 'reviewing' && p.status !== 'confirmed') continue;
       if (p.placedAt !== undefined) continue;
-      expect(p.correct).toBeGreaterThanOrEqual(EVIDENCE.correct);
-      expect(p.passages.length).toBeGreaterThanOrEqual(2);
+      expect(p.correct, id).toBeGreaterThanOrEqual(evidenceNeed(b, id).correct);
+      expect(p.passages.length, id).toBeGreaterThanOrEqual(evidenceNeed(b, id).passages);
     }
   });
 });
@@ -70,16 +81,28 @@ describe('reading load grows gradually (the grade 2 to 3 bridge)', () => {
     for (const lv of [4.5, 2.5]) expect(worstJump(runDays(makeLearner(lv, 101), 8, 20).served)).toBeLessThanOrEqual(LENGTH_FALLBACK + 1e-9);
   });
 
-  it('even a perfect reader, who can run out of short enough items, stays within 2.5 times', () => {
-    expect(worstJump(runDays(makeLearner(30, 7), 15, 40).served)).toBeLessThanOrEqual(2.5);
+  // 2.57 since the one-sentence ladder holds her on short items longer before T1.
+  it('even a perfect reader, who can run out of short enough items, stays within 3 times', () => {
+    expect(worstJump(runDays(makeLearner(30, 7), 15, 40).served)).toBeLessThanOrEqual(3);
   });
 });
 
 describe('the length cap never closes a skill', () => {
-  it('average readers reach T2 within about two sessions (median of 20), and nearly all within 160 questions', () => {
+  it('average readers reach T2 within about three sessions (median of 20), and nearly all within 160 questions', () => {
     const firsts = Array.from({ length: 20 }, (_, i) => runDays(makeLearner(2.5, (i + 1) * 101), 8, 20).served.findIndex((v) => v.item.band === 'T2'));
     const sorted = firsts.map((f) => (f < 0 ? Infinity : f)).sort((a, b) => a - b);
-    expect(sorted[10]).toBeLessThanOrEqual(40);
-    expect(firsts.filter((f) => f < 0).length).toBeLessThanOrEqual(2);
+    // About 24 before the one-sentence ladder, about 50 with it, about 60 with the strand balance.
+    expect(sorted[10]).toBeLessThanOrEqual(70);
+    expect(firsts.filter((f) => f < 0).length).toBeLessThanOrEqual(4);
   }, 120_000);
+});
+
+describe('strands keep in step with her reading level', () => {
+  const r = runDays(makeLearner(30, 7), 15, 40);
+  const share = (served: typeof r.served, strand: string) => served.filter((v) => v.item.strand === strand).length / served.length;
+  it('grammar (about half the SAT writing questions) gets a real share, and strategy is held to about 15% before T5', () => {
+    expect(share(r.served, 'conventions')).toBeGreaterThanOrEqual(0.1);
+    const t5 = r.served.findIndex((v) => v.item.band === 'T5');
+    expect(share(r.served.slice(0, t5 < 0 ? r.served.length : t5), 'strategy')).toBeLessThanOrEqual(0.15);
+  });
 });

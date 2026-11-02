@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-eclectic-primer-t0-130",
  "band": "T0",
+ "force": [
+  "details.fuzzy-match@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,49 +100,148 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states what the narrator observed: someone trying to kill a quail with a stone."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What did he try to kill?",
+      "answer": "a quail",
+      "lures": [
+       [
+        "a stone",
+        "word-match"
+       ],
+       [
+        "a bird",
+        "close"
+       ],
+       [
+        "a rabbit",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says he tried to kill a quail with a stone."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "a quail",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "a bird",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "a stone",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "a rabbit",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "'a bird' is also defensible since a quail is a bird, creating ambiguity; the question should specify 'what kind of bird' or remove 'a bird' as a choice."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t0-130#0",
+     "choice": "a quail",
+     "confidence": 0.25,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Mild, not graphic: a bird is nearly harmed, and the passage shows no blood or gore."
+   ]
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states what the narrator observed: someone trying to kill a quail with a stone."
+    "why": "The sentence states who acted and what was done, so a reader can answer a who/what question by restating 'kill a quail' in other words."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What did he try to kill?",
-    "answer": "a quail",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "What was someone trying to do?",
+    "answer": "Harm a bird",
     "lures": [
      [
-      "a stone",
-      "word-match"
+      "Feed a bird",
+      "opposite"
      ],
      [
-      "a bird",
-      "close"
-     ],
-     [
-      "a rabbit",
+      "Catch a fish",
       "plausible"
+     ],
+     [
+      "Scare a bird",
+      "close"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says he tried to kill a quail with a stone."
+    "explain": "The sentence says the speaker saw him try to kill a quail, which means the same as harming a bird."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -157,28 +259,28 @@
   "questions": [
    {
     "n": 1,
-    "choice": "a quail",
+    "choice": "Harm a bird",
     "evidence": [
      "s1"
     ],
-    "oneAnswer": false,
-    "levelOk": true,
+    "oneAnswer": true,
+    "levelOk": false,
     "skillOk": true,
     "lures": [
      {
-      "choice": "a bird",
+      "choice": "Scare a bird",
       "obviousWithoutReading": false
      },
      {
-      "choice": "a stone",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "a rabbit",
+      "choice": "Catch a fish",
       "obviousWithoutReading": true
+     },
+     {
+      "choice": "Feed a bird",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "'a bird' is also defensible since a quail is a bird, creating ambiguity; the question should specify 'what kind of bird' or remove 'a bird' as a choice."
+    "note": "Text says 'kill a quail with a stone'; 'Harm a bird' is a paraphrase, so it fits a fuzzy-match detail skill, and 'Scare' and 'Feed' do not match killing. Only one answer is defensible. Level concern: 'Harm' is a somewhat abstract word for grade 1, and the stem 'someone' is vague (the text has 'I saw him', so the stem could say 'he'). Also 'quail' may be unfamiliar, though the choices' 'bird' helps; this makes the item easy to answer by elimination (only two bird-harm options plausible). Consider 'Hurt a bird' for level."
    }
   ]
  },
@@ -186,8 +288,8 @@
  "noPassage": [
   {
    "id": "mcguffey-eclectic-primer-t0-130#0",
-   "choice": "a quail",
-   "confidence": 0.25,
+   "choice": "Scare a bird",
+   "confidence": 0.4,
    "model": {
     "model": "haiku",
     "effort": "low"

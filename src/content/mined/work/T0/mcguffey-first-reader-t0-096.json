@@ -2,7 +2,7 @@
  "id": "mcguffey-first-reader-t0-096",
  "band": "T0",
  "force": [
-  "characters.who-feels@T0"
+  "details.fuzzy-match@T0"
  ],
  "previous": [
   {
@@ -391,6 +391,23 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -398,15 +415,95 @@
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence names a kind grandma. A child can answer by matching the idea 'grandma' to the synonym 'grandmother' without copying the sentence's words."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "Who is kind in this sentence?",
+    "answer": "a caring grandmother",
+    "lures": [
+     [
+      "a grumpy grandmother",
+      "opposite"
+     ],
+     [
+      "a strict teacher",
+      "not-in-text"
+     ],
+     [
+      "a busy farmer",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says a dear, good grandma is so kind."
+   }
+  ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "haiku",
    "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "a caring grandmother",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "a busy farmer",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "a strict teacher",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "a grumpy grandmother",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The text says 'a dear, good grandma, who is so kind', so 'caring grandmother' matches by meaning (a synonym match for 'kind'). 'Grumpy grandmother' contradicts 'kind' but needs the text to rule out, since it shares 'grandmother'. Farmer and teacher are not mentioned. Wording and length suit grade 1."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "mcguffey-first-reader-t0-096#0",
+   "choice": "a caring grandmother",
+   "confidence": 0.9,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
 }

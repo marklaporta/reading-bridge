@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-eclectic-primer-t0-084",
  "band": "T0",
+ "force": [
+  "details.fuzzy-match@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -162,6 +165,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text clearly states where the cows are located."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "Where are the cows?",
+      "answer": "in the shade",
+      "lures": [
+       [
+        "in the sun",
+        "opposite"
+       ],
+       [
+        "under the tree",
+        "close"
+       ],
+       [
+        "on the grass",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says the cows are in the shade of the big tree."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "in the shade",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "under the tree",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "in the sun",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "on the grass",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "\"under the tree\" and \"in the shade\" are both directly supported by the text (\"in the shade of the big tree\"), so there are two defensible answers."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t0-084#0",
+     "choice": "in the shade",
+     "confidence": 0.2,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -171,40 +270,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text clearly states where the cows are located."
+    "why": "The answer 'a shady spot' restates 'in the shade' in other words, and the sentence alone answers where the cows are."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.fuzzy-match@T0",
     "prompt": "Where are the cows?",
-    "answer": "in the shade",
+    "answer": "in a shady spot",
     "lures": [
      [
-      "in the sun",
+      "in the hot sun",
       "opposite"
      ],
      [
-      "under the tree",
-      "close"
+      "in the big barn",
+      "plausible"
      ],
      [
-      "on the grass",
-      "plausible"
+      "in the big tree",
+      "word-match"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says the cows are in the shade of the big tree."
+    "explain": "Sentence 1 says the cows are in the shade of the big tree, which means a shady spot."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -218,32 +318,32 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The one-sentence text is simple and suits grade 1. The question is clear.",
   "questions": [
    {
     "n": 1,
-    "choice": "in the shade",
+    "choice": "in a shady spot",
     "evidence": [
      "s1"
     ],
-    "oneAnswer": false,
+    "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "under the tree",
+      "choice": "in the big barn",
       "obviousWithoutReading": false
      },
      {
-      "choice": "in the sun",
+      "choice": "in the big tree",
       "obviousWithoutReading": true
      },
      {
-      "choice": "on the grass",
-      "obviousWithoutReading": true
+      "choice": "in the hot sun",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "\"under the tree\" and \"in the shade\" are both directly supported by the text (\"in the shade of the big tree\"), so there are two defensible answers."
+    "note": "The text says 'in the shade of the big tree', and 'a shady spot' paraphrases it, so this is a fuzzy match. 'In the big tree' reuses words from the text but is physically absurd for cows. 'In the hot sun' is the opposite of shade, and 'in the big barn' is not in the text, so a child must read to rule both out."
    }
   ]
  },
@@ -251,8 +351,8 @@
  "noPassage": [
   {
    "id": "mcguffey-eclectic-primer-t0-084#0",
-   "choice": "in the shade",
-   "confidence": 0.2,
+   "choice": "in a shady spot",
+   "confidence": 0.4,
    "model": {
     "model": "haiku",
     "effort": "low"

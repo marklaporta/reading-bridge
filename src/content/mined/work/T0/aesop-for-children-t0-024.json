@@ -2,7 +2,7 @@
  "id": "aesop-for-children-t0-024",
  "band": "T0",
  "force": [
-  "words.same-meaning@T0"
+  "details.distractors@T0"
  ],
  "previous": [
   {
@@ -552,6 +552,104 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The word \"disgust\" is less common, and the shrugging in s1 shows its meaning here: strong dislike."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "What does disgust mean here?",
+      "word": "disgust",
+      "answer": "dislike",
+      "lures": [
+       [
+        "joy",
+        "opposite"
+       ],
+       [
+        "surprise",
+        "plausible"
+       ],
+       [
+        "fear",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "In s1 the ants shrug their shoulders, which shows they strongly dislike something."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "dislike",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": false,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "joy",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "fear",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "surprise",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Disgust is a hard word for grade 1, and the one sentence gives little context beyond the shrug. Dislike is the best fit, but fear and surprise are weakly plausible. Also, the question asks what 'disgust' means, but it is a noun and 'dislike' is a looser match than a strict synonym. Contains no common literal-meaning lure, and the passage does not rule out other meanings. Consider adding more context and a clearer, easier word. contextDecides: false; commonLurePlausible: false; definitionConfirmed: false."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t0-024#0",
+     "choice": "dislike",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -561,38 +659,37 @@
   },
   "skills": [
    {
-    "skill": "words.same-meaning@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The word \"disgust\" is less common, and the shrugging in s1 shows its meaning here: strong dislike."
+    "why": "The sentence states the Ants' feeling (disgust) and action (shrugging). The wrong choices reuse the sentence's action and body-part words, so a reader must check which one answers how the Ants felt."
    }
   ],
   "questions": [
    {
-    "skill": "words.same-meaning@T0",
-    "prompt": "What does disgust mean here?",
-    "word": "disgust",
-    "answer": "dislike",
+    "skill": "details.distractors@T0",
+    "prompt": "How did the Ants feel?",
+    "answer": "Disgusted",
     "lures": [
      [
-      "joy",
+      "Shrugged",
+      "word-match"
+     ],
+     [
+      "Shoulders",
+      "word-match"
+     ],
+     [
+      "Happy",
       "opposite"
-     ],
-     [
-      "surprise",
-      "plausible"
-     ],
-     [
-      "fear",
-      "close"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "inferred",
-    "explain": "In s1 the ants shrug their shoulders, which shows they strongly dislike something."
+    "kind": "stated",
+    "explain": "The sentence says the Ants shrugged their shoulders in disgust, so they felt disgusted. Shrugged and shoulders are words from the sentence but do not name a feeling."
    }
   ]
  },
@@ -610,32 +707,32 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Single short sentence; fine for grade 1, though 'disgust' is a somewhat hard word and the text is very thin.",
   "questions": [
    {
     "n": 1,
-    "choice": "dislike",
+    "choice": "Disgusted",
     "evidence": [
      "s1"
     ],
     "oneAnswer": true,
-    "levelOk": false,
-    "skillOk": true,
+    "levelOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "joy",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "fear",
+      "choice": "Shrugged",
       "obviousWithoutReading": false
      },
      {
-      "choice": "surprise",
+      "choice": "Happy",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Shoulders",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Disgust is a hard word for grade 1, and the one sentence gives little context beyond the shrug. Dislike is the best fit, but fear and surprise are weakly plausible. Also, the question asks what 'disgust' means, but it is a noun and 'dislike' is a looser match than a strict synonym. Contains no common literal-meaning lure, and the passage does not rule out other meanings. Consider adding more context and a clearer, easier word. contextDecides: false; commonLurePlausible: false; definitionConfirmed: false."
+    "note": "Only 'Disgusted' answers a feeling question from s1. 'Shrugged' and 'Shoulders' are words copied from the sentence but are actions or body parts, not feelings, so they are the wrong kind of answer, though a young reader might still be tempted by them as word-matching lures. 'Happy' is not stated and conflicts with 'disgust', but it is not obviously absurd without reading. The skill 'details.distractors' is only weakly tested: the answer requires matching the word 'disgust' to 'Disgusted' (a form change), and the distractors rely on copied text words rather than plausible detail confusions. Also, 'disgust' may be a hard vocabulary word for grade 1, so the question may test vocabulary more than detail recall."
    }
   ]
  },
@@ -643,8 +740,8 @@
  "noPassage": [
   {
    "id": "aesop-for-children-t0-024#0",
-   "choice": "dislike",
-   "confidence": 0.85,
+   "choice": "Happy",
+   "confidence": 0.25,
    "model": {
     "model": "haiku",
     "effort": "low"

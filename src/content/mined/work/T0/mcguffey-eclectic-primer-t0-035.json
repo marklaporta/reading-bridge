@@ -1,6 +1,10 @@
 {
  "id": "mcguffey-eclectic-primer-t0-035",
  "band": "T0",
+ "force": [
+  "details.fuzzy-match@T0",
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -162,6 +166,167 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states what both animals did. Students can find clear stated facts about the dog's action, the nag's action, and what happened."
+     },
+     {
+      "skill": "characters.who-feels@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The nag's running away shows fear or caution, while the dog's running at the nag shows a different reaction. Students distinguish each animal's different feeling."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What did the nag do?",
+      "answer": "ran",
+      "lures": [
+       [
+        "stopped",
+        "opposite"
+       ],
+       [
+        "jumped",
+        "plausible"
+       ],
+       [
+        "hid",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says the nag ran."
+     },
+     {
+      "skill": "characters.who-feels@T0",
+      "prompt": "Who seemed scared?",
+      "answer": "the nag",
+      "lures": [
+       [
+        "the dog",
+        "other-character"
+       ],
+       [
+        "both animals",
+        "opposite"
+       ],
+       [
+        "neither animal",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The nag ran away, which shows fear."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "ran",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "hid",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "jumped",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "stopped",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "the nag",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "neither animal",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the dog",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "both animals",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Text only states the nag ran; it never states feelings like 'scared' for either animal, so this requires inference not supported directly by the text, and the dog running at it could also arguably indicate the nag was scared, but this is an inference, not a stated fact—risky for this skill tag."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t0-035#0",
+     "choice": "ran",
+     "confidence": 0.4,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "mcguffey-eclectic-primer-t0-035#1",
+     "choice": "both animals",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -171,36 +336,29 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states what both animals did. Students can find clear stated facts about the dog's action, the nag's action, and what happened."
-   },
-   {
-    "skill": "characters.who-feels@T0",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The nag's running away shows fear or caution, while the dog's running at the nag shows a different reaction. Students distinguish each animal's different feeling."
+    "why": "The sentence names a dog and a nag, so a 'who ran' question can offer the other animal from the sentence as a wrong choice. Only a careful reader can tell which animal ran at the nag."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What did the nag do?",
-    "answer": "ran",
+    "skill": "details.distractors@T0",
+    "prompt": "Who ran at the nag?",
+    "answer": "the dog",
     "lures": [
      [
-      "stopped",
-      "opposite"
+      "the nag",
+      "other-character"
      ],
      [
-      "jumped",
+      "the cat",
       "plausible"
      ],
      [
-      "hid",
+      "the boy",
       "plausible"
      ]
     ],
@@ -208,34 +366,11 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says the nag ran."
-   },
-   {
-    "skill": "characters.who-feels@T0",
-    "prompt": "Who seemed scared?",
-    "answer": "the nag",
-    "lures": [
-     [
-      "the dog",
-      "other-character"
-     ],
-     [
-      "both animals",
-      "opposite"
-     ],
-     [
-      "neither animal",
-      "opposite"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "The nag ran away, which shows fear."
+    "explain": "The sentence says 'The dog ran at the nag,' so the dog is the one who ran at the nag."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -249,11 +384,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The text is one short, decodable sentence. The word 'nag' (an old horse) may be unfamiliar, but it is the author's wording and the sentence is still easy to follow.",
   "questions": [
    {
     "n": 1,
-    "choice": "ran",
+    "choice": "the dog",
     "evidence": [
      "s1"
     ],
@@ -262,44 +397,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "hid",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "jumped",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "stopped",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "the nag",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": false,
-    "levelOk": true,
-    "skillOk": false,
-    "lures": [
-     {
-      "choice": "neither animal",
+      "choice": "the boy",
       "obviousWithoutReading": false
      },
      {
-      "choice": "the dog",
+      "choice": "the cat",
       "obviousWithoutReading": false
      },
      {
-      "choice": "both animals",
+      "choice": "the nag",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Text only states the nag ran; it never states feelings like 'scared' for either animal, so this requires inference not supported directly by the text, and the dog running at it could also arguably indicate the nag was scared, but this is an inference, not a stated fact—risky for this skill tag."
+    "note": "Only the dog ran at the nag. The nag also ran, but it is the one being run at, so it is a fair distractor that tests careful reading. The boy and the cat are plausible animals or people for a simple story, so they are not obviously wrong without reading. The word 'nag' could trip up some readers, but it is the same word as in the text and the question works as a detail check."
    }
   ]
  },
@@ -307,17 +417,8 @@
  "noPassage": [
   {
    "id": "mcguffey-eclectic-primer-t0-035#0",
-   "choice": "ran",
-   "confidence": 0.4,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "mcguffey-eclectic-primer-t0-035#1",
-   "choice": "both animals",
-   "confidence": 0.3,
+   "choice": "the dog",
+   "confidence": 0.35,
    "model": {
     "model": "haiku",
     "effort": "low"

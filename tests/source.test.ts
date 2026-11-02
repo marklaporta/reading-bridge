@@ -12,7 +12,7 @@ const b = bank();
 const T0 = Date.UTC(2026, 0, 5);
 const ctx = (): SessionContext => ({ answered: 0, correct: 0, strands: [], served: new Set(), targets: [] });
 // A T0 skill with both real and AI-written items.
-const node = 'details.find-stated@T0';
+const node = 'details.exact-match@T0';
 const pool = b.byTarget.get(node)!;
 const real = pool.filter((i) => i.origin === 'mined');
 const ai = pool.filter((i) => i.origin !== 'mined' && i.origin !== 'data');

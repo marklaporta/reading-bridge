@@ -1,6 +1,10 @@
 {
  "id": "aesop-for-children-t0-003",
  "band": "T0",
+ "force": [
+  "details.fuzzy-match@T0",
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +101,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The passage states a clear, direct fact about what the tortoise does. A natural question asks what the text says the tortoise carries."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What does the tortoise carry?",
+      "answer": "his house",
+      "lures": [
+       [
+        "his shell",
+        "close"
+       ],
+       [
+        "his food",
+        "plausible"
+       ],
+       [
+        "his family",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says the tortoise carries his house."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "his house",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "his family",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "his shell",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "his food",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "'his shell' is a plausible lure since a tortoise's house is commonly known as its shell, but the text explicitly says 'house', so only one choice matches the stated wording."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t0-003#0",
+     "choice": "his shell",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,29 +206,36 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The passage states a clear, direct fact about what the tortoise does. A natural question asks what the text says the tortoise carries."
+    "why": "The sentence says the Tortoise carries his house on his back. The answer restates 'house' as 'home' without copying the words."
+   },
+   {
+    "skill": "details.distractors@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "Several other things in the sentence (his house, his back, 'you know') can be wrong answers to a question about who carries the house."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What does the tortoise carry?",
-    "answer": "his house",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "What does the Tortoise carry on his back?",
+    "answer": "his home",
     "lures": [
-     [
-      "his shell",
-      "close"
-     ],
      [
       "his food",
       "plausible"
      ],
      [
-      "his family",
+      "a heavy rock",
+      "plausible"
+     ],
+     [
+      "his bed",
       "plausible"
      ]
     ],
@@ -136,10 +243,35 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says the tortoise carries his house."
+    "explain": "The sentence says the Tortoise carries his house on his back, so the answer is his home."
+   },
+   {
+    "skill": "details.distractors@T0",
+    "prompt": "Who carries a house on his back?",
+    "answer": "The Tortoise",
+    "lures": [
+     [
+      "His house",
+      "other-character"
+     ],
+     [
+      "You know",
+      "word-match"
+     ],
+     [
+      "His back",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The Tortoise is the one who carries the house. The house and the back are things in the sentence, and 'you know' is a phrase from it, but none of them does the carrying."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -153,11 +285,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The one-sentence text is simple and suits grade 1. Both questions are answerable from s1.",
   "questions": [
    {
     "n": 1,
-    "choice": "his house",
+    "choice": "his home",
     "evidence": [
      "s1"
     ],
@@ -166,19 +298,44 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "his family",
-      "obviousWithoutReading": true
+      "choice": "his bed",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "his shell",
+      "choice": "a heavy rock",
       "obviousWithoutReading": false
      },
      {
       "choice": "his food",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'his home' paraphrases 'house', so this tests fuzzy matching. The other choices are plausible to someone who has not read the text, but the text supports only home."
+   },
+   {
+    "n": 2,
+    "choice": "The Tortoise",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "His back",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "You know",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "His house",
       "obviousWithoutReading": true
      }
     ],
-    "note": "'his shell' is a plausible lure since a tortoise's house is commonly known as its shell, but the text explicitly says 'house', so only one choice matches the stated wording."
+    "note": "The distractors are phrases taken from the sentence, which fits the distractors skill. A 'who' question makes them the wrong kind of answer, so the item is easy."
    }
   ]
  },
@@ -186,7 +343,16 @@
  "noPassage": [
   {
    "id": "aesop-for-children-t0-003#0",
-   "choice": "his shell",
+   "choice": "his home",
+   "confidence": 0.6,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "aesop-for-children-t0-003#1",
+   "choice": "The Tortoise",
    "confidence": 0.9,
    "model": {
     "model": "haiku",

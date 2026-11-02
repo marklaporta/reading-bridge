@@ -1,6 +1,9 @@
 {
  "id": "aesop-for-children-t0-101",
  "band": "T0",
+ "force": [
+  "details.fuzzy-match@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -162,6 +165,167 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text explicitly states where the lark made her nest: 'in a field of young wheat.'"
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text uses 'made' to describe the lark's action. 'Built' means the same."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "Where did the lark make her nest?",
+      "answer": "in a field of wheat",
+      "lures": [
+       [
+        "in a tree",
+        "plausible"
+       ],
+       [
+        "in a hole",
+        "plausible"
+       ],
+       [
+        "under a bush",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says the lark made her nest in a field of young wheat."
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "Which word means the same as made?",
+      "answer": "built",
+      "lures": [
+       [
+        "found",
+        "opposite"
+       ],
+       [
+        "put",
+        "plausible"
+       ],
+       [
+        "had",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "When the text says the lark 'made' her nest, 'built' means the same thing."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "in a field of wheat",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "in a hole",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "in a tree",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "under a bush",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "built",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "had",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "put",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "found",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "All lures are plausible synonyms for 'made' out of context, so this relies on subtle nuance; still only 'built' fits nest-building precisely."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t0-101#0",
+     "choice": "in a field of wheat",
+     "confidence": 0.65,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "aesop-for-children-t0-101#1",
+     "choice": "built",
+     "confidence": 0.8,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -171,71 +335,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text explicitly states where the lark made her nest: 'in a field of young wheat.'"
-   },
-   {
-    "skill": "words.same-meaning@T0",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The text uses 'made' to describe the lark's action. 'Built' means the same."
+    "why": "The answer to 'where' is stated in s1, and it can be put in other words: 'wheat' becomes 'grain'."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "Where did the lark make her nest?",
-    "answer": "in a field of wheat",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "Where was the lark's nest?",
+    "answer": "in a grain field",
     "lures": [
      [
-      "in a tree",
-      "plausible"
-     ],
-     [
-      "in a hole",
-      "plausible"
-     ],
-     [
-      "under a bush",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "The text says the lark made her nest in a field of young wheat."
-   },
-   {
-    "skill": "words.same-meaning@T0",
-    "prompt": "Which word means the same as made?",
-    "answer": "built",
-    "lures": [
-     [
-      "found",
-      "opposite"
-     ],
-     [
-      "put",
-      "plausible"
-     ],
-     [
-      "had",
+      "in a grass field",
       "close"
+     ],
+     [
+      "in a tall tree",
+      "plausible"
+     ],
+     [
+      "on a hot rock",
+      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "When the text says the lark 'made' her nest, 'built' means the same thing."
+    "explain": "Sentence 1 says the lark made her nest in a field of young wheat, and wheat is a grain."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -249,11 +383,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Single short sentence, simple and suitable for grade 1.",
   "questions": [
    {
     "n": 1,
-    "choice": "in a field of wheat",
+    "choice": "in a grain field",
     "evidence": [
      "s1"
     ],
@@ -262,44 +396,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "in a hole",
+      "choice": "in a tall tree",
       "obviousWithoutReading": false
      },
      {
-      "choice": "in a tree",
+      "choice": "in a grass field",
       "obviousWithoutReading": false
      },
      {
-      "choice": "under a bush",
-      "obviousWithoutReading": false
+      "choice": "on a hot rock",
+      "obviousWithoutReading": true
      }
     ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "built",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "had",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "put",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "found",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "All lures are plausible synonyms for 'made' out of context, so this relies on subtle nuance; still only 'built' fits nest-building precisely."
+    "note": "Wheat is a grain, so 'grain field' paraphrases 'field of young wheat', which fits the fuzzy-match skill. 'Grass field' is a close lure, since wheat is botanically a grass, but a grade 1 reader would not treat it as correct and the text never calls wheat grass. 'Grain' may be a slightly new word for some 6-7 year olds, but it is acceptable. A tree is a plausible place for a bird's nest, so that lure is not obviously wrong without the text."
    }
   ]
  },
@@ -307,17 +416,8 @@
  "noPassage": [
   {
    "id": "aesop-for-children-t0-101#0",
-   "choice": "in a field of wheat",
-   "confidence": 0.65,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "aesop-for-children-t0-101#1",
-   "choice": "built",
-   "confidence": 0.8,
+   "choice": "in a grain field",
+   "confidence": 0.55,
    "model": {
     "model": "haiku",
     "effort": "low"

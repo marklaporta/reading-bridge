@@ -1,6 +1,9 @@
 {
  "id": "aesop-for-children-t0-041",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +100,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states the dog's action: it tried to run away. This is a clear factual detail for a grade 1 reader to find."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What did the dog try to do?",
+      "answer": "run away",
+      "lures": [
+       [
+        "stand still",
+        "opposite"
+       ],
+       [
+        "play with them",
+        "opposite"
+       ],
+       [
+        "hide in a house",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says the dog tried to run away from them."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "run away",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "hide in a house",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "stand still",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "play with them",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t0-041#0",
+     "choice": "run away",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,29 +205,29 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states the dog's action: it tried to run away. This is a clear factual detail for a grade 1 reader to find."
+    "why": "The one sentence says what the Dog tried to do, and the wrong choices reuse other words and actions from the same sentence."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What did the dog try to do?",
+    "skill": "details.distractors@T0",
+    "prompt": "What did the Dog try to do?",
     "answer": "run away",
     "lures": [
      [
-      "stand still",
+      "stay with them",
       "opposite"
      ],
      [
-      "play with them",
+      "run toward them",
       "opposite"
      ],
      [
-      "hide in a house",
+      "bark at them",
       "plausible"
      ]
     ],
@@ -136,10 +235,11 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says the dog tried to run away from them."
+    "explain": "The sentence says the Dog tried to run away from them."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -153,7 +253,7 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Single short sentence with simple words, suitable for grade 1.",
   "questions": [
    {
     "n": 1,
@@ -166,19 +266,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "hide in a house",
+      "choice": "stay with them",
       "obviousWithoutReading": false
      },
      {
-      "choice": "stand still",
+      "choice": "bark at them",
       "obviousWithoutReading": false
      },
      {
-      "choice": "play with them",
+      "choice": "run toward them",
       "obviousWithoutReading": false
      }
     ],
-    "note": ""
+    "note": "The sentence says the Dog tried to run away, so only 'run away' fits. The other choices are plausible without the text, and 'stay with them' and 'run toward them' directly contrast with the answer, so they work as distractors. The question checks a stated detail."
    }
   ]
  },
@@ -186,7 +286,7 @@
  "noPassage": [
   {
    "id": "aesop-for-children-t0-041#0",
-   "choice": "run away",
+   "choice": "run toward them",
    "confidence": 0.3,
    "model": {
     "model": "haiku",

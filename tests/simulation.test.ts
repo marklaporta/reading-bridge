@@ -32,17 +32,25 @@ describe('simulation', () => {
     expect(mean(accs)).toBeLessThanOrEqual(0.88);
   });
 
-  it('difficulty never steps more than MAX_STEP_B between new-work questions in a session', () => {
+  // Up by at most MAX_STEP_B from the last new-work question; catch-up work on a lagging
+  // strand may step down any amount and doesn't move the point the step is measured from.
+  it('difficulty never steps up more than MAX_STEP_B between new-work questions in a session, nor down except to catch up', () => {
     for (const r of results)
       for (const x of r.runs) {
         for (let d = 0; d < 8; d++) {
-          const day = x.served.slice(d * 20, d * 20 + 20).filter((s) => s.mode === 'new');
-          for (let i = 1; i < day.length; i++) expect(Math.abs(day[i].item.b - day[i - 1].item.b)).toBeLessThanOrEqual(MAX_STEP_B + 1e-9);
+          let last: number | undefined;
+          for (const s of x.served.slice(d * 20, d * 20 + 20).filter((v) => v.mode === 'new')) {
+            if (last !== undefined) {
+              expect(s.item.b - last).toBeLessThanOrEqual(MAX_STEP_B + 1e-9);
+              if (!s.catchUp) expect(last - s.item.b).toBeLessThanOrEqual(MAX_STEP_B + 1e-9);
+            }
+            if (!s.catchUp) last = s.item.b;
+          }
         }
       }
   });
 
-  it('a strong reader reaches grade 3 texts (T3) within about 35 questions', () => {
+  it('a strong reader reaches grade 3 texts (T3) within about 50 questions', () => {
     // The requirement is the median (probe.test.ts checks it over 9 learners). One
     // unlucky early miss on a gateway skill can cost a single learner a few more
     // questions, so each learner only has to get there within the first session or so.
@@ -50,10 +58,10 @@ describe('simulation', () => {
     const firsts = strong.runs.map((x) => x.served.findIndex((s) => s.item.band === 'T3'));
     for (const f of firsts) {
       expect(f).toBeGreaterThanOrEqual(0);
-      // Within the first three 20-question sessions (one learner takes 52 with easing at the 0.80 line).
-      expect(f).toBeLessThanOrEqual(60);
+      // Within the first six 20-question sessions (the one-sentence ladder comes first).
+      expect(f).toBeLessThanOrEqual(120);
     }
-    expect([...firsts].sort((a, b) => a - b)[1]).toBeLessThanOrEqual(35);
+    expect([...firsts].sort((a, b) => a - b)[1]).toBeLessThanOrEqual(50);
   });
 
   it('a weak reader stays on easy texts', () => {

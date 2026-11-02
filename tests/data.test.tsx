@@ -61,8 +61,8 @@ describe('given tags and skill availability', () => {
     const { markAvailable } = await import('../src/graph/graph');
     const stored = JSON.stringify(data);
     const item = dataItems[0];
-    const later = 'conventions.commas@T7';
-    expect(NODE[later].available).toBe(false);
+    // Any skill still "coming later" (no items yet).
+    const later = Object.values(NODE).find((n) => !n.available)!.id;
     const raw = {
       passage: b.passages.get(item.passageId)!,
       target: item.target,

@@ -18,7 +18,7 @@ describe('prediction', () => {
   });
 
   it('a new node takes its prior from its prerequisites', () => {
-    expect(estimate({}, 'details.find-stated@T0').theta).toBe(PRIOR_THETA);
+    expect(estimate({}, 'details.exact-match@T0').theta).toBe(PRIOR_THETA);
     const est: Estimates = { 'central.main-idea@T2': { theta: 1.2, variance: 0.3, updatedAt: 0 } };
     const prior = estimate(est, 'central.main-idea@T3');
     expect(prior.theta).toBeGreaterThan(0.5);

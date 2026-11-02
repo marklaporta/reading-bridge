@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-first-reader-t0-123",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +100,167 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states who they want to show the object to."
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence uses action verbs like 'take' and 'show' that have synonyms students can match."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "Who do they want to show it to?",
+      "answer": "mother",
+      "lures": [
+       [
+        "father",
+        "plausible"
+       ],
+       [
+        "teacher",
+        "plausible"
+       ],
+       [
+        "friend",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says 'show it to mother.'"
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "Which word means the same as 'take'?",
+      "answer": "get",
+      "lures": [
+       [
+        "put",
+        "opposite"
+       ],
+       [
+        "hold",
+        "close"
+       ],
+       [
+        "make",
+        "other"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Take and get mean the same thing."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "mother",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "father",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "friend",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "teacher",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "get",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "put",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "hold",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "make",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "With no context for 'it', both 'get' and 'hold' could be defensible synonyms for 'take'."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-first-reader-t0-123#0",
+     "choice": "mother",
+     "confidence": 0.35,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "mcguffey-first-reader-t0-123#1",
+     "choice": "get",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,71 +270,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states who they want to show the object to."
-   },
-   {
-    "skill": "words.same-meaning@T0",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The sentence uses action verbs like 'take' and 'show' that have synonyms students can match."
+    "why": "The one sentence names who they want to show the thing to, and the other words in it (we, it, take) can serve as tempting wrong choices."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "prompt": "Who do they want to show it to?",
     "answer": "mother",
     "lures": [
      [
-      "father",
-      "plausible"
+      "we",
+      "other-character"
      ],
      [
-      "teacher",
-      "plausible"
+      "it",
+      "other-character"
      ],
      [
-      "friend",
-      "plausible"
+      "take",
+      "word-match"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says 'show it to mother.'"
-   },
-   {
-    "skill": "words.same-meaning@T0",
-    "prompt": "Which word means the same as 'take'?",
-    "answer": "get",
-    "lures": [
-     [
-      "put",
-      "opposite"
-     ],
-     [
-      "hold",
-      "close"
-     ],
-     [
-      "make",
-      "other"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "Take and get mean the same thing."
+    "explain": "The sentence says they want to show it to mother."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -197,44 +331,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "father",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "friend",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "teacher",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "get",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": false,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "put",
+      "choice": "it",
       "obviousWithoutReading": true
      },
      {
-      "choice": "hold",
+      "choice": "we",
       "obviousWithoutReading": false
      },
      {
-      "choice": "make",
+      "choice": "take",
       "obviousWithoutReading": true
      }
     ],
-    "note": "With no context for 'it', both 'get' and 'hold' could be defensible synonyms for 'take'."
+    "note": "Only 'mother' is the person they want to show it to. 'it' is a thing and 'take' is an action, so neither answers a 'who' question. 'we' is a person word and is the speaker, so it is a plausible lure for a young reader. The question is short and suits grade 1. It tests finding a detail, though the lures are all words copied from the sentence."
    }
   ]
  },
@@ -243,16 +352,7 @@
   {
    "id": "mcguffey-first-reader-t0-123#0",
    "choice": "mother",
-   "confidence": 0.35,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "mcguffey-first-reader-t0-123#1",
-   "choice": "get",
-   "confidence": 0.85,
+   "confidence": 0.4,
    "model": {
     "model": "haiku",
     "effort": "low"

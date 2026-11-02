@@ -58,7 +58,7 @@ describe('reader profiles', () => {
     expect(ix.profiles.map((p) => p.name)).toEqual(['Reader']);
     const app = loadProfileState(ix.profiles[0].id, s, T0);
     expect(app.totalXp).toBe(3);
-    expect(app.learner.progress['details.find-stated@T0'].status).toBe('reviewing');
+    expect(app.learner.progress['details.exact-match@T0'].status).toBe('developing');
     // The only reader, and the last one: straight in.
     expect(initialReader(ix, null)).toBe(ix.profiles[0].id);
     // Runs once: a second load doesn't make another profile.

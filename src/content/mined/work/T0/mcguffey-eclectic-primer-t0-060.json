@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-eclectic-primer-t0-060",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +100,167 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states what Mary will do."
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The passage uses the word 'get,' which can be matched with synonyms."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What will Mary do?",
+      "answer": "get the eggs",
+      "lures": [
+       [
+        "get the milk",
+        "word-match"
+       ],
+       [
+        "run and play",
+        "plausible"
+       ],
+       [
+        "sit and wait",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says Mary will run and get the eggs."
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "A word that means get:",
+      "answer": "take",
+      "lures": [
+       [
+        "give",
+        "opposite"
+       ],
+       [
+        "put",
+        "close"
+       ],
+       [
+        "see",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says 'get the eggs,' and 'take' means the same."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "get the eggs",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "sit and wait",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "run and play",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "get the milk",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'run and play' and 'get the milk' reuse words from the sentence (run, get) so are not obvious without reading, but still clearly wrong once read."
+     },
+     {
+      "n": 2,
+      "choice": "take",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "put",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "see",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "give",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t0-060#0",
+     "choice": "run and play",
+     "confidence": 0.2,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "mcguffey-eclectic-primer-t0-060#1",
+     "choice": "take",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,71 +270,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states what Mary will do."
-   },
-   {
-    "skill": "words.same-meaning@T0",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The passage uses the word 'get,' which can be matched with synonyms."
+    "why": "The one sentence names a single person (Mary) and also mentions the eggs and two actions (run, get), so the wrong choices can come from the same sentence."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What will Mary do?",
-    "answer": "get the eggs",
+    "skill": "details.distractors@T0",
+    "prompt": "Who will run and get the eggs?",
+    "answer": "Mary",
     "lures": [
      [
-      "get the milk",
-      "word-match"
+      "eggs",
+      "other-character"
      ],
      [
-      "run and play",
-      "plausible"
+      "run",
+      "true-irrelevant"
      ],
      [
-      "sit and wait",
-      "opposite"
+      "get",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says Mary will run and get the eggs."
-   },
-   {
-    "skill": "words.same-meaning@T0",
-    "prompt": "A word that means get:",
-    "answer": "take",
-    "lures": [
-     [
-      "give",
-      "opposite"
-     ],
-     [
-      "put",
-      "close"
-     ],
-     [
-      "see",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "The text says 'get the eggs,' and 'take' means the same."
+    "explain": "Sentence 1 says Mary will run and get the eggs."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -184,11 +318,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Simple one-sentence text suits grade 1. The question asks for a name and the answer is clearly Mary.",
   "questions": [
    {
     "n": 1,
-    "choice": "get the eggs",
+    "choice": "Mary",
     "evidence": [
      "s1"
     ],
@@ -197,44 +331,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "sit and wait",
+      "choice": "get",
       "obviousWithoutReading": true
      },
      {
-      "choice": "run and play",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "get the milk",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "'run and play' and 'get the milk' reuse words from the sentence (run, get) so are not obvious without reading, but still clearly wrong once read."
-   },
-   {
-    "n": 2,
-    "choice": "take",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "put",
+      "choice": "run",
       "obviousWithoutReading": true
      },
      {
-      "choice": "see",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "give",
+      "choice": "eggs",
       "obviousWithoutReading": true
      }
     ],
-    "note": ""
+    "note": "The question asks 'Who', and only Mary is a person. The other choices are verbs or things, so they are a different kind of answer and can be ruled out without reading the text. This means the distractors are weak, though the question still has exactly one defensible answer and tests finding a detail in the sentence."
    }
   ]
  },
@@ -242,17 +351,8 @@
  "noPassage": [
   {
    "id": "mcguffey-eclectic-primer-t0-060#0",
-   "choice": "run and play",
-   "confidence": 0.2,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "mcguffey-eclectic-primer-t0-060#1",
-   "choice": "take",
-   "confidence": 0.9,
+   "choice": "Mary",
+   "confidence": 0.6,
    "model": {
     "model": "haiku",
     "effort": "low"

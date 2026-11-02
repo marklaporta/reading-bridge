@@ -2,7 +2,8 @@
  "id": "velveteen-rabbit-t0-001",
  "band": "T0",
  "force": [
-  "words.same-meaning@T0"
+  "details.fuzzy-match@T0",
+  "details.distractors@T0"
  ],
  "previous": [
   {
@@ -196,6 +197,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence uses 'stretched', a less common word, and the meaning 'reached out' is clear from the context of the Boy reaching out his hands."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "Which word means the same as \"stretched\" here?",
+      "answer": "reached",
+      "lures": [
+       [
+        "closed",
+        "opposite"
+       ],
+       [
+        "yawned",
+        "plausible"
+       ],
+       [
+        "pulled",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The Boy stretched out his hands, which means he reached out his hands."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The one-sentence text is simple and suits grade 1.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "reached",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "closed",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "pulled",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "yawned",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "\"Stretched out his hands\" means reached them out, so \"reached\" is the only synonym. \"Yawned\" fits a waking scene but doesn't mean the same as stretched. \"Closed\" and \"pulled\" are different actions. All the choices are common words a grade 1 reader knows, and the question tests meaning in context."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "velveteen-rabbit-t0-001#0",
+     "choice": "pulled",
+     "confidence": 0.4,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -205,40 +302,72 @@
   },
   "skills": [
    {
-    "skill": "words.same-meaning@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence uses 'stretched', a less common word, and the meaning 'reached out' is clear from the context of the Boy reaching out his hands."
+    "why": "The sentence says the Boy sat up in bed, so the answer can be given in other words."
+   },
+   {
+    "skill": "details.distractors@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence names several actions, so the wrong choices can come from it: sitting up and stretching his hands."
    }
   ],
   "questions": [
    {
-    "skill": "words.same-meaning@T0",
-    "prompt": "Which word means the same as \"stretched\" here?",
-    "answer": "reached",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "What did the Boy do in bed?",
+    "answer": "He got upright",
     "lures": [
      [
-      "closed",
+      "He lay back down",
       "opposite"
      ],
      [
-      "yawned",
+      "He ate breakfast",
       "plausible"
      ],
      [
-      "pulled",
-      "close"
+      "He hid away",
+      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The Boy stretched out his hands, which means he reached out his hands."
+    "explain": "The sentence says he sat up in bed, which means he got upright."
+   },
+   {
+    "skill": "details.distractors@T0",
+    "prompt": "What did he do with his hands?",
+    "answer": "Reached them out",
+    "lures": [
+     [
+      "Sat up straight",
+      "true-irrelevant"
+     ],
+     [
+      "Pulled up blanket",
+      "plausible"
+     ],
+     [
+      "Hid under sheets",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says he stretched out his hands, which means he reached them out."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -252,11 +381,36 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The one-sentence text is simple and suits grade 1.",
+  "appropriateNote": "One short sentence supports both questions. Q1 uses 'upright', which may be too hard for grade 1.",
   "questions": [
    {
     "n": 1,
-    "choice": "reached",
+    "choice": "He got upright",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": false,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "He ate breakfast",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He lay back down",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He hid away",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'Got upright' paraphrases 'sat up', so it does test fuzzy matching. The word 'upright' is probably above a 6-7 year old's level. 'He sat up' would be easier, but it would copy the text and so not test paraphrase. Consider 'He got up straight' or similar simpler wording."
+   },
+   {
+    "n": 2,
+    "choice": "Reached them out",
     "evidence": [
      "s1"
     ],
@@ -265,19 +419,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "closed",
+      "choice": "Pulled up blanket",
       "obviousWithoutReading": false
      },
      {
-      "choice": "pulled",
+      "choice": "Hid under sheets",
       "obviousWithoutReading": false
      },
      {
-      "choice": "yawned",
-      "obviousWithoutReading": false
+      "choice": "Sat up straight",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "\"Stretched out his hands\" means reached them out, so \"reached\" is the only synonym. \"Yawned\" fits a waking scene but doesn't mean the same as stretched. \"Closed\" and \"pulled\" are different actions. All the choices are common words a grade 1 reader knows, and the question tests meaning in context."
+    "note": "'Reached them out' paraphrases 'stretched out his hands'. 'Sat up straight' is what the Boy did with his body, not his hands, so it is a different kind of answer. It is a fair lure but fairly easy to rule out. Q2 gives away part of Q1's answer ('sat up'), but that is minor."
    }
   ]
  },
@@ -285,8 +439,17 @@
  "noPassage": [
   {
    "id": "velveteen-rabbit-t0-001#0",
-   "choice": "pulled",
-   "confidence": 0.4,
+   "choice": "He got upright",
+   "confidence": 0.55,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "velveteen-rabbit-t0-001#1",
+   "choice": "Reached them out",
+   "confidence": 0.6,
    "model": {
     "model": "haiku",
     "effort": "low"

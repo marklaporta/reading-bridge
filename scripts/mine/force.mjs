@@ -51,6 +51,9 @@ const story = (p) => !['burgess-bird-book', 'burgess-animal-book'].includes(p.bo
 
 /** Skill, how many passages to try, whether a passage can serve it, and how well (higher first). */
 const TARGETS = [
+  // (0) The one-sentence ladder at T0 (graph.ts): other words, then wrong choices from the sentence.
+  ['details.fuzzy-match@T0', 96, () => true, (s) => (s.split(/\s+/).length >= 5 ? s.split(/\s+/).length : 0)],
+  ['details.distractors@T0', 130, () => true, (s) => count(/\b[A-Z][a-z]+\b/g, s.replace(/^\W*\w+/, '')) + count(/\b(and|but|;)\b|;/g, s) * 2],
   // (1) Served from templates only, or under 8 real items.
   ['characters.who-feels@T0', 24, () => true, (s) => count(FEEL, s)],
   ['words.same-meaning@T0', 24, () => true, (s) => longWords(s, 6)],
