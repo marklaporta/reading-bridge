@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { bank } from '../src/engine/items';
 import { applyAnswer, EVIDENCE, gatesHeld, satisfied, type ProgressMap } from '../src/engine/srs';
-import { bandIndex, embedded, FOUNDATIONAL, NODE, NODES } from '../src/graph/graph';
+import { bandIndex, embedded, FOUNDATIONAL, levelNode, NODE, NODES, T2_BRIDGE } from '../src/graph/graph';
 import { emptyLearner, recordAnswer } from '../src/engine/learner';
 import { candidates, NEW_P, nextBlock, type SessionContext } from '../src/engine/scheduler';
 import { makeLearner, runDays } from './helpers/sim';
@@ -142,7 +142,7 @@ describe('foundational skills (graph.ts FOUNDATIONAL)', () => {
     const T = Date.UTC(2026, 0, 5);
     const full: ProgressMap = Object.fromEntries(NODES.filter((n) => n.available).map((n) => {
       const p = applyAnswer({}, b.byTarget.get(n.id)![0], true, T, {}, b).progress[n.id];
-      return [n.id, { ...p, status: 'reviewing', correct: 20, passages: ['a', 'b'], due: T + 86_400_000 }];
+      return [n.id, { ...p, status: 'reviewing', correct: 20, passages: ['a', 'b'], recentTarget: [true, true], due: T + 86_400_000 }];
     }));
     for (const n of NODES.filter((n) => n.available)) {
       const progress: ProgressMap = { ...full, [n.id]: { ...full[n.id], status: 'developing', correct: 1, record: [true] } };
@@ -168,12 +168,15 @@ describe('foundational skills (graph.ts FOUNDATIONAL)', () => {
     const T = Date.UTC(2026, 0, 5);
     const all = NODES.filter((n) => n.available);
     // Everything developed...
-    const full: ProgressMap = Object.fromEntries(all.map((n) => [n.id, { status: 'reviewing', firstSeenAt: T, lastPracticed: T, correct: 9, passages: ['a', 'b'], attemptsTarget: 9, seenTarget: 9, seenComponent: 0, intervalDays: 1, due: T + 9 * 86_400_000, lastReviewAt: T, passedGaps: [], consecutiveMisses: 0, implicitCredit: 0, speed: 1 }]));
+    const full: ProgressMap = Object.fromEntries(all.map((n) => [n.id, { status: 'reviewing', firstSeenAt: T, lastPracticed: T, correct: 9, passages: ['a', 'b'], recentTarget: [true, true], attemptsTarget: 9, seenTarget: 9, seenComponent: 0, intervalDays: 1, due: T + 9 * 86_400_000, lastReviewAt: T, passedGaps: [], consecutiveMisses: 0, implicitCredit: 0, speed: 1 }]));
     let checked = 0;
     for (const f of all.filter((n) => n.foundational)) {
       // ...except this foundational skill, back to developing with too little evidence.
       const progress = { ...full, [f.id]: { ...full[f.id], status: 'developing' as const, correct: 1, record: [true] } };
       for (const m of all) {
+        // Bridge practice opens on T2 literal understanding alone; its supporting
+        // links guide questions without introducing another foundational ladder.
+        if ((T2_BRIDGE as readonly string[]).includes(m.id) && f.id !== levelNode('T2')) continue;
         const w = embedded(m.id).get(f.id);
         if (!w || bandIndex(m.band) < bandIndex(f.band) || embedded(f.id).has(m.id)) continue;
         expect(gatesHeld(m.id, progress, {}, b, T), `${m.id} waits for ${f.id}`).toBe(false);

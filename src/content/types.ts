@@ -22,7 +22,7 @@ export interface Sentence {
   role?: 'heading' | 'caption';
 }
 
-/** A real data table (US federal data) shown with a passage. */
+/** A sourced table shown with a passage (federal data or facts from public-domain text). */
 export interface DataTable {
   id: string;
   title: string;

@@ -9,6 +9,7 @@ import excluded from '../content/mined/excluded.json';
 import data from '../content/data/bank.json';
 import grammar from '../content/grammar/bank.json';
 import strategy from '../content/strategy/bank.json';
+import bridge from '../content/bridge/bank.json';
 import { generateLesson, LESSONS } from '../content/generator';
 import { allPassageItems, type PassageItem } from '../content/passages';
 import { ACTION_CUES } from '../content/actions';
@@ -404,6 +405,7 @@ function passageItems(): RawItem[] {
 
 interface MinedPassage {
   id: string;
+  sourcePassageId?: string;
   band: Band;
   title: string;
   author: string;
@@ -412,6 +414,9 @@ interface MinedPassage {
   paragraphs: string[][];
   words: number;
   fk?: number;
+  /** Editorial reading aids for an unchanged public-domain excerpt. */
+  heading?: string;
+  table?: DataTable;
   /** A pair for cross-text questions: two titled texts instead of paragraphs (sentence ids a-sN, b-sN). */
   texts?: { title: string; author: string; sourceUrl: string; paragraphs: string[][] }[];
 }
@@ -433,11 +438,12 @@ export const EXCLUDED = new Set(Object.keys((excluded as { passages: Record<stri
 // Test-strategy questions (scripts/strategy) are real-text items in the same format,
 // on mined passages (or SAT-length cuts of them), so they load with the mined bank.
 const STRATEGY = strategy as unknown as { passages: MinedPassage[]; items: MinedItem[] };
+const BRIDGE = bridge as unknown as { passages: MinedPassage[]; items: MinedItem[] };
 const MINED_ALL = mined as unknown as { passages: MinedPassage[]; items: MinedItem[] };
 const MINED_IDS = new Set(MINED_ALL.passages.map((p) => p.id));
 const MINED = {
-  passages: [...MINED_ALL.passages, ...STRATEGY.passages.filter((p) => !MINED_IDS.has(p.id))].filter((p) => !EXCLUDED.has(p.id)),
-  items: [...MINED_ALL.items, ...STRATEGY.items].filter((i) => !EXCLUDED.has(i.passageId)),
+  passages: [...MINED_ALL.passages, ...STRATEGY.passages.filter((p) => !MINED_IDS.has(p.id)), ...BRIDGE.passages].filter((p) => !EXCLUDED.has(p.id)),
+  items: [...MINED_ALL.items, ...STRATEGY.items, ...BRIDGE.items].filter((i) => !EXCLUDED.has(i.passageId)),
 };
 // Real-text items make a skill available (including ones above T3) once there are
 // enough of them to practise and check it; fewer would make the skill a bottleneck.
@@ -462,22 +468,23 @@ function minedItems(): RawItem[] {
       return { t, paragraphs: t.paragraphs.map((para) => para.map((text) => ({ id: `${prefix}s${++n}`, text }))) };
     });
     const paragraphs = parts.flatMap((x) => x.paragraphs);
-    const sentences = paragraphs.flat();
+    const sentences = [...(p.heading ? [{ id: 'heading', text: p.heading, role: 'heading' as const }] : []), ...paragraphs.flat()];
     const rng = makeRng([...m.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7));
     const all: Choice[] = [{ text: m.answer }, ...m.lures.map(([text, lure]) => ({ text, lure }))];
     const choices = shuffle(rng, all);
     const evidenceParagraphs = m.evidence.map((e) => paragraphs.findIndex((para) => para.some((s) => s.id === e)) + 1);
     return [
       {
-        passage: { id: p.id, originalId: p.id, band: p.band, words: p.words, origin: 'mined' as const, sourceUrl: p.sourceUrl ?? texts[0].sourceUrl, fk: p.fk },
+        passage: { id: p.id, originalId: p.sourcePassageId ?? p.id, band: p.band, words: p.words, origin: 'mined' as const, sourceUrl: p.sourceUrl ?? texts[0].sourceUrl, fk: p.fk },
         target: m.target,
         evidenceParagraphs,
         question: {
           sentences,
           sections: parts.map((x) => ({
             title: `${x.t.title}, ${x.t.author}`,
-            sentenceIds: x.paragraphs.flat().map((s) => s.id),
+            sentenceIds: [...(p.heading ? ['heading'] : []), ...x.paragraphs.flat().map((s) => s.id)],
             paragraphs: x.paragraphs.map((para) => para.map((s) => s.id)),
+            ...(p.table ? { table: p.table } : {}),
             numbered: /paragraph/i.test(m.prompt),
           })),
           prompt: m.prompt,

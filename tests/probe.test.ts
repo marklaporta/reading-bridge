@@ -61,10 +61,9 @@ describe('placement probe', () => {
     expect(NODE[id!].step === 'find-stated' || NODE[id!].step === 'key-details').toBe(true);
   });
 
-  it('a strong reader reaches grade 3 texts in about 50 questions (median of 9 learners)', () => {
-    const firsts = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((s) => runDays(makeLearner(4.5, s * 101), 3, 20).served.findIndex((v) => v.item.band === 'T3'));
-    // Measured: 7 of 9 within 60 questions, median index 43 with the 85% literal-understanding bar.
-    expect(firsts.filter((f) => f >= 0).length).toBeGreaterThanOrEqual(5);
-    expect(median(firsts.map((f) => (f < 0 ? Infinity : f)))).toBeLessThanOrEqual(55);
-  });
+  it('strong readers reach T3 after demonstrating the short-text demands (median of 9 learners)', () => {
+    const firsts = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((s) => runDays(makeLearner(4.5, s * 101), 8, 20).served.findIndex((v) => v.item.band === 'T3'));
+    expect(firsts.filter((f) => f >= 0).length).toBeGreaterThanOrEqual(8);
+    expect(median(firsts.map((f) => (f < 0 ? Infinity : f + 1)))).toBeLessThanOrEqual(80);
+  }, 120_000);
 });

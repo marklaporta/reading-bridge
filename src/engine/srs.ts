@@ -27,7 +27,7 @@
 // An item's encompassed nodes (the same skill on an easier text) take a right answer as
 // a review when due. Low-weight components give implicit review credit; a node that learns slowly
 // (speed < 1) only accepts reviews where it is the target.
-import { BANDS, bandIndex, DEPENDENTS, embedded, gates, levelNode, NODE, NODES } from '../graph/graph';
+import { BANDS, bandIndex, DEPENDENTS, embedded, gates, levelNode, NODE, NODES, T2_BRIDGE } from '../graph/graph';
 import type { Bank, Item } from './items';
 import { standardP, type Estimates } from './model';
 
@@ -476,6 +476,14 @@ export function reachedBand(progress: ProgressMap, estimates: Estimates, bank: B
   return best;
 }
 
+/** Short-text practice before T3: two of the last five target answers right in each demand.
+ * This is exposure with success, not mastery; ordinary development and review bars
+ * still apply. Components and placement cannot supply the target answers.
+ */
+export const BRIDGE_RIGHT = 2;
+export const bridgePracticeHeld = (id: string, progress: ProgressMap) => (progress[id]?.recentTarget ?? []).filter(Boolean).length >= BRIDGE_RIGHT;
+export const bridgePractised = (progress: ProgressMap) => T2_BRIDGE.every((id) => bridgePracticeHeld(id, progress));
+
 /**
  * Whether what a skill needs is there: its gates satisfied and, above T0, literal
  * understanding on the band below (some skills start at a higher band with no gate of
@@ -485,6 +493,10 @@ export function reachedBand(progress: ProgressMap, estimates: Estimates, bank: B
  */
 export function gatesHeld(id: string, progress: ProgressMap, estimates: Estimates, bank: Bank, now: number) {
   const n = NODE[id];
+  // The bridge introduces demands at a length she already understands. Its soft
+  // links must not turn back into gates through the embedded-foundation check.
+  if ((T2_BRIDGE as readonly string[]).includes(id)) return satisfied(levelNode('T2'), progress, estimates, bank, now);
+  if (n.band === 'T3' && !bridgePractised(progress)) return false;
   const bi = bandIndex(n.band);
   const below = bi > 0 ? levelNode(BANDS[bi - 1]) : undefined;
   if (!gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now)) || (below && !satisfied(below, progress, estimates, bank, now))) return false;

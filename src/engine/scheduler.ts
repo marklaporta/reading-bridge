@@ -12,12 +12,12 @@
 // missed probe waits a day before that band is probed again. While the level node has
 // had only a few tries, the probe may also go by what its prerequisites predict, so one
 // early miss can't keep a band shut while she does well below it.
-import { BANDS, bandIndex, embedded, gates, levelNode, NODE, stepsBack } from '../graph/graph';
+import { BANDS, bandIndex, embedded, gates, levelNode, NODE, stepsBack, T2_BRIDGE } from '../graph/graph';
 import type { Bank, Item } from './items';
 import type { LearnerState } from './learner';
 import { estimate, predict } from './model';
 import { pausedNodes, remediationTargets } from './remediation';
-import { DAY, dueReviews, EMBED_FULL, gatesHeld, reachedBand, satisfied, STRONG_WEIGHT, statuses, type Status } from './srs';
+import { bridgePracticeHeld, bridgePractised, DAY, dueReviews, EMBED_FULL, gatesHeld, reachedBand, satisfied, STRONG_WEIGHT, statuses, type Status } from './srs';
 
 export type Mode = 'new' | 'review' | 'remediation';
 
@@ -105,8 +105,8 @@ export const LENGTH_PULL = 0.6;
 const LEAN_ON_REVIEWS = 1;
 export const PROBE_P = 0.7;
 /**
- * Priority of a due review: above any new work (up to 2.15 at T7) so checks are never
- * starved by climbing, below probes (2.5) and remediation (3).
+ * Priority of a due review: above ordinary new work (up to 2.15 at T7), below the
+ * brief T2 bridge introduction (2.4), probes (2.5) and remediation (3).
  */
 const DUE_REVIEW = 2.2;
 /** Penalty for a skill's third question in a row (remediation's priority is 3). */
@@ -119,6 +119,7 @@ const STRUGGLING = 0.04;
 const PROBE_PRIORITY = 2.5;
 /** Up to this many tries on a level node, a probe may also go by its prerequisites. */
 const SECOND_LOOK_TRIES = 3;
+const BRIDGE_PRIORITY = 2.4;
 
 interface Candidate {
   node: string;
@@ -166,6 +167,14 @@ export function adjustTarget(pTarget: number, shift: number, placing: number) {
   return Math.min(0.95, pTarget + delta);
 }
 
+/** Shared by candidates, fallback reviews and passage companions: none may skip
+ * literal understanding before bridge practice, or bridge practice before T3.
+ */
+function bridgeAllowed(id: string, state: LearnerState, bank: Bank, now: number) {
+  if ((T2_BRIDGE as readonly string[]).includes(id)) return satisfied(levelNode('T2'), state.progress, state.estimates, bank, now);
+  return NODE[id].band !== 'T3' || (bridgePractised(state.progress) && satisfied(levelNode('T2'), state.progress, state.estimates, bank, now));
+}
+
 export function candidates(state: LearnerState, bank: Bank, now: number, status = statuses(state.progress, state.estimates, bank, now)): Candidate[] {
   const out = new Map<string, Candidate>();
   const add = (c: Candidate) => {
@@ -206,10 +215,20 @@ export function candidates(state: LearnerState, bank: Bank, now: number, status 
     add({ node: id, mode: 'new', pTarget: NODE[id].foundationBar ?? NEW_P, priority: 0.4 + CLIMB * Math.min(need, nextBand) });
   }
   balanceStrands([...out.values()], state, bank, now, status);
+  // Meet the short-text demands before unrelated T2 breadth. Stop the boost once
+  // each has its practice; remediation and placement keep higher priorities.
+  if (satisfied(levelNode('T2'), state.progress, state.estimates, bank, now) && !bridgePractised(state.progress)) {
+    for (const id of T2_BRIDGE) {
+      if (paused.has(id) || bridgePracticeHeld(id, state.progress)) continue;
+      add({ node: id, mode: 'new', pTarget: NEW_P, priority: BRIDGE_PRIORITY });
+    }
+  }
   // Beside, not instead of, the node's own candidate: a probe the node isn't ready for mustn't hide it.
   const probe = probeNode(state, bank, now);
   const probes: Candidate[] = probe && !paused.has(probe) ? [{ node: probe, mode: 'new', pTarget: 0.85, priority: PROBE_PRIORITY, probe: true }] : [];
-  return [...out.values(), ...probes];
+  // Apply the bridge rule to every route, including gateway boosts on started work,
+  // remediation steps and saved reviews. Earlier-band gateway behavior stays intact.
+  return [...out.values(), ...probes].filter((c) => bridgeAllowed(c.node, state, bank, now));
 }
 
 /** The highest band where literal understanding is satisfied (-1 before T0's). */
@@ -325,6 +344,9 @@ export function probeNode(state: LearnerState, bank: Bank, now: number): string 
   if (!NODE[id]?.available) return undefined;
   // As for opening any skill above T0 (srs.ts statuses): literal understanding on the band below first.
   if (next > 0 && !satisfied(levelNode(BANDS[next - 1]), state.progress, state.estimates, bank, now)) return undefined;
+  // Placement can test the next band's foundations, but first meet the new demands
+  // on short text. Keep earlier-band placement behavior unchanged.
+  if (next === 3 && !bridgePractised(state.progress)) return undefined;
   if (p?.probedAt !== undefined && now - p.probedAt < DAY) {
     // After a miss, no clock: try again as soon as the evidence since the miss says so,
     // PROBE_RETRY_AFTER more answers with at least RETRY_ACCURACY of them right. A reader
@@ -362,6 +384,7 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
   // extra practice too (not a review pass unless due), so raised targets can actually be met.
   if (relaxed || shift >= STRUGGLING) {
     for (const [id, s] of Object.entries(status)) {
+      if (!bridgeAllowed(id, state, bank, now)) continue;
       if ((s === 'reviewing' || s === 'confirmed') && !cands.some((c) => c.node === id)) cands.push({ node: id, mode: 'review', pTarget: REVIEW_P, priority: relaxed ? 0 : LEAN_ON_REVIEWS });
     }
   }
@@ -479,7 +502,7 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
   let newB = best.cand.mode === 'new' && !best.cand.catchUp ? best.item.b : ctx.lastNewB;
   const candByNode = new Map(cands.filter((c) => !c.probe).map((c) => [c.node, c]));
   const companions = (bank.byPassage.get(best.item.passageId) ?? [])
-    .filter((i) => !used.has(i.target) && sourceOf(i) !== undefined)
+    .filter((i) => !used.has(i.target) && sourceOf(i) !== undefined && bridgeAllowed(i.target, state, bank, now))
     .map((i) => {
       const c = candByNode.get(i.target);
       const s: Status | undefined = status[i.target];

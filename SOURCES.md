@@ -1950,3 +1950,46 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `burgess-bird-book-t2-020` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 
 <!-- end mined passages -->
+
+## Short texts before longer T3 passages
+
+[src/content/bridge/bank.json](src/content/bridge/bank.json) adds 100 manually written questions on 30 public-domain excerpt sets. Each demand has at least 20 questions on 10 passages (40 questions on 10 opinion pairs). The prose or combined pair is 60–109 words; headings and six small tables are editorial reading aids, with table facts transcribed from the accompanying excerpt. No passage is AI-written or retold.
+
+The opinion pairs include verse, moral advice, and narrated viewpoints. When two views come from one work (John and Tom, for example), their sections identify the excerpts and the same source author; they are not presented as independent authors. Text A and Text B labels are editorial. Questions distinguish opinions and facts, find reasons in each text, and compare views.
+
+The original wording was checked against the local corpus editions. Excerpts omit surrounding material, lesson numbers and printed page headers; line breaks and quotation typography are normalized. The only word correction is the evident transcription typo “Don not” → “Do not” in *Don’t Wake the Baby*. *The Little Rill* uses the contents-page title (the body heading reads “The Little Hill”). Headings and table cells are new summaries, not quotations or original tables. The chosen excerpts were screened for violence, frightening situations and unkind behavior; every question was checked for a unique supported answer, plausible text-ruled-out alternatives, and the shared choice, giveaway and length rules.
+
+All source editions below are public domain in the USA, as recorded in the corpus manifest. The existing mined collection gates and overrides remain unchanged.
+
+| Passage id | Excerpt / edition | Source locator |
+| --- | --- | --- |
+| `bridge-burgess-bird-book-t2-016` | [The Burgess Bird Book for Children, Thornton W. Burgess](https://www.gutenberg.org/ebooks/3074) | burgess-bird-book-t2-016 |
+| `bridge-burgess-bird-book-t2-018` | [The Burgess Bird Book for Children, Thornton W. Burgess](https://www.gutenberg.org/ebooks/3074) | burgess-bird-book-t2-018 |
+| `bridge-burgess-bird-book-t2-024` | [The Burgess Bird Book for Children, Thornton W. Burgess](https://www.gutenberg.org/ebooks/3074) | burgess-bird-book-t2-024 |
+| `bridge-burgess-bird-book-t2-026` | [The Burgess Bird Book for Children, Thornton W. Burgess](https://www.gutenberg.org/ebooks/3074) | burgess-bird-book-t2-026 |
+| `bridge-burgess-bird-book-t2-008` | [The Burgess Bird Book for Children, Thornton W. Burgess](https://www.gutenberg.org/ebooks/3074) | burgess-bird-book-t2-008 |
+| `bridge-fifty-famous-people-t2-021` | [Fifty Famous People: A Book of Short Stories, James Baldwin](https://www.gutenberg.org/ebooks/6168) | fifty-famous-people-t2-021 |
+| `bridge-fifty-famous-people-t2-017` | [Fifty Famous People: A Book of Short Stories, James Baldwin](https://www.gutenberg.org/ebooks/6168) | fifty-famous-people-t2-017 |
+| `bridge-burgess-animal-book-t2-001` | [The Burgess Animal Book for Children, Thornton W. Burgess](https://www.gutenberg.org/ebooks/2441) | burgess-animal-book-t2-001 |
+| `bridge-burgess-bird-book-t2-023` | [The Burgess Bird Book for Children, Thornton W. Burgess](https://www.gutenberg.org/ebooks/3074) | burgess-bird-book-t2-023 |
+| `bridge-fifty-famous-people-t2-043` | [Fifty Famous People: A Book of Short Stories, James Baldwin](https://www.gutenberg.org/ebooks/6168) | fifty-famous-people-t2-043 |
+| `bridge-fox-grapes` | [The Aesop for Children, Aesop](https://www.gutenberg.org/ebooks/19994) | aesop-for-children-t2-003 |
+| `bridge-jenny-nest` | [The Burgess Bird Book for Children, Thornton W. Burgess](https://www.gutenberg.org/ebooks/3074) | burgess-bird-book-t2-005 |
+| `bridge-star` | [The Little Star, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14668) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-clouds` | [The Clouds, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14668) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-rill` | [The Little Rill, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14668) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-leaves` | [The Wind and the Leaves, George Cooper](https://www.gutenberg.org/ebooks/14668) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-snow` | [A Snowstorm, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14668) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-clock` | [The Kitchen Clock, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14668) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-bee` | [The Song of the Bee, Marian Douglas](https://www.gutenberg.org/ebooks/14668) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-pair-work` | [Text A: At Work, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14668); [Text B: The Song of the Bee, Marian Douglas](https://www.gutenberg.org/ebooks/14668) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-pair-rain` | [Text A: Rain and Bread, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14766); [Text B: The Clouds, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14668) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-pair-beauty` | [Text A: Beautiful Faces, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14668); [Text B: Mocker’s View, Thornton W. Burgess](https://www.gutenberg.org/ebooks/3074) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-pair-learning` | [Text A: Persevere, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14766); [Text B: I Will Think of It, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14766) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-pair-toys` | [Text A: John’s Toys, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14766); [Text B: Tom’s Toys, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14766) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-pair-waking` | [Text A: Don’t Wake the Baby, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14668); [Text B: Birdie’s Morning Song, George Cooper](https://www.gutenberg.org/ebooks/14668) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-pair-nests` | [Text A: A Soft Nest, Thornton W. Burgess](https://www.gutenberg.org/ebooks/3074); [Text B: A Spare Nest, Thornton W. Burgess](https://www.gutenberg.org/ebooks/3074) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-pair-gifts` | [Text A: Flowers for Grandma, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14640); [Text B: John’s Own Work, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14766) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-pair-thinking` | [Text A: The Crow’s Idea, Aesop](https://www.gutenberg.org/ebooks/19994); [Text B: I Will Think of It, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14766) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-pair-time` | [Text A: What the Minutes Say, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14766); [Text B: At Work, William Holmes McGuffey (editor)](https://www.gutenberg.org/ebooks/14668) | Named lesson/poem; excerpt cuts recorded in bank |
+| `bridge-longfellow-writing` | [Fifty Famous People: A Book of Short Stories, James Baldwin](https://www.gutenberg.org/ebooks/6168) | fifty-famous-people-t2-004, fifty-famous-people-t2-005 |

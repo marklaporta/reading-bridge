@@ -2,6 +2,9 @@
 // with the same conjunctive model the engine assumes.
 import { describe, expect, it } from 'vitest';
 import { MAX_STEP_B } from '../src/engine/scheduler';
+import { bank } from '../src/engine/items';
+import { BRIDGE_RIGHT } from '../src/engine/srs';
+import { T2_BRIDGE } from '../src/graph/graph';
 import { makeLearner, runDays } from './helpers/sim';
 
 const LEARNERS = [
@@ -12,7 +15,7 @@ const LEARNERS = [
 const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length;
 
 const results = LEARNERS.map(([name, level]) => {
-  const runs = [1, 2, 3].map((s) => runDays(makeLearner(level, s * 101), 8, 20));
+  const runs = Array.from({ length: 40 }, (_, i) => runDays(makeLearner(level, (i + 1) * 101), 8, 20));
   return { name, runs };
 });
 
@@ -23,7 +26,6 @@ describe('simulation', () => {
     expect(mean(ps)).toBeLessThan(0.85);
   });
 
-  // Measured mean: 0.8729 with the expanded foundations and per-skill bars.
   it('sessions land at 82 to 88% on average', () => {
     const accs = results.flatMap((r) =>
       r.runs.flatMap((x) => Array.from({ length: 8 }, (_, d) => x.served.slice(d * 20, d * 20 + 20)).filter((s) => s.length).map((s) => s.filter((q) => q.correct).length / s.length)),
@@ -50,15 +52,37 @@ describe('simulation', () => {
       }
   });
 
-  it('a strong reader reaches grade 3 texts (T3) within about 50 questions', () => {
-    // The requirement is the median (probe.test.ts checks it over 9 learners). One
-    // unlucky early miss on a gateway skill can cost a single learner a few more
-    // questions, so each learner only has to get there within the first session or so.
+  it('strong readers reach T3 by question 80 at the median, with at most a few non-reachers', () => {
     const strong = results.find((r) => r.name === 'strong')!;
-    const firsts = strong.runs.map((x) => x.served.findIndex((s) => s.item.band === 'T3')).map((f) => (f < 0 ? Infinity : f));
-    // Measured first indices: 41, 40, 43 with the 85% literal-understanding bar.
-    expect([...firsts].sort((a, b) => a - b)[0]).toBeLessThanOrEqual(50);
-    expect([...firsts].sort((a, b) => a - b)[1]).toBeLessThanOrEqual(50);
+    const firsts = strong.runs.map((x) => x.served.findIndex((s) => s.item.band === 'T3'));
+    const sorted = firsts.map((f) => f < 0 ? Infinity : f + 1).sort((a, b) => a - b);
+    expect((sorted[19] + sorted[20]) / 2).toBeLessThanOrEqual(80);
+    expect(firsts.filter((f) => f < 0).length).toBeLessThanOrEqual(3);
+  });
+
+  it('the bridge does not reduce average readers’ entry to T2 compared with main', () => {
+    const average = results.find((r) => r.name === 'average')!;
+    expect(average.runs.filter((x) => !x.served.some((s) => s.item.band === 'T2')).length).toBeLessThanOrEqual(20);
+  });
+
+  it('every T3 entrant has answered each bridge demand correctly on short T2 texts first', () => {
+    const b = bank();
+    let entrants = 0;
+    for (const { runs } of results) for (const run of runs) {
+      const first = run.served.findIndex((v) => v.item.band === 'T3');
+      if (first < 0) continue;
+      entrants++;
+      for (const id of T2_BRIDGE) {
+        const right = run.served.slice(0, first).filter((v) => v.item.target === id && v.correct);
+        expect(right.length, id).toBeGreaterThanOrEqual(BRIDGE_RIGHT);
+        for (const v of right) {
+          expect(v.item.band).toBe('T2');
+          expect(b.passages.get(v.item.passageId)!.words).toBeGreaterThanOrEqual(60);
+          expect(b.passages.get(v.item.passageId)!.words).toBeLessThanOrEqual(120);
+        }
+      }
+    }
+    expect(entrants).toBeGreaterThanOrEqual(37);
   });
 
   it('a weak reader stays on easy texts', () => {

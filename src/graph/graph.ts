@@ -10,11 +10,12 @@
 //   at T0 and T1, details.key-details from T2), the shared text-level factor that every
 //   skill at a band leans on. Literal understanding in turn rests on the foundations:
 //   word meanings, who a pronoun means, linking words and long sentences.
+//   At T3, SRS also checks practice of new text demands on short T2 passages.
 // Ids are stable, like the old lesson ids: never rename one once published. A change
 // to ids bumps GRAPH_VERSION and goes in scripts/mine/node-map.json.
 
 /** Bump when node ids change; mined work files record the version they were tagged against. */
-export const GRAPH_VERSION = 2;
+export const GRAPH_VERSION = 3;
 
 export const BANDS = ['T0', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] as const;
 export type Band = (typeof BANDS)[number];
@@ -129,8 +130,9 @@ const STEPS: Record<Strand, StepDef[]> = {
   words: [
     { key: 'same-meaning', name: 'Words that mean the same', description: 'Match a word to one that means the same.', tip: '“Glad” means happy. Pick the word that means the same.', from: 'T0', to: 'T7', tier: 0, needs: [['details.exact-match', 0.5]] },
     { key: 'word-parts', name: 'Word parts', description: 'Use a prefix, suffix or root (un-, re-, -ful, -less) to work out what a word means.', tip: 'Un- means not. -ful means full of. Break the word into parts.', from: 'T1', to: 'T4', tier: 1, needs: [['words.same-meaning', 0.4]] },
-    { key: 'non-literal', name: 'Phrases that don’t mean what they say', description: 'Work out what an idiom, simile or metaphor really means.', tip: 'Some phrases don’t mean what the words say. Read the next sentence for help.', from: 'T1', to: 'T6', tier: 1, needs: [['words.same-meaning', 0.4], ['words.context-clues', 0.3], ['infer.figure-out', 0.3], ['infer.strongest-inference', 0.3]] },
+    { key: 'non-literal', name: 'Phrases that don’t mean what they say', description: 'Work out what an idiom, simile, metaphor or personification means in a passage.', tip: 'Some phrases don’t mean what the words say. Read the next sentence for help.', from: 'T1', to: 'T6', tier: 1, needs: [['words.same-meaning', 0.4], ['words.context-clues', 0.3], ['infer.figure-out', 0.3], ['infer.strongest-inference', 0.3]] },
     { key: 'context-clues', name: 'Clues to new words', description: 'Use the sentences around a new word to work out its meaning.', tip: 'Read the sentences around a new word. They tell you what it means.', from: 'T2', to: 'T5', tier: 2, needs: [['words.same-meaning', 0.4], ['sentences.sentence-meaning', 0.3]] },
+    { key: 'harder-context', name: 'Harder words in short texts', description: 'Use context to explain unfamiliar, more advanced words before reading longer passages.', tip: 'Look for a nearby clue that explains the new word.', from: 'T2', to: 'T2', tier: 3, needs: [['words.context-clues', 0.3]] },
     { key: 'multiple-meaning', name: 'Which meaning fits', description: 'Choose what a word with several meanings means as it is used in the text ("most nearly means").', tip: 'Many words have more than one meaning. Try each choice in the sentence.', from: 'T3', to: 'T7', tier: 2, needs: [['words.context-clues', 0.5], ['sentences.sentence-meaning', 0.3]], sat: 'Words in Context' },
     { key: 'precise-word', name: 'The most precise word', description: 'Choose the word or phrase that completes a sentence most logically and precisely.', tip: 'Read the whole text first. Which word fits exactly what it is saying?', from: 'T5', to: 'T7', tier: 3, needs: [['words.multiple-meaning', 0.4], ['words.context-clues', 0.3], ['sentences.sentence-meaning', 0.3]], sat: 'Words in Context' },
     { key: 'word-choice', name: 'Word choice and tone', description: 'Tell how an author’s words shape meaning and tone.', tip: 'Why did the author pick this word and not another?', from: 'T5', to: 'T7', tier: 3, needs: [['words.context-clues', 0.5], ['words.non-literal', 0.3], ['words.multiple-meaning', 0.3], ['pov.author-purpose', 0.3]] },
@@ -154,7 +156,7 @@ const STEPS: Record<Strand, StepDef[]> = {
     { key: 'modifiers', name: 'Describing words in place', description: 'Choose the order that puts a describing phrase next to what it describes.', tip: 'Who is doing the describing phrase? Put that person or thing right after it.', from: 'T5', to: 'T7', tier: 3, needs: [['sentences.sentence-meaning', 0.4], ['conventions.agreement', 0.3]], sat: 'Form, Structure, and Sense' },
   ],
   structure: [
-    { key: 'text-features', name: 'Headings and bold words', description: 'Use headings, bold words, labels, a table of contents or a glossary in a fact text.', tip: 'Fact texts have helpers: headings, bold words, labels and a glossary.', from: 'T2', to: 'T6', tier: 0, needs: [['words.context-clues', 0.3], ['central.main-idea', 0.3]] },
+    { key: 'text-features', name: 'Headings and tables', description: 'Use headings, small tables, bold words, labels, a table of contents or a glossary in a fact text.', tip: 'Read the heading and the table labels to find the facts you need.', from: 'T2', to: 'T6', tier: 0, needs: [['words.context-clues', 0.3], ['central.main-idea', 0.3]] },
     { key: 'story-parts', name: 'Story parts', description: 'Find the setting, the problem and how it ends.', tip: 'Every story has a place, a problem and an ending.', from: 'T2', to: 'T4', tier: 1, needs: [['characters.sequence', 0.4]] },
     { key: 'paragraph-roles', name: 'What each paragraph does', description: 'Tell what one paragraph is about and how it fits.', tip: 'Each paragraph has its own job. What is this one about?', from: 'T3', to: 'T5', tier: 2, needs: [['central.main-idea', 0.4]] },
     { key: 'org-patterns', name: 'How a text is organized', description: 'Tell whether a text is organized by time order, comparison, cause and effect, or problem and solution.', tip: 'Look at how the parts connect: in order, alike and different, why, or a problem fixed.', from: 'T3', to: 'T6', tier: 2, needs: [['structure.paragraph-roles', 0.4], ['characters.sequence-cause', 0.3], ['sentences.linking-words', 0.3], ['central.main-idea', 0.3]] },
@@ -180,6 +182,7 @@ const STEPS: Record<Strand, StepDef[]> = {
   ],
   compare: [
     { key: 'two-texts', name: 'Compare two texts', description: 'Tell how two texts on one topic are alike and different.', tip: 'Look for how the two texts are alike and how they differ.', from: 'T2', to: 'T4', tier: 0, needs: [['central.main-idea', 0.5]] },
+    { key: 'opinion-pairs', name: 'Two views on one topic', description: 'Compare two short opinion texts: separate facts from opinions, find each writer’s reason, and explain how their views differ.', tip: 'What does each writer think? Find the reason each gives.', from: 'T2', to: 'T2', tier: 2, needs: [['details.key-details', 0.4], ['compare.two-texts', 0.3], ['pov.fact-opinion', 0.3], ['argument.reasons', 0.3]] },
     { key: 'same-theme', name: 'Same idea, different texts', description: 'Compare how two texts treat the same theme or topic.', tip: 'Both texts share an idea. How does each one show it?', from: 'T4', to: 'T5', tier: 1, needs: [['compare.two-texts', 0.5], ['central.theme', 0.5]] },
     { key: 'across-genres', name: 'Two kinds of text', description: 'Compare how two different kinds of text, such as a story and an article, treat one topic.', tip: 'Different kinds of texts can make the same point in different ways.', from: 'T5', to: 'T7', tier: 2, needs: [['compare.same-theme', 0.5], ['pov.author-purpose', 0.3]] },
     { key: 'cross-text', name: 'One author answers another', description: 'Choose how the author of one text would most likely respond to a claim in another.', tip: 'Find each author’s main claim first. Then ask: would the second agree, disagree, or add a condition?', from: 'T6', to: 'T7', tier: 3, needs: [['compare.across-genres', 0.4], ['argument.claims-evidence', 0.4], ['pov.author-vs-others', 0.4]], sat: 'Cross-Text Connections' },
@@ -307,6 +310,13 @@ function nearestBandAtOrBelow(s: StepDef, b: Band): Band | undefined {
 /** The literal-comprehension node at a band: what every other skill at that band leans on. */
 export const levelNode = (band: Band) => (bandIndex(band) <= 1 ? nodeId('details', 'find-stated', band) : nodeId('details', 'key-details', band));
 
+/** New demands on short texts, after T2 literal understanding and before T3 length.
+ * Literal understanding opens all four together; their other links guide practice.
+ * SRS checks bridge practice before T3 without requiring four developed skills.
+ * Existing ids are unchanged in v3, so no mined targets need remapping.
+ */
+export const T2_BRIDGE = ['compare.opinion-pairs@T2', 'structure.text-features@T2', 'words.non-literal@T2', 'words.harder-context@T2'] as const;
+
 function buildNodes(available: Set<string>): SkillNode[] {
   const out: SkillNode[] = [];
   for (const strand of STRANDS) {
@@ -332,6 +342,15 @@ function buildNodes(available: Set<string>): SkillNode[] {
         const level = levelNode(band);
         if (!FOUNDATIONS.has(`${strand}.${s.key}`) && strand !== 'conventions') {
           if (!prereqs.some((p) => p.id === level)) add({ id: level, weight: LEVEL_WEIGHT, kind: 'level', gate: LEVEL_GATES });
+        }
+        if ((T2_BRIDGE as readonly string[]).includes(id)) {
+          // Introduce these demands as soon as literal understanding holds. Earlier
+          // vocabulary/figurative work supports them but must not add another ladder.
+          for (const p of prereqs) if (p.id !== levelNode('T2')) {
+            p.weight = Math.min(p.weight, 0.3);
+            p.gate = false;
+          }
+          add({ id: levelNode('T2'), weight: GATE_WEIGHT, kind: 'level', gate: true });
         }
         out.push({
           id,

@@ -17,12 +17,12 @@ describe('a perfect reader', () => {
     expect(r.served.every((v) => v.correct)).toBe(true);
     for (const b of BANDS) expect(first[b], b).toBeGreaterThanOrEqual(0);
     for (let i = 1; i < BANDS.length; i++) expect(first[BANDS[i]]).toBeGreaterThan(first[BANDS[i - 1]]);
-    // T3 first appears at index 47, T7 at 280 with the expanded foundations and per-skill bars.
-    expect(first.T3).toBeLessThanOrEqual(60);
+    // The short-text demands add practice without an exhaustive T2 mastery climb.
+    expect(first.T3 + 1).toBeLessThanOrEqual(70);
     expect(first.T7).toBeLessThan(400);
   });
 
-  it('is never held to one band for a day by a clock (bands open while she keeps passing)', () => {
+  it('keeps climbing as she demonstrates skills, including the short-text demands', () => {
     for (let i = 1; i < 6; i++) expect(first[BANDS[i]] - first[BANDS[i - 1]], BANDS[i]).toBeLessThanOrEqual(40);
   });
 });
@@ -88,10 +88,9 @@ describe('reading load grows gradually (the grade 2 to 3 bridge)', () => {
 
 describe('the length cap never closes a skill', () => {
   // Average readers can stay below T2 for 160 questions; strong readers show the cap opens.
-  it('strong readers reach T2 within about two sessions (median of 20), all within 160 questions', () => {
+  it('strong readers reach T2 in about two sessions (median of 20)', () => {
     const firsts = Array.from({ length: 20 }, (_, i) => runDays(makeLearner(4.5, (i + 1) * 101), 8, 20).served.findIndex((v) => v.item.band === 'T2'));
     const sorted = firsts.map((f) => (f < 0 ? Infinity : f)).sort((a, b) => a - b);
-    // Measured middle index: 32; all 20 reach T2 within 160 questions.
     expect(sorted[10]).toBeLessThanOrEqual(40);
     expect(firsts.filter((f) => f < 0)).toHaveLength(0);
   }, 120_000);
