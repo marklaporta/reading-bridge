@@ -7,6 +7,8 @@ import { eased, nextBlock, type SessionContext } from '../../src/engine/schedule
 import { makeRng, type Rng } from '../../src/engine/rng';
 import { sigma } from '../../src/engine/model';
 import { DAY, type SrsEvents } from '../../src/engine/srs';
+import { prepareTopicRun } from '../../src/engine/topics';
+import type { TopicId } from '../../src/content/topics';
 
 export interface Learner {
   /** True ability per node. */
@@ -40,6 +42,8 @@ export function trueP(l: Learner, item: Item) {
 
 export interface Served {
   item: Item;
+  topic?: TopicId;
+  passageStart?: boolean;
   mode: string;
   /** A placement probe (scheduler.ts). */
   probe?: boolean;
@@ -56,13 +60,15 @@ export interface Served {
 }
 
 /** Run `n` questions in one session starting at `now`, one question a minute. */
-export function runSession(l: Learner, state: LearnerState, n: number, now: number) {
+export function runSession(l: Learner, state: LearnerState, n: number, now: number, useTopics = true) {
   const b = bank();
   const ctx: SessionContext = { answered: 0, correct: 0, strands: [], served: new Set(), targets: [], valid: 0, validCorrect: 0 };
   const served: Served[] = [];
   let t = now;
   while (served.length < n) {
-    const block = nextBlock(state, b, ctx, t);
+    state = prepareTopicRun(state, b, t, `sim-${now}`);
+    const planning = useTopics ? state : { ...state, topicRun: { ...state.topicRun, topic: null } };
+    const block = nextBlock(planning, b, ctx, t);
     if (!block) break;
     const blockEased = eased(ctx);
     for (const planned of block.items) {
@@ -73,7 +79,7 @@ export function runSession(l: Learner, state: LearnerState, n: number, now: numb
       const correct = l.rng() < trueP(l, item);
       const r = recordAnswer(state, item, { correct, rapid: false, slow: false, now: t, probe: planned.probe }, b);
       state = r.state;
-      served.push({ item, mode: planned.mode, probe: planned.probe, source: planned.source, catchUp: planned.catchUp, events: r.effect.events, predicted: r.effect.predicted, correct, blame: r.effect.blame, at: t });
+      served.push({ item, topic: state.topicRun.topic ?? undefined, passageStart: planned === block.items[0], mode: planned.mode, probe: planned.probe, source: planned.source, catchUp: planned.catchUp, events: r.effect.events, predicted: r.effect.predicted, correct, blame: r.effect.blame, at: t });
       ctx.answered++;
       if (correct) ctx.correct++;
       ctx.valid!++;
@@ -92,11 +98,11 @@ export function runSession(l: Learner, state: LearnerState, n: number, now: numb
   return { state, served, end: t };
 }
 
-export function runDays(l: Learner, days: number, perDay: number, start = Date.UTC(2026, 0, 5)) {
+export function runDays(l: Learner, days: number, perDay: number, start = Date.UTC(2026, 0, 5), useTopics = true) {
   let state = emptyLearner();
   const all: Served[] = [];
   for (let d = 0; d < days; d++) {
-    const r = runSession(l, state, perDay, start + d * DAY);
+    const r = runSession(l, state, perDay, start + d * DAY, useTopics);
     state = r.state;
     all.push(...r.served);
   }

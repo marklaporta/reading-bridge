@@ -12,6 +12,7 @@ import { emptyLearner, recordAnswer, type LearnerState } from './learner';
 import { eased, nextBlock, type Mode, type Planned, type SessionContext, type Source } from './scheduler';
 import { DAY, dueBy, highestBandWorked, RULES_VERSION, statuses, type Status } from './srs';
 import { sessionXp, type SessionXp } from './xp';
+import { prepareTopicRun } from './topics';
 import { answerIndices, isCorrect, validPick } from '../content/types';
 
 export const MINUTE_CHOICES = [5, 10, 15, 20, 25] as const;
@@ -148,6 +149,7 @@ export function startSession(app: AppState, minutes: number, now: number, b = ba
     strengthened: [],
     strands: [],
   };
+  app = { ...app, learner: prepareTopicRun(app.learner, b, now, s.runId) };
   return { ...app, minutes, lastAuto: undefined, session: plan(app, s, now, b) };
 }
 
@@ -297,6 +299,7 @@ export function advance(app: AppState, now: number, b = bank()): { app: AppState
     const ns = withTip(app, { ...s, lastActiveAt: now, block: { ...block, index: block.index + 1, wrongPicks: [], checkedPicks: undefined, solved: false, deadline: undefined, timedOut: undefined } }, b);
     return { app: { ...app, session: ns }, done: false };
   }
+  app = { ...app, learner: prepareTopicRun(app.learner, b, now, s.runId) };
   const ns = plan(app, { ...s, lastActiveAt: now, block: undefined }, now, b);
   return { app: { ...app, session: ns }, done: !ns.block };
 }
@@ -412,6 +415,7 @@ export function onOpen(app: AppState, now: number, sameTab: boolean, adapter: Ti
   const s = app.session;
   if (!s) return { app, resumed: false };
   if (sameTab && now - lastActiveAt <= RESUME_WINDOW_MS && !timeUp(s)) {
+    app = { ...app, learner: prepareTopicRun(app.learner, b, now, s.runId) };
     // Items can disappear between versions; re-plan if the saved one is gone.
     if (s.block && !currentItem(s, b)) return { app: { ...app, session: plan(app, s, now, b) }, resumed: true };
     return { app, resumed: true };
