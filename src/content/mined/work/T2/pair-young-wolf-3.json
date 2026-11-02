@@ -1,6 +1,238 @@
 {
  "id": "pair-young-wolf-3",
  "band": "T2",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "In both texts, how does the wolf act toward the others?",
+      "answer": "It refuses to do what the others want.",
+      "lures": [
+       [
+        "It gives the others what they ask for.",
+        "opposite"
+       ],
+       [
+        "It tells the others its secret plan.",
+        "plausible"
+       ],
+       [
+        "It is the one who feels worried and anxious.",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "a-s7",
+       "b-s4"
+      ],
+      "kind": "inferred",
+      "explain": "In Text A the wolf does not give the crane her reward, and in Text B the wolf will not come out of the cave."
+     },
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "How is Text B different from Text A?",
+      "answer": "In Text B, people go out to hunt the wolf.",
+      "lures": [
+       [
+        "In Text B, the wolf goes out to hunt the people.",
+        "opposite"
+       ],
+       [
+        "In Text A, the crane hunts the wolf in the hills.",
+        "plausible"
+       ],
+       [
+        "In Text B, the wolf and the men come together.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "a-s1",
+       "b-s1"
+      ],
+      "kind": "stated",
+      "explain": "Text B describes a wolf hunt by men, while Text A has a crane helping a wolf with no hunt."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both excerpts suit grade 2. The Aesop wording ('grasping in nature') is old-fashioned but readable in context. The hunt scene has no graphic violence.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "It refuses to do what the others want.",
+      "evidence": [
+       "a-s3",
+       "a-s5",
+       "a-s6",
+       "a-s7",
+       "a-s8",
+       "b-s3",
+       "b-s4",
+       "b-s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It gives the others what they ask for.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It is the one who feels worried and anxious.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It tells the others its secret plan.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "In Text A the wolf refuses the crane's reward. In Text B the wolf will not come out despite the shouting and stones (b-s4, b-s5). 'Refuses' is a slight inference for Text B, since the wolf hides rather than explicitly refusing, but it is the only defensible choice. The 'anxious' lure works well because it borrows the crane's word 'anxiously' (a-s4)."
+     },
+     {
+      "n": 2,
+      "choice": "In Text B, people go out to hunt the wolf.",
+      "evidence": [
+       "b-s1",
+       "b-s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "In Text A, the crane hunts the wolf in the hills.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "In Text B, the wolf goes out to hunt the people.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "In Text B, the wolf and the men come together.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Choice A is near-absurd: a crane hunting a wolf. It also describes Text A, so it does not state how Text B differs, which breaks the pattern of the prompt. Consider replacing it with a plausible Text B claim. The answer only weakly tests comparison, because it describes Text B alone without naming the Text A contrast. That is acceptable at T2."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pair-young-wolf-3#0",
+     "choice": "It refuses to do what the others want.",
+     "confidence": 0.25,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "pair-young-wolf-3#1",
+     "choice": "In Text B, people go out to hunt the wolf.",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Question 2 has no correct choice.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "It refuses to do what the others want.",
+      "evidence": [
+       "a-s3",
+       "a-s4",
+       "a-s5",
+       "b-s3",
+       "b-s7",
+       "b-s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It gives the others what they ask for.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It is the one who feels worried and anxious.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It tells the others its secret plan.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "Both wolves resist what others want. A careless reader might accept the Wolf's claim that the Crane received a reward or confuse the Crane's anxiety with the Wolf's feelings."
+     },
+     {
+      "n": 2,
+      "choice": "",
+      "evidence": [],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "In Text A, the crane hunts the wolf in the hills.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "In Text B, the wolf goes out to hunt the people.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "In Text B, the wolf and the men come together.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "In Text B, people go out to hunt the wolf.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "No choice is supported. People hunt the wolf in Text A (a-s1–a-s2); Text B concerns a Crane asking a Wolf for a reward (b-s1–b-s8). The wording suits the age, but the missing correct answer prevents a valid comparison assessment. The choices invite confusion between texts, characters, or hunter and hunted."
+     }
+    ]
+   }
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -9,81 +241,85 @@
   "questions": [
    {
     "skill": "compare.two-texts@T2",
-    "prompt": "In both texts, how does the wolf act toward the others?",
-    "answer": "It refuses to do what the others want.",
+    "prompt": "How do the wolves act in Text A and Text B?",
+    "answer": "Text A's wolf snarls; Text B's wolf hides.",
     "lures": [
      [
-      "It gives the others what they ask for.",
-      "opposite"
+      "Text A's wolf snarls; Text B's wolf runs.",
+      "half-right"
      ],
      [
-      "It tells the others its secret plan.",
+      "Text A's wolf waits; Text B's wolf sleeps.",
       "plausible"
      ],
      [
-      "It is the one who feels worried and anxious.",
-      "other-character"
+      "Text A's wolf hides; Text B's wolf sleeps.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "a-s7",
-     "b-s4"
+     "a-s6",
+     "b-s5"
     ],
-    "kind": "inferred",
-    "explain": "In Text A the wolf does not give the crane her reward, and in Text B the wolf will not come out of the cave."
+    "kind": "stated",
+    "explain": "The wolf snarls in Text A and stays hidden in Text B."
    },
    {
     "skill": "compare.two-texts@T2",
-    "prompt": "How is Text B different from Text A?",
-    "answer": "In Text B, people go out to hunt the wolf.",
+    "prompt": "Who faces the wolf in Text A and Text B?",
+    "answer": "Text A: a crane; Text B: some hunters.",
     "lures": [
      [
-      "In Text B, the wolf goes out to hunt the people.",
-      "opposite"
+      "Text A: a crane; Text B: some wolves.",
+      "half-right"
      ],
      [
-      "In Text A, the crane hunts the wolf in the hills.",
+      "Text A: a man; Text B: some hunters.",
       "plausible"
      ],
      [
-      "In Text B, the wolf and the men come together.",
-      "word-match"
+      "Text A: a boy; Text B: some farmers.",
+      "plausible"
      ]
     ],
     "evidence": [
      "a-s1",
-     "b-s1"
+     "b-s1",
+     "b-s2"
     ],
     "kind": "stated",
-    "explain": "Text B describes a wolf hunt by men, while Text A has a crane helping a wolf with no hunt."
+    "explain": "A crane faces the wolf in Text A, while men and boys hunt the wolf in Text B."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
-   "model": "haiku",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Both excerpts suit grade 2. The Aesop wording ('grasping in nature') is old-fashioned but readable in context. The hunt scene has no graphic violence.",
+  "appropriateNote": "Both questions have one supported answer and use language suitable for grade 2.",
   "questions": [
    {
     "n": 1,
-    "choice": "It refuses to do what the others want.",
+    "choice": "Text A's wolf snarls; Text B's wolf hides.",
     "evidence": [
-     "a-s3",
-     "a-s5",
      "a-s6",
-     "a-s7",
-     "a-s8",
-     "b-s3",
      "b-s4",
      "b-s5"
     ],
@@ -92,67 +328,132 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "It gives the others what they ask for.",
-      "obviousWithoutReading": false
+      "choice": "Text A's wolf snarls; Text B's wolf runs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It is the one who feels worried and anxious.",
-      "obviousWithoutReading": false
+      "choice": "Text A's wolf hides; Text B's wolf sleeps.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It tells the others its secret plan.",
-      "obviousWithoutReading": false
+      "choice": "Text A's wolf waits; Text B's wolf sleeps.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "In Text A the wolf refuses the crane's reward. In Text B the wolf will not come out despite the shouting and stones (b-s4, b-s5). 'Refuses' is a slight inference for Text B, since the wolf hides rather than explicitly refusing, but it is the only defensible choice. The 'anxious' lure works well because it borrows the crane's word 'anxiously' (a-s4)."
+    "note": "Compares the wolves' actions across texts. A careless reader might assume the hunted wolf runs, confuse lying still with sleeping, or assign hiding to the wrong wolf. The waits/sleeps choice has a weaker connection to the text."
    },
    {
     "n": 2,
-    "choice": "In Text B, people go out to hunt the wolf.",
+    "choice": "Text A: a crane; Text B: some hunters.",
     "evidence": [
+     "a-s1",
+     "a-s2",
      "b-s1",
-     "b-s2"
+     "b-s2",
+     "b-s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "In Text A, the crane hunts the wolf in the hills.",
-      "obviousWithoutReading": true
+      "choice": "Text A: a crane; Text B: some wolves.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "In Text B, the wolf goes out to hunt the people.",
-      "obviousWithoutReading": false
+      "choice": "Text A: a man; Text B: some hunters.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "In Text B, the wolf and the men come together.",
-      "obviousWithoutReading": false
+      "choice": "Text A: a boy; Text B: some farmers.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "Choice A is near-absurd: a crane hunting a wolf. It also describes Text A, so it does not state how Text B differs, which breaks the pattern of the prompt. Consider replacing it with a plausible Text B claim. The answer only weakly tests comparison, because it describes Text B alone without naming the Text A contrast. That is acceptable at T2."
+    "note": "Compares who encounters each wolf. 'Faces' reasonably means confronts or deals with; the hunters need not see the hidden wolf. A careless reader might transfer a man from Text B to Text A. Multiple wolves and farmers have no textual support."
    }
   ]
  },
- "done": true,
- "noPassage": [
-  {
-   "id": "pair-young-wolf-3#0",
-   "choice": "It refuses to do what the others want.",
-   "confidence": 0.25,
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "Neither question offers a fully correct answer. Null means no choice can be selected from the text.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": null,
+    "evidence": [
+     "a-s5",
+     "b-s6"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A's wolf snarls; Text B's wolf hides.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A's wolf snarls; Text B's wolf runs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A's wolf hides; Text B's wolf sleeps.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A's wolf waits; Text B's wolf sleeps.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The correct comparison is that Text A's wolf hides and Text B's wolf snarls. No choice says this. The reversed comparison and the choice with a correct first half could tempt careless readers. The wording suits grade 2 and targets comparison across texts."
+   },
+   {
+    "n": 2,
+    "choice": null,
+    "evidence": [
+     "a-s1",
+     "a-s6",
+     "b-s1",
+     "b-s2"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: a crane; Text B: some hunters.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: a crane; Text B: some wolves.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: a man; Text B: some hunters.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: a boy; Text B: some farmers.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Text A has men and boys hunting the wolf, with Israel Putnam volunteering to fetch her out; Text B has the Crane interacting with the Wolf. No choice identifies the Crane for Text B. Reversing the characters or focusing only on a matching person in Text A could tempt careless readers. The wording suits grade 2 and targets comparison across texts."
    }
-  },
-  {
-   "id": "pair-young-wolf-3#1",
-   "choice": "In Text B, people go out to hunt the wolf.",
-   "confidence": 0.3,
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
-   }
-  }
- ]
+  ]
+ },
+ "done": true
 }

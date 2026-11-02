@@ -2,7 +2,7 @@
  "id": "black-beauty-t4-002",
  "band": "T4",
  "force": [
-  "words.non-literal@T4"
+  "pov.author-vs-others@T4"
  ],
  "previous": [
   {
@@ -613,6 +613,109 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T4",
+      "evidence": [
+       "s10"
+      ],
+      "why": "The old man uses a figure of speech, 'worth more than a fox's tail,' where the tail stands for the prize of a hunt. The meaning is clear from the nearby talk of risky leaps."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T4",
+      "prompt": "The old man says, \"A man's life and a horse's life are worth more than a fox's tail.\" What does he really mean?",
+      "answer": "Staying alive matters more than winning a prize in a hunt.",
+      "lures": [
+       [
+        "A fox's tail is worth very little money if someone sells it.",
+        "literal"
+       ],
+       [
+        "Hunters should never ride their horses near a stream.",
+        "close"
+       ],
+       [
+        "Foxes are too clever for most hunters and horses to catch.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s9",
+       "s10"
+      ],
+      "kind": "inferred",
+      "explain": "The old man talks about risky leaps in sentence 9, so the fox's tail stands for the hunt's prize, and lives matter more than that.",
+      "word": "worth more than a fox's tail"
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Staying alive matters more than winning a prize in a hunt.",
+      "evidence": [
+       "s9",
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Hunters should never ride their horses near a stream.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A fox's tail is worth very little money if someone sells it.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Foxes are too clever for most hunters and horses to catch.",
+        "obviousWithoutReading": true
+       }
+      ],
+      "contextDecides": true,
+      "commonLurePlausible": true,
+      "definitionConfirmed": true,
+      "note": "The idiom is explained by the context in s9-s10. The old man says only a very knowing huntsman should take risky leaps, then says lives matter more than the fox's tail, which stands for the hunt's prize. The stream lure borrows a detail from s7 but misses the point, which is about risking lives for the hunt, not about streams. The money lure takes the phrase literally."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "black-beauty-t4-002#0",
+     "choice": "Staying alive matters more than winning a prize in a hunt.",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -622,39 +725,41 @@
   },
   "skills": [
    {
-    "skill": "words.non-literal@T4",
+    "skill": "pov.author-vs-others@T4",
     "evidence": [
+     "s5",
+     "s9",
      "s10"
     ],
-    "why": "The old man uses a figure of speech, 'worth more than a fox's tail,' where the tail stands for the prize of a hunt. The meaning is clear from the nearby talk of risky leaps."
+    "why": "The old man gives his own opinion about risky leaps in his speech, so a reader can tell whose view it is from the other characters and the narrator."
    }
   ],
   "questions": [
    {
-    "skill": "words.non-literal@T4",
-    "prompt": "The old man says, \"A man's life and a horse's life are worth more than a fox's tail.\" What does he really mean?",
-    "answer": "Staying alive matters more than winning a prize in a hunt.",
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is it that a man's life and a horse's life are worth more than a fox's tail?",
+    "answer": "The old man who talks with James",
     "lures": [
      [
-      "A fox's tail is worth very little money if someone sells it.",
-      "literal"
+      "James, who looks after the horses",
+      "other-character"
      ],
      [
-      "Hunters should never ride their horses near a stream.",
-      "close"
-     ],
-     [
-      "Foxes are too clever for most hunters and horses to catch.",
+      "The horse who tells the story",
       "plausible"
+     ],
+     [
+      "Towler, who lounges in the stable",
+      "other-character"
      ]
     ],
     "evidence": [
+     "s5",
      "s9",
      "s10"
     ],
-    "kind": "inferred",
-    "explain": "The old man talks about risky leaps in sentence 9, so the fox's tail stands for the hunt's prize, and lives matter more than that.",
-    "word": "worth more than a fox's tail"
+    "kind": "stated",
+    "explain": "The old man says this in his own speech, after he says some leaps are too risky (s10)."
    }
   ]
  },
@@ -666,7 +771,7 @@
    "effort": "medium"
   },
   "reviewer": {
-   "model": "sonnet",
+   "model": "opus",
    "effort": "medium"
   }
  },
@@ -676,8 +781,9 @@
   "questions": [
    {
     "n": 1,
-    "choice": "Staying alive matters more than winning a prize in a hunt.",
+    "choice": "The old man who talks with James",
     "evidence": [
+     "s7",
      "s9",
      "s10"
     ],
@@ -686,22 +792,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Hunters should never ride their horses near a stream.",
+      "choice": "James, who looks after the horses",
       "obviousWithoutReading": false
      },
      {
-      "choice": "A fox's tail is worth very little money if someone sells it.",
+      "choice": "Towler, who lounges in the stable",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Foxes are too clever for most hunters and horses to catch.",
-      "obviousWithoutReading": true
+      "choice": "The horse who tells the story",
+      "obviousWithoutReading": false
      }
     ],
-    "contextDecides": true,
-    "commonLurePlausible": true,
-    "definitionConfirmed": true,
-    "note": "The idiom is explained by the context in s9-s10. The old man says only a very knowing huntsman should take risky leaps, then says lives matter more than the fox's tail, which stands for the hunt's prize. The stream lure borrows a detail from s7 but misses the point, which is about risking lives for the hunt, not about streams. The money lure takes the phrase literally."
+    "note": "The tag 'said the old man' in s7 begins one continuous speech that runs through s10, so the view is his alone. James only says the master rides little now (s1); Towler only answers 'All right' (s15). The narrator-horse lure suits the skill well, because it separates the storyteller from a character whose opinion is quoted."
    }
   ]
  },
@@ -709,10 +812,10 @@
  "noPassage": [
   {
    "id": "black-beauty-t4-002#0",
-   "choice": "Staying alive matters more than winning a prize in a hunt.",
-   "confidence": 0.9,
+   "choice": "The old man who talks with James",
+   "confidence": 0.35,
    "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    }
   }

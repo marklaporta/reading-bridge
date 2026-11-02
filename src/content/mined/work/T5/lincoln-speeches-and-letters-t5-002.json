@@ -1,6 +1,9 @@
 {
  "id": "lincoln-speeches-and-letters-t5-002",
  "band": "T5",
+ "force": [
+  "pov.author-vs-others@T5"
+ ],
  "previous": [
   {
    "writer": {
@@ -243,117 +246,292 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": [
+      "The letter expresses deep personal despair and includes the line 'I must die or be better,' which could be emotionally heavy for sensitive younger readers, though it is historical and not graphic or violent."
+     ]
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T5",
+      "evidence": [
+       "s9"
+      ],
+      "why": "Lincoln states outright how he feels about his situation, giving a clear detail to locate."
+     },
+     {
+      "skill": "words.non-literal@T5",
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "why": "The phrase 'a fair set-off' is used figuratively to mean a balancing response, not a literal financial term."
+     },
+     {
+      "skill": "infer.figure-out@T5",
+      "evidence": [
+       "s14",
+       "s15"
+      ],
+      "why": "The text implies, without stating directly, that Lincoln believes travel might ease his low spirits."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T5",
+      "prompt": "According to the text, what does Lincoln say about his current feelings?",
+      "answer": "He says he is the most miserable man living.",
+      "lures": [
+       [
+        "He says he is angry at the man he wrote to.",
+        "opposite"
+       ],
+       [
+        "He says he is confident about his future.",
+        "opposite"
+       ],
+       [
+        "He says he is busy with important news.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s9"
+      ],
+      "kind": "stated",
+      "explain": "Sentence s9 states directly that Lincoln considers himself the most miserable man living."
+     },
+     {
+      "skill": "words.non-literal@T5",
+      "prompt": "Lincoln says his words were meant as \"a fair set-off\" to the other man's statements. What does this phrase mean here?",
+      "answer": "A response meant to balance out what the other person said.",
+      "lures": [
+       [
+        "A formal apology for his behavior.",
+        "opposite"
+       ],
+       [
+        "A financial payment to settle a debt.",
+        "literal"
+       ],
+       [
+        "A written insult meant to offend.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "Lincoln explains he meant his words only as a fair reply to the other man's own statements, not as an insult."
+     },
+     {
+      "skill": "infer.figure-out@T5",
+      "prompt": "Based on the letter, what can you infer about why Lincoln wants to leave his current location?",
+      "answer": "He hopes a change of scene will help his deep unhappiness.",
+      "lures": [
+       [
+        "He wants to avoid Judge Logan.",
+        "opposite"
+       ],
+       [
+        "He has been offered a new job elsewhere.",
+        "plausible"
+       ],
+       [
+        "He is angry at the person he is writing to.",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s14",
+       "s15"
+      ],
+      "kind": "inferred",
+      "explain": "Lincoln says a change of scene might help, and that he would rather stay with Judge Logan if he could be himself, suggesting travel is meant to ease his sadness, not avoid anyone."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He says he is the most miserable man living.",
+      "evidence": [
+       "s9"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He says he is busy with important news.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He says he is confident about his future.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He says he is angry at the man he wrote to.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Clear key detail from s9."
+     },
+     {
+      "n": 2,
+      "choice": "A response meant to balance out what the other person said.",
+      "evidence": [
+       "s4",
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A formal apology for his behavior.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A financial payment to settle a debt.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A written insult meant to offend.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Tests non-literal meaning; s5 clarifies he meant them as a fair set-off, not insult."
+     },
+     {
+      "n": 3,
+      "choice": "He hopes a change of scene will help his deep unhappiness.",
+      "evidence": [
+       "s9",
+       "s14"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He wants to avoid Judge Logan.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He is angry at the person he is writing to.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He has been offered a new job elsewhere.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Inference supported by s14 (change of scene might help) and his misery in s9."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "lincoln-speeches-and-letters-t5-002#0",
+     "choice": "He says he is the most miserable man living.",
+     "confidence": 0.5,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "lincoln-speeches-and-letters-t5-002#1",
+     "choice": "A response meant to balance out what the other person said.",
+     "confidence": 0.75,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "lincoln-speeches-and-letters-t5-002#2",
+     "choice": "He hopes a change of scene will help his deep unhappiness.",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
    "issues": [
-    "The letter expresses deep personal despair and includes the line 'I must die or be better,' which could be emotionally heavy for sensitive younger readers, though it is historical and not graphic or violent."
+    "The writer says he is deeply sad and hopeless (\"most miserable man living,\" \"I must die or be better\"). It is mild, historical and not graphic, but teachers may want to handle the topic with care."
    ]
   },
   "skills": [
    {
-    "skill": "details.key-details@T5",
+    "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s9"
-    ],
-    "why": "Lincoln states outright how he feels about his situation, giving a clear detail to locate."
-   },
-   {
-    "skill": "words.non-literal@T5",
-    "evidence": [
+     "s2",
+     "s3",
      "s4",
      "s5"
     ],
-    "why": "The phrase 'a fair set-off' is used figuratively to mean a balancing response, not a literal financial term."
-   },
-   {
-    "skill": "infer.figure-out@T5",
-    "evidence": [
-     "s14",
-     "s15"
-    ],
-    "why": "The text implies, without stating directly, that Lincoln believes travel might ease his low spirits."
+    "why": "The writer reports the other man's view (he was the aggressor, his words were an insult) and then states his own different view."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T5",
-    "prompt": "According to the text, what does Lincoln say about his current feelings?",
-    "answer": "He says he is the most miserable man living.",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the writer's view of the argument differ from the view of the man he is writing to?",
+    "answer": "He thinks he was not the aggressor, while the other man thinks he was.",
     "lures": [
      [
-      "He says he is angry at the man he wrote to.",
-      "opposite"
+      "He thinks he was the aggressor, while the other man thinks he was not.",
+      "reversed"
      ],
      [
-      "He says he is confident about his future.",
-      "opposite"
+      "He thinks his words were an insult, while the other man sees them as fair.",
+      "reversed"
      ],
      [
-      "He says he is busy with important news.",
-      "word-match"
+      "He thinks both men were equally to blame, while the other man blames only himself.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s9"
-    ],
-    "kind": "stated",
-    "explain": "Sentence s9 states directly that Lincoln considers himself the most miserable man living."
-   },
-   {
-    "skill": "words.non-literal@T5",
-    "prompt": "Lincoln says his words were meant as \"a fair set-off\" to the other man's statements. What does this phrase mean here?",
-    "answer": "A response meant to balance out what the other person said.",
-    "lures": [
-     [
-      "A formal apology for his behavior.",
-      "opposite"
-     ],
-     [
-      "A financial payment to settle a debt.",
-      "literal"
-     ],
-     [
-      "A written insult meant to offend.",
-      "close"
-     ]
-    ],
-    "evidence": [
+     "s2",
+     "s3",
      "s4",
      "s5"
     ],
-    "kind": "inferred",
-    "explain": "Lincoln explains he meant his words only as a fair reply to the other man's own statements, not as an insult."
-   },
-   {
-    "skill": "infer.figure-out@T5",
-    "prompt": "Based on the letter, what can you infer about why Lincoln wants to leave his current location?",
-    "answer": "He hopes a change of scene will help his deep unhappiness.",
-    "lures": [
-     [
-      "He wants to avoid Judge Logan.",
-      "opposite"
-     ],
-     [
-      "He has been offered a new job elsewhere.",
-      "plausible"
-     ],
-     [
-      "He is angry at the person he is writing to.",
-      "other-character"
-     ]
-    ],
-    "evidence": [
-     "s14",
-     "s15"
-    ],
-    "kind": "inferred",
-    "explain": "Lincoln says a change of scene might help, and that he would rather stay with Judge Logan if he could be himself, suggesting travel is meant to ease his sadness, not avoid anyone."
+    "kind": "stated",
+    "explain": "In s2 the other man thinks the writer was the aggressor, and in s3 the writer says he does not think so."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -367,84 +545,33 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The second paragraph describes deep misery and says 'I must die or be better.' It is historical and not graphic, so it is acceptable for ages 11 to 14, but teachers may want to give some context about the writer's depression.",
   "questions": [
    {
     "n": 1,
-    "choice": "He says he is the most miserable man living.",
+    "choice": "He thinks he was not the aggressor, while the other man thinks he was.",
     "evidence": [
-     "s9"
+     "s2",
+     "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "He says he is busy with important news.",
+      "choice": "He thinks his words were an insult, while the other man sees them as fair.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He says he is confident about his future.",
+      "choice": "He thinks he was the aggressor, while the other man thinks he was not.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He says he is angry at the man he wrote to.",
+      "choice": "He thinks both men were equally to blame, while the other man blames only himself.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Clear key detail from s9."
-   },
-   {
-    "n": 2,
-    "choice": "A response meant to balance out what the other person said.",
-    "evidence": [
-     "s4",
-     "s5"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "A formal apology for his behavior.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "A financial payment to settle a debt.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "A written insult meant to offend.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Tests non-literal meaning; s5 clarifies he meant them as a fair set-off, not insult."
-   },
-   {
-    "n": 3,
-    "choice": "He hopes a change of scene will help his deep unhappiness.",
-    "evidence": [
-     "s9",
-     "s14"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He wants to avoid Judge Logan.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He is angry at the person he is writing to.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He has been offered a new job elsewhere.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Inference supported by s14 (change of scene might help) and his misery in s9."
+    "note": "s2 says the other man thinks the writer was the aggressor, and s3 has the writer reply 'I do not think I was.' Choices A and B swap the two views: s4 and s5 show that the other man found the words insulting and the writer meant them as fair. Choice C goes against s2, because the other man blames the writer, not himself. All three wrong choices sound believable, so none can be ruled out without reading."
    }
   ]
  },
@@ -452,26 +579,8 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-002#0",
-   "choice": "He says he is the most miserable man living.",
+   "choice": "He thinks he was not the aggressor, while the other man thinks he was.",
    "confidence": 0.5,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "lincoln-speeches-and-letters-t5-002#1",
-   "choice": "A response meant to balance out what the other person said.",
-   "confidence": 0.75,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "lincoln-speeches-and-letters-t5-002#2",
-   "choice": "He hopes a change of scene will help his deep unhappiness.",
-   "confidence": 0.3,
    "model": {
     "model": "sonnet",
     "effort": "low"

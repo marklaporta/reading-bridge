@@ -1,6 +1,232 @@
 {
  "id": "pair-young-nest-9",
  "band": "T2",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "How are the nests in Text A and Text B alike?",
+      "answer": "Each nest is a home for eggs or babies.",
+      "lures": [
+       [
+        "Each nest is made of soft fern-cotton.",
+        "word-match"
+       ],
+       [
+        "Each nest was built by Farmer Brown's boy.",
+        "other-character"
+       ],
+       [
+        "Each nest is high up in a tree.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s4",
+       "b-s4"
+      ],
+      "kind": "inferred",
+      "explain": "Text A has eggs in the nest, and Text B says there are babies in a cozy home."
+     },
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "How do the speakers in Text A and Text B feel about their nests?",
+      "answer": "Both feel good about the nests.",
+      "lures": [
+       [
+        "Both feel scared of the nests.",
+        "opposite"
+       ],
+       [
+        "Both feel tired from the long climb.",
+        "plausible"
+       ],
+       [
+        "Both feel only a little interested.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "a-s5",
+       "a-s6",
+       "b-s2",
+       "b-s3"
+      ],
+      "kind": "inferred",
+      "explain": "The boy in Text A is glad, and Sunshine in Text B is proud of their nest."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both texts suit grade 2. The phrase 'take 'em' is informal but clear in context. 'Mounted guard' and 'fern-cotton' may need support, but the questions do not depend on them.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Each nest is a home for eggs or babies.",
+      "evidence": [
+       "a-s4",
+       "b-s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Each nest is made of soft fern-cotton.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Each nest was built by Farmer Brown's boy.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Each nest is high up in a tree.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "This works well. The tree lure is true only for Text A (a-s2), and Text B never says where the nest is. The fern-cotton lure is true only for Text B (b-s8). Both are good same-in-one-text distractors."
+     },
+     {
+      "n": 2,
+      "choice": "Both feel good about the nests.",
+      "evidence": [
+       "a-s5",
+       "a-s6",
+       "b-s2",
+       "b-s3"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "Both feel only a little interested.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Both feel scared of the nests.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Both feel tired from the long climb.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The premise is flawed. 'Their nests' does not fit Text A: the nest belongs to the owls, not Farmer Brown's boy. The boy is glad he did not take the eggs (a-s5, a-s6), which is not the same as feeling good about a nest. Only Sunshine clearly feels proud of his own nest (b-s2, b-s3). So the keyed answer is a stretch for Text A. A careful reader could reject every choice. The 'tired from the long climb' lure fits the boy (a-s2) but not Sunshine. Suggested rewrite: 'How do Farmer Brown's boy and Sunshine both feel at the end?' with the answer 'Both feel glad or happy.' Or ask about each speaker separately."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pair-young-nest-9#1",
+     "choice": "Both feel good about the nests.",
+     "confidence": 0.55,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "pair-young-nest-9#0",
+     "choice": "Each nest is a home for eggs or babies.",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Question 1 is supported. Question 2 incorrectly treats the boy's relief about leaving the eggs as a feeling about his own nest.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Each nest is a home for eggs or babies.",
+      "evidence": [
+       "a-s4",
+       "b-s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Each nest is made of soft fern-cotton.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Each nest was built by Farmer Brown's boy.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Each nest is high up in a tree.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The answer connects babies in Text A with eggs in Text B. The fern-cotton and tree distractors invite readers to apply information from one text to both."
+     },
+     {
+      "n": 2,
+      "choice": "Both feel good about the nests.",
+      "evidence": [
+       "a-s2",
+       "a-s3",
+       "b-s5",
+       "b-s6"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "Both feel only a little interested.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Both feel scared of the nests.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Both feel tired from the long climb.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The selected choice is the closest intended answer, but the evidence does not fully support it. Sunshine is proud of his nest; the boy is glad he did not take the eggs, and the nest is not his. Text A also has two speakers. No choice is adequately supported as written, so this does not provide a valid comparison task. The vocabulary and sentence length suit the age."
+     }
+    ]
+   }
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -9,148 +235,213 @@
   "questions": [
    {
     "skill": "compare.two-texts@T2",
-    "prompt": "How are the nests in Text A and Text B alike?",
-    "answer": "Each nest is a home for eggs or babies.",
+    "prompt": "How do the nest details differ?",
+    "answer": "Text A shows eggs; Text B lists soft grasses.",
     "lures": [
      [
-      "Each nest is made of soft fern-cotton.",
-      "word-match"
+      "Text A shows eggs; Text B lists dry leaves.",
+      "half-right"
      ],
      [
-      "Each nest was built by Farmer Brown's boy.",
-      "other-character"
+      "Text A shows chicks; Text B lists soft grasses.",
+      "close"
      ],
      [
-      "Each nest is high up in a tree.",
+      "Text A shows chicks; Text B lists thin sticks.",
       "plausible"
      ]
     ],
     "evidence": [
      "a-s4",
-     "b-s4"
+     "b-s7"
     ],
-    "kind": "inferred",
-    "explain": "Text A has eggs in the nest, and Text B says there are babies in a cozy home."
+    "kind": "stated",
+    "explain": "Text A tells about eggs in the nest, and Text B names grasses used to make a nest."
    },
    {
     "skill": "compare.two-texts@T2",
-    "prompt": "How do the speakers in Text A and Text B feel about their nests?",
-    "answer": "Both feel good about the nests.",
+    "prompt": "How do the birds act?",
+    "answer": "Text A: birds guard eggs. Text B: birds build nests.",
     "lures": [
      [
-      "Both feel scared of the nests.",
-      "opposite"
+      "Text A: birds guard eggs. Text B: birds leave nests.",
+      "half-right"
      ],
      [
-      "Both feel tired from the long climb.",
-      "plausible"
-     ],
-     [
-      "Both feel only a little interested.",
+      "Text A: birds move eggs. Text B: birds build nests.",
       "close"
+     ],
+     [
+      "Text A: birds leave eggs. Text B: birds hide nests.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "a-s5",
-     "a-s6",
-     "b-s2",
-     "b-s3"
+     "a-s4",
+     "b-s5",
+     "b-s7",
+     "b-s8"
     ],
     "kind": "inferred",
-    "explain": "The boy in Text A is glad, and Sunshine in Text B is proud of their nest."
+    "explain": "Text A shows birds keeping eggs safe, while Text B tells what birds use to build their nest."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
-   "model": "haiku",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Both texts suit grade 2. The phrase 'take 'em' is informal but clear in context. 'Mounted guard' and 'fern-cotton' may need support, but the questions do not depend on them.",
+  "appropriateNote": "Both questions have one defensible answer and compare details across the two texts.",
   "questions": [
    {
     "n": 1,
-    "choice": "Each nest is a home for eggs or babies.",
+    "choice": "Text A shows eggs; Text B lists soft grasses.",
     "evidence": [
      "a-s4",
-     "b-s4"
+     "b-s4",
+     "b-s7"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Each nest is made of soft fern-cotton.",
-      "obviousWithoutReading": false
+      "choice": "Text A shows chicks; Text B lists thin sticks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Each nest was built by Farmer Brown's boy.",
-      "obviousWithoutReading": false
+      "choice": "Text A shows eggs; Text B lists dry leaves.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Each nest is high up in a tree.",
-      "obviousWithoutReading": false
+      "choice": "Text A shows chicks; Text B lists soft grasses.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "This works well. The tree lure is true only for Text A (a-s2), and Text B never says where the nest is. The fern-cotton lure is true only for Text B (b-s8). Both are good same-in-one-text distractors."
+    "note": "The selected answer is defensible in context, but 'fine grasses' would match the text more precisely than 'soft grasses.' A careless reader might confuse plant materials with leaves or transfer Text B's babies to Text A."
    },
    {
     "n": 2,
-    "choice": "Both feel good about the nests.",
+    "choice": "Text A: birds guard eggs. Text B: birds build nests.",
     "evidence": [
-     "a-s5",
-     "a-s6",
-     "b-s2",
-     "b-s3"
+     "a-s4",
+     "b-s3",
+     "b-s5",
+     "b-s6",
+     "b-s7",
+     "b-s8"
     ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: birds guard eggs. Text B: birds leave nests.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: birds leave eggs. Text B: birds hide nests.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: birds move eggs. Text B: birds build nests.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Text A shows the birds tending and guarding eggs; Text B explains their nest building. A careless reader could attribute the boy's movement of the egg to the birds. Leaving or hiding nests has no support in Text B."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "Neither question offers a defensible answer. Both need a correct comparison grounded in the texts.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [],
     "oneAnswer": false,
     "levelOk": true,
     "skillOk": false,
     "lures": [
      {
-      "choice": "Both feel only a little interested.",
-      "obviousWithoutReading": false
+      "choice": "Text A shows chicks; Text B lists thin sticks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Both feel scared of the nests.",
-      "obviousWithoutReading": true
+      "choice": "Text A shows eggs; Text B lists dry leaves.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Both feel tired from the long climb.",
-      "obviousWithoutReading": false
+      "choice": "Text A shows eggs; Text B lists soft grasses.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A shows chicks; Text B lists soft grasses.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The premise is flawed. 'Their nests' does not fit Text A: the nest belongs to the owls, not Farmer Brown's boy. The boy is glad he did not take the eggs (a-s5, a-s6), which is not the same as feeling good about a nest. Only Sunshine clearly feels proud of his own nest (b-s2, b-s3). So the keyed answer is a stretch for Text A. A careful reader could reject every choice. The 'tired from the long climb' lure fits the boy (a-s2) but not Sunshine. Suggested rewrite: 'How do Farmer Brown's boy and Sunshine both feel at the end?' with the answer 'Both feel glad or happy.' Or ask about each speaker separately."
+    "note": "No choice can be picked. Text A describes nest materials, including fine grasses and soft fern-cotton (a-s7–a-s9), and mentions babies (a-s4). Text B describes an egg being returned and birds tending the eggs (b-s1, b-s4); it lists no nest materials. The wording suits grade 2, but the missing correct comparison prevents a valid test of the skill."
+   },
+   {
+    "n": 2,
+    "choice": "",
+    "evidence": [],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "Text A: birds guard eggs. Text B: birds leave nests.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: birds leave eggs. Text B: birds hide nests.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: birds guard eggs. Text B: birds build nests.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: birds move eggs. Text B: birds build nests.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice can be picked. Text A has Sunshine describe how the birds make their nest (a-s7–a-s9). Text B has Mrs. Hooty settle on the eggs and Hooty stand guard (b-s4). The boy moves the egg and leaves (b-s1–b-s3). Several choices invite confusion between texts or between the boy and the birds. The wording suits grade 2, but no choice supplies a valid comparison."
    }
   ]
  },
- "done": true,
- "noPassage": [
-  {
-   "id": "pair-young-nest-9#1",
-   "choice": "Both feel good about the nests.",
-   "confidence": 0.55,
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "pair-young-nest-9#0",
-   "choice": "Each nest is a home for eggs or babies.",
-   "confidence": 0.6,
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
-   }
-  }
- ]
+ "done": true
 }

@@ -1,6 +1,141 @@
 {
  "id": "pair-young-bird-7",
  "band": "T2",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "How are the birds in Text A and Text B different?",
+      "answer": "Yellow Wing gets food on the ground, but the eagle flies high in the air.",
+      "lures": [
+       [
+        "Yellow Wing flies high in the air, but the eagle gets food on the ground.",
+        "opposite"
+       ],
+       [
+        "Yellow Wing is too heavy to fly, but the eagle is light enough to soar.",
+        "plausible"
+       ],
+       [
+        "Yellow Wing will become a ground bird, and the eagle took a moneybag away.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "a-s2",
+       "b-s2"
+      ],
+      "kind": "stated",
+      "explain": "Text A says Yellow Wing gets more than half his living on the ground; Text B says the eagle rose into the air."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Yellow Wing gets food on the ground, but the eagle flies high in the air.",
+      "evidence": [
+       "a-s2",
+       "b-s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Yellow Wing will become a ground bird, and the eagle took a moneybag away.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Yellow Wing is too heavy to fly, but the eagle is light enough to soar.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Yellow Wing is too heavy to fly, but the eagle is light enough to soar.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Yellow Wing flies high in the air, but the eagle gets food on the ground.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The correct choice is supported by a-s2 ('more than half his living on the ground') and b-s7 ('high in the air'). The first lure is the closest. Its eagle half is true (b-s2), but its Yellow Wing half overstates a-s1, which only says he will become a ground bird 'if Yellow Wing keeps on'. It also joins two unrelated facts with 'and' instead of naming a contrast, so it is not a defensible answer to 'how are they different'. Still, a careful child could argue for it. Consider rewording it to something clearly non-contrastive or plainly false, for example 'Both birds eat purple silk.' The 'too heavy' lure has no support in the text. The reversed choice swaps the two birds, which is a good reading-check lure."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pair-young-bird-7#0",
+     "choice": "Yellow Wing gets food on the ground, but the eagle flies high in the air.",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "swap": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Yellow Wing gets food on the ground, but the eagle flies high in the air.",
+      "evidence": [
+       "b-s2",
+       "a-s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Yellow Wing will become a ground bird, and the eagle took a moneybag away.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Yellow Wing is too heavy to fly, but the eagle is light enough to soar.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Yellow Wing flies high in the air, but the eagle gets food on the ground.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The first choice drops the condition 'If Yellow Wing keeps on,' making a definite claim the text does not support. The second invents a difference in weight and flying ability. The third reverses the birds' described activities. The selected choice requires comparing information from both texts."
+     }
+    ]
+   }
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -9,51 +144,61 @@
   "questions": [
    {
     "skill": "compare.two-texts@T2",
-    "prompt": "How are the birds in Text A and Text B different?",
-    "answer": "Yellow Wing gets food on the ground, but the eagle flies high in the air.",
+    "prompt": "Which fits Text A, then Text B?",
+    "answer": "Finding food on the ground; flying with some money.",
     "lures": [
      [
-      "Yellow Wing flies high in the air, but the eagle gets food on the ground.",
-      "opposite"
+      "Finding food on the ground; flying with some food.",
+      "half-right"
      ],
      [
-      "Yellow Wing is too heavy to fly, but the eagle is light enough to soar.",
+      "Finding food in the water; flying with some money.",
       "plausible"
      ],
      [
-      "Yellow Wing will become a ground bird, and the eagle took a moneybag away.",
-      "word-match"
+      "Finding food in the trees; flying over the sea.",
+      "plausible"
      ]
     ],
     "evidence": [
      "a-s2",
-     "b-s2"
+     "b-s2",
+     "b-s7"
     ],
-    "kind": "stated",
-    "explain": "Text A says Yellow Wing gets more than half his living on the ground; Text B says the eagle rose into the air."
+    "kind": "inferred",
+    "explain": "Text A suggests the bird finds food on the ground, while Text B shows a bird flying away with money."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
-   "model": "haiku",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one text-supported answer and is suitable for grade 2.",
   "questions": [
    {
     "n": 1,
-    "choice": "Yellow Wing gets food on the ground, but the eagle flies high in the air.",
+    "choice": "Finding food on the ground; flying with some money.",
     "evidence": [
      "a-s2",
+     "b-s2",
      "b-s7"
     ],
     "oneAnswer": true,
@@ -61,36 +206,59 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Yellow Wing will become a ground bird, and the eagle took a moneybag away.",
-      "obviousWithoutReading": false
+      "choice": "Finding food in the trees; flying over the sea.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Yellow Wing is too heavy to fly, but the eagle is light enough to soar.",
-      "obviousWithoutReading": false
+      "choice": "Finding food on the ground; flying with some food.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Yellow Wing is too heavy to fly, but the eagle is light enough to soar.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Yellow Wing flies high in the air, but the eagle gets food on the ground.",
-      "obviousWithoutReading": false
+      "choice": "Finding food in the water; flying with some money.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The correct choice is supported by a-s2 ('more than half his living on the ground') and b-s7 ('high in the air'). The first lure is the closest. Its eagle half is true (b-s2), but its Yellow Wing half overstates a-s1, which only says he will become a ground bird 'if Yellow Wing keeps on'. It also joins two unrelated facts with 'and' instead of naming a contrast, so it is not a defensible answer to 'how are they different'. Still, a careful child could argue for it. Consider rewording it to something clearly non-contrastive or plainly false, for example 'Both birds eat purple silk.' The 'too heavy' lure has no support in the text. The reversed choice swaps the two birds, which is a good reading-check lure."
+    "note": "The task requires matching bird actions across two texts. 'Gets more than half his living' means finding food here. The food lure confuses what the eagle thought it carried with the money it actually carried. The water lure could attract readers who mix up the texts and the merchant's actions. The trees/sea lure is weak: trees are mentioned, but neither text mentions a sea."
    }
   ]
  },
- "done": true,
- "noPassage": [
-  {
-   "id": "pair-young-bird-7#0",
-   "choice": "Yellow Wing gets food on the ground, but the eagle flies high in the air.",
-   "confidence": 0.3,
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "No choice correctly describes Text A first and Text B second.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Finding food on the ground; flying with some money.",
+    "evidence": [
+     "a-s7",
+     "b-s2"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "Finding food in the trees; flying over the sea.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Finding food on the ground; flying with some food.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Finding food in the water; flying with some money.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The selected choice is the likely intended answer, but it reverses the texts and is not defensible as written. Text A describes flying with money; Text B describes finding food on the ground. There are zero correct choices. The wording suits this age, but the reversed order prevents a valid assessment of comparing the texts. The food lure could attract readers who mistake the eagle's belief for fact; the water lure could attract readers who confuse the merchant's location with feeding."
    }
-  }
- ]
+  ]
+ },
+ "done": true
 }

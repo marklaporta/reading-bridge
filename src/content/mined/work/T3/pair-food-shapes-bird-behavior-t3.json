@@ -1,0 +1,363 @@
+{
+ "id": "pair-food-shapes-bird-behavior-t3",
+ "band": "T3",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T3",
+      "prompt": "What idea about food fits both Text A and Text B?",
+      "answer": "Finding enough food helps explain the birds' actions.",
+      "lures": [
+       [
+        "Finding enough food means birds must leave their homes.",
+        "scope"
+       ],
+       [
+        "Finding enough food gives birds more time to sing.",
+        "close"
+       ],
+       [
+        "Finding enough food is easier when birds travel together.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s6",
+       "a-s7",
+       "a-s8",
+       "b-s7"
+      ],
+      "kind": "inferred",
+      "explain": "Food explains why birds stay or leave in Text A and why Wanderer has no time to sing in Text B."
+     },
+     {
+      "skill": "compare.two-texts@T3",
+      "prompt": "How do Text A and Text B differ about food?",
+      "answer": "Food affects staying in Text A and singing in Text B.",
+      "lures": [
+       [
+        "Food affects travel in Text A and neighbors in Text B.",
+        "half-right"
+       ],
+       [
+        "Food affects singing in Text A and playing in Text B.",
+        "plausible"
+       ],
+       [
+        "Food affects friends in Text A and sleeping in Text B.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s7",
+       "a-s8",
+       "b-s7"
+      ],
+      "kind": "inferred",
+      "explain": "Text A connects food with where birds live, while Text B connects finding food with having time to sing."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions have one text-supported answer, suit grade 3 readers, and require comparing the two texts.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Finding enough food helps explain the birds' actions.",
+      "evidence": [
+       "a-s6",
+       "a-s7",
+       "a-s8",
+       "b-s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Finding enough food means birds must leave their homes.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Finding enough food is easier when birds travel together.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Finding enough food gives birds more time to sing.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The answer identifies a shared idea. Careless readers might generalize Chippy's need to leave, connect the traveling party with finding food, or reverse Wanderer's explanation about eating and singing. None of those alternatives is supported by both texts."
+     },
+     {
+      "n": 2,
+      "choice": "Food affects staying in Text A and singing in Text B.",
+      "evidence": [
+       "a-s6",
+       "a-s8",
+       "b-s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Food affects travel in Text A and neighbors in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Food affects singing in Text A and playing in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Food affects friends in Text A and sleeping in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "The answer correctly contrasts the effects of food. The first lure combines a supported travel connection with the nearby mention of a neighbor, but Text B never connects food to neighbors. The other lures are weak: singing belongs to Text B, playing is not stated, and sleeping is absent. Without the passages, however, none is inherently absurd or clearly off-topic."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Question 2 has no defensible answer choice.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Finding enough food helps explain the birds' actions.",
+      "evidence": [
+       "a-s7",
+       "b-s6",
+       "b-s7",
+       "b-s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Finding enough food means birds must leave their homes.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Finding enough food is easier when birds travel together.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Finding enough food gives birds more time to sing.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Only the selected choice fits both texts. The distractors overgeneralize Chippy's need to leave, connect group travel to food without evidence, or reverse Wanderer's explanation about singing."
+     },
+     {
+      "n": 2,
+      "choice": null,
+      "evidence": [
+       "a-s7",
+       "b-s6",
+       "b-s7",
+       "b-s8"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "Food affects travel in Text A and neighbors in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Food affects singing in Text A and playing in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Food affects friends in Text A and sleeping in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Food affects staying in Text A and singing in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "No choice is supported. Food affects singing in Text A and leaving or staying in Text B. The wording suits this age, but the missing correct comparison prevents a valid assessment of the skill. The first and fourth choices mix up details between texts; the second may tempt readers who mistake the merry traveling party for food-related playing."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T3",
+    "prompt": "How does finding food affect the birds?",
+    "answer": "Text A: some leave. Text B: one has no time to sing.",
+    "lures": [
+     [
+      "Text A: some birds must leave. Text B: one sings to find food.",
+      "half-right"
+     ],
+     [
+      "Text A: birds all eat seeds. Text B: one has no singing time.",
+      "close"
+     ],
+     [
+      "Text A: birds stay for bugs. Text B: one sings while finding food.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s6",
+     "a-s7",
+     "a-s8",
+     "b-s7"
+    ],
+    "kind": "inferred",
+    "explain": "Food affects where birds can live in Text A and how one spends his time in Text B."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A: some leave. Text B: one has no time to sing.",
+    "evidence": [
+     "a-s6",
+     "a-s7",
+     "a-s8",
+     "b-s7"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: some birds must leave. Text B: one sings to find food.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: birds stay for bugs. Text B: one sings while finding food.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: birds all eat seeds. Text B: one has no singing time.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Only the selected choice accurately describes both texts. The distractors invite confusion about which birds eat seeds or bugs, or connect singing with finding food despite Wanderer's explanation. The question uses age-appropriate language and tests comparison across two texts."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "No choice correctly describes both texts.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s6",
+     "a-s7",
+     "b-s6",
+     "b-s7",
+     "b-s8"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: some birds must leave. Text B: one sings to find food.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: birds stay for bugs. Text B: one sings while finding food.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: some leave. Text B: one has no time to sing.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: birds all eat seeds. Text B: one has no singing time.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice can be picked from the text alone. Text A says finding enough food leaves no time to sing. Text B says food determines whether birds leave or stay. The third choice reverses these texts. The wording suits grade 3 and the task targets comparison across texts, but it needs a correct choice."
+   }
+  ]
+ },
+ "done": true
+}

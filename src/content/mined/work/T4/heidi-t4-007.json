@@ -2,8 +2,7 @@
  "id": "heidi-t4-007",
  "band": "T4",
  "force": [
-  "words.non-literal@T4",
-  "words.multiple-meaning@T4"
+  "pov.author-vs-others@T4"
  ],
  "previous": [
   {
@@ -539,6 +538,181 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T4",
+      "evidence": [
+       "s7"
+      ],
+      "why": "'There was no help for it' is an old-fashioned phrase that does not mean what its words say, and the sentence shows Peter has to go back."
+     },
+     {
+      "skill": "words.multiple-meaning@T4",
+      "evidence": [
+       "s11"
+      ],
+      "why": "'Goal' has several meanings, and here it means the place Herr Sesemann is trying to reach after his long climb."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T4",
+      "prompt": "Read this sentence: \"There was no help for it, he had to go back.\" What does \"there was no help for it\" really mean here?",
+      "answer": "Peter had no other choice",
+      "lures": [
+       [
+        "No one was near to help Peter",
+        "literal"
+       ],
+       [
+        "Peter was too proud to ask",
+        "plausible"
+       ],
+       [
+        "Going back would not fix things",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s7"
+      ],
+      "kind": "inferred",
+      "explain": "Peter fears Uncle and must return to the goats, so the phrase means he had no choice.",
+      "word": "There was no help for it"
+     },
+     {
+      "skill": "words.multiple-meaning@T4",
+      "prompt": "Read this sentence: \"At last, after a long and exhausting walk, he came in sight of his goal.\" What does \"goal\" most nearly mean here?",
+      "answer": "the place he was trying to reach",
+      "lures": [
+       [
+        "a point scored in a game",
+        "opposite"
+       ],
+       [
+        "a wish he hoped for someday",
+        "close"
+       ],
+       [
+        "the highest peak on the mountain",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "kind": "inferred",
+      "explain": "The next sentence shows the grandfather's home, where he is going to find his daughter, so 'goal' means his destination.",
+      "word": "goal"
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Peter had no other choice",
+      "evidence": [
+       "s5",
+       "s6",
+       "s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "contextDecides": true,
+      "commonLurePlausible": true,
+      "definitionConfirmed": true,
+      "lures": [
+       {
+        "choice": "Peter was too proud to ask",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "No one was near to help Peter",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Going back would not fix things",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The idiom is explained by the same sentence ('he had to go back') and by s5-s6 (Uncle's orders, Peter's fear of disobeying). 'No one was near to help Peter' is the literal-reading lure and is a good distractor."
+     },
+     {
+      "n": 2,
+      "choice": "the place he was trying to reach",
+      "evidence": [
+       "s11",
+       "s12",
+       "s13"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "contextDecides": true,
+      "commonLurePlausible": true,
+      "definitionConfirmed": true,
+      "lures": [
+       {
+        "choice": "a wish he hoped for someday",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the highest peak on the mountain",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "a point scored in a game",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Came in sight of his goal' with s12 naming the grandfather's home right after, and s13 'the last steep bit of his journey', confirm goal means destination. 'A point scored in a game' is the common-meaning lure. 'Highest peak' is ruled out because the goal is the hut, which is only 'a little distance farther up'."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "heidi-t4-007#0",
+     "choice": "Peter had no other choice",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "heidi-t4-007#1",
+     "choice": "the place he was trying to reach",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -548,71 +722,39 @@
   },
   "skills": [
    {
-    "skill": "words.non-literal@T4",
+    "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s7"
+     "s13",
+     "s14"
     ],
-    "why": "'There was no help for it' is an old-fashioned phrase that does not mean what its words say, and the sentence shows Peter has to go back."
-   },
-   {
-    "skill": "words.multiple-meaning@T4",
-    "evidence": [
-     "s11"
-    ],
-    "why": "'Goal' has several meanings, and here it means the place Herr Sesemann is trying to reach after his long climb."
+    "why": "s13 reports what Herr Sesemann expects, while the narrator in s14 tells the reader something he does not know, so the two views can be compared."
    }
   ],
   "questions": [
    {
-    "skill": "words.non-literal@T4",
-    "prompt": "Read this sentence: \"There was no help for it, he had to go back.\" What does \"there was no help for it\" really mean here?",
-    "answer": "Peter had no other choice",
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Herr Sesemann thinks he will surprise his daughter. What does the narrator tell us that he does NOT know?",
+    "answer": "The people at the hut have seen him and are planning a surprise.",
     "lures": [
      [
-      "No one was near to help Peter",
-      "literal"
+      "Clara will be surprised when she sees her father arrive.",
+      "reported"
      ],
      [
-      "Peter was too proud to ask",
+      "Peter has already run ahead to warn everyone he is coming.",
       "plausible"
      ],
      [
-      "Going back would not fix things",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s7"
-    ],
-    "kind": "inferred",
-    "explain": "Peter fears Uncle and must return to the goats, so the phrase means he had no choice.",
-    "word": "There was no help for it"
-   },
-   {
-    "skill": "words.multiple-meaning@T4",
-    "prompt": "Read this sentence: \"At last, after a long and exhausting walk, he came in sight of his goal.\" What does \"goal\" most nearly mean here?",
-    "answer": "the place he was trying to reach",
-    "lures": [
-     [
-      "a point scored in a game",
-      "opposite"
-     ],
-     [
-      "a wish he hoped for someday",
-      "close"
-     ],
-     [
-      "the highest peak on the mountain",
+      "The path ahead is much steeper and longer than he thinks.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s11",
-     "s12"
+     "s13",
+     "s14"
     ],
-    "kind": "inferred",
-    "explain": "The next sentence shows the grandfather's home, where he is going to find his daughter, so 'goal' means his destination.",
-    "word": "goal"
+    "kind": "stated",
+    "explain": "Sentence 14 says the company above had seen him and were preparing a surprise he little expected, which he does not know."
    }
   ]
  },
@@ -624,7 +766,7 @@
    "effort": "medium"
   },
   "reviewer": {
-   "model": "sonnet",
+   "model": "opus",
    "effort": "medium"
   }
  },
@@ -634,63 +776,29 @@
   "questions": [
    {
     "n": 1,
-    "choice": "Peter had no other choice",
+    "choice": "The people at the hut have seen him and are planning a surprise.",
     "evidence": [
-     "s5",
-     "s6",
-     "s7"
+     "s13",
+     "s14"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
-    "contextDecides": true,
-    "commonLurePlausible": true,
-    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "Peter was too proud to ask",
+      "choice": "Peter has already run ahead to warn everyone he is coming.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "The path ahead is much steeper and longer than he thinks.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Clara will be surprised when she sees her father arrive.",
       "obviousWithoutReading": true
-     },
-     {
-      "choice": "No one was near to help Peter",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Going back would not fix things",
-      "obviousWithoutReading": false
      }
     ],
-    "note": "The idiom is explained by the same sentence ('he had to go back') and by s5-s6 (Uncle's orders, Peter's fear of disobeying). 'No one was near to help Peter' is the literal-reading lure and is a good distractor."
-   },
-   {
-    "n": 2,
-    "choice": "the place he was trying to reach",
-    "evidence": [
-     "s11",
-     "s12",
-     "s13"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "contextDecides": true,
-    "commonLurePlausible": true,
-    "definitionConfirmed": true,
-    "lures": [
-     {
-      "choice": "a wish he hoped for someday",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "the highest peak on the mountain",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "a point scored in a game",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "'Came in sight of his goal' with s12 naming the grandfather's home right after, and s13 'the last steep bit of his journey', confirm goal means destination. 'A point scored in a game' is the common-meaning lure. 'Highest peak' is ruled out because the goal is the hut, which is only 'a little distance farther up'."
+    "note": "s13 says Herr Sesemann expects to surprise his daughter. s14 has the narrator reveal that the company above saw him coming and are 'preparing something he little expected', so the question is a clean test of reader knowledge vs. character knowledge. Lure A is contradicted by s3–s9: Peter goes back to the goats and warns no one. Lure B is contradicted by s11–s13: he is on the 'last steep bit' and has already sighted his goal. Lure C restates what the prompt says he already thinks, so it is not something he doesn't know. A test-wise reader can rule it out from the prompt alone, which makes it a weak lure. Consider replacing it with something plausible but unsupported, e.g. 'Clara has gone down the mountain to meet him.'"
    }
   ]
  },
@@ -698,19 +806,10 @@
  "noPassage": [
   {
    "id": "heidi-t4-007#0",
-   "choice": "Peter had no other choice",
-   "confidence": 0.85,
+   "choice": "The people at the hut have seen him and are planning a surprise.",
+   "confidence": 0.5,
    "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "heidi-t4-007#1",
-   "choice": "the place he was trying to reach",
-   "confidence": 0.9,
-   "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    }
   }

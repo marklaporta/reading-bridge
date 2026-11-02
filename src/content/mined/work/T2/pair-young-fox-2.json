@@ -1,6 +1,145 @@
 {
  "id": "pair-young-fox-2",
  "band": "T2",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "How are the foxes in Text A and Text B alike?",
+      "answer": "Each fox keeps trying to get what it wants.",
+      "lures": [
+       [
+        "Each fox gives up fast when things are hard.",
+        "opposite"
+       ],
+       [
+        "Each fox is hungry and eats whatever it finds.",
+        "plausible"
+       ],
+       [
+        "Each fox has a grandmother who lives nearby.",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "a-s9",
+       "b-s6"
+      ],
+      "kind": "inferred",
+      "explain": "In Text A, Reddy keeps crawling nearer to the door; in Text B, the fox tries again and again to reach the grapes."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Each fox keeps trying to get what it wants.",
+      "evidence": [
+       "a-s1",
+       "a-s3",
+       "a-s9",
+       "b-s5",
+       "b-s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Each fox has a grandmother who lives nearby.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Each fox is hungry and eats whatever it finds.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Each fox gives up fast when things are hard.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Reddy keeps creeping closer to the sunlit door, and the grape fox jumps again and again, so both keep trying. The grandmother is only in Text A. Neither fox eats whatever it finds, and Reddy is not shown as hungry. 'Gives up fast' is the opposite of both texts. For Reddy, 'what it wants' (a look outside) is implied rather than stated, but grade 2 readers can follow it."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pair-young-fox-2#0",
+     "choice": "Each fox keeps trying to get what it wants.",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "swap": {
+    "appropriate": true,
+    "appropriateNote": "There is one defensible answer, supported by a reasonable inference about Reddy's wish to look outside.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Each fox keeps trying to get what it wants.",
+      "evidence": [
+       "a-s2",
+       "a-s5",
+       "a-s6",
+       "b-s1",
+       "b-s3",
+       "b-s8",
+       "b-s9"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Each fox has a grandmother who lives nearby.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Each fox is hungry and eats whatever it finds.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Each fox gives up fast when things are hard.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The question requires comparing both texts, and its wording suits grade 2. Reddy repeatedly moves toward the door, suggesting continued pursuit of his wish to look outside. A careless reader might apply Reddy's Granny to both foxes or mistake the Fox's walking off in a-s5 for giving up. The eating choice is weak because neither fox eats anything in these excerpts."
+     }
+    ]
+   }
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -9,53 +148,90 @@
   "questions": [
    {
     "skill": "compare.two-texts@T2",
-    "prompt": "How are the foxes in Text A and Text B alike?",
-    "answer": "Each fox keeps trying to get what it wants.",
+    "prompt": "How do the foxes move?",
+    "answer": "Text A: creeps closer. Text B: keeps jumping.",
     "lures": [
      [
-      "Each fox gives up fast when things are hard.",
-      "opposite"
+      "Text A: creeps closer. Text B: climbs up.",
+      "half-right"
      ],
      [
-      "Each fox is hungry and eats whatever it finds.",
+      "Text A: runs outside. Text B: keeps jumping.",
+      "close"
+     ],
+     [
+      "Text A: stays still. Text B: walks home.",
       "plausible"
-     ],
-     [
-      "Each fox has a grandmother who lives nearby.",
-      "other-character"
      ]
     ],
     "evidence": [
+     "a-s1",
      "a-s9",
+     "b-s3",
      "b-s6"
     ],
+    "kind": "stated",
+    "explain": "The fox in Text A creeps toward the door, while the fox in Text B jumps again and again."
+   },
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "What do the foxes want?",
+    "answer": "Text A: to look outside. Text B: grapes.",
+    "lures": [
+     [
+      "Text A: to find Granny. Text B: grapes.",
+      "close"
+     ],
+     [
+      "Text A: to look outside. Text B: leaves.",
+      "half-right"
+     ],
+     [
+      "Text A: to rest inside. Text B: shade.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s8",
+     "a-s9",
+     "b-s2",
+     "b-s3"
+    ],
     "kind": "inferred",
-    "explain": "In Text A, Reddy keeps crawling nearer to the door; in Text B, the fox tries again and again to reach the grapes."
+    "explain": "The fox in Text A moves closer to look out, while the fox in Text B tries to reach the grapes."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
-   "model": "haiku",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Both questions have one defensible answer and suit grade 2 readers comparing two texts.",
   "questions": [
    {
     "n": 1,
-    "choice": "Each fox keeps trying to get what it wants.",
+    "choice": "Text A: creeps closer. Text B: keeps jumping.",
     "evidence": [
      "a-s1",
-     "a-s3",
      "a-s9",
+     "b-s3",
      "b-s5",
      "b-s6"
     ],
@@ -64,32 +240,136 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Each fox has a grandmother who lives nearby.",
-      "obviousWithoutReading": false
+      "choice": "Text A: runs outside. Text B: keeps jumping.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Each fox is hungry and eats whatever it finds.",
-      "obviousWithoutReading": false
+      "choice": "Text A: stays still. Text B: walks home.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Each fox gives up fast when things are hard.",
-      "obviousWithoutReading": false
+      "choice": "Text A: creeps closer. Text B: climbs up.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Reddy keeps creeping closer to the sunlit door, and the grape fox jumps again and again, so both keep trying. The grandmother is only in Text A. Neither fox eats whatever it finds, and Reddy is not shown as hungry. 'Gives up fast' is the opposite of both texts. For Reddy, 'what it wants' (a look outside) is implied rather than stated, but grade 2 readers can follow it."
+    "note": "The question compares movement across both texts. Careless readers might confuse approaching the door with going outside, staying in the house with staying still, walking off with walking home, or reaching for grapes with climbing."
+   },
+   {
+    "n": 2,
+    "choice": "Text A: to look outside. Text B: grapes.",
+    "evidence": [
+     "a-s8",
+     "a-s9",
+     "b-s1",
+     "b-s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: to rest inside. Text B: shade.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: to find Granny. Text B: grapes.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: to look outside. Text B: leaves.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The question compares the foxes' wants using a simple inference in Text A and clear evidence in Text B. Granny's absence could tempt a careless reader. Rest, shade, and leaves are plausible topics without reading, but lack support as the foxes' wants."
    }
   ]
  },
- "done": true,
- "noPassage": [
-  {
-   "id": "pair-young-fox-2#0",
-   "choice": "Each fox keeps trying to get what it wants.",
-   "confidence": 0.5,
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "Neither question includes a defensible correct choice. Empty choice fields indicate that no offered answer can be selected.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s3",
+     "a-s5",
+     "a-s6",
+     "b-s1",
+     "b-s3",
+     "b-s9"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: creeps closer. Text B: keeps jumping.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: runs outside. Text B: keeps jumping.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: stays still. Text B: walks home.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: creeps closer. Text B: climbs up.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The correct comparison is 'Text A: keeps jumping. Text B: creeps closer.' Choice 1 reverses the texts. Choice 2 mixes the running leap with that reversal. Choice 4 could tempt a reader who swaps the foxes and misreads 'up the long, dark hall' as climbing. The language suits this age and the task targets comparison, but no choice answers it correctly."
+   },
+   {
+    "n": 2,
+    "choice": "",
+    "evidence": [
+     "a-s1",
+     "a-s2",
+     "b-s7",
+     "b-s8",
+     "b-s9"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: to rest inside. Text B: shade.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: to find Granny. Text B: grapes.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: to look outside. Text B: leaves.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: to look outside. Text B: grapes.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The correct comparison is 'Text A: grapes. Text B: to look outside.' Choice 4 reverses these wants. Choice 2 could tempt a reader who swaps the texts and mistakes Granny's absence for a wish to find her. The language suits this age and the task targets comparison, but no choice answers it correctly."
    }
-  }
- ]
+  ]
+ },
+ "done": true
 }

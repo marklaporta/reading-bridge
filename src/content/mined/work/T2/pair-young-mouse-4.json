@@ -1,6 +1,230 @@
 {
  "id": "pair-young-mouse-4",
  "band": "T2",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "How is the Mouse in Text B different from the Mouse in Text A?",
+      "answer": "It begs the Lion to let it go.",
+      "lures": [
+       [
+        "It watches from the top of a cupboard.",
+        "other-character"
+       ],
+       [
+        "It creeps closer to a sick kitten.",
+        "other-character"
+       ],
+       [
+        "It hides under the Lion's big paw.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "b-s4",
+       "b-s5",
+       "a-s1"
+      ],
+      "kind": "stated",
+      "explain": "In Text B the Mouse begs \"Spare me!\"; in Text A the Mouse only watches and comes closer."
+     },
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "What do the mice in Text A and Text B have in common?",
+      "answer": "Both mice get very close to a bigger animal.",
+      "lures": [
+       [
+        "Both mice stay far away from a bigger animal.",
+        "opposite"
+       ],
+       [
+        "Both mice get caught and eaten by a cat.",
+        "plausible"
+       ],
+       [
+        "Both mice sit by a fire and look sad.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "a-s6",
+       "b-s2"
+      ],
+      "kind": "inferred",
+      "explain": "In Text A the Mouse comes very close to Miss Moppet, and in Text B the Mouse runs across the Lion's nose, so the reader has to put these together."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "It begs the Lion to let it go.",
+      "evidence": [
+       "b-s4",
+       "b-s5",
+       "b-s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It creeps closer to a sick kitten.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It hides under the Lion's big paw.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It watches from the top of a cupboard.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key is clear. Two lures describe Text A's Mouse, which is a good way to test the contrast. Small issue: the excerpt never says Miss Moppet is a kitten or that she is sick. She only 'looks worse and worse' and holds her 'poor head', so 'sick kitten' adds outside knowledge. It is harmless here because this lure is meant to be wrong for Text B anyway. The paw lure turns b-s3 around: the Lion puts his paw on the Mouse, the Mouse does not hide there. That makes it a fair distractor."
+     },
+     {
+      "n": 2,
+      "choice": "Both mice get very close to a bigger animal.",
+      "evidence": [
+       "a-s4",
+       "a-s6",
+       "b-s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Both mice stay far away from a bigger animal.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Both mice sit by a fire and look sad.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Both mice get caught and eaten by a cat.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Text A's Mouse 'comes very close' (a-s6), and Text B's Mouse runs across the Lion's nose (b-s2). That gives one defensible answer. The text implies Miss Moppet is bigger but never says so; grade-2 readers will likely infer it from the title or pictures. The 'fire' lure takes what Miss Moppet does and gives it to the mice, which makes a good trap. The 'eaten by a cat' lure is wrong for both texts: Text B has no cat, and neither excerpt shows a mouse being eaten."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pair-young-mouse-4#0",
+     "choice": "It creeps closer to a sick kitten.",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "pair-young-mouse-4#1",
+     "choice": "Both mice get very close to a bigger animal.",
+     "confidence": 0.55,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Question 1 mainly tests retrieval from Text B. Question 2 assumes a size comparison that Text B does not establish.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "It watches from the top of a cupboard.",
+      "evidence": [
+       "b-s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "It begs the Lion to let it go.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It creeps closer to a sick kitten.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It hides under the Lion's big paw.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Only the cupboard choice is fully supported. The sick-kitten choice is tempting because the Mouse approaches while Miss Moppet looks worse, but this excerpt neither identifies her as a kitten nor establishes actual sickness. The question can be answered using Text B alone, so it does not require meaningful comparison."
+     },
+     {
+      "n": 2,
+      "choice": "Both mice get very close to a bigger animal.",
+      "evidence": [
+       "a-s2",
+       "a-s3",
+       "b-s5",
+       "b-s6"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Both mice stay far away from a bigger animal.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both mice sit by a fire and look sad.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both mice get caught and eaten by a cat.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "The selected choice is the intended answer, but the evidence proves proximity and only establishes the Lion's greater size. Text B does not establish Miss Moppet's size relative to the Mouse, so no choice is fully supported as written. Replace 'a bigger animal' with 'another animal' to retain the comparison without that assumption."
+     }
+    ]
+   }
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -9,102 +233,83 @@
   "questions": [
    {
     "skill": "compare.two-texts@T2",
-    "prompt": "How is the Mouse in Text B different from the Mouse in Text A?",
-    "answer": "It begs the Lion to let it go.",
+    "prompt": "How do the mice act?",
+    "answer": "Text A: Comes close. Text B: Runs in fear.",
     "lures": [
      [
-      "It watches from the top of a cupboard.",
-      "other-character"
+      "Text A: Comes close. Text B: Stays to play.",
+      "half-right"
      ],
      [
-      "It creeps closer to a sick kitten.",
-      "other-character"
+      "Text A: Stays still. Text B: Runs in fear.",
+      "close"
      ],
      [
-      "It hides under the Lion's big paw.",
+      "Text A: Runs away. Text B: Runs to help.",
       "plausible"
      ]
     ],
     "evidence": [
-     "b-s4",
-     "b-s5",
-     "a-s1"
-    ],
-    "kind": "stated",
-    "explain": "In Text B the Mouse begs \"Spare me!\"; in Text A the Mouse only watches and comes closer."
-   },
-   {
-    "skill": "compare.two-texts@T2",
-    "prompt": "What do the mice in Text A and Text B have in common?",
-    "answer": "Both mice get very close to a bigger animal.",
-    "lures": [
-     [
-      "Both mice stay far away from a bigger animal.",
-      "opposite"
-     ],
-     [
-      "Both mice get caught and eaten by a cat.",
-      "plausible"
-     ],
-     [
-      "Both mice sit by a fire and look sad.",
-      "word-match"
-     ]
-    ],
-    "evidence": [
+     "a-s4",
      "a-s6",
      "b-s2"
     ],
-    "kind": "inferred",
-    "explain": "In Text A the Mouse comes very close to Miss Moppet, and in Text B the Mouse runs across the Lion's nose, so the reader has to put these together."
+    "kind": "stated",
+    "explain": "The mouse comes nearer in Text A and runs in fright in Text B."
+   },
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "What happens to each mouse?",
+    "answer": "Text A: Watched through cloth. Text B: Held down.",
+    "lures": [
+     [
+      "Text A: Chased past fire. Text B: Held down.",
+      "close"
+     ],
+     [
+      "Text A: Watched through cloth. Text B: Set free.",
+      "half-right"
+     ],
+     [
+      "Text A: Held in paws. Text B: Chased away.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s5",
+     "b-s3"
+    ],
+    "kind": "stated",
+    "explain": "Miss Moppet watches the mouse through her duster in Text A, while the lion puts his paw on the mouse in Text B."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
-   "model": "haiku",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Both questions have one supported answer, use age-appropriate language, and compare details across the two texts.",
   "questions": [
    {
     "n": 1,
-    "choice": "It begs the Lion to let it go.",
-    "evidence": [
-     "b-s4",
-     "b-s5",
-     "b-s6"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "It creeps closer to a sick kitten.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "It hides under the Lion's big paw.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "It watches from the top of a cupboard.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The key is clear. Two lures describe Text A's Mouse, which is a good way to test the contrast. Small issue: the excerpt never says Miss Moppet is a kitten or that she is sick. She only 'looks worse and worse' and holds her 'poor head', so 'sick kitten' adds outside knowledge. It is harmless here because this lure is meant to be wrong for Text B anyway. The paw lure turns b-s3 around: the Lion puts his paw on the Mouse, the Mouse does not hide there. That makes it a fair distractor."
-   },
-   {
-    "n": 2,
-    "choice": "Both mice get very close to a bigger animal.",
+    "choice": "Text A: Comes close. Text B: Runs in fear.",
     "evidence": [
      "a-s4",
      "a-s6",
@@ -115,41 +320,128 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Both mice stay far away from a bigger animal.",
-      "obviousWithoutReading": false
+      "choice": "Text A: Comes close. Text B: Stays to play.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Both mice sit by a fire and look sad.",
-      "obviousWithoutReading": false
+      "choice": "Text A: Runs away. Text B: Runs to help.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Both mice get caught and eaten by a cat.",
-      "obviousWithoutReading": false
+      "choice": "Text A: Stays still. Text B: Runs in fear.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Text A's Mouse 'comes very close' (a-s6), and Text B's Mouse runs across the Lion's nose (b-s2). That gives one defensible answer. The text implies Miss Moppet is bigger but never says so; grade-2 readers will likely infer it from the title or pictures. The 'fire' lure takes what Miss Moppet does and gives it to the mice, which makes a good trap. The 'eaten by a cat' lure is wrong for both texts: Text B has no cat, and neither excerpt shows a mouse being eaten."
+    "note": "The last lure could attract a reader who remembers the mouse watching from the cupboard but misses its later movement. Playing and running to help have no support in these excerpts."
+   },
+   {
+    "n": 2,
+    "choice": "Text A: Watched through cloth. Text B: Held down.",
+    "evidence": [
+     "a-s5",
+     "b-s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: Chased past fire. Text B: Held down.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: Held in paws. Text B: Chased away.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: Watched through cloth. Text B: Set free.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The first lure combines the mentioned fire with the correct event in Text B. The second could tempt readers who confuse what Miss Moppet holds and mistake the mouse's attempted escape for being chased away. The last mistakes a request for release for an actual release. The supported answer requires understanding that the duster is cloth."
    }
   ]
  },
- "done": true,
- "noPassage": [
-  {
-   "id": "pair-young-mouse-4#0",
-   "choice": "It creeps closer to a sick kitten.",
-   "confidence": 0.3,
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "Neither question offers a fully correct answer supported by the text.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s2",
+     "b-s4",
+     "b-s6"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: Comes close. Text B: Runs in fear.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: Comes close. Text B: Stays to play.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: Runs away. Text B: Runs to help.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: Stays still. Text B: Runs in fear.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "No choice can be picked. Text A's mouse tries to get away in fear; Text B's mouse comes closer. Text B does not say the mouse runs or intends to help. The wording suits grade 2 and asks for comparison, but the missing correct choice prevents valid assessment."
+   },
+   {
+    "n": 2,
+    "choice": "",
+    "evidence": [
+     "a-s3",
+     "b-s5"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: Watched through cloth. Text B: Held down.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: Chased past fire. Text B: Held down.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: Held in paws. Text B: Chased away.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: Watched through cloth. Text B: Set free.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice can be picked. Text A's mouse is held down under one paw; Text B's mouse is watched through a hole in a duster. The choices invite swapped details, confusion about the fire, an assumed chase, or treating a request for freedom as an actual release. The wording and comparison task suit grade 2, but the correct pairing is missing."
    }
-  },
-  {
-   "id": "pair-young-mouse-4#1",
-   "choice": "Both mice get very close to a bigger animal.",
-   "confidence": 0.55,
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
-   }
-  }
- ]
+  ]
+ },
+ "done": true
 }

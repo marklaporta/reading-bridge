@@ -1,6 +1,97 @@
 {
  "id": "around-the-world-in-eighty-days-t5-009",
  "band": "T5",
+ "force": [
+  "pov.author-vs-others@T5"
+ ],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "infer.figure-out@T5",
+      "evidence": [
+       "s9",
+       "s10",
+       "s11"
+      ],
+      "why": "The text does not say outright at first who the 'resuscitated rajah' is; readers must connect s9 with s10-s11 to figure out it was Passepartout in disguise."
+     },
+     {
+      "skill": "characters.sequence-cause@T5",
+      "evidence": [
+       "s5",
+       "s6"
+      ],
+      "why": "The sudden rise of the 'dead' rajah causes the crowd's terrified reaction, a clear cause-and-effect link."
+     },
+     {
+      "skill": "details.key-details@T5",
+      "evidence": [
+       "s10",
+       "s11"
+      ],
+      "why": "The text clearly states who rescued the young woman and how he managed it, a straightforward detail question."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "infer.figure-out@T5",
+      "prompt": "Based on the clues in the text, who was really the 'resuscitated rajah' that rose from the pyre?",
+      "answer": "Passepartout in disguise",
+      "lures": [
+       [
+        "Sir Francis in disguise",
+        "other-character"
+       ],
+       [
+        "The actual rajah, who had survived",
+        "plausible"
+       ],
+       [
+        "A priest pretending to be the rajah",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s9",
+       "s10",
+       "s11"
+      ],
+      "kind": "inferred",
+      "explain": "Sentences s9-s11 reveal that Passepartout slipped onto the pyre and played the rajah to save the woman."
+     },
+     {
+      "skill": "characters.sequence-cause@T5",
+      "evidence": [
+       "s5",
+       "s6"
+      ],
+      "why": "evidence"
+     },
+     {
+      "skill": "details.key-details@T5",
+      "evidence": [
+       "s10",
+       "s11"
+      ],
+      "why": "evidence"
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   }
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -8,81 +99,100 @@
   },
   "skills": [
    {
-    "skill": "infer.figure-out@T5",
-    "evidence": [
-     "s9",
-     "s10",
-     "s11"
-    ],
-    "why": "The text does not say outright at first who the 'resuscitated rajah' is; readers must connect s9 with s10-s11 to figure out it was Passepartout in disguise."
-   },
-   {
-    "skill": "characters.sequence-cause@T5",
+    "skill": "pov.author-vs-others@T5",
     "evidence": [
      "s5",
-     "s6"
+     "s6",
+     "s10"
     ],
-    "why": "The sudden rise of the 'dead' rajah causes the crowd's terrified reaction, a clear cause-and-effect link."
-   },
-   {
-    "skill": "details.key-details@T5",
-    "evidence": [
-     "s10",
-     "s11"
-    ],
-    "why": "The text clearly states who rescued the young woman and how he managed it, a straightforward detail question."
+    "why": "The crowd's belief that the dead rajah has risen (s5, s6) differs from the truth the narrator reveals about Passepartout (s10), so a fair question can ask whose view is whose."
    }
   ],
   "questions": [
    {
-    "skill": "infer.figure-out@T5",
-    "prompt": "Based on the clues in the text, who was really the 'resuscitated rajah' that rose from the pyre?",
-    "answer": "Passepartout in disguise",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "What does the crowd believe about the figure rising from the pyre, which differs from the truth the narrator reveals at the end?",
+    "answer": "They believe the dead rajah has come back to life.",
     "lures": [
      [
-      "Sir Francis in disguise",
+      "They believe a servant has played a clever trick on them.",
+      "opposite"
+     ],
+     [
+      "They believe the rajah's wife has risen from the dead.",
+      "half-right"
+     ],
+     [
+      "They believe Mr. Fogg has rescued the young woman from death.",
       "other-character"
-     ],
-     [
-      "The actual rajah, who had survived",
-      "plausible"
-     ],
-     [
-      "A priest pretending to be the rajah",
-      "word-match"
      ]
     ],
     "evidence": [
-     "s9",
-     "s10",
-     "s11"
+     "s5",
+     "s6",
+     "s10"
     ],
     "kind": "inferred",
-    "explain": "Sentences s9-s11 reveal that Passepartout slipped onto the pyre and played the rajah to save the woman."
-   },
-   {
-    "skill": "characters.sequence-cause@T5",
-    "evidence": [
-     "s5",
-     "s6"
-    ],
-    "why": "evidence"
-   },
-   {
-    "skill": "details.key-details@T5",
-    "evidence": [
-     "s10",
-     "s11"
-    ],
-    "why": "evidence"
+    "explain": "The crowd falls to the ground in terror at the 'spectre' of the rajah (s5, s6), but s10 reveals it was really Passepartout."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "sonnet",
    "effort": "medium"
+  },
+  "reviewer": {
+   "model": "opus",
+   "effort": "medium"
   }
- }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The passage describes a rescue from a funeral pyre, with the woman shown unconscious. It is not graphic and suits ages 11 to 14.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "They believe the dead rajah has come back to life.",
+    "evidence": [
+     "s4",
+     "s5",
+     "s6",
+     "s10"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "They believe Mr. Fogg has rescued the young woman from death.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "They believe the rajah's wife has risen from the dead.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "They believe a servant has played a clever trick on them.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "In s4 and s6 the crowd lies face-down in terror at 'such a prodigy'. In s5 the narrator describes how things look to them: the rajah seems to rise like a spectre. In s10 and s11 the narrator reveals that the figure is really Passepartout. The fourth choice is the hidden truth, not the crowd's belief, so it is a fair lure that tests the belief-versus-truth distinction. The second choice is wrong because Fogg is held back and stands upright (s1, s8); it was Passepartout who did the rescuing. The third choice is wrong because the wife is still limp and is carried (s7). The stem's phrase 'the truth the narrator reveals at the end' signals that the crowd is wrong. That is acceptable for this skill, but it lets a reader rule out the fourth choice without reading. Words like 'pyre' and 'rajah' may need a glossary, but the meaning is clear from context."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-009#0",
+   "choice": "They believe the rajah's wife has risen from the dead.",
+   "confidence": 0.3,
+   "model": {
+    "model": "sonnet",
+    "effort": "low"
+   }
+  }
+ ]
 }

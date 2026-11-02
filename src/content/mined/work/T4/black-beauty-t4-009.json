@@ -2,7 +2,7 @@
  "id": "black-beauty-t4-009",
  "band": "T4",
  "force": [
-  "words.non-literal@T4"
+  "pov.author-vs-others@T4"
  ],
  "previous": [
   {
@@ -541,6 +541,107 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T4",
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "why": "The simile 'as stern as a policeman' compares Jerry to a policeman. It does not mean he was one, and the next sentence shows him firmly speaking up."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T4",
+      "word": "Jerry looked as stern as a policeman",
+      "prompt": "Read this sentence: \"Jerry looked as stern as a policeman.\" What does it mean here?",
+      "answer": "He looked serious and firm, as if he was in charge.",
+      "lures": [
+       [
+        "He looked like a real policeman who had come to help.",
+        "literal"
+       ],
+       [
+        "He looked very angry and ready to shout at the men.",
+        "close"
+       ],
+       [
+        "He looked scared and unsure about what to do next.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "The simile compares Jerry to a policeman to show he looked serious and firm as he told the men the cab was already taken."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He looked serious and firm, as if he was in charge.",
+      "evidence": [
+       "s3",
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He looked like a real policeman who had come to help.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He looked scared and unsure about what to do next.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "He looked very angry and ready to shout at the men.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The simile compares Jerry's manner to a policeman's authority. His calm, firm words in s4 and his amused smile in s8 support 'serious and firm' and rule out 'very angry'. The 'real policeman' choice is a literal reading of the simile, which makes it a good lure. The 'angry' choice is a mild lure because 'stern' can suggest anger, but the text shows Jerry staying calm and even laughing."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "black-beauty-t4-009#0",
+     "choice": "He looked serious and firm, as if he was in charge.",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -550,40 +651,42 @@
   },
   "skills": [
    {
-    "skill": "words.non-literal@T4",
+    "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s3",
-     "s4"
+     "s4",
+     "s6",
+     "s7",
+     "s9"
     ],
-    "why": "The simile 'as stern as a policeman' compares Jerry to a policeman. It does not mean he was one, and the next sentence shows him firmly speaking up."
+    "why": "The passage reports the men's view and Jerry's view differently, so a reader can tell whose idea each statement is."
    }
   ],
   "questions": [
    {
-    "skill": "words.non-literal@T4",
-    "word": "Jerry looked as stern as a policeman",
-    "prompt": "Read this sentence: \"Jerry looked as stern as a policeman.\" What does it mean here?",
-    "answer": "He looked serious and firm, as if he was in charge.",
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Which idea is the view of the two men, and NOT Jerry's?",
+    "answer": "Their business matters more than the woman's, so she can wait.",
     "lures": [
      [
-      "He looked like a real policeman who had come to help.",
-      "literal"
+      "A cab that a lady has asked for is already taken.",
+      "other-character"
      ],
      [
-      "He looked very angry and ready to shout at the men.",
-      "close"
+      "A kind act for a sick child is worth stopping to do.",
+      "other-character"
      ],
      [
-      "He looked scared and unsure about what to do next.",
+      "A cab should go through the quiet by-streets to save time.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s3",
-     "s4"
+     "s4",
+     "s6",
+     "s7"
     ],
-    "kind": "inferred",
-    "explain": "The simile compares Jerry to a policeman to show he looked serious and firm as he told the men the cab was already taken."
+    "kind": "stated",
+    "explain": "The men say the lady can wait because their business is important, while Jerry says the cab is already engaged by her."
    }
   ]
  },
@@ -595,7 +698,7 @@
    "effort": "medium"
   },
   "reviewer": {
-   "model": "sonnet",
+   "model": "opus",
    "effort": "medium"
   }
  },
@@ -605,29 +708,31 @@
   "questions": [
    {
     "n": 1,
-    "choice": "He looked serious and firm, as if he was in charge.",
+    "choice": "Their business matters more than the woman's, so she can wait.",
     "evidence": [
-     "s3",
-     "s4"
+     "s5",
+     "s6",
+     "s7"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "He looked like a real policeman who had come to help.",
+      "choice": "A cab that a lady has asked for is already taken.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He looked scared and unsure about what to do next.",
-      "obviousWithoutReading": true
+      "choice": "A cab should go through the quiet by-streets to save time.",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "He looked very angry and ready to shout at the men.",
+      "choice": "A kind act for a sick child is worth stopping to do.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "The simile compares Jerry's manner to a policeman's authority. His calm, firm words in s4 and his amused smile in s8 support 'serious and firm' and rule out 'very angry'. The 'real policeman' choice is a literal reading of the simile, which makes it a good lure. The 'angry' choice is a mild lure because 'stern' can suggest anger, but the text shows Jerry staying calm and even laughing."
+    " note": "",
+    "note": "Only A is the men's view: one says the lady 'can wait' because 'our business is very important' (s5-s7). B is Jerry's view (s4). D matches Jerry's kindness and his words at the hospital (s15-s16). C comes from Jerry's own driving (s13). It is not the men's view, though the reason 'to save time' is never stated in the text. The skill tag says author-vs-others, but this question compares two characters' views (the narrator is the horse, not Jerry). It still fairly tests telling apart different viewpoints. One small risk: A is the only selfish-sounding choice, so a test-wise child might guess it without reading. The other choices are still on-topic and believable."
    }
   ]
  },
@@ -635,10 +740,10 @@
  "noPassage": [
   {
    "id": "black-beauty-t4-009#0",
-   "choice": "He looked serious and firm, as if he was in charge.",
-   "confidence": 0.85,
+   "choice": "Their business matters more than the woman's, so she can wait.",
+   "confidence": 0.6,
    "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    }
   }

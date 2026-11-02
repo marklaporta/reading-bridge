@@ -563,6 +563,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `black-beauty-t4-005` | T4 | *Black Beauty*, Anna Sewell | Part II | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
 | `black-beauty-t4-006` | T4 | *Black Beauty*, Anna Sewell | Part II | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
 | `black-beauty-t4-008` | T4 | *Black Beauty*, Anna Sewell | Part III | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
+| `black-beauty-t4-010` | T4 | *Black Beauty*, Anna Sewell | Part III | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
 | `black-beauty-t4-011` | T4 | *Black Beauty*, Anna Sewell | Part IV | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
 | `blue-fairy-book-t4-001` | T4 | *The Blue Fairy Book*, Andrew Lang | ALADDIN AND THE WONDERFUL LAMP | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
 | `blue-fairy-book-t4-002` | T4 | *The Blue Fairy Book*, Andrew Lang | ALADDIN AND THE WONDERFUL LAMP | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
@@ -583,6 +584,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `grimms-fairy-tales-t4-011` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | IRON HANS | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
 | `grimms-fairy-tales-t4-012` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | SNOW-WHITE AND ROSE-RED | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
 | `grimms-fairy-tales-t4-013` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | SNOW-WHITE AND ROSE-RED | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
+| `heidi-t4-001` | T4 | *Heidi*, Johanna Spyri | CHAPTER III. OUT WITH THE GOATS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
 | `heidi-t4-003` | T4 | *Heidi*, Johanna Spyri | CHAPTER XIX. THE WINTER CONTINUES | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
 | `heidi-t4-004` | T4 | *Heidi*, Johanna Spyri | CHAPTER XX. NEWS FROM DISTANT FRIENDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
 | `heidi-t4-005` | T4 | *Heidi*, Johanna Spyri | CHAPTER XX. NEWS FROM DISTANT FRIENDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
@@ -591,6 +593,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `heidi-t4-008` | T4 | *Heidi*, Johanna Spyri | CHAPTER XXIII. "GOOD-BYE TILL WE MEET AGAIN" | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
 | `mcguffey-fourth-reader-t4-001` | T4 | *McGuffey's Fourth Eclectic Reader*, William Holmes McGuffey | LXXXVI. BRANDYWINE FORD. (Concluded.) (242) | [Project Gutenberg](https://www.gutenberg.org/ebooks/14880) | none |
 | `pinocchio-t4-001` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 5 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
+| `pinocchio-t4-002` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 14 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t4-003` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 20 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t4-004` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 31 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t4-005` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 31 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
@@ -605,6 +608,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `wind-in-the-willows-t4-001` | T4 | *The Wind in the Willows*, Kenneth Grahame | “DUCKS’ DITTY.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `wind-in-the-willows-t4-002` | T4 | *The Wind in the Willows*, Kenneth Grahame | “DUCKS’ DITTY.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `wind-in-the-willows-t4-003` | T4 | *The Wind in the Willows*, Kenneth Grahame | “DUCKS’ DITTY.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: to-day → today; modern spelling: to-morrow → tomorrow |
+| `wind-in-the-willows-t4-005` | T4 | *The Wind in the Willows*, Kenneth Grahame | IV. MR. BADGER | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `wind-in-the-willows-t4-009` | T4 | *The Wind in the Willows*, Kenneth Grahame | XI. “LIKE SUMMER TEMPESTS CAME HIS TEARS” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `wind-in-the-willows-t4-010` | T4 | *The Wind in the Willows*, Kenneth Grahame | XI. “LIKE SUMMER TEMPESTS CAME HIS TEARS” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: every one → everyone |
 | `wind-in-the-willows-t4-011` | T4 | *The Wind in the Willows*, Kenneth Grahame | XI. “LIKE SUMMER TEMPESTS CAME HIS TEARS” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: to-night → tonight |
@@ -648,6 +652,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `around-the-world-in-eighty-days-t5-006` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XII. IN WHICH PHILEAS FOGG AND HIS COMPANIONS VENTURE ACROSS THE INDIAN  | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | modern spelling: to-morrow → tomorrow |
 | `around-the-world-in-eighty-days-t5-007` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XIII. IN WHICH PASSEPARTOUT RECEIVES A NEW PROOF THAT FORTUNE FAVORS THE | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-008` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XIII. IN WHICH PASSEPARTOUT RECEIVES A NEW PROOF THAT FORTUNE FAVORS THE | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
+| `around-the-world-in-eighty-days-t5-009` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XIII. IN WHICH PASSEPARTOUT RECEIVES A NEW PROOF THAT FORTUNE FAVORS THE | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-010` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XVIII. IN WHICH PHILEAS FOGG, PASSEPARTOUT, AND FIX GO EACH ABOUT HIS BU | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-011` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XVIII. IN WHICH PHILEAS FOGG, PASSEPARTOUT, AND FIX GO EACH ABOUT HIS BU | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-012` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XVIII. IN WHICH PHILEAS FOGG, PASSEPARTOUT, AND FIX GO EACH ABOUT HIS BU | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
@@ -665,6 +670,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fabre-insect-adventures-t5-002` | T5 | *Insect Adventures*, Jean-Henri Fabre | MY FIRST POND | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
 | `fabre-insect-adventures-t5-003` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE PIRATES’ ATTACK | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
 | `fabre-insect-adventures-t5-004` | T5 | *Insect Adventures*, Jean-Henri Fabre | AN ENEMY OF THE MASON-BEE | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
+| `fabre-insect-adventures-t5-005` | T5 | *Insect Adventures*, Jean-Henri Fabre | MY CATS | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
 | `fabre-insect-adventures-t5-006` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE GNAT AND THE GIANTESS | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
 | `fabre-insect-adventures-t5-007` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE DOORKEEPERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
 | `fabre-insect-adventures-t5-008` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE COTTON-BEES AND RESIN-BEES | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
@@ -743,12 +749,15 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `lincoln-speeches-and-letters-t5-006` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: to-day → today; modern spelling: to-morrow → tomorrow |
 | `lincoln-speeches-and-letters-t5-007` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: any one → anyone |
 | `lincoln-speeches-and-letters-t5-009` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `lincoln-speeches-and-letters-t5-010` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-011` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: to-day → today |
+| `lincoln-speeches-and-letters-t5-012` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-013` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-014` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-015` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-018` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-019` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `lincoln-speeches-and-letters-t5-020` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-021` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-022` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-023` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | ABRAHAM LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
@@ -1543,12 +1552,16 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `declaration-of-independence-t7-002` | T7 | *The Declaration of Independence of the United States of America*, Thomas Jefferson | IN CONGRESS, July 4, 1776 | [Project Gutenberg](https://www.gutenberg.org/ebooks/1) | none |
 | `declaration-of-sentiments-t7-001` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
 | `declaration-of-independence-t7-002` | T7 | *The Declaration of Independence of the United States of America*, Thomas Jefferson | IN CONGRESS, July 4, 1776 | [Project Gutenberg](https://www.gutenberg.org/ebooks/1) | none |
+| `declaration-of-sentiments-t7-001` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
+| `declaration-of-independence-t7-002` | T7 | *The Declaration of Independence of the United States of America*, Thomas Jefferson | IN CONGRESS, July 4, 1776 | [Project Gutenberg](https://www.gutenberg.org/ebooks/1) | none |
 | `civil-disobedience-t7-001` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
 | `on-liberty-t7-003` | T7 | *On Liberty*, John Stuart Mill | INTRODUCTORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
 | `civil-disobedience-t7-001` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
 | `on-liberty-t7-003` | T7 | *On Liberty*, John Stuart Mill | INTRODUCTORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
-| `civil-disobedience-t7-001` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
-| `on-liberty-t7-003` | T7 | *On Liberty*, John Stuart Mill | INTRODUCTORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
+| `civil-disobedience-t7-010` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
+| `on-liberty-t7-014` | T7 | *On Liberty*, John Stuart Mill | APPLICATIONS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
+| `civil-disobedience-t7-010` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
+| `on-liberty-t7-014` | T7 | *On Liberty*, John Stuart Mill | APPLICATIONS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
 | `civil-disobedience-t7-010` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
 | `on-liberty-t7-014` | T7 | *On Liberty*, John Stuart Mill | APPLICATIONS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
 | `narrative-of-frederick-douglass-t6-015` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER VIII | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
@@ -1557,12 +1570,24 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `lincoln-second-inaugural-t7-003` | T7 | *Abraham Lincoln's Second Inaugural Address*, Abraham Lincoln |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/8) | none |
 | `emerson-essays-first-series-t7-023` | T7 | *Essays — First Series*, Ralph Waldo Emerson | HEROISM | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | modern spelling: any one → anyone |
 | `walden-t7-026` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
+| `emerson-essays-first-series-t7-023` | T7 | *Essays — First Series*, Ralph Waldo Emerson | HEROISM | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | modern spelling: any one → anyone |
+| `walden-t7-026` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
+| `emerson-essays-first-series-t7-023` | T7 | *Essays — First Series*, Ralph Waldo Emerson | HEROISM | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | modern spelling: any one → anyone |
+| `walden-t7-026` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
+| `voyage-of-the-beagle-t6-020` | T6 | *The Voyage of the Beagle*, Charles Darwin | GALAPAGOS ARCHIPELAGO | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
+| `origin-of-species-t7-009` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER V. LAWS OF VARIATION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
+| `voyage-of-the-beagle-t6-020` | T6 | *The Voyage of the Beagle*, Charles Darwin | GALAPAGOS ARCHIPELAGO | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
+| `origin-of-species-t7-009` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER V. LAWS OF VARIATION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `voyage-of-the-beagle-t6-020` | T6 | *The Voyage of the Beagle*, Charles Darwin | GALAPAGOS ARCHIPELAGO | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
 | `origin-of-species-t7-009` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER V. LAWS OF VARIATION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `federalist-papers-t7-012` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
 | `us-constitution-t7-006` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
 | `federalist-papers-t7-012` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
 | `us-constitution-t7-006` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `federalist-papers-t7-012` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
+| `us-constitution-t7-006` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `federalist-papers-t7-023` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
+| `us-constitution-t7-004` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
 | `federalist-papers-t7-023` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
 | `us-constitution-t7-004` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
 | `federalist-papers-t7-023` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
@@ -1571,15 +1596,305 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `lincoln-speeches-and-letters-t5-008` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `narrative-of-frederick-douglass-t6-012` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER VII | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | modern spelling: any one → anyone |
 | `lincoln-speeches-and-letters-t5-008` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `narrative-of-frederick-douglass-t6-012` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER VII | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | modern spelling: any one → anyone |
+| `lincoln-speeches-and-letters-t5-008` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `red-badge-of-courage-t6-021` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
 | `lincoln-speeches-and-letters-t5-024` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | ABRAHAM LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `red-badge-of-courage-t6-021` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
 | `lincoln-speeches-and-letters-t5-024` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | ABRAHAM LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `red-badge-of-courage-t6-021` | T6 | *The Red Badge of Courage: An Episode of the American Civil War*, Stephen Crane | CHAPTER I. CHAPTER II. CHAPTER III. CHAPTER IV. CHAPTER V. CHAPTER VI. CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/73) | none |
+| `lincoln-speeches-and-letters-t5-024` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | ABRAHAM LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `voyage-of-the-beagle-t6-009` | T6 | *The Voyage of the Beagle*, Charles Darwin | BANDA ORIENTAL AND PATAGONIA | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
+| `fabre-life-of-the-spider-t5-013` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER VII: THE SPIDERS' EXODUS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `voyage-of-the-beagle-t6-009` | T6 | *The Voyage of the Beagle*, Charles Darwin | BANDA ORIENTAL AND PATAGONIA | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
 | `fabre-life-of-the-spider-t5-013` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER VII: THE SPIDERS' EXODUS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `voyage-of-the-beagle-t6-009` | T6 | *The Voyage of the Beagle*, Charles Darwin | BANDA ORIENTAL AND PATAGONIA | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
 | `fabre-life-of-the-spider-t5-013` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER VII: THE SPIDERS' EXODUS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `up-from-slavery-t6-018` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter X. A Harder Task Than Making Bricks Without Straw | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
 | `lincoln-speeches-and-letters-t5-004` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: any one → anyone |
+| `up-from-slavery-t6-018` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter X. A Harder Task Than Making Bricks Without Straw | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `lincoln-speeches-and-letters-t5-004` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: any one → anyone |
+| `up-from-slavery-t6-018` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter X. A Harder Task Than Making Bricks Without Straw | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `lincoln-speeches-and-letters-t5-004` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: any one → anyone |
+| `mcguffey-eclectic-primer-t2-002` | T2 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXXV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `burgess-animal-book-t2-e002` | T2 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XII A Lumberman and Engineer | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
+| `mcguffey-first-reader-t2-003` | T2 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXXIX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `old-granny-fox-t2-005` | T2 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XVI Reddy Is Made Truly Happy | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
+| `mcguffey-first-reader-t1-031` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON L. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `burgess-bird-book-t1-052` | T1 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `mcguffey-third-reader-t2-002` | T2 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | LESSON LVIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | none |
+| `fifty-famous-people-t2-007` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE WHISTLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `aesop-for-children-t2-025` | T2 | *The Aesop for Children*, Aesop | THE LARK AND HER YOUNG ONES | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `mother-west-winds-children-t1-011` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | THE DISAPPOINTED BUSH | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
+| `aesop-for-children-t2-003` | T2 | *The Aesop for Children*, Aesop | THE FOX AND THE GRAPES | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `fifty-famous-people-t2-041` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | "TRY, TRY AGAIN!" | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `aesop-for-children-t2-014` | T2 | *The Aesop for Children*, Aesop | THE PEACOCK AND THE CRANE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `burgess-bird-book-t2-024` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `old-granny-fox-t2-003` | T2 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XI After The Storm | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
+| `aesop-for-children-t2-007` | T2 | *The Aesop for Children*, Aesop | THE TRAVELERS AND THE PURSE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `fifty-famous-people-t2-018` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE SHEPHERD-BOY PAINTER | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-people-t2-020` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | OUR FIRST GREAT PAINTER | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `mcguffey-first-reader-t2-e002` | T2 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `fifty-famous-people-t2-003` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | SPEAKING A PIECE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `mcguffey-first-reader-t2-004` | T2 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LXIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `fifty-famous-people-t2-021` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-stories-retold-t2-021` | T2 | *Fifty Famous Stories Retold*, James Baldwin | DOCTOR GOLDSMITH. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
+| `fifty-famous-stories-retold-t2-030` | T2 | *Fifty Famous Stories Retold*, James Baldwin | II. THE KITCHEN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
+| `fifty-famous-people-t2-041` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | "TRY, TRY AGAIN!" | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-stories-retold-t3-006` | T3 | *Fifty Famous Stories Retold*, James Baldwin | BRUCE AND THE SPIDER. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
+| `burgess-bird-book-t3-002` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t2-020` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t3-009` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t2-007` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t2-006` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t3-024` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t3-022` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t2-028` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `fifty-famous-people-t3-002` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | WRITING A COMPOSITION | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-people-t2-020` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | OUR FIRST GREAT PAINTER | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `aesop-for-children-t2-010` | T2 | *The Aesop for Children*, Aesop | THE TRAVELERS AND THE SEA | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `fifty-famous-people-t2-050` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `winnie-the-pooh-t3-001` | T3 | *Winnie-the-Pooh*, A. A. Milne | IN WHICH EEYORE HAS A BIRTHDAY AND GETS TWO PRESENTS | [Project Gutenberg](https://www.gutenberg.org/ebooks/67098) | none |
+| `fifty-famous-stories-retold-t2-034` | T2 | *Fifty Famous Stories Retold*, James Baldwin | MIGNON. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
+| `fifty-famous-people-t3-001` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | SPEAKING A PIECE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `mcguffey-first-reader-t2-004` | T2 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LXIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `burgess-bird-book-t3-005` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t2-012` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `fifty-famous-people-t3-006` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | II | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `black-beauty-t4-004` | T4 | *Black Beauty*, Anna Sewell | Part II | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
+| `burgess-bird-book-t3-002` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t3-005` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t3-015` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t3-019` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t3-017` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t3-020` | T3 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `andersens-fairy-tales-t4-007` | T4 | *Andersen's Fairy Tales*, H. C. Andersen | THE OLD HOUSE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
+| `heidi-t3-003` | T3 | *Heidi*, Johanna Spyri | CHAPTER XV. PREPARATIONS FOR A JOURNEY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
+| `blue-fairy-book-t4-007` | T4 | *The Blue Fairy Book*, Andrew Lang | SNOW-WHITE AND ROSE-RED | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
+| `grimms-fairy-tales-t4-012` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | SNOW-WHITE AND ROSE-RED | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
+| `andersens-fairy-tales-t4-006` | T4 | *Andersen's Fairy Tales*, H. C. Andersen | THE ELDERBUSH | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
+| `fifty-famous-people-t3-002` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | WRITING A COMPOSITION | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `aesop-for-children-t3-001` | T3 | *The Aesop for Children*, Aesop | THE LION AND THE MOUSE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `wonderful-wizard-of-oz-t4-003` | T4 | *The Wonderful Wizard of Oz*, L. Frank Baum | Chapter IX The Queen of the Field Mice | [Project Gutenberg](https://www.gutenberg.org/ebooks/55) | none |
+| `black-beauty-t4-001` | T4 | *Black Beauty*, Anna Sewell | Part I | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
+| `black-beauty-t4-007` | T4 | *Black Beauty*, Anna Sewell | Part II | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
+| `black-beauty-t4-005` | T4 | *Black Beauty*, Anna Sewell | Part II | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
+| `wind-in-the-willows-t3-003` | T3 | *The Wind in the Willows*, Kenneth Grahame | III. THE WILD WOOD | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: to-day → today |
+| `pinocchio-t3-006` | T3 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 36 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
+| `fifty-famous-stories-retold-t3-008` | T3 | *Fifty Famous Stories Retold*, James Baldwin | SIR WALTER RALEIGH. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
+| `aesop-for-children-t3-001` | T3 | *The Aesop for Children*, Aesop | THE LION AND THE MOUSE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `grimms-fairy-tales-t4-007` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | THE GOLDEN GOOSE | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
+| `grimms-fairy-tales-t4-007` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | THE GOLDEN GOOSE | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
+| `grimms-fairy-tales-t4-012` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | SNOW-WHITE AND ROSE-RED | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
+| `pinocchio-t3-004` | T3 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 29 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
+| `red-fairy-book-t4-004` | T4 | *The Red Fairy Book*, Andrew Lang | THE THREE PRINCESSES OF WHITELAND | [Project Gutenberg](https://www.gutenberg.org/ebooks/540) | none |
+| `wind-in-the-willows-t3-005` | T3 | *The Wind in the Willows*, Kenneth Grahame | X. THE FURTHER ADVENTURES OF TOAD | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
+| `wonderful-wizard-of-oz-t3-001` | T3 | *The Wonderful Wizard of Oz*, L. Frank Baum | Chapter XV The Discovery of Oz, the Terrible | [Project Gutenberg](https://www.gutenberg.org/ebooks/55) | none |
+| `andersens-fairy-tales-t3-002` | T3 | *Andersen's Fairy Tales*, H. C. Andersen | THE FIR TREE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
+| `wind-in-the-willows-t3-001` | T3 | *The Wind in the Willows*, Kenneth Grahame | I. THE RIVER BANK | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: to-day → today |
+| `fifty-famous-stories-retold-t3-017` | T3 | *Fifty Famous Stories Retold*, James Baldwin | DIOGENES THE WISE MAN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
+| `fifty-famous-people-t3-010` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | removed a bracketed note or footnote marker |
+| `fifty-famous-stories-retold-t3-006` | T3 | *Fifty Famous Stories Retold*, James Baldwin | BRUCE AND THE SPIDER. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
+| `old-granny-fox-t3-003` | T3 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XXIV A Midnight Visit | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
+| `burgess-animal-book-t3-002` | T3 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XV Two Unlike Little Cousins | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | modern spelling: to-morrow → tomorrow |
+| `fifty-famous-people-t3-005` | T3 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | modern spelling: To-day → Today |
+| `pinocchio-t3-006` | T3 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 36 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
+| `wind-in-the-willows-t4-009` | T4 | *The Wind in the Willows*, Kenneth Grahame | XI. “LIKE SUMMER TEMPESTS CAME HIS TEARS” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
+| `heidi-t4-001` | T4 | *Heidi*, Johanna Spyri | CHAPTER III. OUT WITH THE GOATS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
+| `anne-of-green-gables-t5-006` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER VIII. Anne’s Bringing-up Is Begun | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
+| `little-women-t5-007` | T5 | *Little Women*, Louisa May Alcott | CHAPTER ELEVEN EXPERIMENTS | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
+| `pinocchio-t4-007` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 36 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
+| `tom-sawyer-t5-002` | T5 | *The Adventures of Tom Sawyer, Complete*, Mark Twain | CHAPTER VI | [Project Gutenberg](https://www.gutenberg.org/ebooks/74) | none |
+| `pinocchio-t4-005` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 31 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
+| `around-the-world-in-eighty-days-t5-002` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER VI. IN WHICH FIX, THE DETECTIVE, BETRAYS A VERY NATURAL IMPATIENCE | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
+| `merry-adventures-of-robin-hood-t5-020` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | THE LOVING YOUTH AND THE SCORNFUL MAID | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
+| `heidi-t4-004` | T4 | *Heidi*, Johanna Spyri | CHAPTER XX. NEWS FROM DISTANT FRIENDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
+| `secret-garden-t5-016` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XX. “I SHALL LIVE FOREVER—AND EVER—AND EVER!” | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
+| `a-little-princess-t5-014` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
+| `secret-garden-t5-019` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XXIII. MAGIC | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
+| `fabre-insect-adventures-t5-008` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE COTTON-BEES AND RESIN-BEES | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
+| `fabre-life-of-the-spider-t5-005` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER II: THE BANDED EPEIRA | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
+| `fabre-insect-adventures-t5-018` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE NEST | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
+| `fabre-life-of-the-spider-t5-004` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER II: THE BANDED EPEIRA | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
+| `fabre-insect-adventures-t5-019` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE TARANTULA | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
+| `fabre-life-of-the-spider-t5-001` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER I: THE BLACK-BELLIED TARANTULA | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
+| `fabre-insect-adventures-t5-007` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE DOORKEEPERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
+| `fabre-life-of-the-spider-t5-022` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER XIV: THE GARDEN SPIDERS: THE QUESTION OF PROPERTY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
+| `kidnapped-t5-010` | T5 | *Kidnapped*, Robert Louis Stevenson | THE LOSS OF THE BRIG | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
+| `tom-sawyer-t5-006` | T5 | *The Adventures of Tom Sawyer, Complete*, Mark Twain | CHAPTER XV | [Project Gutenberg](https://www.gutenberg.org/ebooks/74) | none |
+| `around-the-world-in-eighty-days-t5-010` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XVIII. IN WHICH PHILEAS FOGG, PASSEPARTOUT, AND FIX GO EACH ABOUT HIS BU | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
+| `swiss-family-robinson-t5-015` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 10 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
+| `a-little-princess-t5-002` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
+| `black-beauty-t4-009` | T4 | *Black Beauty*, Anna Sewell | Part III | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | modern spelling: to-day → today |
+| `lincoln-speeches-and-letters-t5-004` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: any one → anyone |
+| `little-women-t5-022` | T5 | *Little Women*, Louisa May Alcott | CHAPTER THIRTY-NINE LAZY LAURENCE | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
+| `lincoln-speeches-and-letters-t5-005` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `pinocchio-t4-007` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 36 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
+| `lincoln-speeches-and-letters-t5-007` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: any one → anyone |
+| `merry-adventures-of-robin-hood-t5-017` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | THE LOVING YOUTH AND THE SCORNFUL MAID | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
+| `lincoln-speeches-and-letters-t5-024` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | ABRAHAM LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `red-fairy-book-t4-002` | T4 | *The Red Fairy Book*, Andrew Lang | THE ENCHANTED PIG | [Project Gutenberg](https://www.gutenberg.org/ebooks/540) | none |
+| `lincoln-speeches-and-letters-t5-016` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `little-women-t5-010` | T5 | *Little Women*, Louisa May Alcott | CHAPTER SIXTEEN LETTERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
+| `fabre-insect-adventures-t5-016` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE BOY WHO LOVED INSECTS | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
+| `secret-garden-t5-006` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER X. DICKON | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
+| `fabre-insect-adventures-t5-011` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE PINE CATERPILLAR | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
+| `secret-garden-t5-007` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER X. DICKON | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
+| `fabre-insect-adventures-t5-001` | T5 | *Insect Adventures*, Jean-Henri Fabre | MY FIRST POND | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
+| `swiss-family-robinson-t5-022` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 13 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
+| `narrative-of-frederick-douglass-t6-015` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER VIII | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
+| `lincoln-speeches-and-letters-t5-013` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `up-from-slavery-t6-002` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter I. A Slave Among Slaves | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `lincoln-speeches-and-letters-t5-024` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | ABRAHAM LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `up-from-slavery-t6-003` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter I. A Slave Among Slaves | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `lincoln-speeches-and-letters-t5-008` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `up-from-slavery-t6-007` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter III. The Struggle For An Education | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `lincoln-speeches-and-letters-t5-006` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: to-day → today; modern spelling: to-morrow → tomorrow |
+| `up-from-slavery-t6-008` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter III. The Struggle For An Education | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `a-little-princess-t5-018` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
+| `voyage-of-the-beagle-t6-012` | T6 | *The Voyage of the Beagle*, Charles Darwin | SANTA CRUZ, PATAGONIA, AND THE FALKLAND ISLANDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
+| `jungle-book-t5-007` | T5 | *The Jungle Book*, Rudyard Kipling | THAT HE SANG AT THE COUNCIL ROCK WHEN HE DANCED ON SHERE KHAN’S HIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
+| `autobiography-of-benjamin-franklin-t6-007` | T6 | *Autobiography of Benjamin Franklin*, Benjamin Franklin | FIRST VISIT TO LONDON | [Project Gutenberg](https://www.gutenberg.org/ebooks/20203) | none |
+| `lincoln-speeches-and-letters-t5-007` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: any one → anyone |
+| `autobiography-of-benjamin-franklin-t6-009` | T6 | *Autobiography of Benjamin Franklin*, Benjamin Franklin | ALBANY PLAN OF UNION | [Project Gutenberg](https://www.gutenberg.org/ebooks/20203) | none |
+| `lincoln-speeches-and-letters-t5-019` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `up-from-slavery-t6-015` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter IX. Anxious Days And Sleepless Nights | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `christmas-carol-t6-008` | T6 | *A Christmas Carol in Prose; Being a Ghost Story of Christmas*, Charles Dickens | STAVE III: THE SECOND OF THE THREE SPIRITS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46) | none |
+| `chemical-history-of-a-candle-t6-011` | T6 | *The Chemical History of a Candle*, Michael Faraday | CARBON OR CHARCOAL—COAL-GAS—RESPIRATION AND ITS ANALOGY TO THE BURNING OF A CAND | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | none |
+| `secret-garden-t5-022` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XXIV. “LET THEM LAUGH” | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
+| `narrative-of-frederick-douglass-t6-018` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER X | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | modern spelling: to-day → today |
+| `a-little-princess-t5-018` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
+| `autobiography-of-benjamin-franklin-t6-008` | T6 | *Autobiography of Benjamin Franklin*, Benjamin Franklin | BEGINNING BUSINESS IN PHILADELPHIA | [Project Gutenberg](https://www.gutenberg.org/ebooks/20203) | removed a bracketed note or footnote marker |
+| `merry-adventures-of-robin-hood-t5-018` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | THE LOVING YOUTH AND THE SCORNFUL MAID | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
+| `up-from-slavery-t6-018` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter X. A Harder Task Than Making Bricks Without Straw | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `little-women-t5-007` | T5 | *Little Women*, Louisa May Alcott | CHAPTER ELEVEN EXPERIMENTS | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
+| `voyage-of-the-beagle-t6-012` | T6 | *The Voyage of the Beagle*, Charles Darwin | SANTA CRUZ, PATAGONIA, AND THE FALKLAND ISLANDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
+| `origin-of-species-t7-013` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER VI. DIFFICULTIES ON THEORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
+| `walden-t7-023` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
+| `origin-of-species-t7-005` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER III. STRUGGLE FOR EXISTENCE. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
+| `autobiography-of-benjamin-franklin-t6-009` | T6 | *Autobiography of Benjamin Franklin*, Benjamin Franklin | ALBANY PLAN OF UNION | [Project Gutenberg](https://www.gutenberg.org/ebooks/20203) | none |
+| `federalist-papers-t7-004` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
+| `frankenstein-t6-004` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 3 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
+| `chemical-history-of-a-candle-t6-011` | T6 | *The Chemical History of a Candle*, Michael Faraday | CARBON OR CHARCOAL—COAL-GAS—RESPIRATION AND ITS ANALOGY TO THE BURNING OF A CAND | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | none |
+| `adventures-of-sherlock-holmes-t6-006` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | III. A CASE OF IDENTITY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
+| `emerson-essays-first-series-t7-015` | T7 | *Essays — First Series*, Ralph Waldo Emerson | SPIRITUAL LAWS | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
+| `age-of-innocence-t7-002` | T7 | *The Age of Innocence*, Edith Wharton | IV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/541) | none |
+| `declaration-of-sentiments-t7-006` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
+| `age-of-innocence-t7-009` | T7 | *The Age of Innocence*, Edith Wharton | XIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/541) | none |
+| `on-liberty-t7-004` | T7 | *On Liberty*, John Stuart Mill | INTRODUCTORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
+| `pride-and-prejudice-t7-014` | T7 | *Pride and Prejudice*, Jane Austen | CHAPTER XXVII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1342) | none |
+| `emerson-essays-first-series-t7-019` | T7 | *Essays — First Series*, Ralph Waldo Emerson | LOVE | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
+| `up-from-slavery-t6-012` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter V. The Reconstruction Period | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `on-liberty-t7-007` | T7 | *On Liberty*, John Stuart Mill | OF THE LIBERTY OF THOUGHT AND DISCUSSION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | modern spelling: any one → anyone |
+| `up-from-slavery-t6-014` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter VIII. Teaching School In A Stable And A Hen-House | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | modern spelling: any one → anyone |
+| `emerson-essays-first-series-t7-008` | T7 | *Essays — First Series*, Ralph Waldo Emerson | SELF-RELIANCE | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
+| `walden-t7-024` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
+| `origin-of-species-t7-025` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER XI. GEOGRAPHICAL DISTRIBUTION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
+| `federalist-papers-t7-009` | T7 | *The Federalist Papers*, Alexander Hamilton | MADISON, with HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
+| `us-constitution-t7-007` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `emerson-essays-first-series-t7-012` | T7 | *Essays — First Series*, Ralph Waldo Emerson | COMPENSATION | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
+| `frankenstein-t6-014` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 17 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
+| `emerson-essays-first-series-t7-017` | T7 | *Essays — First Series*, Ralph Waldo Emerson | SPIRITUAL LAWS | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
+| `frankenstein-t6-012` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 12 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
+| `lincoln-speeches-and-letters-t5-013` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `narrative-of-frederick-douglass-t6-021` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER XI | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
+| `lincoln-speeches-and-letters-t5-020` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `up-from-slavery-t6-003` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter I. A Slave Among Slaves | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `lincoln-speeches-and-letters-t5-006` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: to-day → today; modern spelling: to-morrow → tomorrow |
+| `little-women-t5-007` | T5 | *Little Women*, Louisa May Alcott | CHAPTER ELEVEN EXPERIMENTS | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
+| `adventures-of-sherlock-holmes-t6-008` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | IV. THE BOSCOMBE VALLEY MYSTERY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
+| `lincoln-speeches-and-letters-t5-014` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `lincoln-speeches-and-letters-t5-007` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: any one → anyone |
+| `little-women-t5-019` | T5 | *Little Women*, Louisa May Alcott | CHAPTER THIRTY-FOUR FRIEND | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
+| `narrative-of-frederick-douglass-t6-025` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | “JAMES W. C. PENNINGTON “New York, Sept. 15, 1838” | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | removed a bracketed note or footnote marker |
+| `up-from-slavery-t6-003` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter I. A Slave Among Slaves | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `chemical-history-of-a-candle-t6-007` | T6 | *The Chemical History of a Candle*, Michael Faraday | CARBON OR CHARCOAL—COAL-GAS—RESPIRATION AND ITS ANALOGY TO THE BURNING OF A CAND | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | none |
+| `chemical-history-of-a-candle-t6-008` | T6 | *The Chemical History of a Candle*, Michael Faraday | CARBON OR CHARCOAL—COAL-GAS—RESPIRATION AND ITS ANALOGY TO THE BURNING OF A CAND | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | none |
+| `emerson-essays-first-series-t7-030` | T7 | *Essays — First Series*, Ralph Waldo Emerson | INTELLECT | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
+| `on-liberty-t7-005` | T7 | *On Liberty*, John Stuart Mill | OF THE LIBERTY OF THOUGHT AND DISCUSSION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
+| `emerson-essays-first-series-t7-027` | T7 | *Essays — First Series*, Ralph Waldo Emerson | CIRCLES | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
+| `on-liberty-t7-006` | T7 | *On Liberty*, John Stuart Mill | OF THE LIBERTY OF THOUGHT AND DISCUSSION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
+| `civil-disobedience-t7-006` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
+| `declaration-of-sentiments-t7-005` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
+| `civil-disobedience-t7-003` | T7 | *On the Duty of Civil Disobedience*, Henry David Thoreau |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/71) | none |
+| `declaration-of-sentiments-t7-003` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
+| `federalist-papers-t7-003` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
+| `lincoln-second-inaugural-t7-002` | T7 | *Abraham Lincoln's Second Inaugural Address*, Abraham Lincoln |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/8) | none |
+| `federalist-papers-t7-019` | T7 | *The Federalist Papers*, Alexander Hamilton | MADISON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
+| `declaration-of-independence-t7-003` | T7 | *The Declaration of Independence of the United States of America*, Thomas Jefferson | IN CONGRESS, July 4, 1776 | [Project Gutenberg](https://www.gutenberg.org/ebooks/1) | none |
+| `on-liberty-t7-009` | T7 | *On Liberty*, John Stuart Mill | OF INDIVIDUALITY, AS ONE OF THE ELEMENTS OF WELL-BEING. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
+| `emerson-essays-first-series-t7-009` | T7 | *Essays — First Series*, Ralph Waldo Emerson | SELF-RELIANCE | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
+| `origin-of-species-t7-020` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER IX. ON THE IMPERFECTION OF THE GEOLOGICAL RECORD. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
+| `origin-of-species-t7-021` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER IX. ON THE IMPERFECTION OF THE GEOLOGICAL RECORD. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
+| `emerson-essays-first-series-t7-013` | T7 | *Essays — First Series*, Ralph Waldo Emerson | COMPENSATION | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
+| `narrative-of-frederick-douglass-t6-013` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER VII | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
+| `autobiography-of-benjamin-franklin-t6-008` | T6 | *Autobiography of Benjamin Franklin*, Benjamin Franklin | BEGINNING BUSINESS IN PHILADELPHIA | [Project Gutenberg](https://www.gutenberg.org/ebooks/20203) | removed a bracketed note or footnote marker |
+| `up-from-slavery-t6-016` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter IX. Anxious Days And Sleepless Nights | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `narrative-of-frederick-douglass-t6-010` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER V | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
+| `up-from-slavery-t6-001` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter I. A Slave Among Slaves | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `narrative-of-frederick-douglass-t6-018` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER X | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | modern spelling: to-day → today |
+| `up-from-slavery-t6-020` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter X. A Harder Task Than Making Bricks Without Straw | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `up-from-slavery-t6-007` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter III. The Struggle For An Education | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `little-women-t5-007` | T5 | *Little Women*, Louisa May Alcott | CHAPTER ELEVEN EXPERIMENTS | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
+| `narrative-of-frederick-douglass-t6-006` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER II | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
+| `christmas-carol-t6-008` | T6 | *A Christmas Carol in Prose; Being a Ghost Story of Christmas*, Charles Dickens | STAVE III: THE SECOND OF THE THREE SPIRITS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46) | none |
+| `chemical-history-of-a-candle-t6-003` | T6 | *The Chemical History of a Candle*, Michael Faraday | PRODUCTS: WATER FROM THE COMBUSTION—NATURE OF WATER—A COMPOUND—HYDROGEN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | none |
+| `chemical-history-of-a-candle-t6-001` | T6 | *The Chemical History of a Candle*, Michael Faraday | A CANDLE: BRIGHTNESS OF THE FLAME—AIR NECESSARY FOR COMBUSTION—PRODUCTION OF WAT | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | none |
+| `adventures-of-sherlock-holmes-t6-008` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | IV. THE BOSCOMBE VALLEY MYSTERY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
+| `frankenstein-t6-020` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 21 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
+| `up-from-slavery-t6-025` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter XVI. Europe | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `lincoln-speeches-and-letters-t5-006` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: to-day → today; modern spelling: to-morrow → tomorrow |
+| `chemical-history-of-a-candle-t6-010` | T6 | *The Chemical History of a Candle*, Michael Faraday | CARBON OR CHARCOAL—COAL-GAS—RESPIRATION AND ITS ANALOGY TO THE BURNING OF A CAND | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | none |
+| `chemical-history-of-a-candle-t6-012` | T6 | *The Chemical History of a Candle*, Michael Faraday | SUGAR. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | none |
+| `up-from-slavery-t6-002` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter I. A Slave Among Slaves | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `lincoln-speeches-and-letters-t5-021` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `narrative-of-frederick-douglass-t6-011` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER VI | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
+| `voyage-of-the-beagle-t6-016` | T6 | *The Voyage of the Beagle*, Charles Darwin | CHILOE AND CONCEPCION: GREAT EARTHQUAKE | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
+| `fabre-life-of-the-spider-t5-021` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER XIV: THE GARDEN SPIDERS: THE QUESTION OF PROPERTY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
+| `fabre-life-of-the-spider-t5-022` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER XIV: THE GARDEN SPIDERS: THE QUESTION OF PROPERTY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
+| `us-constitution-t7-002` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `us-constitution-t7-003` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `federalist-papers-t7-005` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
+| `us-constitution-t7-008` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `declaration-of-sentiments-t7-010` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
+| `declaration-of-sentiments-t7-008` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
+| `declaration-of-sentiments-t7-007` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
+| `narrative-of-frederick-douglass-t6-013` | T6 | *Narrative of the Life of Frederick Douglass, an American Slave*, Frederick Douglass | CHAPTER VII | [Project Gutenberg](https://www.gutenberg.org/ebooks/23) | none |
+| `pride-and-prejudice-t7-013` | T7 | *Pride and Prejudice*, Jane Austen | CHAPTER XXIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1342) | none |
+| `persuasion-t7-009` | T7 | *Persuasion*, Jane Austen | CHAPTER IX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/105) | none |
+| `pride-and-prejudice-t7-009` | T7 | *Pride and Prejudice*, Jane Austen | CHAPTER XVI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1342) | none |
+| `emma-t7-028` | T7 | *Emma*, Jane Austen | CHAPTER XV | [Project Gutenberg](https://www.gutenberg.org/ebooks/158) | none |
+| `middlemarch-t7-025` | T7 | *Middlemarch*, George Eliot | CHAPTER LXIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/145) | none |
+| `walden-t7-008` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
+| `middlemarch-t7-002` | T7 | *Middlemarch*, George Eliot | CHAPTER VII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/145) | none |
+| `declaration-of-sentiments-t7-012` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
+| `emerson-essays-first-series-t7-010` | T7 | *Essays — First Series*, Ralph Waldo Emerson | COMPENSATION | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
+| `christmas-carol-t6-004` | T6 | *A Christmas Carol in Prose; Being a Ghost Story of Christmas*, Charles Dickens | STAVE I: MARLEY'S GHOST | [Project Gutenberg](https://www.gutenberg.org/ebooks/46) | none |
+| `origin-of-species-t7-003` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER I. VARIATION UNDER DOMESTICATION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
+| `origin-of-species-t7-016` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER VIII. HYBRIDISM. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
+| `origin-of-species-t7-012` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER VI. DIFFICULTIES ON THEORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
+| `origin-of-species-t7-023` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER X. ON THE GEOLOGICAL SUCCESSION OF ORGANIC BEINGS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
+| `autobiography-of-benjamin-franklin-t6-009` | T6 | *Autobiography of Benjamin Franklin*, Benjamin Franklin | ALBANY PLAN OF UNION | [Project Gutenberg](https://www.gutenberg.org/ebooks/20203) | none |
+| `federalist-papers-t7-009` | T7 | *The Federalist Papers*, Alexander Hamilton | MADISON, with HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
+| `walden-t7-015` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | COMPLEMENTAL VERSES | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
+| `up-from-slavery-t6-024` | T6 | *Up from Slavery: An Autobiography*, Booker T. Washington | Chapter XV. The Secret Of Success In Public Speaking | [Project Gutenberg](https://www.gutenberg.org/ebooks/2376) | none |
+| `age-of-innocence-t7-005` | T7 | *The Age of Innocence*, Edith Wharton | IX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/541) | none |
+| `emerson-essays-first-series-t7-009` | T7 | *Essays — First Series*, Ralph Waldo Emerson | SELF-RELIANCE | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
+| `adventures-of-reddy-fox-t1-007` | T1 | *The Adventures of Reddy Fox*, Thornton W. Burgess | XVIII. The Hunt for Reddy Fox | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
+| `mother-west-winds-children-t1-007` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | REDDY FOX, THE BOASTER | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
+| `adventures-of-reddy-fox-t2-003` | T2 | *The Adventures of Reddy Fox*, Thornton W. Burgess | XXI. Reddy Fox Disobeys | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
+| `aesop-for-children-t2-003` | T2 | *The Aesop for Children*, Aesop | THE FOX AND THE GRAPES | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `aesop-for-children-t2-004` | T2 | *The Aesop for Children*, Aesop | THE WOLF AND THE CRANE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `fifty-famous-people-t2-e005` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | II | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `story-of-miss-moppet-t2-001` | T2 | *The Story of Miss Moppet*, Beatrix Potter | FREDERICK WARNE | [Project Gutenberg](https://www.gutenberg.org/ebooks/14848) | none |
+| `aesop-for-children-t2-005` | T2 | *The Aesop for Children*, Aesop | THE LION AND THE MOUSE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `mcguffey-first-reader-t1-003` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `aesop-for-children-t1-019` | T1 | *The Aesop for Children*, Aesop | THE DOG AND THE OYSTER | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `burgess-bird-book-t1-012` | T1 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `fifty-famous-people-t2-044` | T2 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE CALIPH AND THE GARDENER | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `blacky-the-crow-t2-001` | T2 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER III: Blacky Finds Out Who Owns The Eggs | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
+| `burgess-bird-book-t2-012` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `blacky-the-crow-t2-002` | T2 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER XII: A Tree-Top Battle | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
+| `burgess-bird-book-t2-020` | T2 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
 
 <!-- end mined passages -->

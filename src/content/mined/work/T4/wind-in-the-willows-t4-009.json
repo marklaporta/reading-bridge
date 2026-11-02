@@ -2,8 +2,7 @@
  "id": "wind-in-the-willows-t4-009",
  "band": "T4",
  "force": [
-  "words.same-meaning@T4",
-  "words.context-clues@T4"
+  "pov.author-vs-others@T4"
  ],
  "previous": [
   {
@@ -623,6 +622,196 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T4",
+      "evidence": [
+       "s18",
+       "s20"
+      ],
+      "why": "'Victuals' is an old word for food, and the Badger sits down and eats pie right after the Rat says it."
+     },
+     {
+      "skill": "words.context-clues@T4",
+      "evidence": [
+       "s19",
+       "s20",
+       "s21"
+      ],
+      "why": "'Despondent' is explained by 'low' and by the Badger being 'quite a different animal' once he has eaten."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T4",
+      "prompt": "The Rat says the Badger is low \"when he's wanting his victuals.\" Which word means the same as \"victuals\" here?",
+      "answer": "food",
+      "lures": [
+       [
+        "drink",
+        "close"
+       ],
+       [
+        "rest",
+        "plausible"
+       ],
+       [
+        "company",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s18",
+       "s20"
+      ],
+      "kind": "inferred",
+      "explain": "The Badger sits down and eats a slice of cold pie, so he was wanting food."
+     },
+     {
+      "skill": "words.context-clues@T4",
+      "prompt": "The Rat says the Badger is \"rather low and despondent.\" What does \"despondent\" mean?",
+      "answer": "sad and gloomy",
+      "lures": [
+       [
+        "full of cheer",
+        "opposite"
+       ],
+       [
+        "cross and angry",
+        "plausible"
+       ],
+       [
+        "tired from walking",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s19",
+       "s20",
+       "s21"
+      ],
+      "kind": "inferred",
+      "explain": "'Low' and the Badger's gloomy greeting show he is sad, and he will change once he has eaten."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The passage is a suitable excerpt for grades 4-5. Its old-fashioned wording is supported by context.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "food",
+      "evidence": [
+       "s18",
+       "s20"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "contextDecides": false,
+      "commonLurePlausible": false,
+      "definitionConfirmed": false,
+      "lures": [
+       {
+        "choice": "rest",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "company",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "drink",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only one answer fits. The Badger sits down and eats a large slice of cold pie right after arriving (s18), and the Rat says he will be a different animal in half an hour (s21). 'Victuals' has just one meaning, so context confirms it rather than decides it. s20 alone does not define the word; s18 shows it. 'Drink' is a mild lure, but the pie settles it."
+     },
+     {
+      "n": 2,
+      "choice": "sad and gloomy",
+      "evidence": [
+       "s20",
+       "s12",
+       "s16",
+       "s17",
+       "s19"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "contextDecides": false,
+      "commonLurePlausible": false,
+      "definitionConfirmed": true,
+      "lures": [
+       {
+        "choice": "tired from walking",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "full of cheer",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "cross and angry",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Low' in the same phrase is a clue, and the Badger's gloomy greeting ('Alas!', 'Unhappy Toad!', 'very serious') supports it. 'Cross and angry' is the nearest lure, but nothing in the text shows anger. The Badger is solemn and sorrowful, and Toad is alarmed rather than scolded."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "wind-in-the-willows-t4-009#0",
+     "choice": "food",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "wind-in-the-willows-t4-009#1",
+     "choice": "sad and gloomy",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "retag": {
+    "1": {
+     "from": "words.context-clues@T4",
+     "target": "words.context-clues@T4",
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
@@ -632,65 +821,32 @@
   },
   "skills": [
    {
-    "skill": "words.same-meaning@T4",
-    "evidence": [
-     "s18",
-     "s20"
-    ],
-    "why": "'Victuals' is an old word for food, and the Badger sits down and eats pie right after the Rat says it."
-   },
-   {
-    "skill": "words.context-clues@T4",
+    "skill": "pov.author-vs-others@T4",
     "evidence": [
      "s19",
      "s20",
      "s21"
     ],
-    "why": "'Despondent' is explained by 'low' and by the Badger being 'quite a different animal' once he has eaten."
+    "why": "The idea that Badger's gloomy greeting is only from hunger is the Rat's view, spoken in dialogue, not the narrator's own statement."
    }
   ],
   "questions": [
    {
-    "skill": "words.same-meaning@T4",
-    "prompt": "The Rat says the Badger is low \"when he's wanting his victuals.\" Which word means the same as \"victuals\" here?",
-    "answer": "food",
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is it that Badger's gloomy greeting is only because he wants his supper?",
+    "answer": "The Rat, who whispers it to Toad",
     "lures": [
      [
-      "drink",
-      "close"
+      "Toad, who is alarmed by the greeting",
+      "other-character"
      ],
      [
-      "rest",
-      "plausible"
+      "Badger, who sits down to eat the pie",
+      "reversed"
      ],
      [
-      "company",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s18",
-     "s20"
-    ],
-    "kind": "inferred",
-    "explain": "The Badger sits down and eats a slice of cold pie, so he was wanting food."
-   },
-   {
-    "skill": "words.context-clues@T4",
-    "prompt": "The Rat says the Badger is \"rather low and despondent.\" What does \"despondent\" mean?",
-    "answer": "sad and gloomy",
-    "lures": [
-     [
-      "full of cheer",
-      "opposite"
-     ],
-     [
-      "cross and angry",
-      "plausible"
-     ],
-     [
-      "tired from walking",
-      "plausible"
+      "The narrator, who tells the story of the night",
+      "reversed"
      ]
     ],
     "evidence": [
@@ -698,8 +854,9 @@
      "s20",
      "s21"
     ],
-    "kind": "inferred",
-    "explain": "'Low' and the Badger's gloomy greeting show he is sad, and he will change once he has eaten."
+    "kind": "stated",
+    "explain": "The Rat whispers in s19-s21 that Badger is low when he wants his food and will soon be different.",
+    "word": null
    }
   ]
  },
@@ -711,74 +868,40 @@
    "effort": "medium"
   },
   "reviewer": {
-   "model": "sonnet",
+   "model": "opus",
    "effort": "medium"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage is a suitable excerpt for grades 4-5. Its old-fashioned wording is supported by context.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "food",
+    "choice": "The Rat, who whispers it to Toad",
     "evidence": [
-     "s18",
-     "s20"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "contextDecides": false,
-    "commonLurePlausible": false,
-    "definitionConfirmed": false,
-    "lures": [
-     {
-      "choice": "rest",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "company",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "drink",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Only one answer fits. The Badger sits down and eats a large slice of cold pie right after arriving (s18), and the Rat says he will be a different animal in half an hour (s21). 'Victuals' has just one meaning, so context confirms it rather than decides it. s20 alone does not define the word; s18 shows it. 'Drink' is a mild lure, but the pie settles it."
-   },
-   {
-    "n": 2,
-    "choice": "sad and gloomy",
-    "evidence": [
+     "s19",
      "s20",
-     "s12",
-     "s16",
-     "s17",
-     "s19"
+     "s21"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
-    "contextDecides": false,
-    "commonLurePlausible": false,
-    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "tired from walking",
+      "choice": "Badger, who sits down to eat the pie",
       "obviousWithoutReading": false
      },
      {
-      "choice": "full of cheer",
+      "choice": "Toad, who is alarmed by the greeting",
       "obviousWithoutReading": false
      },
      {
-      "choice": "cross and angry",
+      "choice": "The narrator, who tells the story of the night",
       "obviousWithoutReading": false
      }
     ],
-    "note": "'Low' in the same phrase is a clue, and the Badger's gloomy greeting ('Alas!', 'Unhappy Toad!', 'very serious') supports it. 'Cross and angry' is the nearest lure, but nothing in the text shows anger. The Badger is solemn and sorrowful, and Toad is alarmed rather than scolded."
+    "note": "In s19–s20 the Rat whispers that Badger is 'low and despondent when he's wanting his victuals,' so the view is clearly the Rat's. The narrator gives a different explanation: in s10 Badger looks like he has been kept away from home comforts for some nights. That separates the narrator's view from the character's, which suits the skill. Badger never explains his own mood, and Toad is only alarmed. 'Only because' is a little stronger than the Rat's 'always rather low... when he's wanting his victuals,' but it is a fair paraphrase for this age. Readers may not know the word 'victuals,' but the question's paraphrase ('wants his supper') removes that problem."
    }
   ]
  },
@@ -786,32 +909,12 @@
  "noPassage": [
   {
    "id": "wind-in-the-willows-t4-009#0",
-   "choice": "food",
-   "confidence": 0.95,
+   "choice": "The Rat, who whispers it to Toad",
+   "confidence": 0.6,
    "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "wind-in-the-willows-t4-009#1",
-   "choice": "sad and gloomy",
-   "confidence": 0.95,
-   "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    }
   }
- ],
- "retag": {
-  "1": {
-   "from": "words.context-clues@T4",
-   "target": "words.context-clues@T4",
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  }
- }
+ ]
 }

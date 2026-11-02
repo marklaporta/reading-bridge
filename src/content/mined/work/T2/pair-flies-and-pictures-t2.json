@@ -1,0 +1,134 @@
+{
+ "id": "pair-flies-and-pictures-t2",
+ "band": "T2",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "How are the flies different?",
+    "answer": "Text A's is painted; Text B's is real.",
+    "lures": [
+     [
+      "Text A's is painted; Text B's is drawn.",
+      "half-right"
+     ],
+     [
+      "Both are real flies sitting on faces.",
+      "close"
+     ],
+     [
+      "Both are painted flies that look real.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "a-s1",
+     "a-s2",
+     "a-s3",
+     "b-s1"
+    ],
+    "kind": "stated",
+    "explain": "Text A names a painted fly, while Text B shows a fly landing and being brushed away."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "low"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A's is painted; Text B's is real.",
+    "evidence": [
+     "a-s3",
+     "b-s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Both are painted flies that look real.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A's is painted; Text B's is drawn.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Both are real flies sitting on faces.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Exactly one choice fits both texts. The wording suits grade 2 and requires comparing the flies across texts. Careless readers could extend Text A's painted fly to both texts, confuse Text B's drawing with its fly, or overlook the reveal that Text A's fly is painted."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "No choice gives the correct comparison: Text A's fly is real; Text B's fly is painted.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s1",
+     "b-s3"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A's is painted; Text B's is real.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Both are painted flies that look real.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A's is painted; Text B's is drawn.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Both are real flies sitting on faces.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "None of the choices is defensible, so no choice is selected. The wording suits grade 2 and the question requires comparing both texts. The first choice reverses the facts; the second confuses the art context with the real fly in A; the fourth overlooks B's explanation. The third invents an unsupported painted-versus-drawn distinction."
+   }
+  ]
+ },
+ "done": true
+}

@@ -1,0 +1,224 @@
+{
+ "id": "pair-nests-in-growing-plants-t2",
+ "band": "T2",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "How are the nest spots different in Text A and Text B?",
+    "answer": "Text A: wheat. Text B: bushes.",
+    "lures": [
+     [
+      "Text A: wheat. Text B: trees.",
+      "half-right"
+     ],
+     [
+      "Text A: flowers. Text B: bushes.",
+      "close"
+     ],
+     [
+      "Text A: trees. Text B: flowers.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s1",
+     "b-s2"
+    ],
+    "kind": "stated",
+    "explain": "Text A places a nest in wheat, while Text B places nests among bushes."
+   },
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "What could disturb nests in Text A but is not mentioned in Text B?",
+    "answer": "People cutting down wheat.",
+    "lures": [
+     [
+      "People picking ripe fruit.",
+      "plausible"
+     ],
+     [
+      "People planting new bushes.",
+      "word-match"
+     ],
+     [
+      "People gathering birds' eggs.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s1",
+     "a-s4",
+     "a-s5",
+     "b-s1",
+     "b-s2"
+    ],
+    "kind": "inferred",
+    "explain": "Harvesting the wheat could disturb the nest in Text A, while Text B mentions no work by people."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "low"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Both questions have one defensible answer and suit grade 2 readers. Question 2 requires a simple inference about harvesting wheat.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A: wheat. Text B: bushes.",
+    "evidence": [
+     "a-s1",
+     "b-s1",
+     "b-s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: trees. Text B: flowers.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: wheat. Text B: trees.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: flowers. Text B: bushes.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Directly compares nest locations. Both partly correct distractors could tempt a reader who checks only one text."
+   },
+   {
+    "n": 2,
+    "choice": "People cutting down wheat.",
+    "evidence": [
+     "a-s1",
+     "a-s4",
+     "a-s5",
+     "b-s1",
+     "b-s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "People picking ripe fruit.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "People planting new bushes.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "People gathering birds' eggs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "Compares a possible disturbance supported by Text A with its absence from Text B. Cutting wheat is inferred from reaping and harvesting; nest disturbance is possible, not stated. Ripe fruit echoes the ripe grain, while planting bushes could tempt a reader who confuses the texts."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "Neither question offers an answer supported by the text. Empty choice fields indicate that no choice can be selected.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s2",
+     "b-s1"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: trees. Text B: flowers.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: wheat. Text B: trees.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: wheat. Text B: bushes.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: flowers. Text B: bushes.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The correct comparison is Text A: bushes; Text B: a field of young wheat. That choice is missing. The cited sentences establish the missing answer. The question targets comparison and uses suitable language."
+   },
+   {
+    "n": 2,
+    "choice": "",
+    "evidence": [],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "People picking ripe fruit.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "People planting new bushes.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "People gathering birds' eggs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "People cutting down wheat.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Text A mentions no disturbance or planned human activity. Several choices invite unsupported possibilities. Cutting wheat is supported only as a planned activity in Text B (b-s4–b-s5), reversing the requested distinction. Careless readers might connect ripe grain with ripe fruit or growing bushes with planting bushes. The language suits the age, but the question requires speculation rather than a supported comparison."
+   }
+  ]
+ },
+ "done": true
+}

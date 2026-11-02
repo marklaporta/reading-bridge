@@ -1,6 +1,9 @@
 {
  "id": "around-the-world-in-eighty-days-t5-018",
  "band": "T5",
+ "force": [
+  "pov.author-vs-others@T5"
+ ],
  "previous": [
   {
    "writer": {
@@ -236,6 +239,247 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T5",
+      "evidence": [
+       "s19"
+      ],
+      "why": "The simile comparing the engineer's backward move to a jumper's run-up before a leap needs to be interpreted, not read literally."
+     },
+     {
+      "skill": "characters.sequence-cause@T5",
+      "evidence": [
+       "s19",
+       "s20",
+       "s21"
+      ],
+      "why": "The text gives a clear cause (backing up for a running start) and effect (the train speeding forward fast enough to barely touch the rails)."
+     },
+     {
+      "skill": "infer.figure-out@T5",
+      "evidence": [
+       "s6",
+       "s8",
+       "s9",
+       "s13",
+       "s14"
+      ],
+      "why": "Passepartout insists he is not afraid, but his private thoughts about crossing on foot instead reveal his true nervousness, which the text never states directly."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T5",
+      "prompt": "In sentence 19, what does it mean that the engineer was 'retiring, like a jumper, in order to take a longer leap'?",
+      "answer": "He moved the train backward so it could gain speed before crossing the bridge.",
+      "lures": [
+       [
+        "He was giving up on crossing the bridge.",
+        "opposite"
+       ],
+       [
+        "He was testing the train's brakes before departure.",
+        "plausible"
+       ],
+       [
+        "He was waiting for more passengers to board the train.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s19"
+      ],
+      "kind": "inferred",
+      "explain": "The comparison to a jumper backing up means the engineer reversed the train to build speed, not that he was quitting or testing anything."
+     },
+     {
+      "skill": "characters.sequence-cause@T5",
+      "prompt": "According to the text, why did the engineer back the train up nearly a mile before it crossed the bridge?",
+      "answer": "So the train could gain enough speed to cross the bridge quickly.",
+      "lures": [
+       [
+        "Because the bridge had broken and needed repairs first.",
+        "not-in-text"
+       ],
+       [
+        "Because Passepartout had asked him to stop the train.",
+        "other-character"
+       ],
+       [
+        "Because the whist-players needed more time to finish their game.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s19",
+       "s20"
+      ],
+      "kind": "stated",
+      "explain": "The text directly says the engineer backed up 'in order to take a longer leap,' then sped the train forward across the bridge."
+     },
+     {
+      "skill": "infer.figure-out@T5",
+      "prompt": "What does the text suggest about how Passepartout truly felt as the train prepared to cross the bridge?",
+      "answer": "He felt nervous, even though he claimed he was not afraid.",
+      "lures": [
+       [
+        "He felt proud that no one doubted his courage.",
+        "opposite"
+       ],
+       [
+        "He felt that crossing the bridge by train was perfectly safe and natural.",
+        "literal"
+       ],
+       [
+        "He felt eager to prove his skill as a card player.",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s6",
+       "s8",
+       "s9",
+       "s13",
+       "s14"
+      ],
+      "kind": "inferred",
+      "explain": "Although Passepartout boldly claims he is not afraid, his private wish to cross the bridge on foot instead of by train reveals his real nervousness."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He moved the train backward so it could gain speed before crossing the bridge.",
+      "evidence": [
+       "s19",
+       "s21"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He was waiting for more passengers to board the train.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He was giving up on crossing the bridge.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He was testing the train's brakes before departure.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "So the train could gain enough speed to cross the bridge quickly.",
+      "evidence": [
+       "s19",
+       "s21"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Because the bridge had broken and needed repairs first.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Because the whist-players needed more time to finish their game.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Because Passepartout had asked him to stop the train.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 3,
+      "choice": "He felt nervous, even though he claimed he was not afraid.",
+      "evidence": [
+       "s8",
+       "s9",
+       "s14"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He felt that crossing the bridge by train was perfectly safe and natural.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He felt proud that no one doubted his courage.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He felt eager to prove his skill as a card player.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "around-the-world-in-eighty-days-t5-018#0",
+     "choice": "He moved the train backward so it could gain speed before crossing the bridge.",
+     "confidence": 0.75,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "around-the-world-in-eighty-days-t5-018#1",
+     "choice": "So the train could gain enough speed to cross the bridge quickly.",
+     "confidence": 0.75,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "around-the-world-in-eighty-days-t5-018#2",
+     "choice": "He felt nervous, even though he claimed he was not afraid.",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -245,113 +489,43 @@
   },
   "skills": [
    {
-    "skill": "words.non-literal@T5",
+    "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s19"
+     "s14",
+     "s15"
     ],
-    "why": "The simile comparing the engineer's backward move to a jumper's run-up before a leap needs to be interpreted, not read literally."
-   },
-   {
-    "skill": "characters.sequence-cause@T5",
-    "evidence": [
-     "s19",
-     "s20",
-     "s21"
-    ],
-    "why": "The text gives a clear cause (backing up for a running start) and effect (the train speeding forward fast enough to barely touch the rails)."
-   },
-   {
-    "skill": "infer.figure-out@T5",
-    "evidence": [
-     "s6",
-     "s8",
-     "s9",
-     "s13",
-     "s14"
-    ],
-    "why": "Passepartout insists he is not afraid, but his private thoughts about crossing on foot instead reveal his true nervousness, which the text never states directly."
+    "why": "Passepartout's view that crossing on foot is wiser is reported in s14, while the narrator in s15 calls it a 'sage reflection' that nobody heard or would have accepted; this lets a reader tell a character's view from the narrator's."
    }
   ],
   "questions": [
    {
-    "skill": "words.non-literal@T5",
-    "prompt": "In sentence 19, what does it mean that the engineer was 'retiring, like a jumper, in order to take a longer leap'?",
-    "answer": "He moved the train backward so it could gain speed before crossing the bridge.",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view is it that crossing the bridge on foot would be more natural, and how does the narrator treat that view?",
+    "answer": "Passepartout's; the narrator calls it a wise thought that others would not have accepted",
     "lures": [
      [
-      "He was giving up on crossing the bridge.",
-      "opposite"
-     ],
-     [
-      "He was testing the train's brakes before departure.",
-      "plausible"
-     ],
-     [
-      "He was waiting for more passengers to board the train.",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s19"
-    ],
-    "kind": "inferred",
-    "explain": "The comparison to a jumper backing up means the engineer reversed the train to build speed, not that he was quitting or testing anything."
-   },
-   {
-    "skill": "characters.sequence-cause@T5",
-    "prompt": "According to the text, why did the engineer back the train up nearly a mile before it crossed the bridge?",
-    "answer": "So the train could gain enough speed to cross the bridge quickly.",
-    "lures": [
-     [
-      "Because the bridge had broken and needed repairs first.",
-      "not-in-text"
-     ],
-     [
-      "Because Passepartout had asked him to stop the train.",
+      "Colonel Proctor's; the narrator shows it to be a foolish idea that the passengers rightly ignore",
       "other-character"
      ],
      [
-      "Because the whist-players needed more time to finish their game.",
-      "word-match"
+      "The conductor's; the narrator says it was a wise plan that the passengers all accepted",
+      "other-character"
+     ],
+     [
+      "Passepartout's; the narrator calls it a silly fear that showed he was not truly brave",
+      "reversed"
      ]
     ],
     "evidence": [
-     "s19",
-     "s20"
+     "s14",
+     "s15"
     ],
     "kind": "stated",
-    "explain": "The text directly says the engineer backed up 'in order to take a longer leap,' then sped the train forward across the bridge."
-   },
-   {
-    "skill": "infer.figure-out@T5",
-    "prompt": "What does the text suggest about how Passepartout truly felt as the train prepared to cross the bridge?",
-    "answer": "He felt nervous, even though he claimed he was not afraid.",
-    "lures": [
-     [
-      "He felt proud that no one doubted his courage.",
-      "opposite"
-     ],
-     [
-      "He felt that crossing the bridge by train was perfectly safe and natural.",
-      "literal"
-     ],
-     [
-      "He felt eager to prove his skill as a card player.",
-      "not-in-text"
-     ]
-    ],
-    "evidence": [
-     "s6",
-     "s8",
-     "s9",
-     "s13",
-     "s14"
-    ],
-    "kind": "inferred",
-    "explain": "Although Passepartout boldly claims he is not afraid, his private wish to cross the bridge on foot instead of by train reveals his real nervousness."
+    "explain": "Passepartout says it in s14, and the narrator calls it a 'sage reflection' that no one heard or would have acknowledged in s15."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -369,82 +543,29 @@
   "questions": [
    {
     "n": 1,
-    "choice": "He moved the train backward so it could gain speed before crossing the bridge.",
+    "choice": "Passepartout's; the narrator calls it a wise thought that others would not have accepted",
     "evidence": [
-     "s19",
-     "s21"
+     "s14",
+     "s15"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "He was waiting for more passengers to board the train.",
+      "choice": "The conductor's; the narrator says it was a wise plan that the passengers all accepted",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He was giving up on crossing the bridge.",
+      "choice": "Colonel Proctor's; the narrator shows it to be a foolish idea that the passengers rightly ignore",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He was testing the train's brakes before departure.",
+      "choice": "Passepartout's; the narrator calls it a silly fear that showed he was not truly brave",
       "obviousWithoutReading": false
      }
     ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "So the train could gain enough speed to cross the bridge quickly.",
-    "evidence": [
-     "s19",
-     "s21"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Because the bridge had broken and needed repairs first.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Because the whist-players needed more time to finish their game.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Because Passepartout had asked him to stop the train.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 3,
-    "choice": "He felt nervous, even though he claimed he was not afraid.",
-    "evidence": [
-     "s8",
-     "s9",
-     "s14"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He felt that crossing the bridge by train was perfectly safe and natural.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He felt proud that no one doubted his courage.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He felt eager to prove his skill as a card player.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
+    "note": "s14 shows the idea is Passepartout's. In s15 the narrator calls it a 'sage reflection' (a wise thought) and says no one 'would have acknowledged its justice', meaning others would not have accepted it. This cleanly separates the narrator's view from the characters' view. Choice C is the strongest lure because Passepartout is asked if he is afraid (s6). But s15 calls the idea wise, not silly, so C is wrong. 'Sage' and 'acknowledged its justice' are hard words for this age, but the correct choice restates them in plain words, so this is fine. Separate issue: s13 reads 'and immediately.', which looks like a transcription error and could confuse readers. It does not affect this question."
    }
   ]
  },
@@ -452,25 +573,7 @@
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-018#0",
-   "choice": "He moved the train backward so it could gain speed before crossing the bridge.",
-   "confidence": 0.75,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "around-the-world-in-eighty-days-t5-018#1",
-   "choice": "So the train could gain enough speed to cross the bridge quickly.",
-   "confidence": 0.75,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "around-the-world-in-eighty-days-t5-018#2",
-   "choice": "He felt nervous, even though he claimed he was not afraid.",
+   "choice": "Passepartout's; the narrator calls it a wise thought that others would not have accepted",
    "confidence": 0.6,
    "model": {
     "model": "sonnet",

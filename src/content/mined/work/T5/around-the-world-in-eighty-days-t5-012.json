@@ -1,6 +1,9 @@
 {
  "id": "around-the-world-in-eighty-days-t5-012",
  "band": "T5",
+ "force": [
+  "pov.author-vs-others@T5"
+ ],
  "previous": [
   {
    "writer": {
@@ -237,6 +240,243 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "characters.sequence-cause@T5",
+      "evidence": [
+       "s5",
+       "s8",
+       "s9",
+       "s10"
+      ],
+      "why": "The text shows the storm caused a delay that made Fogg twenty-four hours late."
+     },
+     {
+      "skill": "infer.figure-out@T5",
+      "evidence": [
+       "s12"
+      ],
+      "why": "The text gives a clue (he wished to keep his hope alive) that explains why Passepartout did not ask the pilot directly."
+     },
+     {
+      "skill": "words.non-literal@T5",
+      "evidence": [
+       "s6"
+      ],
+      "why": "The phrase 'cleared up with the weather' is a figure of speech describing Passepartout's mood, not literal clearing."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.sequence-cause@T5",
+      "prompt": "According to the text, why was Phileas Fogg twenty-four hours behind schedule?",
+      "answer": "The storm delayed the ship's arrival in Hong Kong.",
+      "lures": [
+       [
+        "The pilot made a navigation error guiding the ship in.",
+        "not-in-text"
+       ],
+       [
+        "Passepartout's constant questions slowed down the crew.",
+        "plausible"
+       ],
+       [
+        "The ship stopped so sailors could repair the sails.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s5",
+       "s8",
+       "s9",
+       "s10"
+      ],
+      "kind": "stated",
+      "explain": "The storm caused lost time that could not be made up, so the ship arrived a day late."
+     },
+     {
+      "skill": "infer.figure-out@T5",
+      "prompt": "Why did Passepartout not ask the pilot whether the Yokohama steamer had already left?",
+      "answer": "He wanted to hold on to his last bit of hope.",
+      "lures": [
+       [
+        "He was afraid the pilot would get angry at him.",
+        "plausible"
+       ],
+       [
+        "He could not understand the pilot's language.",
+        "not-in-text"
+       ],
+       [
+        "He was too busy helping steer the ship.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s12"
+      ],
+      "kind": "inferred",
+      "explain": "The text says he dared not ask because he wished to preserve the spark of hope he still had."
+     },
+     {
+      "skill": "words.non-literal@T5",
+      "prompt": "What does the sentence \"Passepartout cleared up with the weather\" mean?",
+      "answer": "His mood improved as the storm passed.",
+      "lures": [
+       [
+        "He swept and cleaned the deck once the storm ended.",
+        "literal"
+       ],
+       [
+        "He left the ship as soon as the weather improved.",
+        "plausible"
+       ],
+       [
+        "He correctly predicted that the storm would end.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s6"
+      ],
+      "kind": "inferred",
+      "explain": "This is a figure of speech comparing his improving mood to the clearing weather, not a literal cleaning action."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Text and questions are well within reach for ages 11-14.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The storm delayed the ship's arrival in Hong Kong.",
+      "evidence": [
+       "s1",
+       "s5",
+       "s8",
+       "s9",
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The pilot made a navigation error guiding the ship in.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Passepartout's constant questions slowed down the crew.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The ship stopped so sailors could repair the sails.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The tempest caused the lost time, making Fogg 24 hours late."
+     },
+     {
+      "n": 2,
+      "choice": "He wanted to hold on to his last bit of hope.",
+      "evidence": [
+       "s12"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He was afraid the pilot would get angry at him.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He was too busy helping steer the ship.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He could not understand the pilot's language.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s12 states he wished to preserve the spark of hope."
+     },
+     {
+      "n": 3,
+      "choice": "His mood improved as the storm passed.",
+      "evidence": [
+       "s5",
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He correctly predicted that the storm would end.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He swept and cleaned the deck once the storm ended.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He left the ship as soon as the weather improved.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Idiom linking his cheering up to the clearing weather; tests non-literal meaning."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "around-the-world-in-eighty-days-t5-012#0",
+     "choice": "The storm delayed the ship's arrival in Hong Kong",
+     "confidence": 0.5,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "around-the-world-in-eighty-days-t5-012#2",
+     "choice": "His mood improved as the storm passed.",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "around-the-world-in-eighty-days-t5-012#1",
+     "choice": "He wanted to hold on to his last bit of hope.",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -246,108 +486,41 @@
   },
   "skills": [
    {
-    "skill": "characters.sequence-cause@T5",
+    "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s5",
-     "s8",
-     "s9",
-     "s10"
+     "s13"
     ],
-    "why": "The text shows the storm caused a delay that made Fogg twenty-four hours late."
-   },
-   {
-    "skill": "infer.figure-out@T5",
-    "evidence": [
-     "s12"
-    ],
-    "why": "The text gives a clue (he wished to keep his hope alive) that explains why Passepartout did not ask the pilot directly."
-   },
-   {
-    "skill": "words.non-literal@T5",
-    "evidence": [
-     "s6"
-    ],
-    "why": "The phrase 'cleared up with the weather' is a figure of speech describing Passepartout's mood, not literal clearing."
+    "why": "The narrator calls Fix a 'sly rascal' while Fix is comforting Passepartout, so the narrator's view differs from the view Fix presents."
    }
   ],
   "questions": [
    {
-    "skill": "characters.sequence-cause@T5",
-    "prompt": "According to the text, why was Phileas Fogg twenty-four hours behind schedule?",
-    "answer": "The storm delayed the ship's arrival in Hong Kong.",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "In sentence 13, the narrator calls Fix a \"sly rascal\" as he tries to comfort Passepartout. What does this show about the narrator's view of Fix?",
+    "answer": "The narrator doubts that Fix is sincere in trying to comfort him",
     "lures": [
      [
-      "The pilot made a navigation error guiding the ship in.",
-      "not-in-text"
+      "The narrator thinks Fix is a kind friend to Passepartout",
+      "opposite"
      ],
      [
-      "Passepartout's constant questions slowed down the crew.",
-      "plausible"
+      "The narrator believes Mr. Fogg can still catch the next boat",
+      "reported"
      ],
      [
-      "The ship stopped so sailors could repair the sails.",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s5",
-     "s8",
-     "s9",
-     "s10"
-    ],
-    "kind": "stated",
-    "explain": "The storm caused lost time that could not be made up, so the ship arrived a day late."
-   },
-   {
-    "skill": "infer.figure-out@T5",
-    "prompt": "Why did Passepartout not ask the pilot whether the Yokohama steamer had already left?",
-    "answer": "He wanted to hold on to his last bit of hope.",
-    "lures": [
-     [
-      "He was afraid the pilot would get angry at him.",
-      "plausible"
-     ],
-     [
-      "He could not understand the pilot's language.",
-      "not-in-text"
-     ],
-     [
-      "He was too busy helping steer the ship.",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s12"
-    ],
-    "kind": "inferred",
-    "explain": "The text says he dared not ask because he wished to preserve the spark of hope he still had."
-   },
-   {
-    "skill": "words.non-literal@T5",
-    "prompt": "What does the sentence \"Passepartout cleared up with the weather\" mean?",
-    "answer": "His mood improved as the storm passed.",
-    "lures": [
-     [
-      "He swept and cleaned the deck once the storm ended.",
-      "literal"
-     ],
-     [
-      "He left the ship as soon as the weather improved.",
-      "plausible"
-     ],
-     [
-      "He correctly predicted that the storm would end.",
+      "The narrator thinks Fix is as worried about the delay as Passepartout",
       "close"
      ]
     ],
     "evidence": [
-     "s6"
+     "s13"
     ],
     "kind": "inferred",
-    "explain": "This is a figure of speech comparing his improving mood to the clearing weather, not a literal cleaning action."
+    "explain": "The words 'the sly rascal' are the narrator's own comment, which suggests Fix's comforting words are not honest, even though Fix presents them as kindness."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -361,87 +534,32 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Text and questions are well within reach for ages 11-14.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "The storm delayed the ship's arrival in Hong Kong.",
+    "choice": "The narrator doubts that Fix is sincere in trying to comfort him",
     "evidence": [
-     "s1",
-     "s5",
-     "s8",
-     "s9",
-     "s10"
+     "s13"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The pilot made a navigation error guiding the ship in.",
+      "choice": "The narrator believes Mr. Fogg can still catch the next boat",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "The narrator thinks Fix is as worried about the delay as Passepartout",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Passepartout's constant questions slowed down the crew.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The ship stopped so sailors could repair the sails.",
-      "obviousWithoutReading": false
+      "choice": "The narrator thinks Fix is a kind friend to Passepartout",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "The tempest caused the lost time, making Fogg 24 hours late."
-   },
-   {
-    "n": 2,
-    "choice": "He wanted to hold on to his last bit of hope.",
-    "evidence": [
-     "s12"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He was afraid the pilot would get angry at him.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He was too busy helping steer the ship.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He could not understand the pilot's language.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "s12 states he wished to preserve the spark of hope."
-   },
-   {
-    "n": 3,
-    "choice": "His mood improved as the storm passed.",
-    "evidence": [
-     "s5",
-     "s6"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He correctly predicted that the storm would end.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He swept and cleaned the deck once the storm ended.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He left the ship as soon as the weather improved.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Idiom linking his cheering up to the clearing weather; tests non-literal meaning."
+    "note": "Only the 'sincere' choice fits: 'the sly rascal!' is the narrator's aside, showing the narrator distrusts Fix's comfort even though Fix appears consoling. Weakness: the prompt quotes 'sly rascal', so the question can be answered from the prompt alone. That makes the 'kind friend' lure obviously wrong. The 'next boat' lure is about Fogg, not about the narrator's view of Fix, so it is a different kind of answer. Only the 'as worried' lure needs the passage to reject. Suggested fixes: quote the sentence without labeling the phrase, or ask what the aside reveals compared with how Passepartout sees Fix. Also replace the off-target Fogg lure with a plausible view of Fix, for example 'The narrator thinks Fix is giving sensible advice.'"
    }
   ]
  },
@@ -449,26 +567,8 @@
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-012#0",
-   "choice": "The storm delayed the ship's arrival in Hong Kong",
-   "confidence": 0.5,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "around-the-world-in-eighty-days-t5-012#2",
-   "choice": "His mood improved as the storm passed.",
-   "confidence": 0.6,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "around-the-world-in-eighty-days-t5-012#1",
-   "choice": "He wanted to hold on to his last bit of hope.",
-   "confidence": 0.5,
+   "choice": "The narrator doubts that Fix is sincere in trying to comfort him",
+   "confidence": 0.9,
    "model": {
     "model": "sonnet",
     "effort": "low"

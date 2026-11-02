@@ -1,0 +1,445 @@
+{
+ "id": "pair-bird-nests-design-t4",
+ "band": "T4",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T4",
+      "prompt": "How do the nest materials described in Text A and Text B differ?",
+      "answer": "Text A describes nests made with mud and grass; Text B describes a nest made with sticks and straw.",
+      "lures": [
+       [
+        "Text A describes nests made with mud and sticks; Text B describes a nest made with grass and straw.",
+        "close"
+       ],
+       [
+        "Text A describes nests made with mud and grass; Text B describes a nest made with sticks and mud.",
+        "half-right"
+       ],
+       [
+        "Text A describes nests made with grass and straw; Text B describes a nest made with mud and sticks.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s3",
+       "a-s4",
+       "b-s8"
+      ],
+      "kind": "stated",
+      "explain": "Text A names mud and dead grass, while Text B names sticks and straws."
+     },
+     {
+      "skill": "compare.two-texts@T4",
+      "prompt": "What different concerns about nests appear in Text A and Text B?",
+      "answer": "Text A tells about weather damaging nests; Text B tells about keeping a nest space from being taken by others.",
+      "lures": [
+       [
+        "Text A tells about weather damaging nests; Text B tells about having too little room to finish building a nest.",
+        "half-right"
+       ],
+       [
+        "Text A tells about finding enough mud for nests; Text B tells about keeping a nest space available for later use.",
+        "close"
+       ],
+       [
+        "Text A tells about other birds stealing nest materials; Text B tells about choosing a tree that can shelter several nests.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s7",
+       "b-s14"
+      ],
+      "kind": "stated",
+      "explain": "Text A describes rain and wind destroying nests, while Text B explains that filling the hollow keeps others from taking it."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Text A describes nests made with mud and grass; Text B describes a nest made with sticks and straw.",
+      "evidence": [
+       "a-s3",
+       "a-s4",
+       "b-s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A describes nests made with mud and grass; Text B describes a nest made with sticks and mud.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A describes nests made with grass and straw; Text B describes a nest made with mud and sticks.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A describes nests made with mud and sticks; Text B describes a nest made with grass and straw.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Exactly one choice correctly matches the materials to both texts. The distractors mix materials mentioned in the passages."
+     },
+     {
+      "n": 2,
+      "choice": "Text A tells about weather damaging nests; Text B tells about keeping a nest space from being taken by others.",
+      "evidence": [
+       "a-s7",
+       "b-s14"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A tells about other birds stealing nest materials; Text B tells about choosing a tree that can shelter several nests.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A tells about finding enough mud for nests; Text B tells about keeping a nest space available for later use.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A tells about weather damaging nests; Text B tells about having too little room to finish building a nest.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Exactly one choice accurately compares concerns in both texts. The first distractor is weak: neither stated concern closely matches its assigned text. The second could confuse the small amount of grass with insufficient mud; the fourth could misread filling the hollow as running out of room."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Neither question includes a correct answer choice. Both need revision before use.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "",
+      "evidence": [
+       "a-s8",
+       "b-s3",
+       "b-s4"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A describes nests made with mud and grass; Text B describes a nest made with sticks and mud.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A describes nests made with grass and straw; Text B describes a nest made with mud and sticks.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A describes nests made with mud and sticks; Text B describes a nest made with grass and straw.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A describes nests made with mud and grass; Text B describes a nest made with sticks and straw.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "No choice can be picked: Text A describes sticks and straws; Text B describes mud covered with dead grass. All choices mix up or reverse those materials. The wording suits this age and asks for comparison across texts, but the missing correct answer makes the item unusable."
+     },
+     {
+      "n": 2,
+      "choice": "",
+      "evidence": [
+       "a-s14",
+       "b-s7"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A tells about other birds stealing nest materials; Text B tells about choosing a tree that can shelter several nests.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A tells about finding enough mud for nests; Text B tells about keeping a nest space available for later use.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A tells about weather damaging nests; Text B tells about keeping a nest space from being taken by others.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A tells about weather damaging nests; Text B tells about having too little room to finish building a nest.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "No choice can be picked: Text A concerns keeping a hollow available for a possible move; Text B concerns weather damaging nests. The third choice reverses these concerns. The second mixes a real material with a concern assigned to the wrong text. The first and fourth introduce unsupported concerns and are weak distractors. The reading level and comparison skill are suitable, but a correct choice is required."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T4",
+    "prompt": "How do the nest materials in Text A and Text B differ?",
+    "answer": "Text A describes mud covered with grass, while Text B describes sticks and straw carried into a hole.",
+    "lures": [
+     [
+      "Text A describes grass covered with mud, while Text B describes sticks and straw carried into a hole.",
+      "close"
+     ],
+     [
+      "Text A describes mud covered with grass, while Text B describes straw covered with a thick layer of mud.",
+      "half-right"
+     ],
+     [
+      "Text A describes sticks held together with mud, while Text B describes grass mixed with small bits of straw.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s3",
+     "a-s4",
+     "b-s8"
+    ],
+    "kind": "stated",
+    "explain": "Text A names a mud base covered with grass, while Text B names sticks and straw."
+   },
+   {
+    "skill": "compare.two-texts@T4",
+    "prompt": "How do Text A and Text B describe where the nests are built?",
+    "answer": "Text A describes nests that are easy to spot, while Text B describes a nest inside a tree hole.",
+    "lures": [
+     [
+      "Text A describes nests hidden under thick grass, while Text B describes a nest inside a hole in a tree.",
+      "half-right"
+     ],
+     [
+      "Text A describes nests that are easy to spot, while Text B describes a nest resting on a tree branch.",
+      "half-right"
+     ],
+     [
+      "Text A describes nests built close to the ground, while Text B describes a nest near the top of a tree.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s6",
+     "b-s8"
+    ],
+    "kind": "stated",
+    "explain": "Text A says anyone can find the nests, while Text B places the nest in a tree hole."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Both questions have one defensible answer and suit readers aged 9–11.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A describes mud covered with grass, while Text B describes sticks and straw carried into a hole.",
+    "evidence": [
+     "a-s3",
+     "a-s4",
+     "b-s8"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A describes sticks held together with mud, while Text B describes grass mixed with small bits of straw.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A describes grass covered with mud, while Text B describes sticks and straw carried into a hole.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A describes mud covered with grass, while Text B describes straw covered with a thick layer of mud.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Tests comparison of materials across both texts. Distractors mix materials between texts or reverse the nest's layers."
+   },
+   {
+    "n": 2,
+    "choice": "Text A describes nests that are easy to spot, while Text B describes a nest inside a tree hole.",
+    "evidence": [
+     "a-s6",
+     "b-s8"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A describes nests hidden under thick grass, while Text B describes a nest inside a hole in a tree.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A describes nests that are easy to spot, while Text B describes a nest resting on a tree branch.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A describes nests built close to the ground, while Text B describes a nest near the top of a tree.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The answer is unique and compares both texts, but the prompt is slightly imprecise: Text A establishes visibility rather than a specific location. The grass distractor misreads the lining as concealment; the branch distractor could attract readers who notice 'tree' but overlook 'hole.' Neither text supplies nest height."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "Neither question offers a defensible answer. Both need a choice that correctly matches the details to Text A and Text B.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s8",
+     "b-s3",
+     "b-s4"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A describes sticks held together with mud, while Text B describes grass mixed with small bits of straw.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A describes mud covered with grass, while Text B describes sticks and straw carried into a hole.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A describes grass covered with mud, while Text B describes sticks and straw carried into a hole.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A describes mud covered with grass, while Text B describes straw covered with a thick layer of mud.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice can be picked correctly. Text A describes sticks and straws carried into a tree hole; Text B describes a mud foundation covered with dead grass. The second choice reverses the texts. The language suits this age, and the task targets comparison across texts, but the missing correct answer makes it unusable."
+   },
+   {
+    "n": 2,
+    "choice": "",
+    "evidence": [
+     "a-s8",
+     "b-s6"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A describes nests that are easy to spot, while Text B describes a nest inside a tree hole.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A describes nests hidden under thick grass, while Text B describes a nest inside a hole in a tree.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A describes nests that are easy to spot, while Text B describes a nest resting on a tree branch.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A describes nests built close to the ground, while Text B describes a nest near the top of a tree.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "No choice can be picked correctly. Text A locates the nest inside a tree hole. Text B says the Robins' nest is easy to find but does not specify its location or height. The first choice reverses the texts. The language suits this age and the task targets comparison, but the prompt should ask about nest location or visibility, and a correct choice must be supplied."
+   }
+  ]
+ },
+ "done": true
+}

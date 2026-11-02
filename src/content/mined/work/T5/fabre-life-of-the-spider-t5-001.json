@@ -1,6 +1,9 @@
 {
  "id": "fabre-life-of-the-spider-t5-001",
  "band": "T5",
+ "force": [
+  "pov.author-vs-others@T5"
+ ],
  "previous": [
   {
    "writer": {
@@ -245,6 +248,269 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "argument.claims-evidence@T5",
+      "evidence": [
+       "s12",
+       "s13"
+      ],
+      "why": "The author claims poison alone can't explain the instant death, and supports it by comparing the Tarantula to the slower-killing rattlesnake."
+     },
+     {
+      "skill": "infer.strongest-inference@T5",
+      "evidence": [
+       "s11",
+       "s12",
+       "s13",
+       "s14"
+      ],
+      "why": "The passage gives clues (equal weapons, quick death, slow snake venom) that let readers infer the real cause is where the spider bites, not poison strength."
+     },
+     {
+      "skill": "words.context-clues@T5",
+      "evidence": [
+       "s3",
+       "s4",
+       "s5"
+      ],
+      "why": "The description of the bee coming out dead with slack proboscis and limp legs gives clear context clues for the meaning of 'annihilate.'"
+     }
+    ],
+    "questions": [
+     {
+      "skill": "argument.claims-evidence@T5",
+      "prompt": "The author argues that the Tarantula's poison alone cannot explain why her prey dies so quickly. Which sentence from the text best supports this claim?",
+      "answer": "The ill-famed rattlesnake does not kill so quickly, takes hours to achieve that for which the Tarantula does not require a second.",
+      "lures": [
+       [
+        "Her weapons are almost equal: the Bee's dart can bear comparison with the Spider's fangs.",
+        "close"
+       ],
+       [
+        "Nevertheless, both animals have very nearly the same strength.",
+        "plausible"
+       ],
+       [
+        "the sting of the first seems to me as formidable as the bite of the second.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s13"
+      ],
+      "kind": "stated",
+      "explain": "The author compares the Tarantula's speed to the slower-acting rattlesnake venom to support the claim that poison strength alone doesn't explain the instant death."
+     },
+     {
+      "skill": "infer.strongest-inference@T5",
+      "prompt": "Based on the clues in the passage, what does the author most likely believe causes the Bumble-bee's instant death?",
+      "answer": "The spider strikes a vital spot on the bee's body, not just strong poison.",
+      "lures": [
+       [
+        "The Tarantula's poison is far stronger than any snake's venom.",
+        "opposite"
+       ],
+       [
+        "The Bumble-bee's sting is too weak to fight back properly.",
+        "other-character"
+       ],
+       [
+        "The Tarantula's fangs are sharper than the bee's stinger.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s11",
+       "s12",
+       "s13",
+       "s14"
+      ],
+      "kind": "inferred",
+      "explain": "The author rules out poison strength by comparing it to the slower rattlesnake, then concludes the explanation must lie in where the spider bites."
+     },
+     {
+      "skill": "words.context-clues@T5",
+      "prompt": "As used in the passage, what does the word 'annihilate' mean?",
+      "answer": "to destroy or kill completely",
+      "lures": [
+       [
+        "to injure badly without killing",
+        "close"
+       ],
+       [
+        "to bring back to life",
+        "opposite"
+       ],
+       [
+        "to sting over and over again",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s4",
+       "s5"
+      ],
+      "kind": "inferred",
+      "explain": "The text explains that the bee comes out dead with slack proboscis and limp legs, showing that 'annihilate' means to kill completely."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Questions are well-aligned with the text and suitable for ages 11-14; vocabulary is slightly challenging but context supports comprehension.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The ill-famed rattlesnake does not kill so quickly, takes hours to achieve that for which the Tarantula does not require a second.",
+      "evidence": [
+       "s12",
+       "s13",
+       "s14"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Her weapons are almost equal: the Bee's dart can bear comparison with the Spider's fangs.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the sting of the first seems to me as formidable as the bite of the second.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Nevertheless, both animals have very nearly the same strength.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The rattlesnake comparison directly supports that poison strength alone cannot explain the speed of death; the other choices address weapon/strength equality instead."
+     },
+     {
+      "n": 2,
+      "choice": "The spider strikes a vital spot on the bee's body, not just strong poison.",
+      "evidence": [
+       "s11",
+       "s12",
+       "s14"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The Tarantula's poison is far stronger than any snake's venom.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The Tarantula's fangs are sharper than the bee's stinger.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The Bumble-bee's sting is too weak to fight back properly.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s14 explicitly points to the vital point attacked rather than poison virulence."
+     },
+     {
+      "n": 3,
+      "choice": "to destroy or kill completely",
+      "evidence": [
+       "s2",
+       "s3",
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "to bring back to life",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "to sting over and over again",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "to injure badly without killing",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Context of instantaneous death confirms 'destroy completely.'"
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "fabre-life-of-the-spider-t5-001#2",
+     "choice": "to destroy or kill completely",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fabre-life-of-the-spider-t5-001#0",
+     "choice": "The ill-famed rattlesnake does not kill so quickly, takes hours to achieve that for which the Tarantula does not require a second.",
+     "confidence": 0.45,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fabre-life-of-the-spider-t5-001#1",
+     "choice": "The spider strikes a vital spot on the bee's body, not just strong poison.",
+     "confidence": 0.4,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "retag": {
+    "0": {
+     "from": "argument.claims-evidence@T5",
+     "target": "details.cite-evidence@T5",
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    },
+    "2": {
+     "from": "words.context-clues@T5",
+     "target": "words.context-clues@T5",
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
@@ -254,113 +520,44 @@
   },
   "skills": [
    {
-    "skill": "argument.claims-evidence@T5",
+    "skill": "pov.author-vs-others@T5",
     "evidence": [
      "s12",
-     "s13"
-    ],
-    "why": "The author claims poison alone can't explain the instant death, and supports it by comparing the Tarantula to the slower-killing rattlesnake."
-   },
-   {
-    "skill": "infer.strongest-inference@T5",
-    "evidence": [
-     "s11",
-     "s12",
-     "s13",
      "s14"
     ],
-    "why": "The passage gives clues (equal weapons, quick death, slow snake venom) that let readers infer the real cause is where the spider bites, not poison strength."
-   },
-   {
-    "skill": "words.context-clues@T5",
-    "evidence": [
-     "s3",
-     "s4",
-     "s5"
-    ],
-    "why": "The description of the bee coming out dead with slack proboscis and limp legs gives clear context clues for the meaning of 'annihilate.'"
+    "why": "The author gives his own reasoning and sets it against the idea that the poison alone causes the quick death."
    }
   ],
   "questions": [
    {
-    "skill": "argument.claims-evidence@T5",
-    "prompt": "The author argues that the Tarantula's poison alone cannot explain why her prey dies so quickly. Which sentence from the text best supports this claim?",
-    "answer": "The ill-famed rattlesnake does not kill so quickly, takes hours to achieve that for which the Tarantula does not require a second.",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "The author considers the idea that the Spider's poison alone kills the Bumble-bee so quickly. What is his own view of this idea?",
+    "answer": "The spot the Spider bites matters more than how strong her poison is.",
     "lures": [
      [
-      "Her weapons are almost equal: the Bee's dart can bear comparison with the Spider's fangs.",
-      "close"
+      "How strong her poison is matters more than the spot she bites.",
+      "reversed"
      ],
      [
-      "Nevertheless, both animals have very nearly the same strength.",
+      "The Spider wins because her fangs are far stronger than the Bee's dart.",
       "plausible"
      ],
      [
-      "the sting of the first seems to me as formidable as the bite of the second.",
+      "The Spider's poison works slowly, as the rattlesnake's poison does.",
       "word-match"
      ]
     ],
     "evidence": [
-     "s13"
-    ],
-    "kind": "stated",
-    "explain": "The author compares the Tarantula's speed to the slower-acting rattlesnake venom to support the claim that poison strength alone doesn't explain the instant death."
-   },
-   {
-    "skill": "infer.strongest-inference@T5",
-    "prompt": "Based on the clues in the passage, what does the author most likely believe causes the Bumble-bee's instant death?",
-    "answer": "The spider strikes a vital spot on the bee's body, not just strong poison.",
-    "lures": [
-     [
-      "The Tarantula's poison is far stronger than any snake's venom.",
-      "opposite"
-     ],
-     [
-      "The Bumble-bee's sting is too weak to fight back properly.",
-      "other-character"
-     ],
-     [
-      "The Tarantula's fangs are sharper than the bee's stinger.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s11",
      "s12",
      "s13",
      "s14"
     ],
-    "kind": "inferred",
-    "explain": "The author rules out poison strength by comparing it to the slower rattlesnake, then concludes the explanation must lie in where the spider bites."
-   },
-   {
-    "skill": "words.context-clues@T5",
-    "prompt": "As used in the passage, what does the word 'annihilate' mean?",
-    "answer": "to destroy or kill completely",
-    "lures": [
-     [
-      "to injure badly without killing",
-      "close"
-     ],
-     [
-      "to bring back to life",
-      "opposite"
-     ],
-     [
-      "to sting over and over again",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s3",
-     "s4",
-     "s5"
-    ],
-    "kind": "inferred",
-    "explain": "The text explains that the bee comes out dead with slack proboscis and limp legs, showing that 'annihilate' means to kill completely."
+    "kind": "stated",
+    "explain": "In s12 and s14 the author doubts that poison alone explains the sudden death and points to the importance of the point attacked instead."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -374,11 +571,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Questions are well-aligned with the text and suitable for ages 11-14; vocabulary is slightly challenging but context supports comprehension.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "The ill-famed rattlesnake does not kill so quickly, takes hours to achieve that for which the Tarantula does not require a second.",
+    "choice": "The spot the Spider bites matters more than how strong her poison is.",
     "evidence": [
      "s12",
      "s13",
@@ -389,124 +586,32 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Her weapons are almost equal: the Bee's dart can bear comparison with the Spider's fangs.",
+      "choice": "The Spider wins because her fangs are far stronger than the Bee's dart.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "the sting of the first seems to me as formidable as the bite of the second.",
+      "choice": "How strong her poison is matters more than the spot she bites.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Nevertheless, both animals have very nearly the same strength.",
+      "choice": "The Spider's poison works slowly, as the rattlesnake's poison does.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "The rattlesnake comparison directly supports that poison strength alone cannot explain the speed of death; the other choices address weapon/strength equality instead."
-   },
-   {
-    "n": 2,
-    "choice": "The spider strikes a vital spot on the bee's body, not just strong poison.",
-    "evidence": [
-     "s11",
-     "s12",
-     "s14"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "The Tarantula's poison is far stronger than any snake's venom.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The Tarantula's fangs are sharper than the bee's stinger.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The Bumble-bee's sting is too weak to fight back properly.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "s14 explicitly points to the vital point attacked rather than poison virulence."
-   },
-   {
-    "n": 3,
-    "choice": "to destroy or kill completely",
-    "evidence": [
-     "s2",
-     "s3",
-     "s6"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "to bring back to life",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "to sting over and over again",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "to injure badly without killing",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Context of instantaneous death confirms 'destroy completely.'"
+    "note": "The answer is well supported. In s12 the author says he cannot believe the injection alone does it. In s14 he concludes the explanation lies in 'the vital importance of the point attacked... rather than to the virulence of the poison.' Each lure fails: s9 says the weapons are almost equal, choice B reverses s14, and s13 says the rattlesnake is slow while the Tarantula is not. On the skill, the view being tested is a possibility the author considers and rejects, not a view held by named others. That still fits author-vs-others well enough. Choices B and D are mirror images, which lets a test-taker narrow to two, but this is acceptable here."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "fabre-life-of-the-spider-t5-001#2",
-   "choice": "to destroy or kill completely",
-   "confidence": 0.95,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
    "id": "fabre-life-of-the-spider-t5-001#0",
-   "choice": "The ill-famed rattlesnake does not kill so quickly, takes hours to achieve that for which the Tarantula does not require a second.",
-   "confidence": 0.45,
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "fabre-life-of-the-spider-t5-001#1",
-   "choice": "The spider strikes a vital spot on the bee's body, not just strong poison.",
-   "confidence": 0.4,
+   "choice": "The spot the Spider bites matters more than how strong her poison is.",
+   "confidence": 0.7,
    "model": {
     "model": "sonnet",
     "effort": "low"
    }
   }
- ],
- "retag": {
-  "0": {
-   "from": "argument.claims-evidence@T5",
-   "target": "details.cite-evidence@T5",
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  },
-  "2": {
-   "from": "words.context-clues@T5",
-   "target": "words.context-clues@T5",
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  }
- }
+ ]
 }

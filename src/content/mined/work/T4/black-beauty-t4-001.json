@@ -1,6 +1,9 @@
 {
  "id": "black-beauty-t4-001",
  "band": "T4",
+ "force": [
+  "pov.author-vs-others@T4"
+ ],
  "previous": [
   {
    "writer": {
@@ -202,6 +205,246 @@
      "effort": "medium"
     }
    }
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "characters.traits-motives@T4",
+      "evidence": [
+       "s3",
+       "s4",
+       "s5",
+       "s6"
+      ],
+      "why": "James's careful driving actions show he is thoughtful and gentle with the horses."
+     },
+     {
+      "skill": "details.key-details@T4",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The text states exact mileage for the trip and the first day's travel."
+     },
+     {
+      "skill": "sentences.who-or-what@T4",
+      "evidence": [
+       "s13",
+       "s14"
+      ],
+      "why": "The pronoun 'he' in sentence 14 requires tracking back to find which character it refers to."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.traits-motives@T4",
+      "prompt": "Based on how he handles the carriage on the hills, what is James like?",
+      "answer": "He is careful and considerate of the horses",
+      "lures": [
+       [
+        "He is impatient and rushes the horses",
+        "opposite"
+       ],
+       [
+        "He is a hostler who cares for horses at the inn",
+        "other-character"
+       ],
+       [
+        "He is nervous about driving on long hills",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s4",
+       "s5",
+       "s6"
+      ],
+      "kind": "inferred",
+      "explain": "James's actions, like using the brake properly and giving the horses a breathing, show he is careful and thoughtful, not stated outright."
+     },
+     {
+      "skill": "details.key-details@T4",
+      "prompt": "According to the text, how many miles did they travel on the first day of the trip?",
+      "answer": "Thirty-two miles",
+      "lures": [
+       [
+        "Forty-six miles",
+        "word-match"
+       ],
+       [
+        "Fourteen miles",
+        "plausible"
+       ],
+       [
+        "Eight miles",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 2 directly states that they traveled thirty-two miles the first day."
+     },
+     {
+      "skill": "sentences.who-or-what@T4",
+      "prompt": "In sentence 14, who does the word \"he\" refer to?",
+      "answer": "James",
+      "lures": [
+       [
+        "The head hostler",
+        "other-character"
+       ],
+       [
+        "Ginger",
+        "other-character"
+       ],
+       [
+        "The narrator horse",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s13",
+       "s14"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 14 continues the idea from sentence 13 about James checking the narrator's coat after it was cleaned."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He is careful and considerate of the horses",
+      "evidence": [
+       "s3",
+       "s4",
+       "s5",
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He is impatient and rushes the horses",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "He is nervous about driving on long hills",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "He is a hostler who cares for horses at the inn",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Last lure (James as hostler) requires text knowledge to rule out, but it's still clearly wrong since text distinguishes James (driver) from hostlers (inn workers)."
+     },
+     {
+      "n": 2,
+      "choice": "Thirty-two miles",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Fourteen miles",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Eight miles",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Forty-six miles",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Numeric lures (14, 8) are plausible distractors derived from subtracting 32 from 46, which is fine for this age group's math-adjacent reading skill, but none are 'obviously wrong' without reading since all are plausible trip distances."
+     },
+     {
+      "n": 3,
+      "choice": "The head hostler",
+      "evidence": [
+       "s10",
+       "s13",
+       "s14"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "James",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The narrator horse",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Ginger",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "Sentence 14 contains three instances of the pronoun 'he,' referring to different people (the hostler, then James twice). The question does not specify which 'he' is meant, so a careful reader could reasonably pick James as well, making this question ambiguous rather than having exactly one defensible answer."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "black-beauty-t4-001#0",
+     "choice": "He is careful and considerate of the horses",
+     "confidence": 0.7,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "black-beauty-t4-001#1",
+     "choice": "Thirty-two miles",
+     "confidence": 0.2,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "black-beauty-t4-001#2",
+     "choice": "James",
+     "confidence": 0.35,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -211,111 +454,43 @@
   },
   "skills": [
    {
-    "skill": "characters.traits-motives@T4",
-    "evidence": [
-     "s3",
-     "s4",
-     "s5",
-     "s6"
-    ],
-    "why": "James's careful driving actions show he is thoughtful and gentle with the horses."
-   },
-   {
-    "skill": "details.key-details@T4",
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "why": "The text states exact mileage for the trip and the first day's travel."
-   },
-   {
-    "skill": "sentences.who-or-what@T4",
+    "skill": "pov.author-vs-others@T4",
     "evidence": [
      "s13",
      "s14"
     ],
-    "why": "The pronoun 'he' in sentence 14 requires tracking back to find which character it refers to."
+    "why": "The narrator reports what he found (a clean, smooth coat), while James's doubt is shown only by his actions, so the two views can be compared."
    }
   ],
   "questions": [
    {
-    "skill": "characters.traits-motives@T4",
-    "prompt": "Based on how he handles the carriage on the hills, what is James like?",
-    "answer": "He is careful and considerate of the horses",
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "After the hostler finished, James felt the horse's coat. How was James's view different from what the narrator found?",
+    "answer": "James doubted the cleaning was done well, but the narrator's coat was smooth.",
     "lures": [
      [
-      "He is impatient and rushes the horses",
+      "James trusted the cleaning was done well, but the narrator's coat was rough.",
       "opposite"
      ],
      [
-      "He is a hostler who cares for horses at the inn",
-      "other-character"
-     ],
-     [
-      "He is nervous about driving on long hills",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s3",
-     "s4",
-     "s5",
-     "s6"
-    ],
-    "kind": "inferred",
-    "explain": "James's actions, like using the brake properly and giving the horses a breathing, show he is careful and thoughtful, not stated outright."
-   },
-   {
-    "skill": "details.key-details@T4",
-    "prompt": "According to the text, how many miles did they travel on the first day of the trip?",
-    "answer": "Thirty-two miles",
-    "lures": [
-     [
-      "Forty-six miles",
-      "word-match"
-     ],
-     [
-      "Fourteen miles",
+      "James thought the hostler was too slow, but the narrator found him quick.",
       "plausible"
      ],
      [
-      "Eight miles",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 2 directly states that they traveled thirty-two miles the first day."
-   },
-   {
-    "skill": "sentences.who-or-what@T4",
-    "prompt": "In sentence 14, who does the word \"he\" refer to?",
-    "answer": "James",
-    "lures": [
-     [
-      "The head hostler",
-      "other-character"
-     ],
-     [
-      "Ginger",
-      "other-character"
-     ],
-     [
-      "The narrator horse",
-      "plausible"
+      "James praised the hostler's work, but the narrator felt it was too light.",
+      "reversed"
      ]
     ],
     "evidence": [
      "s13",
      "s14"
     ],
-    "kind": "stated",
-    "explain": "Sentence 14 continues the idea from sentence 13 about James checking the narrator's coat after it was cleaned."
+    "kind": "inferred",
+    "explain": "James felt the coat 'as if he thought I could not be thoroughly done,' but the narrator says it was 'as clean and smooth as silk.'"
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -323,7 +498,7 @@
    "effort": "medium"
   },
   "reviewer": {
-   "model": "sonnet",
+   "model": "opus",
    "effort": "medium"
   }
  },
@@ -333,83 +508,29 @@
   "questions": [
    {
     "n": 1,
-    "choice": "He is careful and considerate of the horses",
+    "choice": "James doubted the cleaning was done well, but the narrator's coat was smooth.",
     "evidence": [
-     "s3",
-     "s4",
-     "s5",
-     "s6"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He is impatient and rushes the horses",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "He is nervous about driving on long hills",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "He is a hostler who cares for horses at the inn",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Last lure (James as hostler) requires text knowledge to rule out, but it's still clearly wrong since text distinguishes James (driver) from hostlers (inn workers)."
-   },
-   {
-    "n": 2,
-    "choice": "Thirty-two miles",
-    "evidence": [
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Fourteen miles",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Eight miles",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Forty-six miles",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Numeric lures (14, 8) are plausible distractors derived from subtracting 32 from 46, which is fine for this age group's math-adjacent reading skill, but none are 'obviously wrong' without reading since all are plausible trip distances."
-   },
-   {
-    "n": 3,
-    "choice": "The head hostler",
-    "evidence": [
-     "s10",
      "s13",
      "s14"
     ],
-    "oneAnswer": false,
+    "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "James",
+      "choice": "James thought the hostler was too slow, but the narrator found him quick.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "The narrator horse",
-      "obviousWithoutReading": true
+      "choice": "James praised the hostler's work, but the narrator felt it was too light.",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "Ginger",
-      "obviousWithoutReading": true
+      "choice": "James trusted the cleaning was done well, but the narrator's coat was rough.",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "Sentence 14 contains three instances of the pronoun 'he,' referring to different people (the hostler, then James twice). The question does not specify which 'he' is meant, so a careful reader could reasonably pick James as well, making this question ambiguous rather than having exactly one defensible answer."
+    "note": "s14 says James felt the horse over 'as if he thought I could not be thoroughly done,' but the coat was 'as clean and smooth as silk.' That matches choice 2. Choice 1 fails because speed was never James's worry. Choice 3 misreads 'lightly' in s13, which means gently and quickly, not poorly; James also gives no praise. Choice 4 reverses both halves. The question contrasts James's doubt with what the narrator found, which fits the named point-of-view skill."
    }
   ]
  },
@@ -417,28 +538,10 @@
  "noPassage": [
   {
    "id": "black-beauty-t4-001#0",
-   "choice": "He is careful and considerate of the horses",
-   "confidence": 0.7,
+   "choice": "James trusted the cleaning was done well, but the narrator's coat was rough.",
+   "confidence": 0.6,
    "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "black-beauty-t4-001#1",
-   "choice": "Thirty-two miles",
-   "confidence": 0.2,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "black-beauty-t4-001#2",
-   "choice": "James",
-   "confidence": 0.35,
-   "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    }
   }

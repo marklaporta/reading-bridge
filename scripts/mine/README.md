@@ -20,6 +20,8 @@ node scripts/mine/llm.mjs . --collect                  # rebuild items.json, ban
 
 Per passage: a writer call (Haiku: appropriateness screen, up to 3 skills it supports with evidence, one question each), a reviewer call (Sonnet: blind answer, evidence, one defensible answer, wording level, skill fit, appropriateness), and a batched no-passage check (Haiku: is it answerable without the text). Code checks choice count, lure types, evidence ids and question wording level. An item passes only if every gate passes.
 
+Codex instead of Claude: add `--engine codex` (optionally `--codex-model`, default gpt-6-astra) and every stage runs on `codex exec` in a read-only, empty folder. Claude tiers map to reasoning effort (haiku low, sonnet medium, opus high) unless `--effort` or a stage effort is given; the second no-passage sample uses low effort instead of Haiku.
+
 Models and effort: per-band defaults are in `scripts/mine/models.mjs` (T0-T3: writer haiku/low, reviewer sonnet/low, no-passage check haiku/low; T4-T5: sonnet/medium for writer and reviewer, haiku check; T6-T7 and SAT pairs: opus/high for writer and reviewer, sonnet check). The reviewer and the no-passage check go one tier up (haiku, sonnet, opus) for questions targeting inference, argument, structure or purpose (pov), and two-text skills; the writer picks its own skills, so it always runs on the band default. Effort goes to `claude -p --effort`. Each work file records the model and effort each stage used (`models`, and per question in `noPassage`).
 
 Flags:
@@ -79,7 +81,7 @@ Pairs for cross-text questions go in `scripts/mine/pairs.json`:
 [{ "id": "sentiments-independence", "a": "declaration-of-sentiments-t7-001", "b": "declaration-of-independence-t7-002", "node": "compare.across-genres@T7", "note": "why they pair", "cap": 150 }]
 ```
 
-`node scripts/mine/llm.mjs . --pairs` checks both ids exist and sit at the node's band or one below, trims each side to whole sentences (default 150 words at T7, 200 at T6, or `cap`), and writes `work/<band>/pair-<id>.json`. The no-passage check sees neither text. In bank.json a pair passage has `texts` (two titled sections).
+`node scripts/mine/llm.mjs . --pairs` checks both ids exist and sit at the node's band or one below, trims each side to whole sentences (default 150 words at T7, 200 at T6, or `cap`), and writes `work/<band>/pair-<id>.json`. The no-passage check sees neither text. In bank.json a pair passage has `texts` (two titled sections). The A/B-swap check reruns the reviewer on the swapped excerpts: an item passes when the reviewer then picks another choice or finds no defensible answer. With `--adversarial`, pairs also need 2 of 3 wrong choices tempting with the texts. A code check fails an item whose key is the only choice that names (or doesn't name) Text A or Text B. Pair caps: 110 words a side at T2, 130 at T3, 150 at T4, 180 at T5, 200 at T6, 150 at T7.
 
 ## 6. Gates that differ by skill
 

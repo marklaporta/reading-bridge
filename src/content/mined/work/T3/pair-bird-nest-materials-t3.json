@@ -1,0 +1,445 @@
+{
+ "id": "pair-bird-nest-materials-t3",
+ "band": "T3",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T3",
+      "prompt": "How are the nest materials in Text A and Text B alike?",
+      "answer": "Both nests use grass along with other materials.",
+      "lures": [
+       [
+        "Both nests use mud covered with a little grass.",
+        "close"
+       ],
+       [
+        "Both nests use feathers along with soft plant fibers.",
+        "close"
+       ],
+       [
+        "Both nests use hair to cover the inside walls.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s3",
+       "a-s4",
+       "b-s7",
+       "b-s8"
+      ],
+      "kind": "stated",
+      "explain": "Text A describes mud and grass, while Text B lists grasses, fibers, hair, feathers, and fern-cotton."
+     },
+     {
+      "skill": "compare.two-texts@T3",
+      "prompt": "How do the speakers in Text A and Text B judge the nests?",
+      "answer": "Text A's speaker finds faults; Text B's speaker feels proud.",
+      "lures": [
+       [
+        "Text A's speaker finds faults; Text B's speaker feels worried.",
+        "half-right"
+       ],
+       [
+        "Text A's speaker feels proud; Text B's speaker feels pleased.",
+        "close"
+       ],
+       [
+        "Text A's speaker feels unsure; Text B's speaker feels worried.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s2",
+       "a-s7",
+       "b-s2",
+       "b-s3",
+       "b-s4"
+      ],
+      "kind": "stated",
+      "explain": "Text A's speaker complains about dirt and storm damage, while Text B's speaker praises the nest and expresses pride."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions have one defensible answer, suit grade 3, and require comparing the texts.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Both nests use grass along with other materials.",
+      "evidence": [
+       "a-s3",
+       "a-s4",
+       "b-s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Both nests use mud covered with a little grass.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both nests use feathers along with soft plant fibers.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both nests use hair to cover the inside walls.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The first two lures incorrectly extend one text's materials to both nests. The last combines Text B's hair with Text A's description of inside walls."
+     },
+     {
+      "n": 2,
+      "choice": "Text A's speaker finds faults; Text B's speaker feels proud.",
+      "evidence": [
+       "a-s2",
+       "a-s4",
+       "a-s7",
+       "b-s2",
+       "b-s3",
+       "b-s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A's speaker finds faults; Text B's speaker feels worried.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A's speaker feels proud; Text B's speaker feels pleased.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A's speaker feels unsure; Text B's speaker feels worried.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "A careless reader could transfer Text A's weather dangers to Text B or focus on Text A's speaker praising his own nest in a-s8. In context, the question compares judgments of the described nests. Neither speaker expresses uncertainty or worry."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Question 2 has no fully supported answer choice.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Both nests use grass along with other materials.",
+      "evidence": [
+       "a-s7",
+       "b-s3",
+       "b-s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Both nests use mud covered with a little grass.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both nests use feathers along with soft plant fibers.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both nests use hair to cover the inside walls.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Exactly one choice describes both nests. The other choices mix details or extend one text's materials to both nests."
+     },
+     {
+      "n": 2,
+      "choice": "",
+      "evidence": [
+       "a-s2",
+       "a-s3",
+       "b-s2",
+       "b-s4",
+       "b-s7"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A's speaker finds faults; Text B's speaker feels proud.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A's speaker finds faults; Text B's speaker feels worried.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A's speaker feels proud; Text B's speaker feels pleased.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A's speaker feels unsure; Text B's speaker feels worried.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "No choice is fully supported, so none is selected. Text A's speaker feels proud; Text B's speaker finds faults with the Robins' nest. The question targets comparison, but it needs that answer choice. Careless readers might reverse the judgments, mistake praise of Robin for praise of his nest, or mistake 'if I do say it' for uncertainty and weather damage for worry."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T3",
+    "prompt": "How do the nest materials in Text A and Text B differ?",
+    "answer": "Text A names mud; Text B names soft fern-cotton.",
+    "lures": [
+     [
+      "Text A names mud; Text B names only fine grasses.",
+      "half-right"
+     ],
+     [
+      "Text A names feathers; Text B names soft plant fibers.",
+      "plausible"
+     ],
+     [
+      "Text A names hair; Text B names thick mud walls.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s3",
+     "b-s7",
+     "b-s8"
+    ],
+    "kind": "stated",
+    "explain": "Text A says the nest starts with mud, while Text B lists soft fern-cotton among its materials."
+   },
+   {
+    "skill": "compare.two-texts@T3",
+    "prompt": "How do Text A and Text B judge the nests?",
+    "answer": "Text A calls one nest dirty; Text B calls another cozy.",
+    "lures": [
+     [
+      "Text A calls one nest dirty; Text B calls another too small.",
+      "half-right"
+     ],
+     [
+      "Text A calls one nest strong; Text B calls another very cozy.",
+      "plausible"
+     ],
+     [
+      "Text A calls one nest soft; Text B calls another quite strong.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s2",
+     "a-s3",
+     "a-s4",
+     "b-s4"
+    ],
+    "kind": "stated",
+    "explain": "The speaker in Text A finds the robins' housekeeping dirty, while the speaker in Text B praises the nest's comfort."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Both questions have one defensible answer and ask readers to compare the texts using accessible language.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A names mud; Text B names soft fern-cotton.",
+    "evidence": [
+     "a-s3",
+     "b-s8"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A names feathers; Text B names soft plant fibers.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A names mud; Text B names only fine grasses.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A names hair; Text B names thick mud walls.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The distractors either mix up which text names a material or overlook the additional materials in Text B."
+   },
+   {
+    "n": 2,
+    "choice": "Text A calls one nest dirty; Text B calls another cozy.",
+    "evidence": [
+     "a-s2",
+     "a-s3",
+     "a-s4",
+     "b-s4"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A calls one nest soft; Text B calls another quite strong.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A calls one nest strong; Text B calls another very cozy.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A calls one nest dirty; Text B calls another too small.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The correct choice is defensible, though Text A directly calls the Robins dirty at housekeeping rather than explicitly calling their nest dirty. The strong/cozy distractor may tempt readers who associate mud with strength and overlook the storm damage. Neither text supports a size judgment."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "Neither question offers a fully text-supported answer. The selected choices are the closest available, but neither is correct as written.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A names hair; Text B names thick mud walls.",
+    "evidence": [
+     "a-s7",
+     "b-s3",
+     "b-s4"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A names feathers; Text B names soft plant fibers.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A names mud; Text B names only fine grasses.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A names mud; Text B names soft fern-cotton.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice is fully defensible. The cited sentences support hair in Text A and mud walls in Text B, but do not establish that the walls are thick. Remove 'thick' to create one supported answer. The wording suits this age and the task targets comparison across texts."
+   },
+   {
+    "n": 2,
+    "choice": "Text A calls one nest soft; Text B calls another quite strong.",
+    "evidence": [
+     "a-s4",
+     "b-s2",
+     "b-s7"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A calls one nest strong; Text B calls another very cozy.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A calls one nest dirty; Text B calls another cozy.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A calls one nest dirty; Text B calls another too small.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "No choice is fully defensible. Text A praises softness and coziness; Text B criticizes dirty housekeeping and describes nests washed away or blown down. The cited evidence supports 'soft' but undermines 'quite strong.' Replace 'quite strong' with 'dirty' to create one supported answer. The wording suits this age and the task targets comparison across texts."
+   }
+  ]
+ },
+ "done": true
+}

@@ -1,0 +1,345 @@
+{
+ "id": "pair-care-for-schoolbooks-t3",
+ "band": "T3",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T3",
+      "prompt": "What idea about books do Text A and Text B share?",
+      "answer": "It is important to keep books clean.",
+      "lures": [
+       [
+        "It is important to finish books quickly.",
+        "plausible"
+       ],
+       [
+        "It is best to have just one book.",
+        "close"
+       ],
+       [
+        "It is best to choose books with pictures.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "a-s7",
+       "a-s8",
+       "b-s2",
+       "b-s3"
+      ],
+      "kind": "inferred",
+      "explain": "Edward carefully keeps his cover clean, and Text B tells children to keep books clean."
+     },
+     {
+      "skill": "compare.two-texts@T3",
+      "prompt": "How do Text A and Text B teach book care?",
+      "answer": "Text A shows a child's care; Text B gives children advice.",
+      "lures": [
+       [
+        "Text A shows a child's care; Text B explains fixing books.",
+        "half-right"
+       ],
+       [
+        "Text A explains keeping books dry; Text B gives children advice.",
+        "plausible"
+       ],
+       [
+        "Text A shows sharing a book; Text B explains storing books.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s8",
+       "b-s3"
+      ],
+      "kind": "inferred",
+      "explain": "Text A shows Edward keeping his cover clean, while Text B directly tells children how to treat books."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions have one supported answer and suit grade 3. Question 2 has weak distractors.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "It is important to keep books clean.",
+      "evidence": [
+       "a-s8",
+       "b-s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It is best to have just one book.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It is important to finish books quickly.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It is best to choose books with pictures.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The answer connects Edward's careful handling with Text B's explicit advice. The distractors confuse his having one book or enjoying pictures with shared recommendations. The speed distractor is weaker but could attract readers who confuse hurrying to school and readiness for a new book with finishing books quickly."
+     },
+     {
+      "n": 2,
+      "choice": "Text A shows a child's care; Text B gives children advice.",
+      "evidence": [
+       "a-s8",
+       "b-s2",
+       "b-s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A shows sharing a book; Text B explains storing books.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A shows a child's care; Text B explains fixing books.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A explains keeping books dry; Text B gives children advice.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "This tests how the texts present the same idea: an example versus direct advice. All choices concern book care, so none is obviously wrong without reading. However, sharing, storing, fixing, and keeping books dry lack textual support or strong misreading cues, making the distractors weak."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Question 2 has no defensible answer choice.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "It is important to keep books clean.",
+      "evidence": [
+       "a-s3",
+       "b-s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It is best to have just one book.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It is important to finish books quickly.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "It is best to choose books with pictures.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Both texts support keeping books clean. Careless readers might mistake Edward's only book or its pictures for recommendations, or confuse hurrying to school with finishing books quickly."
+     },
+     {
+      "n": 2,
+      "choice": "",
+      "evidence": [
+       "a-s3",
+       "b-s8"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A shows sharing a book; Text B explains storing books.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A shows a child's care; Text B explains fixing books.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A explains keeping books dry; Text B gives children advice.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A shows a child's care; Text B gives children advice.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "No choice is correct. Text A gives children advice; Text B shows a child's care. The last choice reverses these methods. The question targets comparison across texts, but needs a correct option."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T3",
+    "prompt": "How do Text A and Text B teach about book care?",
+    "answer": "Text A shows good book care; Text B gives a rule.",
+    "lures": [
+     [
+      "Text A shows poor book care; Text B gives a rule.",
+      "close"
+     ],
+     [
+      "Text A shows good book care; Text B gives cleaning steps.",
+      "half-right"
+     ],
+     [
+      "Text A shows good book care; Text B tells a story.",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "a-s8",
+     "b-s3"
+    ],
+    "kind": "inferred",
+    "explain": "Edward keeps his cover clean in Text A, and Text B tells children to keep books clean."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The question has one supported answer and suits grade 3 readers.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A shows good book care; Text B gives a rule.",
+    "evidence": [
+     "a-s8",
+     "b-s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A shows poor book care; Text B gives a rule.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A shows good book care; Text B tells a story.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A shows good book care; Text B gives cleaning steps.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The question compares how both texts present book care. A careless reader might miss 'not' in a-s8 or confuse Text A's storytelling with Text B's approach. The cleaning-steps choice is weaker: Text B says to keep books clean but gives no steps."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "The choices omit the accurate comparison: Text A gives a rule about book care; Text B shows good book care in a story.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A shows good book care; Text B tells a story.",
+    "evidence": [
+     "a-s3",
+     "b-s7",
+     "b-s8"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A shows poor book care; Text B gives a rule.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A shows good book care; Text B gives a rule.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A shows good book care; Text B gives cleaning steps.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The selected choice is the closest, but it is not fully accurate. Text A tells children to keep books neat and clean; it does not show someone caring for a book. Text B shows Edward protecting his book's cover. The question targets comparison across texts, but no choice states the distinction accurately. A careless reader might mistake Edward's care not to soil his book for a rule."
+   }
+  ]
+ },
+ "done": true
+}

@@ -1,0 +1,367 @@
+{
+ "id": "pair-hunger-and-unemployment-t2",
+ "band": "T2",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "What problem is shared in Text A and Text B?",
+      "answer": "People have no work or food.",
+      "lures": [
+       [
+        "People have work but need food.",
+        "close"
+       ],
+       [
+        "People need food but refuse work.",
+        "half-right"
+       ],
+       [
+        "People have food but cannot eat.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "a-s4",
+       "a-s5",
+       "b-s7",
+       "b-s8"
+      ],
+      "kind": "stated",
+      "explain": "The man has no work or food, and Dick cannot find work and has not eaten."
+     },
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "What wrong ideas about hunger appear in Text A and Text B?",
+      "answer": "Sickness in Text A; laziness in Text B.",
+      "lures": [
+       [
+        "Sickness in Text A; shyness in Text B.",
+        "half-right"
+       ],
+       [
+        "Pride in Text A; laziness in Text B.",
+        "close"
+       ],
+       [
+        "Anger in Text A; fear in Text B.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s1",
+       "a-s5",
+       "b-s4",
+       "b-s7"
+      ],
+      "kind": "stated",
+      "explain": "The woman thinks the man is sick, while Mr. Fitz-warren thinks Dick is lazy."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions have one defensible answer and compare the texts. Question 2 makes a less direct connection to hunger.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "People have no work or food.",
+      "evidence": [
+       "a-s4",
+       "a-s5",
+       "b-s7",
+       "b-s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "People have food but cannot eat.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "People have work but need food.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "People need food but refuse work.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The shared problem is clear. Careless readers could accept the woman's initial account, miss the statements about lacking work, or accept the accusation that Dick is lazy."
+     },
+     {
+      "n": 2,
+      "choice": "Sickness in Text A; laziness in Text B.",
+      "evidence": [
+       "a-s1",
+       "a-s5",
+       "b-s4",
+       "b-s7",
+       "b-s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Sickness in Text A; shyness in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Pride in Text A; laziness in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Anger in Text A; fear in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The selected pair uniquely matches the mistaken judgments. However, Text B directly concerns willingness to work; its connection to hunger is implied. 'What mistaken ideas do people have about the man in Text A and Dick in Text B?' would be more precise. Not knowing anybody could suggest shyness; 'distress' and 'afraid' could tempt readers toward anger and fear. Pride has no textual support."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Question 2 has no correct choice.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "People have no work or food.",
+      "evidence": [
+       "a-s7",
+       "a-s8",
+       "b-s4",
+       "b-s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "People have food but cannot eat.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "People have work but need food.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "People need food but refuse work.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "One choice identifies the shared problem. Careless readers might accept the initial claims about sickness or laziness without reading the corrections."
+     },
+     {
+      "n": 2,
+      "choice": "",
+      "evidence": [
+       "a-s4",
+       "a-s7",
+       "b-s1",
+       "b-s5"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Sickness in Text A; shyness in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Pride in Text A; laziness in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Sickness in Text A; laziness in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Anger in Text A; fear in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "No choice is supported, so the selected choice is blank. The correct pairing is laziness in Text A and sickness in Text B. The third choice reverses that pairing. The language and comparison skill are suitable, but the missing correct answer makes the question unusable."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "Which wrong ideas appear?",
+    "answer": "Text A: a sick man. Text B: a lazy boy.",
+    "lures": [
+     [
+      "Text A: a sick man. Text B: a lost boy.",
+      "half-right"
+     ],
+     [
+      "Text A: a lazy man. Text B: a hurt boy.",
+      "plausible"
+     ],
+     [
+      "Text A: a rich man. Text B: a sick boy.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s1",
+     "a-s4",
+     "a-s5",
+     "b-s4",
+     "b-s7",
+     "b-s8"
+    ],
+    "kind": "inferred",
+    "explain": "Text A shows that the man needs food, while Text B shows that Dick wants work."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The question has one defensible answer and uses age-appropriate language.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A: a sick man. Text B: a lazy boy.",
+    "evidence": [
+     "a-s1",
+     "a-s5",
+     "b-s4",
+     "b-s7"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: a sick man. Text B: a lost boy.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: a rich man. Text B: a sick boy.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: a lazy man. Text B: a hurt boy.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The woman describes her husband as sick, but the narrator corrects this. Mr. Fitz-warren suspects Dick is lazy, but Dick says he wants work. The question compares mistaken beliefs across both texts. 'Which mistaken beliefs appear in the two texts?' would make the task clearer. Not knowing anybody in town could tempt a careless reader to call Dick lost; the other distractors have little support."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "No choice gives the correct pair: Text A wrongly suggests that the boy is lazy; Text B wrongly suggests that the man is sick.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s4",
+     "a-s7",
+     "b-s1",
+     "b-s5"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "Text A: a sick man. Text B: a lazy boy.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: a sick man. Text B: a lost boy.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: a rich man. Text B: a sick boy.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: a lazy man. Text B: a hurt boy.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "No choice can be selected from the text. The first choice reverses the correct pair. The second could tempt a careless reader who reverses the texts and assumes Dick is lost. The language is readable for this age, but 'wrong ideas' is vague. The question attempts comparison across texts but cannot validly assess that skill without a correct choice."
+   }
+  ]
+ },
+ "done": true
+}

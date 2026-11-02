@@ -1,0 +1,346 @@
+{
+ "id": "pair-valuing-reading-books-t2",
+ "band": "T2",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "What idea do Text A and Text B share?",
+      "answer": "Books are worth caring about.",
+      "lures": [
+       [
+        "Books are easy to make.",
+        "plausible"
+       ],
+       [
+        "Books help all children read.",
+        "scope"
+       ],
+       [
+        "Books need pictures on each page.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "a-s3",
+       "b-s2",
+       "b-s5"
+      ],
+      "kind": "inferred",
+      "explain": "Text A says to keep books clean, and Text B shows how precious books were."
+     },
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "How are Text A and Text B different?",
+      "answer": "Text A teaches book care; Text B explains prices.",
+      "lures": [
+       [
+        "Text A teaches reading; Text B explains school rules.",
+        "plausible"
+       ],
+       [
+        "Text A describes lessons; Text B explains new books.",
+        "half-right"
+       ],
+       [
+        "Text A describes teachers; Text B explains reading lessons.",
+        "half-right"
+       ]
+      ],
+      "evidence": [
+       "a-s3",
+       "b-s3",
+       "b-s4",
+       "b-s5"
+      ],
+      "kind": "stated",
+      "explain": "Text A says to keep books neat, while Text B describes handmade books that could cost as much as houses."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions have one supported answer and suit grade 2, though some distractors are weak.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Books are worth caring about.",
+      "evidence": [
+       "a-s3",
+       "b-s2",
+       "b-s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Books need pictures on each page.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Books are easy to make.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Books help all children read.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Text A encourages caring for books; Text B describes their value. Pictures appear only in Text B, with no claim about every page. The last choice tempts readers who overlook Text B's statement that children did not learn to read."
+     },
+     {
+      "n": 2,
+      "choice": "Text A teaches book care; Text B explains prices.",
+      "evidence": [
+       "a-s3",
+       "b-s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A teaches reading; Text B explains school rules.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A describes lessons; Text B explains new books.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A describes teachers; Text B explains reading lessons.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The answer identifies a supported difference, although prices are only one part of Text B. The second and third distractors reuse familiar words without accurately describing the texts. School rules have no support in Text B."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Question 1 works, but Question 2 has no defensible answer choice.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Books are worth caring about.",
+      "evidence": [
+       "a-s2",
+       "a-s5",
+       "b-s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Books need pictures on each page.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Books are easy to make.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Books help all children read.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Text A describes books as precious and costly; Text B tells children to care for them. Only the selected choice expresses an idea supported by both texts."
+     },
+     {
+      "n": 2,
+      "choice": "",
+      "evidence": [],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "Text A teaches reading; Text B explains school rules.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A describes lessons; Text B explains new books.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A describes teachers; Text B explains reading lessons.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A teaches book care; Text B explains prices.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "No choice is defensible, so none is selected. Text A describes books long ago; Text B addresses children about reading, book care, and school. The last choice reverses which text discusses care and prices. The wording suits the age, but the missing correct answer prevents a valid assessment of comparison."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "How do Text A and Text B differ?",
+    "answer": "Text A: book care. Text B: book costs.",
+    "lures": [
+     [
+      "Text A: book loans. Text B: book costs.",
+      "plausible"
+     ],
+     [
+      "Text A: book care. Text B: book shops.",
+      "half-right"
+     ],
+     [
+      "Text A: book prices. Text B: book art.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s3",
+     "b-s5"
+    ],
+    "kind": "stated",
+    "explain": "Text A says to keep books clean, while Text B says a book could cost as much as a house."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The question has one supported answer, uses age-appropriate language, and asks readers to compare the texts.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A: book care. Text B: book costs.",
+    "evidence": [
+     "a-s2",
+     "a-s3",
+     "b-s5"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: book loans. Text B: book costs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: book care. Text B: book shops.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: book prices. Text B: book art.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Neither text mentions book loans or shops, making those weak lures. The last choice is tempting because Text B discusses both prices and pictures, but it incorrectly assigns prices to Text A. All choices are plausible book-related comparisons without seeing the texts."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "No choice correctly describes both texts.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: book loans. Text B: book costs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: book care. Text B: book costs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: book care. Text B: book shops.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: book prices. Text B: book art.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice can be picked from the text. Text A discusses book prices (a-s5) and hand-painted pictures (a-s4). Text B discusses book care (b-s2, b-s3), not costs or art. The second choice reverses the texts; the fourth wrongly assigns Text A's art to Text B. Replace one choice with 'Text A: book prices. Text B: book care.'"
+   }
+  ]
+ },
+ "done": true
+}

@@ -1,6 +1,139 @@
 {
  "id": "pair-young-fox-1",
  "band": "T2",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "How is Reddy Fox different in Text A and Text B?",
+      "answer": "In Text A he is scared; in Text B he brags.",
+      "lures": [
+       [
+        "In Text A he is brave; in Text B he is quiet.",
+        "opposite"
+       ],
+       [
+        "In Text A he is hungry; in Text B he is sleepy.",
+        "plausible"
+       ],
+       [
+        "In Text A he didn't believe Granny; in Text B he said Pooh.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "a-s1",
+       "b-s1"
+      ],
+      "kind": "inferred",
+      "explain": "Text A says Reddy shivered, which shows he is scared, and Text B says he begins to boast, which means he brags."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "In Text A he is scared; in Text B he brags.",
+      "evidence": [
+       "a-s1",
+       "b-s1"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "In Text A he is hungry; in Text B he is sleepy.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "In Text A he is brave; in Text B he is quiet.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "In Text A he didn't believe Granny; in Text B he said Pooh.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Two choices can be defended. The third choice is literally true: he didn't believe Granny (a-s2) and he said \"Pooh!\" (b-s2). It just names details instead of a trait, and a grade-2 reader can fairly pick it. The intended key is also a little shaky. Reddy shivered (a-s1), but the text says he didn't believe Granny and thought she only wanted to scare him (a-s2, a-s3), so calling him \"scared\" is open to argument. Suggested fix: rewrite the third choice so it is false, e.g. \"In Text A he believes Granny; in Text B he is quiet.\" Also consider changing \"scared\" to \"shivers\" so it matches a-s1. The hungry/sleepy choice is plausible for a fox story and is not a giveaway, though it has no basis in the text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pair-young-fox-1#0",
+     "choice": "In Text A he didn't believe Granny; in Text B he said Pooh.",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "No choice gives a comparison supported by the text.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "",
+      "evidence": [],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "In Text A he is hungry; in Text B he is sleepy.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "In Text A he is brave; in Text B he is quiet.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "In Text A he didn't believe Granny; in Text B he said Pooh.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "In Text A he is scared; in Text B he brags.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "No answer can be selected. Reddy boasts in Text A (a-s1) and shivers and disbelieves Granny in Text B (b-s1, b-s2). Boasting does not prove bravery, and Text B does not establish that he is quiet. The third and fourth choices reverse the texts. The wording suits this age, and the prompt asks for a two-text comparison, but a supported answer is missing."
+     }
+    ]
+   }
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -9,49 +142,93 @@
   "questions": [
    {
     "skill": "compare.two-texts@T2",
-    "prompt": "How is Reddy Fox different in Text A and Text B?",
-    "answer": "In Text A he is scared; in Text B he brags.",
+    "prompt": "How does Reddy act in Text A and Text B?",
+    "answer": "Scared in Text A; proud in Text B.",
     "lures": [
      [
-      "In Text A he is brave; in Text B he is quiet.",
-      "opposite"
+      "Scared in Text A; kind in Text B.",
+      "half-right"
      ],
      [
-      "In Text A he is hungry; in Text B he is sleepy.",
+      "Angry in Text A; proud in Text B.",
       "plausible"
      ],
      [
-      "In Text A he didn't believe Granny; in Text B he said Pooh.",
-      "word-match"
+      "Calm in Text A; angry in Text B.",
+      "plausible"
      ]
     ],
     "evidence": [
      "a-s1",
+     "a-s3",
      "b-s1"
     ],
     "kind": "inferred",
-    "explain": "Text A says Reddy shivered, which shows he is scared, and Text B says he begins to boast, which means he brags."
+    "explain": "Reddy shivers in Text A and brags in Text B."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
-   "model": "haiku",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one defensible answer and uses age-appropriate language.",
   "questions": [
    {
     "n": 1,
-    "choice": "In Text A he is scared; in Text B he brags.",
+    "choice": "Scared in Text A; proud in Text B.",
+    "evidence": [
+     "a-s1",
+     "b-s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Calm in Text A; angry in Text B.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Angry in Text A; proud in Text B.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Scared in Text A; kind in Text B.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "Shivering supports scared, and boasting supports proud. The question requires comparing Reddy across both texts. A careless reader might mistake disbelief for calmness or anger, or read “Pooh!” as angry. Nothing suggests kindness in Text B."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "No choice correctly describes Reddy in both texts.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
     "evidence": [
      "a-s1",
      "b-s1"
@@ -61,32 +238,29 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "In Text A he is hungry; in Text B he is sleepy.",
-      "obviousWithoutReading": false
+      "choice": "Scared in Text A; proud in Text B.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "In Text A he is brave; in Text B he is quiet.",
-      "obviousWithoutReading": false
+      "choice": "Calm in Text A; angry in Text B.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "In Text A he didn't believe Granny; in Text B he said Pooh.",
-      "obviousWithoutReading": false
+      "choice": "Angry in Text A; proud in Text B.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Scared in Text A; kind in Text B.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "Two choices can be defended. The third choice is literally true: he didn't believe Granny (a-s2) and he said \"Pooh!\" (b-s2). It just names details instead of a trait, and a grade-2 reader can fairly pick it. The intended key is also a little shaky. Reddy shivered (a-s1), but the text says he didn't believe Granny and thought she only wanted to scare him (a-s2, a-s3), so calling him \"scared\" is open to argument. Suggested fix: rewrite the third choice so it is false, e.g. \"In Text A he believes Granny; in Text B he is quiet.\" Also consider changing \"scared\" to \"shivers\" so it matches a-s1. The hungry/sleepy choice is plausible for a fox story and is not a giveaway, though it has no basis in the text."
+    "note": "No choice is defensible, so none is selected. Reddy boasts in Text A and shivers in Text B, supporting 'Proud in Text A; scared in Text B.' The first choice reverses this comparison and could tempt a careless reader. The wording suits this age and asks for comparison across two texts, but the missing correct answer makes the item unusable."
    }
   ]
  },
- "done": true,
- "noPassage": [
-  {
-   "id": "pair-young-fox-1#0",
-   "choice": "In Text A he didn't believe Granny; in Text B he said Pooh.",
-   "confidence": 0.3,
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
-   }
-  }
- ]
+ "done": true
 }

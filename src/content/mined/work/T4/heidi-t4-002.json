@@ -2,7 +2,7 @@
  "id": "heidi-t4-002",
  "band": "T4",
  "force": [
-  "words.multiple-meaning@T4"
+  "pov.author-vs-others@T4"
  ],
  "previous": [
   {
@@ -467,6 +467,104 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.multiple-meaning@T4",
+      "evidence": [
+       "s4"
+      ],
+      "why": "The word 'fine' has several meanings, and the phrase 'warm and fine' about September weather shows which one the author means."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.multiple-meaning@T4",
+      "prompt": "In sentence 4, the doctor says it may still be \"warm and fine\" up on the mountain. What does the word \"fine\" most nearly mean?",
+      "word": "fine",
+      "answer": "clear and pleasant",
+      "lures": [
+       [
+        "of very high quality",
+        "close"
+       ],
+       [
+        "thin and very delicate",
+        "word-match"
+       ],
+       [
+        "healthy and well",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "inferred",
+      "explain": "The doctor is talking about weather in September, set against it being 'very cold', so 'fine' means pleasant weather, not high quality or good health."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Passage is suitable for grades 4-5; the doctor's reasoning is clear enough despite old-fashioned style.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "clear and pleasant",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "healthy and well",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "thin and very delicate",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "of very high quality",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Weather sense of 'fine' is paired with 'warm' and contrasted with 'very cold' in s4, so context supports 'clear and pleasant'. 'Of very high quality' is the common lure and is a plausible general meaning, but it does not fit weather. 'Healthy and well' is a plausible lure given the discussion of Clara's health. contextDecides: true; commonLurePlausible: true; definitionConfirmed: false (the sentence implies the meaning through contrast with cold rather than defining it)."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "heidi-t4-002#0",
+     "choice": "clear and pleasant",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -476,38 +574,43 @@
   },
   "skills": [
    {
-    "skill": "words.multiple-meaning@T4",
+    "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s4"
+     "s12",
+     "s14",
+     "s21",
+     "s22"
     ],
-    "why": "The word 'fine' has several meanings, and the phrase 'warm and fine' about September weather shows which one the author means."
+    "why": "The passage is mostly the doctor's spoken opinions, with a few narrator lines describing actions, so a reader can tell a character's view from what the narrator reports."
    }
   ],
   "questions": [
    {
-    "skill": "words.multiple-meaning@T4",
-    "prompt": "In sentence 4, the doctor says it may still be \"warm and fine\" up on the mountain. What does the word \"fine\" most nearly mean?",
-    "word": "fine",
-    "answer": "clear and pleasant",
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Which of these is the doctor's own opinion, not something the narrator simply tells us happened?",
+    "answer": "Herr Sesemann has less to be sad about than the doctor",
     "lures": [
      [
-      "of very high quality",
-      "close"
+      "Herr Sesemann listened to the doctor in sad and submissive silence",
+      "true-irrelevant"
      ],
      [
-      "thin and very delicate",
-      "word-match"
+      "Herr Sesemann suddenly jumped up when the doctor stopped talking",
+      "true-irrelevant"
      ],
      [
-      "healthy and well",
-      "plausible"
+      "The doctor shrugged his shoulders before he gave his answer",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
-     "s4"
+     "s12",
+     "s14",
+     "s21",
+     "s22"
     ],
-    "kind": "inferred",
-    "explain": "The doctor is talking about weather in September, set against it being 'very cold', so 'fine' means pleasant weather, not high quality or good health."
+    "kind": "stated",
+    "explain": "The doctor says Sesemann is 'not so greatly to be pitied' and tells him to think of his own lonely house, which is his view; the other choices are actions the narrator describes."
    }
   ]
  },
@@ -519,38 +622,39 @@
    "effort": "medium"
   },
   "reviewer": {
-   "model": "sonnet",
+   "model": "opus",
    "effort": "medium"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Passage is suitable for grades 4-5; the doctor's reasoning is clear enough despite old-fashioned style.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "clear and pleasant",
+    "choice": "Herr Sesemann has less to be sad about than the doctor",
     "evidence": [
-     "s4"
+     "s21",
+     "s22"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "healthy and well",
+      "choice": "The doctor shrugged his shoulders before he gave his answer",
       "obviousWithoutReading": false
      },
      {
-      "choice": "thin and very delicate",
+      "choice": "Herr Sesemann suddenly jumped up when the doctor stopped talking",
       "obviousWithoutReading": false
      },
      {
-      "choice": "of very high quality",
+      "choice": "Herr Sesemann listened to the doctor in sad and submissive silence",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Weather sense of 'fine' is paired with 'warm' and contrasted with 'very cold' in s4, so context supports 'clear and pleasant'. 'Of very high quality' is the common lure and is a plausible general meaning, but it does not fit weather. 'Healthy and well' is a plausible lure given the discussion of Clara's health. contextDecides: true; commonLurePlausible: true; definitionConfirmed: false (the sentence implies the meaning through contrast with cold rather than defining it)."
+    "note": "The key is the doctor's own judgment (s21: 'you are not so greatly to be pitied'; s22: 'Think of my lonely house!'). The other three are things the narrator reports (s14, s12, s12). 'Submissive' is hard vocabulary for ages 9 to 11, but the lure is still wrong without knowing it. Because the key is the only choice phrased as a judgment, a test-savvy reader could guess it without reading the text, but that follows from the skill being tested and is not a flaw in the lures."
    }
   ]
  },
@@ -558,10 +662,10 @@
  "noPassage": [
   {
    "id": "heidi-t4-002#0",
-   "choice": "clear and pleasant",
+   "choice": "Herr Sesemann has less to be sad about than the doctor",
    "confidence": 0.6,
    "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    }
   }

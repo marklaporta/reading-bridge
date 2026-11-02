@@ -1,95 +1,185 @@
 {
  "id": "pair-young-dog-6",
  "band": "T2",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": [
+      "Text B has some words above grade 2 (lurked, hostility, respectful); the question and choices avoid them."
+     ]
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "How are Text A and Text B alike?",
+      "answer": "In both, a dog keeps someone safe from harm.",
+      "lures": [
+       [
+        "In both, a dog causes harm to someone nearby.",
+        "opposite"
+       ],
+       [
+        "The wolves say dogs make trouble for everyone.",
+        "reported"
+       ],
+       [
+        "In both, the dogs and people become best friends.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s5",
+       "b-s2"
+      ],
+      "kind": "inferred",
+      "explain": "In Text A, Watch saves John; in Text B, the Dogs keep the Wolves away from the Sheep."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both passages suit grade 2. Text B has some hard words (lurked, respectful distance, hostility), but the question does not depend on them.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "In both, a dog keeps someone safe from harm.",
+      "evidence": [
+       "a-s5",
+       "a-s6",
+       "b-s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "In both, a dog causes harm to someone nearby.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The wolves say dogs make trouble for everyone.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "In both, the dogs and people become best friends.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only the keyed choice fits both texts: Watch saves John (a-s5, a-s6), and the Dogs keep the Sheep safe (b-s2). Choice 3 describes only Text B and is not a 'both' statement, so its form gives it away as not answering 'how are they alike'. Rewrite it as an 'In both...' distractor, for example 'In both, the dogs are sent away.' Choice 4 is false for both texts: no friendship forms in A, and in B the friendship is only the wolves' trick."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pair-young-dog-6#0",
+     "choice": "In both, a dog keeps someone safe from harm.",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "swap": {
+    "appropriate": true,
+    "appropriateNote": "The question has one supported answer and suits grade 2, though one distractor is visibly not a comparison.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "In both, a dog keeps someone safe from harm.",
+      "evidence": [
+       "a-s2",
+       "b-s5",
+       "b-s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "In both, a dog causes harm to someone nearby.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The wolves say dogs make trouble for everyone.",
+        "obviousWithoutReading": true,
+        "temptingWithText": true
+       },
+       {
+        "choice": "In both, the dogs and people become best friends.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The Dogs protect the Sheep, and Watch saves John. The question tests a shared feature across texts. A careless reader might accept the Wolves' accusation as evidence of harm, choose the Wolves' statement without checking both texts, or confuse the promised friendship in A and the rescue in B with dogs and people becoming best friends."
+     }
+    ]
+   }
+  }
+ ],
  "writer": {
   "screen": {
-   "ok": true,
+   "ok": false,
    "issues": [
-    "Text B has some words above grade 2 (lurked, hostility, respectful); the question and choices avoid them."
+    "Text A suits independent grade 2 reading. Text B needs vocabulary support for words and phrases such as 'hostility' and 'at a respectful distance'."
    ]
   },
   "questions": [
    {
     "skill": "compare.two-texts@T2",
-    "prompt": "How are Text A and Text B alike?",
-    "answer": "In both, a dog keeps someone safe from harm.",
+    "prompt": "Who do the dogs keep safe in each text?",
+    "answer": "Text A: a boy; Text B: sheep.",
     "lures": [
      [
-      "In both, a dog causes harm to someone nearby.",
-      "opposite"
+      "Text A: a boy; Text B: wolves.",
+      "half-right"
      ],
      [
-      "The wolves say dogs make trouble for everyone.",
-      "reported"
+      "Text A: a dog; Text B: sheep.",
+      "close"
      ],
      [
-      "In both, the dogs and people become best friends.",
+      "Text A: fish; Text B: wolves.",
       "plausible"
      ]
     ],
     "evidence": [
      "a-s5",
-     "b-s2"
-    ],
-    "kind": "inferred",
-    "explain": "In Text A, Watch saves John; in Text B, the Dogs keep the Wolves away from the Sheep."
-   }
-  ]
- },
- "graphVersion": 2,
- "models": {
-  "writer": {
-   "model": "haiku",
-   "effort": "low"
-  },
-  "reviewer": {
-   "model": "opus",
-   "effort": "low"
-  }
- },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "Both passages suit grade 2. Text B has some hard words (lurked, respectful distance, hostility), but the question does not depend on them.",
-  "questions": [
-   {
-    "n": 1,
-    "choice": "In both, a dog keeps someone safe from harm.",
-    "evidence": [
-     "a-s5",
      "a-s6",
      "b-s2"
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "In both, a dog causes harm to someone nearby.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The wolves say dogs make trouble for everyone.",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "In both, the dogs and people become best friends.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Only the keyed choice fits both texts: Watch saves John (a-s5, a-s6), and the Dogs keep the Sheep safe (b-s2). Choice 3 describes only Text B and is not a 'both' statement, so its form gives it away as not answering 'how are they alike'. Rewrite it as an 'In both...' distractor, for example 'In both, the dogs are sent away.' Choice 4 is false for both texts: no friendship forms in A, and in B the friendship is only the wolves' trick."
+    "kind": "stated",
+    "explain": "Watch saves John in Text A, and the Dogs keep the Sheep safe in Text B."
    }
   ]
  },
- "done": true,
- "noPassage": [
-  {
-   "id": "pair-young-dog-6#0",
-   "choice": "In both, a dog keeps someone safe from harm.",
-   "confidence": 0.5,
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
-   }
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
- ]
+ },
+ "done": true
 }

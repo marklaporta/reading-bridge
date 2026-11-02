@@ -1,6 +1,9 @@
 {
  "id": "around-the-world-in-eighty-days-t5-003",
  "band": "T5",
+ "force": [
+  "pov.author-vs-others@T5"
+ ],
  "previous": [
   {
    "writer": {
@@ -232,6 +235,238 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "infer.figure-out@T5",
+      "evidence": [
+       "s9",
+       "s10"
+      ],
+      "why": "The reader must work out why Fix wants the passport left unvisaed—to slow the suspect down—since the text only shows his opinion about passports, not his motive directly."
+     },
+     {
+      "skill": "details.key-details@T5",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "why": "The text states outright that Fix believes his suspect is a passenger on the Mongolia, giving a clear who/what detail."
+     },
+     {
+      "skill": "words.non-literal@T5",
+      "evidence": [
+       "s15"
+      ],
+      "why": "The phrase 'devoured the stranger with his eyes' is a figurative expression describing intense staring, not literal eating."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "infer.figure-out@T5",
+      "prompt": "Why does Fix tell the consul he hopes the passport will not be visaed?",
+      "answer": "He thinks it will be harder for the suspect to continue fleeing without a visa",
+      "lures": [
+       [
+        "He believes the passport is forged and wants it destroyed",
+        "plausible"
+       ],
+       [
+        "He wants to protect honest travelers from unfair delays",
+        "close"
+       ],
+       [
+        "He plans to question the man himself before the visa is given",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s9",
+       "s10"
+      ],
+      "kind": "inferred",
+      "explain": "Fix's remark that passports mainly help rogues escape suggests he wants the lack of a visa to slow the suspect down, though the text does not state this directly."
+     },
+     {
+      "skill": "details.key-details@T5",
+      "prompt": "According to the text, who does Fix believe is traveling aboard the 'Mongolia'?",
+      "answer": "A man Fix suspects of committing a robbery",
+      "lures": [
+       [
+        "The consul's office assistant",
+        "other-character"
+       ],
+       [
+        "A traveler who lost his passport",
+        "word-match"
+       ],
+       [
+        "A foreign official traveling in secret",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Fix directly tells the consul he has strong reasons to believe his suspected man is a passenger on the Mongolia."
+     },
+     {
+      "skill": "words.non-literal@T5",
+      "prompt": "What does it mean that Fix 'devoured the stranger with his eyes'?",
+      "answer": "He stared at the stranger very intently",
+      "lures": [
+       [
+        "He physically attacked the stranger with his teeth",
+        "literal"
+       ],
+       [
+        "He looked away from the stranger to avoid being noticed",
+        "opposite"
+       ],
+       [
+        "He felt hungry while watching the stranger",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s15"
+      ],
+      "kind": "inferred",
+      "explain": "The phrase is a figure of speech meaning Fix watched the stranger closely and intensely, not that he literally ate him."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "He thinks it will be harder for the suspect to continue fleeing without a visa",
+      "evidence": [
+       "s9",
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He wants to protect honest travelers from unfair delays",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He plans to question the man himself before the visa is given",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He believes the passport is forged and wants it destroyed",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Fix wants the rogue caught; s9-s10 show visaing aids a rogue's flight, so not visaing hinders escape."
+     },
+     {
+      "n": 2,
+      "choice": "A man Fix suspects of committing a robbery",
+      "evidence": [
+       "s2",
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The consul's office assistant",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A traveler who lost his passport",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A foreign official traveling in secret",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 3,
+      "choice": "He stared at the stranger very intently",
+      "evidence": [
+       "s15"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He physically attacked the stranger with his teeth",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "He looked away from the stranger to avoid being noticed",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He felt hungry while watching the stranger",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "around-the-world-in-eighty-days-t5-003#1",
+     "choice": "A man Fix suspects of committing a robbery",
+     "confidence": 0.8,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "around-the-world-in-eighty-days-t5-003#2",
+     "choice": "He stared at the stranger very intently",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "around-the-world-in-eighty-days-t5-003#0",
+     "choice": "He plans to question the man himself before the visa is given",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -241,106 +476,43 @@
   },
   "skills": [
    {
-    "skill": "infer.figure-out@T5",
+    "skill": "pov.author-vs-others@T5",
     "evidence": [
      "s9",
      "s10"
     ],
-    "why": "The reader must work out why Fix wants the passport left unvisaed—to slow the suspect down—since the text only shows his opinion about passports, not his motive directly."
-   },
-   {
-    "skill": "details.key-details@T5",
-    "evidence": [
-     "s2",
-     "s3"
-    ],
-    "why": "The text states outright that Fix believes his suspect is a passenger on the Mongolia, giving a clear who/what detail."
-   },
-   {
-    "skill": "words.non-literal@T5",
-    "evidence": [
-     "s15"
-    ],
-    "why": "The phrase 'devoured the stranger with his eyes' is a figurative expression describing intense staring, not literal eating."
+    "why": "Fix gives his own opinion about passports in s9 and s10, which the narrator does not share, so the reader can tell whose view it is."
    }
   ],
   "questions": [
    {
-    "skill": "infer.figure-out@T5",
-    "prompt": "Why does Fix tell the consul he hopes the passport will not be visaed?",
-    "answer": "He thinks it will be harder for the suspect to continue fleeing without a visa",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view is this: \"Passports are only good for annoying honest folks, and aiding in the flight of rogues\"?",
+    "answer": "Fix's own opinion, which he tells the consul",
     "lures": [
      [
-      "He believes the passport is forged and wants it destroyed",
-      "plausible"
+      "The consul's opinion, which he tells Fix",
+      "reversed"
      ],
      [
-      "He wants to protect honest travelers from unfair delays",
+      "The narrator's opinion, which the story shares as fact",
       "close"
      ],
      [
-      "He plans to question the man himself before the visa is given",
-      "not-in-text"
+      "The servant's opinion, which he tells his master",
+      "other-character"
      ]
     ],
     "evidence": [
      "s9",
      "s10"
     ],
-    "kind": "inferred",
-    "explain": "Fix's remark that passports mainly help rogues escape suggests he wants the lack of a visa to slow the suspect down, though the text does not state this directly."
-   },
-   {
-    "skill": "details.key-details@T5",
-    "prompt": "According to the text, who does Fix believe is traveling aboard the 'Mongolia'?",
-    "answer": "A man Fix suspects of committing a robbery",
-    "lures": [
-     [
-      "The consul's office assistant",
-      "other-character"
-     ],
-     [
-      "A traveler who lost his passport",
-      "word-match"
-     ],
-     [
-      "A foreign official traveling in secret",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s2",
-     "s3"
-    ],
     "kind": "stated",
-    "explain": "Fix directly tells the consul he has strong reasons to believe his suspected man is a passenger on the Mongolia."
-   },
-   {
-    "skill": "words.non-literal@T5",
-    "prompt": "What does it mean that Fix 'devoured the stranger with his eyes'?",
-    "answer": "He stared at the stranger very intently",
-    "lures": [
-     [
-      "He physically attacked the stranger with his teeth",
-      "literal"
-     ],
-     [
-      "He looked away from the stranger to avoid being noticed",
-      "opposite"
-     ],
-     [
-      "He felt hungry while watching the stranger",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s15"
-    ],
-    "kind": "inferred",
-    "explain": "The phrase is a figure of speech meaning Fix watched the stranger closely and intensely, not that he literally ate him."
+    "explain": "Fix speaks this line in quotation marks to the consul in s8-s10, so it is his view and not the narrator's or the consul's."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -358,8 +530,11 @@
   "questions": [
    {
     "n": 1,
-    "choice": "He thinks it will be harder for the suspect to continue fleeing without a visa",
+    "choice": "Fix's own opinion, which he tells the consul",
     "evidence": [
+     "s6",
+     "s7",
+     "s8",
      "s9",
      "s10"
     ],
@@ -368,97 +543,28 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He wants to protect honest travelers from unfair delays",
+      "choice": "The servant's opinion, which he tells his master",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He plans to question the man himself before the visa is given",
+      "choice": "The consul's opinion, which he tells Fix",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He believes the passport is forged and wants it destroyed",
+      "choice": "The narrator's opinion, which the story shares as fact",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Fix wants the rogue caught; s9-s10 show visaing aids a rogue's flight, so not visaing hinders escape."
-   },
-   {
-    "n": 2,
-    "choice": "A man Fix suspects of committing a robbery",
-    "evidence": [
-     "s2",
-     "s5"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "The consul's office assistant",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "A traveler who lost his passport",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "A foreign official traveling in secret",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 3,
-    "choice": "He stared at the stranger very intently",
-    "evidence": [
-     "s15"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He physically attacked the stranger with his teeth",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "He looked away from the stranger to avoid being noticed",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He felt hungry while watching the stranger",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": ""
+    "note": "The speaker must be worked out from the order of the lines, since s9 has no 'he said' tag. Fix speaks in s6, the consul asks a question in s7, and Fix's reply runs from s8 to s10, ending 'I hope you will not visa the passport.' The consul then objects in s11 and s12. This is a fair test of telling a character's opinion apart from the narrator's. The servant lure works only for readers who do not notice that the servant does not come in until s13. The narrator lure is a good distractor because the line sounds like a general statement of fact."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "around-the-world-in-eighty-days-t5-003#1",
-   "choice": "A man Fix suspects of committing a robbery",
-   "confidence": 0.8,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "around-the-world-in-eighty-days-t5-003#2",
-   "choice": "He stared at the stranger very intently",
-   "confidence": 0.95,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
    "id": "around-the-world-in-eighty-days-t5-003#0",
-   "choice": "He plans to question the man himself before the visa is given",
-   "confidence": 0.5,
+   "choice": "Fix's own opinion, which he tells the consul",
+   "confidence": 0.6,
    "model": {
     "model": "sonnet",
     "effort": "low"

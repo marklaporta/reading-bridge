@@ -2,7 +2,7 @@
  "id": "heidi-t4-008",
  "band": "T4",
  "force": [
-  "words.context-clues@T4"
+  "pov.author-vs-others@T4"
  ],
  "previous": [
   {
@@ -581,6 +581,121 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T4",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "why": "Heidi knew everything that went on and gave 'exact particulars', so the nearby sentences show 'minute' means very detailed, not a short time."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T4",
+      "word": "minute",
+      "prompt": "Heidi gave grandmamma \"a minute account of everything.\" What does \"minute\" mean here?",
+      "answer": "very detailed",
+      "lures": [
+       [
+        "very short",
+        "plausible"
+       ],
+       [
+        "very sad",
+        "plausible"
+       ],
+       [
+        "very proud",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "Heidi knew all that went on and gave exact particulars of what grandmother ate, so her account was full of small details."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "very detailed",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "contextDecides": true,
+      "commonLurePlausible": true,
+      "definitionConfirmed": true,
+      "lures": [
+       {
+        "choice": "very sad",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "very proud",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "very short",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Here 'minute' means tiny in detail, an older sense than the common time unit. Heidi 'knew all that went on' (s2) and gave 'exact particulars' (s3), so 'very detailed' fits. 'Very short' is a good lure from the common sense of 'minute' and is ruled out by this context. Neither 'very sad' nor 'very proud' is absurd, but nothing in the text supports them."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "heidi-t4-008#0",
+     "choice": "very detailed",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "retag": {
+    "0": {
+     "from": "words.context-clues@T4",
+     "target": "words.context-clues@T4",
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
@@ -590,40 +705,44 @@
   },
   "skills": [
    {
-    "skill": "words.context-clues@T4",
+    "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s2",
-     "s3"
+     "s12",
+     "s13",
+     "s24",
+     "s25",
+     "s26"
     ],
-    "why": "Heidi knew everything that went on and gave 'exact particulars', so the nearby sentences show 'minute' means very detailed, not a short time."
+    "why": "Grandmother believes Heidi is being taken away, and grandmamma gives a different view, so the passage supports a question comparing the two characters' views."
    }
   ],
   "questions": [
    {
-    "skill": "words.context-clues@T4",
-    "word": "minute",
-    "prompt": "Heidi gave grandmamma \"a minute account of everything.\" What does \"minute\" mean here?",
-    "answer": "very detailed",
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "How does grandmamma's view of Heidi's future differ from what grandmother fears?",
+    "answer": "Grandmamma says Heidi will stay, but grandmother fears Heidi will be taken away.",
     "lures": [
      [
-      "very short",
-      "plausible"
+      "Grandmamma says Heidi will go away, but grandmother wants her to stay.",
+      "reversed"
      ],
      [
-      "very sad",
-      "plausible"
+      "Grandmamma says Heidi will stay, but grandmother thinks Heidi wants to leave.",
+      "half-right"
      ],
      [
-      "very proud",
+      "Grandmamma wants Heidi to visit Frankfurt each year, but grandmother disagrees.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s2",
-     "s3"
+     "s12",
+     "s24",
+     "s25",
+     "s26"
     ],
-    "kind": "inferred",
-    "explain": "Heidi knew all that went on and gave exact particulars of what grandmother ate, so her account was full of small details."
+    "kind": "stated",
+    "explain": "Grandmother says 'Then they are taking her away' (s12), but grandmamma says 'Heidi is going to stay with you' (s25)."
    }
   ]
  },
@@ -635,42 +754,41 @@
    "effort": "medium"
   },
   "reviewer": {
-   "model": "sonnet",
+   "model": "opus",
    "effort": "medium"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The text appears to drop a line. [s20] ends 'said a little sadly,--' but grandmother's words never come, and [s21] is grandmamma speaking. This could confuse readers about who says 'What is this I hear?' and why grandmamma reacts. Consider restoring grandmother's sad reply. Otherwise the passage suits this age.",
   "questions": [
    {
     "n": 1,
-    "choice": "very detailed",
+    "choice": "Grandmamma says Heidi will stay, but grandmother fears Heidi will be taken away.",
     "evidence": [
-     "s2",
-     "s3"
+     "s12",
+     "s13",
+     "s14",
+     "s25"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
-    "contextDecides": true,
-    "commonLurePlausible": true,
-    "definitionConfirmed": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "very sad",
+      "choice": "Grandmamma says Heidi will go away, but grandmother wants her to stay.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "very proud",
+      "choice": "Grandmamma wants Heidi to visit Frankfurt each year, but grandmother disagrees.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "very short",
+      "choice": "Grandmamma says Heidi will stay, but grandmother thinks Heidi wants to leave.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Here 'minute' means tiny in detail, an older sense than the common time unit. Heidi 'knew all that went on' (s2) and gave 'exact particulars' (s3), so 'very detailed' fits. 'Very short' is a good lure from the common sense of 'minute' and is ruled out by this context. Neither 'very sad' nor 'very proud' is absurd, but nothing in the text supports them."
+    "note": "The answer is clear: grandmother says 'Then they are taking her away' [s12], and grandmamma says 'Heidi is going to stay with you' [s25]. Choice C is the closest lure but is wrong because grandmother never suggests Heidi wants to leave; she fears others are taking her. The question compares two characters' views. It does not contrast the author's or narrator's point of view with a character's, so it fits a character-perspective skill better than pov.author-vs-others."
    }
   ]
  },
@@ -678,23 +796,12 @@
  "noPassage": [
   {
    "id": "heidi-t4-008#0",
-   "choice": "very detailed",
-   "confidence": 0.85,
+   "choice": "Grandmamma says Heidi will stay, but grandmother fears Heidi will be taken away.",
+   "confidence": 0.4,
    "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    }
   }
- ],
- "retag": {
-  "0": {
-   "from": "words.context-clues@T4",
-   "target": "words.context-clues@T4",
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  }
- }
+ ]
 }

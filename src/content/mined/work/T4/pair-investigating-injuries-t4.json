@@ -1,0 +1,451 @@
+{
+ "id": "pair-investigating-injuries-t4",
+ "band": "T4",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T4",
+      "prompt": "How does someone work out a possible cause of pain in both Text A and Text B?",
+      "answer": "In both texts, someone uses a clue from the injured animal to suggest a cause.",
+      "lures": [
+       [
+        "In both texts, someone learns the cause by asking the injured animal to explain what happened.",
+        "plausible"
+       ],
+       [
+        "In both texts, someone removes an object from the injured animal and proves what caused the pain.",
+        "plausible"
+       ],
+       [
+        "In both texts, someone decides that a branch or stump must have caused the animal's pain.",
+        "reported"
+       ]
+      ],
+      "evidence": [
+       "a-s6",
+       "b-s8",
+       "b-s9",
+       "b-s10"
+      ],
+      "kind": "inferred",
+      "explain": "Someone uses the horse's movement as a clue in Text A, while Rat uses the cut's appearance in Text B."
+     },
+     {
+      "skill": "compare.two-texts@T4",
+      "prompt": "How do the driver in Text A and Rat in Text B respond differently when they notice pain?",
+      "answer": "In Text A, the driver pushes the horse onward; in Text B, Rat offers to help.",
+      "lures": [
+       [
+        "In Text A, the driver stops to check the foot; in Text B, Rat offers to help.",
+        "close"
+       ],
+       [
+        "In Text A, the driver blames the horse; in Text B, Rat blames Mole for being careless.",
+        "half-right"
+       ],
+       [
+        "In Text A, the driver offers to help; in Text B, Rat looks for someone to help.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s2",
+       "a-s5",
+       "b-s2",
+       "b-s3",
+       "b-s4"
+      ],
+      "kind": "stated",
+      "explain": "The driver uses the reins and whip to urge the horse on, while Rat offers to bandage Mole's leg."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions have one defensible answer and test comparison across the two texts at an appropriate reading level.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "In both texts, someone uses a clue from the injured animal to suggest a cause.",
+      "evidence": [
+       "a-s6",
+       "b-s8",
+       "b-s9",
+       "b-s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "In both texts, someone removes an object from the injured animal and proves what caused the pain.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "In both texts, someone learns the cause by asking the injured animal to explain what happened.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "In both texts, someone decides that a branch or stump must have caused the animal's pain.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The horse's movement and the appearance of Mole's cut provide clues. Mole's explanation could tempt a careless reader toward the third choice; his branch-or-stump guess could tempt one toward the fourth. Neither account supports those claims about both texts."
+     },
+     {
+      "n": 2,
+      "choice": "In Text A, the driver pushes the horse onward; in Text B, Rat offers to help.",
+      "evidence": [
+       "a-s5",
+       "b-s2",
+       "b-s3",
+       "b-s4",
+       "b-s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "In Text A, the driver stops to check the foot; in Text B, Rat offers to help.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "In Text A, the driver offers to help; in Text B, Rat looks for someone to help.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "In Text A, the driver blames the horse; in Text B, Rat blames Mole for being careless.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The driver's whip and insistence on continuing contrast with Rat's offer to bandage Mole. Text A's unidentified speaker in a-s6 could encourage confusion about the driver, but no foot examination is described. The last choice is tempting because its claim about the driver is supported, although its claim about Rat is not."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Question 2 reverses the texts containing the driver and Rat, leaving no defensible answer.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "In both texts, someone uses a clue from the injured animal to suggest a cause.",
+      "evidence": [
+       "a-s8",
+       "a-s9",
+       "a-s10",
+       "b-s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "In both texts, someone removes an object from the injured animal and proves what caused the pain.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "In both texts, someone learns the cause by asking the injured animal to explain what happened.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "In both texts, someone decides that a branch or stump must have caused the animal's pain.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Rat uses the cut's appearance; the speaker in b-s6 uses the horse's movement. The question validly compares how characters infer a cause. Mole's explanation could attract careless readers to the third or fourth choice, but neither describes both texts."
+     },
+     {
+      "n": 2,
+      "choice": "",
+      "evidence": [],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "In Text A, the driver stops to check the foot; in Text B, Rat offers to help.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "In Text A, the driver offers to help; in Text B, Rat looks for someone to help.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "In Text A, the driver pushes the horse onward; in Text B, Rat offers to help.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "In Text A, the driver blames the horse; in Text B, Rat blames Mole for being careless.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "No choice is defensible as written. Rat offers help in Text A (a-s4), while the driver pushes the horse onward in Text B (b-s5). The third choice captures those actions but reverses their locations, as does the prompt. Its vocabulary suits the age group, but the attribution error prevents a valid comparison assessment. The first choice may tempt readers who confuse noticing lameness with checking the foot."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T4",
+    "prompt": "How do the driver in Text A and Mole in Text B explain the problem?",
+    "answer": "In Text A, the driver blames the horse's laziness; in Text B, Mole blames a hidden branch or stump.",
+    "lures": [
+     [
+      "In Text A, the driver blames the horse's laziness; in Text B, Mole blames a sharp piece of metal.",
+      "other-character"
+     ],
+     [
+      "In Text A, the driver blames a stone in the shoe; in Text B, Mole blames a hidden branch or stump.",
+      "other-character"
+     ],
+     [
+      "In Text A, the driver blames the length of the trip; in Text B, Mole blames a loose stone underfoot.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s5",
+     "b-s5"
+    ],
+    "kind": "stated",
+    "explain": "The driver calls the horse lazy in Text A, while Mole says he tripped over a branch or stump in Text B."
+   },
+   {
+    "skill": "compare.two-texts@T4",
+    "prompt": "How do clues lead someone to suggest a cause of pain in Text A and Text B?",
+    "answer": "In Text A, the horse's walk suggests a stone; in Text B, the cut's shape suggests a sharp metal edge.",
+    "lures": [
+     [
+      "In Text A, the horse's walk suggests a stone; in Text B, the cut's shape suggests a sharp broken branch.",
+      "half-right"
+     ],
+     [
+      "In Text A, a look at the hoof reveals a stone; in Text B, the cut's shape suggests a metal edge.",
+      "close"
+     ],
+     [
+      "In Text A, someone finds a stone beside the horse; in Text B, Rat finds a metal edge beside a stump.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s6",
+     "b-s8",
+     "b-s9",
+     "b-s10"
+    ],
+    "kind": "stated",
+    "explain": "Someone judges how the horse walks in Text A, while Rat studies the clean cut in Text B."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Both questions have one defensible answer, suit ages 9–11, and test comparison across the texts.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "In Text A, the driver blames the horse's laziness; in Text B, Mole blames a hidden branch or stump.",
+    "evidence": [
+     "a-s5",
+     "b-s5"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "In Text A, the driver blames the length of the trip; in Text B, Mole blames a loose stone underfoot.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "In Text A, the driver blames the horse's laziness; in Text B, Mole blames a sharp piece of metal.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, the driver blames a stone in the shoe; in Text B, Mole blames a hidden branch or stump.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The tempting alternatives confuse who offers each explanation. The first alternative requires two unsupported attributions and is a weaker lure."
+   },
+   {
+    "n": 2,
+    "choice": "In Text A, the horse's walk suggests a stone; in Text B, the cut's shape suggests a sharp metal edge.",
+    "evidence": [
+     "a-s6",
+     "b-s8",
+     "b-s9",
+     "b-s10"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "In Text A, a look at the hoof reveals a stone; in Text B, the cut's shape suggests a metal edge.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, the horse's walk suggests a stone; in Text B, the cut's shape suggests a sharp broken branch.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, someone finds a stone beside the horse; in Text B, Rat finds a metal edge beside a stump.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The answer compares how observations support suggested causes. 'Shape' reasonably paraphrases the cut's clean appearance, though 'appearance' would be more precise. The final alternative invents two discoveries and is a weaker lure."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "Both questions reverse the texts: Mole and Rat appear in Text A; the horse and driver appear in Text B. Neither question has a defensible answer as written.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s5",
+     "a-s8",
+     "a-s10",
+     "b-s5"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "In Text A, the driver blames the length of the trip; in Text B, Mole blames a loose stone underfoot.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, the driver blames the horse's laziness; in Text B, Mole blames a hidden branch or stump.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, the driver blames the horse's laziness; in Text B, Mole blames a sharp piece of metal.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, the driver blames a stone in the shoe; in Text B, Mole blames a hidden branch or stump.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice is selected because all reverse the text labels, as does the prompt. The second choice gives the correct explanations if its text labels are swapped. The language suits ages 9–11, but the attribution errors prevent a valid assessment of comparison across texts."
+   },
+   {
+    "n": 2,
+    "choice": "",
+    "evidence": [
+     "a-s8",
+     "a-s9",
+     "a-s10",
+     "b-s6"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "In Text A, the horse's walk suggests a stone; in Text B, the cut's shape suggests a sharp metal edge.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, a look at the hoof reveals a stone; in Text B, the cut's shape suggests a metal edge.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, the horse's walk suggests a stone; in Text B, the cut's shape suggests a sharp broken branch.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, someone finds a stone beside the horse; in Text B, Rat finds a metal edge beside a stump.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "No choice is selected because every choice reverses the text labels. The first choice would be defensible with those labels swapped. The second confuses inference with inspection; the third confuses Mole's guess with Rat's conclusion. The fourth invents discoveries in both texts. The language suits ages 9–11, but the choices prevent a valid assessment of the intended comparison skill."
+   }
+  ]
+ },
+ "done": true
+}

@@ -1,6 +1,9 @@
 {
  "id": "fabre-life-of-the-spider-t5-013",
  "band": "T5",
+ "force": [
+  "pov.author-vs-others@T5"
+ ],
  "previous": [
   {
    "writer": {
@@ -240,6 +243,256 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "characters.sequence-cause@T5",
+      "evidence": [
+       "s3",
+       "s5"
+      ],
+      "why": "The text explains that the spider slips down because her weight becomes too great for the shrinking float of thread."
+     },
+     {
+      "skill": "words.context-clues@T5",
+      "evidence": [
+       "s1",
+       "s2",
+       "s3"
+      ],
+      "why": "The word 'float' is used in a special way to mean the loose, unattached part of the thread, which readers must figure out from context."
+     },
+     {
+      "skill": "infer.strongest-inference@T5",
+      "evidence": [
+       "s12",
+       "s13",
+       "s14"
+      ],
+      "why": "The comparison between the spider's silk and platinum wire lets readers draw a conclusion about how extraordinarily fine the silk is."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.sequence-cause@T5",
+      "prompt": "According to the text, why does the spider slip back down after climbing partway up the thread?",
+      "answer": "Her weight becomes too much for the shorter and shorter float of thread.",
+      "lures": [
+       [
+        "The thread breaks because it cannot hold her weight.",
+        "plausible"
+       ],
+       [
+        "She has already reached the ceiling and starts climbing down.",
+        "other-character"
+       ],
+       [
+        "A gust of wind pulls the thread and the spider down.",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s5"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 5 states the weight becomes too much for the shorter float, causing her to slip down."
+     },
+     {
+      "skill": "words.context-clues@T5",
+      "prompt": "As used in sentences 1 through 3, what does the word 'float' mean?",
+      "answer": "The loose part of the thread that is not fixed and moves freely",
+      "lures": [
+       [
+        "A device that keeps an object from sinking in water",
+        "multiple-meaning"
+       ],
+       [
+        "The weight the spider carries while climbing",
+        "close"
+       ],
+       [
+        "The platform the spider is trying to reach",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2",
+       "s3"
+      ],
+      "kind": "inferred",
+      "explain": "The surrounding sentences describe the float as unfixed and shrinking as the spider climbs, showing it means the loose part of the thread."
+     },
+     {
+      "skill": "infer.strongest-inference@T5",
+      "prompt": "What can be concluded from the comparison between spider silk and platinum wire in the text?",
+      "answer": "Spider silk threads can be even finer than manufactured wire, which only becomes visible when heated red-hot.",
+      "lures": [
+       [
+        "Spiders learned their spinning methods from wire manufacturers.",
+        "not-in-text"
+       ],
+       [
+        "Platinum wire is much stronger than spider silk.",
+        "plausible"
+       ],
+       [
+        "Spider silk is only visible in bright sunlight.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s12",
+       "s13",
+       "s14"
+      ],
+      "kind": "inferred",
+      "explain": "Sentences 12-14 compare the silk's fineness to platinum wire, letting readers infer that the silk is remarkably delicate, sometimes even invisible in sunlight."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Questions are clear and suit ages 11-14 on this public-domain text.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Her weight becomes too much for the shorter and shorter float of thread.",
+      "evidence": [
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "She has already reached the ceiling and starts climbing down.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The thread breaks because it cannot hold her weight.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A gust of wind pulls the thread and the spider down.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s5 directly states the weight becomes too much for the shorter float, causing the slip."
+     },
+     {
+      "n": 2,
+      "choice": "The loose part of the thread that is not fixed and moves freely",
+      "evidence": [
+       "s1",
+       "s2",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The platform the spider is trying to reach",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A device that keeps an object from sinking in water",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "The weight the spider carries while climbing",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Text describes the thread fixed only at lower end, floating and moving; 'float' is the free portion."
+     },
+     {
+      "n": 3,
+      "choice": "Spider silk threads can be even finer than manufactured wire, which only becomes visible when heated red-hot.",
+      "evidence": [
+       "s13",
+       "s14"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Platinum wire is much stronger than spider silk.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Spiders learned their spinning methods from wire manufacturers.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Spider silk is only visible in bright sunlight.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s13-s14 contrast platinum wire (visible when red-hot) with finer spider silk."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "fabre-life-of-the-spider-t5-013#0",
+     "choice": "Her weight becomes too much for the shorter and shorter float of thread.",
+     "confidence": 0.7,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fabre-life-of-the-spider-t5-013#1",
+     "choice": "The loose part of the thread that is not fixed and moves freely",
+     "confidence": 0.8,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fabre-life-of-the-spider-t5-013#2",
+     "choice": "Spider silk threads can be even finer than manufactured wire, which only becomes visible when heated red-hot.",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "retag": {
+    "1": {
+     "from": "words.context-clues@T5",
+     "target": "words.multiple-meaning@T5",
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
@@ -247,248 +500,16 @@
    "ok": true,
    "issues": []
   },
-  "skills": [
-   {
-    "skill": "characters.sequence-cause@T5",
-    "evidence": [
-     "s3",
-     "s5"
-    ],
-    "why": "The text explains that the spider slips down because her weight becomes too great for the shrinking float of thread."
-   },
-   {
-    "skill": "words.context-clues@T5",
-    "evidence": [
-     "s1",
-     "s2",
-     "s3"
-    ],
-    "why": "The word 'float' is used in a special way to mean the loose, unattached part of the thread, which readers must figure out from context."
-   },
-   {
-    "skill": "infer.strongest-inference@T5",
-    "evidence": [
-     "s12",
-     "s13",
-     "s14"
-    ],
-    "why": "The comparison between the spider's silk and platinum wire lets readers draw a conclusion about how extraordinarily fine the silk is."
-   }
-  ],
-  "questions": [
-   {
-    "skill": "characters.sequence-cause@T5",
-    "prompt": "According to the text, why does the spider slip back down after climbing partway up the thread?",
-    "answer": "Her weight becomes too much for the shorter and shorter float of thread.",
-    "lures": [
-     [
-      "The thread breaks because it cannot hold her weight.",
-      "plausible"
-     ],
-     [
-      "She has already reached the ceiling and starts climbing down.",
-      "other-character"
-     ],
-     [
-      "A gust of wind pulls the thread and the spider down.",
-      "not-in-text"
-     ]
-    ],
-    "evidence": [
-     "s3",
-     "s5"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 5 states the weight becomes too much for the shorter float, causing her to slip down."
-   },
-   {
-    "skill": "words.context-clues@T5",
-    "prompt": "As used in sentences 1 through 3, what does the word 'float' mean?",
-    "answer": "The loose part of the thread that is not fixed and moves freely",
-    "lures": [
-     [
-      "A device that keeps an object from sinking in water",
-      "multiple-meaning"
-     ],
-     [
-      "The weight the spider carries while climbing",
-      "close"
-     ],
-     [
-      "The platform the spider is trying to reach",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2",
-     "s3"
-    ],
-    "kind": "inferred",
-    "explain": "The surrounding sentences describe the float as unfixed and shrinking as the spider climbs, showing it means the loose part of the thread."
-   },
-   {
-    "skill": "infer.strongest-inference@T5",
-    "prompt": "What can be concluded from the comparison between spider silk and platinum wire in the text?",
-    "answer": "Spider silk threads can be even finer than manufactured wire, which only becomes visible when heated red-hot.",
-    "lures": [
-     [
-      "Spiders learned their spinning methods from wire manufacturers.",
-      "not-in-text"
-     ],
-     [
-      "Platinum wire is much stronger than spider silk.",
-      "plausible"
-     ],
-     [
-      "Spider silk is only visible in bright sunlight.",
-      "opposite"
-     ]
-    ],
-    "evidence": [
-     "s12",
-     "s13",
-     "s14"
-    ],
-    "kind": "inferred",
-    "explain": "Sentences 12-14 compare the silk's fineness to platinum wire, letting readers infer that the silk is remarkably delicate, sometimes even invisible in sunlight."
-   }
-  ]
+  "skills": [],
+  "questions": []
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "sonnet",
    "effort": "medium"
-  },
-  "reviewer": {
-   "model": "opus",
-   "effort": "medium"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "Questions are clear and suit ages 11-14 on this public-domain text.",
-  "questions": [
-   {
-    "n": 1,
-    "choice": "Her weight becomes too much for the shorter and shorter float of thread.",
-    "evidence": [
-     "s5"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "She has already reached the ceiling and starts climbing down.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The thread breaks because it cannot hold her weight.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "A gust of wind pulls the thread and the spider down.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "s5 directly states the weight becomes too much for the shorter float, causing the slip."
-   },
-   {
-    "n": 2,
-    "choice": "The loose part of the thread that is not fixed and moves freely",
-    "evidence": [
-     "s1",
-     "s2",
-     "s3"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "The platform the spider is trying to reach",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "A device that keeps an object from sinking in water",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "The weight the spider carries while climbing",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Text describes the thread fixed only at lower end, floating and moving; 'float' is the free portion."
-   },
-   {
-    "n": 3,
-    "choice": "Spider silk threads can be even finer than manufactured wire, which only becomes visible when heated red-hot.",
-    "evidence": [
-     "s13",
-     "s14"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Platinum wire is much stronger than spider silk.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Spiders learned their spinning methods from wire manufacturers.",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "Spider silk is only visible in bright sunlight.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "s13-s14 contrast platinum wire (visible when red-hot) with finer spider silk."
-   }
-  ]
- },
- "done": true,
- "noPassage": [
-  {
-   "id": "fabre-life-of-the-spider-t5-013#0",
-   "choice": "Her weight becomes too much for the shorter and shorter float of thread.",
-   "confidence": 0.7,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "fabre-life-of-the-spider-t5-013#1",
-   "choice": "The loose part of the thread that is not fixed and moves freely",
-   "confidence": 0.8,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "fabre-life-of-the-spider-t5-013#2",
-   "choice": "Spider silk threads can be even finer than manufactured wire, which only becomes visible when heated red-hot.",
-   "confidence": 0.5,
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
-   }
-  }
- ],
- "retag": {
-  "1": {
-   "from": "words.context-clues@T5",
-   "target": "words.multiple-meaning@T5",
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  }
- }
+ "done": true
 }

@@ -1,0 +1,434 @@
+{
+ "id": "pair-helping-grandmothers-t2",
+ "band": "T2",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "What do Text A and Text B both show?",
+      "answer": "The helpers care about their grandmas.",
+      "lures": [
+       [
+        "The helpers want food from their grandmas.",
+        "plausible"
+       ],
+       [
+        "The helpers teach their grandmas something new.",
+        "reversed"
+       ],
+       [
+        "The helpers read books to their grandmas.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "a-s5",
+       "a-s7",
+       "a-s8",
+       "b-s4",
+       "b-s6"
+      ],
+      "kind": "inferred",
+      "explain": "Robert runs to help his grandma, and Reddy is happy because he helped Granny."
+     },
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "How do Text A and Text B differ?",
+      "answer": "Text A shows thanks; Text B shows joy.",
+      "lures": [
+       [
+        "Text A shows thanks; Text B shows anger.",
+        "half-right"
+       ],
+       [
+        "Text A shows worry; Text B shows joy.",
+        "close"
+       ],
+       [
+        "Text A shows hunger; Text B shows fear.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s6",
+       "b-s1",
+       "b-s6"
+      ],
+      "kind": "stated",
+      "explain": "Text A says Grandma thanks Robert, while Text B says Reddy feels happy."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "low"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions have one defensible answer and suit grade 2 readers.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The helpers care about their grandmas.",
+      "evidence": [
+       "a-s4",
+       "a-s5",
+       "b-s4",
+       "b-s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The helpers teach their grandmas something new.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The helpers want food from their grandmas.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The helpers read books to their grandmas.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Tests a shared idea across both texts. Distractors invite reversing who teaches or reads, or confusing Reddy's hunger with the helpers' purpose."
+     },
+     {
+      "n": 2,
+      "choice": "Text A shows thanks; Text B shows joy.",
+      "evidence": [
+       "a-s6",
+       "b-s1",
+       "b-s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A shows worry; Text B shows joy.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A shows hunger; Text B shows fear.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A shows thanks; Text B shows anger.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Tests a clear difference between the texts. The worry choice may tempt readers who check only Text B's joy. The anger choice may tempt readers who misread 'fight with himself.' Hunger belongs to Text B, and fear is not stated."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Question 1 works, but Question 2 has no answer supported by both texts.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The helpers care about their grandmas.",
+      "evidence": [
+       "a-s4",
+       "a-s6",
+       "b-s4",
+       "b-s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The helpers teach their grandmas something new.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The helpers want food from their grandmas.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "The helpers read books to their grandmas.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Both helpers show care through their actions. The distractors invite misreadings of Granny teaching Reddy, Reddy being hungry, and Robert's grandma reading."
+     },
+     {
+      "n": 2,
+      "choice": "",
+      "evidence": [],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A shows worry; Text B shows joy.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A shows hunger; Text B shows fear.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A shows thanks; Text B shows joy.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A shows thanks; Text B shows anger.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "No choice is defensible, so no answer is selected. Text A explicitly shows happiness and hunger (a-s1, a-s2, a-s6); Text B explicitly shows thanks (b-s6). The wording suits grade 2 and targets comparison, but the missing correct answer makes the item invalid. Careless readers might mistake Reddy's inner struggle for worry, select the hunger option after checking only its first half, or confuse which text shows happiness and thanks."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "How does each helper act or feel?",
+    "answer": "Text A: acts fast. Text B: feels glad.",
+    "lures": [
+     [
+      "Text A: acts fast. Text B: feels sad.",
+      "half-right"
+     ],
+     [
+      "Text A: feels mad. Text B: wants thanks.",
+      "plausible"
+     ],
+     [
+      "Text A: feels tired. Text B: feels sorry.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s5",
+     "b-s6"
+    ],
+    "kind": "stated",
+    "explain": "Robert runs to get the drink, and Reddy feels happy because he helped Granny."
+   },
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "What makes each granny dear?",
+    "answer": "Text A: her kindness. Text B: what she taught.",
+    "lures": [
+     [
+      "Text A: her kindness. Text B: what she cooked.",
+      "half-right"
+     ],
+     [
+      "Text A: her stories. Text B: what she made.",
+      "plausible"
+     ],
+     [
+      "Text A: her gifts. Text B: what she found.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s7",
+     "b-s4"
+    ],
+    "kind": "inferred",
+    "explain": "Text A links love to Grandma's kindness, while Text B recalls all Granny taught Reddy."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Both questions have one defensible answer and suit grade 2. Some distractors offer little temptation for readers using the text.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A: acts fast. Text B: feels glad.",
+    "evidence": [
+     "a-s5",
+     "b-s6"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: feels mad. Text B: wants thanks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: feels tired. Text B: feels sorry.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: acts fast. Text B: feels sad.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The question compares the helpers across texts using simple language. The last distractor could tempt a reader who associates Reddy's hunger with sadness and overlooks his stated happiness. The other distractors lack convincing support in their respective texts."
+   },
+   {
+    "n": 2,
+    "choice": "Text A: her kindness. Text B: what she taught.",
+    "evidence": [
+     "a-s7",
+     "b-s4"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: her kindness. Text B: what she cooked.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: her gifts. Text B: what she found.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: her stories. Text B: what she made.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The question compares why the grandmothers are valued. Text B implies that Granny is valued for teaching Reddy; it does not explicitly state this as the reason she is dear. That inference is defensible and uniquely supported among the choices. Reddy's hunger could tempt a careless reader to choose cooking."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "Neither question offers a defensible answer from the texts. Empty choice and evidence fields indicate that no choice can be selected.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "Text A: feels mad. Text B: wants thanks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: feels tired. Text B: feels sorry.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: acts fast. Text B: feels sad.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: acts fast. Text B: feels glad.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice is supported. Reddy feels happy (a-s1, a-s6); Robert acts fast (b-s5). The last choice swaps these details. The first could tempt a careless reader who mistakes Reddy's inner struggle for anger and Grandma's thanks for Robert's motive. The wording suits grade 2, but the missing correct choice prevents a valid comparison assessment."
+   },
+   {
+    "n": 2,
+    "choice": "",
+    "evidence": [],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "Text A: her kindness. Text B: what she cooked.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: her kindness. Text B: what she taught.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: her gifts. Text B: what she found.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: her stories. Text B: what she made.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "No choice is supported. Granny Fox taught Reddy all he knew (a-s4); Robert's grandma is kind (b-s7). The second choice swaps these details, making it tempting. The wording suits grade 2, but the missing correct choice prevents a valid comparison assessment."
+   }
+  ]
+ },
+ "done": true
+}

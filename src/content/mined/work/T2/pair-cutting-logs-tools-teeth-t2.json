@@ -1,0 +1,135 @@
+{
+ "id": "pair-cutting-logs-tools-teeth-t2",
+ "band": "T2",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "How is wood cut in Text A and Text B?",
+    "answer": "Text A: saw; Text B: bites.",
+    "lures": [
+     [
+      "Text A: ax; Text B: bites.",
+      "half-right"
+     ],
+     [
+      "Text A: saw; Text B: ax.",
+      "half-right"
+     ],
+     [
+      "Text A: ax; Text B: knife.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s2",
+     "b-s2",
+     "b-s3"
+    ],
+    "kind": "stated",
+    "explain": "Text A says people use a saw, and Text B says Paddy cuts branches with bites."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "low"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A: saw; Text B: bites.",
+    "evidence": [
+     "a-s2",
+     "b-s2",
+     "b-s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: saw; Text B: ax.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: ax; Text B: bites.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: ax; Text B: knife.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The question compares how wood is cut in both texts. A careless reader could misassign the ax mentioned in Text A or overlook 'Not with an ax.' Neither text mentions a knife."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "No choice gives the supported comparison: Text A uses bites; Text B uses a saw.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s2",
+     "a-s3",
+     "b-s2"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: saw; Text B: ax.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: ax; Text B: bites.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: ax; Text B: knife.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: saw; Text B: bites.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice can be picked correctly. The wording suits grade 2 and asks for comparison across texts. The first two choices may attract readers who confuse the texts or overlook the rejection of an ax. The fourth reverses the supported methods. Replace one choice with 'Text A: bites; Text B: saw.'"
+   }
+  ]
+ },
+ "done": true
+}

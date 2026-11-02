@@ -33,6 +33,7 @@
 //   node scripts/mine/llm.mjs <repo> --pairs                  # cross-text pairs from scripts/mine/pairs.json
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -91,7 +92,18 @@ const OVERRIDES = {
   blindEffort: opt('--blind-effort'),
 };
 for (const k of Object.keys(OVERRIDES)) if (OVERRIDES[k] === undefined) delete OVERRIDES[k];
-const stage = (name, band, targets) => pick(name, band, targets, OVERRIDES);
+// --engine codex: every model stage runs on the Codex CLI (`codex exec`, model --codex-model,
+// default gpt-6-astra) instead of `claude -p`. Claude tiers map to reasoning effort (haiku low,
+// sonnet medium, opus high) unless --effort or a stage effort is given.
+const ENGINE = opt('--engine', 'claude');
+const CODEX_MODEL = opt('--codex-model', 'gpt-6-astra');
+const CODEX_EFFORT = { haiku: 'low', sonnet: 'medium', opus: 'high' };
+const stage = (name, band, targets) => {
+  const m = pick(name, band, targets, OVERRIDES);
+  if (ENGINE !== 'codex') return m;
+  const set = OVERRIDES[`${name}Effort`] ?? OVERRIDES.effort;
+  return { engine: 'codex', model: CODEX_MODEL, effort: set ?? CODEX_EFFORT[m.model] ?? 'medium' };
+};
 // Passages in flight; the call limiter below decides how many model calls run at once.
 const CONCURRENCY = Number(opt('--concurrency', 12));
 // --adversarial: rewrite wrong choices a no-passage reader sees through (see adversarialLures).
@@ -166,12 +178,38 @@ function firstJson(text) {
 
 const LIMITED = /rate.?limit|usage limit|overloaded|429|529|too many requests|limit reached|try again later/i;
 
-async function claude({ model, effort }, prompt) {
+const SYSTEM = 'You write and review reading-comprehension questions for children. Reply with one JSON object only.';
+
+/** One `codex exec` call: no tools needed, read-only sandbox in an empty folder, last message as the reply. */
+async function codex({ model, effort }, prompt) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mine-codex-'));
+  const out = path.join(dir, 'reply.txt');
+  try {
+    await run(
+      'codex',
+      ['exec', '--ignore-user-config', '-m', model, '-c', `model_reasoning_effort="${effort}"`, '-s', 'read-only', '--skip-git-repo-check', '--ephemeral', '-C', dir, '-o', out, '-'],
+      { input: `${SYSTEM} Do not run commands or read files: everything you need is below.\n\n${prompt}`, timeout: 900_000 },
+    ).catch((e) => {
+      throw new Error(String(e.message).split('\n').filter((l) => /error|limit|429/i.test(l)).slice(-2).join(' ') || e.message);
+    });
+    return fs.readFileSync(out, 'utf8');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+async function claude({ model, effort, engine }, prompt) {
   for (let attempt = 0; ; attempt++) {
     const t = Date.now();
     await limiter.acquire();
     let limited = false;
     try {
+      if (engine === 'codex') {
+        const reply = await codex({ model, effort }, prompt);
+        stats.calls++;
+        stats.seconds += (Date.now() - t) / 1000;
+        return firstJson(reply);
+      }
       const { stdout } = await run(
         'claude',
         ['-p', '--model', model, ...(effort ? ['--effort', effort] : []), '--output-format', 'json', '--system-prompt', 'You write and review reading-comprehension questions for children. Reply with one JSON object only.', '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence'],
@@ -236,8 +274,8 @@ const textOf = (p) =>
     ? `TEXT A (${p.pair.a.title}, ${p.pair.a.author}):\n${paraText(p.pair.a, 'a-')}\n\nTEXT B (${p.pair.b.title}, ${p.pair.b.author}):\n${paraText(p.pair.b, 'b-')}`
     : paraText(p, '');
 
-/** Words per side of a pair, by band (none below T6). Override per pair with "cap". */
-const DEFAULT_PAIR_CAP = { T2: 110, T6: 200, T7: 150 };
+/** Words per side of a pair, by band. Override per pair with "cap". */
+const DEFAULT_PAIR_CAP = { T2: 110, T3: 130, T4: 150, T5: 180, T6: 200, T7: 150 };
 
 /** Pairs of passages for cross-text (compare.*) questions, from scripts/mine/pairs.json. */
 function loadPairs() {
@@ -390,6 +428,8 @@ Reply with JSON only:
 
 /** What each compare.* node asks of a pair. */
 const PAIR_HINTS = {
+  'compare.two-texts': 'Ask what both texts tell about the shared topic, or one way they are different (for example, one is a made-up story and one gives facts; one says the animal does something the other does not). The answer must need both texts: a choice true of only one text is a wrong choice.',
+  'compare.same-theme': 'Ask how the two texts show the same big idea or lesson in different ways (what happens in each, what each character learns), or what idea both share. Choices are parallel statements; wrong ones fit only one text, reverse a text, or name an idea neither shows.',
   'compare.across-genres': 'How the two kinds of text treat the same topic differently: what each includes, stresses or leaves out, and how its form (memoir, speech, essay, legal text, journal, novel) shapes that.',
   'compare.cross-text': 'SAT Cross-Text Connections: point to a claim in one text by where it is ("the claim in the last sentence of Text A", "Text B\'s main claim") without quoting or restating it, and ask how the author of the other text would most likely respond, based only on what that other excerpt says.',
   'compare.synthesis': 'SAT Rhetorical Synthesis: "A student wants to <goal: stress a difference / show a similarity / introduce Text B to a reader of Text A>, using both texts. Which choice most effectively does this?" Choices are single sentences a student might write; only one accurately uses both excerpts to meet the goal.',
@@ -397,13 +437,15 @@ const PAIR_HINTS = {
 
 function pairWriterPrompt(p) {
   const node = NODES.find((n) => n.id === p.node);
-  return `Two real texts (public domain) for readers aged ${AGE[p.band]} (${BAND_INFO[p.band].gradeLabel}), paired for cross-text questions like the SAT's Cross-Text Connections. Why they pair: ${p.note ?? 'same topic'}. Sentence ids are in brackets (a- for Text A, b- for Text B).
+  return `Two real texts (public domain) for readers aged ${AGE[p.band]} (${BAND_INFO[p.band].gradeLabel}), paired for two-text questions${p.band >= 'T6' ? " like the SAT's Cross-Text Connections" : ''}. Why they pair: ${p.note ?? 'same topic'}. Sentence ids are in brackets (a- for Text A, b- for Text B).
 
 ${textOf(p)}
 
 1. SCREEN: are both texts appropriate for readers aged ${AGE[p.band]}?
 
 2. QUESTIONS: up to 3 questions on the skill ${node.id} (${node.name}: ${node.description}). ${PAIR_HINTS[node.id.split('@')[0]] ?? ''} Each needs both texts, and evidence ids come from both. Refer to the texts only as "Text A" and "Text B" (or "the author of Text A"): never name the authors or titles in the question or choices. Never quote either text in the question, and don't restate what a text says there: the reader must get it from the excerpts. No wrong choice may be the answer with Text A and Text B swapped. Ask about the specific wording, details and reasoning of these two excerpts, not about the authors' well-known views or the documents' reputations: a reader who knows both authors well but has not read these excerpts must not be able to pick the answer.
+- Make each answer depend on WHICH text says what: the question or the choices name Text A and Text B (for example "Text A tells ..., while Text B ..."), so the answer would be wrong if the two texts traded places. A plain "what do both texts say" question with no text named in it fails our check.
+- Keep the wording plain: short sentences and everyday words in the question and every choice (Flesch-Kincaid grade ${WORDING_FK[p.band]} or below), even when the texts are old-fashioned. No abstract nouns like "conspicuousness" or "reciprocity".
 ${QUESTION_RULES(p.band)}
 
 Reply with JSON only:
@@ -484,6 +526,10 @@ function codeProblems(p, q) {
   if (p.pair && node && node.id !== p.node) out.push(`pair question on ${node.id}, not ${p.node}`);
   if (p.pair && (q.lures ?? []).some((l) => same(l[0]) !== same(q.answer) && same(l[0]) === same(swapAB(q.answer)))) out.push('a wrong choice is the answer with Text A and Text B swapped');
   if (p.pair && stemQuotes(p, q.prompt)) out.push('the question quotes the texts');
+  // The odd one out: only the key names Text A or B, or only the key doesn't.
+  const names = (t) => /Text [AB]/.test(t ?? '');
+  const lureNames = (q.lures ?? []).filter((l) => names(l[0])).length;
+  if (p.pair && q.lures?.length && (names(q.answer) ? lureNames === 0 : lureNames === q.lures.length)) out.push('only the key differs in naming Text A or Text B');
   const choices = [q.answer, ...(q.lures ?? []).map((l) => l[0])];
   if (new Set(choices.map(same)).size !== choices.length) out.push('duplicate choices');
   const two = q.skill?.startsWith('infer.said-or-figured');
@@ -686,7 +732,9 @@ async function noPassageChecks(works) {
   const groups = new Map();
   for (const b of pending) {
     // The second sample is Haiku: it remembers famous texts less, so it checks a "recall" excuse.
-    const m = b.key === 'noPassage2' ? { ...stage('blind', b.w.band, [b.q.skill]), model: 'haiku' } : stage('blind', b.w.band, [b.q.skill]);
+    // On Codex the second sample is the same model at low effort.
+    const m0 = stage('blind', b.w.band, [b.q.skill]);
+    const m = b.key !== 'noPassage2' ? m0 : m0.engine === 'codex' ? { ...m0, effort: 'low' } : { ...m0, model: 'haiku' };
     const key = `${m.model}/${m.effort}/${b.key}`;
     groups.set(key, [...(groups.get(key) ?? []), { ...b, m }]);
   }
@@ -716,7 +764,8 @@ const guessStats = { missed: 0, 'second-missed': 0, 'both-picked-not-blatant': 0
 
 /** Every gate for every question of a passage. */
 function verdicts(p, w) {
-  const qs = (w.writer?.questions ?? []).slice(0, 3).map((q) => ({ ...q, skill: normSkill(q.skill, p.band) }));
+  // A malformed question (no wrong choices) still gets verdicts; the choices gate fails it.
+  const qs = (w.writer?.questions ?? []).slice(0, 3).map((q) => ({ ...q, prompt: q.prompt ?? '', answer: q.answer ?? '', lures: Array.isArray(q.lures) ? q.lures : [], skill: normSkill(q.skill, p.band) }));
   return qs.map((q, i) => {
     const gates = {};
     let guess;
@@ -754,10 +803,18 @@ function verdicts(p, w) {
     gates.lures = obvious.length === 0;
     if (!gates.lures) problems.push(`wrong choices obvious without reading: ${obvious.map((l) => `"${l.choice}"`).join(', ')}`);
     if (p.pair) {
-      // Pairs: the key must stop being the pick once the excerpts swap places.
+      // Pairs: the key must stop being right once the excerpts swap places: the swapped
+      // reviewer picks another choice, or finds no defensible answer (it may still name the
+      // key as the least wrong).
       const s = (w.swap?.questions ?? []).find((x) => x.n === i + 1);
-      gates.swap = !!s && same(s.choice) !== same(q.answer);
+      gates.swap = !!s && (same(s.choice) !== same(q.answer) || s.oneAnswer === false);
       if (!gates.swap) problems.push(s ? 'key still picked with Text A and Text B swapped' : 'no A/B-swap check yet');
+      // Adversarial runs: at least 2 of the 3 wrong choices must tempt a careless reader of the texts.
+      if ((r?.lures ?? []).some((l) => l && 'temptingWithText' in l)) {
+        const tempting = r.lures.filter((l) => l?.temptingWithText).length;
+        gates.tempting = tempting >= 2;
+        if (!gates.tempting) problems.push(`only ${tempting} of 3 wrong choices tempting with the text`);
+      }
     } else {
       const np = (w.noPassage ?? []).find((x) => x.id === `${w.id}#${i}`);
       const np2 = (w.noPassage2 ?? []).find((x) => x.id === `${w.id}#${i}`);

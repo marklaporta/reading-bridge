@@ -2,8 +2,7 @@
  "id": "heidi-t4-003",
  "band": "T4",
  "force": [
-  "words.same-meaning@T4",
-  "words.context-clues@T4"
+  "pov.author-vs-others@T4"
  ],
  "previous": [
   {
@@ -618,6 +617,192 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T4",
+      "evidence": [
+       "s9"
+      ],
+      "why": "'Hitherto' is an old-fashioned word, and the sentence about Peter not being able to say his letters shows it means 'before'."
+     },
+     {
+      "skill": "words.context-clues@T4",
+      "evidence": [
+       "s18",
+       "s19"
+      ],
+      "why": "The sentence says Peter shows off his accomplishment by reading three lines, and the next says he could read, so it means a skill."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T4",
+      "word": "hitherto",
+      "prompt": "The teacher says Peter had not \"hitherto\" been able to say his letters. Which word means the same as \"hitherto\" here?",
+      "answer": "before",
+      "lures": [
+       [
+        "later",
+        "opposite"
+       ],
+       [
+        "suddenly",
+        "word-match"
+       ],
+       [
+        "gladly",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s9"
+      ],
+      "kind": "inferred",
+      "explain": "The teacher means Peter could not say his letters before now, so 'hitherto' means 'before'."
+     },
+     {
+      "skill": "words.context-clues@T4",
+      "word": "accomplishment",
+      "prompt": "Peter had to \"show off his accomplishment by reading another three lines.\" What does \"accomplishment\" mean here?",
+      "answer": "a skill he has learned",
+      "lures": [
+       [
+        "a prize he has won",
+        "plausible"
+       ],
+       [
+        "a lesson he has taught",
+        "other-character"
+       ],
+       [
+        "a hymn he has written",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s18",
+       "s19"
+      ],
+      "kind": "inferred",
+      "explain": "He shows it by reading, and the next sentence says Peter could read, so it is a skill he learned."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The passage is suitable for ages 9 to 11. One oddity: s18 begins with 'We will try once more,' with no speaker named, because the text jumps from s17. This is a minor continuity gap and does not affect either question.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "before",
+      "evidence": [
+       "s9",
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "contextDecides": true,
+      "commonLurePlausible": false,
+      "definitionConfirmed": true,
+      "lures": [
+       {
+        "choice": "later",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "gladly",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "suddenly",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Hitherto' is an old-fashioned word, and the contrast with 'And now... suddenly' in s10 shows it means 'up to now, before'. 'Suddenly' is a lure because it appears in s10, but it does not fit 'had not suddenly been able'."
+     },
+     {
+      "n": 2,
+      "choice": "a skill he has learned",
+      "evidence": [
+       "s18",
+       "s19",
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "contextDecides": false,
+      "commonLurePlausible": true,
+      "definitionConfirmed": true,
+      "lures": [
+       {
+        "choice": "a hymn he has written",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "a lesson he has taught",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "a prize he has won",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Accomplishment' is used in its common sense. The reading in s18 and 'Peter could read' in s19 show it is a learned skill. 'A prize he has won' is a plausible lure for someone who has not read the text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "heidi-t4-003#0",
+     "choice": "before",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "heidi-t4-003#1",
+     "choice": "a skill he has learned",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "retag": {
+    "1": {
+     "from": "words.context-clues@T4",
+     "target": "words.multiple-meaning@T4",
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
@@ -627,72 +812,39 @@
   },
   "skills": [
    {
-    "skill": "words.same-meaning@T4",
+    "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s9"
+     "s8",
+     "s13"
     ],
-    "why": "'Hitherto' is an old-fashioned word, and the sentence about Peter not being able to say his letters shows it means 'before'."
-   },
-   {
-    "skill": "words.context-clues@T4",
-    "evidence": [
-     "s18",
-     "s19"
-    ],
-    "why": "The sentence says Peter shows off his accomplishment by reading three lines, and the next says he could read, so it means a skill."
+    "why": "The teacher calls Peter's reading a miracle, but the narrator describes Heidi as sitting innocently with nothing supernatural about her, which shows a different view."
    }
   ],
   "questions": [
    {
-    "skill": "words.same-meaning@T4",
-    "word": "hitherto",
-    "prompt": "The teacher says Peter had not \"hitherto\" been able to say his letters. Which word means the same as \"hitherto\" here?",
-    "answer": "before",
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "The teacher talks as if a miracle has happened. How does the author describe Heidi?",
+    "answer": "She looks like an ordinary child sitting on her bench.",
     "lures": [
      [
-      "later",
+      "She looks proud because she knows she worked a miracle.",
+      "plausible"
+     ],
+     [
+      "She stands up quickly to take credit for Peter's reading.",
       "opposite"
      ],
      [
-      "suddenly",
-      "word-match"
-     ],
-     [
-      "gladly",
+      "She looks worried about what the teacher will say next.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s9"
+     "s8",
+     "s13"
     ],
-    "kind": "inferred",
-    "explain": "The teacher means Peter could not say his letters before now, so 'hitherto' means 'before'."
-   },
-   {
-    "skill": "words.context-clues@T4",
-    "word": "accomplishment",
-    "prompt": "Peter had to \"show off his accomplishment by reading another three lines.\" What does \"accomplishment\" mean here?",
-    "answer": "a skill he has learned",
-    "lures": [
-     [
-      "a prize he has won",
-      "plausible"
-     ],
-     [
-      "a lesson he has taught",
-      "other-character"
-     ],
-     [
-      "a hymn he has written",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s18",
-     "s19"
-    ],
-    "kind": "inferred",
-    "explain": "He shows it by reading, and the next sentence says Peter could read, so it is a skill he learned."
+    "kind": "stated",
+    "explain": "Sentence s13 says Heidi sat innocently with no appearance of anything supernatural, unlike the teacher's idea of a miracle."
    }
   ]
  },
@@ -704,72 +856,38 @@
    "effort": "medium"
   },
   "reviewer": {
-   "model": "sonnet",
+   "model": "opus",
    "effort": "medium"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage is suitable for ages 9 to 11. One oddity: s18 begins with 'We will try once more,' with no speaker named, because the text jumps from s17. This is a minor continuity gap and does not affect either question.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "before",
+    "choice": "She looks like an ordinary child sitting on her bench.",
     "evidence": [
-     "s9",
-     "s10"
+     "s13"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
-    "contextDecides": true,
-    "commonLurePlausible": false,
-    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "later",
+      "choice": "She looks worried about what the teacher will say next.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "gladly",
-      "obviousWithoutReading": true
+      "choice": "She stands up quickly to take credit for Peter's reading.",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "suddenly",
+      "choice": "She looks proud because she knows she worked a miracle.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "'Hitherto' is an old-fashioned word, and the contrast with 'And now... suddenly' in s10 shows it means 'up to now, before'. 'Suddenly' is a lure because it appears in s10, but it does not fit 'had not suddenly been able'."
-   },
-   {
-    "n": 2,
-    "choice": "a skill he has learned",
-    "evidence": [
-     "s18",
-     "s19",
-     "s10"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "contextDecides": false,
-    "commonLurePlausible": true,
-    "definitionConfirmed": true,
-    "lures": [
-     {
-      "choice": "a hymn he has written",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "a lesson he has taught",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "a prize he has won",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "'Accomplishment' is used in its common sense. The reading in s18 and 'Peter could read' in s19 show it is a learned skill. 'A prize he has won' is a plausible lure for someone who has not read the text."
+    "note": "s13 says Heidi was 'sitting innocently on her bench with no appearance of anything supernatural about her,' which supports the key. The question fits the skill well. The teacher calls Heidi's work a miracle, but the author's own description shows her as plain and ordinary. 'Innocently' rules out 'worried' and 'proud', and 'sitting' rules out 'stands up'. All three wrong choices are believable without reading the text. The excerpt has a seam: s1-s5 happen at home and s6 on happen at school. This does not affect this question."
    }
   ]
  },
@@ -777,32 +895,12 @@
  "noPassage": [
   {
    "id": "heidi-t4-003#0",
-   "choice": "before",
-   "confidence": 0.85,
+   "choice": "She looks like an ordinary child sitting on her bench.",
+   "confidence": 0.7,
    "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "heidi-t4-003#1",
-   "choice": "a skill he has learned",
-   "confidence": 0.85,
-   "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    }
   }
- ],
- "retag": {
-  "1": {
-   "from": "words.context-clues@T4",
-   "target": "words.multiple-meaning@T4",
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  }
- }
+ ]
 }

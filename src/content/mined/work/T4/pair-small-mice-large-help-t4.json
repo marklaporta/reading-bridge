@@ -1,0 +1,224 @@
+{
+ "id": "pair-small-mice-large-help-t4",
+ "band": "T4",
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T4",
+    "prompt": "How do Text A and Text B differ in what they show about mice helping?",
+    "answer": "In Text A, a mouse promises to help; in Text B, mice show they can help by pulling a truck.",
+    "lures": [
+     [
+      "In Text A, a mouse promises to help; in Text B, mice find that the truck is too heavy to pull.",
+      "half-right"
+     ],
+     [
+      "In Text A, a mouse finds a lion trapped in a net; in Text B, mice chew through strings to free him.",
+      "half-right"
+     ],
+     [
+      "In Text A, a mouse helps a lion hunt for food; in Text B, mice help a girl find her way home.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s6",
+     "a-s11",
+     "b-s5",
+     "b-s6"
+    ],
+    "kind": "stated",
+    "explain": "The mouse promises help in Text A, while the mice actually pull a truck carrying riders in Text B."
+   },
+   {
+    "skill": "compare.two-texts@T4",
+    "prompt": "How does each text draw attention to the mice's small size?",
+    "answer": "Text A compares a mouse with a lion's paw; Text B compares the mice with the truck they pull.",
+    "lures": [
+     [
+      "Text A compares a mouse with a hunter's net; Text B compares the mice with the strings around their necks.",
+      "close"
+     ],
+     [
+      "Text A compares a mouse with a lion's head; Text B compares the mice with the girl beside their queen.",
+      "close"
+     ],
+     [
+      "Text A compares a mouse with the forest trees; Text B compares the mice with the horses pulling the truck.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s3",
+     "b-s5"
+    ],
+    "kind": "stated",
+    "explain": "Text A places the tiny mouse under a huge paw, and Text B says the truck is much bigger than each mouse."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Both questions have one defensible answer, suit grades 4–5, and require comparison across the texts.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "In Text A, a mouse promises to help; in Text B, mice show they can help by pulling a truck.",
+    "evidence": [
+     "a-s6",
+     "b-s5"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "In Text A, a mouse finds a lion trapped in a net; in Text B, mice chew through strings to free him.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, a mouse promises to help; in Text B, mice find that the truck is too heavy to pull.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, a mouse helps a lion hunt for food; in Text B, mice help a girl find her way home.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The first lure combines a true event with an invented use of the strings. The second exploits the truck's size but contradicts its being pulled easily. The last offers little textual basis for either claimed act of help."
+   },
+   {
+    "n": 2,
+    "choice": "Text A compares a mouse with a lion's paw; Text B compares the mice with the truck they pull.",
+    "evidence": [
+     "a-s3",
+     "b-s5"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A compares a mouse with the forest trees; Text B compares the mice with the horses pulling the truck.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A compares a mouse with a lion's head; Text B compares the mice with the girl beside their queen.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A compares a mouse with a hunter's net; Text B compares the mice with the strings around their necks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Text A contrasts the 'huge paw' with the 'tiny creature'; Text B explicitly compares the truck's size with the mice. The lures invite confusion between mentioned objects and actual size comparisons. The forest-and-horses lure is weaker: trees are not mentioned, and 'horses' figuratively describes the mice."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "Neither question includes a defensible answer: the choices confuse the two texts or introduce unsupported details.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s5",
+     "a-s6",
+     "b-s6",
+     "b-s11"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "In Text A, a mouse finds a lion trapped in a net; in Text B, mice chew through strings to free him.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, a mouse promises to help; in Text B, mice show they can help by pulling a truck.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, a mouse promises to help; in Text B, mice find that the truck is too heavy to pull.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, a mouse helps a lion hunt for food; in Text B, mice help a girl find her way home.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "No choice can be picked from the text alone. Text A shows mice successfully pulling a truck; Text B shows a mouse promising repayment and later finding the trapped Lion. Choice 2 reverses the texts. Choice 1 mixes the net and strings across texts and invents a rescue not shown. Choice 3 reverses the promise and contradicts the successful pulling. Choice 4 invents both acts of help. The language suits this age and the task targets comparison, but the missing correct answer makes it unusable."
+   },
+   {
+    "n": 2,
+    "choice": "",
+    "evidence": [
+     "a-s5",
+     "b-s3"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A compares a mouse with a lion's paw; Text B compares the mice with the truck they pull.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A compares a mouse with the forest trees; Text B compares the mice with the horses pulling the truck.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A compares a mouse with a lion's head; Text B compares the mice with the girl beside their queen.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A compares a mouse with a hunter's net; Text B compares the mice with the strings around their necks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice can be picked from the text alone. Text A emphasizes that the truck is a thousand times bigger than any mouse; Text B contrasts the Lion's huge paw with the tiny Mouse. Choice 1 reverses these accurate comparisons. Choices 3 and 4 reuse details from the opposite texts, which may attract careless readers, but neither describes the actual size contrasts. Choice 2 invents a comparison with trees and mistakes the mice described as horses for separate horses. The language and comparison skill suit this age, but a correct option is required."
+   }
+  ]
+ },
+ "done": true
+}

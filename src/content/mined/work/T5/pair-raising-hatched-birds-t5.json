@@ -1,0 +1,479 @@
+{
+ "id": "pair-raising-hatched-birds-t5",
+ "band": "T5",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.across-genres@T5",
+      "prompt": "How do Text A's memoir and Text B's novel differ in the details they give about raising young birds?",
+      "answer": "Text A describes plans and a hen's care for ducklings; Text B briefly reports the ostriches' deaths without explaining what caused them.",
+      "lures": [
+       [
+        "Text A describes plans and a hen's care for ducklings; Text B explains how the family's choice of food led to the ostriches' deaths.",
+        "half-right"
+       ],
+       [
+        "Text A explains how raising ducklings brings the family money; Text B shows how losing the ostriches forces the family to try other work.",
+        "plausible"
+       ],
+       [
+        "Text A presents the hens' care as a problem the family must solve; Text B describes the steps the family takes to protect the ostriches.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s3",
+       "a-s4",
+       "a-s10",
+       "a-s11",
+       "b-s1",
+       "b-s2",
+       "b-s3"
+      ],
+      "kind": "inferred",
+      "explain": "Text A includes planned feeding and a careful hen, while Text B reports the hatchlings' short lives without giving a cause of death."
+     },
+     {
+      "skill": "compare.across-genres@T5",
+      "prompt": "How do personal feelings in Text A's childhood memoir and Text B's adventure novel shape their accounts of raising birds?",
+      "answer": "Text A builds a sense of delight by connecting dreams with real ducklings; Text B creates sadness by following excitement with the young ostriches' deaths.",
+      "lures": [
+       [
+        "Text A builds a sense of relief by showing the child's early fears fade; Text B creates hope by showing the family's plans to try again.",
+        "plausible"
+       ],
+       [
+        "Text A builds a sense of pride by showing the child's skill at caring for ducklings; Text B creates guilt by showing regret over mistakes.",
+        "plausible"
+       ],
+       [
+        "Text A builds a sense of delight by connecting dreams with real ducklings; Text B creates anger by blaming the young ostriches' deaths on poor care.",
+        "half-right"
+       ]
+      ],
+      "evidence": [
+       "a-s7",
+       "a-s8",
+       "b-s1",
+       "b-s2",
+       "b-s3"
+      ],
+      "kind": "inferred",
+      "explain": "The happy dream becomes reality in Text A, while the family's initial joy turns to loss in Text B."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions have one text-supported answer and suit grades 6–8. They compare accounts across the stated genres, though neither requires knowledge of genre conventions.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Text A describes plans and a hen's care for ducklings; Text B briefly reports the ostriches' deaths without explaining what caused them.",
+      "evidence": [
+       "a-s1",
+       "a-s3",
+       "a-s4",
+       "a-s11",
+       "b-s1",
+       "b-s2",
+       "b-s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A explains how raising ducklings brings the family money; Text B shows how losing the ostriches forces the family to try other work.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A describes plans and a hen's care for ducklings; Text B explains how the family's choice of food led to the ostriches' deaths.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A presents the hens' care as a problem the family must solve; Text B describes the steps the family takes to protect the ostriches.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "The first lure turns anticipated sales into actual earnings and sequence into causation. The second could tempt readers who transfer Text A's feeding details to Text B. The third has little textual support."
+     },
+     {
+      "n": 2,
+      "choice": "Text A builds a sense of delight by connecting dreams with real ducklings; Text B creates sadness by following excitement with the young ostriches' deaths.",
+      "evidence": [
+       "a-s7",
+       "a-s8",
+       "b-s1",
+       "b-s2",
+       "b-s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A builds a sense of relief by showing the child's early fears fade; Text B creates hope by showing the family's plans to try again.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A builds a sense of pride by showing the child's skill at caring for ducklings; Text B creates guilt by showing regret over mistakes.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A builds a sense of delight by connecting dreams with real ducklings; Text B creates anger by blaming the young ostriches' deaths on poor care.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "The emotional sequence clearly supports the selected answer. A careless reader might mistake imagined caregiving for demonstrated skill and sadness for guilt. Neither text establishes mistakes, blame, early fears, or plans to raise birds again."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Neither question has a defensible answer. Both reverse the texts’ bird accounts and misidentify their genres.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "",
+      "evidence": [],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "Text A explains how raising ducklings brings the family money; Text B shows how losing the ostriches forces the family to try other work.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A describes plans and a hen's care for ducklings; Text B explains how the family's choice of food led to the ostriches' deaths.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A presents the hens' care as a problem the family must solve; Text B describes the steps the family takes to protect the ostriches.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A describes plans and a hen's care for ducklings; Text B briefly reports the ostriches' deaths without explaining what caused them.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "No choice can be picked as written. Choice 4 would be correct if its text labels were exchanged: Text A reports the ostriches’ deaths without explaining their cause (a-s1–a-s3); Text B describes duck-rearing plans and a hen’s care (b-s1–b-s6, b-s11). The language suits this age, but the memoir/novel labels are reversed, and the question compares content without testing how genre shapes it."
+     },
+     {
+      "n": 2,
+      "choice": "",
+      "evidence": [],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "Text A builds a sense of relief by showing the child's early fears fade; Text B creates hope by showing the family's plans to try again.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A builds a sense of delight by connecting dreams with real ducklings; Text B creates sadness by following excitement with the young ostriches' deaths.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A builds a sense of pride by showing the child's skill at caring for ducklings; Text B creates guilt by showing regret over mistakes.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A builds a sense of delight by connecting dreams with real ducklings; Text B creates anger by blaming the young ostriches' deaths on poor care.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "No choice can be picked as written. Choice 2 would be correct if its text labels were exchanged: Text B connects joyful dreams with real ducklings (b-s7–b-s8); Text A follows Fritz’s glee with 'alas' and the ostriches’ deaths (a-s1–a-s3). Neither passage expresses guilt or blames poor care. The language suits this age, but the childhood-memoir/adventure-novel labels are reversed, preventing a valid comparison under the named skill."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.across-genres@T5",
+    "prompt": "How do Text A's memoir and Text B's adventure novel differ in their focus on young birds?",
+    "answer": "Text A dwells on family plans and care, while Text B briefly reports the birds' deaths before moving to another task.",
+    "lures": [
+     [
+      "Text A dwells on family plans and care, while Text B gives a full account of why the young birds died.",
+      "half-right"
+     ],
+     [
+      "Text A looks back on lessons learned from mistakes, while Text B follows each step the family takes to raise its birds.",
+      "plausible"
+     ],
+     [
+      "Text A explains how the family earns money from ducks, while Text B briefly reports the birds' deaths before describing another task.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "a-s1",
+     "a-s3",
+     "a-s4",
+     "a-s10",
+     "a-s11",
+     "b-s1",
+     "b-s2",
+     "b-s3",
+     "b-s4"
+    ],
+    "kind": "inferred",
+    "explain": "Text A develops a memory of plans and care, while Text B covers the birds' short lives and then turns to preparing skins."
+   },
+   {
+    "skill": "compare.across-genres@T5",
+    "prompt": "How do Text A's childhood memory and Text B's adventure story present feelings about the birds?",
+    "answer": "Text A brings the child's hopes to life through a dream, while Text B marks a quick change from joy to sadness.",
+    "lures": [
+     [
+      "Text A brings the child's hopes to life through a dream, while Text B shows how sorrow makes the family stop its work.",
+      "half-right"
+     ],
+     [
+      "Text A uses a family talk to show the child's doubts, while Text B uses a long farewell to show the family's grief.",
+      "plausible"
+     ],
+     [
+      "Text A shows the child's pride in money earned from ducks, while Text B shows the family's relief when the eggs finally hatch.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s7",
+     "a-s8",
+     "b-s1",
+     "b-s2",
+     "b-s3",
+     "b-s4"
+    ],
+    "kind": "inferred",
+    "explain": "Text A describes the child's happy dream in detail, while Text B moves quickly from glee at hatching to sorrow at the deaths."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Both questions are age-appropriate and have one defensible answer supported by the excerpts.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A dwells on family plans and care, while Text B briefly reports the birds' deaths before moving to another task.",
+    "evidence": [
+     "a-s1",
+     "a-s3",
+     "a-s4",
+     "a-s7",
+     "a-s11",
+     "b-s2",
+     "b-s3",
+     "b-s4"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A dwells on family plans and care, while Text B gives a full account of why the young birds died.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A explains how the family earns money from ducks, while Text B briefly reports the birds' deaths before describing another task.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A looks back on lessons learned from mistakes, while Text B follows each step the family takes to raise its birds.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "Compares narrative focus across genres. Text B reports when the birds died, not why. Text A discusses prospective sales, not actual earnings. Neither excerpt supports the third choice's account of mistakes or detailed bird-rearing steps."
+   },
+   {
+    "n": 2,
+    "choice": "Text A brings the child's hopes to life through a dream, while Text B marks a quick change from joy to sadness.",
+    "evidence": [
+     "a-s7",
+     "b-s1",
+     "b-s2",
+     "b-s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A shows the child's pride in money earned from ducks, while Text B shows the family's relief when the eggs finally hatch.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A brings the child's hopes to life through a dream, while Text B shows how sorrow makes the family stop its work.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A uses a family talk to show the child's doubts, while Text B uses a long farewell to show the family's grief.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "Compares how the two genres present emotion. The dream conveys anticipation; 'great glee' followed by 'But alas' signals the emotional change. Sales plans and joy at hatching may tempt careless readers toward the first lure. The second lure pairs an accurate first half with an unsupported consequence of sadness. No childhood doubts or long farewell appear."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "Neither question has a defensible answer. Both reverse the texts’ roles in the closest answer choice and mislabel their genres.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s1",
+     "a-s2",
+     "a-s3",
+     "a-s4",
+     "b-s1",
+     "b-s2",
+     "b-s3",
+     "b-s4",
+     "b-s11"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "Text A dwells on family plans and care, while Text B gives a full account of why the young birds died.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A explains how the family earns money from ducks, while Text B briefly reports the birds' deaths before describing another task.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A looks back on lessons learned from mistakes, while Text B follows each step the family takes to raise its birds.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A dwells on family plans and care, while Text B briefly reports the birds' deaths before moving to another task.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice is correct, so choice is empty. Text A briefly reports the ostriches’ deaths and moves to preparing skins; Text B describes plans for ducks and their care. Choice 4 reverses this accurate comparison. Choice 3 invents reflection on mistakes and overstates the detail about raising birds. The language suits grades 6–8, but the incorrect genre labels and missing correct answer prevent a valid assessment of comparison across genres."
+   },
+   {
+    "n": 2,
+    "choice": "",
+    "evidence": [
+     "a-s1",
+     "a-s2",
+     "a-s3",
+     "a-s4",
+     "b-s7",
+     "b-s8"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "Text A shows the child's pride in money earned from ducks, while Text B shows the family's relief when the eggs finally hatch.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A brings the child's hopes to life through a dream, while Text B marks a quick change from joy to sadness.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A brings the child's hopes to life through a dream, while Text B shows how sorrow makes the family stop its work.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A uses a family talk to show the child's doubts, while Text B uses a long farewell to show the family's grief.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "No choice is correct, so choice is empty. Choice 2 reverses the supported comparison: Text B presents the child’s hopeful dream, while Text A moves from Fritz’s glee to the birds’ deaths. The other choices invent feelings or events. Choices 1 and 3 may tempt readers who confuse the texts and infer unsupported reactions. The wording suits grades 6–8, but the incorrect genre labels and missing correct answer invalidate the intended skill assessment."
+   }
+  ]
+ },
+ "done": true
+}

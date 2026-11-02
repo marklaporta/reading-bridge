@@ -1,0 +1,494 @@
+{
+ "id": "pair-persist-after-failure-t4",
+ "band": "T4",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.same-theme@T4",
+      "prompt": "How do Text A and Text B show different ways of sticking with a difficult task?",
+      "answer": "In Text A, the spider repeats her task with greater care; in Text B, Granny tries different ways to move the door.",
+      "lures": [
+       [
+        "In Text A, the spider waits for Bruce to help her; in Text B, Granny keeps pushing the door with only her nose.",
+        "plausible"
+       ],
+       [
+        "In Text A, the spider repeats her task with greater care; in Text B, Granny waits for her companion to move the door.",
+        "half-right"
+       ],
+       [
+        "In Text A, the spider leaves her task for Bruce to finish; in Text B, Granny tries different ways to move the door.",
+        "half-right"
+       ]
+      ],
+      "evidence": [
+       "a-s3",
+       "a-s6",
+       "a-s7",
+       "a-s11",
+       "b-s3",
+       "b-s6",
+       "b-s7",
+       "b-s8",
+       "b-s10",
+       "b-s11"
+      ],
+      "kind": "inferred",
+      "explain": "The spider tries again with more care, while Granny changes from pushing to using her nose and then her claws."
+     },
+     {
+      "skill": "compare.same-theme@T4",
+      "prompt": "How does progress help keep someone trying in each text?",
+      "answer": "In Text A, the spider's success encourages Bruce to try again; in Text B, the door's movement encourages Granny to keep working.",
+      "lures": [
+       [
+        "In Text A, Bruce's words encourage the spider to keep trying; in Text B, Granny's progress encourages her companion to start helping her.",
+        "plausible"
+       ],
+       [
+        "In Text A, the spider's success encourages Bruce to try again; in Text B, the door's movement convinces Granny to stop her work.",
+        "half-right"
+       ],
+       [
+        "In Text A, Bruce's men encourage him to make another attempt; in Text B, Granny's companion encourages her to keep working at the door.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s11",
+       "a-s12",
+       "a-s14",
+       "b-s8",
+       "b-s9",
+       "b-s10",
+       "b-s11"
+      ],
+      "kind": "inferred",
+      "explain": "Bruce decides to try again after the spider succeeds, and Granny keeps working after learning that the door can move."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions have one defensible answer, suit grades 4–5, and compare how the texts develop persistence. Some distractors are weak.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "In Text A, the spider repeats her task with greater care; in Text B, Granny tries different ways to move the door.",
+      "evidence": [
+       "a-s3",
+       "a-s6",
+       "a-s7",
+       "b-s3",
+       "b-s6",
+       "b-s7",
+       "b-s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "In Text A, the spider waits for Bruce to help her; in Text B, Granny keeps pushing the door with only her nose.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "In Text A, the spider repeats her task with greater care; in Text B, Granny waits for her companion to move the door.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "In Text A, the spider leaves her task for Bruce to finish; in Text B, Granny tries different ways to move the door.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "The question compares two ways of showing persistence. The second choice may attract readers who check only its accurate first half. Claims that Bruce helps or finishes the web have little textual support even as misreadings."
+     },
+     {
+      "n": 2,
+      "choice": "In Text A, the spider's success encourages Bruce to try again; in Text B, the door's movement encourages Granny to keep working.",
+      "evidence": [
+       "a-s11",
+       "a-s12",
+       "a-s13",
+       "a-s14",
+       "b-s8",
+       "b-s9",
+       "b-s10",
+       "b-s11",
+       "b-s12"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "In Text A, Bruce's men encourage him to make another attempt; in Text B, Granny's companion encourages her to keep working at the door.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "In Text A, the spider's success encourages Bruce to try again; in Text B, the door's movement convinces Granny to stop her work.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "In Text A, Bruce's words encourage the spider to keep trying; in Text B, Granny's progress encourages her companion to start helping her.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "Granny's encouragement is a supported inference: she discovers that the door moves and continues working. The third choice combines an accurate first half with a tempting mistake that treats partial progress as completion. The other distractors invent encouragement or help with little textual basis."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Neither question has a defensible answer: every choice reverses which characters appear in Text A and Text B. Empty choice fields indicate that no choice can be selected.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "",
+      "evidence": [
+       "a-s3",
+       "a-s6",
+       "a-s7",
+       "a-s10",
+       "a-s11",
+       "b-s3",
+       "b-s6",
+       "b-s7"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "In Text A, the spider waits for Bruce to help her; in Text B, Granny keeps pushing the door with only her nose.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "In Text A, the spider repeats her task with greater care; in Text B, Granny waits for her companion to move the door.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "In Text A, the spider leaves her task for Bruce to finish; in Text B, Granny tries different ways to move the door.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "In Text A, the spider repeats her task with greater care; in Text B, Granny tries different ways to move the door.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The wording suits ages 9–11, and the intended comparison concerns persistence. However, Granny appears in Text A and the spider appears in Text B. Choice 4 accurately describes their approaches but assigns both to the wrong texts, making it tempting but invalid. Swap the text labels in all choices to make this a valid comparison question."
+     },
+     {
+      "n": 2,
+      "choice": "",
+      "evidence": [
+       "a-s8",
+       "a-s9",
+       "a-s10",
+       "a-s11",
+       "b-s10",
+       "b-s11",
+       "b-s12",
+       "b-s14"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "In Text A, the spider's success encourages Bruce to try again; in Text B, the door's movement encourages Granny to keep working.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "In Text A, Bruce's men encourage him to make another attempt; in Text B, Granny's companion encourages her to keep working at the door.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "In Text A, the spider's success encourages Bruce to try again; in Text B, the door's movement convinces Granny to stop her work.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "In Text A, Bruce's words encourage the spider to keep trying; in Text B, Granny's progress encourages her companion to start helping her.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "The language suits ages 9–11, and the intended comparison connects progress with persistence. Choice 1 gives a supported comparison, including a reasonable inference about Granny, but reverses the text labels. This prevents valid assessment of the named skill. Swap the text labels in all choices. The remaining choices rely on unsupported encouragement, stopping, or help and are weak distractors."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.same-theme@T4",
+    "prompt": "How do Text A and Text B show different ways of keeping at a hard task?",
+    "answer": "In Text A, the spider tries again with more care; in Text B, Granny tries different ways to move the door.",
+    "lures": [
+     [
+      "In Text A, the spider stops after several failed tries; in Text B, Granny tries different ways to move the door.",
+      "opposite"
+     ],
+     [
+      "In Text A, the spider tries again with more care; in Text B, Granny keeps pushing harder with her nose against the door.",
+      "half-right"
+     ],
+     [
+      "In Text A, the spider succeeds by getting help from Bruce; in Text B, Granny makes progress by following someone else's advice.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s3",
+     "a-s6",
+     "a-s7",
+     "a-s11",
+     "b-s3",
+     "b-s6",
+     "b-s7",
+     "b-s10",
+     "b-s11"
+    ],
+    "kind": "inferred",
+    "explain": "The spider repeats her attempt more carefully, while Granny moves from pushing the door to trying her nose and paws."
+   },
+   {
+    "skill": "compare.same-theme@T4",
+    "prompt": "How does each text show a character finding a reason to keep trying?",
+    "answer": "In Text A, Bruce learns from watching another creature; in Text B, Granny learns from the small results of her own work.",
+    "lures": [
+     [
+      "In Text A, Bruce learns from his men's words of hope; in Text B, Granny learns from the small results of her own work.",
+      "plausible"
+     ],
+     [
+      "In Text A, Bruce learns from watching another creature; in Text B, Granny learns from the words of the one beside her.",
+      "half-right"
+     ],
+     [
+      "In Text A, Bruce learns from trying a new plan himself; in Text B, Granny learns from watching someone else open the door.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s8",
+     "a-s11",
+     "a-s12",
+     "a-s14",
+     "b-s8",
+     "b-s9",
+     "b-s10",
+     "b-s11",
+     "b-s12"
+    ],
+    "kind": "inferred",
+    "explain": "The spider's success encourages Bruce to try again, while the door's small moves show Granny that she can make progress."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Both questions have one defensible answer and suit grades 4–5. Some distractors are weak because they invent help, advice, or encouragement.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "In Text A, the spider tries again with more care; in Text B, Granny tries different ways to move the door.",
+    "evidence": [
+     "a-s6",
+     "a-s7",
+     "b-s3",
+     "b-s6",
+     "b-s7",
+     "b-s10"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "In Text A, the spider tries again with more care; in Text B, Granny keeps pushing harder with her nose against the door.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, the spider succeeds by getting help from Bruce; in Text B, Granny makes progress by following someone else's advice.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "In Text A, the spider stops after several failed tries; in Text B, Granny tries different ways to move the door.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The question compares how both texts develop persistence. The tempting distractors preserve one correct comparison half while misrepresenting the other. The help-and-advice distractor has little textual support."
+   },
+   {
+    "n": 2,
+    "choice": "In Text A, Bruce learns from watching another creature; in Text B, Granny learns from the small results of her own work.",
+    "evidence": [
+     "a-s8",
+     "a-s11",
+     "a-s12",
+     "b-s8",
+     "b-s9",
+     "b-s10",
+     "b-s11",
+     "b-s12"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "In Text A, Bruce learns from trying a new plan himself; in Text B, Granny learns from watching someone else open the door.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "In Text A, Bruce learns from watching another creature; in Text B, Granny learns from the words of the one beside her.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, Bruce learns from his men's words of hope; in Text B, Granny learns from the small results of her own work.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The question compares sources of encouragement within the shared theme of persistence. Granny's reason to continue is a supported inference: the door's movement reveals that it is unfastened. The speech distractor could tempt a reader who notices the opening dialogue but misses its discouraging meaning and Granny's disregard."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "Neither question has a correct choice: every choice reverses which characters appear in Text A and Text B. Empty choice fields indicate that no choice is defensible.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "In Text A, the spider tries again with more care; in Text B, Granny keeps pushing harder with her nose against the door.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, the spider succeeds by getting help from Bruce; in Text B, Granny makes progress by following someone else's advice.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "In Text A, the spider stops after several failed tries; in Text B, Granny tries different ways to move the door.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, the spider tries again with more care; in Text B, Granny tries different ways to move the door.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The wording suits ages 9–11, and the intended comparison concerns persistence. However, the reversed text labels prevent a valid assessment. Choice 4 would be correct if its text labels were exchanged: Granny tries her nose and paws in a-s6–a-s11; the spider tries again with more care in b-s6–b-s11."
+   },
+   {
+    "n": 2,
+    "choice": "",
+    "evidence": [],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "In Text A, Bruce learns from trying a new plan himself; in Text B, Granny learns from watching someone else open the door.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "In Text A, Bruce learns from watching another creature; in Text B, Granny learns from the words of the one beside her.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, Bruce learns from his men's words of hope; in Text B, Granny learns from the small results of her own work.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, Bruce learns from watching another creature; in Text B, Granny learns from the small results of her own work.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The wording suits ages 9–11, and comparing reasons for persistence fits the intended skill. However, no option correctly attributes the evidence. Choice 4 would be defensible if its text labels were exchanged: Bruce watches the spider succeed and resolves to try again in b-s8–b-s13; Granny discovers that the door moves and continues working in a-s8–a-s12."
+   }
+  ]
+ },
+ "done": true
+}

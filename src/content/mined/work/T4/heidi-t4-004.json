@@ -2,7 +2,7 @@
  "id": "heidi-t4-004",
  "band": "T4",
  "force": [
-  "words.non-literal@T4"
+  "pov.author-vs-others@T4"
  ],
  "previous": [
   {
@@ -534,6 +534,104 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T4",
+      "evidence": [
+       "s20"
+      ],
+      "why": "The idiom 'in high spirits' does not mean its words literally; the happy meal scene shows it means cheerful."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T4",
+      "prompt": "The text says the company sat down \"in high spirits\" to their meal. What does this mean?",
+      "word": "in high spirits",
+      "answer": "feeling cheerful and full of joy",
+      "lures": [
+       [
+        "sitting up high on the mountain seat",
+        "literal"
+       ],
+       [
+        "feeling tired and a little bit sad",
+        "opposite"
+       ],
+       [
+        "feeling thankful for the grandfather's work",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s20"
+      ],
+      "kind": "stated",
+      "explain": "'In high spirits' is an idiom for being happy and cheerful, which fits the pleasant outdoor meal."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "feeling cheerful and full of joy",
+      "evidence": [
+       "s20"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "feeling thankful for the grandfather's work",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "feeling tired and a little bit sad",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "sitting up high on the mountain seat",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The idiom 'in high spirits' means cheerful, and the scene (flowers, laughter, a ready meal) supports it. The literal lure (sitting up high) is plausible to a reader who takes the words at face value, so the question tests figurative language well. The 'thankful' choice is a mild distractor: s18-s19 mention the grandfather's work, but nothing says the company felt thankful, and it doesn't match the meaning of the phrase. Contextual support is modest, since s20 itself doesn't confirm the meaning, but the idiom is standard and only one choice fits. Note that the 'tired and sad' choice is clearly wrong given the happy mood."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "heidi-t4-004#0",
+     "choice": "feeling cheerful and full of joy",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -543,38 +641,44 @@
   },
   "skills": [
    {
-    "skill": "words.non-literal@T4",
+    "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s20"
+     "s3",
+     "s7",
+     "s10",
+     "s11",
+     "s16"
     ],
-    "why": "The idiom 'in high spirits' does not mean its words literally; the happy meal scene shows it means cheerful."
+    "why": "The passage mixes the narrator's own report (s11) with opinions the characters speak aloud (s3, s7, s10, s16), so a reader can tell the narrator's view from a character's."
    }
   ],
   "questions": [
    {
-    "skill": "words.non-literal@T4",
-    "prompt": "The text says the company sat down \"in high spirits\" to their meal. What does this mean?",
-    "word": "in high spirits",
-    "answer": "feeling cheerful and full of joy",
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Which of these is the narrator telling us, rather than something a character says or thinks?",
+    "answer": "Heidi's eyes sparkled as she remembered the mountain flowers.",
     "lures": [
      [
-      "sitting up high on the mountain seat",
-      "literal"
+      "If you sit down among them you never want to get up again.",
+      "reported"
      ],
      [
-      "feeling tired and a little bit sad",
-      "opposite"
+      "If you could come up higher, then you would indeed see something!",
+      "reported"
      ],
      [
-      "feeling thankful for the grandfather's work",
-      "plausible"
+      "I am sure I could push you up, the chair goes so easily.",
+      "reported"
      ]
     ],
     "evidence": [
-     "s20"
+     "s11",
+     "s7",
+     "s10",
+     "s16"
     ],
     "kind": "stated",
-    "explain": "'In high spirits' is an idiom for being happy and cheerful, which fits the pleasant outdoor meal."
+    "explain": "Sentence s11 is the narrator describing Heidi, while the other choices are things Heidi says in her own words."
    }
   ]
  },
@@ -586,7 +690,7 @@
    "effort": "medium"
   },
   "reviewer": {
-   "model": "sonnet",
+   "model": "opus",
    "effort": "medium"
   }
  },
@@ -596,28 +700,28 @@
   "questions": [
    {
     "n": 1,
-    "choice": "feeling cheerful and full of joy",
+    "choice": "Heidi's eyes sparkled as she remembered the mountain flowers.",
     "evidence": [
-     "s20"
+     "s11"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "feeling thankful for the grandfather's work",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "feeling tired and a little bit sad",
+      "choice": "If you sit down among them you never want to get up again.",
       "obviousWithoutReading": true
      },
      {
-      "choice": "sitting up high on the mountain seat",
-      "obviousWithoutReading": false
+      "choice": "If you could come up higher, then you would indeed see something!",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "I am sure I could push you up, the chair goes so easily.",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "The idiom 'in high spirits' means cheerful, and the scene (flowers, laughter, a ready meal) supports it. The literal lure (sitting up high) is plausible to a reader who takes the words at face value, so the question tests figurative language well. The 'thankful' choice is a mild distractor: s18-s19 mention the grandfather's work, but nothing says the company felt thankful, and it doesn't match the meaning of the phrase. Contextual support is modest, since s20 itself doesn't confirm the meaning, but the idiom is standard and only one choice fits. Note that the 'tired and sad' choice is clearly wrong given the happy mood."
+    "note": "The key paraphrases s11, where the narrator describes Heidi's eyes sparkling. The lures are Heidi's spoken lines from s10, s7 and s16. Exactly one answer is defensible. Weakness: the key is the only third-person sentence, and every lure uses 'I' or 'you' like dialogue. A student can spot the answer by grammar alone without reading the passage. Spotting narration by its form is part of this skill, but the item does not check whether the student knows which lines are actually dialogue in the text. To fix this, add a lure that is a character's line in third person, such as 'the chair goes so easily'. Or add a narrator line containing 'you'. Another option is a third-person statement that only sounds like narration but is really Heidi's speech, such as 'Grandfather calls them Bright Eyes.'"
    }
   ]
  },
@@ -625,10 +729,10 @@
  "noPassage": [
   {
    "id": "heidi-t4-004#0",
-   "choice": "feeling cheerful and full of joy",
-   "confidence": 0.9,
+   "choice": "Heidi's eyes sparkled as she remembered the mountain flowers.",
+   "confidence": 0.8,
    "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    }
   }

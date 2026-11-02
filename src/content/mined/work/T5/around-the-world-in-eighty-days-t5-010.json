@@ -1,6 +1,9 @@
 {
  "id": "around-the-world-in-eighty-days-t5-010",
  "band": "T5",
+ "force": [
+  "pov.author-vs-others@T5"
+ ],
  "previous": [
   {
    "writer": {
@@ -239,6 +242,244 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "characters.sequence-cause@T5",
+      "evidence": [
+       "s4",
+       "s5",
+       "s6"
+      ],
+      "why": "The storm clearly causes the ship to slow down and fall behind schedule, giving a fair cause-effect question."
+     },
+     {
+      "skill": "infer.strongest-inference@T5",
+      "evidence": [
+       "s7",
+       "s8",
+       "s9",
+       "s10"
+      ],
+      "why": "Fogg's calm reaction despite real danger to his wager supports a clear inference about his character."
+     },
+     {
+      "skill": "words.non-literal@T5",
+      "evidence": [
+       "s9"
+      ],
+      "why": "The phrase 'man of nerve' is a figurative description of courage, not a literal reference to nerves."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.sequence-cause@T5",
+      "prompt": "According to the text, why did the 'Rangoon' fall behind schedule?",
+      "answer": "A fierce storm forced the ship to slow down.",
+      "lures": [
+       [
+        "The captain wanted to save fuel for later",
+        "plausible"
+       ],
+       [
+        "Phileas Fogg asked the captain to slow down",
+        "not-in-text"
+       ],
+       [
+        "The ship had taken on water and needed repairs",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s4",
+       "s5",
+       "s6"
+      ],
+      "kind": "stated",
+      "explain": "The text says the squall and waves forced the steamer to proceed slowly, making it twenty hours late."
+     },
+     {
+      "skill": "infer.strongest-inference@T5",
+      "prompt": "What does the text most strongly suggest about why Fogg stayed calm during the storm?",
+      "answer": "He kept his emotions firmly under control even though the delay threatened his wager.",
+      "lures": [
+       [
+        "He secretly knew the storm would end soon",
+        "plausible"
+       ],
+       [
+        "He didn't care at all if he lost the wager",
+        "opposite"
+       ],
+       [
+        "He was unaware that the delay could cost him the bet",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s7",
+       "s8",
+       "s9",
+       "s10"
+      ],
+      "kind": "inferred",
+      "explain": "The text states the delay could cost him the wager, yet he showed no impatience or annoyance, showing deliberate self-control."
+     },
+     {
+      "skill": "words.non-literal@T5",
+      "prompt": "In sentence 9, what does the phrase 'this man of nerve' mean?",
+      "answer": "A person who stays calm and brave under pressure.",
+      "lures": [
+       [
+        "A person with a problem in his nervous system",
+        "literal"
+       ],
+       [
+        "A person who makes other people feel nervous",
+        "close"
+       ],
+       [
+        "A person who is in physical pain",
+        "literal"
+       ]
+      ],
+      "evidence": [
+       "s9"
+      ],
+      "kind": "inferred",
+      "explain": "The phrase describes Fogg's steady, fearless behavior during the storm, not a medical condition."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "A fierce storm forced the ship to slow down.",
+      "evidence": [
+       "s4",
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The ship had taken on water and needed repairs",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The captain wanted to save fuel for later",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Phileas Fogg asked the captain to slow down",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "He kept his emotions firmly under control even though the delay threatened his wager.",
+      "evidence": [
+       "s8",
+       "s9"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He secretly knew the storm would end soon",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He didn't care at all if he lost the wager",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He was unaware that the delay could cost him the bet",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 3,
+      "choice": "A person who stays calm and brave under pressure.",
+      "evidence": [
+       "s9"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A person who is in physical pain",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "A person who makes other people feel nervous",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A person with a problem in his nervous system",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "around-the-world-in-eighty-days-t5-010#0",
+     "choice": "A fierce storm forced the ship to slow down",
+     "confidence": 0.45,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "around-the-world-in-eighty-days-t5-010#2",
+     "choice": "A person who stays calm and brave under pressure",
+     "confidence": 0.93,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "around-the-world-in-eighty-days-t5-010#1",
+     "choice": "He kept his emotions firmly under control even though the delay threatened his wager.",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -248,112 +489,43 @@
   },
   "skills": [
    {
-    "skill": "characters.sequence-cause@T5",
+    "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s4",
-     "s5",
-     "s6"
-    ],
-    "why": "The storm clearly causes the ship to slow down and fall behind schedule, giving a fair cause-effect question."
-   },
-   {
-    "skill": "infer.strongest-inference@T5",
-    "evidence": [
-     "s7",
-     "s8",
+     "s3",
      "s9",
      "s10"
     ],
-    "why": "Fogg's calm reaction despite real danger to his wager supports a clear inference about his character."
-   },
-   {
-    "skill": "words.non-literal@T5",
-    "evidence": [
-     "s9"
-    ],
-    "why": "The phrase 'man of nerve' is a figurative description of courage, not a literal reference to nerves."
+    "why": "The passage reports different views: the passengers' impatience, the narrator's remark on Fogg's calm, and Aouda's amazement. A question can ask whose view is whose."
    }
   ],
   "questions": [
    {
-    "skill": "characters.sequence-cause@T5",
-    "prompt": "According to the text, why did the 'Rangoon' fall behind schedule?",
-    "answer": "A fierce storm forced the ship to slow down.",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which statement describes Aouda's own view of Phileas Fogg during the storm?",
+    "answer": "She is amazed that he stays as calm as ever.",
     "lures": [
      [
-      "The captain wanted to save fuel for later",
-      "plausible"
+      "She grows impatient with the long, huge waves.",
+      "other-character"
      ],
      [
-      "Phileas Fogg asked the captain to slow down",
-      "not-in-text"
+      "She thinks the storm is part of his plan.",
+      "reversed"
      ],
      [
-      "The ship had taken on water and needed repairs",
+      "She fears he will lose the bet and be upset.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s4",
-     "s5",
-     "s6"
-    ],
-    "kind": "stated",
-    "explain": "The text says the squall and waves forced the steamer to proceed slowly, making it twenty hours late."
-   },
-   {
-    "skill": "infer.strongest-inference@T5",
-    "prompt": "What does the text most strongly suggest about why Fogg stayed calm during the storm?",
-    "answer": "He kept his emotions firmly under control even though the delay threatened his wager.",
-    "lures": [
-     [
-      "He secretly knew the storm would end soon",
-      "plausible"
-     ],
-     [
-      "He didn't care at all if he lost the wager",
-      "opposite"
-     ],
-     [
-      "He was unaware that the delay could cost him the bet",
-      "opposite"
-     ]
-    ],
-    "evidence": [
-     "s7",
-     "s8",
-     "s9",
      "s10"
     ],
-    "kind": "inferred",
-    "explain": "The text states the delay could cost him the wager, yet he showed no impatience or annoyance, showing deliberate self-control."
-   },
-   {
-    "skill": "words.non-literal@T5",
-    "prompt": "In sentence 9, what does the phrase 'this man of nerve' mean?",
-    "answer": "A person who stays calm and brave under pressure.",
-    "lures": [
-     [
-      "A person with a problem in his nervous system",
-      "literal"
-     ],
-     [
-      "A person who makes other people feel nervous",
-      "close"
-     ],
-     [
-      "A person who is in physical pain",
-      "literal"
-     ]
-    ],
-    "evidence": [
-     "s9"
-    ],
-    "kind": "inferred",
-    "explain": "The phrase describes Fogg's steady, fearless behavior during the storm, not a medical condition."
+    "kind": "stated",
+    "explain": "Sentence 10 says Aouda was amazed to find him as calm as he had always been."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -371,80 +543,28 @@
   "questions": [
    {
     "n": 1,
-    "choice": "A fierce storm forced the ship to slow down.",
+    "choice": "She is amazed that he stays as calm as ever.",
     "evidence": [
-     "s4",
-     "s6"
+     "s10"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The ship had taken on water and needed repairs",
+      "choice": "She grows impatient with the long, huge waves.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "The captain wanted to save fuel for later",
+      "choice": "She thinks the storm is part of his plan.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Phileas Fogg asked the captain to slow down",
+      "choice": "She fears he will lose the bet and be upset.",
       "obviousWithoutReading": false
      }
     ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "He kept his emotions firmly under control even though the delay threatened his wager.",
-    "evidence": [
-     "s8",
-     "s9"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He secretly knew the storm would end soon",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He didn't care at all if he lost the wager",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He was unaware that the delay could cost him the bet",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 3,
-    "choice": "A person who stays calm and brave under pressure.",
-    "evidence": [
-     "s9"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "A person who is in physical pain",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "A person who makes other people feel nervous",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "A person with a problem in his nervous system",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": ""
+    "note": "Only s10 states Aouda's view, and it matches the key directly. Each lure is a view held by someone else, so the question tests the named skill well. The impatience belongs to the passengers (s3). 'Part of his programme' is the narrator's 'it seemed as if' impression (s9). The risk of losing the wager is the narrator's statement (s8), and the text says Fogg shows no annoyance. All lures sound plausible to someone who has not read the text."
    }
   ]
  },
@@ -452,26 +572,8 @@
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-010#0",
-   "choice": "A fierce storm forced the ship to slow down",
-   "confidence": 0.45,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "around-the-world-in-eighty-days-t5-010#2",
-   "choice": "A person who stays calm and brave under pressure",
-   "confidence": 0.93,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "around-the-world-in-eighty-days-t5-010#1",
-   "choice": "He kept his emotions firmly under control even though the delay threatened his wager.",
-   "confidence": 0.6,
+   "choice": "She is amazed that he stays as calm as ever.",
+   "confidence": 0.8,
    "model": {
     "model": "sonnet",
     "effort": "low"

@@ -2,7 +2,7 @@
  "id": "heidi-t4-006",
  "band": "T4",
  "force": [
-  "central.summary@T4"
+  "pov.author-vs-others@T4"
  ],
  "previous": [
   {
@@ -432,6 +432,114 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "central.summary@T4",
+      "evidence": [
+       "s1",
+       "s5",
+       "s8",
+       "s12",
+       "s13",
+       "s17"
+      ],
+      "why": "The excerpt is about Clara's chair vanishing, the children's worry, and the grandfather's plan to go up the mountain anyway, so a whole-text summary is fair."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "central.summary@T4",
+      "prompt": "Which sentence best summarizes this passage?",
+      "answer": "After Clara's chair goes missing, the grandfather decides the group will still go up the mountain and fix the problem later.",
+      "lures": [
+       [
+        "The grandfather gets angry at Heidi and Clara and tells them that Clara must go home right away.",
+        "opposite"
+       ],
+       [
+        "The wind blows open the shed door and bangs it against the wall while the children are playing.",
+        "too-narrow"
+       ],
+       [
+        "Heidi and Clara wait on the mountain for Peter, who has forgotten to come and play his whistle.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s5",
+       "s12",
+       "s13",
+       "s17"
+      ],
+      "kind": "stated",
+      "explain": "The chair is lost (s1, s5), the girls worry (s8), and the grandfather says they will go up the mountain anyway and decide later (s12)."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "After Clara's chair goes missing, the grandfather decides the group will still go up the mountain and fix the problem later.",
+      "evidence": [
+       "s1",
+       "s5",
+       "s8",
+       "s12"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Heidi and Clara wait on the mountain for Peter, who has forgotten to come and play his whistle.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The wind blows open the shed door and bangs it against the wall while the children are playing.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The grandfather gets angry at Heidi and Clara and tells them that Clara must go home right away.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The correct choice captures the main arc: the chair is missing, Clara worries she must go home, and the grandfather says they will go up the mountain and see later what can be done. Distractors are plausible partial or distorted readings: Peter's absence is a minor detail and they are not waiting on the mountain; the door banging is just the opening event and the children were not described as playing; the grandfather is not angry and does not send Clara home. One caveat: the text never states the chair is stolen, only that it seems to have blown away, but 'goes missing' is accurate. Only one choice is defensible."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "heidi-t4-006#0",
+     "choice": "After Clara's chair goes missing, the grandfather decides the group will still go up the mountain and fix the problem later.",
+     "confidence": 0.2,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -441,49 +549,45 @@
   },
   "skills": [
    {
-    "skill": "central.summary@T4",
+    "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s1",
-     "s5",
-     "s8",
-     "s12",
-     "s13",
-     "s17"
+     "s2",
+     "s6",
+     "s7"
     ],
-    "why": "The excerpt is about Clara's chair vanishing, the children's worry, and the grandfather's plan to go up the mountain anyway, so a whole-text summary is fair."
+    "why": "Heidi and the grandfather give different views of how the chair went missing, so a reader can tell whose view is whose."
    }
   ],
   "questions": [
    {
-    "skill": "central.summary@T4",
-    "prompt": "Which sentence best summarizes this passage?",
-    "answer": "After Clara's chair goes missing, the grandfather decides the group will still go up the mountain and fix the problem later.",
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "How is the grandfather's view of the missing chair different from Heidi's view?",
+    "answer": "Heidi blames the wind, but he thinks the way it happened is odd.",
     "lures": [
      [
-      "The grandfather gets angry at Heidi and Clara and tells them that Clara must go home right away.",
+      "Heidi thinks the chair is safe, but he thinks it is lost.",
       "opposite"
      ],
      [
-      "The wind blows open the shed door and bangs it against the wall while the children are playing.",
-      "too-narrow"
+      "He blames the wind, but Heidi thinks the way it happened is odd.",
+      "reversed"
      ],
      [
-      "Heidi and Clara wait on the mountain for Peter, who has forgotten to come and play his whistle.",
+      "Heidi thinks Peter took the chair, but he thinks the wind did.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s1",
-     "s5",
-     "s12",
-     "s13",
-     "s17"
+     "s2",
+     "s6",
+     "s7"
     ],
-    "kind": "stated",
-    "explain": "The chair is lost (s1, s5), the girls worry (s8), and the grandfather says they will go up the mountain anyway and decide later (s12)."
+    "kind": "inferred",
+    "explain": "Heidi says it must have been the wind (s2), but the grandfather calls it a curious thing because the chair would have had to turn a corner (s6, s7)."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -491,7 +595,7 @@
    "effort": "medium"
   },
   "reviewer": {
-   "model": "sonnet",
+   "model": "opus",
    "effort": "medium"
   }
  },
@@ -501,31 +605,30 @@
   "questions": [
    {
     "n": 1,
-    "choice": "After Clara's chair goes missing, the grandfather decides the group will still go up the mountain and fix the problem later.",
+    "choice": "Heidi blames the wind, but he thinks the way it happened is odd.",
     "evidence": [
-     "s1",
-     "s5",
-     "s8",
-     "s12"
+     "s2",
+     "s6",
+     "s7"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "Heidi and Clara wait on the mountain for Peter, who has forgotten to come and play his whistle.",
+      "choice": "Heidi thinks Peter took the chair, but he thinks the wind did.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "The wind blows open the shed door and bangs it against the wall while the children are playing.",
+      "choice": "Heidi thinks the chair is safe, but he thinks it is lost.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "The grandfather gets angry at Heidi and Clara and tells them that Clara must go home right away.",
+      "choice": "He blames the wind, but Heidi thinks the way it happened is odd.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "The correct choice captures the main arc: the chair is missing, Clara worries she must go home, and the grandfather says they will go up the mountain and see later what can be done. Distractors are plausible partial or distorted readings: Peter's absence is a minor detail and they are not waiting on the mountain; the door banging is just the opening event and the children were not described as playing; the grandfather is not angry and does not send Clara home. One caveat: the text never states the chair is stolen, only that it seems to have blown away, but 'goes missing' is accurate. Only one choice is defensible."
+    "note": "Only one choice is defensible. In s2 Heidi blames the wind. In s6–s7 the grandfather calls it 'a curious thing' because the chair would have had to turn a corner first. Choice C swaps the two characters. Choice B is wrong because Heidi is worried (s3–s4), not sure the chair is safe. Choice A brings in Peter, who is mentioned only in s15–s16 and is never blamed. The skill tag is a mismatch: 'author-vs-others' is about how the author's or narrator's point of view differs from the characters'. This question compares two characters' views, so it tests character perspective rather than author versus others. Re-tag it as a character point-of-view skill, or rewrite it to contrast what the narrator tells us in s7 with Heidi's view. The wording suits ages 9 to 11."
    }
   ]
  },
@@ -533,10 +636,10 @@
  "noPassage": [
   {
    "id": "heidi-t4-006#0",
-   "choice": "After Clara's chair goes missing, the grandfather decides the group will still go up the mountain and fix the problem later.",
-   "confidence": 0.2,
+   "choice": "He blames the wind, but Heidi thinks the way it happened is odd.",
+   "confidence": 0.25,
    "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    }
   }

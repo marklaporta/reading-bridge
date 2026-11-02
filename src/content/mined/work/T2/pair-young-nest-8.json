@@ -1,6 +1,141 @@
 {
  "id": "pair-young-nest-8",
  "band": "T2",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "How are the nests in Text A and Text B different?",
+      "answer": "Text A's nest is in a tree; Text B's nest is in a chimney.",
+      "lures": [
+       [
+        "Text A's nest is in a chimney; Text B's nest is in a tree.",
+        "opposite"
+       ],
+       [
+        "Both nests are in trees, and both hold two white eggs.",
+        "plausible"
+       ],
+       [
+        "Text A's bird is Blacky; Text B's bird is Jenny Wren.",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "a-s5",
+       "b-s7"
+      ],
+      "kind": "inferred",
+      "explain": "Text A says Blacky is flying right over the tree to reach the nest, and Text B says the nest is fastened inside a chimney."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Jenny Wren calls Johnny 'stupid' (b-s5). It is mild and in character, but a teacher may want to be aware of it.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Text A's nest is in a tree; Text B's nest is in a chimney.",
+      "evidence": [
+       "a-s1",
+       "a-s5",
+       "b-s7",
+       "b-s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Both nests are in trees, and both hold two white eggs.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Text A's bird is Blacky; Text B's bird is Jenny Wren.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Text A's nest is in a chimney; Text B's nest is in a tree.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The tree location for Text A is only implied: the nest is in 'the tree' (a-s5). That is still clear enough for this age. Lure 1 says 'Both...', which contradicts the word 'different' in the question. Lure 2 compares birds, not nests. It is also factually shaky, because the chimney nester in Text B is 'he', not Jenny Wren. Both of these lures can be ruled out without reading the texts. Only the reversed lure (choice 3) is a real distractor. Consider replacing lures 1 and 2 with plausible nest-location contrasts."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pair-young-nest-8#0",
+     "choice": "Text A's nest is in a tree; Text B's nest is in a chimney.",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "swap": {
+    "appropriate": true,
+    "appropriateNote": "The question has one supported answer and suits grade 2, though one distractor is off-topic.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Text A's nest is in a chimney; Text B's nest is in a tree.",
+      "evidence": [
+       "a-s7",
+       "a-s8",
+       "b-s5",
+       "b-s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Both nests are in trees, and both hold two white eggs.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A's bird is Blacky; Text B's bird is Jenny Wren.",
+        "obviousWithoutReading": true,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A's nest is in a tree; Text B's nest is in a chimney.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The question tests comparison of nest locations across two texts. The first distractor extends details from Text B to both texts; the last reverses the locations. The bird-name distractor answers a different question and is weak."
+     }
+    ]
+   }
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -9,53 +144,87 @@
   "questions": [
    {
     "skill": "compare.two-texts@T2",
-    "prompt": "How are the nests in Text A and Text B different?",
-    "answer": "Text A's nest is in a tree; Text B's nest is in a chimney.",
+    "prompt": "What does each text tell about nests?",
+    "answer": "Eggs in Text A; twigs in Text B.",
     "lures": [
      [
-      "Text A's nest is in a chimney; Text B's nest is in a tree.",
-      "opposite"
+      "Eggs in Text A; leaves in Text B.",
+      "half-right"
      ],
      [
-      "Both nests are in trees, and both hold two white eggs.",
+      "Grass in Text A; twigs in Text B.",
       "plausible"
      ],
      [
-      "Text A's bird is Blacky; Text B's bird is Jenny Wren.",
-      "other-character"
+      "Twigs in Text A; mud in Text B.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s2",
+     "a-s6",
+     "b-s8"
+    ],
+    "kind": "stated",
+    "explain": "Text A tells of eggs Blacky hopes to see, and Text B names twigs used to build a nest."
+   },
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "Where is the nest in each text?",
+    "answer": "Text A: a tree. Text B: a chimney.",
+    "lures": [
+     [
+      "Text A: a tree. Text B: a bush.",
+      "half-right"
+     ],
+     [
+      "Text A: a roof. Text B: a chimney.",
+      "plausible"
+     ],
+     [
+      "Text A: a bush. Text B: a roof.",
+      "plausible"
      ]
     ],
     "evidence": [
      "a-s5",
+     "a-s7",
      "b-s7"
     ],
     "kind": "inferred",
-    "explain": "Text A says Blacky is flying right over the tree to reach the nest, and Text B says the nest is fastened inside a chimney."
+    "explain": "Blacky nears a tree to see into the nest in Text A, while Text B places its nest inside a chimney."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
-   "model": "haiku",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Jenny Wren calls Johnny 'stupid' (b-s5). It is mild and in character, but a teacher may want to be aware of it.",
+  "appropriateNote": "Both questions have one defensible answer and suit grade 2 readers.",
   "questions": [
    {
     "n": 1,
-    "choice": "Text A's nest is in a tree; Text B's nest is in a chimney.",
+    "choice": "Eggs in Text A; twigs in Text B.",
     "evidence": [
-     "a-s1",
-     "a-s5",
-     "b-s7",
+     "a-s2",
+     "a-s6",
      "b-s8"
     ],
     "oneAnswer": true,
@@ -63,32 +232,130 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Both nests are in trees, and both hold two white eggs.",
-      "obviousWithoutReading": true
+      "choice": "Eggs in Text A; leaves in Text B.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Text A's bird is Blacky; Text B's bird is Jenny Wren.",
-      "obviousWithoutReading": true
+      "choice": "Twigs in Text A; mud in Text B.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Text A's nest is in a chimney; Text B's nest is in a tree.",
-      "obviousWithoutReading": false
+      "choice": "Grass in Text A; twigs in Text B.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The tree location for Text A is only implied: the nest is in 'the tree' (a-s5). That is still clear enough for this age. Lure 1 says 'Both...', which contradicts the word 'different' in the question. Lure 2 compares birds, not nests. It is also factually shaky, because the chimney nester in Text B is 'he', not Jenny Wren. Both of these lures can be ruled out without reading the texts. Only the reversed lure (choice 3) is a real distractor. Consider replacing lures 1 and 2 with plausible nest-location contrasts."
+    "note": "The question compares details across both texts. Text A mentions hoped-for eggs; it does not confirm that eggs are present. The first and fourth choices could tempt readers who check only their correct half. The third has neither detail correctly assigned."
+   },
+   {
+    "n": 2,
+    "choice": "Text A: a tree. Text B: a chimney.",
+    "evidence": [
+     "a-s5",
+     "a-s7",
+     "b-s7"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: a bush. Text B: a roof.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: a roof. Text B: a chimney.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: a tree. Text B: a bush.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The question compares nest locations. Text A's tree location follows from the nearby sentences; Text B states its location directly. The third and fourth choices could tempt readers who check only one text. All locations are plausible without reading, but the second choice has no matching location."
    }
   ]
  },
- "done": true,
- "noPassage": [
-  {
-   "id": "pair-young-nest-8#0",
-   "choice": "Text A's nest is in a tree; Text B's nest is in a chimney.",
-   "confidence": 0.3,
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "Neither question offers a correct answer supported by the texts.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s8",
+     "b-s2"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Eggs in Text A; leaves in Text B.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Eggs in Text A; twigs in Text B.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Twigs in Text A; mud in Text B.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Grass in Text A; twigs in Text B.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "No choice can be picked correctly. Text A describes a nest made of twigs; Text B describes Blacky wondering whether eggs will be in a nest. The swapped eggs/twigs choice is tempting, as is the choice with a correct first half. The wording suits grade 2 and asks for comparison across texts, but the correct comparison is missing."
+   },
+   {
+    "n": 2,
+    "choice": "",
+    "evidence": [
+     "a-s7",
+     "a-s8",
+     "b-s5",
+     "b-s7"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: a tree. Text B: a chimney.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: a bush. Text B: a roof.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: a roof. Text B: a chimney.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: a tree. Text B: a bush.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "No choice can be picked correctly. Text A's nest is inside a chimney; Text B's nest is in a tree. Reversing the locations is a tempting misreading. Associating a chimney with a roof while mixing up the texts could also tempt a careless reader. The wording suits grade 2 and targets comparison across texts, but the correct location pair is missing."
    }
-  }
- ]
+  ]
+ },
+ "done": true
 }

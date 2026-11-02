@@ -1,6 +1,9 @@
 {
  "id": "fabre-life-of-the-spider-t5-018",
  "band": "T5",
+ "force": [
+  "pov.author-vs-others@T5"
+ ],
  "previous": [
   {
    "writer": {
@@ -234,6 +237,260 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.context-clues@T5",
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "why": "The word 'diaphanous' can be figured out from the surrounding description of moisture trickling and being visible."
+     },
+     {
+      "skill": "details.key-details@T5",
+      "evidence": [
+       "s6"
+      ],
+      "why": "The text clearly states the method used to collect thread samples for study."
+     },
+     {
+      "skill": "structure.text-structure@T5",
+      "evidence": [
+       "s5",
+       "s6",
+       "s7"
+      ],
+      "why": "Sentence s7 clearly marks a shift from describing the collection method to beginning the microscopic examination."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.context-clues@T5",
+      "prompt": "In sentence s12, the author describes a 'diaphanous trail of this moisture.' Based on the surrounding sentences, what does 'diaphanous' most likely mean?",
+      "answer": "clear and see-through",
+      "lures": [
+       [
+        "thick and sticky",
+        "close"
+       ],
+       [
+        "dark and solid",
+        "opposite"
+       ],
+       [
+        "bright and colorful",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "kind": "inferred",
+      "explain": "The moisture is described as trickling and being seen through broken ends, suggesting it is clear enough to observe."
+     },
+     {
+      "skill": "details.key-details@T5",
+      "prompt": "According to the text, how does the author collect thread samples to study them closely?",
+      "answer": "By sliding a sheet of glass under the web and lifting it away",
+      "lures": [
+       [
+        "By cutting pieces of the web with scissors",
+        "plausible"
+       ],
+       [
+        "By waiting for threads to fall onto his desk",
+        "plausible"
+       ],
+       [
+        "By examining the web directly through a microscope",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s6"
+      ],
+      "kind": "stated",
+      "explain": "Sentence s6 states he passes a sheet of glass under the web and lifts it, taking pieces of thread that stick to the glass."
+     },
+     {
+      "skill": "structure.text-structure@T5",
+      "prompt": "What is the function of the sentence 'Lens and microscope can now play their part' (s7) in the passage?",
+      "answer": "It signals that the detailed microscopic examination is about to begin",
+      "lures": [
+       [
+        "It states the main idea of the entire passage",
+        "too-narrow"
+       ],
+       [
+        "It describes the shaking of the web in the wind",
+        "word-match"
+       ],
+       [
+        "It explains why the thread looks knotted",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s6",
+       "s7"
+      ],
+      "kind": "inferred",
+      "explain": "After describing how he gets thread samples onto glass, this sentence transitions into the close examination that follows."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "clear and see-through",
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "bright and colorful",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "thick and sticky",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "dark and solid",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Context of trickling moisture supports 'see-through'; good context-clues item."
+     },
+     {
+      "n": 2,
+      "choice": "By sliding a sheet of glass under the web and lifting it away",
+      "evidence": [
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "By waiting for threads to fall onto his desk",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "By cutting pieces of the web with scissors",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "By examining the web directly through a microscope",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s6 states the glass-slide method directly."
+     },
+     {
+      "n": 3,
+      "choice": "It signals that the detailed microscopic examination is about to begin",
+      "evidence": [
+       "s6",
+       "s7",
+       "s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It describes the shaking of the web in the wind",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It explains why the thread looks knotted",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It states the main idea of the entire passage",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "After collecting samples, s7 transitions to examination described in s8-s13."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "fabre-life-of-the-spider-t5-018#0",
+     "choice": "clear and see-through",
+     "confidence": 0.92,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fabre-life-of-the-spider-t5-018#1",
+     "choice": "By sliding a sheet of glass under the web and lifting it away",
+     "confidence": 0.45,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fabre-life-of-the-spider-t5-018#2",
+     "choice": "It signals that the detailed microscopic examination is about to begin",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "retag": {
+    "0": {
+     "from": "words.context-clues@T5",
+     "target": "words.context-clues@T5",
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    },
+    "2": {
+     "from": "structure.text-structure@T5",
+     "target": "structure.text-structure@T5",
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
@@ -243,107 +500,43 @@
   },
   "skills": [
    {
-    "skill": "words.context-clues@T5",
+    "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s11",
+     "s6",
      "s12"
     ],
-    "why": "The word 'diaphanous' can be figured out from the surrounding description of moisture trickling and being visible."
-   },
-   {
-    "skill": "details.key-details@T5",
-    "evidence": [
-     "s6"
-    ],
-    "why": "The text clearly states the method used to collect thread samples for study."
-   },
-   {
-    "skill": "structure.text-structure@T5",
-    "evidence": [
-     "s5",
-     "s6",
-     "s7"
-    ],
-    "why": "Sentence s7 clearly marks a shift from describing the collection method to beginning the microscopic examination."
+    "why": "The author writes in the first person about what he did and saw, so the passage supports a firsthand versus secondhand question."
    }
   ],
   "questions": [
    {
-    "skill": "words.context-clues@T5",
-    "prompt": "In sentence s12, the author describes a 'diaphanous trail of this moisture.' Based on the surrounding sentences, what does 'diaphanous' most likely mean?",
-    "answer": "clear and see-through",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which detail best shows that the author is giving a firsthand account of the spider's web?",
+    "answer": "He collects pieces of thread on glass and studies them himself under a microscope.",
     "lures": [
      [
-      "thick and sticky",
-      "close"
+      "He watches the webs at dawn but learns about the threads from a book.",
+      "half-right"
      ],
      [
-      "dark and solid",
-      "opposite"
+      "He compares the twisted threads to the gold cord of an officer's sword-knot.",
+      "true-irrelevant"
      ],
      [
-      "bright and colorful",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s11",
-     "s12"
-    ],
-    "kind": "inferred",
-    "explain": "The moisture is described as trickling and being seen through broken ends, suggesting it is clear enough to observe."
-   },
-   {
-    "skill": "details.key-details@T5",
-    "prompt": "According to the text, how does the author collect thread samples to study them closely?",
-    "answer": "By sliding a sheet of glass under the web and lifting it away",
-    "lures": [
-     [
-      "By cutting pieces of the web with scissors",
-      "plausible"
-     ],
-     [
-      "By waiting for threads to fall onto his desk",
-      "plausible"
-     ],
-     [
-      "By examining the web directly through a microscope",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s6"
-    ],
-    "kind": "stated",
-    "explain": "Sentence s6 states he passes a sheet of glass under the web and lifts it, taking pieces of thread that stick to the glass."
-   },
-   {
-    "skill": "structure.text-structure@T5",
-    "prompt": "What is the function of the sentence 'Lens and microscope can now play their part' (s7) in the passage?",
-    "answer": "It signals that the detailed microscopic examination is about to begin",
-    "lures": [
-     [
-      "It states the main idea of the entire passage",
-      "too-narrow"
-     ],
-     [
-      "It describes the shaking of the web in the wind",
-      "word-match"
-     ],
-     [
-      "It explains why the thread looks knotted",
+      "He repeats what other scientists have said about the Banded Epeira's web.",
       "plausible"
      ]
     ],
     "evidence": [
      "s6",
-     "s7"
+     "s12"
     ],
     "kind": "inferred",
-    "explain": "After describing how he gets thread samples onto glass, this sentence transitions into the close examination that follows."
+    "explain": "In s6 and s12 the author says 'I take away' threads and 'I can see' the moisture, which shows he is describing what he saw and did himself."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -361,9 +554,10 @@
   "questions": [
    {
     "n": 1,
-    "choice": "clear and see-through",
+    "choice": "He collects pieces of thread on glass and studies them himself under a microscope.",
     "evidence": [
-     "s11",
+     "s6",
+     "s7",
      "s12"
     ],
     "oneAnswer": true,
@@ -371,71 +565,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "bright and colorful",
+      "choice": "He watches the webs at dawn but learns about the threads from a book.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "thick and sticky",
+      "choice": "He repeats what other scientists have said about the Banded Epeira's web.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "dark and solid",
+      "choice": "He compares the twisted threads to the gold cord of an officer's sword-knot.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Context of trickling moisture supports 'see-through'; good context-clues item."
-   },
-   {
-    "n": 2,
-    "choice": "By sliding a sheet of glass under the web and lifting it away",
-    "evidence": [
-     "s6"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "By waiting for threads to fall onto his desk",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "By cutting pieces of the web with scissors",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "By examining the web directly through a microscope",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "s6 states the glass-slide method directly."
-   },
-   {
-    "n": 3,
-    "choice": "It signals that the detailed microscopic examination is about to begin",
-    "evidence": [
-     "s6",
-     "s7",
-     "s8"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "It describes the shaking of the web in the wind",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "It explains why the thread looks knotted",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "It states the main idea of the entire passage",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "After collecting samples, s7 transitions to examination described in s8-s13."
+    "note": "The key is clearly supported. In s6 the author uses first person ('I take away a few pieces of thread'), and in s12 he says 'I can see' the moisture under the lens. Choices B and C are contradicted: the text never mentions a book or other scientists. Choice D is a true detail from s9 and so works as a strong lure. However, it only shows a comparison, not that he gathered the information himself. It also comes from what he saw, but A shows firsthand study much more directly, so A is the only defensible best answer. Because 'firsthand account' is the key term, reviewers might add a short gloss of it for younger readers in this range."
    }
   ]
  },
@@ -443,50 +585,12 @@
  "noPassage": [
   {
    "id": "fabre-life-of-the-spider-t5-018#0",
-   "choice": "clear and see-through",
-   "confidence": 0.92,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "fabre-life-of-the-spider-t5-018#1",
-   "choice": "By sliding a sheet of glass under the web and lifting it away",
-   "confidence": 0.45,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "fabre-life-of-the-spider-t5-018#2",
-   "choice": "It signals that the detailed microscopic examination is about to begin",
-   "confidence": 0.5,
+   "choice": "He collects pieces of thread on glass and studies them himself under a microscope.",
+   "confidence": 0.85,
    "model": {
     "model": "sonnet",
     "effort": "low"
    }
   }
- ],
- "retag": {
-  "0": {
-   "from": "words.context-clues@T5",
-   "target": "words.context-clues@T5",
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  },
-  "2": {
-   "from": "structure.text-structure@T5",
-   "target": "structure.text-structure@T5",
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  }
- }
+ ]
 }

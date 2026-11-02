@@ -1,6 +1,9 @@
 {
  "id": "around-the-world-in-eighty-days-t5-015",
  "band": "T5",
+ "force": [
+  "pov.author-vs-others@T5"
+ ],
  "previous": [
   {
    "writer": {
@@ -240,6 +243,238 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "infer.strongest-inference@T5",
+      "evidence": [
+       "s12",
+       "s13",
+       "s15"
+      ],
+      "why": "The text gives clues (raised hands, banners, two named 'champions') that let a reader infer the gathering is a political rally, though it is never stated directly."
+     },
+     {
+      "skill": "words.non-literal@T5",
+      "evidence": [
+       "s10"
+      ],
+      "why": "The simile comparing the crowd to 'a sea agitated by a squall' describes motion, not an actual sea, giving a clear non-literal phrase to interpret."
+     },
+     {
+      "skill": "details.key-details@T5",
+      "evidence": [
+       "s15"
+      ],
+      "why": "The text states outright the names of the two men described as opposing 'champions,' a clear factual detail."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "infer.strongest-inference@T5",
+      "prompt": "Based on the clues in the text, what is the crowd most likely gathered for?",
+      "answer": "A political contest between two rival candidates",
+      "lures": [
+       [
+        "A protest specifically about the settled Alabama question",
+        "reported"
+       ],
+       [
+        "A celebration of a governor who had already won office",
+        "plausible"
+       ],
+       [
+        "A religious gathering led by two preachers",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s12",
+       "s13",
+       "s15"
+      ],
+      "kind": "inferred",
+      "explain": "Fix mentions two named 'champions,' Camerfield and Mandiboy, suggesting a political rivalry rather than the other options."
+     },
+     {
+      "skill": "words.non-literal@T5",
+      "prompt": "When the text says the crowd's heads 'floundered on the surface like a sea agitated by a squall,' what does this mean?",
+      "answer": "The crowd was heaving and rolling in large waves of motion",
+      "lures": [
+       [
+        "There was an actual sea near the crowd",
+        "literal"
+       ],
+       [
+        "The crowd stood completely still and silent",
+        "opposite"
+       ],
+       [
+        "The people were terrified and running away",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s10"
+      ],
+      "kind": "inferred",
+      "explain": "The simile compares the moving crowd to rough sea waves, describing motion, not a real ocean."
+     },
+     {
+      "skill": "details.key-details@T5",
+      "prompt": "According to the text, who are the two men described as being 'in presence of each other' as champions?",
+      "answer": "Mr. Camerfield and Mr. Mandiboy",
+      "lures": [
+       [
+        "Phileas Fogg and Mr. Fix",
+        "other-character"
+       ],
+       [
+        "A governor and a member of Congress",
+        "word-match"
+       ],
+       [
+        "The leaders of the Alabama dispute",
+        "reported"
+       ]
+      ],
+      "evidence": [
+       "s15"
+      ],
+      "kind": "stated",
+      "explain": "The text directly names Camerfield and Mandiboy as the two opposing figures."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "A political contest between two rival candidates",
+      "evidence": [
+       "s4",
+       "s8",
+       "s15"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A protest specifically about the settled Alabama question",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A religious gathering led by two preachers",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "A celebration of a governor who had already won office",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s15 names two rival champions; s8 hints at voting; s4 raises nominating an official. Strongest inference is a contest between candidates."
+     },
+     {
+      "n": 2,
+      "choice": "The crowd was heaving and rolling in large waves of motion",
+      "evidence": [
+       "s10"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The crowd stood completely still and silent",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "There was an actual sea near the crowd",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "The people were terrified and running away",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The simile compares the crowd to an agitated sea, meaning surging motion. 'Actual sea' misreads the simile as literal."
+     },
+     {
+      "n": 3,
+      "choice": "Mr. Camerfield and Mr. Mandiboy",
+      "evidence": [
+       "s15"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Phileas Fogg and Mr. Fix",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A governor and a member of Congress",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The leaders of the Alabama dispute",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s15 directly names the two champions."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "around-the-world-in-eighty-days-t5-015#1",
+     "choice": "The crowd was heaving and rolling in large waves of motion",
+     "confidence": 0.7,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "around-the-world-in-eighty-days-t5-015#2",
+     "choice": "Mr. Camerfield and Mr. Mandiboy",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "around-the-world-in-eighty-days-t5-015#0",
+     "choice": "A political contest between two rival candidates",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -249,106 +484,45 @@
   },
   "skills": [
    {
-    "skill": "infer.strongest-inference@T5",
+    "skill": "pov.author-vs-others@T5",
     "evidence": [
      "s12",
      "s13",
-     "s15"
+     "s14"
     ],
-    "why": "The text gives clues (raised hands, banners, two named 'champions') that let a reader infer the gathering is a political rally, though it is never stated directly."
-   },
-   {
-    "skill": "words.non-literal@T5",
-    "evidence": [
-     "s10"
-    ],
-    "why": "The simile comparing the crowd to 'a sea agitated by a squall' describes motion, not an actual sea, giving a clear non-literal phrase to interpret."
-   },
-   {
-    "skill": "details.key-details@T5",
-    "evidence": [
-     "s15"
-    ],
-    "why": "The text states outright the names of the two men described as opposing 'champions,' a clear factual detail."
+    "why": "Fix gives his own guess about the meeting's purpose, which is a character's view and not the narrator's description, and the text allows a clear question about whose view it is."
    }
   ],
   "questions": [
    {
-    "skill": "infer.strongest-inference@T5",
-    "prompt": "Based on the clues in the text, what is the crowd most likely gathered for?",
-    "answer": "A political contest between two rival candidates",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Who says the meeting may be about the \"Alabama\"?",
+    "answer": "Fix, who says he would not be surprised if it were",
     "lures": [
      [
-      "A protest specifically about the settled Alabama question",
-      "reported"
-     ],
-     [
-      "A celebration of a governor who had already won office",
-      "plausible"
-     ],
-     [
-      "A religious gathering led by two preachers",
-      "not-in-text"
-     ]
-    ],
-    "evidence": [
-     "s12",
-     "s13",
-     "s15"
-    ],
-    "kind": "inferred",
-    "explain": "Fix mentions two named 'champions,' Camerfield and Mandiboy, suggesting a political rivalry rather than the other options."
-   },
-   {
-    "skill": "words.non-literal@T5",
-    "prompt": "When the text says the crowd's heads 'floundered on the surface like a sea agitated by a squall,' what does this mean?",
-    "answer": "The crowd was heaving and rolling in large waves of motion",
-    "lures": [
-     [
-      "There was an actual sea near the crowd",
-      "literal"
-     ],
-     [
-      "The crowd stood completely still and silent",
-      "opposite"
-     ],
-     [
-      "The people were terrified and running away",
+      "Mr. Fogg, who says it is the sure reason for the crowd",
       "close"
-     ]
-    ],
-    "evidence": [
-     "s10"
-    ],
-    "kind": "inferred",
-    "explain": "The simile compares the moving crowd to rough sea waves, describing motion, not a real ocean."
-   },
-   {
-    "skill": "details.key-details@T5",
-    "prompt": "According to the text, who are the two men described as being 'in presence of each other' as champions?",
-    "answer": "Mr. Camerfield and Mr. Mandiboy",
-    "lures": [
+     ],
      [
-      "Phileas Fogg and Mr. Fix",
+      "The narrator, who tells us the crowd gathered for it",
+      "reversed"
+     ],
+     [
+      "Mr. Camerfield, who is one of the two champions",
       "other-character"
-     ],
-     [
-      "A governor and a member of Congress",
-      "word-match"
-     ],
-     [
-      "The leaders of the Alabama dispute",
-      "reported"
      ]
     ],
     "evidence": [
+     "s13",
+     "s14",
      "s15"
     ],
     "kind": "stated",
-    "explain": "The text directly names Camerfield and Mandiboy as the two opposing figures."
+    "explain": "In s13 Fix gives this guess as his own opinion, while Mr. Fogg only answers \"Perhaps\" in s14."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -366,107 +540,38 @@
   "questions": [
    {
     "n": 1,
-    "choice": "A political contest between two rival candidates",
+    "choice": "Fix, who says he would not be surprised if it were",
     "evidence": [
-     "s4",
-     "s8",
-     "s15"
+     "s12",
+     "s13"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "A protest specifically about the settled Alabama question",
+      "choice": "The narrator, who tells us the crowd gathered for it",
       "obviousWithoutReading": false
      },
      {
-      "choice": "A religious gathering led by two preachers",
-      "obviousWithoutReading": true
+      "choice": "Mr. Fogg, who says it is the sure reason for the crowd",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "A celebration of a governor who had already won office",
+      "choice": "Mr. Camerfield, who is one of the two champions",
       "obviousWithoutReading": false
      }
     ],
-    "note": "s15 names two rival champions; s8 hints at voting; s4 raises nominating an official. Strongest inference is a contest between candidates."
-   },
-   {
-    "n": 2,
-    "choice": "The crowd was heaving and rolling in large waves of motion",
-    "evidence": [
-     "s10"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "The crowd stood completely still and silent",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "There was an actual sea near the crowd",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "The people were terrified and running away",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The simile compares the crowd to an agitated sea, meaning surging motion. 'Actual sea' misreads the simile as literal."
-   },
-   {
-    "n": 3,
-    "choice": "Mr. Camerfield and Mr. Mandiboy",
-    "evidence": [
-     "s15"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Phileas Fogg and Mr. Fix",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "A governor and a member of Congress",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The leaders of the Alabama dispute",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "s15 directly names the two champions."
+    "note": "Fix says the meeting might be about the 'Alabama' (s12-s13). The narrator says Fogg 'could not imagine' the purpose (s3) and never names it. Fogg only says 'Perhaps' (s14), so 'sure reason' is wrong. Camerfield is named as a champion (s15) but does not speak. The question fits the skill because the reader must tell a character's guess apart from the narrator's account and from another character's reply. A reader might notice that the 'sure reason' wording in the Fogg choice sounds too strong, but it is not obviously wrong without reading the text."
    }
   ]
  },
  "done": true,
  "noPassage": [
   {
-   "id": "around-the-world-in-eighty-days-t5-015#1",
-   "choice": "The crowd was heaving and rolling in large waves of motion",
-   "confidence": 0.7,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "around-the-world-in-eighty-days-t5-015#2",
-   "choice": "Mr. Camerfield and Mr. Mandiboy",
-   "confidence": 0.6,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
    "id": "around-the-world-in-eighty-days-t5-015#0",
-   "choice": "A political contest between two rival candidates",
-   "confidence": 0.5,
+   "choice": "Fix, who says he would not be surprised if it were",
+   "confidence": 0.6,
    "model": {
     "model": "sonnet",
     "effort": "low"

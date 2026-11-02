@@ -1,6 +1,9 @@
 {
  "id": "lincoln-speeches-and-letters-t5-003",
  "band": "T5",
+ "force": [
+  "pov.author-vs-others@T5"
+ ],
  "previous": [
   {
    "writer": {
@@ -230,6 +233,232 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "characters.sequence-cause@T5",
+      "evidence": [
+       "s8"
+      ],
+      "why": "The text shows a clear cause (Bob was lost) and effect (his mother found him and had him whipped)."
+     },
+     {
+      "skill": "words.non-literal@T5",
+      "evidence": [
+       "s6"
+      ],
+      "why": "The phrase 'rare-ripe sort' is a figure of speech describing children who seem clever early but may not stay that way."
+     },
+     {
+      "skill": "details.key-details@T5",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text states plainly when the new baby was born, a clear detail readers can locate."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.sequence-cause@T5",
+      "prompt": "According to the text, what happened right after Bob was found?",
+      "answer": "His mother had him whipped.",
+      "lures": [
+       [
+        "He ran off to the post office again",
+        "word-match"
+       ],
+       [
+        "He gave his father a letter to read",
+        "plausible"
+       ],
+       [
+        "He was sent to speak in court",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s8"
+      ],
+      "kind": "stated",
+      "explain": "Sentence s8 says his mother found him and had him whipped."
+     },
+     {
+      "skill": "words.non-literal@T5",
+      "prompt": "In the sentence about the 'little rare-ripe sort that are smarter at about five than ever after,' what does 'rare-ripe sort' mean?",
+      "answer": "Children who seem clever early but may not stay that way",
+      "lures": [
+       [
+        "Children who are born earlier than usual",
+        "literal"
+       ],
+       [
+        "Children who are rarely clever at all",
+        "opposite"
+       ],
+       [
+        "Children who help grow fruit for market",
+        "literal"
+       ]
+      ],
+      "evidence": [
+       "s6"
+      ],
+      "kind": "inferred",
+      "explain": "The phrase compares a child to fruit that ripens early, meaning he seems smart now but may not stay that way."
+     },
+     {
+      "skill": "details.key-details@T5",
+      "prompt": "According to the text, when was the new baby born?",
+      "answer": "On the 10th of March",
+      "lures": [
+       [
+        "On December 27th",
+        "word-match"
+       ],
+       [
+        "At about five years old",
+        "word-match"
+       ],
+       [
+        "A day or two before the letter was written",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "Sentence s1 directly states the baby was born on the 10th of March."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "His mother had him whipped.",
+      "evidence": [
+       "s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He gave his father a letter to read",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He ran off to the post office again",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He was sent to speak in court",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Lures mix unrelated details from later in the letter, making them plausible-sounding without careful reading."
+     },
+     {
+      "n": 2,
+      "choice": "Children who seem clever early but may not stay that way",
+      "evidence": [
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Children who help grow fruit for market",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Children who are born earlier than usual",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Children who are rarely clever at all",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The fruit-related lure plays on the literal meaning of 'rare-ripe' and could tempt a reader who doesn't infer the figurative sense from context."
+     },
+     {
+      "n": 3,
+      "choice": "On the 10th of March",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "On December 27th",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A day or two before the letter was written",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "At about five years old",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "The 'about five years old' choice is somewhat obviously wrong since it describes an age, not a birth date, and would strike most readers as an odd answer to a 'when was X born' question even without reading."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "lincoln-speeches-and-letters-t5-003#0",
+     "choice": "He gave his father a letter to read",
+     "confidence": 0.2,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "lincoln-speeches-and-letters-t5-003#1",
+     "choice": "Children who seem clever early but may not stay that way",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "lincoln-speeches-and-letters-t5-003#2",
+     "choice": "A day or two before the letter was written",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -239,102 +468,41 @@
   },
   "skills": [
    {
-    "skill": "characters.sequence-cause@T5",
+    "skill": "pov.author-vs-others@T5",
     "evidence": [
      "s8"
     ],
-    "why": "The text shows a clear cause (Bob was lost) and effect (his mother found him and had him whipped)."
-   },
-   {
-    "skill": "words.non-literal@T5",
-    "evidence": [
-     "s6"
-    ],
-    "why": "The phrase 'rare-ripe sort' is a figure of speech describing children who seem clever early but may not stay that way."
-   },
-   {
-    "skill": "details.key-details@T5",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The text states plainly when the new baby was born, a clear detail readers can locate."
+    "why": "Sentence 8 reports what a messenger says about Bob and then gives what the author finds, so a reader can tell the two accounts apart."
    }
   ],
   "questions": [
    {
-    "skill": "characters.sequence-cause@T5",
-    "prompt": "According to the text, what happened right after Bob was found?",
-    "answer": "His mother had him whipped.",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the messenger's news about Bob differ from the situation the author finds when he reaches the house?",
+    "answer": "The messenger says Bob is lost, but by then his mother has already found him.",
     "lures": [
      [
-      "He ran off to the post office again",
-      "word-match"
+      "The messenger says Bob was whipped, but the author learns he was only lost.",
+      "reversed"
      ],
      [
-      "He gave his father a letter to read",
+      "The messenger says Bob ran away, but the author finds him hiding at the house.",
       "plausible"
      ],
      [
-      "He was sent to speak in court",
-      "other-character"
+      "The messenger says Bob is lost, and the author finds him himself at the house.",
+      "half-right"
      ]
     ],
     "evidence": [
      "s8"
     ],
     "kind": "stated",
-    "explain": "Sentence s8 says his mother found him and had him whipped."
-   },
-   {
-    "skill": "words.non-literal@T5",
-    "prompt": "In the sentence about the 'little rare-ripe sort that are smarter at about five than ever after,' what does 'rare-ripe sort' mean?",
-    "answer": "Children who seem clever early but may not stay that way",
-    "lures": [
-     [
-      "Children who are born earlier than usual",
-      "literal"
-     ],
-     [
-      "Children who are rarely clever at all",
-      "opposite"
-     ],
-     [
-      "Children who help grow fruit for market",
-      "literal"
-     ]
-    ],
-    "evidence": [
-     "s6"
-    ],
-    "kind": "inferred",
-    "explain": "The phrase compares a child to fruit that ripens early, meaning he seems smart now but may not stay that way."
-   },
-   {
-    "skill": "details.key-details@T5",
-    "prompt": "According to the text, when was the new baby born?",
-    "answer": "On the 10th of March",
-    "lures": [
-     [
-      "On December 27th",
-      "word-match"
-     ],
-     [
-      "At about five years old",
-      "word-match"
-     ],
-     [
-      "A day or two before the letter was written",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "Sentence s1 directly states the baby was born on the 10th of March."
+    "explain": "Sentence 8 says a messenger reported Bob lost, but his mother had already found him by the time the author arrived."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -342,88 +510,38 @@
    "effort": "medium"
   },
   "reviewer": {
-   "model": "sonnet",
+   "model": "opus",
    "effort": "medium"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Public-domain letters about family life and a first speech in the House. The mention of a child being whipped is brief, matter-of-fact, and historical, so it suits ages 11-14. The passage joins two separate letters without marking the break, which could briefly confuse readers, but the question uses only the first.",
   "questions": [
    {
     "n": 1,
-    "choice": "His mother had him whipped.",
+    "choice": "The messenger says Bob is lost, but by then his mother has already found him.",
     "evidence": [
      "s8"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "He gave his father a letter to read",
+      "choice": "The messenger says Bob ran away, but the author finds him hiding at the house.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He ran off to the post office again",
+      "choice": "The messenger says Bob was whipped, but the author learns he was only lost.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "He was sent to speak in court",
+      "choice": "The messenger says Bob is lost, and the author finds him himself at the house.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Lures mix unrelated details from later in the letter, making them plausible-sounding without careful reading."
-   },
-   {
-    "n": 2,
-    "choice": "Children who seem clever early but may not stay that way",
-    "evidence": [
-     "s6"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Children who help grow fruit for market",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Children who are born earlier than usual",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Children who are rarely clever at all",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The fruit-related lure plays on the literal meaning of 'rare-ripe' and could tempt a reader who doesn't infer the figurative sense from context."
-   },
-   {
-    "n": 3,
-    "choice": "On the 10th of March",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "On December 27th",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "A day or two before the letter was written",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "At about five years old",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": "The 'about five years old' choice is somewhat obviously wrong since it describes an age, not a birth date, and would strike most readers as an odd answer to a 'when was X born' question even without reading."
+    "note": "s8 states it directly: a messenger said Bob was lost, but by the time the author reached the house his mother had found him. Only choice 3 fits. Choice 1 gets the messenger's words wrong. Choice 2 reverses the facts. Choice 4 wrongly says the author found Bob. The question is really a literal detail-retrieval question about outdated news versus what actually happened. It does not contrast the author's viewpoint or attitude with someone else's, so it does not truly test pov.author-vs-others."
    }
   ]
  },
@@ -431,28 +549,10 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-003#0",
-   "choice": "He gave his father a letter to read",
-   "confidence": 0.2,
+   "choice": "The messenger says Bob is lost, and the author finds him himself at the house.",
+   "confidence": 0.25,
    "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "lincoln-speeches-and-letters-t5-003#1",
-   "choice": "Children who seem clever early but may not stay that way",
-   "confidence": 0.6,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "lincoln-speeches-and-letters-t5-003#2",
-   "choice": "A day or two before the letter was written",
-   "confidence": 0.3,
-   "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    }
   }

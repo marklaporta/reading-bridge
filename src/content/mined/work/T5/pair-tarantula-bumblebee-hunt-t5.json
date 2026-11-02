@@ -1,0 +1,484 @@
+{
+ "id": "pair-tarantula-bumblebee-hunt-t5",
+ "band": "T5",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.same-theme@T5",
+      "prompt": "How do Text A and Text B show that events can challenge an observer's expectations?",
+      "answer": "Text A describes a catching plan that fails to work as expected, while Text B describes repeated surprise at how quickly the bees die.",
+      "lures": [
+       [
+        "Text A describes a catching plan that works exactly as expected, while Text B describes surprise at how long the bees resist the spider.",
+        "opposite"
+       ],
+       [
+        "Text A describes a catching plan that fails to work as expected, while Text B describes repeated surprise at how often the bees escape.",
+        "half-right"
+       ],
+       [
+        "Text A describes surprise that a bee refuses to enter the burrow, while Text B describes surprise that a spider refuses to attack it.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s2",
+       "a-s3",
+       "a-s4",
+       "b-s4",
+       "b-s6",
+       "b-s7"
+      ],
+      "kind": "inferred",
+      "explain": "The spider does not respond as expected in Text A, and the bees' sudden deaths repeatedly surprise the observer in Text B."
+     },
+     {
+      "skill": "compare.same-theme@T5",
+      "prompt": "How do Text A and Text B develop the shared idea that strength does not guarantee safety?",
+      "answer": "Text A shows a powerful bee entering a trap without much hesitation, while Text B shows large bees dying quickly despite their strength.",
+      "lures": [
+       [
+        "Text A shows a powerful bee breaking free from its glass prison, while Text B shows large bees surviving attacks because of their strength.",
+        "opposite"
+       ],
+       [
+        "Text A shows a powerful bee entering a trap without much hesitation, while Text B shows large bees escaping by overpowering the attacking spider.",
+        "half-right"
+       ],
+       [
+        "Text A shows a powerful bee avoiding danger by recognizing a trap, while Text B shows large bees avoiding danger by staying outside burrows.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s6",
+       "a-s7",
+       "b-s4",
+       "b-s6",
+       "b-s8"
+      ],
+      "kind": "inferred",
+      "explain": "The powerful bee enters the arranged trap in Text A, while bees nearly as strong as the spider die quickly in Text B."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions have one text-supported answer and suit grades 6–8, though some distractors are weak because they introduce events absent from either text.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Text A describes a catching plan that fails to work as expected, while Text B describes repeated surprise at how quickly the bees die.",
+      "evidence": [
+       "a-s2",
+       "a-s3",
+       "a-s4",
+       "b-s6",
+       "b-s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A describes a catching plan that works exactly as expected, while Text B describes surprise at how long the bees resist the spider.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A describes a catching plan that fails to work as expected, while Text B describes repeated surprise at how often the bees escape.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A describes surprise that a bee refuses to enter the burrow, while Text B describes surprise that a spider refuses to attack it.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "The question compares how both texts develop a shared idea about expectations. The second choice may attract readers who confuse the two catching methods and assume strong bees resist longer. The third repeats the correct account of Text A, potentially attracting readers who neglect Text B. The fourth requires several unsupported reversals."
+     },
+     {
+      "n": 2,
+      "choice": "Text A shows a powerful bee entering a trap without much hesitation, while Text B shows large bees dying quickly despite their strength.",
+      "evidence": [
+       "a-s5",
+       "a-s6",
+       "a-s7",
+       "b-s4",
+       "b-s6",
+       "b-s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A shows a powerful bee entering a trap without much hesitation, while Text B shows large bees escaping by overpowering the attacking spider.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A shows a powerful bee breaking free from its glass prison, while Text B shows large bees surviving attacks because of their strength.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A shows a powerful bee avoiding danger by recognizing a trap, while Text B shows large bees avoiding danger by staying outside burrows.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The shared theme is supported by the baited apparatus in Text A and the rapid deaths of comparably strong bees in Text B. Careless readers could accept the second choice's correct first half, mistake movement out of the bottle for escape in the third, or attribute the spider's recognition of a trap to the bee in the fourth. None is absurd without reading, although the prompt itself helps eliminate choices portraying strength as protection."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Neither question has a defensible answer. In both questions, the first choice reverses Text A and Text B.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "",
+      "evidence": [
+       "a-s6",
+       "a-s7",
+       "b-s2",
+       "b-s3",
+       "b-s4"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "Text A describes a catching plan that fails to work as expected, while Text B describes repeated surprise at how quickly the bees die.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A describes a catching plan that works exactly as expected, while Text B describes surprise at how long the bees resist the spider.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A describes a catching plan that fails to work as expected, while Text B describes repeated surprise at how often the bees escape.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A describes surprise that a bee refuses to enter the burrow, while Text B describes surprise that a spider refuses to attack it.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "No choice can be selected accurately; all four are therefore assessed as unpicked. Text A describes repeated surprise at the bees' sudden deaths; Text B describes the failed grass imitation. The first choice would be correct if its text labels were exchanged. The fourth could tempt readers who confuse the spider's refusal to advance with a bee's refusal to enter. The language suits this age, and the prompt targets comparison of a shared theme, but the missing correct answer prevents valid assessment."
+     },
+     {
+      "n": 2,
+      "choice": "",
+      "evidence": [
+       "a-s6",
+       "a-s8",
+       "b-s5",
+       "b-s6",
+       "b-s7"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "Text A shows a powerful bee entering a trap without much hesitation, while Text B shows large bees dying quickly despite their strength.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A shows a powerful bee entering a trap without much hesitation, while Text B shows large bees escaping by overpowering the attacking spider.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A shows a powerful bee breaking free from its glass prison, while Text B shows large bees surviving attacks because of their strength.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A shows a powerful bee avoiding danger by recognizing a trap, while Text B shows large bees avoiding danger by staying outside burrows.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "No choice can be selected accurately; all four are therefore assessed as unpicked. Text A shows large bees dying instantly despite strength comparable to the spider's; Text B shows a powerful bee entering the baited burrow readily. The first choice would be correct if its text labels were exchanged. The fourth could tempt readers who attribute the spider's recognition of a trap to the bee. The language suits this age, and the prompt targets comparison of a shared theme, but the missing correct answer prevents valid assessment."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.same-theme@T5",
+    "prompt": "How do Text A and Text B present the risks faced by strong bees?",
+    "answer": "Text A shows a strong bee entering a trap; Text B shows strong bees dying in a sudden attack.",
+    "lures": [
+     [
+      "Text A shows a strong bee breaking free; Text B shows strong bees dying in a sudden attack.",
+      "close"
+     ],
+     [
+      "Text A shows a strong bee entering a trap; Text B shows strong bees escaping after a long fight.",
+      "half-right"
+     ],
+     [
+      "Text A shows a strong bee avoiding a trap; Text B shows strong bees driving away the attacking spider.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s5",
+     "a-s6",
+     "a-s7",
+     "b-s4",
+     "b-s6",
+     "b-s8"
+    ],
+    "kind": "inferred",
+    "explain": "The strong bee enters the baited burrow in Text A, while even large, strong bees die quickly in Text B."
+   },
+   {
+    "skill": "compare.same-theme@T5",
+    "prompt": "How do Text A and Text B show the author responding to results he did not expect?",
+    "answer": "In Text A, he changes a plan that fails; in Text B, he is surprised by how fast the bees die.",
+    "lures": [
+     [
+      "In Text A, he repeats a plan that fails; in Text B, he is surprised by how fast the bees die.",
+      "close"
+     ],
+     [
+      "In Text A, he changes a plan that fails; in Text B, he is surprised that the bees win their fights.",
+      "half-right"
+     ],
+     [
+      "In Text A, he gives up trying to catch spiders; in Text B, he is surprised that the spider avoids fighting.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s2",
+     "a-s3",
+     "a-s5",
+     "b-s6",
+     "b-s7",
+     "b-s8"
+    ],
+    "kind": "inferred",
+    "explain": "Text A links a failed attempt to a new method, while Text B links swift deaths to repeated surprise."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Both questions have one defensible answer and suit grades 6–8. Some distractors are stronger than others.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A shows a strong bee entering a trap; Text B shows strong bees dying in a sudden attack.",
+    "evidence": [
+     "a-s6",
+     "a-s7",
+     "b-s2",
+     "b-s4",
+     "b-s6",
+     "b-s8"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A shows a strong bee avoiding a trap; Text B shows strong bees driving away the attacking spider.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A shows a strong bee breaking free; Text B shows strong bees dying in a sudden attack.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A shows a strong bee entering a trap; Text B shows strong bees escaping after a long fight.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The shared theme is that strength does not keep bees safe. Leaving the bottle for the burrow could be misread as breaking free. The other distractors invent successful resistance or escape."
+   },
+   {
+    "n": 2,
+    "choice": "In Text A, he changes a plan that fails; in Text B, he is surprised by how fast the bees die.",
+    "evidence": [
+     "a-s2",
+     "a-s3",
+     "a-s5",
+     "a-s6",
+     "b-s6",
+     "b-s7"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "In Text A, he gives up trying to catch spiders; in Text B, he is surprised that the spider avoids fighting.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "In Text A, he repeats a plan that fails; in Text B, he is surprised by how fast the bees die.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, he changes a plan that fails; in Text B, he is surprised that the bees win their fights.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The question compares responses to unexpected outcomes across both texts. Because both plans in Text A use bee sounds, a careless reader could mistake the new method for repetition. The other distractors lack a convincing textual basis."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "Neither question offers a correct answer. Both appear to reverse Text A and Text B in the intended answer.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s2",
+     "a-s6",
+     "a-s8",
+     "b-s5",
+     "b-s6",
+     "b-s7"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A shows a strong bee entering a trap; Text B shows strong bees dying in a sudden attack.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A shows a strong bee avoiding a trap; Text B shows strong bees driving away the attacking spider.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A shows a strong bee breaking free; Text B shows strong bees dying in a sudden attack.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A shows a strong bee entering a trap; Text B shows strong bees escaping after a long fight.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "No choice is defensible, so none is selected. Text A shows strong bees dying almost instantly in the spider's attack; Text B shows a strong bee entering a burrow through the author's baited apparatus. The first choice reverses these events. The wording suits the age range, and the comparison concerns a shared theme, but the choices need correction."
+   },
+   {
+    "n": 2,
+    "choice": "",
+    "evidence": [
+     "a-s6",
+     "a-s7",
+     "b-s2",
+     "b-s3",
+     "b-s4",
+     "b-s5",
+     "b-s6"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "In Text A, he changes a plan that fails; in Text B, he is surprised by how fast the bees die.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, he gives up trying to catch spiders; in Text B, he is surprised that the spider avoids fighting.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "In Text A, he repeats a plan that fails; in Text B, he is surprised by how fast the bees die.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "In Text A, he changes a plan that fails; in Text B, he is surprised that the bees win their fights.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "No choice is defensible, so none is selected. Text A describes renewed surprise at the bees' sudden deaths; Text B describes replacing an unsuccessful catching method with live-bee bait. The first choice reverses the texts. The third may tempt readers who confuse repeated observations with repeated failure and also swap the texts. The wording is age appropriate, and the prompt compares responses to unexpected results, but the choices need correction."
+   }
+  ]
+ },
+ "done": true
+}

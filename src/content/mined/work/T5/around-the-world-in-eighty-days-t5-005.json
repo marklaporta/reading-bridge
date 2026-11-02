@@ -1,6 +1,9 @@
 {
  "id": "around-the-world-in-eighty-days-t5-005",
  "band": "T5",
+ "force": [
+  "pov.author-vs-others@T5"
+ ],
  "previous": [
   {
    "writer": {
@@ -233,6 +236,236 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T5",
+      "evidence": [
+       "s9"
+      ],
+      "why": "The text states a specific time the elephant stopped, giving a clear factual detail to ask about."
+     },
+     {
+      "skill": "characters.sequence-cause@T5",
+      "evidence": [
+       "s4"
+      ],
+      "why": "The text gives a stated reason (safety) for the guide's choice to avoid villages, supporting a cause-and-effect question."
+     },
+     {
+      "skill": "infer.figure-out@T5",
+      "evidence": [
+       "s8",
+       "s12"
+      ],
+      "why": "The elephant's sudden stop and the Parsee's careful listening to a murmur hint at danger the text does not state outright."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T5",
+      "prompt": "According to the text, what time did the elephant suddenly stop?",
+      "answer": "Four o'clock",
+      "lures": [
+       [
+        "Six in the morning",
+        "other-character"
+       ],
+       [
+        "Two o'clock",
+        "close"
+       ],
+       [
+        "Noon",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s9"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 9 states directly that 'it was then four o'clock' right after the elephant stopped."
+     },
+     {
+      "skill": "characters.sequence-cause@T5",
+      "prompt": "Why did the guide avoid inhabited places during the journey?",
+      "answer": "He thought it was safer to travel through open country",
+      "lures": [
+       [
+        "He thought open country was more dangerous than villages",
+        "opposite"
+       ],
+       [
+        "Sir Francis insisted on avoiding villages",
+        "other-character"
+       ],
+       [
+        "He wanted to avoid paying tolls in towns",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 4 says the guide avoided inhabited places because he thought it safer to keep to open country."
+     },
+     {
+      "skill": "infer.figure-out@T5",
+      "prompt": "What does the Parsee's careful listening to the murmur in sentence 12 suggest?",
+      "answer": "Something unusual or possibly dangerous may be nearby",
+      "lures": [
+       [
+        "The guide is certain nothing is wrong",
+        "opposite"
+       ],
+       [
+        "The elephant is thirsty and wants water",
+        "plausible"
+       ],
+       [
+        "The Parsee hears Sir Francis calling him",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s8",
+       "s12"
+      ],
+      "kind": "inferred",
+      "explain": "The elephant's sudden stop plus the Parsee's careful listening to an unexplained murmur imply he senses a possible threat, though the text never says so directly."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Four o'clock",
+      "evidence": [
+       "s8",
+       "s9"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Noon",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Two o'clock",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Six in the morning",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Clear factual detail; all distractors are real times from the text."
+     },
+     {
+      "n": 2,
+      "choice": "He thought it was safer to travel through open country",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He wanted to avoid paying tolls in towns",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "He thought open country was more dangerous than villages",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Sir Francis insisted on avoiding villages",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Directly stated in s4; the correct choice paraphrases it, the opposite-direction lure is well constructed."
+     },
+     {
+      "n": 3,
+      "choice": "Something unusual or possibly dangerous may be nearby",
+      "evidence": [
+       "s8",
+       "s12"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The guide is certain nothing is wrong",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The elephant is thirsty and wants water",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The Parsee hears Sir Francis calling him",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "Valid inference from the restless elephant stopping and attentive listening."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "around-the-world-in-eighty-days-t5-005#0",
+     "choice": "Noon",
+     "confidence": 0.15,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "around-the-world-in-eighty-days-t5-005#1",
+     "choice": "He thought it was safer to travel through open country",
+     "confidence": 0.25,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "around-the-world-in-eighty-days-t5-005#2",
+     "choice": "Something unusual or possibly dangerous may be nearby",
+     "confidence": 0.6,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -242,104 +475,41 @@
   },
   "skills": [
    {
-    "skill": "details.key-details@T5",
-    "evidence": [
-     "s9"
-    ],
-    "why": "The text states a specific time the elephant stopped, giving a clear factual detail to ask about."
-   },
-   {
-    "skill": "characters.sequence-cause@T5",
+    "skill": "pov.author-vs-others@T5",
     "evidence": [
      "s4"
     ],
-    "why": "The text gives a stated reason (safety) for the guide's choice to avoid villages, supporting a cause-and-effect question."
-   },
-   {
-    "skill": "infer.figure-out@T5",
-    "evidence": [
-     "s8",
-     "s12"
-    ],
-    "why": "The elephant's sudden stop and the Parsee's careful listening to a murmur hint at danger the text does not state outright."
+    "why": "Sentence s4 reports the guide's thinking that open country is safer, so a reader can tell the guide's view from the narrator's."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T5",
-    "prompt": "According to the text, what time did the elephant suddenly stop?",
-    "answer": "Four o'clock",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view is it that keeping to the open country is safer than passing through inhabited places?",
+    "answer": "The guide's own idea",
     "lures": [
      [
-      "Six in the morning",
+      "Mr. Fogg's private opinion",
       "other-character"
      ],
      [
-      "Two o'clock",
-      "close"
-     ],
-     [
-      "Noon",
-      "other-character"
-     ]
-    ],
-    "evidence": [
-     "s9"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 9 states directly that 'it was then four o'clock' right after the elephant stopped."
-   },
-   {
-    "skill": "characters.sequence-cause@T5",
-    "prompt": "Why did the guide avoid inhabited places during the journey?",
-    "answer": "He thought it was safer to travel through open country",
-    "lures": [
-     [
-      "He thought open country was more dangerous than villages",
-      "opposite"
-     ],
-     [
-      "Sir Francis insisted on avoiding villages",
+      "Sir Francis's advice to the guide",
       "other-character"
      ],
      [
-      "He wanted to avoid paying tolls in towns",
-      "plausible"
+      "The narrator's view, given as plain fact",
+      "reversed"
      ]
     ],
     "evidence": [
      "s4"
     ],
     "kind": "stated",
-    "explain": "Sentence 4 says the guide avoided inhabited places because he thought it safer to keep to open country."
-   },
-   {
-    "skill": "infer.figure-out@T5",
-    "prompt": "What does the Parsee's careful listening to the murmur in sentence 12 suggest?",
-    "answer": "Something unusual or possibly dangerous may be nearby",
-    "lures": [
-     [
-      "The guide is certain nothing is wrong",
-      "opposite"
-     ],
-     [
-      "The elephant is thirsty and wants water",
-      "plausible"
-     ],
-     [
-      "The Parsee hears Sir Francis calling him",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s8",
-     "s12"
-    ],
-    "kind": "inferred",
-    "explain": "The elephant's sudden stop plus the Parsee's careful listening to an unexplained murmur imply he senses a possible threat, though the text never says so directly."
+    "explain": "Sentence s4 says the guide avoided inhabited places 'thinking it safer' to keep to open country, so this is the guide's view."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -357,33 +527,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "Four o'clock",
-    "evidence": [
-     "s8",
-     "s9"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Noon",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Two o'clock",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Six in the morning",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Clear factual detail; all distractors are real times from the text."
-   },
-   {
-    "n": 2,
-    "choice": "He thought it was safer to travel through open country",
+    "choice": "The guide's own idea",
     "evidence": [
      "s4"
     ],
@@ -392,45 +536,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He wanted to avoid paying tolls in towns",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "He thought open country was more dangerous than villages",
+      "choice": "Mr. Fogg's private opinion",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Sir Francis insisted on avoiding villages",
+      "choice": "The narrator's view, given as plain fact",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Sir Francis's advice to the guide",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Directly stated in s4; the correct choice paraphrases it, the opposite-direction lure is well constructed."
-   },
-   {
-    "n": 3,
-    "choice": "Something unusual or possibly dangerous may be nearby",
-    "evidence": [
-     "s8",
-     "s12"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "The guide is certain nothing is wrong",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The elephant is thirsty and wants water",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The Parsee hears Sir Francis calling him",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": "Valid inference from the restless elephant stopping and attentive listening."
+    "note": "In s4, 'thinking it safer' tells us the idea belongs to the guide. The narrator only reports the guide's reasoning and does not state it as plain fact. This makes the narrator option a good lure that tests the skill, while still leaving only one defensible answer. Nothing in the passage connects Mr. Fogg or Sir Francis to this decision."
    }
   ]
  },
@@ -438,26 +556,8 @@
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-005#0",
-   "choice": "Noon",
-   "confidence": 0.15,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "around-the-world-in-eighty-days-t5-005#1",
-   "choice": "He thought it was safer to travel through open country",
-   "confidence": 0.25,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "around-the-world-in-eighty-days-t5-005#2",
-   "choice": "Something unusual or possibly dangerous may be nearby",
-   "confidence": 0.6,
+   "choice": "The guide's own idea",
+   "confidence": 0.4,
    "model": {
     "model": "sonnet",
     "effort": "low"

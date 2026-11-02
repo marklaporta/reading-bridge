@@ -1,0 +1,277 @@
+{
+ "id": "pair-deceptive-appearances-t5",
+ "band": "T5",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.same-theme@T5",
+      "prompt": "How do Text A and Text B develop the idea that appearances can mislead?",
+      "answer": "Text A presents a detective's general claim about honest faces; Text B shows hidden money overturning a character's belief about a beggar.",
+      "lures": [
+       [
+        "Text A presents a detective learning to trust honest faces; Text B shows hidden money confirming a character's earlier belief about a beggar.",
+        "opposite"
+       ],
+       [
+        "Text A presents a detective's general claim about honest faces; Text B shows a character proving that a beggar stole his hidden money.",
+        "half-right"
+       ],
+       [
+        "Text A presents a detective's doubts about judging honest faces; Text B shows hidden money making a character less suspicious of a beggar.",
+        "reversed"
+       ]
+      ],
+      "evidence": [
+       "a-s6",
+       "a-s7",
+       "a-s9",
+       "b-s1",
+       "b-s2",
+       "b-s4"
+      ],
+      "kind": "inferred",
+      "explain": "The detective claims that great robbers look honest, while the beggar's gold reveals that Robin underestimated how much money he had."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The question has one defensible answer and suits readers aged 11–14.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Text A presents a detective's general claim about honest faces; Text B shows hidden money overturning a character's belief about a beggar.",
+      "evidence": [
+       "a-s7",
+       "a-s9",
+       "b-s1",
+       "b-s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A presents a detective's doubts about judging honest faces; Text B shows hidden money making a character less suspicious of a beggar.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A presents a detective learning to trust honest faces; Text B shows hidden money confirming a character's earlier belief about a beggar.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A presents a detective's general claim about honest faces; Text B shows a character proving that a beggar stole his hidden money.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The correct choice compares a general statement about deceptive appearances with an event exposing a mistaken assumption. Robin expects a few pennies but discovers ten golden pounds. The first distractor could tempt readers who confuse the consul's doubts with Fix's views and misread Robin's laughter as reduced suspicion. The second distractor contradicts both passages without a strong textual lure. The last distractor turns Robin's accusation in b-s4 into proof that the passage never supplies."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "No choice is defensible: every choice reverses the texts. The beggar appears in Text A; the detective appears in Text B.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "",
+      "evidence": [
+       "a-s1",
+       "a-s2",
+       "a-s4",
+       "b-s7",
+       "b-s9"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A presents a detective's doubts about judging honest faces; Text B shows hidden money making a character less suspicious of a beggar.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A presents a detective's general claim about honest faces; Text B shows hidden money overturning a character's belief about a beggar.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A presents a detective learning to trust honest faces; Text B shows hidden money confirming a character's earlier belief about a beggar.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A presents a detective's general claim about honest faces; Text B shows a character proving that a beggar stole his hidden money.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "No choice selected because none is correct. The question targets comparison of a shared theme and uses suitable language, but its choices prevent a valid answer. In Text A, hidden wealth overturns Robin's belief that the beggar has only a few pennies. In Text B, Fix claims that great robbers resemble honest people. Swapping the text labels in the second choice would supply a defensible answer. Robin suspects dishonesty but does not prove theft."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.same-theme@T5",
+    "prompt": "How do Text A and Text B show that looks can mislead?",
+    "answer": "Text A says skilled thieves can look honest; Text B shows that a beggar has more money than Robin thinks.",
+    "lures": [
+     [
+      "Text A says skilled thieves can look honest; Text B shows that a beggar has as little money as Robin thinks.",
+      "half-right"
+     ],
+     [
+      "Text A says a thief's face gives him away; Text B shows that a beggar has more money than Robin thinks.",
+      "close"
+     ],
+     [
+      "Text A says money makes thieves seem honest; Text B shows that fine clothes make Robin think a beggar is rich.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s7",
+     "a-s8",
+     "b-s1",
+     "b-s2"
+    ],
+    "kind": "inferred",
+    "explain": "Fix claims that great robbers look honest, while Robin discovers that the beggar carries gold instead of just a few pennies."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The question has one defensible answer and asks readers to compare a shared theme across the texts.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A says skilled thieves can look honest; Text B shows that a beggar has more money than Robin thinks.",
+    "evidence": [
+     "a-s7",
+     "a-s9",
+     "b-s1",
+     "b-s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A says money makes thieves seem honest; Text B shows that fine clothes make Robin think a beggar is rich.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A says skilled thieves can look honest; Text B shows that a beggar has as little money as Robin thinks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A says a thief's face gives him away; Text B shows that a beggar has more money than Robin thinks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The wording suits grades 6–8 and tests comparison of a shared theme. The first distractor invents explanations with little textual support. The second could tempt readers who retain Robin's initial assumption but miss the revelation. The fourth could tempt readers who misread Fix's remarks about rascally faces."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "No choice correctly assigns the evidence to the two texts.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s1",
+     "a-s2",
+     "b-s7"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A says money makes thieves seem honest; Text B shows that fine clothes make Robin think a beggar is rich.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A says skilled thieves can look honest; Text B shows that a beggar has more money than Robin thinks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A says skilled thieves can look honest; Text B shows that a beggar has as little money as Robin thinks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A says a thief's face gives him away; Text B shows that a beggar has more money than Robin thinks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice is defensible, so none is selected. Text A shows that the beggar has more money than Robin expects; Text B presents Fix's claim that great robbers resemble honest people. Choice 2 reverses the texts. Choice 3 also mistakes Robin's initial expectation for the outcome. Choice 4 also misrepresents the discussion of faces. The wording suits the age group, and the prompt targets comparison of a shared theme, but the choices prevent a valid answer."
+   }
+  ]
+ },
+ "done": true
+}

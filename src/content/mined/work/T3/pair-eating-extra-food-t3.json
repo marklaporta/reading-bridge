@@ -1,0 +1,455 @@
+{
+ "id": "pair-eating-extra-food-t3",
+ "band": "T3",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T3",
+      "prompt": "What do Text A and Text B both show about eating?",
+      "answer": "An animal eats a lot of food.",
+      "lures": [
+       [
+        "An animal shares his food with a friend.",
+        "plausible"
+       ],
+       [
+        "An animal saves his food in a basket.",
+        "word-match"
+       ],
+       [
+        "An animal stops eating when he feels sleepy.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s4",
+       "a-s5",
+       "b-s6",
+       "b-s7",
+       "b-s8"
+      ],
+      "kind": "inferred",
+      "explain": "The Mouse eats until his middle grows, and Johnny Chuck keeps eating to last through winter."
+     },
+     {
+      "skill": "compare.two-texts@T3",
+      "prompt": "How does eating differ between Text A and Text B?",
+      "answer": "Text A shows trouble; Text B shows getting ready for winter.",
+      "lures": [
+       [
+        "Text A shows sharing food; Text B shows hiding food for winter.",
+        "plausible"
+       ],
+       [
+        "Text A shows easing hunger; Text B shows waking up for spring.",
+        "half-right"
+       ],
+       [
+        "Text A shows enjoying food; Text B shows saving food for friends.",
+        "half-right"
+       ]
+      ],
+      "evidence": [
+       "a-s4",
+       "a-s5",
+       "a-s7",
+       "a-s8",
+       "b-s4",
+       "b-s6",
+       "b-s8"
+      ],
+      "kind": "inferred",
+      "explain": "Eating leaves the Mouse stuck, while Johnny Chuck eats to get ready for winter."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions have one defensible answer, use age-appropriate language, and require comparing the texts. Question 2 has weak distractors.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "An animal eats a lot of food.",
+      "evidence": [
+       "a-s4",
+       "a-s5",
+       "b-s6",
+       "b-s7",
+       "b-s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "An animal shares his food with a friend.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "An animal stops eating when he feels sleepy.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "An animal saves his food in a basket.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Johnny confirms that he is trying to eat enough for winter. His sleepy yawn could tempt a careless reader to choose stopping; the basket could tempt a reader to confuse eating with storing food."
+     },
+     {
+      "n": 2,
+      "choice": "Text A shows trouble; Text B shows getting ready for winter.",
+      "evidence": [
+       "a-s7",
+       "a-s8",
+       "b-s4",
+       "b-s6",
+       "b-s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A shows enjoying food; Text B shows saving food for friends.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A shows sharing food; Text B shows hiding food for winter.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A shows easing hunger; Text B shows waking up for spring.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "The Mouse becomes trapped and uncomfortable; Johnny eats to prepare for winter. Although some distractors contain a supported detail, their claims about sharing, saving for friends, hiding food, or waking for spring make them weak misreadings of these excerpts."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Question 2 has no defensible answer choice.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "An animal eats a lot of food.",
+      "evidence": [
+       "a-s6",
+       "a-s7",
+       "a-s8",
+       "b-s4",
+       "b-s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "An animal shares his food with a friend.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "An animal stops eating when he feels sleepy.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "An animal saves his food in a basket.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Johnny confirms that he is trying to eat enough to last all winter; the Mouse eats until his middle grows much larger. The sleepy distractor reverses Johnny's action, and the basket distractor confuses finding and eating corn with saving it."
+     },
+     {
+      "n": 2,
+      "choice": "",
+      "evidence": [],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "Text A shows enjoying food; Text B shows saving food for friends.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A shows sharing food; Text B shows hiding food for winter.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A shows easing hunger; Text B shows waking up for spring.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A shows trouble; Text B shows getting ready for winter.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "No choice is supported, so none is selected. The last choice reverses the texts: Text A shows eating to get ready for winter (a-s4, a-s6, a-s8), while Text B shows overeating causing discomfort and difficulty escaping (b-s4 through b-s8). The wording suits grade 3, but the missing correct answer prevents a valid assessment of comparison."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T3",
+    "prompt": "Why do the animals eat in Text A and Text B?",
+    "answer": "Text A's Mouse is hungry; Text B's Johnny plans for winter.",
+    "lures": [
+     [
+      "Text A's Mouse is cold; Text B's Johnny plans for winter.",
+      "plausible"
+     ],
+     [
+      "Text A's Mouse is hungry; Text B's Johnny wants to impress Peter.",
+      "half-right"
+     ],
+     [
+      "Text A's Mouse feels bored; Text B's Johnny wants to stay awake.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s1",
+     "b-s4",
+     "b-s6",
+     "b-s8"
+    ],
+    "kind": "stated",
+    "explain": "The Mouse is called hungry, and Johnny says he is eating enough to last all winter."
+   },
+   {
+    "skill": "compare.two-texts@T3",
+    "prompt": "What do the animals do in Text A and Text B?",
+    "answer": "Text A's Mouse tries to leave; Text B's Johnny keeps eating.",
+    "lures": [
+     [
+      "Text A's Mouse falls asleep; Text B's Johnny stops eating.",
+      "plausible"
+     ],
+     [
+      "Text A's Mouse tries to leave; Text B's Johnny shares food.",
+      "half-right"
+     ],
+     [
+      "Text A's Mouse saves corn; Text B's Johnny looks for food.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s6",
+     "a-s7",
+     "b-s7",
+     "b-s8"
+    ],
+    "kind": "stated",
+    "explain": "The Mouse tries to get out of the basket, while Johnny begins eating again."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Both questions have one text-supported answer and suit grade 3 readers, though several distractors are weak as tempting misreadings.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A's Mouse is hungry; Text B's Johnny plans for winter.",
+    "evidence": [
+     "a-s1",
+     "b-s6",
+     "b-s8"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A's Mouse is cold; Text B's Johnny plans for winter.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A's Mouse feels bored; Text B's Johnny wants to stay awake.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A's Mouse is hungry; Text B's Johnny wants to impress Peter.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "Tests comparison of reasons for eating across texts. Johnny confirms that he is eating enough to last all winter. A careless reader might transfer the winter context to the Mouse and assume he is cold. Boredom and impressing Peter lack supporting clues."
+   },
+   {
+    "n": 2,
+    "choice": "Text A's Mouse tries to leave; Text B's Johnny keeps eating.",
+    "evidence": [
+     "a-s6",
+     "b-s7"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A's Mouse tries to leave; Text B's Johnny shares food.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A's Mouse falls asleep; Text B's Johnny stops eating.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A's Mouse saves corn; Text B's Johnny looks for food.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "Tests comparison of actions across texts. The sleep distractor could tempt a reader who misattributes Johnny's sleepiness to the Mouse and overlooks Johnny beginning to eat again. Sharing food, saving corn, and searching for food lack supporting clues."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "Both questions reverse the animals' text assignments in every choice. Johnny Chuck is in Text A; the Mouse is in Text B. Neither question has a defensible answer.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s6",
+     "a-s8",
+     "b-s1"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A's Mouse is cold; Text B's Johnny plans for winter.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A's Mouse feels bored; Text B's Johnny wants to stay awake.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A's Mouse is hungry; Text B's Johnny plans for winter.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A's Mouse is hungry; Text B's Johnny wants to impress Peter.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "No choice can be selected as written. Johnny eats to prepare for winter in Text A; the Mouse is hungry in Text B. Choice 3 gives these reasons but reverses the text assignments, making it tempting to a careless reader. The language suits grade 3, and the question targets comparison across texts."
+   },
+   {
+    "n": 2,
+    "choice": "",
+    "evidence": [
+     "a-s7",
+     "b-s6",
+     "b-s7"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A's Mouse tries to leave; Text B's Johnny shares food.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A's Mouse falls asleep; Text B's Johnny stops eating.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A's Mouse saves corn; Text B's Johnny looks for food.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A's Mouse tries to leave; Text B's Johnny keeps eating.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice can be selected as written. Johnny keeps eating in Text A; the Mouse tries to leave in Text B. Choice 4 gives these actions but reverses the text assignments. Choice 2 could tempt a reader who confuses the animals and mistakes Johnny's sleepy yawn for falling asleep and stopping eating. The language suits grade 3, and the question targets comparison across texts."
+   }
+  ]
+ },
+ "done": true
+}

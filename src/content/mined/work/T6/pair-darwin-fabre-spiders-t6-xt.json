@@ -226,6 +226,288 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.cross-text@T6",
+      "prompt": "Based on Text B, how would the author of Text B most likely respond to the claim in the seventh sentence of Text A?",
+      "answer": "By agreeing, since Text B also shows a spider moving along a single floating thread",
+      "lures": [
+       [
+        "By disagreeing, since Text B shows a spider carried along on a tangled mass of silk",
+        "opposite"
+       ],
+       [
+        "By disagreeing, since Text B shows a spider that stays on its branch and never rises",
+        "plausible"
+       ],
+       [
+        "By agreeing, since Text B shows that each thread is firmly fixed at both of its ends",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "a-s7",
+       "b-s1",
+       "b-s3",
+       "b-s8"
+      ],
+      "kind": "inferred",
+      "explain": "Text A says the spider arrives on a single thread, and Text B shows a spider climbing one floating thread that usually reaches the ceiling."
+     },
+     {
+      "skill": "compare.cross-text@T6",
+      "prompt": "Based on Text A, how would the author of Text A most likely respond to the claim in the second sentence of Text B?",
+      "answer": "By agreeing, since Text A describes tiny spiders carried on threads far out to sea",
+      "lures": [
+       [
+        "By disagreeing, since Text A says the spiders reached the ship only on thick tangled webs",
+        "opposite"
+       ],
+       [
+        "By disagreeing, since Text A says the spiders were too heavy to ride on silk",
+        "plausible"
+       ],
+       [
+        "By agreeing, since Text A says the ship's rigging was coated with the web of spiders",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "b-s2",
+       "a-s4",
+       "a-s5",
+       "a-s7"
+      ],
+      "kind": "inferred",
+      "explain": "Text A reports spiders a tenth of an inch long arriving on single threads sixty miles from land, which supports Text B's point that a long thread can hold a spider's weight."
+     },
+     {
+      "skill": "compare.cross-text@T6",
+      "prompt": "Based on Text B, how would the author of Text B most likely respond to the explanation in the eighth sentence of Text A?",
+      "answer": "It fits, since Text B shows threads falling loose and being left behind by other spiders",
+      "lures": [
+       [
+        "It conflicts, since Text B shows each spider gathers up its thread after it climbs",
+        "plausible"
+       ],
+       [
+        "It conflicts, since Text B shows a spider weaving a thick mass of silk before it rises",
+        "opposite"
+       ],
+       [
+        "It fits, since Text B shows a spider holding still once its thread is balanced in the air",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "a-s8",
+       "b-s6",
+       "b-s7"
+      ],
+      "kind": "inferred",
+      "explain": "Text A says the web mass comes from single threads tangling, and Text B shows threads falling back and threads left by earlier spiders, which would pile up and tangle."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "swap": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both are public-domain natural-history passages on spiders travelling by silk, which suits grade 9–10. Words like 'flocculent', 'ascensional' and 'beastie' are harder, but the context makes them clear enough for this age.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "By agreeing, since Text B also shows a spider moving along a single floating thread",
+      "evidence": [
+       "a-s7",
+       "b-s1",
+       "b-s3",
+       "b-s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "By agreeing, since Text B shows that each thread is firmly fixed at both of its ends",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "By disagreeing, since Text B shows a spider that stays on its branch and never rises",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "By disagreeing, since Text B shows a spider carried along on a tangled mass of silk",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Text A says the spider sits on a single thread, not the tangled mass. Text B shows the spider climbing a single thread that floats free and is fixed only at the lower end (b-s1). The 'fixed at both ends' lure is directly contradicted by b-s1. The 'never rises' lure is contradicted by b-s8, which says the ceiling is usually reached. The 'tangled mass' lure has no support in Text B. One gap: the prompt points to the 'seventh sentence', but students won't see sentence ids, so they have to count sentences. This works but is slightly fiddly."
+     },
+     {
+      "n": 2,
+      "choice": "By agreeing, since Text A describes tiny spiders carried on threads far out to sea",
+      "evidence": [
+       "b-s2",
+       "a-s4",
+       "a-s5",
+       "a-s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "By disagreeing, since Text A says the spiders reached the ship only on thick tangled webs",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "By disagreeing, since Text A says the spiders were too heavy to ride on silk",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "By agreeing, since Text A says the ship's rigging was coated with the web of spiders",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "b-s2 says a thread of fair length can bear the tiny spider's weight. Text A supports this: very small spiders (a-s5) arrived sixty miles from land (a-s4), seated on single threads (a-s7). The 'rigging was coated' lure is true to a-s1 but only shows that webs reached the ship. It says nothing about threads carrying a spider's weight, so it is a relevance lure and is clearly weaker. The 'tangled webs' lure is contradicted by a-s7. The 'too heavy' lure is contradicted by a-s5 to a-s7."
+     },
+     {
+      "n": 3,
+      "choice": "It fits, since Text B shows threads falling loose and being left behind by other spiders",
+      "evidence": [
+       "a-s8",
+       "b-s6",
+       "b-s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It conflicts, since Text B shows each spider gathers up its thread after it climbs",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It fits, since Text B shows a spider holding still once its thread is balanced in the air",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It conflicts, since Text B shows a spider weaving a thick mass of silk before it rises",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "a-s8 explains the flocculent mass as single threads getting tangled together. Text B shows threads falling (b-s6) and spiders reusing leftover threads 'the work of those who have gone before' (b-s7). That means loose single threads pile up, which fits Darwin's explanation. It is an inference, but a reasonable one under 'most likely respond'. The 'holding still' lure is accurate to b-s4 but has nothing to do with how the tangled mass forms. The 'gathers up its thread' lure is unsupported, and b-s7 implies threads are left behind. The 'thick mass' lure is unsupported, since Text B describes only single threads."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": true,
+    "appropriateNote": "Both passages are suitable for ages 14-16. Words like 'ascensional' and 'flocculent' are hard but can be worked out from context.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "By agreeing, since Text B also shows a spider moving along a single floating thread",
+      "evidence": [
+       "a-s7",
+       "a-s1",
+       "b-s7",
+       "b-s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "By agreeing, since Text B shows that each thread is firmly fixed at both of its ends",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "By disagreeing, since Text B shows a spider that stays on its branch and never rises",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "By disagreeing, since Text B shows a spider carried along on a tangled mass of silk",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only the keyed choice holds up. b-s7 directly contradicts D, and nothing in Text B supports B or C. The link is loose, though: a-s7's actual claim is that a fallen spider starts climbing again on a fresh thread or on another spider's thread. Text B says nothing about starting again. It only supports the general idea of a spider riding a single thread. Consider pointing the prompt at a-s1 instead, or rewording the keyed choice so it addresses a-s7."
+     },
+     {
+      "n": 2,
+      "choice": "By agreeing, since Text A describes tiny spiders carried on threads far out to sea",
+      "evidence": [
+       "b-s2",
+       "a-s9",
+       "a-s10"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "By disagreeing, since Text A says the spiders reached the ship only on thick tangled webs",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "By disagreeing, since Text A says the spiders were too heavy to ride on silk",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "By agreeing, since Text A says the ship's rigging was coated with the web of spiders",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Broken. b-s2 ('One day (November 1st, 1832) I paid particular attention to this subject') is a dated personal remark, not a claim anyone could agree or disagree with. Every choice also misstates Text A. Text A never mentions the sea, a ship, or rigging: the spider climbs to a twelve-foot ceiling (a-s9, a-s10). That makes the apparent key (D) false, and C and A false for the same reason. B is contradicted by a-s2, which says a long thread can carry the spider's weight. No choice can be defended. Retarget the prompt to a real claim, such as b-s7, and rewrite the choices so they describe Text A accurately."
+     },
+     {
+      "n": 3,
+      "choice": "It fits, since Text B shows threads falling loose and being left behind by other spiders",
+      "evidence": [
+       "a-s8",
+       "b-s8",
+       "a-s7"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "It conflicts, since Text B shows each spider gathers up its thread after it climbs",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It fits, since Text B shows a spider holding still once its thread is balanced in the air",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It conflicts, since Text B shows a spider weaving a thick mass of silk before it rises",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "a-s8 ('As a rule, the ceiling is reached') states an outcome. It is not an explanation, so the prompt mislabels it. None of the choices addresses whether spiders usually reach their goal. The apparent key (B) is about loose threads left by other spiders, which matches a-s7, not a-s8; the sentence number may be off by one. Even then, Text B only says the tangled mass comes from single threads getting caught together (b-s8). It never shows threads 'falling loose' or being 'left behind by other spiders', so B overstates the text. C describes Text A (a-s3, a-s4), not Text B. A is not supported by Text B, and b-s7 and b-s8 contradict D. No choice is clearly defensible. Fix the sentence reference and make the key match what b-s8 actually says."
+     }
+    ]
+   }
   }
  ],
  "writer": {
@@ -236,275 +518,126 @@
   "questions": [
    {
     "skill": "compare.cross-text@T6",
-    "prompt": "Based on Text B, how would the author of Text B most likely respond to the claim in the seventh sentence of Text A?",
-    "answer": "By agreeing, since Text B also shows a spider moving along a single floating thread",
+    "prompt": "How would the author of Text B most likely respond to the claim in the seventh sentence of Text A?",
+    "answer": "A single thread can hold up a spider, but it may lose that ability as the spider climbs along it.",
     "lures": [
      [
-      "By disagreeing, since Text B shows a spider carried along on a tangled mass of silk",
+      "A single thread can hold up a spider, but only after the spider has eaten enough to spin a long thread.",
+      "half-right"
+     ],
+     [
+      "A single thread can hold up a spider, and climbing farther along it makes the thread better able to bear the weight.",
       "opposite"
      ],
      [
-      "By disagreeing, since Text B shows a spider that stays on its branch and never rises",
+      "A single thread can hold up a spider, but only when both ends are fixed in place before the spider starts climbing.",
       "plausible"
-     ],
-     [
-      "By agreeing, since Text B shows that each thread is firmly fixed at both of its ends",
-      "word-match"
      ]
     ],
     "evidence": [
      "a-s7",
      "b-s1",
-     "b-s3",
-     "b-s8"
-    ],
-    "kind": "inferred",
-    "explain": "Text A says the spider arrives on a single thread, and Text B shows a spider climbing one floating thread that usually reaches the ceiling."
-   },
-   {
-    "skill": "compare.cross-text@T6",
-    "prompt": "Based on Text A, how would the author of Text A most likely respond to the claim in the second sentence of Text B?",
-    "answer": "By agreeing, since Text A describes tiny spiders carried on threads far out to sea",
-    "lures": [
-     [
-      "By disagreeing, since Text A says the spiders reached the ship only on thick tangled webs",
-      "opposite"
-     ],
-     [
-      "By disagreeing, since Text A says the spiders were too heavy to ride on silk",
-      "plausible"
-     ],
-     [
-      "By agreeing, since Text A says the ship's rigging was coated with the web of spiders",
-      "word-match"
-     ]
-    ],
-    "evidence": [
      "b-s2",
-     "a-s4",
-     "a-s5",
-     "a-s7"
+     "b-s3",
+     "b-s5",
+     "b-s10"
     ],
     "kind": "inferred",
-    "explain": "Text A reports spiders a tenth of an inch long arriving on single threads sixty miles from land, which supports Text B's point that a long thread can hold a spider's weight."
-   },
-   {
-    "skill": "compare.cross-text@T6",
-    "prompt": "Based on Text B, how would the author of Text B most likely respond to the explanation in the eighth sentence of Text A?",
-    "answer": "It fits, since Text B shows threads falling loose and being left behind by other spiders",
-    "lures": [
-     [
-      "It conflicts, since Text B shows each spider gathers up its thread after it climbs",
-      "plausible"
-     ],
-     [
-      "It conflicts, since Text B shows a spider weaving a thick mass of silk before it rises",
-      "opposite"
-     ],
-     [
-      "It fits, since Text B shows a spider holding still once its thread is balanced in the air",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "a-s8",
-     "b-s6",
-     "b-s7"
-    ],
-    "kind": "inferred",
-    "explain": "Text A says the web mass comes from single threads tangling, and Text B shows threads falling back and threads left by earlier spiders, which would pile up and tangle."
+    "explain": "Text A observes spiders arriving on single threads, while Text B explains that a thread can support a spider until climbing shortens its floating length."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
-   "model": "opus",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "high"
   },
   "reviewer": {
-   "model": "opus",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "high"
   },
   "swap": {
-   "model": "opus",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "high"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Both are public-domain natural-history passages on spiders travelling by silk, which suits grade 9–10. Words like 'flocculent', 'ascensional' and 'beastie' are harder, but the context makes them clear enough for this age.",
+  "appropriateNote": "The question has one text-supported answer and is suitable for grades 9–10.",
   "questions": [
    {
     "n": 1,
-    "choice": "By agreeing, since Text B also shows a spider moving along a single floating thread",
+    "choice": "A single thread can hold up a spider, but it may lose that ability as the spider climbs along it.",
     "evidence": [
      "a-s7",
      "b-s1",
-     "b-s3",
-     "b-s4"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "By agreeing, since Text B shows that each thread is firmly fixed at both of its ends",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "By disagreeing, since Text B shows a spider that stays on its branch and never rises",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "By disagreeing, since Text B shows a spider carried along on a tangled mass of silk",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Text A says the spider sits on a single thread, not the tangled mass. Text B shows the spider climbing a single thread that floats free and is fixed only at the lower end (b-s1). The 'fixed at both ends' lure is directly contradicted by b-s1. The 'never rises' lure is contradicted by b-s8, which says the ceiling is usually reached. The 'tangled mass' lure has no support in Text B. One gap: the prompt points to the 'seventh sentence', but students won't see sentence ids, so they have to count sentences. This works but is slightly fiddly."
-   },
-   {
-    "n": 2,
-    "choice": "By agreeing, since Text A describes tiny spiders carried on threads far out to sea",
-    "evidence": [
      "b-s2",
-     "a-s4",
-     "a-s5",
-     "a-s7"
+     "b-s3",
+     "b-s5"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "By disagreeing, since Text A says the spiders reached the ship only on thick tangled webs",
-      "obviousWithoutReading": false
+      "choice": "A single thread can hold up a spider, but only when both ends are fixed in place before the spider starts climbing.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "By disagreeing, since Text A says the spiders were too heavy to ride on silk",
-      "obviousWithoutReading": false
+      "choice": "A single thread can hold up a spider, and climbing farther along it makes the thread better able to bear the weight.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "By agreeing, since Text A says the ship's rigging was coated with the web of spiders",
-      "obviousWithoutReading": false
+      "choice": "A single thread can hold up a spider, but only after the spider has eaten enough to spin a long thread.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "b-s2 says a thread of fair length can bear the tiny spider's weight. Text A supports this: very small spiders (a-s5) arrived sixty miles from land (a-s4), seated on single threads (a-s7). The 'rigging was coated' lure is true to a-s1 but only shows that webs reached the ship. It says nothing about threads carrying a spider's weight, so it is a relevance lure and is clearly weaker. The 'tangled webs' lure is contradicted by a-s7. The 'too heavy' lure is contradicted by a-s5 to a-s7."
-   },
-   {
-    "n": 3,
-    "choice": "It fits, since Text B shows threads falling loose and being left behind by other spiders",
-    "evidence": [
-     "a-s8",
-     "b-s6",
-     "b-s7"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "It conflicts, since Text B shows each spider gathers up its thread after it climbs",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "It fits, since Text B shows a spider holding still once its thread is balanced in the air",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "It conflicts, since Text B shows a spider weaving a thick mass of silk before it rises",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "a-s8 explains the flocculent mass as single threads getting tangled together. Text B shows threads falling (b-s6) and spiders reusing leftover threads 'the work of those who have gone before' (b-s7). That means loose single threads pile up, which fits Darwin's explanation. It is an inference, but a reasonable one under 'most likely respond'. The 'holding still' lure is accurate to b-s4 but has nothing to do with how the tangled mass forms. The 'gathers up its thread' lure is unsupported, and b-s7 implies threads are left behind. The 'thick mass' lure is unsupported, since Text B describes only single threads."
+    "note": "Text B qualifies Text A's observation: a single thread supports a spider, but its supporting force becomes insufficient as the spider climbs. The distractors plausibly misread the attachment condition, reverse the effect of climbing, or reverse 'before taking any refreshment' in b-s10. The question tests cross-text comparison, although Text B alone makes the correct choice readily identifiable."
    }
   ]
  },
  "swap": {
-  "appropriate": true,
-  "appropriateNote": "Both passages are suitable for ages 14-16. Words like 'ascensional' and 'flocculent' are hard but can be worked out from context.",
+  "appropriate": false,
+  "appropriateNote": "The question cites the wrong claim and asks for a response that Text B does not establish.",
   "questions": [
    {
     "n": 1,
-    "choice": "By agreeing, since Text B also shows a spider moving along a single floating thread",
+    "choice": "A single thread can hold up a spider, but it may lose that ability as the spider climbs along it.",
     "evidence": [
-     "a-s7",
-     "a-s1",
-     "b-s7",
-     "b-s8"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "By agreeing, since Text B shows that each thread is firmly fixed at both of its ends",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "By disagreeing, since Text B shows a spider that stays on its branch and never rises",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "By disagreeing, since Text B shows a spider carried along on a tangled mass of silk",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Only the keyed choice holds up. b-s7 directly contradicts D, and nothing in Text B supports B or C. The link is loose, though: a-s7's actual claim is that a fallen spider starts climbing again on a fresh thread or on another spider's thread. Text B says nothing about starting again. It only supports the general idea of a spider riding a single thread. Consider pointing the prompt at a-s1 instead, or rewording the keyed choice so it addresses a-s7."
-   },
-   {
-    "n": 2,
-    "choice": "By agreeing, since Text A describes tiny spiders carried on threads far out to sea",
-    "evidence": [
-     "b-s2",
-     "a-s9",
-     "a-s10"
+     "a-s2",
+     "a-s3",
+     "a-s5",
+     "b-s7"
     ],
     "oneAnswer": false,
     "levelOk": true,
     "skillOk": false,
     "lures": [
      {
-      "choice": "By disagreeing, since Text A says the spiders reached the ship only on thick tangled webs",
-      "obviousWithoutReading": false
+      "choice": "A single thread can hold up a spider, but only when both ends are fixed in place before the spider starts climbing.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "By disagreeing, since Text A says the spiders were too heavy to ride on silk",
-      "obviousWithoutReading": false
+      "choice": "A single thread can hold up a spider, and climbing farther along it makes the thread better able to bear the weight.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "By agreeing, since Text A says the ship's rigging was coated with the web of spiders",
-      "obviousWithoutReading": false
+      "choice": "A single thread can hold up a spider, but only after the spider has eaten enough to spin a long thread.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Broken. b-s2 ('One day (November 1st, 1832) I paid particular attention to this subject') is a dated personal remark, not a claim anyone could agree or disagree with. Every choice also misstates Text A. Text A never mentions the sea, a ship, or rigging: the spider climbs to a twelve-foot ceiling (a-s9, a-s10). That makes the apparent key (D) false, and C and A false for the same reason. B is contradicted by a-s2, which says a long thread can carry the spider's weight. No choice can be defended. Retarget the prompt to a real claim, such as b-s7, and rewrite the choices so they describe Text A accurately."
-   },
-   {
-    "n": 3,
-    "choice": "It fits, since Text B shows threads falling loose and being left behind by other spiders",
-    "evidence": [
-     "a-s8",
-     "b-s8",
-     "a-s7"
-    ],
-    "oneAnswer": false,
-    "levelOk": true,
-    "skillOk": false,
-    "lures": [
-     {
-      "choice": "It conflicts, since Text B shows each spider gathers up its thread after it climbs",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "It fits, since Text B shows a spider holding still once its thread is balanced in the air",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "It conflicts, since Text B shows a spider weaving a thick mass of silk before it rises",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "a-s8 ('As a rule, the ceiling is reached') states an outcome. It is not an explanation, so the prompt mislabels it. None of the choices addresses whether spiders usually reach their goal. The apparent key (B) is about loose threads left by other spiders, which matches a-s7, not a-s8; the sentence number may be off by one. Even then, Text B only says the tangled mass comes from single threads getting caught together (b-s8). It never shows threads 'falling loose' or being 'left behind by other spiders', so B overstates the text. C describes Text A (a-s3, a-s4), not Text B. A is not supported by Text B, and b-s7 and b-s8 contradict D. No choice is clearly defensible. Fix the sentence reference and make the key match what b-s8 actually says."
+    "note": "The selected choice is the likely intended answer: Text A supports it, and b-s7 supports only its first clause. However, the seventh sentence of Text A concerns renewing the ascent on fresh or previously spun threads. Text B does not establish how climbing affects a thread's supporting ability or how Darwin would respond to a-s7. Thus no choice is fully defensible as an answer to the actual prompt, and the item does not validly test cross-text comparison. The distractors invite misreading the fixed-end detail, reversing the effect of climbing, or reversing the statement about refreshment."
    }
   ]
  },

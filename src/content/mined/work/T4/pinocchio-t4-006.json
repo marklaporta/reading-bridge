@@ -2,7 +2,7 @@
  "id": "pinocchio-t4-006",
  "band": "T4",
  "force": [
-  "words.non-literal@T4"
+  "pov.author-vs-others@T4"
  ],
  "previous": [
   {
@@ -560,6 +560,105 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T4",
+      "evidence": [
+       "s11"
+      ],
+      "why": "The simile 'like a shot' does not mean anything about a gun; it means very fast, and the next words 'swifter and swifter' support this."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T4",
+      "word": "like a shot",
+      "prompt": "Read this sentence: \"Pinocchio went through the water like a shot--swifter and swifter.\" What does \"like a shot\" mean here?",
+      "answer": "Very quickly, with great speed",
+      "lures": [
+       [
+        "As if someone had fired at him",
+        "literal"
+       ],
+       [
+        "With a lot of loud splashing",
+        "plausible"
+       ],
+       [
+        "Straight toward the rock ahead",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s11"
+      ],
+      "kind": "inferred",
+      "explain": "The words 'swifter and swifter' show that 'like a shot' means moving very fast, not being hit by a gun."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Very quickly, with great speed",
+      "evidence": [
+       "s11",
+       "s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "With a lot of loud splashing",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Straight toward the rock ahead",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "As if someone had fired at him",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The idiom 'like a shot' is paired with 'swifter and swifter', and the preceding lines show him swimming faster to escape, so the speed meaning is confirmed. The literal lure ('as if someone had fired at him') is plausible to someone unfamiliar with the idiom, which suits a non-literal-language item. The 'toward the rock' choice is tempting because he reaches the rock next, but the phrase does not mean direction. Splashing is not stated. Only one choice is defensible."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pinocchio-t4-006#0",
+     "choice": "Very quickly, with great speed",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -569,38 +668,39 @@
   },
   "skills": [
    {
-    "skill": "words.non-literal@T4",
+    "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s11"
+     "s24",
+     "s29",
+     "s30"
     ],
-    "why": "The simile 'like a shot' does not mean anything about a gun; it means very fast, and the next words 'swifter and swifter' support this."
+    "why": "The narrator speaks directly to the reader in s24, which differs from Pinocchio's own words in s29-s30 and from plain description of events."
    }
   ],
   "questions": [
    {
-    "skill": "words.non-literal@T4",
-    "word": "like a shot",
-    "prompt": "Read this sentence: \"Pinocchio went through the water like a shot--swifter and swifter.\" What does \"like a shot\" mean here?",
-    "answer": "Very quickly, with great speed",
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "In which line does the narrator speak straight to the reader, instead of telling what happens or what Pinocchio says?",
+    "answer": "I forgot to tell you that the Shark was suffering from asthma",
     "lures": [
      [
-      "As if someone had fired at him",
-      "literal"
+      "Oh, poor me! Won't someone come to save me?",
+      "reported"
      ],
      [
-      "With a lot of loud splashing",
-      "plausible"
+      "Around him all was darkness, a darkness so deep and so black",
+      "true-irrelevant"
      ],
      [
-      "Straight toward the rock ahead",
-      "word-match"
+      "The Goat leaned over and gave him one of her hoofs to help him up",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
-     "s11"
+     "s24"
     ],
-    "kind": "inferred",
-    "explain": "The words 'swifter and swifter' show that 'like a shot' means moving very fast, not being hit by a gun."
+    "kind": "stated",
+    "explain": "Only in s24 does the narrator say \"I\" and \"you\" to talk to the reader; the other lines are Pinocchio's cry or story description."
    }
   ]
  },
@@ -612,7 +712,7 @@
    "effort": "medium"
   },
   "reviewer": {
-   "model": "sonnet",
+   "model": "opus",
    "effort": "medium"
   }
  },
@@ -622,29 +722,28 @@
   "questions": [
    {
     "n": 1,
-    "choice": "Very quickly, with great speed",
+    "choice": "I forgot to tell you that the Shark was suffering from asthma",
     "evidence": [
-     "s11",
-     "s5"
+     "s24"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "With a lot of loud splashing",
+      "choice": "Around him all was darkness, a darkness so deep and so black",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Straight toward the rock ahead",
+      "choice": "The Goat leaned over and gave him one of her hoofs to help him up",
       "obviousWithoutReading": false
      },
      {
-      "choice": "As if someone had fired at him",
+      "choice": "Oh, poor me! Won't someone come to save me?",
       "obviousWithoutReading": false
      }
     ],
-    "note": "The idiom 'like a shot' is paired with 'swifter and swifter', and the preceding lines show him swimming faster to escape, so the speed meaning is confirmed. The literal lure ('as if someone had fired at him') is plausible to someone unfamiliar with the idiom, which suits a non-literal-language item. The 'toward the rock' choice is tempting because he reaches the rock next, but the phrase does not mean direction. Splashing is not stated. Only one choice is defensible."
+    "note": "Only s24 has the narrator address the reader directly ('I forgot to tell you'). The other three choices are narration of events (s20, s13) or Pinocchio's own speech (s29-s30). 'Poor Pinocchio!' (s1) is also narrator commentary, but it is not offered as a choice, so it does not create ambiguity. The key can be found from the wording alone, because 'I forgot to tell you' clearly marks a narrator aside even without reading the passage. That comes with this skill and is acceptable, but it makes the item easy. The 'Oh, poor me!' choice is an exclamation in the first person, so it works as a plausible lure. Readers can still rule it out because it is a character's cry for help, and the prompt names 'what Pinocchio says' as a category that does not count."
    }
   ]
  },
@@ -652,10 +751,10 @@
  "noPassage": [
   {
    "id": "pinocchio-t4-006#0",
-   "choice": "Very quickly, with great speed",
-   "confidence": 0.9,
+   "choice": "I forgot to tell you that the Shark was suffering from asthma",
+   "confidence": 0.85,
    "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    }
   }

@@ -1,0 +1,364 @@
+{
+ "id": "pair-repeated-efforts-food-t2",
+ "band": "T2",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "How do the results differ in Text A and Text B?",
+      "answer": "Only Text B's animal reaches its goal.",
+      "lures": [
+       [
+        "Both animals reach their goals at last.",
+        "close"
+       ],
+       [
+        "Neither animal reaches its goal at last.",
+        "half-right"
+       ],
+       [
+        "Both animals need help to reach their goals.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s6",
+       "b-s5",
+       "b-s6"
+      ],
+      "kind": "stated",
+      "explain": "The fox keeps missing the grapes, but the insect carries its load home."
+     },
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "What is alike in Text A and Text B?",
+      "answer": "Both animals keep trying after they fail.",
+      "lures": [
+       [
+        "Both animals carry food up a tree.",
+        "half-right"
+       ],
+       [
+        "Both animals jump to reach some food.",
+        "half-right"
+       ],
+       [
+        "Both animals try again after someone cheers.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s4",
+       "a-s5",
+       "a-s6",
+       "b-s1",
+       "b-s3",
+       "b-s4"
+      ],
+      "kind": "stated",
+      "explain": "The fox jumps again after missing, and the insect tries again after falling."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "low"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions have one defensible answer, suit grade 2 readers, and require comparing the two texts.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Only Text B's animal reaches its goal.",
+      "evidence": [
+       "a-s6",
+       "b-s5",
+       "b-s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Neither animal reaches its goal at last.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both animals need help to reach their goals.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Both animals reach their goals at last.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The Fox's attempts fail throughout the excerpt; the insect reaches its home with its load. A careless reader could focus on both animals' failures or extend the insect's success to both. Neither text suggests that both animals need help."
+     },
+     {
+      "n": 2,
+      "choice": "Both animals keep trying after they fail.",
+      "evidence": [
+       "a-s4",
+       "a-s5",
+       "a-s6",
+       "b-s1",
+       "b-s3",
+       "b-s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Both animals carry food up a tree.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both animals try again after someone cheers.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both animals jump to reach some food.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Both animals make repeated attempts after failing. The distractors invite mixing details across texts: food and climbing, Tamerlane's praise, or the Fox's jumping. The praise comes after success, and nobody cheers in Text A. Text B does not identify the load as food."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Question 1 has no correct choice. Only Text A's animal reaches its goal.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "",
+      "evidence": [
+       "a-s6",
+       "b-s4",
+       "b-s5",
+       "b-s6"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Neither animal reaches its goal at last.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both animals need help to reach their goals.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Only Text B's animal reaches its goal.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both animals reach their goals at last.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "No choice can be picked correctly. The insect succeeds, but the Fox's attempts fail. Replace one choice with \"Only Text A's animal reaches its goal.\" The wording suits this age and asks for a comparison across texts."
+     },
+     {
+      "n": 2,
+      "choice": "Both animals keep trying after they fail.",
+      "evidence": [
+       "a-s1",
+       "a-s3",
+       "a-s4",
+       "b-s4",
+       "b-s5",
+       "b-s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Both animals carry food up a tree.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both animals try again after someone cheers.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both animals jump to reach some food.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Exactly one choice is supported by both texts. Careless readers might combine the load and grapes, misplace Tamerlane's praise and extend it to both animals, or extend the Fox's jumping to the insect. The question appropriately tests a shared feature across texts."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "How do the tries end?",
+    "answer": "Text A: keeps missing; Text B: gets home.",
+    "lures": [
+     [
+      "Text A: keeps missing; Text B: drops its load.",
+      "half-right"
+     ],
+     [
+      "Text A: gets grapes; Text B: gets home.",
+      "close"
+     ],
+     [
+      "Text A: gets help; Text B: gets home.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s6",
+     "b-s6"
+    ],
+    "kind": "stated",
+    "explain": "The fox in Text A keeps missing the grapes, while the insect in Text B gets home with its load."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The question has one clear answer and uses language suitable for grade 2.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A: keeps missing; Text B: gets home.",
+    "evidence": [
+     "a-s4",
+     "a-s5",
+     "a-s6",
+     "b-s6"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: gets grapes; Text B: gets home.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: gets help; Text B: gets home.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: keeps missing; Text B: drops its load.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The question compares the outcomes in both texts. A careless reader might confuse the Fox's goal with his outcome or confuse the insect's earlier falls with dropping its load at the end. Neither text suggests that the Fox gets help."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "No choice correctly states how the tries end in both texts.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s6",
+     "b-s6"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: keeps missing; Text B: gets home.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: gets grapes; Text B: gets home.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: gets help; Text B: gets home.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: keeps missing; Text B: drops its load.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice can be picked from the text. The insect in Text A gets safely home with its load; the Fox in Text B keeps failing to reach the grapes. Add 'Text A: gets home; Text B: keeps missing.' The wording suits grade 2 and asks for a comparison across texts. The tempting choices mix up details or outcomes between texts; getting help has no textual basis."
+   }
+  ]
+ },
+ "done": true
+}

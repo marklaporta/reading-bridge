@@ -1,6 +1,9 @@
 {
  "id": "around-the-world-in-eighty-days-t5-020",
  "band": "T5",
+ "force": [
+  "pov.author-vs-others@T5"
+ ],
  "previous": [
   {
    "writer": {
@@ -235,241 +238,261 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": [
+      "Depicts an armed attack with gunfire and 'savage cries' describing Sioux attackers, reflecting old-fashioned, stereotypical language typical of the era; no graphic injury detail, no slurs, no romance."
+     ]
+    },
+    "skills": [
+     {
+      "skill": "characters.sequence-cause@T5",
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "why": "The text explains a clear cause (the chief opening instead of closing the valve) leading to the train's dangerous speed."
+     },
+     {
+      "skill": "infer.figure-out@T5",
+      "evidence": [
+       "s3",
+       "s6"
+      ],
+      "why": "The text implies but does not state directly why the duel stops, letting readers connect the sounds to the attack."
+     },
+     {
+      "skill": "details.key-details@T5",
+      "evidence": [
+       "s9"
+      ],
+      "why": "The text states clearly how the Sioux boarded the moving train."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.sequence-cause@T5",
+      "prompt": "What caused the train to suddenly speed forward at a terrific pace?",
+      "answer": "A Sioux chief opened the steam-valve instead of closing it.",
+      "lures": [
+       [
+        "The engineer sped up to escape the attackers.",
+        "plausible"
+       ],
+       [
+        "Mr. Fogg ordered the train to go faster.",
+        "other-character"
+       ],
+       [
+        "The duel between Fogg and Proctor distracted the engineer.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s11",
+       "s12"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 12 says the chief, not knowing how to work the regulator, opened the valve wide instead of closing it, making the train plunge forward with terrific velocity."
+     },
+     {
+      "skill": "infer.figure-out@T5",
+      "prompt": "Why did Fogg and Proctor hastily leave the car where their duel was happening?",
+      "answer": "They heard sounds that showed the train was being attacked.",
+      "lures": [
+       [
+        "They decided the duel was unfair and called it off.",
+        "plausible"
+       ],
+       [
+        "A train conductor ordered them to stop fighting.",
+        "not-in-text"
+       ],
+       [
+        "They realized they had run out of ammunition.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s6"
+      ],
+      "kind": "inferred",
+      "explain": "The text shows cries and gunfire right before the men grab their revolvers and rush toward the noise, letting readers work out that the attack pulled them from the duel."
+     },
+     {
+      "skill": "details.key-details@T5",
+      "prompt": "According to the text, how did the Sioux get onto the moving train?",
+      "answer": "They jumped onto the steps without the train stopping.",
+      "lures": [
+       [
+        "They first stopped the train with a signal.",
+        "opposite"
+       ],
+       [
+        "They climbed in through the windows of the cars.",
+        "plausible"
+       ],
+       [
+        "They boarded quietly at the previous station.",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s9"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 9 says a hundred Sioux jumped onto the steps without stopping the train, like clowns mounting a galloping horse."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "A Sioux chief opened the steam-valve instead of closing it.",
+      "evidence": [
+       "s12"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The duel between Fogg and Proctor distracted the engineer.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Mr. Fogg ordered the train to go faster.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The engineer sped up to escape the attackers.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Clear single cause stated in s12."
+     },
+     {
+      "n": 2,
+      "choice": "They heard sounds that showed the train was being attacked.",
+      "evidence": [
+       "s3",
+       "s4",
+       "s5",
+       "s6",
+       "s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A train conductor ordered them to stop fighting.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "They realized they had run out of ammunition.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "They decided the duel was unfair and called it off.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Requires inferring that the cries and reports prompted them to rush out; supported by s6-s7."
+     },
+     {
+      "n": 3,
+      "choice": "They jumped onto the steps without the train stopping.",
+      "evidence": [
+       "s9"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "They first stopped the train with a signal.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "They boarded quietly at the previous station.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "They climbed in through the windows of the cars.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Directly stated in s9."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "around-the-world-in-eighty-days-t5-020#0",
+     "choice": "A Sioux chief opened the steam-valve instead of closing it.",
+     "confidence": 0.4,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "around-the-world-in-eighty-days-t5-020#2",
+     "choice": "They jumped onto the steps without the train stopping.",
+     "confidence": 0.35,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "around-the-world-in-eighty-days-t5-020#1",
+     "choice": "They heard sounds that showed the train was being attacked.",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
    "issues": [
-    "Depicts an armed attack with gunfire and 'savage cries' describing Sioux attackers, reflecting old-fashioned, stereotypical language typical of the era; no graphic injury detail, no slurs, no romance."
+    "The passage shows a train attack by Sioux warriors in a stereotyped, period-typical way (\"savage cries\", \"daring Indians\"). The wording is old-fashioned and dated rather than hateful, and the violence is brief and not graphic (gunfire, men stunned by blows, no gore). Acceptable for grades 6-8, but a teacher may want to note that the portrayal is one-sided and reflects a 19th-century viewpoint."
    ]
   },
-  "skills": [
-   {
-    "skill": "characters.sequence-cause@T5",
-    "evidence": [
-     "s11",
-     "s12"
-    ],
-    "why": "The text explains a clear cause (the chief opening instead of closing the valve) leading to the train's dangerous speed."
-   },
-   {
-    "skill": "infer.figure-out@T5",
-    "evidence": [
-     "s3",
-     "s6"
-    ],
-    "why": "The text implies but does not state directly why the duel stops, letting readers connect the sounds to the attack."
-   },
-   {
-    "skill": "details.key-details@T5",
-    "evidence": [
-     "s9"
-    ],
-    "why": "The text states clearly how the Sioux boarded the moving train."
-   }
-  ],
-  "questions": [
-   {
-    "skill": "characters.sequence-cause@T5",
-    "prompt": "What caused the train to suddenly speed forward at a terrific pace?",
-    "answer": "A Sioux chief opened the steam-valve instead of closing it.",
-    "lures": [
-     [
-      "The engineer sped up to escape the attackers.",
-      "plausible"
-     ],
-     [
-      "Mr. Fogg ordered the train to go faster.",
-      "other-character"
-     ],
-     [
-      "The duel between Fogg and Proctor distracted the engineer.",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s11",
-     "s12"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 12 says the chief, not knowing how to work the regulator, opened the valve wide instead of closing it, making the train plunge forward with terrific velocity."
-   },
-   {
-    "skill": "infer.figure-out@T5",
-    "prompt": "Why did Fogg and Proctor hastily leave the car where their duel was happening?",
-    "answer": "They heard sounds that showed the train was being attacked.",
-    "lures": [
-     [
-      "They decided the duel was unfair and called it off.",
-      "plausible"
-     ],
-     [
-      "A train conductor ordered them to stop fighting.",
-      "not-in-text"
-     ],
-     [
-      "They realized they had run out of ammunition.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s3",
-     "s6"
-    ],
-    "kind": "inferred",
-    "explain": "The text shows cries and gunfire right before the men grab their revolvers and rush toward the noise, letting readers work out that the attack pulled them from the duel."
-   },
-   {
-    "skill": "details.key-details@T5",
-    "prompt": "According to the text, how did the Sioux get onto the moving train?",
-    "answer": "They jumped onto the steps without the train stopping.",
-    "lures": [
-     [
-      "They first stopped the train with a signal.",
-      "opposite"
-     ],
-     [
-      "They climbed in through the windows of the cars.",
-      "plausible"
-     ],
-     [
-      "They boarded quietly at the previous station.",
-      "not-in-text"
-     ]
-    ],
-    "evidence": [
-     "s9"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 9 says a hundred Sioux jumped onto the steps without stopping the train, like clowns mounting a galloping horse."
-   }
-  ]
+  "skills": [],
+  "questions": []
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "sonnet",
    "effort": "medium"
-  },
-  "reviewer": {
-   "model": "opus",
-   "effort": "medium"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
-   {
-    "n": 1,
-    "choice": "A Sioux chief opened the steam-valve instead of closing it.",
-    "evidence": [
-     "s12"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "The duel between Fogg and Proctor distracted the engineer.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Mr. Fogg ordered the train to go faster.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The engineer sped up to escape the attackers.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Clear single cause stated in s12."
-   },
-   {
-    "n": 2,
-    "choice": "They heard sounds that showed the train was being attacked.",
-    "evidence": [
-     "s3",
-     "s4",
-     "s5",
-     "s6",
-     "s7"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "A train conductor ordered them to stop fighting.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "They realized they had run out of ammunition.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "They decided the duel was unfair and called it off.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Requires inferring that the cries and reports prompted them to rush out; supported by s6-s7."
-   },
-   {
-    "n": 3,
-    "choice": "They jumped onto the steps without the train stopping.",
-    "evidence": [
-     "s9"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "They first stopped the train with a signal.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "They boarded quietly at the previous station.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "They climbed in through the windows of the cars.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Directly stated in s9."
-   }
-  ]
- },
- "done": true,
- "noPassage": [
-  {
-   "id": "around-the-world-in-eighty-days-t5-020#0",
-   "choice": "A Sioux chief opened the steam-valve instead of closing it.",
-   "confidence": 0.4,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "around-the-world-in-eighty-days-t5-020#2",
-   "choice": "They jumped onto the steps without the train stopping.",
-   "confidence": 0.35,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "around-the-world-in-eighty-days-t5-020#1",
-   "choice": "They heard sounds that showed the train was being attacked.",
-   "confidence": 0.5,
-   "model": {
-    "model": "sonnet",
-    "effort": "low"
-   }
-  }
- ]
+ "done": true
 }

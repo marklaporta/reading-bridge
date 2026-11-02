@@ -1,6 +1,9 @@
 {
  "id": "around-the-world-in-eighty-days-t5-001",
  "band": "T5",
+ "force": [
+  "pov.author-vs-others@T5"
+ ],
  "previous": [
   {
    "writer": {
@@ -233,6 +236,241 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T5",
+      "evidence": [
+       "s9",
+       "s13",
+       "s15"
+      ],
+      "why": "The phrase 'the world has grown smaller' is figurative, explained by faster travel, not literal shrinking."
+     },
+     {
+      "skill": "characters.sequence-cause@T5",
+      "evidence": [
+       "s15",
+       "s16"
+      ],
+      "why": "Ralph gives a clear cause (faster travel) leading to an effect (easier search for the thief)."
+     },
+     {
+      "skill": "infer.strongest-inference@T5",
+      "evidence": [
+       "s16",
+       "s17"
+      ],
+      "why": "The same fact about faster travel is used by different speakers to draw opposite conclusions about the thief's chances."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T5",
+      "prompt": "When Ralph says, \"The world has grown smaller,\" what does he really mean?",
+      "answer": "People can now travel around the world much faster than before.",
+      "lures": [
+       [
+        "The actual size of the Earth has shrunk.",
+        "literal"
+       ],
+       [
+        "The world now has fewer countries than before.",
+        "plausible"
+       ],
+       [
+        "The world is big enough for anyone to hide in.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s13",
+       "s15"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 15 explains that a man can now go around the world ten times faster than a hundred years ago, showing the phrase means travel is quicker, not that the planet itself shrank."
+     },
+     {
+      "skill": "characters.sequence-cause@T5",
+      "prompt": "According to Ralph, why does it now seem easier to catch the thief than it would have a hundred years ago?",
+      "answer": "Because people can travel around the world much faster now.",
+      "lures": [
+       [
+        "Because detectives are offered a large reward for catching him.",
+        "reported"
+       ],
+       [
+        "Because the thief has nowhere left to hide on Earth.",
+        "plausible"
+       ],
+       [
+        "Because the world's total population has grown smaller.",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s15",
+       "s16"
+      ],
+      "kind": "stated",
+      "explain": "Ralph directly states in sentence 15 and 16 that faster travel makes the search for the thief more likely to succeed."
+     },
+     {
+      "skill": "infer.strongest-inference@T5",
+      "prompt": "What can you best conclude from how Ralph and Stuart each respond to the idea that travel is now much faster?",
+      "answer": "The same fact leads the two men to opposite conclusions about the thief's chances.",
+      "lures": [
+       [
+        "Both men agree that the thief will almost certainly be caught.",
+        "opposite"
+       ],
+       [
+        "Stuart believes faster travel will help the detectives the most.",
+        "other-character"
+       ],
+       [
+        "Ralph thinks the thief should not have stolen anything in the first place.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s16",
+       "s17"
+      ],
+      "kind": "inferred",
+      "explain": "Ralph says faster travel helps catch the thief (s16), while Stuart immediately counters that the same fact lets the thief escape more easily (s17), showing opposite conclusions from one fact."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "People can now travel around the world much faster than before.",
+      "evidence": [
+       "s15"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The actual size of the Earth has shrunk.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "The world now has fewer countries than before.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "The world is big enough for anyone to hide in.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Clear non-literal reading supported by s15."
+     },
+     {
+      "n": 2,
+      "choice": "Because people can travel around the world much faster now.",
+      "evidence": [
+       "s15",
+       "s16"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Because the world's total population has grown smaller.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Because the thief has nowhere left to hide on Earth.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Because detectives are offered a large reward for catching him.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Reward lure comes from s1 but is not Ralph's stated reason tied to the 100-year comparison; s16 explicitly links faster travel to success."
+     },
+     {
+      "n": 3,
+      "choice": "The same fact leads the two men to opposite conclusions about the thief's chances.",
+      "evidence": [
+       "s16",
+       "s17"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Both men agree that the thief will almost certainly be caught.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Stuart believes faster travel will help the detectives the most.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Ralph thinks the thief should not have stolen anything in the first place.",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "Ralph (s16) and Stuart (s17) draw opposite conclusions from the same fact."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "around-the-world-in-eighty-days-t5-001#0",
+     "choice": "People can now travel around the world much faster than before.",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "around-the-world-in-eighty-days-t5-001#1",
+     "choice": "Because people can travel around the world much faster now.",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "around-the-world-in-eighty-days-t5-001#2",
+     "choice": "The same fact leads the two men to opposite conclusions about the thief's chances.",
+     "confidence": 0.55,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -242,109 +480,43 @@
   },
   "skills": [
    {
-    "skill": "words.non-literal@T5",
+    "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s9",
-     "s13",
-     "s15"
+     "s1",
+     "s2"
     ],
-    "why": "The phrase 'the world has grown smaller' is figurative, explained by faster travel, not literal shrinking."
-   },
-   {
-    "skill": "characters.sequence-cause@T5",
-    "evidence": [
-     "s15",
-     "s16"
-    ],
-    "why": "Ralph gives a clear cause (faster travel) leading to an effect (easier search for the thief)."
-   },
-   {
-    "skill": "infer.strongest-inference@T5",
-    "evidence": [
-     "s16",
-     "s17"
-    ],
-    "why": "The same fact about faster travel is used by different speakers to draw opposite conclusions about the thief's chances."
+    "why": "The narrator reports what Ralph thinks about the prize and contrasts it with Stuart's doubt, so the reader must tell whose view each one is."
    }
   ],
   "questions": [
    {
-    "skill": "words.non-literal@T5",
-    "prompt": "When Ralph says, \"The world has grown smaller,\" what does he really mean?",
-    "answer": "People can now travel around the world much faster than before.",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which person does the narrator say believes the prize will greatly increase the detectives' effort?",
+    "answer": "Ralph, who thinks the reward will make the detectives work harder",
     "lures": [
      [
-      "The actual size of the Earth has shrunk.",
-      "literal"
+      "Stuart, who thinks the reward will make the detectives work harder",
+      "reversed"
      ],
      [
-      "The world now has fewer countries than before.",
-      "plausible"
-     ],
-     [
-      "The world is big enough for anyone to hide in.",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s13",
-     "s15"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 15 explains that a man can now go around the world ten times faster than a hundred years ago, showing the phrase means travel is quicker, not that the planet itself shrank."
-   },
-   {
-    "skill": "characters.sequence-cause@T5",
-    "prompt": "According to Ralph, why does it now seem easier to catch the thief than it would have a hundred years ago?",
-    "answer": "Because people can travel around the world much faster now.",
-    "lures": [
-     [
-      "Because detectives are offered a large reward for catching him.",
-      "reported"
-     ],
-     [
-      "Because the thief has nowhere left to hide on Earth.",
-      "plausible"
-     ],
-     [
-      "Because the world's total population has grown smaller.",
-      "not-in-text"
-     ]
-    ],
-    "evidence": [
-     "s15",
-     "s16"
-    ],
-    "kind": "stated",
-    "explain": "Ralph directly states in sentence 15 and 16 that faster travel makes the search for the thief more likely to succeed."
-   },
-   {
-    "skill": "infer.strongest-inference@T5",
-    "prompt": "What can you best conclude from how Ralph and Stuart each respond to the idea that travel is now much faster?",
-    "answer": "The same fact leads the two men to opposite conclusions about the thief's chances.",
-    "lures": [
-     [
-      "Both men agree that the thief will almost certainly be caught.",
-      "opposite"
-     ],
-     [
-      "Stuart believes faster travel will help the detectives the most.",
+      "Phileas Fogg, who thinks the reward will make the detectives work harder",
       "other-character"
      ],
      [
-      "Ralph thinks the thief should not have stolen anything in the first place.",
+      "Flanagan, who thinks the reward will make the detectives work harder",
       "plausible"
      ]
     ],
     "evidence": [
-     "s16",
-     "s17"
+     "s1",
+     "s2"
     ],
-    "kind": "inferred",
-    "explain": "Ralph says faster travel helps catch the thief (s16), while Stuart immediately counters that the same fact lets the thief escape more easily (s17), showing opposite conclusions from one fact."
+    "kind": "stated",
+    "explain": "Sentence 1 says Ralph thought the prize would stimulate the detectives' zeal, and sentence 2 says Stuart did not share this confidence."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -362,80 +534,29 @@
   "questions": [
    {
     "n": 1,
-    "choice": "People can now travel around the world much faster than before.",
+    "choice": "Ralph, who thinks the reward will make the detectives work harder",
     "evidence": [
-     "s15"
+     "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "The actual size of the Earth has shrunk.",
-      "obviousWithoutReading": true
+      "choice": "Flanagan, who thinks the reward will make the detectives work harder",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "The world now has fewer countries than before.",
-      "obviousWithoutReading": true
+      "choice": "Stuart, who thinks the reward will make the detectives work harder",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "The world is big enough for anyone to hide in.",
+      "choice": "Phileas Fogg, who thinks the reward will make the detectives work harder",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Clear non-literal reading supported by s15."
-   },
-   {
-    "n": 2,
-    "choice": "Because people can travel around the world much faster now.",
-    "evidence": [
-     "s15",
-     "s16"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Because the world's total population has grown smaller.",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "Because the thief has nowhere left to hide on Earth.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Because detectives are offered a large reward for catching him.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "Reward lure comes from s1 but is not Ralph's stated reason tied to the 100-year comparison; s16 explicitly links faster travel to success."
-   },
-   {
-    "n": 3,
-    "choice": "The same fact leads the two men to opposite conclusions about the thief's chances.",
-    "evidence": [
-     "s16",
-     "s17"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Both men agree that the thief will almost certainly be caught.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Stuart believes faster travel will help the detectives the most.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Ralph thinks the thief should not have stolen anything in the first place.",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": "Ralph (s16) and Stuart (s17) draw opposite conclusions from the same fact."
+    " note": "",
+    "note": "s1 says Ralph thought the prize would 'greatly stimulate their zeal and activity.' s2 shows Stuart disagreed, and nothing links Flanagan or Fogg to this view, so only one answer works. The lures are good: all four names come from the passage and the endings are identical, so a reader must find who held the view. The skill does not match. This is a detail-retrieval question about which character holds an opinion. It does not ask the reader to tell the narrator's or author's own view apart from a character's. To test pov.author-vs-others, ask something like whether the narrator himself endorses Ralph's confidence, or whose opinion s1 reports."
    }
   ]
  },
@@ -443,26 +564,8 @@
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-001#0",
-   "choice": "People can now travel around the world much faster than before.",
-   "confidence": 0.9,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "around-the-world-in-eighty-days-t5-001#1",
-   "choice": "Because people can travel around the world much faster now.",
-   "confidence": 0.85,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "around-the-world-in-eighty-days-t5-001#2",
-   "choice": "The same fact leads the two men to opposite conclusions about the thief's chances.",
-   "confidence": 0.55,
+   "choice": "Stuart, who thinks the reward will make the detectives work harder",
+   "confidence": 0.35,
    "model": {
     "model": "sonnet",
     "effort": "low"

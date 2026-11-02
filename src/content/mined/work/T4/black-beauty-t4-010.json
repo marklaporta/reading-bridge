@@ -1,6 +1,9 @@
 {
  "id": "black-beauty-t4-010",
  "band": "T4",
+ "force": [
+  "pov.author-vs-others@T4"
+ ],
  "previous": [
   {
    "writer": {
@@ -195,6 +198,255 @@
      "effort": "medium"
     }
    }
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "characters.sequence-cause@T4",
+      "evidence": [
+       "s5",
+       "s6",
+       "s7"
+      ],
+      "why": "The text clearly shows the drayman's whipping caused the horses to run out of control and crash into the cab."
+     },
+     {
+      "skill": "details.key-details@T4",
+      "evidence": [
+       "s8"
+      ],
+      "why": "The text states exactly what happened to Captain's body during the crash."
+     },
+     {
+      "skill": "words.context-clues@T4",
+      "evidence": [
+       "s13"
+      ],
+      "why": "The surrounding sentence about easing Captain's pain gives a clue to what a farrier does."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.sequence-cause@T4",
+      "prompt": "Why did the dray crash into the cab?",
+      "answer": "The drayman whipped his horses so hard they ran out of control.",
+      "lures": [
+       [
+        "Jerry drove the cab too fast and hit the dray.",
+        "other-character"
+       ],
+       [
+        "The street was too narrow for two carriages to pass.",
+        "plausible"
+       ],
+       [
+        "The brewer's dray was too heavy for the horses to pull.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s5",
+       "s6"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 6 says the drayman lashed his horses, causing them to race out of control and crash."
+     },
+     {
+      "skill": "details.key-details@T4",
+      "prompt": "According to the text, what happened to Captain during the accident?",
+      "answer": "He was dragged down and a shaft ran into his side.",
+      "lures": [
+       [
+        "He was thrown but only bruised.",
+        "other-character"
+       ],
+       [
+        "He was knocked down and run over by the dray.",
+        "other-character"
+       ],
+       [
+        "He broke one of his legs in the fall.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s8"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 8 says Captain was dragged down and a shaft ran into his side."
+     },
+     {
+      "skill": "words.context-clues@T4",
+      "prompt": "In the text, what does 'farrier' most likely mean, based on how it's used?",
+      "answer": "A person who treats and cares for horses",
+      "lures": [
+       [
+        "A person who drives a horse-drawn cart",
+        "close"
+       ],
+       [
+        "A person who repairs broken carriages",
+        "plausible"
+       ],
+       [
+        "A person who sells horses at market",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s13"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence 13 shows the farrier working with Jerry to ease Captain's pain, suggesting he cares for injured horses."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The drayman whipped his horses so hard they ran out of control.",
+      "evidence": [
+       "s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The brewer's dray was too heavy for the horses to pull.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The street was too narrow for two carriages to pass.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Jerry drove the cab too fast and hit the dray.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "He was dragged down and a shaft ran into his side.",
+      "evidence": [
+       "s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He was knocked down and run over by the dray.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He broke one of his legs in the fall.",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "He was thrown but only bruised.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "First and fourth choices describe what happened to the girl and Jerry respectively, which could mislead a careful reader, but only one choice matches the text's description of Captain specifically."
+     },
+     {
+      "n": 3,
+      "choice": "A person who treats and cares for horses",
+      "evidence": [
+       "s13"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A person who repairs broken carriages",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A person who drives a horse-drawn cart",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A person who sells horses at market",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "black-beauty-t4-010#0",
+     "choice": "The drayman whipped his horses so hard they ran out of control.",
+     "confidence": 0.2,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "black-beauty-t4-010#1",
+     "choice": "He was dragged down and a shaft ran into his side.",
+     "confidence": 0.2,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "black-beauty-t4-010#2",
+     "choice": "A person who treats and cares for horses",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "retag": {
+    "0": {
+     "from": "characters.sequence-cause@T4",
+     "target": "characters.sequence-cause@T4",
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    },
+    "2": {
+     "from": "words.context-clues@T4",
+     "target": "words.context-clues@T4",
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     },
+     "graphVersion": 2
+    }
+   }
   }
  ],
  "writer": {
@@ -204,105 +456,42 @@
   },
   "skills": [
    {
-    "skill": "characters.sequence-cause@T4",
+    "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s5",
-     "s6",
-     "s7"
+     "s4",
+     "s5"
     ],
-    "why": "The text clearly shows the drayman's whipping caused the horses to run out of control and crash into the cab."
-   },
-   {
-    "skill": "details.key-details@T4",
-    "evidence": [
-     "s8"
-    ],
-    "why": "The text states exactly what happened to Captain's body during the crash."
-   },
-   {
-    "skill": "words.context-clues@T4",
-    "evidence": [
-     "s13"
-    ],
-    "why": "The surrounding sentence about easing Captain's pain gives a clue to what a farrier does."
+    "why": "The narrator says he was not there and only heard about the crash, so the passage supports a question about firsthand versus secondhand accounts."
    }
   ],
   "questions": [
    {
-    "skill": "characters.sequence-cause@T4",
-    "prompt": "Why did the dray crash into the cab?",
-    "answer": "The drayman whipped his horses so hard they ran out of control.",
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "How does the narrator know about the crash on London Bridge?",
+    "answer": "He heard about it later from others",
     "lures": [
      [
-      "Jerry drove the cab too fast and hit the dray.",
+      "He watched it happen from the street",
+      "opposite"
+     ],
+     [
+      "He was pulling the cab when it fell",
       "other-character"
      ],
      [
-      "The street was too narrow for two carriages to pass.",
+      "He was hurt in the crash himself",
       "plausible"
-     ],
-     [
-      "The brewer's dray was too heavy for the horses to pull.",
-      "word-match"
      ]
     ],
     "evidence": [
-     "s5",
-     "s6"
+     "s4"
     ],
     "kind": "stated",
-    "explain": "Sentence 6 says the drayman lashed his horses, causing them to race out of control and crash."
-   },
-   {
-    "skill": "details.key-details@T4",
-    "prompt": "According to the text, what happened to Captain during the accident?",
-    "answer": "He was dragged down and a shaft ran into his side.",
-    "lures": [
-     [
-      "He was thrown but only bruised.",
-      "other-character"
-     ],
-     [
-      "He was knocked down and run over by the dray.",
-      "other-character"
-     ],
-     [
-      "He broke one of his legs in the fall.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s8"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 8 says Captain was dragged down and a shaft ran into his side."
-   },
-   {
-    "skill": "words.context-clues@T4",
-    "prompt": "In the text, what does 'farrier' most likely mean, based on how it's used?",
-    "answer": "A person who treats and cares for horses",
-    "lures": [
-     [
-      "A person who drives a horse-drawn cart",
-      "close"
-     ],
-     [
-      "A person who repairs broken carriages",
-      "plausible"
-     ],
-     [
-      "A person who sells horses at market",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s13"
-    ],
-    "kind": "inferred",
-    "explain": "Sentence 13 shows the farrier working with Jerry to ease Captain's pain, suggesting he cares for injured horses."
+    "explain": "Sentence s4 says the narrator was not there but heard all about it, so his account is secondhand."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -310,88 +499,38 @@
    "effort": "medium"
   },
   "reviewer": {
-   "model": "sonnet",
+   "model": "opus",
    "effort": "medium"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Suitable for ages 9 to 11. The accident is described with some blood and mentions a drunk driver and a girl being run over, but nothing graphic. A few period words (dray, drayman, farrier, fly, governor, stand) may need a glossary, but they don't affect this question.",
   "questions": [
    {
     "n": 1,
-    "choice": "The drayman whipped his horses so hard they ran out of control.",
+    "choice": "He heard about it later from others",
     "evidence": [
-     "s6"
+     "s4"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The brewer's dray was too heavy for the horses to pull.",
+      "choice": "He was pulling the cab when it fell",
       "obviousWithoutReading": false
      },
      {
-      "choice": "The street was too narrow for two carriages to pass.",
+      "choice": "He was hurt in the crash himself",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Jerry drove the cab too fast and hit the dray.",
+      "choice": "He watched it happen from the street",
       "obviousWithoutReading": false
      }
     ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "He was dragged down and a shaft ran into his side.",
-    "evidence": [
-     "s8"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He was knocked down and run over by the dray.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He broke one of his legs in the fall.",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "He was thrown but only bruised.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "First and fourth choices describe what happened to the girl and Jerry respectively, which could mislead a careful reader, but only one choice matches the text's description of Captain specifically."
-   },
-   {
-    "n": 3,
-    "choice": "A person who treats and cares for horses",
-    "evidence": [
-     "s13"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "A person who repairs broken carriages",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "A person who drives a horse-drawn cart",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "A person who sells horses at market",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
+    "note": "s4 ('I was not there, but I heard all about it') rules out all three lures; s14 also suggests the narrator was not out working. The stem has a factual error: the crash did not happen 'on London Bridge'. s5 places it 'somewhere between the bridge and the monument.' Change the stem to 'near London Bridge' or 'How does the narrator know about Captain's accident?' 'From others' is a small but fair inference from 'I heard all about it.' The question tests the limits of a first-person narrator's knowledge, which fits the skill."
    }
   ]
  },
@@ -399,50 +538,12 @@
  "noPassage": [
   {
    "id": "black-beauty-t4-010#0",
-   "choice": "The drayman whipped his horses so hard they ran out of control.",
-   "confidence": 0.2,
+   "choice": "He heard about it later from others",
+   "confidence": 0.6,
    "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "black-beauty-t4-010#1",
-   "choice": "He was dragged down and a shaft ran into his side.",
-   "confidence": 0.2,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "black-beauty-t4-010#2",
-   "choice": "A person who treats and cares for horses",
-   "confidence": 0.9,
-   "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    }
   }
- ],
- "retag": {
-  "0": {
-   "from": "characters.sequence-cause@T4",
-   "target": "characters.sequence-cause@T4",
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  },
-  "2": {
-   "from": "words.context-clues@T4",
-   "target": "words.context-clues@T4",
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  }
- }
+ ]
 }

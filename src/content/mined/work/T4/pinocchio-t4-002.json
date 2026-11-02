@@ -2,7 +2,7 @@
  "id": "pinocchio-t4-002",
  "band": "T4",
  "force": [
-  "words.multiple-meaning@T4"
+  "pov.author-vs-others@T4"
  ],
  "previous": [
   {
@@ -449,6 +449,104 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.multiple-meaning@T4",
+      "evidence": [
+       "s14"
+      ],
+      "why": "The word 'mind' has several meanings, and the sentence 'Run along and mind your business' uses the less common sense of looking after something."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.multiple-meaning@T4",
+      "prompt": "Read this sentence from the passage: \"Run along and mind your business.\" What does the word \"mind\" most nearly mean as it is used here?",
+      "word": "mind",
+      "answer": "take care of",
+      "lures": [
+       [
+        "think about",
+        "close"
+       ],
+       [
+        "object to",
+        "plausible"
+       ],
+       [
+        "talk about",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s14"
+      ],
+      "kind": "stated",
+      "explain": "Pinocchio imagines telling the men to leave and look after their own affairs, so 'mind' means 'take care of.'"
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "take care of",
+      "evidence": [
+       "s14"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "talk about",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "object to",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "think about",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "In 'mind your business' (s14), 'mind' means attend to or take care of, so 'take care of' is the only defensible choice. 'Think about' is the common-meaning lure and looks plausible without context, and 'object to' is another real meaning of 'mind' (as in 'do you mind?'), so both work as distractors. The idiom is slightly old-fashioned but familiar to 9-11 year olds, and the sentence supports the sense: Pinocchio tells the assassins to go away and attend to their own affairs. contextDecides: true, commonLurePlausible: true, definitionConfirmed: false (the sentence does not define the word itself; the meaning is inferred from the idiom and the surrounding speech)."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "pinocchio-t4-002#0",
+     "choice": "take care of",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -458,38 +556,43 @@
   },
   "skills": [
    {
-    "skill": "words.multiple-meaning@T4",
+    "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s14"
+     "s1",
+     "s10",
+     "s20",
+     "s24"
     ],
-    "why": "The word 'mind' has several meanings, and the sentence 'Run along and mind your business' uses the less common sense of looking after something."
+    "why": "Pinocchio's own speech says assassins are made up, while the narrator's heading and the events show they are real, so the two views can be compared."
    }
   ],
   "questions": [
    {
-    "skill": "words.multiple-meaning@T4",
-    "prompt": "Read this sentence from the passage: \"Run along and mind your business.\" What does the word \"mind\" most nearly mean as it is used here?",
-    "word": "mind",
-    "answer": "take care of",
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "How is the author's view of the assassins different from Pinocchio's view?",
+    "answer": "The author shows they are real, but Pinocchio thinks they are made up.",
     "lures": [
      [
-      "think about",
-      "close"
+      "The author shows they are made up, but Pinocchio thinks they are real.",
+      "reversed"
      ],
      [
-      "object to",
+      "The author and Pinocchio both think parents made them up to scare children.",
       "plausible"
      ],
      [
-      "talk about",
-      "word-match"
+      "The author shows they are real, but Pinocchio thinks the Cricket made them up.",
+      "half-right"
      ]
     ],
     "evidence": [
-     "s14"
+     "s1",
+     "s10",
+     "s20",
+     "s24"
     ],
-    "kind": "stated",
-    "explain": "Pinocchio imagines telling the men to leave and look after their own affairs, so 'mind' means 'take care of.'"
+    "kind": "inferred",
+    "explain": "Pinocchio says assassins were invented by parents (s10), but the author's heading (s1) and the two shadows who grab him (s20, s24) show they are real."
    }
   ]
  },
@@ -501,7 +604,7 @@
    "effort": "medium"
   },
   "reviewer": {
-   "model": "sonnet",
+   "model": "opus",
    "effort": "medium"
   }
  },
@@ -511,28 +614,31 @@
   "questions": [
    {
     "n": 1,
-    "choice": "take care of",
+    "choice": "The author shows they are real, but Pinocchio thinks they are made up.",
     "evidence": [
-     "s14"
+     "s9",
+     "s10",
+     "s1",
+     "s20",
+     "s24"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "talk about",
+      "choice": "The author shows they are made up, but Pinocchio thinks they are real.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "object to",
+      "choice": "The author and Pinocchio both think parents made them up to scare children.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "think about",
+      "choice": "The author shows they are real, but Pinocchio thinks the Cricket made them up.",
       "obviousWithoutReading": false
      }
-    ],
-    "note": "In 'mind your business' (s14), 'mind' means attend to or take care of, so 'take care of' is the only defensible choice. 'Think about' is the common-meaning lure and looks plausible without context, and 'object to' is another real meaning of 'mind' (as in 'do you mind?'), so both work as distractors. The idiom is slightly old-fashioned but familiar to 9-11 year olds, and the sentence supports the sense: Pinocchio tells the assassins to go away and attend to their own affairs. contextDecides: true, commonLurePlausible: true, definitionConfirmed: false (the sentence does not define the word itself; the meaning is inferred from the idiom and the surrounding speech)."
+    ]
    }
   ]
  },
@@ -540,10 +646,10 @@
  "noPassage": [
   {
    "id": "pinocchio-t4-002#0",
-   "choice": "take care of",
-   "confidence": 0.6,
+   "choice": "The author shows they are real, but Pinocchio thinks they are made up.",
+   "confidence": 0.3,
    "model": {
-    "model": "haiku",
+    "model": "sonnet",
     "effort": "low"
    }
   }

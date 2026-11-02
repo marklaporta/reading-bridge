@@ -1,0 +1,350 @@
+{
+ "id": "pair-dogs-retrieve-from-water-t2",
+ "band": "T2",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": [
+      "Text B includes a heading, a page number, and a broken sentence in b-s1 and b-s2; remove these before showing it to children."
+     ]
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "What do the dogs do in both texts?",
+      "answer": "Swim and bring something back.",
+      "lures": [
+       [
+        "Swim and leave something behind.",
+        "close"
+       ],
+       [
+        "Swim and bring sticks back.",
+        "half-right"
+       ],
+       [
+        "Swim and bring stones back.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s2",
+       "b-s3"
+      ],
+      "kind": "stated",
+      "explain": "Ponto swims and brings Bess ashore, and Rover swims and brings sticks back."
+     },
+     {
+      "skill": "compare.two-texts@T2",
+      "prompt": "What does each dog bring back?",
+      "answer": "Text A: Bess. Text B: sticks.",
+      "lures": [
+       [
+        "Text A: Bess. Text B: stones.",
+        "half-right"
+       ],
+       [
+        "Text A: balls. Text B: sticks.",
+        "close"
+       ],
+       [
+        "Text A: sticks. Text B: balls.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s2",
+       "b-s3"
+      ],
+      "kind": "stated",
+      "explain": "Ponto brings Bess to shore in Text A, while Rover brings sticks back in Text B."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "low"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": false,
+    "appropriateNote": "Both questions have one defensible answer, but Text B needs cleanup for grade 2: “THIRD READER.” and “177 the brook.” are distracting page material and an incomplete fragment.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Swim and bring something back.",
+      "evidence": [
+       "a-s2",
+       "b-s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Swim and bring sticks back.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Swim and leave something behind.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Swim and bring stones back.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "Tests a shared action across the texts. The sticks choice could tempt a reader who checks only Text B."
+     },
+     {
+      "n": 2,
+      "choice": "Text A: Bess. Text B: sticks.",
+      "evidence": [
+       "a-s2",
+       "b-s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A: Bess. Text B: stones.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A: balls. Text B: sticks.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A: sticks. Text B: balls.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "Tests a simple difference between the texts. Each partially correct pair could tempt a reader who checks only one text; the final pair has neither detail correct."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Question 2 has no correct choice. The correct pairing is Text A: sticks. Text B: Bess.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Swim and bring something back.",
+      "evidence": [
+       "a-s3",
+       "b-s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Swim and bring sticks back.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Swim and leave something behind.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Swim and bring stones back.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "Exactly one choice describes both dogs. The sticks choice could tempt a reader who checks only Text A."
+     },
+     {
+      "n": 2,
+      "choice": "",
+      "evidence": [
+       "a-s3",
+       "b-s2"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A: Bess. Text B: sticks.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A: Bess. Text B: stones.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A: balls. Text B: sticks.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "Text A: sticks. Text B: balls.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "No choice can be picked correctly: Rover brings back sticks, and Ponto brings Bess to shore. The question asks for a comparison using age-appropriate language, but its choices omit the correct answer. Reversing the texts or checking only Text A could lead to the tempting choices."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": [
+    "Text B has a stray heading and a broken line that may confuse young readers."
+   ]
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T2",
+    "prompt": "What does each dog bring back in these texts?",
+    "answer": "Text A: Bess. Text B: sticks.",
+    "lures": [
+     [
+      "Text A: Bess. Text B: stones.",
+      "half-right"
+     ],
+     [
+      "Text A: leaves. Text B: sticks.",
+      "close"
+     ],
+     [
+      "Text A: sticks. Text B: leaves.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s2",
+     "b-s3"
+    ],
+    "kind": "stated",
+    "explain": "Text A says Ponto brings Bess to shore, and Text B says Rover brings sticks back."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The question has one clear answer and uses age-appropriate language.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A: Bess. Text B: sticks.",
+    "evidence": [
+     "a-s2",
+     "b-s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: Bess. Text B: stones.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: leaves. Text B: sticks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: sticks. Text B: leaves.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "The question compares what the animals retrieve across both texts. A careless reader might confuse 'sticks' with 'stones'; the other distractors introduce leaves without a textual basis."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "The correct answer is missing from the choices.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s3",
+     "b-s2"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: Bess. Text B: sticks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: Bess. Text B: stones.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: leaves. Text B: sticks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: sticks. Text B: leaves.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice is defensible. The correct answer is 'Text A: sticks. Text B: Bess.' The first choice reverses the texts; the last may tempt a reader who checks only Text A."
+   }
+  ]
+ },
+ "done": true
+}

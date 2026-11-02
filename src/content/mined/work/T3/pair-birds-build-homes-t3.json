@@ -1,0 +1,438 @@
+{
+ "id": "pair-birds-build-homes-t3",
+ "band": "T3",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T3",
+      "prompt": "How are the nest locations different?",
+      "answer": "A tree hole in Text A; a chimney in Text B.",
+      "lures": [
+       [
+        "A tree branch in Text A; a chimney in Text B.",
+        "half-right"
+       ],
+       [
+        "A tree hole in Text A; a roof in Text B.",
+        "half-right"
+       ],
+       [
+        "A tree branch in Text A; a roof in Text B.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "a-s8",
+       "b-s7"
+      ],
+      "kind": "stated",
+      "explain": "Text A places the nest in a tree hole, while Text B places it inside a chimney."
+     },
+     {
+      "skill": "compare.two-texts@T3",
+      "prompt": "What do both texts tell about nest building?",
+      "answer": "Birds use wood in their nests.",
+      "lures": [
+       [
+        "Birds shape their nests into baskets.",
+        "scope"
+       ],
+       [
+        "Birds fasten their nests to walls.",
+        "scope"
+       ],
+       [
+        "Birds build several nests from straw.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "a-s8",
+       "b-s8"
+      ],
+      "kind": "inferred",
+      "explain": "The sticks in Text A and the twigs in Text B are both pieces of wood."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions have one defensible answer, suit grade 3 readers, and require comparing the texts.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "A tree hole in Text A; a chimney in Text B.",
+      "evidence": [
+       "a-s8",
+       "a-s9",
+       "b-s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A tree branch in Text A; a chimney in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "A tree hole in Text A; a roof in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "A tree branch in Text A; a roof in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The locations are explicit. Careless readers might substitute a familiar tree branch for the hole or confuse a chimney with the roof around it."
+     },
+     {
+      "n": 2,
+      "choice": "Birds use wood in their nests.",
+      "evidence": [
+       "a-s8",
+       "b-s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Birds shape their nests into baskets.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Birds fasten their nests to walls.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Birds build several nests from straw.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Recognizing sticks and twigs as wood is an age-appropriate inference. The basket and fastening details occur only in Text B. The final lure misreads Text A's estimate of enough material for several nests as actual construction and overlooks its absence from Text B."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Question 1 has no correct choice: Text A describes a chimney, and Text B describes a tree hole.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "",
+      "evidence": [
+       "a-s7",
+       "b-s8"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A tree hole in Text A; a chimney in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "A tree branch in Text A; a chimney in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "A tree hole in Text A; a roof in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       },
+       {
+        "choice": "A tree branch in Text A; a roof in Text B.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "No choice can be picked correctly. The first reverses the locations; the second also assigns the chimney to the wrong text and could tempt a careless reader. The wording suits grade 3 and asks for a comparison, but a correct choice must be added."
+     },
+     {
+      "n": 2,
+      "choice": "Birds use wood in their nests.",
+      "evidence": [
+       "a-s8",
+       "b-s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Birds shape their nests into baskets.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Birds fasten their nests to walls.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Birds build several nests from straw.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "Twigs in Text A and sticks in Text B support the shared use of wood. This is an age-appropriate comparison. The first two distractors extend details from Text A to both texts. The last combines Text B's straw with Peter's estimate of enough material for two or three nests."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T3",
+    "prompt": "Where are the nests in Text A and Text B?",
+    "answer": "Text A: in a tree hole; Text B: inside a chimney.",
+    "lures": [
+     [
+      "Text A: in a tree hole; Text B: under a roof.",
+      "half-right"
+     ],
+     [
+      "Text A: on a tree branch; Text B: inside a chimney.",
+      "plausible"
+     ],
+     [
+      "Text A: in a thick bush; Text B: under a roof.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s8",
+     "b-s7"
+    ],
+    "kind": "stated",
+    "explain": "Text A names a hole in a tree, while Text B names the inside of a chimney."
+   },
+   {
+    "skill": "compare.two-texts@T3",
+    "prompt": "What are the nests made of in Text A and Text B?",
+    "answer": "Text A: sticks and straw; Text B: twigs.",
+    "lures": [
+     [
+      "Text A: sticks and straw; Text B: leaves.",
+      "half-right"
+     ],
+     [
+      "Text A: grass and leaves; Text B: twigs.",
+      "plausible"
+     ],
+     [
+      "Text A: mud and grass; Text B: straw.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s8",
+     "a-s13",
+     "b-s8"
+    ],
+    "kind": "stated",
+    "explain": "Text A describes carrying sticks and straw to build a nest, while Text B describes a basket of twigs."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Both questions have one text-supported answer, suit grade 3 readers, and compare nest details across the two texts.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A: in a tree hole; Text B: inside a chimney.",
+    "evidence": [
+     "a-s8",
+     "a-s9",
+     "b-s7"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: in a thick bush; Text B: under a roof.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: in a tree hole; Text B: under a roof.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: on a tree branch; Text B: inside a chimney.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The two partly correct alternatives could tempt readers who check only one text. A careless reader could also confuse a tree hole with a branch or associate a chimney with a roof. The bush-and-roof alternative has no specific textual lure."
+   },
+   {
+    "n": 2,
+    "choice": "Text A: sticks and straw; Text B: twigs.",
+    "evidence": [
+     "a-s8",
+     "a-s9",
+     "b-s8"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: grass and leaves; Text B: twigs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: sticks and straw; Text B: leaves.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: mud and grass; Text B: straw.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The first two alternatives each give one text's materials correctly. The third could tempt a reader who remembers straw but assigns it to the wrong text. All alternatives describe plausible nest materials, so none is obviously wrong without reading."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "Neither question includes a correct choice. Both need corrected options before use.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s7",
+     "b-s8"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: in a thick bush; Text B: under a roof.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A: in a tree hole; Text B: under a roof.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: on a tree branch; Text B: inside a chimney.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: in a tree hole; Text B: inside a chimney.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice is correct, so none is selected. Text A's nest is inside a chimney; Text B's nest is in a hole in another tree. The fourth choice reverses these locations. The second and third choices also invite confusion between the texts, with an additional location error. The wording suits this age and targets comparison across texts."
+   },
+   {
+    "n": 2,
+    "choice": "",
+    "evidence": [
+     "a-s8",
+     "b-s8"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A: grass and leaves; Text B: twigs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: sticks and straw; Text B: leaves.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: mud and grass; Text B: straw.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A: sticks and straw; Text B: twigs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "No choice is correct, so none is selected. Text A's nest is made of twigs; Text B's nest uses sticks and straws. The fourth choice reverses these materials. The other choices could tempt a careless reader who recognizes one material and overlooks its text assignment or the unsupported materials. The wording suits this age and targets comparison across texts."
+   }
+  ]
+ },
+ "done": true
+}

@@ -1,0 +1,370 @@
+{
+ "id": "pair-cheering-friends-t3",
+ "band": "T3",
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.two-texts@T3",
+      "prompt": "How are the plans in Text A and Text B alike?",
+      "answer": "Both aim to help someone feel less sad.",
+      "lures": [
+       [
+        "Both aim to help someone enjoy a party.",
+        "plausible"
+       ],
+       [
+        "Both aim to help someone get some rest.",
+        "plausible"
+       ],
+       [
+        "Both aim to help someone learn a dance.",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "a-s3",
+       "a-s7",
+       "b-s4",
+       "b-s5"
+      ],
+      "kind": "stated",
+      "explain": "The balloon is meant to cheer someone in Text A, and the dance is meant to ease sadness in Text B."
+     },
+     {
+      "skill": "compare.two-texts@T3",
+      "prompt": "How do the plans in Text A and Text B differ?",
+      "answer": "Text A offers a balloon; Text B offers a dance.",
+      "lures": [
+       [
+        "Text A offers a balloon; Text B offers a violin.",
+        "half-right"
+       ],
+       [
+        "Text A offers a party; Text B offers a dance.",
+        "half-right"
+       ],
+       [
+        "Text A offers some food; Text B offers some eggs.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "a-s3",
+       "a-s4",
+       "b-s4",
+       "b-s5"
+      ],
+      "kind": "stated",
+      "explain": "Text A describes giving a balloon from a party, while Text B describes offering to dance."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    },
+    "swap": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Both questions have one defensible answer, suit grade 3 readers, and require comparing the two texts.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Both aim to help someone feel less sad.",
+      "evidence": [
+       "a-s3",
+       "a-s7",
+       "b-s1",
+       "b-s4",
+       "b-s5"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Both aim to help someone enjoy a party.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both aim to help someone get some rest.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both aim to help someone learn a dance.",
+        "obviousWithoutReading": false,
+        "temptingWithText": false
+       }
+      ],
+      "note": "The plans share the purpose of cheering someone up. The party reference and dancing could suggest a party; the long walk and Wilhelm's weariness could suggest rest. Neither plan involves teaching a dance."
+     },
+     {
+      "n": 2,
+      "choice": "Text A offers a balloon; Text B offers a dance.",
+      "evidence": [
+       "a-s3",
+       "a-s6",
+       "b-s4",
+       "b-s6"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A offers some food; Text B offers some eggs.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A offers a balloon; Text B offers a violin.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A offers a party; Text B offers a dance.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "The correct answer contrasts the two proposed ways to cheer someone up. The distractors confuse Pooh's hint of hunger, the dance props, or the balloon's origin with what is offered."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": false,
+    "appropriateNote": "Question 2 has no correct choice.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Both aim to help someone feel less sad.",
+      "evidence": [
+       "a-s1",
+       "a-s4",
+       "a-s5",
+       "b-s3",
+       "b-s6",
+       "b-s7"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Both aim to help someone enjoy a party.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both aim to help someone get some rest.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Both aim to help someone learn a dance.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "One answer is supported. Careless readers might focus on the party, Wilhelm being weary, or the dance instead of comparing the plans' purposes."
+     },
+     {
+      "n": 2,
+      "choice": null,
+      "evidence": [
+       "a-s4",
+       "a-s5",
+       "a-s6",
+       "b-s3",
+       "b-s6",
+       "b-s7"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Text A offers some food; Text B offers some eggs.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A offers a balloon; Text B offers a violin.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A offers a party; Text B offers a dance.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       },
+       {
+        "choice": "Text A offers a balloon; Text B offers a dance.",
+        "obviousWithoutReading": false,
+        "temptingWithText": true
+       }
+      ],
+      "note": "No choice is defensible. Text A offers a dance; Text B offers a balloon. The wording and comparison skill suit this age, but the choices make the item unanswerable. Each distractor uses details that a careless reader could confuse or assign to the wrong text."
+     }
+    ]
+   }
+  }
+ ],
+ "writer": {
+  "screen": {
+   "ok": true,
+   "issues": []
+  },
+  "questions": [
+   {
+    "skill": "compare.two-texts@T3",
+    "prompt": "How do the ways to cheer someone up differ?",
+    "answer": "Text A offers a balloon; Text B offers a dance.",
+    "lures": [
+     [
+      "Text A offers a song; Text B offers a dance.",
+      "plausible"
+     ],
+     [
+      "Text A offers a balloon; Text B offers a warm meal.",
+      "half-right"
+     ],
+     [
+      "Text A offers a game; Text B offers a song.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s3",
+     "a-s7",
+     "b-s4",
+     "b-s5"
+    ],
+    "kind": "stated",
+    "explain": "Piglet plans to give a balloon to cheer Eeyore, while Mignon offers to dance to ease Wilhelm's sadness."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  },
+  "swap": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The question is clear, age-appropriate, and has one text-supported answer.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Text A offers a balloon; Text B offers a dance.",
+    "evidence": [
+     "a-s3",
+     "a-s7",
+     "b-s4",
+     "b-s5"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A offers a song; Text B offers a dance.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A offers a game; Text B offers a song.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A offers a balloon; Text B offers a warm meal.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "The question tests comparison across two texts. The warm-meal choice could tempt a careless reader who connects Pooh's 'little something' with food and confuses the texts. The other distractors have little textual support."
+   }
+  ]
+ },
+ "swap": {
+  "appropriate": false,
+  "appropriateNote": "No choice gives the supported comparison: Text A offers a dance; Text B offers a balloon.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "",
+    "evidence": [
+     "a-s4",
+     "a-s5",
+     "b-s3",
+     "b-s6",
+     "b-s7"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Text A offers a song; Text B offers a dance.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A offers a game; Text B offers a song.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     },
+     {
+      "choice": "Text A offers a balloon; Text B offers a dance.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "Text A offers a balloon; Text B offers a warm meal.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "No choice can be picked from the text. The wording suits this age and asks for a comparison across texts, but the correct comparison is missing. The third choice is tempting because it reverses the two texts' ways of cheering someone up."
+   }
+  ]
+ },
+ "done": true
+}

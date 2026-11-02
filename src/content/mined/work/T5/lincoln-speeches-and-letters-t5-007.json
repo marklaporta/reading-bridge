@@ -1,6 +1,9 @@
 {
  "id": "lincoln-speeches-and-letters-t5-007",
  "band": "T5",
+ "force": [
+  "pov.author-vs-others@T5"
+ ],
  "previous": [
   {
    "writer": {
@@ -234,6 +237,236 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T5",
+      "evidence": [
+       "s15"
+      ],
+      "why": "The phrase 'bread and butter' is used figuratively to mean basic living expenses, not literal food."
+     },
+     {
+      "skill": "argument.reasons@T5",
+      "evidence": [
+       "s18",
+       "s19",
+       "s20"
+      ],
+      "why": "The text gives a clear reason why a lawyer should not take the whole fee in advance."
+     },
+     {
+      "skill": "details.key-details@T5",
+      "evidence": [
+       "s23"
+      ],
+      "why": "The text states a specific thing a lawyer should never do regarding fee-notes."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T5",
+      "prompt": "In the text, what does the phrase 'the mere question of bread and butter' mean?",
+      "answer": "the money a person needs to live",
+      "lures": [
+       [
+        "the food a lawyer eats each day",
+        "literal"
+       ],
+       [
+        "the fees a lawyer charges for his services",
+        "close"
+       ],
+       [
+        "the time a lawyer spends on a case",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s15"
+      ],
+      "kind": "inferred",
+      "explain": "The phrase stands for basic living needs, which the text contrasts with the deeper importance of fees."
+     },
+     {
+      "skill": "argument.reasons@T5",
+      "prompt": "According to the text, why shouldn't a lawyer take the whole fee in advance?",
+      "answer": "He may lose interest and not work his best for the client.",
+      "lures": [
+       [
+        "He will feel more motivated to work hard for the client.",
+        "opposite"
+       ],
+       [
+        "The client may think the fee is too high.",
+        "close"
+       ],
+       [
+        "It is considered dishonest by law.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s19",
+       "s20"
+      ],
+      "kind": "stated",
+      "explain": "The text explains that being paid fully beforehand makes it harder to feel the same interest in the case, which can hurt the work's quality."
+     },
+     {
+      "skill": "details.key-details@T5",
+      "prompt": "According to the text, what should a lawyer never sell?",
+      "answer": "a fee-note before the service has been completed",
+      "lures": [
+       [
+        "a fee-note after the service has been completed",
+        "close"
+       ],
+       [
+        "a case to another lawyer",
+        "other-character"
+       ],
+       [
+        "a client's property to pay a debt",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s23"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 23 directly states that a lawyer should never sell a fee-note before the service is performed."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "the money a person needs to live",
+      "evidence": [
+       "s15"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "the fees a lawyer charges for his services",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the time a lawyer spends on a case",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the food a lawyer eats each day",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Bread and butter' as basic living/money is correct; distractors all plausible, tests non-literal meaning well."
+     },
+     {
+      "n": 2,
+      "choice": "He may lose interest and not work his best for the client.",
+      "evidence": [
+       "s19",
+       "s20"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He will feel more motivated to work hard for the client.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It is considered dishonest by law.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The client may think the fee is too high.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s19-s20 directly give the reason."
+     },
+     {
+      "n": 3,
+      "choice": "a fee-note before the service has been completed",
+      "evidence": [
+       "s23"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "a client's property to pay a debt",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "a case to another lawyer",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "a fee-note after the service has been completed",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s23 states never sell a fee-note before service performed; the 'after' option is a good near-opposite lure."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "lincoln-speeches-and-letters-t5-007#0",
+     "choice": "the money a person needs to live",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "lincoln-speeches-and-letters-t5-007#2",
+     "choice": "a fee-note before the service has been completed",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "lincoln-speeches-and-letters-t5-007#1",
+     "choice": "He may lose interest and not work his best for the client.",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -243,105 +476,43 @@
   },
   "skills": [
    {
-    "skill": "words.non-literal@T5",
+    "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s15"
+     "s4",
+     "s5"
     ],
-    "why": "The phrase 'bread and butter' is used figuratively to mean basic living expenses, not literal food."
-   },
-   {
-    "skill": "argument.reasons@T5",
-    "evidence": [
-     "s18",
-     "s19",
-     "s20"
-    ],
-    "why": "The text gives a clear reason why a lawyer should not take the whole fee in advance."
-   },
-   {
-    "skill": "details.key-details@T5",
-    "evidence": [
-     "s23"
-    ],
-    "why": "The text states a specific thing a lawyer should never do regarding fee-notes."
+    "why": "The passage describes a lawyer who thinks his speaking talent excuses him from hard work, and the author's own view of that idea is clear and different."
    }
   ],
   "questions": [
    {
-    "skill": "words.non-literal@T5",
-    "prompt": "In the text, what does the phrase 'the mere question of bread and butter' mean?",
-    "answer": "the money a person needs to live",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "The author describes a lawyer who claims that his speaking talent excuses him from the drudgery of the law. What is the author's view of this lawyer?",
+    "answer": "He is sure to fail if he skips the hard work.",
     "lures": [
      [
-      "the food a lawyer eats each day",
-      "literal"
-     ],
-     [
-      "the fees a lawyer charges for his services",
-      "close"
-     ],
-     [
-      "the time a lawyer spends on a case",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s15"
-    ],
-    "kind": "inferred",
-    "explain": "The phrase stands for basic living needs, which the text contrasts with the deeper importance of fees."
-   },
-   {
-    "skill": "argument.reasons@T5",
-    "prompt": "According to the text, why shouldn't a lawyer take the whole fee in advance?",
-    "answer": "He may lose interest and not work his best for the client.",
-    "lures": [
-     [
-      "He will feel more motivated to work hard for the client.",
+      "He will do well because clients prize speaking skill.",
       "opposite"
      ],
      [
-      "The client may think the fee is too high.",
+      "He should not bother to practise speaking at all.",
       "close"
      ],
      [
-      "It is considered dishonest by law.",
+      "He should be allowed to charge higher fees for talent.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s19",
-     "s20"
+     "s4",
+     "s5"
     ],
     "kind": "stated",
-    "explain": "The text explains that being paid fully beforehand makes it harder to feel the same interest in the case, which can hurt the work's quality."
-   },
-   {
-    "skill": "details.key-details@T5",
-    "prompt": "According to the text, what should a lawyer never sell?",
-    "answer": "a fee-note before the service has been completed",
-    "lures": [
-     [
-      "a fee-note after the service has been completed",
-      "close"
-     ],
-     [
-      "a case to another lawyer",
-      "other-character"
-     ],
-     [
-      "a client's property to pay a debt",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s23"
-    ],
-    "kind": "stated",
-    "explain": "Sentence 23 directly states that a lawyer should never sell a fee-note before the service is performed."
+    "explain": "The author says relying too much on speech-making is a fatal error and that such a lawyer's case is 'a failure in advance.'"
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -359,79 +530,29 @@
   "questions": [
    {
     "n": 1,
-    "choice": "the money a person needs to live",
+    "choice": "He is sure to fail if he skips the hard work.",
     "evidence": [
-     "s15"
+     "s4",
+     "s5"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "the fees a lawyer charges for his services",
+      "choice": "He should not bother to practise speaking at all.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "the time a lawyer spends on a case",
+      "choice": "He should be allowed to charge higher fees for talent.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "the food a lawyer eats each day",
+      "choice": "He will do well because clients prize speaking skill.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "'Bread and butter' as basic living/money is correct; distractors all plausible, tests non-literal meaning well."
-   },
-   {
-    "n": 2,
-    "choice": "He may lose interest and not work his best for the client.",
-    "evidence": [
-     "s19",
-     "s20"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He will feel more motivated to work hard for the client.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "It is considered dishonest by law.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The client may think the fee is too high.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "s19-s20 directly give the reason."
-   },
-   {
-    "n": 3,
-    "choice": "a fee-note before the service has been completed",
-    "evidence": [
-     "s23"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "a client's property to pay a debt",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "a case to another lawyer",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "a fee-note after the service has been completed",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "s23 states never sell a fee-note before service performed; the 'after' option is a good near-opposite lure."
+    "note": "s5 says such a lawyer's 'case is a failure in advance,' which supports the key, and s4 backs it up. The question sets the lawyer's own claim against the author's judgment, so it fits the point-of-view skill. 'He will do well because clients prize speaking skill' is a strong lure: s3 says people are slow to hire a lawyer who cannot speak, but s4 and s5 reject the lawyer's conclusion. 'He should not bother to practise speaking at all' goes against s1. 'Drudgery' is used in the prompt but is manageable for this age."
    }
   ]
  },
@@ -439,26 +560,8 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-007#0",
-   "choice": "the money a person needs to live",
-   "confidence": 0.85,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "lincoln-speeches-and-letters-t5-007#2",
-   "choice": "a fee-note before the service has been completed",
-   "confidence": 0.3,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "lincoln-speeches-and-letters-t5-007#1",
-   "choice": "He may lose interest and not work his best for the client.",
-   "confidence": 0.5,
+   "choice": "He is sure to fail if he skips the hard work.",
+   "confidence": 0.8,
    "model": {
     "model": "sonnet",
     "effort": "low"

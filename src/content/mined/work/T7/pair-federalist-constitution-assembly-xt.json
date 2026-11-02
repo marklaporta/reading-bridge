@@ -214,6 +214,197 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "questions": [
+     {
+      "skill": "compare.cross-text@T7",
+      "prompt": "Based on Text A, how would its author most likely respond to the rule in Text B?",
+      "answer": "It supports a goal that uniform election timing is meant to serve.",
+      "lures": [
+       [
+        "It sets too few meetings for the legislature to do its work.",
+        "plausible"
+       ],
+       [
+        "It shows that elections should be held at different times.",
+        "opposite"
+       ],
+       [
+        "It is the main way to keep a regular rotation in the Senate.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "a-s1",
+       "b-s1"
+      ],
+      "kind": "inferred",
+      "explain": "Text A says uniform election timing helps the legislature meet at a stated time each year, and Text B sets up exactly that kind of yearly meeting."
+     },
+     {
+      "skill": "compare.cross-text@T7",
+      "prompt": "Based on Text B, how would its author most likely respond to the second goal named in Text A?",
+      "answer": "The rule already sets a yearly meeting day that a law can change.",
+      "lures": [
+       [
+        "The rule leaves each state to choose when the meetings happen.",
+        "plausible"
+       ],
+       [
+        "The rule fixes one meeting day that can never be moved.",
+        "opposite"
+       ],
+       [
+        "The rule ties the meeting day to when senators are elected.",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "a-s1",
+       "b-s1"
+      ],
+      "kind": "inferred",
+      "explain": "Text A's second goal is meeting at a stated time each year, and Text B names a yearly meeting day of the first Monday in December that Congress may change by law."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "high"
+    },
+    "swap": {
+     "model": "opus",
+     "effort": "high"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "It supports a goal that uniform election timing is meant to serve.",
+      "evidence": [
+       "a-s1",
+       "b-s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It is the main way to keep a regular rotation in the Senate.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It sets too few meetings for the legislature to do its work.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It shows that elections should be held at different times.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Text A says uniform election timing serves two goals, and the second is assembling the legislature at a stated period each year. Text B's yearly meeting rule matches that goal. B is wrong because the Senate rotation is a separate goal and B's rule is about meetings, not rotation. C has no support. D contradicts A's call for uniformity."
+     },
+     {
+      "n": 2,
+      "choice": "The rule already sets a yearly meeting day that a law can change.",
+      "evidence": [
+       "b-s1",
+       "a-s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "The rule ties the meeting day to when senators are elected.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The rule fixes one meeting day that can never be moved.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The rule leaves each state to choose when the meetings happen.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The key is clear: b-s1 sets the first Monday in December 'unless they shall by law appoint a different Day.' However, a reader can pick the answer and reject every lure using Text B alone, so the question does not really require comparing the texts. All four choices describe Text B's rule rather than a response to Text A's goal. Calling a constitutional clause an 'author' who 'responds' is also awkward. To fix this, make the choices state how B's rule relates to A's second goal (for example, that it meets the goal, meets it only partly, or works against it), so that reading Text A is needed."
+     }
+    ]
+   },
+   "swap": {
+    "appropriate": true,
+    "appropriateNote": "Both stems point to the wrong text. Text A holds the rule and Text B names the two goals (regular Senate rotation and assembling the legislature at a stated period). The stems should be fixed before use.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "It supports a goal that uniform election timing is meant to serve.",
+      "evidence": [
+       "a-s1",
+       "b-s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "It is the main way to keep a regular rotation in the Senate.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It sets too few meetings for the legislature to do its work.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "It shows that elections should be held at different times.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The stem says 'the rule in Text B,' but Text B states a goal, not a rule. The rule is in Text A. The choices only make sense as Hamilton's view of Text A's rule: a yearly meeting on a set day, which can be changed by law, serves his goal of 'assembling the legislature at a stated period in each year.' Suggested fix: 'Based on Text B, how would its author most likely view the rule in Text A?' Once fixed, only the key can be defended. Text A says nothing about Senate rotation, sets 'at least once' a year with no claim that this is too few, and Text B argues for uniform timing, not different times."
+     },
+     {
+      "n": 2,
+      "choice": "The rule already sets a yearly meeting day that a law can change.",
+      "evidence": [
+       "a-s1",
+       "b-s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "The rule ties the meeting day to when senators are elected.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The rule fixes one meeting day that can never be moved.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The rule leaves each state to choose when the meetings happen.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The stem refers to 'the second goal named in Text A,' but Text A names no goals. The two goals are in Text B, and the second is assembling the legislature at a stated period each year. Suggested fix: 'Based on Text B, how would its author most likely view the rule in Text A in light of the second goal he names?' Once fixed, only the key is defensible. Text A sets 'the first Monday in December' and allows 'unless they shall by law appoint a different Day,' which rules out 'never be moved.' Text A does not link the meeting to Senate elections or leave the day to the states. All three wrong choices are plausible enough that a reader must check the text."
+     }
+    ]
+   }
   }
  ],
  "writer": {
@@ -224,20 +415,20 @@
   "questions": [
    {
     "skill": "compare.cross-text@T7",
-    "prompt": "Based on Text A, how would its author most likely respond to the rule in Text B?",
-    "answer": "It supports a goal that uniform election timing is meant to serve.",
+    "prompt": "How would the author of Text A most likely respond to Text B's main claim?",
+    "answer": "By welcoming its set yearly meeting date as serving a goal that Text A links to holding elections at a common time.",
     "lures": [
      [
-      "It sets too few meetings for the legislature to do its work.",
-      "plausible"
-     ],
-     [
-      "It shows that elections should be held at different times.",
+      "By rejecting its set yearly meeting date because Text A treats the timing of Senate rotation as separate from the timing of meetings.",
       "opposite"
      ],
      [
-      "It is the main way to keep a regular rotation in the Senate.",
-      "word-match"
+      "By reading its rule for yearly meetings as also setting a common election date, which Text A presents as useful for Senate rotation.",
+      "close"
+     ],
+     [
+      "By treating its option to change the meeting date as a threat to the fixed election date that Text A says must never change.",
+      "plausible"
      ]
     ],
     "evidence": [
@@ -245,57 +436,36 @@
      "b-s1"
     ],
     "kind": "inferred",
-    "explain": "Text A says uniform election timing helps the legislature meet at a stated time each year, and Text B sets up exactly that kind of yearly meeting."
-   },
-   {
-    "skill": "compare.cross-text@T7",
-    "prompt": "Based on Text B, how would its author most likely respond to the second goal named in Text A?",
-    "answer": "The rule already sets a yearly meeting day that a law can change.",
-    "lures": [
-     [
-      "The rule leaves each state to choose when the meetings happen.",
-      "plausible"
-     ],
-     [
-      "The rule fixes one meeting day that can never be moved.",
-      "opposite"
-     ],
-     [
-      "The rule ties the meeting day to when senators are elected.",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "a-s1",
-     "b-s1"
-    ],
-    "kind": "inferred",
-    "explain": "Text A's second goal is meeting at a stated time each year, and Text B names a yearly meeting day of the first Monday in December that Congress may change by law."
+    "explain": "Text A favors election timing that helps the legislature meet at a set time each year, and Text B sets a yearly meeting date."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
-   "model": "opus",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "high"
   },
   "reviewer": {
-   "model": "opus",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "high"
   },
   "swap": {
-   "model": "opus",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "high"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question supports one clear answer and is suitable for SAT-level readers.",
   "questions": [
    {
     "n": 1,
-    "choice": "It supports a goal that uniform election timing is meant to serve.",
+    "choice": "By welcoming its set yearly meeting date as serving a goal that Text A links to holding elections at a common time.",
     "evidence": [
      "a-s1",
      "b-s1"
@@ -305,103 +475,54 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "It is the main way to keep a regular rotation in the Senate.",
-      "obviousWithoutReading": false
+      "choice": "By treating its option to change the meeting date as a threat to the fixed election date that Text A says must never change.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It sets too few meetings for the legislature to do its work.",
-      "obviousWithoutReading": false
+      "choice": "By reading its rule for yearly meetings as also setting a common election date, which Text A presents as useful for Senate rotation.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It shows that elections should be held at different times.",
-      "obviousWithoutReading": false
+      "choice": "By rejecting its set yearly meeting date because Text A treats the timing of Senate rotation as separate from the timing of meetings.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "Text A says uniform election timing serves two goals, and the second is assembling the legislature at a stated period each year. Text B's yearly meeting rule matches that goal. B is wrong because the Senate rotation is a separate goal and B's rule is about meetings, not rotation. C has no support. D contradicts A's call for uniformity."
-   },
-   {
-    "n": 2,
-    "choice": "The rule already sets a yearly meeting day that a law can change.",
-    "evidence": [
-     "b-s1",
-     "a-s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": false,
-    "lures": [
-     {
-      "choice": "The rule ties the meeting day to when senators are elected.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The rule fixes one meeting day that can never be moved.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The rule leaves each state to choose when the meetings happen.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The key is clear: b-s1 sets the first Monday in December 'unless they shall by law appoint a different Day.' However, a reader can pick the answer and reject every lure using Text B alone, so the question does not really require comparing the texts. All four choices describe Text B's rule rather than a response to Text A's goal. Calling a constitutional clause an 'author' who 'responds' is also awkward. To fix this, make the choices state how B's rule relates to A's second goal (for example, that it meets the goal, meets it only partly, or works against it), so that reading Text A is needed."
+    "note": "Text A favors assembling the legislature at a stated yearly period; Text B establishes an annual meeting date while permitting changes by law. Inferring Hamilton's approval tests the named cross-text skill. The first lure confuses uniform election timing with an unchangeable date; the third choice confuses meeting dates with election dates. The final choice directly contradicts Text A's stated support for regular meetings and is a weak lure."
    }
   ]
  },
  "swap": {
-  "appropriate": true,
-  "appropriateNote": "Both stems point to the wrong text. Text A holds the rule and Text B names the two goals (regular Senate rotation and assembling the legislature at a stated period). The stems should be fixed before use.",
+  "appropriate": false,
+  "appropriateNote": "The choices misattribute Text B's discussion of elections and Senate rotation to Text A, leaving no defensible answer.",
   "questions": [
    {
     "n": 1,
-    "choice": "It supports a goal that uniform election timing is meant to serve.",
-    "evidence": [
-     "a-s1",
-     "b-s1"
-    ],
-    "oneAnswer": true,
+    "choice": "By welcoming its set yearly meeting date as serving a goal that Text A links to holding elections at a common time.",
+    "evidence": [],
+    "oneAnswer": false,
     "levelOk": true,
     "skillOk": false,
     "lures": [
      {
-      "choice": "It is the main way to keep a regular rotation in the Senate.",
-      "obviousWithoutReading": false
+      "choice": "By treating its option to change the meeting date as a threat to the fixed election date that Text A says must never change.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It sets too few meetings for the legislature to do its work.",
-      "obviousWithoutReading": false
+      "choice": "By reading its rule for yearly meetings as also setting a common election date, which Text A presents as useful for Senate rotation.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It shows that elections should be held at different times.",
-      "obviousWithoutReading": false
+      "choice": "By rejecting its set yearly meeting date because Text A treats the timing of Senate rotation as separate from the timing of meetings.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The stem says 'the rule in Text B,' but Text B states a goal, not a rule. The rule is in Text A. The choices only make sense as Hamilton's view of Text A's rule: a yearly meeting on a set day, which can be changed by law, serves his goal of 'assembling the legislature at a stated period in each year.' Suggested fix: 'Based on Text B, how would its author most likely view the rule in Text A?' Once fixed, only the key can be defended. Text A says nothing about Senate rotation, sets 'at least once' a year with no claim that this is too few, and Text B argues for uniform timing, not different times."
-   },
-   {
-    "n": 2,
-    "choice": "The rule already sets a yearly meeting day that a law can change.",
-    "evidence": [
-     "a-s1",
-     "b-s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": false,
-    "lures": [
-     {
-      "choice": "The rule ties the meeting day to when senators are elected.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The rule fixes one meeting day that can never be moved.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The rule leaves each state to choose when the meetings happen.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "The stem refers to 'the second goal named in Text A,' but Text A names no goals. The two goals are in Text B, and the second is assembling the legislature at a stated period each year. Suggested fix: 'Based on Text B, how would its author most likely view the rule in Text A in light of the second goal he names?' Once fixed, only the key is defensible. Text A sets 'the first Monday in December' and allows 'unless they shall by law appoint a different Day,' which rules out 'never be moved.' Text A does not link the meeting to Senate elections or leave the day to the states. All three wrong choices are plausible enough that a reader must check the text."
+    "note": "The selected choice is only the apparent intended answer; it is unsupported as written. In a-s1, Text A requires annual meetings and permits changing the meeting day; it mentions neither elections nor Senate rotation. In b-s1, Text B links uniform election timing to Senate rotation and annual assembly. All distractors could tempt readers who confuse the texts or infer rules they do not state. The vocabulary suits SAT readers, but the attribution errors prevent a valid cross-text inference. A defensible answer would say that Text A's annual-meeting requirement is compatible with Text B's goal of conveniently assembling the legislature each year."
    }
   ]
  },
