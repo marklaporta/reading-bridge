@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { bank, type Item } from '../src/engine/items';
 import type { Estimates } from '../src/engine/model';
-import { applyAnswer, bypassedSkills, DAY, dueReviews, EMBED_FULL, EVIDENCE, evidenceNeed, satisfied, statuses, type ProgressMap } from '../src/engine/srs';
+import { applyAnswer, bypassedSkills, DAY, dueReviews, EMBED_FULL, EVIDENCE, evidenceNeed, RECORD, satisfied, statuses, type ProgressMap } from '../src/engine/srs';
 import { nodeView } from '../src/graph/view';
 import { embedded, gates, NODES } from '../src/graph/graph';
 
 const b = bank();
-const node = 'details.exact-match@T0';
+// An ordinary (not foundational) skill: 5 right on 2 passages and 75% of her last 10.
+const node = 'infer.feelings-from-actions@T1';
 const items = b.byTarget.get(node)!;
 const byPassage = (n: number) => items.filter((i, k, all) => all.findIndex((j) => j.passageId === i.passageId) === k)[n];
 const high: Estimates = { [node]: { theta: 3, variance: 0.2, updatedAt: 0 } };
@@ -183,7 +184,8 @@ describe('embedded credit (Mark: no need to re-test addition while multiplicatio
   const distractor = bk.byTarget.get('details.distractors@T0')![0];
   const devExact = () => {
     let p: ProgressMap = {};
-    for (let i = 0; i < N; i++) p = applyAnswer(p, byP(i), true, T0 + i, {}, bk).progress;
+    // A foundational skill: a full record of 10 at 90%.
+    for (let i = 0; i < RECORD; i++) p = applyAnswer(p, byP(i), true, T0 + i, {}, bk).progress;
     expect(p[exact].status).toBe('reviewing');
     return p;
   };

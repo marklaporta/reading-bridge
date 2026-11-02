@@ -227,7 +227,36 @@ export interface SkillNode {
   sat?: SatType;
   /** False when no items exist yet: shown on the map as "coming later", never scheduled. */
   available: boolean;
+  /** A skill nothing that builds on it can go past (see FOUNDATIONAL): stricter to develop, a hard gate. */
+  foundational: boolean;
 }
+
+/**
+ * Foundational skills (Mark: there are skills you can't move beyond without mastering;
+ * pulling out single words, assigning substitutes, dealing with distractors...). Each
+ * needs 90% on her last answers to develop, hard-gates every skill that embeds it, is
+ * never developed by placement, a probe or embedded credit, and a failed review puts its
+ * practice ahead of new work. Listed by step, with the bands it holds at (all of the
+ * step's bands when none are given). To add one: add a line. The fan-in (how many skills
+ * above embed it, graph.ts embedded) is from 2026-11-02.
+ */
+export const FOUNDATIONAL: { step: string; bands?: Band[]; why: string }[] = [
+  { step: 'details.exact-match', why: 'pull the answer words out of one sentence (fan-in 13; embedded by 56% of T1)' },
+  { step: 'details.fuzzy-match', why: 'the same idea in other words (fan-in 8)' },
+  { step: 'details.distractors', why: 'wrong choices taken from the sentence (fan-in 10)' },
+  { step: 'details.find-stated', bands: ['T1'], why: 'literal understanding at T1 (fan-in 15)' },
+  { step: 'details.key-details', why: 'literal understanding at each band from T2 (fan-in 21 to 48; 61 to 75% of the next band)' },
+  { step: 'sentences.who-or-what', why: 'who or what a pronoun means (fan-in 10 to 14)' },
+  { step: 'sentences.sentence-meaning', why: 'what a sentence says (fan-in 18 at T6)' },
+  { step: 'words.same-meaning', bands: ['T0', 'T1'], why: 'a word for a word (fan-in 7 and 10; T0 embedded by 44% of T1)' },
+  { step: 'words.context-clues', bands: ['T2', 'T3'], why: 'judgement: meaning from the words around it (fan-in only 6 and 5)' },
+  { step: 'characters.sequence', bands: ['T1', 'T2'], why: 'what happened when (fan-in 8)' },
+  { step: 'central.main-idea', bands: ['T2'], why: 'main idea where it starts (fan-in 10)' },
+  { step: 'conventions.complete-sentences', bands: ['T2'], why: 'grammar: a complete sentence (fan-in 14)' },
+  { step: 'conventions.agreement', bands: ['T2'], why: 'grammar: agreement (fan-in 12)' },
+  { step: 'strategy.find-the-part', bands: ['T3'], why: 'judgement: find the part of the text the question is about (fan-in only 6)' },
+];
+const isFoundational = (strand: string, step: string, band: Band) => FOUNDATIONAL.some((f) => f.step === `${strand}.${step}` && (!f.bands || f.bands.includes(band)));
 
 export const nodeId = (strand: Strand, step: string, band: Band) => `${strand}.${step}@${band}`;
 
@@ -306,6 +335,7 @@ function buildNodes(available: Set<string>): SkillNode[] {
           prereqs,
           sat: band === 'T7' ? s.sat : undefined,
           available: available.has(id),
+          foundational: isFoundational(strand, s.key, band),
         });
       }
     }

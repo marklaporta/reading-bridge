@@ -17,7 +17,7 @@ import type { Bank, Item } from './items';
 import type { LearnerState } from './learner';
 import { estimate, predict } from './model';
 import { pausedNodes, remediationTargets } from './remediation';
-import { DAY, dueReviews, EMBED_FULL, reachedBand, satisfied, STRONG_WEIGHT, statuses, type Status } from './srs';
+import { DAY, dueReviews, EMBED_FULL, gatesHeld, reachedBand, satisfied, STRONG_WEIGHT, statuses, type Status } from './srs';
 
 export type Mode = 'new' | 'review' | 'remediation';
 
@@ -73,6 +73,8 @@ export const REVIEW_P = 0.9;
 const MAX_PER_PASSAGE = 3;
 /** Frontier nodes on harder texts get a little priority, so a strong reader climbs fast. */
 const CLIMB = 0.25;
+/** New work on a foundational skill aims here, so the 90% bar can be met (see candidates). */
+export const FOUNDATION_NEW_P = 0.9;
 /**
  * Strand balance. Every strand keeps roughly in step with her reading level (the highest
  * band where literal understanding is satisfied): a skill below it, in a strand she
@@ -174,6 +176,8 @@ export function candidates(state: LearnerState, bank: Bank, now: number, status 
   };
   const paused = pausedNodes(state.remediation);
   for (const r of remediationTargets(state.remediation)) {
+    // Not past a foundation she hasn't got: that foundation's own practice comes first.
+    if (!NODE[r.node].foundational && !gatesHeld(r.node, state.progress, state.estimates, bank, now)) continue;
     add({ node: r.node, mode: 'remediation', pTarget: r.pTarget, priority: 3 });
     // When its own questions are all too hard, back up a step: what it is gated on (an easier text, a simpler skill).
     for (const id of stepsBack(r.node)) add({ node: id, mode: 'remediation', pTarget: r.pTarget, priority: 2.9 });
@@ -185,8 +189,12 @@ export function candidates(state: LearnerState, bank: Bank, now: number, status 
   }
   for (const [id, s] of Object.entries(status)) {
     if (paused.has(id) || !NODE[id].available) continue;
-    if (s === 'developing') add({ node: id, mode: 'new', pTarget: NEW_P, priority: 0.6 + 0.1 * bandIndex(NODE[id].band) });
-    if (s === 'frontier') add({ node: id, mode: 'new', pTarget: NEW_P, priority: 0.4 + CLIMB * bandIndex(NODE[id].band) });
+    // New work on a started skill waits while what it needs isn't held (a foundation slipped).
+    // A foundational skill is pitched where she can show the 90% it asks for (srs.ts), on
+    // its easier items; everything else at the usual 80%.
+    const pTarget = NODE[id].foundational ? FOUNDATION_NEW_P : NEW_P;
+    if (s === 'developing' && gatesHeld(id, state.progress, state.estimates, bank, now)) add({ node: id, mode: 'new', pTarget, priority: 0.6 + 0.1 * bandIndex(NODE[id].band) });
+    if (s === 'frontier') add({ node: id, mode: 'new', pTarget, priority: 0.4 + CLIMB * bandIndex(NODE[id].band) });
   }
   // Unlock value: a frontier skill that is all that stands between her and a skill at a
   // higher band ranks as that higher skill would. Otherwise an easy gateway (bold words

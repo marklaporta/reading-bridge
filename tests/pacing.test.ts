@@ -88,12 +88,13 @@ describe('reading load grows gradually (the grade 2 to 3 bridge)', () => {
 });
 
 describe('the length cap never closes a skill', () => {
-  it('average readers reach T2 within about three sessions (median of 20), and nearly all within 160 questions', () => {
-    const firsts = Array.from({ length: 20 }, (_, i) => runDays(makeLearner(2.5, (i + 1) * 101), 8, 20).served.findIndex((v) => v.item.band === 'T2'));
+  // (Average readers, since foundational skills need 90%, often stay below T2 for 160
+  // questions: see the foundational-skills report. Strong readers show the cap opens.)
+  it('strong readers reach T2 within about two sessions (median of 20), all within 160 questions', () => {
+    const firsts = Array.from({ length: 20 }, (_, i) => runDays(makeLearner(4.5, (i + 1) * 101), 8, 20).served.findIndex((v) => v.item.band === 'T2'));
     const sorted = firsts.map((f) => (f < 0 ? Infinity : f)).sort((a, b) => a - b);
-    // About 24 before the one-sentence ladder, about 50 with it, about 60 with the strand balance.
-    expect(sorted[10]).toBeLessThanOrEqual(70);
-    expect(firsts.filter((f) => f < 0).length).toBeLessThanOrEqual(4);
+    expect(sorted[10]).toBeLessThanOrEqual(40);
+    expect(firsts.filter((f) => f < 0)).toHaveLength(0);
   }, 120_000);
 });
 

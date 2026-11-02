@@ -66,6 +66,8 @@ export interface NodeProgress {
   recentTarget?: boolean[];
   /** Her last RECORD answers with this skill as the target or a strong component, newest last. */
   record?: boolean[];
+  /** When items strongly embedding this (foundation) skill were last missed. */
+  embedMisses?: number[];
   /** Developed by placement (a right answer on the same skill at a harder band), not by practice here. */
   placedAt?: number;
   /** The item whose right answer placed it. */
@@ -89,6 +91,17 @@ const probeHolds = (p: NodeProgress, now: number) =>
 export const RECORD = 10;
 /** Advancing needs at least this share right in that record (Mark: local evidence, then reviews to confirm). */
 export const RECORD_P = 0.75;
+/**
+ * Foundational skills (graph.ts FOUNDATIONAL): everything later embeds them, so they need
+ * RECORD_P_FOUNDATION (90%) on her last answers, and two misses on items that embed one
+ * strongly, within EMBED_MISS_WINDOW, count as a failed review of it.
+ */
+const foundational = (id: string) => !!NODE[id]?.foundational;
+export const RECORD_P_FOUNDATION = 0.9;
+/** How many answers a foundation's record looks back over, and how many it needs at least. */
+export const FOUNDATION_RECORD = 20;
+export const FOUNDATION_MIN_RECORD = 5;
+const EMBED_MISS_WINDOW = DAY;
 /** A skill embedded in an item at this weight or more takes a right answer as a full review when due. */
 export const EMBED_FULL = 0.7;
 /** Evidence needed before a skill counts as developed or tested out (see the top). */
@@ -123,7 +136,14 @@ const enoughAnswers = (p: NodeProgress, bank: Bank, id: string) => {
  */
 const enoughEvidence = (p: NodeProgress, bank: Bank, id: string) => {
   const r = p.record ?? [];
-  return enoughAnswers(p, bank, id) && r.length >= Math.min(RECORD, evidenceNeed(bank, id).correct) && r.filter(Boolean).length / r.length >= RECORD_P;
+  if (!enoughAnswers(p, bank, id)) return false;
+  const share = (xs: boolean[]) => xs.filter(Boolean).length / xs.length;
+  // A foundation: 90% over her last 20 answers (at least 10), and over the last 10 too, so
+  // a lucky run doesn't carry a reader who is right 60 or 70% of the time.
+  // (A full record of RECORD answers, or as many as the skill has questions: a thin one can't trap her.)
+  if (foundational(id)) return r.length >= Math.min(FOUNDATION_MIN_RECORD, bank.byTarget.get(id)?.length ?? RECORD) && share(r) >= RECORD_P_FOUNDATION && share(r.slice(-RECORD)) >= RECORD_P_FOUNDATION;
+  const last = r.slice(-RECORD);
+  return last.length >= Math.min(RECORD, evidenceNeed(bank, id).correct) && share(last) >= RECORD_P;
 };
 /** How early in its interval a review may come and still count as passed. */
 const EARLY = 0.25;
@@ -224,7 +244,7 @@ export function applyAnswer(
     } else p.seenComponent++;
     p.lastPracticed = now;
 
-    if (strong) p.record = [...(p.record ?? []), correct].slice(-RECORD);
+    if (strong) p.record = [...(p.record ?? []), correct].slice(-FOUNDATION_RECORD);
     if (p.status === 'seen' || p.status === 'developing') {
       if (isTarget) p.attemptsTarget++;
       if (correct && strong) {
@@ -263,6 +283,8 @@ export function applyAnswer(
           p.correct = Math.max(0, p.correct - 2);
           p.consecutiveMisses = 0;
           p.probePassed = false;
+          // A foundational skill shows it again from a fresh record before what builds on it goes on.
+          if (foundational(t.node)) p.record = [];
           events.lapsed.push(t.node);
           if (prev?.status === 'confirmed') events.lapsedConfirmed!.push(t.node);
         } else if (p.consecutiveMisses >= 2) {
@@ -313,7 +335,8 @@ export function applyAnswer(
       if (!down) break;
       at = down.id;
       const lower = NODE[at];
-      if (!lower?.available) continue;
+      // A foundational skill is earned, never placed.
+      if (!lower?.available || lower.foundational) continue;
       const prev = out[at];
       if (prev && (prev.status === 'reviewing' || prev.status === 'confirmed')) continue;
       // Only where the model already expects her to have it (the tested-out bar).
@@ -362,6 +385,28 @@ export function applyAnswer(
     } else p.implicitCredit = Math.max(0, p.implicitCredit - 0.5 * w);
     out[id] = p;
   }
+  // A foundation (the one-sentence ladder) that two misses on items strongly embedding
+  // it, within a day, call into doubt has failed its review: back to practising it, and
+  // what builds on it waits (gatesHeld).
+  if (!correct)
+    for (const [id, w] of embeds) {
+      const prev = out[id];
+      if (!foundational(id) || w < EMBED_FULL || !prev || (prev.status !== 'reviewing' && prev.status !== 'confirmed')) continue;
+      const misses = [...(prev.embedMisses ?? []).filter((t) => now - t < EMBED_MISS_WINDOW), now];
+      const p: NodeProgress = { ...prev, embedMisses: misses };
+      if (misses.length >= 2) {
+        if (prev.status === 'confirmed') events.lapsedConfirmed!.push(id);
+        p.status = 'developing';
+        p.correct = Math.max(0, p.correct - 2);
+        p.intervalDays = Math.max(1, p.intervalDays * 0.5);
+        p.passedGaps = [];
+        p.embedMisses = [];
+        // A fresh record: she shows it again before what builds on it goes on.
+        p.record = [];
+        events.lapsed.push(id);
+      }
+      out[id] = p;
+    }
   return { progress: out, events };
 }
 
@@ -417,7 +462,7 @@ export function satisfied(id: string, progress: ProgressMap, estimates: Estimate
   if (p && (p.status === 'reviewing' || p.status === 'confirmed')) return true;
   if (!n.available) return gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now, depth + 1));
   // A passed placement probe skips ahead, but only on enough right answers.
-  if (p && probeHolds(p, now) && enoughAnswers(p, bank, id)) return true;
+  if (p && !n.foundational && probeHolds(p, now) && enoughAnswers(p, bank, id)) return true;
   return !!p && enoughEvidence(p, bank, id);
 }
 
@@ -429,6 +474,27 @@ export function reachedBand(progress: ProgressMap, estimates: Estimates, bank: B
     if (n?.available && bandIndex(n.band) > best && satisfied(id, progress, estimates, bank, now)) best = bandIndex(n.band);
   }
   return best;
+}
+
+/**
+ * Whether what a skill needs is there: its gates satisfied and, above T0, literal
+ * understanding on the band below (some skills start at a higher band with no gate of
+ * their own). A skill opens on this, and new work on a started skill waits on it too:
+ * if a foundation slips (a failed review of exact matches), what builds on it pauses
+ * until it is back (Mark: how can she do anything else if she can't do that?).
+ */
+export function gatesHeld(id: string, progress: ProgressMap, estimates: Estimates, bank: Bank, now: number) {
+  const n = NODE[id];
+  const bi = bandIndex(n.band);
+  const below = bi > 0 ? levelNode(BANDS[bi - 1]) : undefined;
+  if (!gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now)) || (below && !satisfied(below, progress, estimates, bank, now))) return false;
+  // Hard gate: every foundational skill it embeds, at its band or below.
+  for (const [f] of embedded(id)) {
+    const fn = NODE[f];
+    // (Not one that leans on this skill in turn: two that embed each other can't both wait.)
+    if (fn?.foundational && fn.available && bandIndex(fn.band) <= bi && !embedded(f).has(id) && !satisfied(f, progress, estimates, bank, now)) return false;
+  }
+  return true;
 }
 
 /** Status of every node, for scheduling and the skill map. */
@@ -443,9 +509,7 @@ export function statuses(progress: ProgressMap, estimates: Estimates, bank: Bank
     // No band ceiling: a skill opens when what it needs is there, whatever the band,
     // and above T0 once she has shown literal understanding on the band below (some
     // skills start at a higher band with no gate of their own).
-    const bi = bandIndex(n.band);
-    const below = bi > 0 ? levelNode(BANDS[bi - 1]) : undefined;
-    const open = n.available && gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now)) && (!below || satisfied(below, progress, estimates, bank, now));
+    const open = n.available && gatesHeld(n.id, progress, estimates, bank, now);
     out[n.id] = open ? 'frontier' : !n.available && gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now)) ? 'skipped' : 'locked';
   }
   return out;

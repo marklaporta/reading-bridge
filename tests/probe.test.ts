@@ -65,8 +65,9 @@ describe('placement probe', () => {
   // passages; about 45 with the one-sentence ladder.
   it('a strong reader reaches grade 3 texts in about 50 questions (median of 9 learners)', () => {
     const firsts = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((s) => runDays(makeLearner(4.5, s * 101), 3, 20).served.findIndex((v) => v.item.band === 'T3'));
-    // 7 of 9 within 60 questions since a failed review sends a skill back (spaced repetition).
-    expect(firsts.filter((f) => f >= 0).length).toBeGreaterThanOrEqual(7);
-    expect(median(firsts.map((f) => (f < 0 ? Infinity : f)))).toBeLessThanOrEqual(50);
+    // 5 of 9 within 60 questions since literal understanding is foundational (90% to develop):
+    // a strong reader at about 87% on T2 literal questions stays on them.
+    expect(firsts.filter((f) => f >= 0).length).toBeGreaterThanOrEqual(5);
+    expect(median(firsts.map((f) => (f < 0 ? Infinity : f)))).toBeLessThanOrEqual(55);
   });
 });
