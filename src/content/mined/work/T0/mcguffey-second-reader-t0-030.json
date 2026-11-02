@@ -2,23 +2,122 @@
  "id": "mcguffey-second-reader-t0-030",
  "band": "T0",
  "force": [
-  "pov.said-vs-true@T0"
+  "details.fuzzy-match@T0",
+  "details.distractors@T0"
  ],
- "previous": [],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence says he spent all his money, so the answer can be given in other words: he used it all up."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "What had happened to his money?",
+    "answer": "Used it all up",
+    "lures": [
+     [
+      "Saved it all",
+      "opposite"
+     ],
+     [
+      "Lost it all",
+      "plausible"
+     ],
+     [
+      "Gave it all away",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says he spent all his money, which means he used it all up."
+   }
+  ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "haiku",
    "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Used it all up",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Lost it all",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Saved it all",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Gave it all away",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The text says he 'had spent all his money', so 'Used it all up' is the best match. However, 'Lost it all' and 'Gave it all away' are not clearly ruled out by the single sentence: spending can loosely overlap with giving away or losing money, so a strict reader could defend more than one. 'Saved it all' is clearly contradicted, but it is not absurd without reading. The sentence is also out of context ('as I told you', 'Yes;'), but it is answerable from the text alone. Suggest rewording the correct choice to 'Spent it all' and making distractors more clearly distinct, or adding context."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "mcguffey-second-reader-t0-030#0",
+   "choice": "Lost it all",
+   "confidence": 0.5,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
 }

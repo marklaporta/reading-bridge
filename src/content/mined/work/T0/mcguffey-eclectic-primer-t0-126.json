@@ -1,6 +1,10 @@
 {
  "id": "mcguffey-eclectic-primer-t0-126",
  "band": "T0",
+ "force": [
+  "details.fuzzy-match@T0",
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +101,199 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text clearly states what the person sees."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What does the person see?",
+      "answer": "boys and girls",
+      "lures": [
+       [
+        "books and slates",
+        "too-narrow"
+       ],
+       [
+        "toys and games",
+        "plausible"
+       ],
+       [
+        "children at play",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says 'I see the boys and girls.'"
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "boys and girls",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "children at play",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "books and slates",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "toys and games",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "The sentence says the person sees 'boys and girls with their books and slates,' so 'books and slates' is also textually supported as part of what is seen, making the question ambiguous between two choices."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t0-126#0",
+     "choice": "children at play",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.distractors@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "One sentence names who the speaker sees, and the wrong choices reuse other people and things from the same sentence."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.distractors@T0",
+      "prompt": "Who does the speaker see?",
+      "answer": "boys and girls",
+      "lures": [
+       [
+        "books and slates",
+        "other-character"
+       ],
+       [
+        "with their books",
+        "true-irrelevant"
+       ],
+       [
+        "a big school",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says, \"I see the boys and girls,\" so the speaker sees the boys and girls. The books and slates belong to them and are not who the speaker sees."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The text is one short, simple sentence. The question is clear for grade 1. 'Slates' is an old word, but it does not affect the answer.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "boys and girls",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "books and slates",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "a big school",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "with their books",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "'Who' points to people, so 'boys and girls' is the only fit. 'Books and slates' is things the speaker also sees, but it answers 'what', not 'who'. A child who reads loosely might still pick it, which makes it a fair distractor. 'A big school' is not in the text. 'With their books' is a phrase fragment, not a who-answer."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t0-126#0",
+     "choice": "boys and girls",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -106,40 +303,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text clearly states what the person sees."
+    "why": "The sentence says who the speaker sees, using 'boys and girls'. The answer restates that in other words ('children') and the wrong choices are not in the sentence."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What does the person see?",
-    "answer": "boys and girls",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "Who does the speaker see?",
+    "answer": "children",
     "lures": [
      [
-      "books and slates",
-      "too-narrow"
-     ],
-     [
-      "toys and games",
+      "teachers",
       "plausible"
      ],
      [
-      "children at play",
+      "parents",
       "plausible"
+     ],
+     [
+      "slates",
+      "word-match"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says 'I see the boys and girls.'"
+    "explain": "The sentence says the speaker sees the boys and girls, which means children."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -153,32 +351,32 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Single short sentence, simple vocabulary, suitable for grade 1. The skill is a paraphrase match: 'boys and girls' maps to 'children'.",
   "questions": [
    {
     "n": 1,
-    "choice": "boys and girls",
+    "choice": "children",
     "evidence": [
      "s1"
     ],
-    "oneAnswer": false,
+    "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "children at play",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "books and slates",
+      "choice": "slates",
       "obviousWithoutReading": false
      },
      {
-      "choice": "toys and games",
-      "obviousWithoutReading": true
+      "choice": "parents",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "teachers",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "The sentence says the person sees 'boys and girls with their books and slates,' so 'books and slates' is also textually supported as part of what is seen, making the question ambiguous between two choices."
+    "note": "'Children' is the correct synonym for 'boys and girls'. 'Slates' appears in the text but is something the children hold, not who is seen, so it is a plausible text-based lure. 'Slates' is also an object and not a person, which a careful reader would notice, but it is not absurd for a 'who' question to a young reader. Parents and teachers are plausible school-setting people not mentioned in the text. Only one answer is defensible. 'Children' requires a small vocabulary leap from 'boys and girls', which suits the fuzzy-match skill."
    }
   ]
  },
@@ -186,8 +384,8 @@
  "noPassage": [
   {
    "id": "mcguffey-eclectic-primer-t0-126#0",
-   "choice": "children at play",
-   "confidence": 0.3,
+   "choice": "children",
+   "confidence": 0.5,
    "model": {
     "model": "haiku",
     "effort": "low"

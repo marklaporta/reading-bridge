@@ -1,6 +1,113 @@
 {
  "id": "mcguffey-second-reader-t0-042",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states what Jessie did."
+     },
+     {
+      "skill": "characters.who-feels@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text shows that Jessie felt happy through the action of laughing."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What did Jessie do?",
+      "answer": "Jessie jumped and laughed.",
+      "lures": [
+       [
+        "Jessie jumped and cried.",
+        "close"
+       ],
+       [
+        "Jessie laughed.",
+        "word-match"
+       ],
+       [
+        "Jessie ran very fast.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says, 'Jessie jumped and laughed.'"
+     },
+     {
+      "skill": "characters.who-feels@T0",
+      "prompt": "How did Jessie feel?",
+      "answer": "Happy.",
+      "lures": [
+       [
+        "Sad.",
+        "opposite"
+       ],
+       [
+        "Excited.",
+        "close"
+       ],
+       [
+        "Tired.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "When Jessie laughed, that shows she felt happy."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Single very short sentence text; fine for early readers.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Jessie jumped and laughed.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "skillOk": true,
+      "levelOk": true,
+      "note": "Exact verbatim match to the sentence; the other choices are either incomplete ('Jessie laughed') or contradict the text ('ran fast', 'jumped and cried')."
+     },
+     {
+      "n": 2,
+      "choice": "Happy.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": false,
+      "skillOk": false,
+      "levelOk": true,
+      "note": "The text never states a feeling word; it only shows actions (jumped, laughed). Both 'Happy' and 'Excited' are equally reasonable inferences, so there is not exactly one defensible answer from the text alone, and the question tests inference rather than a stated detail."
+     }
+    ]
+   }
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -8,36 +115,29 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states what Jessie did."
-   },
-   {
-    "skill": "characters.who-feels@T0",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The text shows that Jessie felt happy through the action of laughing."
+    "why": "The one sentence names two actions, jumped and laughed. Wrong choices can reuse those actions in other pairings, so a reader must check the sentence to find the exact pair."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "prompt": "What did Jessie do?",
-    "answer": "Jessie jumped and laughed.",
+    "answer": "jumped and laughed",
     "lures": [
      [
-      "Jessie jumped and cried.",
-      "close"
+      "laughed and cried",
+      "plausible"
      ],
      [
-      "Jessie laughed.",
-      "word-match"
+      "jumped and sang",
+      "plausible"
      ],
      [
-      "Jessie ran very fast.",
+      "ran and hid",
       "plausible"
      ]
     ],
@@ -45,61 +145,63 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says, 'Jessie jumped and laughed.'"
-   },
-   {
-    "skill": "characters.who-feels@T0",
-    "prompt": "How did Jessie feel?",
-    "answer": "Happy.",
-    "lures": [
-     [
-      "Sad.",
-      "opposite"
-     ],
-     [
-      "Excited.",
-      "close"
-     ],
-     [
-      "Tired.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "When Jessie laughed, that shows she felt happy."
+    "explain": "The sentence says Jessie jumped and laughed. It does not say she cried, sang, ran, or hid."
    }
   ]
  },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
+  }
+ },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Single very short sentence text; fine for early readers.",
+  "appropriateNote": "Very short text, but suitable for grade 1 and enough for a simple details question.",
   "questions": [
    {
     "n": 1,
-    "choice": "Jessie jumped and laughed.",
+    "choice": "jumped and laughed",
     "evidence": [
      "s1"
     ],
     "oneAnswer": true,
+    "levelOk": true,
     "skillOk": true,
-    "levelOk": true,
-    "note": "Exact verbatim match to the sentence; the other choices are either incomplete ('Jessie laughed') or contradict the text ('ran fast', 'jumped and cried')."
-   },
-   {
-    "n": 2,
-    "choice": "Happy.",
-    "evidence": [
-     "s1"
+    "lures": [
+     {
+      "choice": "laughed and cried",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "ran and hid",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "jumped and sang",
+      "obviousWithoutReading": false
+     }
     ],
-    "oneAnswer": false,
-    "skillOk": false,
-    "levelOk": true,
-    "note": "The text never states a feeling word; it only shows actions (jumped, laughed). Both 'Happy' and 'Excited' are equally reasonable inferences, so there is not exactly one defensible answer from the text alone, and the question tests inference rather than a stated detail."
+    "note": "Only 'jumped and laughed' matches the sentence exactly. Each distractor shares one element with the text (laughed or jumped) or is plausible, so they work as real distractors and are not obviously wrong without reading."
    }
   ]
  },
- "done": true
+ "done": true,
+ "noPassage": [
+  {
+   "id": "mcguffey-second-reader-t0-042#0",
+   "choice": "jumped and laughed",
+   "confidence": 0.4,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
 }

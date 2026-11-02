@@ -317,6 +317,10 @@ ${exampleFor(band)}`;
 /** How to ask SAT-style formats on an unchanged real text. */
 const FORCE_HINTS = {
   'details.cite-evidence': 'The prompt states a claim about the text; all 4 choices are exact quotations from it of similar length, and only one proves the claim.',
+  // The one-sentence ladder at T0.
+  'details.exact-match': 'Ask who, what or where from the one sentence; the answer is words from the sentence, word for word, and the wrong choices are NOT in the sentence.',
+  'details.fuzzy-match': 'Ask who, what or where from the one sentence, but word the answer in OTHER words (a word that means the same, or the same idea put another way), not copied from the sentence; the wrong choices are not in the sentence either.',
+  'details.distractors': 'Ask who, what or where from the one sentence; at least two wrong choices are ALSO taken from the sentence (another person, animal, thing or action in it, or a word close in meaning), so only reading carefully finds the right one.',
   'structure.text-structure': 'Ask what one named sentence (quote its opening words) or section does in the text as a whole, e.g. "It introduces a claim that the rest of the text supports". Choices are parallel "It ..." phrases.',
   'sentences.transitions': 'Quote a link word or phrase that opens or joins a sentence in the text (e.g. "However", "For this reason") and ask how it relates that sentence to the one before it; choices name relations (contrast, cause, example, addition, concession), worded in plain terms.',
   'pov.author-purpose': 'Ask for the main purpose of the excerpt as a whole; choices are parallel verb-led phrases ("to argue that ...", "to describe ...").',

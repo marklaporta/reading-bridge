@@ -1,6 +1,107 @@
 {
  "id": "mcguffey-second-reader-t0-047",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states a specific fact about Ralph Wick that readers can identify and recall."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "How old was Ralph Wick?",
+      "answer": "seven years old",
+      "lures": [
+       [
+        "six years old",
+        "close"
+       ],
+       [
+        "eight years old",
+        "plausible"
+       ],
+       [
+        "five years old",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says Ralph Wick was seven years old."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "seven years old",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "eight years old",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "six years old",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "five years old",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-second-reader-t0-047#0",
+     "choice": "seven years old",
+     "confidence": 0.15,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -8,29 +109,29 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states a specific fact about Ralph Wick that readers can identify and recall."
+    "why": "The one sentence gives Ralph's age directly, and the wrong choices can come from the same sentence (his name, and the words 'years old') or from plausible ages."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "prompt": "How old was Ralph Wick?",
     "answer": "seven years old",
     "lures": [
      [
-      "six years old",
-      "close"
+      "Ralph Wick",
+      "word-match"
      ],
      [
-      "eight years old",
+      "six years old",
       "plausible"
      ],
      [
-      "five years old",
+      "ten years old",
       "plausible"
      ]
     ],
@@ -38,10 +139,11 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says Ralph Wick was seven years old."
+    "explain": "Sentence s1 says Ralph Wick was seven years old."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -55,7 +157,7 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Simple, direct question suited to grade 1.",
   "questions": [
    {
     "n": 1,
@@ -68,19 +170,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "eight years old",
+      "choice": "Ralph Wick",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "ten years old",
       "obviousWithoutReading": false
      },
      {
       "choice": "six years old",
       "obviousWithoutReading": false
-     },
-     {
-      "choice": "five years old",
-      "obviousWithoutReading": false
      }
     ],
-    "note": ""
+    "note": "The text states the age directly. 'Ralph Wick' is a name, not an age, so it is clearly a different kind of answer. The other two ages are plausible without the text but wrong per s1."
    }
   ]
  },
@@ -89,7 +191,7 @@
   {
    "id": "mcguffey-second-reader-t0-047#0",
    "choice": "seven years old",
-   "confidence": 0.15,
+   "confidence": 0.2,
    "model": {
     "model": "haiku",
     "effort": "low"

@@ -1,6 +1,9 @@
 {
  "id": "aesop-for-children-t0-006",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -162,6 +165,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text explicitly states the frog's action. A clear question can ask what the frog did."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What did the frog do?",
+      "answer": "puffed up",
+      "lures": [
+       [
+        "jumped high",
+        "plausible"
+       ],
+       [
+        "hid away",
+        "plausible"
+       ],
+       [
+        "went to sleep",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says the frog puffed up."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "puffed up",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "went to sleep",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "hid away",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "jumped high",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "Single sentence clearly supports 'puffed up' as the only correct choice."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t0-006#0",
+     "choice": "puffed up",
+     "confidence": 0.75,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -171,29 +270,29 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text explicitly states the frog's action. A clear question can ask what the frog did."
+    "why": "The one sentence states what the Frog did. Wrong choices can come from the same sentence (\"still\" in \"sat still\") or be the opposite of the action."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What did the frog do?",
+    "skill": "details.distractors@T0",
+    "prompt": "What did the Frog do?",
     "answer": "puffed up",
     "lures": [
      [
-      "jumped high",
-      "plausible"
+      "got smaller",
+      "opposite"
      ],
      [
-      "hid away",
-      "plausible"
+      "sat still",
+      "word-match"
      ],
      [
-      "went to sleep",
+      "went home",
       "plausible"
      ]
     ],
@@ -201,10 +300,11 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says the frog puffed up."
+    "explain": "Sentence s1 says the Frog puffed up still more."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -231,19 +331,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "went to sleep",
-      "obviousWithoutReading": true
+      "choice": "went home",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "hid away",
-      "obviousWithoutReading": true
+      "choice": "got smaller",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "jumped high",
-      "obviousWithoutReading": true
+      "choice": "sat still",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "Single sentence clearly supports 'puffed up' as the only correct choice."
+    "note": "The sentence directly states the Frog puffed up, so only 'puffed up' fits. 'Got smaller' is the opposite of the text, and 'sat still' is a plausible lure that echoes the word 'still' in the sentence (used there to mean 'even more'), which makes it a good distractor for this skill. 'Went home' is not stated anywhere. Vocabulary is simple and suited to grade 1. One minor concern: 'still more' is a slightly tricky phrase for a 6-7 year old, but the question does not depend on understanding it."
    }
   ]
  },
@@ -252,7 +352,7 @@
   {
    "id": "aesop-for-children-t0-006#0",
    "choice": "puffed up",
-   "confidence": 0.75,
+   "confidence": 0.7,
    "model": {
     "model": "haiku",
     "effort": "low"

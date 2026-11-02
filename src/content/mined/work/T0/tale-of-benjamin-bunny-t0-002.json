@@ -2,7 +2,7 @@
  "id": "tale-of-benjamin-bunny-t0-002",
  "band": "T0",
  "force": [
-  "words.same-meaning@T0"
+  "details.fuzzy-match@T0"
  ],
  "previous": [
   {
@@ -100,6 +100,107 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The word \"Perhaps\" is a less common word for a young reader, and a single-word synonym can be chosen for it here."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "What does \"Perhaps\" mean here?",
+      "answer": "maybe",
+      "lures": [
+       [
+        "never",
+        "opposite"
+       ],
+       [
+        "surely",
+        "close"
+       ],
+       [
+        "always",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "\"Perhaps\" means \"maybe\": the sentence guesses why she liked the onions.",
+      "word": "Perhaps"
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "maybe",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "contextDecides": false,
+      "commonLurePlausible": false,
+      "definitionConfirmed": true,
+      "lures": [
+       {
+        "choice": "never",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "always",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "surely",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "\"Perhaps\" is a common word with one meaning, so the passage does not decide it. \"Maybe\" is the only synonym offered. \"Surely\" expresses certainty, which the guessing tone of the sentence rules out. The item tests basic synonym knowledge and suits grade 1."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "tale-of-benjamin-bunny-t0-002#0",
+     "choice": "maybe",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -109,38 +210,37 @@
   },
   "skills": [
    {
-    "skill": "words.same-meaning@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The word \"Perhaps\" is a less common word for a young reader, and a single-word synonym can be chosen for it here."
+    "why": "The one sentence says she liked the smell of onions. The question asks for that same idea in other words, so the answer can come from this sentence alone."
    }
   ],
   "questions": [
    {
-    "skill": "words.same-meaning@T0",
-    "prompt": "What does \"Perhaps\" mean here?",
-    "answer": "maybe",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "What might she have enjoyed?",
+    "answer": "a vegetable's scent",
     "lures": [
      [
-      "never",
-      "opposite"
+      "a loud noise",
+      "not-in-text"
      ],
      [
-      "surely",
-      "close"
+      "a bright color",
+      "not-in-text"
      ],
      [
-      "always",
+      "a sweet fruit",
       "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "inferred",
-    "explain": "\"Perhaps\" means \"maybe\": the sentence guesses why she liked the onions.",
-    "word": "Perhaps"
+    "kind": "stated",
+    "explain": "The sentence says she liked the smell of onions. Onions are a vegetable, so 'a vegetable's scent' means the same thing."
    }
   ]
  },
@@ -158,35 +258,32 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The text is a single short sentence. The question is a simple paraphrase task, but the wording 'vegetable's scent' is a bit abstract for grade 1 (scent, vegetable's possessive).",
   "questions": [
    {
     "n": 1,
-    "choice": "maybe",
+    "choice": "a vegetable's scent",
     "evidence": [
      "s1"
     ],
     "oneAnswer": true,
-    "levelOk": true,
+    "levelOk": false,
     "skillOk": true,
-    "contextDecides": false,
-    "commonLurePlausible": false,
-    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "never",
+      "choice": "a bright color",
       "obviousWithoutReading": false
      },
      {
-      "choice": "always",
+      "choice": "a sweet fruit",
       "obviousWithoutReading": false
      },
      {
-      "choice": "surely",
+      "choice": "a loud noise",
       "obviousWithoutReading": false
      }
     ],
-    "note": "\"Perhaps\" is a common word with one meaning, so the passage does not decide it. \"Maybe\" is the only synonym offered. \"Surely\" expresses certainty, which the guessing tone of the sentence rules out. The item tests basic synonym knowledge and suits grade 1."
+    "note": "Onions are a vegetable and smell is a scent, so only one choice fits. Skill (matching details by paraphrase) is tested well. Level concern: 'scent' is a harder word than 'smell' for 6-7 year olds, and the possessive 'vegetable's' adds load. Consider 'the smell of a vegetable'. None of the distractors is absurd without reading, since each is a plausible thing someone might enjoy, but all are clearly different from smell of onions once the text is read."
    }
   ]
  },
@@ -194,8 +291,8 @@
  "noPassage": [
   {
    "id": "tale-of-benjamin-bunny-t0-002#0",
-   "choice": "maybe",
-   "confidence": 0.9,
+   "choice": "a sweet fruit",
+   "confidence": 0.4,
    "model": {
     "model": "haiku",
     "effort": "low"

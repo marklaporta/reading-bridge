@@ -2,7 +2,7 @@
  "id": "tale-of-jemima-puddle-duck-t0-002",
  "band": "T0",
  "force": [
-  "words.same-meaning@T0"
+  "details.fuzzy-match@T0"
  ],
  "previous": [
   {
@@ -213,6 +213,24 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -220,8 +238,41 @@
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "One sentence states what the speaker asks for, and the answer can be worded in other words."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "What did the speaker ask for?",
+    "answer": "seasoning for eggs",
+    "lures": [
+     [
+      "a pan to fry in",
+      "plausible"
+     ],
+     [
+      "sweet fruit for pie",
+      "plausible"
+     ],
+     [
+      "spices for a stew",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence asks for herbs for the omelette, which means seasoning for an egg dish."
+   }
+  ]
  },
  "vocabPolicy": 1,
  "graphVersion": 2,
@@ -229,7 +280,53 @@
   "writer": {
    "model": "haiku",
    "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Single short sentence; fine for grade 1, though 'seasoning' and 'omelette' are slightly advanced words.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "seasoning for eggs",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "sweet fruit for pie",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "a pan to fry in",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "spices for a stew",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Herbs map to seasoning and omelette maps to eggs, so this is a fair paraphrase match. The stew lure shares the 'spices' idea but names the wrong dish. The pan lure is a related cooking item but was not asked for. 'Seasoning' may be a stretch for some 6-7 year olds."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "tale-of-jemima-puddle-duck-t0-002#0",
+   "choice": "seasoning for eggs",
+   "confidence": 0.2,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
 }

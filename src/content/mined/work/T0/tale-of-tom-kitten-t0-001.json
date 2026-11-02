@@ -1,6 +1,114 @@
 {
  "id": "tale-of-tom-kitten-t0-001",
  "band": "T0",
+ "force": [
+  "details.fuzzy-match@T0",
+  "details.distractors@T0"
+ ],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence directly states what she did: 'scrubbed their faces.' A reader can answer factual questions about this action."
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The word 'scrubbed' appears in a clear context ('scrubbed their faces') that helps readers understand its meaning."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What did she do to their faces?",
+      "answer": "She scrubbed their faces.",
+      "lures": [
+       [
+        "She washed their faces.",
+        "close"
+       ],
+       [
+        "She dried their faces.",
+        "plausible"
+       ],
+       [
+        "She combed their faces.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says 'First she scrubbed their faces.'"
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "What does 'scrubbed' mean?",
+      "answer": "Cleaned.",
+      "lures": [
+       [
+        "Played.",
+        "plausible"
+       ],
+       [
+        "Dried.",
+        "close"
+       ],
+       [
+        "Combed.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "From 'she scrubbed their faces,' we figure out that scrubbed means cleaned."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "She scrubbed their faces.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "Cleaned.",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "note": ""
+     }
+    ]
+   }
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -8,60 +116,29 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence directly states what she did: 'scrubbed their faces.' A reader can answer factual questions about this action."
-   },
-   {
-    "skill": "words.same-meaning@T0",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The word 'scrubbed' appears in a clear context ('scrubbed their faces') that helps readers understand its meaning."
+    "why": "The sentence says she scrubbed their faces. The answer restates 'scrubbed' as 'washed hard' without copying the word."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.fuzzy-match@T0",
     "prompt": "What did she do to their faces?",
-    "answer": "She scrubbed their faces.",
+    "answer": "Washed them hard",
     "lures": [
      [
-      "She washed their faces.",
-      "close"
-     ],
-     [
-      "She dried their faces.",
+      "Painted them red",
       "plausible"
      ],
      [
-      "She combed their faces.",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "The sentence says 'First she scrubbed their faces.'"
-   },
-   {
-    "skill": "words.same-meaning@T0",
-    "prompt": "What does 'scrubbed' mean?",
-    "answer": "Cleaned.",
-    "lures": [
-     [
-      "Played.",
+      "Dried them off",
       "plausible"
      ],
      [
-      "Dried.",
-      "close"
-     ],
-     [
-      "Combed.",
+      "Kissed them gently",
       "plausible"
      ]
     ],
@@ -69,37 +146,63 @@
      "s1"
     ],
     "kind": "inferred",
-    "explain": "From 'she scrubbed their faces,' we figure out that scrubbed means cleaned."
+    "explain": "The sentence says she scrubbed their faces, which means she washed them hard."
    }
   ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 2,
+ "models": {
+  "writer": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
+  }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Single short sentence; fine for grade 1, though the text gives little context.",
   "questions": [
    {
     "n": 1,
-    "choice": "She scrubbed their faces.",
+    "choice": "Washed them hard",
     "evidence": [
      "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "Cleaned.",
-    "evidence": [
-     "s1"
+    "lures": [
+     {
+      "choice": "Painted them red",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "Dried them off",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Kissed them gently",
+      "obviousWithoutReading": false
+     }
     ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "note": ""
+    "note": "'Scrubbed' is paraphrased as 'Washed hard', which fits a fuzzy-match detail question. The text only says she scrubbed their faces, so drying and kissing are not stated and 'scrubbed' means washing hard, so only one choice is defensible. The two plausible lures (dried, kissed) are wrong because the text says nothing about them."
    }
   ]
  },
- "done": true
+ "done": true,
+ "noPassage": [
+  {
+   "id": "tale-of-tom-kitten-t0-001#0",
+   "choice": "Washed them hard",
+   "confidence": 0.7,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
 }

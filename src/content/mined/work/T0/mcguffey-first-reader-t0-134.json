@@ -2,7 +2,7 @@
  "id": "mcguffey-first-reader-t0-134",
  "band": "T0",
  "force": [
-  "characters.who-feels@T0"
+  "details.fuzzy-match@T0"
  ],
  "previous": [
   {
@@ -391,6 +391,23 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -398,15 +415,95 @@
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence states that the reader may be glad about a new book. The answer can be given in other words (pleased) from this one sentence."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "How does the question say you may feel?",
+    "answer": "pleased",
+    "lures": [
+     [
+      "sad",
+      "opposite"
+     ],
+     [
+      "worried",
+      "plausible"
+     ],
+     [
+      "tired",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The question asks if you are glad, which means the same as pleased."
+   }
+  ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "haiku",
    "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Single short sentence; fine for grade 1, though the text is very thin for a question set.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "pleased",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "sad",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "tired",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "worried",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'Glad' is matched by 'pleased', a synonym. A grade 1 reader may find 'pleased' harder than 'glad', but this fits the fuzzy-match skill. The other options are plausible feelings, yet none fits 'glad', so only one answer is defensible."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "mcguffey-first-reader-t0-134#0",
+   "choice": "pleased",
+   "confidence": 0.25,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
 }

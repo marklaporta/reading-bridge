@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-second-reader-t0-043",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +100,167 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states how long they stayed."
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The phrase 'took our dinner' uses old-fashioned language that needs explanation."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "How long did they stay?",
+      "answer": "all day",
+      "lures": [
+       [
+        "all night",
+        "opposite"
+       ],
+       [
+        "a short time",
+        "opposite"
+       ],
+       [
+        "all morning",
+        "too-narrow"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says 'stayed all day.'"
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "What does 'took' mean?",
+      "answer": "got",
+      "lures": [
+       [
+        "gave",
+        "opposite"
+       ],
+       [
+        "left",
+        "opposite"
+       ],
+       [
+        "made",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "'Took our dinner' is old language for 'got our dinner.'"
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "all day",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "all night",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "a short time",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "all morning",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "got",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "gave",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "left",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "made",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'took' meaning 'got/brought' is somewhat abstract for this age but inferable from context."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-second-reader-t0-043#0",
+     "choice": "a short time",
+     "confidence": 0.2,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "mcguffey-second-reader-t0-043#1",
+     "choice": "got",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,71 +270,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states how long they stayed."
-   },
-   {
-    "skill": "words.same-meaning@T0",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The phrase 'took our dinner' uses old-fashioned language that needs explanation."
+    "why": "The one sentence names a thing taken (dinner), an action (stayed), and a time (all day). Those can serve as tempting wrong choices, so a reader has to find the exact thing taken."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "How long did they stay?",
-    "answer": "all day",
+    "skill": "details.distractors@T0",
+    "prompt": "What did they take?",
+    "answer": "dinner",
     "lures": [
      [
-      "all night",
-      "opposite"
+      "all day",
+      "true-irrelevant"
      ],
      [
-      "a short time",
-      "opposite"
+      "stayed",
+      "true-irrelevant"
      ],
      [
-      "all morning",
-      "too-narrow"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "The text says 'stayed all day.'"
-   },
-   {
-    "skill": "words.same-meaning@T0",
-    "prompt": "What does 'took' mean?",
-    "answer": "got",
-    "lures": [
-     [
-      "gave",
-      "opposite"
-     ],
-     [
-      "left",
-      "opposite"
-     ],
-     [
-      "made",
+      "a lunch",
       "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "inferred",
-    "explain": "'Took our dinner' is old language for 'got our dinner.'"
+    "kind": "stated",
+    "explain": "The sentence says, \"We took our dinner,\" so the thing they took was dinner. The other words in the sentence name a time and an action, not the thing taken."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -184,11 +318,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The text is a single short sentence, but it is simple and suits grade 1.",
   "questions": [
    {
     "n": 1,
-    "choice": "all day",
+    "choice": "dinner",
     "evidence": [
      "s1"
     ],
@@ -197,44 +331,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "all night",
+      "choice": "a lunch",
       "obviousWithoutReading": false
      },
      {
-      "choice": "a short time",
-      "obviousWithoutReading": false
+      "choice": "stayed",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "all morning",
-      "obviousWithoutReading": false
+      "choice": "all day",
+      "obviousWithoutReading": true
      }
     ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "got",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "gave",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "left",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "made",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "'took' meaning 'got/brought' is somewhat abstract for this age but inferable from context."
+    "note": "The text says 'We took our dinner', so 'dinner' is the only choice that matches. 'a lunch' is a plausible meal, but the text never says it, so it is wrong. 'stayed' is a verb and 'all day' is a time phrase, so neither fits 'What did they take?'. The distractors are lifted from the sentence, which suits the distractor skill. 'a lunch' has an article and the others do not, a small inconsistency. Some old usage treats 'dinner' as a midday meal, which could make 'a lunch' arguable, but a grade 1 reader would pick 'dinner' from the text."
    }
   ]
  },
@@ -242,17 +351,8 @@
  "noPassage": [
   {
    "id": "mcguffey-second-reader-t0-043#0",
-   "choice": "a short time",
-   "confidence": 0.2,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "mcguffey-second-reader-t0-043#1",
-   "choice": "got",
-   "confidence": 0.9,
+   "choice": "a lunch",
+   "confidence": 0.6,
    "model": {
     "model": "haiku",
     "effort": "low"

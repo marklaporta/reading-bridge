@@ -2,7 +2,7 @@
  "id": "tale-of-tom-kitten-t0-004",
  "band": "T0",
  "force": [
-  "words.same-meaning@T0"
+  "details.fuzzy-match@T0"
  ],
  "previous": [
   {
@@ -100,6 +100,106 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "\"Smears\" is a less common word here, meaning marks or streaks, and the rest of the sentence supports that sense."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "What does \"smears\" mean here?",
+      "answer": "marks",
+      "lures": [
+       [
+        "spread",
+        "literal"
+       ],
+       [
+        "insults",
+        "plausible"
+       ],
+       [
+        "pictures",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence describes green smears left on them, which means marks."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "marks",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "contextDecides": false,
+      "commonLurePlausible": false,
+      "definitionConfirmed": false,
+      "lures": [
+       {
+        "choice": "spread",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "insults",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "pictures",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "Green smears left after people stand up are stains or marks (probably grass). 'Marks' is the only sensible choice. The sentence implies the meaning but does not define it. 'Spread' is the verb form of smear, so it is a mild lure, though it does not fit the noun use here. Without more context the word is a bit hard for grade 1, but the question is still fair."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "tale-of-tom-kitten-t0-004#0",
+     "choice": "marks",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -109,37 +209,37 @@
   },
   "skills": [
    {
-    "skill": "words.same-meaning@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "\"Smears\" is a less common word here, meaning marks or streaks, and the rest of the sentence supports that sense."
+    "why": "The sentence says there were several green smears when they stood up. The answer can restate 'smears' as 'stains' in other words."
    }
   ],
   "questions": [
    {
-    "skill": "words.same-meaning@T0",
-    "prompt": "What does \"smears\" mean here?",
-    "answer": "marks",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "When they stood up, what was there?",
+    "answer": "some green stains",
     "lures": [
      [
-      "spread",
-      "literal"
+      "some red stains",
+      "close"
      ],
      [
-      "insults",
-      "plausible"
+      "a green hat",
+      "not-in-text"
      ],
      [
-      "pictures",
+      "some blue dots",
       "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "inferred",
-    "explain": "The sentence describes green smears left on them, which means marks."
+    "kind": "stated",
+    "explain": "The sentence says there were several green smears when they stood up, so 'green stains' means the same thing in other words."
    }
   ]
  },
@@ -157,35 +257,32 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Single short sentence; fine for grade 1. 'Smears' in the text vs 'stains' in the choice is a synonym match, which suits the fuzzy-match skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "marks",
+    "choice": "some green stains",
     "evidence": [
      "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
-    "contextDecides": false,
-    "commonLurePlausible": false,
-    "definitionConfirmed": false,
     "lures": [
      {
-      "choice": "spread",
+      "choice": "some blue dots",
       "obviousWithoutReading": false
      },
      {
-      "choice": "insults",
-      "obviousWithoutReading": true
+      "choice": "a green hat",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "pictures",
-      "obviousWithoutReading": true
+      "choice": "some red stains",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "Green smears left after people stand up are stains or marks (probably grass). 'Marks' is the only sensible choice. The sentence implies the meaning but does not define it. 'Spread' is the verb form of smear, so it is a mild lure, though it does not fit the noun use here. Without more context the word is a bit hard for grade 1, but the question is still fair."
+    "note": "Text says 'several green smears'; 'some green stains' paraphrases it. Red stains differs only by color, and blue dots and green hat each differ in color or object, so only the correct choice matches the text. 'Stains' is slightly harder than 'smears' but reasonable for the fuzzy-match skill."
    }
   ]
  },
@@ -193,8 +290,8 @@
  "noPassage": [
   {
    "id": "tale-of-tom-kitten-t0-004#0",
-   "choice": "marks",
-   "confidence": 0.6,
+   "choice": "some green stains",
+   "confidence": 0.4,
    "model": {
     "model": "haiku",
     "effort": "low"

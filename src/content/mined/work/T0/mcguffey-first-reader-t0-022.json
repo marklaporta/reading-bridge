@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-first-reader-t0-022",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +100,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states that Nell is who is being asked about in the question 'Do you see Nell?'"
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "Who is being asked about?",
+      "answer": "Nell",
+      "lures": [
+       [
+        "You",
+        "close"
+       ],
+       [
+        "Friend",
+        "plausible"
+       ],
+       [
+        "Person",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The passage asks 'Do you see Nell?' so Nell is who is being asked about."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Nell",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "You",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Person",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Friend",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "'You' is a weak lure since it appears in the sentence but is the asker, not the one asked about; a careful first-grader could still be misled, but it's not fully obvious without reading."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-first-reader-t0-022#0",
+     "choice": "Nell",
+     "confidence": 0.25,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,40 +205,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states that Nell is who is being asked about in the question 'Do you see Nell?'"
+    "why": "The one sentence asks a question about a named person. Other words in the sentence (you, see, Do) can tempt a careless reader but do not answer who is asked about."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "Who is being asked about?",
+    "skill": "details.distractors@T0",
+    "prompt": "Who does the question ask about?",
     "answer": "Nell",
     "lures": [
      [
-      "You",
-      "close"
+      "you",
+      "other-character"
      ],
      [
-      "Friend",
-      "plausible"
+      "see",
+      "word-match"
      ],
      [
-      "Person",
-      "plausible"
+      "Do",
+      "word-match"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The passage asks 'Do you see Nell?' so Nell is who is being asked about."
+    "explain": "The sentence asks, \"Do you see Nell?\" so Nell is the one being asked about."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -153,7 +253,7 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Single-sentence text is very simple and fits grade 1, though it gives little to test.",
   "questions": [
    {
     "n": 1,
@@ -163,22 +263,22 @@
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "You",
+      "choice": "Do",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Person",
-      "obviousWithoutReading": true
+      "choice": "see",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "Friend",
-      "obviousWithoutReading": true
+      "choice": "you",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "'You' is a weak lure since it appears in the sentence but is the asker, not the one asked about; a careful first-grader could still be misled, but it's not fully obvious without reading."
+    "note": "Only Nell is a person asked about; 'you' is the one being asked, so it is a plausible lure for a young reader, though not defensible as the answer. The question is answerable, but the choices are words from the sentence and 'Do'/'see' are not kinds of answers to 'Who', so those are not obviously wrong without reading only in the sense that they are all drawn from the text. The skill 'details.distractors' is weakly tested: the item is basically word-picking from a one-sentence text, and the distractors are just other words from the sentence rather than meaningful detail distractors."
    }
   ]
  },
@@ -187,7 +287,7 @@
   {
    "id": "mcguffey-first-reader-t0-022#0",
    "choice": "Nell",
-   "confidence": 0.25,
+   "confidence": 0.3,
    "model": {
     "model": "haiku",
     "effort": "low"

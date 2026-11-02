@@ -1,6 +1,9 @@
 {
  "id": "aesop-for-children-t0-020",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -162,6 +165,167 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states when the owl sleeps."
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text uses 'takes her sleep,' an old-fashioned phrase that readers must understand."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "When does the owl sleep?",
+      "answer": "during the day",
+      "lures": [
+       [
+        "during the night",
+        "opposite"
+       ],
+       [
+        "in the morning",
+        "plausible"
+       ],
+       [
+        "all the time",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says the owl takes her sleep during the day."
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "What does 'takes her sleep' mean?",
+      "answer": "sleeps",
+      "lures": [
+       [
+        "eats",
+        "plausible"
+       ],
+       [
+        "plays",
+        "plausible"
+       ],
+       [
+        "rests",
+        "close"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The phrase 'takes her sleep' means the same as 'sleeps.'"
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "during the day",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "in the morning",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "during the night",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "all the time",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "sleeps",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "eats",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "plays",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "rests",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'rests' and 'sleeps' are both defensible synonyms for 'takes her sleep', making this ambiguous."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t0-020#0",
+     "choice": "during the day",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "aesop-for-children-t0-020#1",
+     "choice": "sleeps",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -171,71 +335,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states when the owl sleeps."
-   },
-   {
-    "skill": "words.same-meaning@T0",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The text uses 'takes her sleep,' an old-fashioned phrase that readers must understand."
+    "why": "The sentence states when the Owl takes her sleep. The wrong choices come from the sentence (\"always\") or are plausible times a child might guess, so only a careful reading finds the right one."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "When does the owl sleep?",
+    "skill": "details.distractors@T0",
+    "prompt": "When does the Owl take her sleep?",
     "answer": "during the day",
     "lures": [
      [
-      "during the night",
+      "at night",
       "opposite"
      ],
      [
-      "in the morning",
-      "plausible"
+      "always",
+      "true-irrelevant"
      ],
      [
-      "all the time",
-      "close"
+      "after lunch",
+      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says the owl takes her sleep during the day."
-   },
-   {
-    "skill": "words.same-meaning@T0",
-    "prompt": "What does 'takes her sleep' mean?",
-    "answer": "sleeps",
-    "lures": [
-     [
-      "eats",
-      "plausible"
-     ],
-     [
-      "plays",
-      "plausible"
-     ],
-     [
-      "rests",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "The phrase 'takes her sleep' means the same as 'sleeps.'"
+    "explain": "Sentence 1 says the Owl takes her sleep during the day. \"Always\" tells how often, not when."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -249,7 +383,7 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Single short sentence, simple vocabulary, suitable for grade 1.",
   "questions": [
    {
     "n": 1,
@@ -262,44 +396,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "in the morning",
+      "choice": "always",
       "obviousWithoutReading": false
      },
      {
-      "choice": "during the night",
+      "choice": "at night",
       "obviousWithoutReading": false
      },
      {
-      "choice": "all the time",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "sleeps",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": false,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "eats",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "plays",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "rests",
+      "choice": "after lunch",
       "obviousWithoutReading": false
      }
     ],
-    "note": "'rests' and 'sleeps' are both defensible synonyms for 'takes her sleep', making this ambiguous."
+    "note": "Only 'during the day' matches the text. 'always' is a word from the sentence but is not a time, so it is a grammatically weak distractor, though a young reader could be drawn to it. 'after lunch' is not contradicted outright, but the text says the day, and lunch is not mentioned; a strict reader could say after lunch falls within the day, which slightly weakens uniqueness, though 'during the day' is the stated answer. 'at night' is a plausible lure since owls are known to be nocturnal."
    }
   ]
  },
@@ -308,16 +417,7 @@
   {
    "id": "aesop-for-children-t0-020#0",
    "choice": "during the day",
-   "confidence": 0.95,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "aesop-for-children-t0-020#1",
-   "choice": "sleeps",
-   "confidence": 0.85,
+   "confidence": 0.7,
    "model": {
     "model": "haiku",
     "effort": "low"

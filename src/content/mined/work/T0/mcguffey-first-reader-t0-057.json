@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-first-reader-t0-057",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -162,6 +165,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states the speaker asks Ann by name, making it possible to ask what the text says about who is being asked."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "Who does the speaker ask?",
+      "answer": "Ann",
+      "lures": [
+       [
+        "The cat",
+        "plausible"
+       ],
+       [
+        "Nobody",
+        "opposite"
+       ],
+       [
+        "It",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says the speaker asks Ann a question."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Ann",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "It",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The cat",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Nobody",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-first-reader-t0-057#0",
+     "choice": "Ann",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -171,40 +270,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states the speaker asks Ann by name, making it possible to ask what the text says about who is being asked."
+    "why": "The one sentence asks a named person to catch something, so a who-question can be answered from it, and the other words in the sentence can serve as tempting wrong choices."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "Who does the speaker ask?",
+    "skill": "details.distractors@T0",
+    "prompt": "Who is asked to catch it?",
     "answer": "Ann",
     "lures": [
      [
-      "The cat",
-      "plausible"
+      "Yes",
+      "other-character"
      ],
      [
-      "Nobody",
-      "opposite"
+      "it",
+      "other-character"
      ],
      [
-      "It",
-      "word-match"
+      "catch",
+      "other-character"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says the speaker asks Ann a question."
+    "explain": "The sentence asks, \"can you catch it, Ann?\" so Ann is the one asked to catch it."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -218,7 +318,7 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Very short single-sentence text, but fine for grade 1. The question is simple and answerable from the text.",
   "questions": [
    {
     "n": 1,
@@ -231,19 +331,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "It",
+      "choice": "it",
       "obviousWithoutReading": false
      },
      {
-      "choice": "The cat",
+      "choice": "Yes",
       "obviousWithoutReading": true
      },
      {
-      "choice": "Nobody",
+      "choice": "catch",
       "obviousWithoutReading": true
      }
     ],
-    "note": ""
+    "note": "Ann is the person addressed. 'it' is the thing to be caught, so it is a plausible lure for a child who has not read closely. 'Yes' and 'catch' are not people, so they are clearly a different kind of answer to a 'Who' question. The distractors skill is only weakly tested, since two of the three lures are obvious by question type alone."
    }
   ]
  },
@@ -252,7 +352,7 @@
   {
    "id": "mcguffey-first-reader-t0-057#0",
    "choice": "Ann",
-   "confidence": 0.3,
+   "confidence": 0.6,
    "model": {
     "model": "haiku",
     "effort": "low"

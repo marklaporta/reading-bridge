@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-second-reader-t0-026",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +100,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states what Mrs. Armstrong took, making this a clear factual detail readers can find in the passage."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What did Mrs. Armstrong take?",
+      "answer": "her work",
+      "lures": [
+       [
+        "her bag",
+        "plausible"
+       ],
+       [
+        "her coat",
+        "plausible"
+       ],
+       [
+        "her book",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says Mrs. Armstrong took her work with her."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "her work",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "her bag",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "her book",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "her coat",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-second-reader-t0-026#0",
+     "choice": "her coat",
+     "confidence": 0.2,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,29 +205,29 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states what Mrs. Armstrong took, making this a clear factual detail readers can find in the passage."
+    "why": "The one sentence names the person, the action, and the thing taken, so the wrong choices can come from the same sentence and only a careful reading picks the right one."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What did Mrs. Armstrong take?",
+    "skill": "details.distractors@T0",
+    "prompt": "What did Mrs. Armstrong take with her?",
     "answer": "her work",
     "lures": [
      [
-      "her bag",
-      "plausible"
+      "Mrs. Armstrong",
+      "other-character"
      ],
      [
-      "her coat",
-      "plausible"
+      "took",
+      "word-match"
      ],
      [
-      "her book",
+      "a book",
       "plausible"
      ]
     ],
@@ -136,10 +235,11 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says Mrs. Armstrong took her work with her."
+    "explain": "Sentence s1 says Mrs. Armstrong took her work with her. The name and the action are in the sentence too, but the thing she took is her work."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -153,7 +253,7 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Single short sentence, suitable for grade 1. The question is simple and matches the text.",
   "questions": [
    {
     "n": 1,
@@ -166,19 +266,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "her bag",
+      "choice": "took",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "a book",
       "obviousWithoutReading": false
      },
      {
-      "choice": "her book",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "her coat",
-      "obviousWithoutReading": false
+      "choice": "Mrs. Armstrong",
+      "obviousWithoutReading": true
      }
     ],
-    "note": ""
+    "note": "'took' is a verb and 'Mrs. Armstrong' is the person, so neither is the kind of answer a 'what' question asks for. 'a book' is a plausible distractor that the text does not support. Only 'her work' is correct."
    }
   ]
  },
@@ -186,8 +286,8 @@
  "noPassage": [
   {
    "id": "mcguffey-second-reader-t0-026#0",
-   "choice": "her coat",
-   "confidence": 0.2,
+   "choice": "her work",
+   "confidence": 0.3,
    "model": {
     "model": "haiku",
     "effort": "low"

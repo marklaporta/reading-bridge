@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-eclectic-primer-t0-001",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -72,6 +75,102 @@
      }
     }
    ]
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states which two animals are present."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What animals are here?",
+      "answer": "Cat and rat",
+      "lures": [
+       [
+        "Cat and dog",
+        "plausible"
+       ],
+       [
+        "Dog and rat",
+        "plausible"
+       ],
+       [
+        "Cat and bird",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says 'A cat and a rat.'"
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Cat and rat",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Dog and rat",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Cat and dog",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Cat and bird",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "All lures share one animal with the correct pair, so none is obviously wrong without reading; still only one choice matches the text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t0-001#0",
+     "choice": "Cat and dog",
+     "confidence": 0.35,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -81,40 +180,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states which two animals are present."
+    "why": "The one sentence names two animals, and the wrong choices reuse one of them or swap in an animal the sentence never names, so a reader must check the sentence closely."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What animals are here?",
-    "answer": "Cat and rat",
+    "skill": "details.distractors@T0",
+    "prompt": "Which animals are named?",
+    "answer": "a cat and a rat",
     "lures": [
      [
-      "Cat and dog",
-      "plausible"
+      "a cat and a dog",
+      "half-right"
      ],
      [
-      "Dog and rat",
-      "plausible"
+      "a rat and a cow",
+      "half-right"
      ],
      [
-      "Cat and bird",
-      "plausible"
+      "a dog and a cow",
+      "not-in-text"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says 'A cat and a rat.'"
+    "explain": "Sentence s1 names a cat and a rat, and no dog or cow appears in the text."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -128,11 +228,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Very short, simple text suitable for grade 1.",
   "questions": [
    {
     "n": 1,
-    "choice": "Cat and rat",
+    "choice": "a cat and a rat",
     "evidence": [
      "s1"
     ],
@@ -141,19 +241,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Dog and rat",
+      "choice": "a dog and a cow",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Cat and dog",
+      "choice": "a rat and a cow",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Cat and bird",
+      "choice": "a cat and a dog",
       "obviousWithoutReading": false
      }
     ],
-    "note": "All lures share one animal with the correct pair, so none is obviously wrong without reading; still only one choice matches the text."
+    "note": "Only one choice matches the text exactly. Distractors mix in animals not named (dog, cow) and partially overlap with the text (cat, rat), so they are plausible without reading and work as real distractors."
    }
   ]
  },
@@ -161,8 +261,8 @@
  "noPassage": [
   {
    "id": "mcguffey-eclectic-primer-t0-001#0",
-   "choice": "Cat and dog",
-   "confidence": 0.35,
+   "choice": "a cat and a dog",
+   "confidence": 0.4,
    "model": {
     "model": "haiku",
     "effort": "low"

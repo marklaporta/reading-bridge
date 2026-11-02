@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-eclectic-primer-t0-123",
  "band": "T0",
+ "force": [
+  "details.fuzzy-match@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +100,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence directly states where we can walk."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "Where can we walk?",
+      "answer": "in the shade",
+      "lures": [
+       [
+        "in the air",
+        "close"
+       ],
+       [
+        "in the sun",
+        "opposite"
+       ],
+       [
+        "by the lake",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says we can walk in the shade."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "in the shade",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "by the lake",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "in the air",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "in the sun",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'in the air' is a plausible-sounding lure since 'air' appears in the text, but it is not where we walk, so it's not obviously wrong without reading."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t0-123#0",
+     "choice": "by the lake",
+     "confidence": 0.25,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,40 +205,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence directly states where we can walk."
+    "why": "The sentence says we can walk in the shade. A child can answer 'where' in other words, such as 'a shady place', without copying the sentence."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.fuzzy-match@T0",
     "prompt": "Where can we walk?",
-    "answer": "in the shade",
+    "answer": "In a shady place",
     "lures": [
      [
-      "in the air",
-      "close"
-     ],
-     [
-      "in the sun",
+      "In the hot sun",
       "opposite"
      ],
      [
-      "by the lake",
-      "plausible"
+      "In a big house",
+      "not-in-text"
+     ],
+     [
+      "On a snowy hill",
+      "close"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says we can walk in the shade."
+    "explain": "The sentence says we can walk in the shade, which means a shady place."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -157,7 +257,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "in the shade",
+    "choice": "In a shady place",
     "evidence": [
      "s1"
     ],
@@ -166,19 +266,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "by the lake",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "in the air",
+      "choice": "In a big house",
       "obviousWithoutReading": false
      },
      {
-      "choice": "in the sun",
+      "choice": "On a snowy hill",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "In the hot sun",
       "obviousWithoutReading": false
      }
     ],
-    "note": "'in the air' is a plausible-sounding lure since 'air' appears in the text, but it is not where we walk, so it's not obviously wrong without reading."
+    "note": "Text says 'walk in the shade'; correct choice paraphrases it as 'a shady place', which fits a fuzzy-match detail skill. 'Shady' may be slightly harder than 'shade' but is decodable and reasonable for grade 1. Lures are plausible without the text, but the text contradicts each (cool air vs hot sun/snow; no house mentioned), so only one answer is defensible."
    }
   ]
  },
@@ -186,8 +286,8 @@
  "noPassage": [
   {
    "id": "mcguffey-eclectic-primer-t0-123#0",
-   "choice": "by the lake",
-   "confidence": 0.25,
+   "choice": "In a shady place",
+   "confidence": 0.4,
    "model": {
     "model": "haiku",
     "effort": "low"

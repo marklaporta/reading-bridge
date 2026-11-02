@@ -2,23 +2,121 @@
  "id": "aesop-for-children-t0-009",
  "band": "T0",
  "force": [
-  "characters.who-feels@T0"
+  "details.fuzzy-match@T0"
  ],
- "previous": [],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence states the speaker's feeling in one place. The answer can say it with a synonym (happy for glad)."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "How does the speaker feel about seeing you?",
+    "answer": "happy",
+    "lures": [
+     [
+      "sad",
+      "opposite"
+     ],
+     [
+      "scared",
+      "plausible"
+     ],
+     [
+      "tired",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The speaker says they are glad to see you, which means happy."
+   }
+  ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "haiku",
    "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Single short sentence, simple words; suitable for grade 1. 'Glad' is slightly above basic but the choice 'happy' is a straightforward match.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "happy",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "sad",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "tired",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "scared",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'Glad' means happy, so only 'happy' fits. The question tests a synonym match (glad = happy), which fits the fuzzy-match detail skill. The other feelings are plausible without the text, so they are not obviously wrong, but the text rules them out."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "aesop-for-children-t0-009#0",
+   "choice": "happy",
+   "confidence": 0.8,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
 }

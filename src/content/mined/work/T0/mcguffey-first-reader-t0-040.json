@@ -1,6 +1,107 @@
 {
  "id": "mcguffey-first-reader-t0-040",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text explicitly states what we should do: run and jump."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What does the text tell us to do?",
+      "answer": "run and jump",
+      "lures": [
+       [
+        "sit and rest",
+        "opposite"
+       ],
+       [
+        "jump and hop",
+        "close"
+       ],
+       [
+        "play some games",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says 'run and jump.'"
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "run and jump",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "sit and rest",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "jump and hop",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "play some games",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Lures are plausible-sounding but not obviously wrong without reading; 'jump and hop' is a near-miss since it shares 'jump', which is fine for testing precise recall but worth noting."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-first-reader-t0-040#0",
+     "choice": "run and jump",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -8,29 +109,29 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text explicitly states what we should do: run and jump."
+    "why": "The one sentence names two actions, run and jump, so wrong choices can reuse them and only careful reading picks the pair the sentence actually gives."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What does the text tell us to do?",
+    "skill": "details.distractors@T0",
+    "prompt": "What does the story say we should do?",
     "answer": "run and jump",
     "lures": [
+     [
+      "jump and sit",
+      "half-right"
+     ],
      [
       "sit and rest",
       "opposite"
      ],
      [
-      "jump and hop",
-      "close"
-     ],
-     [
-      "play some games",
+      "run and walk",
       "plausible"
      ]
     ],
@@ -38,10 +139,11 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says 'run and jump.'"
+    "explain": "Sentence s1 says, \"Let us run and jump.\" It does not mention sitting, resting, or walking."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -55,7 +157,7 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Very short text and simple question; suitable for grade 1.",
   "questions": [
    {
     "n": 1,
@@ -72,15 +174,15 @@
       "obviousWithoutReading": false
      },
      {
-      "choice": "jump and hop",
+      "choice": "run and walk",
       "obviousWithoutReading": false
      },
      {
-      "choice": "play some games",
+      "choice": "jump and sit",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Lures are plausible-sounding but not obviously wrong without reading; 'jump and hop' is a near-miss since it shares 'jump', which is fine for testing precise recall but worth noting."
+    "note": "Only 'run and jump' matches the sentence exactly. The other choices reuse words from the text (run, jump) or are plausible activities, so they work as real distractors that need the text to rule out."
    }
   ]
  },

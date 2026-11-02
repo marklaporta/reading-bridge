@@ -2,7 +2,7 @@
  "id": "tale-of-squirrel-nutkin-t0-001",
  "band": "T0",
  "force": [
-  "words.same-meaning@T0"
+  "details.fuzzy-match@T0"
  ],
  "previous": [
   {
@@ -100,6 +100,103 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The word 'sacks' is a less common word for a young reader, and the sentence shows what a sack is used for: holding nuts."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "Which word means the same as 'sacks' here?",
+      "answer": "bags",
+      "lures": [
+       [
+        "boxes",
+        "close"
+       ],
+       [
+        "rocks",
+        "plausible"
+       ],
+       [
+        "sticks",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The squirrels filled their little sacks with nuts, so a sack is something you can fill to hold nuts, like a bag."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "bags",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "boxes",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "rocks",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "sticks",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "'Sacks' means bags; 'boxes' is a container but not a synonym, so only one choice fits. Context does not decide the meaning (sacks is used in its common sense), no common-lure sense is present, and the sentence only loosely confirms the meaning (nuts go in them). contextDecides: false, commonLurePlausible: false, definitionConfirmed: false."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "tale-of-squirrel-nutkin-t0-001#0",
+     "choice": "bags",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -109,37 +206,37 @@
   },
   "skills": [
    {
-    "skill": "words.same-meaning@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The word 'sacks' is a less common word for a young reader, and the sentence shows what a sack is used for: holding nuts."
+    "why": "The sentence says the squirrels put nuts in 'little sacks.' The answer restates 'little sacks' as 'small bags' without copying the words."
    }
   ],
   "questions": [
    {
-    "skill": "words.same-meaning@T0",
-    "prompt": "Which word means the same as 'sacks' here?",
-    "answer": "bags",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "What did the squirrels put nuts in?",
+    "answer": "small bags",
     "lures": [
      [
-      "boxes",
+      "big baskets",
       "close"
      ],
      [
-      "rocks",
+      "wooden boxes",
       "plausible"
      ],
      [
-      "sticks",
+      "tall trees",
       "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "inferred",
-    "explain": "The squirrels filled their little sacks with nuts, so a sack is something you can fill to hold nuts, like a bag."
+    "kind": "stated",
+    "explain": "The text says the squirrels filled their 'little sacks' with nuts, and a little sack is a small bag."
    }
   ]
  },
@@ -157,11 +254,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Single short sentence, simple vocabulary, suitable for grade 1.",
   "questions": [
    {
     "n": 1,
-    "choice": "bags",
+    "choice": "small bags",
     "evidence": [
      "s1"
     ],
@@ -170,19 +267,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "boxes",
+      "choice": "tall trees",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "wooden boxes",
       "obviousWithoutReading": false
      },
      {
-      "choice": "rocks",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "sticks",
-      "obviousWithoutReading": true
+      "choice": "big baskets",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "'Sacks' means bags; 'boxes' is a container but not a synonym, so only one choice fits. Context does not decide the meaning (sacks is used in its common sense), no common-lure sense is present, and the sentence only loosely confirms the meaning (nuts go in them). contextDecides: false, commonLurePlausible: false, definitionConfirmed: false."
+    "note": "The text says 'little sacks'; 'small bags' is a synonym paraphrase, which fits the fuzzy-match detail skill. Only one choice matches 'little sacks'. 'Big baskets' contrasts with 'little' and 'wooden boxes' is a different container, so neither is defensible. 'Tall trees' is not a container, so it is obviously wrong."
    }
   ]
  },
@@ -190,8 +287,8 @@
  "noPassage": [
   {
    "id": "tale-of-squirrel-nutkin-t0-001#0",
-   "choice": "bags",
-   "confidence": 0.85,
+   "choice": "small bags",
+   "confidence": 0.2,
    "model": {
     "model": "haiku",
     "effort": "low"

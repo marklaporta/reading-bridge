@@ -1,6 +1,10 @@
 {
  "id": "aesop-for-children-t0-010",
  "band": "T0",
+ "force": [
+  "details.fuzzy-match@T0",
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -162,6 +166,199 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states what the character did: he caught the bird and clipped its wings. A straightforward question tests whether the reader understands what the passage explicitly says."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What did he do to the bird?",
+      "answer": "Clipped its wings",
+      "lures": [
+       [
+        "Caught the bird",
+        "word-match"
+       ],
+       [
+        "Let it go free",
+        "opposite"
+       ],
+       [
+        "Pulled its tail",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The passage says he clipped the bird's wings."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Clipped its wings",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": false,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Let it go free",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "Caught the bird",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Pulled its tail",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "Both 'Caught the bird' and 'Clipped its wings' are explicitly stated as things he did, so the question has two defensible correct answers."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t0-010#0",
+     "choice": "Caught the bird",
+     "confidence": 0.4,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.distractors@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The one sentence names several people, animals, things and actions (he, running, the bird, its wings), so a child must read carefully to find what he caught."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.distractors@T0",
+      "prompt": "What did he catch?",
+      "answer": "the bird",
+      "lures": [
+       [
+        "its wings",
+        "true-irrelevant"
+       ],
+       [
+        "running up",
+        "true-irrelevant"
+       ],
+       [
+        "a fish",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says, \"Running up, he caught the bird,\" so the bird is what he caught."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Single short sentence; simple vocabulary suitable for grade 1, though 'clipped' may be slightly unfamiliar.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "the bird",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "a fish",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "its wings",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "running up",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "Text says he caught the bird; wings were clipped, not caught. 'running up' is an action, not a thing caught, so it is a different kind of answer. 'a fish' is plausible without the text, so it is not obviously wrong. 'its wings' is a plausible lure tied to the text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t0-010#0",
+     "choice": "a fish",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -171,29 +368,36 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states what the character did: he caught the bird and clipped its wings. A straightforward question tests whether the reader understands what the passage explicitly says."
+    "why": "The sentence says he clipped the bird's wings. The answer restates that in other words."
+   },
+   {
+    "skill": "details.distractors@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The question asks what he clipped. Wrong choices use other things and actions from the same sentence, so only careful reading finds the right one."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What did he do to the bird?",
-    "answer": "Clipped its wings",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "What did he do to the bird's wings?",
+    "answer": "Cut them short",
     "lures": [
      [
-      "Caught the bird",
-      "word-match"
-     ],
-     [
-      "Let it go free",
+      "Spread them wide",
       "opposite"
      ],
      [
-      "Pulled its tail",
+      "Washed them clean",
+      "plausible"
+     ],
+     [
+      "Hid them away",
       "plausible"
      ]
     ],
@@ -201,10 +405,35 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The passage says he clipped the bird's wings."
+    "explain": "Clipped means cut short, so he cut the bird's wings short."
+   },
+   {
+    "skill": "details.distractors@T0",
+    "prompt": "Which did he clip? Its wings, the bird, running up, a fox",
+    "answer": "its wings",
+    "lures": [
+     [
+      "the bird",
+      "other-character"
+     ],
+     [
+      "running up",
+      "word-match"
+     ],
+     [
+      "a fox",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says he clipped its wings. The bird is what he caught, and running up is what he did first."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -218,32 +447,57 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The one-sentence text is simple and suits grade 1. Question 2 is weaker because its prompt repeats the answer choices.",
   "questions": [
    {
     "n": 1,
-    "choice": "Clipped its wings",
+    "choice": "Cut them short",
     "evidence": [
      "s1"
     ],
-    "oneAnswer": false,
+    "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Let it go free",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "Caught the bird",
+      "choice": "Hid them away",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Pulled its tail",
-      "obviousWithoutReading": true
+      "choice": "Washed them clean",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Spread them wide",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "Both 'Caught the bird' and 'Clipped its wings' are explicitly stated as things he did, so the question has two defensible correct answers."
+    "note": "'Cut them short' paraphrases 'clipped', so it fits the fuzzy-match skill. Each wrong choice is a plausible action for wings, so none is obviously wrong without the text. 'Clipped' may be a new word for some grade 1 readers, but the paraphrase is a fair test."
+   },
+   {
+    "n": 2,
+    "choice": "its wings",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": false,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "a fox",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "the bird",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "running up",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Only 'its wings' is what he clipped. He caught the bird, and 'running up' is how he moved. The prompt lists the options inline ('Its wings, the bird, running up, a fox') and then repeats them as choices, which is cluttered and confusing for a 6-7 year old. Reword it as 'What did he clip?'. 'A fox' does not appear in the text and is clearly off-topic. The other two lures come from the sentence, which suits the distractor skill."
    }
   ]
  },
@@ -251,8 +505,17 @@
  "noPassage": [
   {
    "id": "aesop-for-children-t0-010#0",
-   "choice": "Caught the bird",
-   "confidence": 0.4,
+   "choice": "Cut them short",
+   "confidence": 0.9,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "aesop-for-children-t0-010#1",
+   "choice": "its wings",
+   "confidence": 0.8,
    "model": {
     "model": "haiku",
     "effort": "low"
