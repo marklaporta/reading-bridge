@@ -1,6 +1,9 @@
 {
  "id": "aesop-for-children-t0-080",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -162,6 +165,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states what the speaker is: 'I am nothing but a Mouse.'"
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "Who is talking?",
+      "answer": "A mouse",
+      "lures": [
+       [
+        "A lion",
+        "plausible"
+       ],
+       [
+        "A bird",
+        "plausible"
+       ],
+       [
+        "A cat",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The speaker says 'I am a Mouse.'"
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "A mouse",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A cat",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "A bird",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "A lion",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t0-080#0",
+     "choice": "A mouse",
+     "confidence": 0.25,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -171,29 +270,29 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states what the speaker is: 'I am nothing but a Mouse.'"
+    "why": "The one sentence states directly what the speaker says they are, and the wrong choices can be ruled out only by reading that sentence closely."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "Who is talking?",
-    "answer": "A mouse",
+    "skill": "details.distractors@T0",
+    "prompt": "What does the speaker say they are?",
+    "answer": "a Mouse",
     "lures": [
      [
-      "A lion",
+      "nothing but",
+      "word-match"
+     ],
+     [
+      "a Cat",
       "plausible"
      ],
      [
-      "A bird",
-      "plausible"
-     ],
-     [
-      "A cat",
+      "a King",
       "plausible"
      ]
     ],
@@ -201,10 +300,11 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The speaker says 'I am a Mouse.'"
+    "explain": "Sentence 1 says, \"I am nothing but a Mouse.\" The speaker names a Mouse, not a cat or a king."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -218,11 +318,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Very short text; fine for grade 1, though the question is nearly a direct copy of the sentence.",
   "questions": [
    {
     "n": 1,
-    "choice": "A mouse",
+    "choice": "a Mouse",
     "evidence": [
      "s1"
     ],
@@ -231,19 +331,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "A cat",
-      "obviousWithoutReading": true
+      "choice": "a Cat",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "A bird",
-      "obviousWithoutReading": true
+      "choice": "a King",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "A lion",
+      "choice": "nothing but",
       "obviousWithoutReading": true
      }
     ],
-    "note": ""
+    "note": "The choice 'nothing but' is a sentence fragment, not a kind of thing, so it is clearly a different type of answer. 'a Mouse' is the only defensible answer, since the text says 'nothing but a Mouse'. A Cat and a King are plausible guesses without the text."
    }
   ]
  },
@@ -251,8 +351,8 @@
  "noPassage": [
   {
    "id": "aesop-for-children-t0-080#0",
-   "choice": "A mouse",
-   "confidence": 0.25,
+   "choice": "a Mouse",
+   "confidence": 0.4,
    "model": {
     "model": "haiku",
     "effort": "low"

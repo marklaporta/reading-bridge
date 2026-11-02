@@ -2,9 +2,106 @@
  "id": "tale-of-tom-kitten-t0-005",
  "band": "T0",
  "force": [
-  "characters.who-feels@T0"
+  "details.fuzzy-match@T0"
  ],
- "previous": [],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "characters.who-feels@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "Mittens laughing so hard she falls off the wall plainly shows she feels happy."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "characters.who-feels@T0",
+      "prompt": "How did Mittens feel?",
+      "answer": "happy",
+      "lures": [
+       [
+        "sad",
+        "opposite"
+       ],
+       [
+        "angry",
+        "plausible"
+       ],
+       [
+        "tired",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "Mittens laughed so much, so she was happy."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "happy",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "sad",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "angry",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "tired",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Mittens laughed, which shows she was happy. The text does not use the word 'happy', so the reader must infer the feeling from the laughing, which fits the feelings skill. Falling off the wall does not point to sad, angry, or tired. The other choices are plausible feelings, but none fits laughing. The vocabulary suits grade 1."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "tale-of-tom-kitten-t0-005#0",
+     "choice": "sad",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -12,40 +109,41 @@
   },
   "skills": [
    {
-    "skill": "characters.who-feels@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "Mittens laughing so hard she falls off the wall plainly shows she feels happy."
+    "why": "The sentence says why Mittens fell, and the answer can be given in other words (giggled for laughed)."
    }
   ],
   "questions": [
    {
-    "skill": "characters.who-feels@T0",
-    "prompt": "How did Mittens feel?",
-    "answer": "happy",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "Why did Mittens fall?",
+    "answer": "She giggled hard",
     "lures": [
      [
-      "sad",
+      "She cried hard",
       "opposite"
      ],
      [
-      "angry",
+      "She jumped high",
       "plausible"
      ],
      [
-      "tired",
+      "She slipped down",
       "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "inferred",
-    "explain": "Mittens laughed so much, so she was happy."
+    "kind": "stated",
+    "explain": "The sentence says Mittens laughed so much that she fell off the wall. Giggled means about the same as laughed."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -63,7 +161,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "happy",
+    "choice": "She giggled hard",
     "evidence": [
      "s1"
     ],
@@ -72,19 +170,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "sad",
+      "choice": "She slipped down",
       "obviousWithoutReading": false
      },
      {
-      "choice": "angry",
+      "choice": "She jumped high",
       "obviousWithoutReading": false
      },
      {
-      "choice": "tired",
+      "choice": "She cried hard",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Mittens laughed, which shows she was happy. The text does not use the word 'happy', so the reader must infer the feeling from the laughing, which fits the feelings skill. Falling off the wall does not point to sad, angry, or tired. The other choices are plausible feelings, but none fits laughing. The vocabulary suits grade 1."
+    "note": "The text says Mittens laughed, so she fell. 'Giggled hard' is a simple synonym match for 'laughed', which fits a fuzzy-match detail skill. The other choices are plausible reasons for falling off a wall, so none can be ruled out without reading, and none is supported by the text."
    }
   ]
  },
@@ -92,8 +190,8 @@
  "noPassage": [
   {
    "id": "tale-of-tom-kitten-t0-005#0",
-   "choice": "sad",
-   "confidence": 0.3,
+   "choice": "She slipped down",
+   "confidence": 0.8,
    "model": {
     "model": "haiku",
     "effort": "low"

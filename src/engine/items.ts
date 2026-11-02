@@ -8,6 +8,7 @@ import mined from '../content/mined/bank.json';
 import excluded from '../content/mined/excluded.json';
 import data from '../content/data/bank.json';
 import grammar from '../content/grammar/bank.json';
+import strategy from '../content/strategy/bank.json';
 import { generateLesson, LESSONS } from '../content/generator';
 import { allPassageItems, type PassageItem } from '../content/passages';
 import { ACTION_CUES } from '../content/actions';
@@ -429,8 +430,15 @@ interface MinedItem {
 
 /** Passages the content screen keeps out (unsuitable for a young reader); applied before anything else. */
 export const EXCLUDED = new Set(Object.keys((excluded as { passages: Record<string, unknown> }).passages));
+// Test-strategy questions (scripts/strategy) are real-text items in the same format,
+// on mined passages (or SAT-length cuts of them), so they load with the mined bank.
+const STRATEGY = strategy as unknown as { passages: MinedPassage[]; items: MinedItem[] };
 const MINED_ALL = mined as unknown as { passages: MinedPassage[]; items: MinedItem[] };
-const MINED = { passages: MINED_ALL.passages.filter((p) => !EXCLUDED.has(p.id)), items: MINED_ALL.items.filter((i) => !EXCLUDED.has(i.passageId)) };
+const MINED_IDS = new Set(MINED_ALL.passages.map((p) => p.id));
+const MINED = {
+  passages: [...MINED_ALL.passages, ...STRATEGY.passages.filter((p) => !MINED_IDS.has(p.id))].filter((p) => !EXCLUDED.has(p.id)),
+  items: [...MINED_ALL.items, ...STRATEGY.items].filter((i) => !EXCLUDED.has(i.passageId)),
+};
 // Real-text items make a skill available (including ones above T3) once there are
 // enough of them to practise and check it; fewer would make the skill a bottleneck.
 export const MIN_ITEMS_TO_OPEN = 8;
@@ -643,6 +651,36 @@ export function buildBank(raw: RawItem[]): Bank {
   return { items, byId, byTarget, byPassage: group((i) => i.passageId), passages, standardB };
 }
 
+// ---------- the one-sentence ladder (T0) ----------
+
+const LADDER_STOP = new Set('a an the of to in on at is was are and it its his her their he she they them'.split(' '));
+const ladderWords = (t: string) => (t.toLowerCase().replace(/[’']/g, "'").match(/[a-z']+/g) ?? []).filter((w) => !LADDER_STOP.has(w)).map((w) => w.replace(/ies$/, 'y').replace(/(es|s|ed|ing)$/, ''));
+
+/**
+ * Which rung of the one-sentence ladder a T0 literal question is on, from how its
+ * choices sit in the sentence: a wrong choice taken from the sentence (every content
+ * word of it there) makes it a distractors question; otherwise an answer in the
+ * sentence word for word is an exact match, and one in other words a fuzzy match.
+ */
+export function t0Rung(q: Pick<Question, 'sentences' | 'choices' | 'answer'>): 'details.exact-match@T0' | 'details.fuzzy-match@T0' | 'details.distractors@T0' {
+  const sentence = new Set(ladderWords(q.sentences.map((x) => x.text).join(' ')));
+  const inSentence = (t: string) => {
+    const ws = ladderWords(t);
+    return ws.length > 0 && ws.every((w) => sentence.has(w));
+  };
+  if (q.choices.some((c, k) => k !== q.answer && inSentence(c.text))) return 'details.distractors@T0';
+  return inSentence(q.choices[q.answer].text) ? 'details.exact-match@T0' : 'details.fuzzy-match@T0';
+}
+
+/**
+ * T0 literal questions go onto the ladder by how their choices sit in the sentence,
+ * whatever skill they were written for (a question written as a distractors question
+ * whose wrong choices aren't in the sentence is an exact match); literal understanding
+ * at T0 is the ladder's top (graph.ts).
+ */
+const LADDER = new Set(['details.find-stated@T0', 'details.exact-match@T0', 'details.fuzzy-match@T0', 'details.distractors@T0']);
+const onLadder = (r: RawItem): RawItem => (LADDER.has(r.target) ? { ...r, target: t0Rung(r.question as Question), skills: undefined } : r);
+
 let cached: Bank | undefined;
 
 /** The app's item bank, built once. */
@@ -650,7 +688,7 @@ export function bank(): Bank {
   if (!cached) {
     const real = [...minedItems(), ...dataItems(), ...grammarItems()];
     const retired = retiredTargets(real);
-    const raw = [...real, ...templateItems(), ...passageItems(), ...extraSources.flatMap((s) => s())];
+    const raw = [...real, ...templateItems(), ...passageItems(), ...extraSources.flatMap((s) => s())].map(onLadder);
     cached = buildBank(raw);
     // A skill left with nothing it can serve (every item screened out or invalid) has no
     // content, and so has one whose questions all sit on one passage: mastery needs 2

@@ -1,6 +1,9 @@
 {
  "id": "aesop-for-children-t0-055",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +100,167 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states what action the farmer was performing."
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text uses 'large' to describe the field, providing an opportunity to practice finding words with the same meaning."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What was the farmer doing?",
+      "answer": "plowing",
+      "lures": [
+       [
+        "running",
+        "plausible"
+       ],
+       [
+        "resting",
+        "plausible"
+       ],
+       [
+        "eating",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says the farmer was plowing a large field."
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "What does 'large' mean?",
+      "answer": "big",
+      "lures": [
+       [
+        "small",
+        "opposite"
+       ],
+       [
+        "dark",
+        "plausible"
+       ],
+       [
+        "pretty",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says the field is large, and big means the same thing."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "plowing",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "resting",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "eating",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "running",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "big",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "dark",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "small",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "pretty",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t0-055#0",
+     "choice": "plowing",
+     "confidence": 0.75,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "aesop-for-children-t0-055#1",
+     "choice": "big",
+     "confidence": 0.97,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,71 +270,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states what action the farmer was performing."
-   },
-   {
-    "skill": "words.same-meaning@T0",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The text uses 'large' to describe the field, providing an opportunity to practice finding words with the same meaning."
+    "why": "The one sentence names the Cranes, a farmer, a field, and the action of plowing, so a reader must check which thing or action belongs to the farmer."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "prompt": "What was the farmer doing?",
-    "answer": "plowing",
+    "answer": "plowing a field",
     "lures": [
      [
-      "running",
-      "plausible"
+      "saw the Cranes",
+      "reversed"
      ],
      [
-      "resting",
-      "plausible"
+      "a large field",
+      "other-character"
      ],
      [
-      "eating",
-      "plausible"
+      "the Cranes saw",
+      "other-character"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says the farmer was plowing a large field."
-   },
-   {
-    "skill": "words.same-meaning@T0",
-    "prompt": "What does 'large' mean?",
-    "answer": "big",
-    "lures": [
-     [
-      "small",
-      "opposite"
-     ],
-     [
-      "dark",
-      "plausible"
-     ],
-     [
-      "pretty",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "The text says the field is large, and big means the same thing."
+    "explain": "The sentence says the Cranes saw a farmer plowing a large field, so the farmer was plowing."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -184,11 +318,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The one-sentence text supports a simple detail question. Two of the choices are awkward fragments, but the question is usable.",
   "questions": [
    {
     "n": 1,
-    "choice": "plowing",
+    "choice": "plowing a field",
     "evidence": [
      "s1"
     ],
@@ -197,44 +331,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "resting",
+      "choice": "the Cranes saw",
       "obviousWithoutReading": true
      },
      {
-      "choice": "eating",
-      "obviousWithoutReading": true
+      "choice": "saw the Cranes",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "running",
+      "choice": "a large field",
       "obviousWithoutReading": true
      }
     ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "big",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "dark",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "small",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "pretty",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": ""
+    "note": "The text says the farmer was plowing a large field, so only 'plowing a field' fits. 'saw the Cranes' reverses who saw whom, which makes it a good distractor. 'the Cranes saw' and 'a large field' are not actions the farmer was doing. The fragment-style choices are a bit awkward for grade 1, but they stay readable."
    }
   ]
  },
@@ -242,17 +351,8 @@
  "noPassage": [
   {
    "id": "aesop-for-children-t0-055#0",
-   "choice": "plowing",
-   "confidence": 0.75,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "aesop-for-children-t0-055#1",
-   "choice": "big",
-   "confidence": 0.97,
+   "choice": "plowing a field",
+   "confidence": 0.85,
    "model": {
     "model": "haiku",
     "effort": "low"

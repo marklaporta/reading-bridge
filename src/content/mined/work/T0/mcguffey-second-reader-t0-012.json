@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-second-reader-t0-012",
  "band": "T0",
+ "force": [
+  "details.fuzzy-match@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +100,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states where the cat is located: on the mat by the door. A reader can point to this stated fact."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "Where is the old cat?",
+      "answer": "On the mat",
+      "lures": [
+       [
+        "On the door",
+        "word-match"
+       ],
+       [
+        "In the house",
+        "plausible"
+       ],
+       [
+        "Under the bed",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The passage says the cat is asleep on the mat by the door."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "On the mat",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "In the house",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "On the door",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Under the bed",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "'In the house' is not stated and is a plausible but unsupported distractor; still, only 'On the mat' is directly stated in the text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-second-reader-t0-012#0",
+     "choice": "On the mat",
+     "confidence": 0.35,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,29 +205,29 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states where the cat is located: on the mat by the door. A reader can point to this stated fact."
+    "why": "The sentence says the cat is asleep on a mat, so the answer can be given in other words: a rug for mat."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "Where is the old cat?",
-    "answer": "On the mat",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "What is the cat resting on?",
+    "answer": "a rug",
     "lures": [
      [
-      "On the door",
-      "word-match"
-     ],
-     [
-      "In the house",
+      "a bed",
       "plausible"
      ],
      [
-      "Under the bed",
+      "a box",
+      "plausible"
+     ],
+     [
+      "the grass",
       "plausible"
      ]
     ],
@@ -136,10 +235,11 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The passage says the cat is asleep on the mat by the door."
+    "explain": "The sentence says the cat is asleep on the mat, and a mat is a kind of rug."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -153,11 +253,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The one-sentence text is short and simple, and suits grade 1 readers.",
   "questions": [
    {
     "n": 1,
-    "choice": "On the mat",
+    "choice": "a rug",
     "evidence": [
      "s1"
     ],
@@ -166,19 +266,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "In the house",
+      "choice": "a bed",
       "obviousWithoutReading": false
      },
      {
-      "choice": "On the door",
+      "choice": "a box",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Under the bed",
-      "obviousWithoutReading": true
+      "choice": "the grass",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "'In the house' is not stated and is a plausible but unsupported distractor; still, only 'On the mat' is directly stated in the text."
+    "note": "The text says the cat is on the mat, and 'a rug' is a close synonym, so this is a fuzzy match. Bed, box and grass are all believable places for a cat to rest, so none can be ruled out without reading. The text names only a mat, so only the rug fits. The vocabulary is easy for grade 1."
    }
   ]
  },
@@ -186,8 +286,8 @@
  "noPassage": [
   {
    "id": "mcguffey-second-reader-t0-012#0",
-   "choice": "On the mat",
-   "confidence": 0.35,
+   "choice": "a bed",
+   "confidence": 0.3,
    "model": {
     "model": "haiku",
     "effort": "low"

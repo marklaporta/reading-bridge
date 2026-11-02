@@ -1,6 +1,10 @@
 {
  "id": "mcguffey-eclectic-primer-t0-042",
  "band": "T0",
+ "force": [
+  "details.fuzzy-match@T0",
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -162,6 +166,120 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The passage directly states what the cat sees. A natural question asks what the passage says."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What does the cat see?",
+      "answer": "A rat",
+      "lures": [
+       [
+        "A mouse",
+        "plausible"
+       ],
+       [
+        "The mat",
+        "word-match"
+       ],
+       [
+        "A dog",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says the cat sees a rat."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "A rat",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "A dog",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A mouse",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The mat",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t0-042#0",
+     "choice": "A rat",
+     "confidence": 0.4,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -171,40 +289,72 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The passage directly states what the cat sees. A natural question asks what the passage says."
+    "why": "The sentence says the cat is on the mat, so the answer can be given as 'on the rug' without copying the words."
+   },
+   {
+    "skill": "details.distractors@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence names a cat, a mat, and a rat. Wrong choices can use these words, so the reader must notice who does the seeing."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What does the cat see?",
-    "answer": "A rat",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "Where is the cat?",
+    "answer": "on the rug",
     "lures": [
      [
-      "A mouse",
+      "under the bed",
+      "not-in-text"
+     ],
+     [
+      "in the box",
       "plausible"
      ],
      [
-      "The mat",
-      "word-match"
-     ],
-     [
-      "A dog",
-      "plausible"
+      "on the roof",
+      "not-in-text"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says the cat sees a rat."
+    "explain": "The sentence says the cat is on the mat, and a mat is a kind of rug."
+   },
+   {
+    "skill": "details.distractors@T0",
+    "prompt": "Who sees a rat?",
+    "answer": "the cat",
+    "lures": [
+     [
+      "the mat",
+      "other-character"
+     ],
+     [
+      "the rat",
+      "other-character"
+     ],
+     [
+      "a dog",
+      "not-in-text"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says the cat sees a rat. The mat and the rat are in the sentence, but they do not do the seeing."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -218,11 +368,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The text is very short and decodable, and both questions suit grade 1. Q1 is only acceptable if 'rug' is meant as a paraphrase of 'mat'.",
   "questions": [
    {
     "n": 1,
-    "choice": "A rat",
+    "choice": "on the rug",
     "evidence": [
      "s1"
     ],
@@ -231,19 +381,44 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "A dog",
+      "choice": "on the roof",
       "obviousWithoutReading": false
      },
      {
-      "choice": "A mouse",
+      "choice": "in the box",
       "obviousWithoutReading": false
      },
      {
-      "choice": "The mat",
+      "choice": "under the bed",
       "obviousWithoutReading": false
      }
     ],
-    "note": ""
+    "note": "The text says 'on the mat', and no choice uses that word. 'Rug' is the only close paraphrase, which fits the fuzzy-match skill, but a strict reader could say no choice is stated in the text. Consider adding 'on the mat' as the key, or confirm that mat = rug is intended. The lures are all plausible places for a cat, so none can be dismissed without reading."
+   },
+   {
+    "n": 2,
+    "choice": "the cat",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "a dog",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "the mat",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "the rat",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The text says 'the cat sees a rat', so only the cat is the seer. 'The mat' and 'the rat' reuse words from the text, which suits the distractor skill. 'The mat' is an object that cannot see, so it is obviously wrong, but the other lures are not obvious without reading."
    }
   ]
  },
@@ -251,8 +426,17 @@
  "noPassage": [
   {
    "id": "mcguffey-eclectic-primer-t0-042#0",
-   "choice": "A rat",
-   "confidence": 0.4,
+   "choice": "on the rug",
+   "confidence": 0.3,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "mcguffey-eclectic-primer-t0-042#1",
+   "choice": "the cat",
+   "confidence": 0.7,
    "model": {
     "model": "haiku",
     "effort": "low"

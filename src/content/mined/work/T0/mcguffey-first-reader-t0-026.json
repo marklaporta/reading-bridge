@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-first-reader-t0-026",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -92,6 +95,102 @@
      "effort": "low"
     }
    }
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text clearly states who will be caught: 'I will now run to catch Rab.' This is a direct factual statement a reader can find in the passage."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "Who will the person catch?",
+      "answer": "Rab",
+      "lures": [
+       [
+        "a cat",
+        "plausible"
+       ],
+       [
+        "a bird",
+        "plausible"
+       ],
+       [
+        "a ball",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says the person will catch Rab."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Rab",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "a cat",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "a ball",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "a bird",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-first-reader-t0-026#0",
+     "choice": "a ball",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -101,40 +200,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text clearly states who will be caught: 'I will now run to catch Rab.' This is a direct factual statement a reader can find in the passage."
+    "why": "The one sentence names the speaker (I), an action (run), a second action (catch), and the one who is caught (Rab), so wrong choices can come from the same sentence."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "Who will the person catch?",
+    "skill": "details.distractors@T0",
+    "prompt": "Whom will the speaker catch?",
     "answer": "Rab",
     "lures": [
      [
-      "a cat",
-      "plausible"
+      "I",
+      "other-character"
      ],
      [
-      "a bird",
-      "plausible"
+      "run",
+      "other-character"
      ],
      [
-      "a ball",
-      "plausible"
+      "catch",
+      "other-character"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says the person will catch Rab."
+    "explain": "The sentence says the speaker will run to catch Rab, so Rab is the one being caught."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -148,7 +248,7 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Short, simple sentence that suits grade 1.",
   "questions": [
    {
     "n": 1,
@@ -161,19 +261,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "a cat",
+      "choice": "I",
       "obviousWithoutReading": false
      },
      {
-      "choice": "a ball",
-      "obviousWithoutReading": false
+      "choice": "run",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "a bird",
-      "obviousWithoutReading": false
+      "choice": "catch",
+      "obviousWithoutReading": true
      }
     ],
-    "note": ""
+    "note": "Only Rab is the one being caught. 'I' is the speaker, so it is a weak but plausible lure. 'run' and 'catch' are verbs, so they cannot answer a 'Whom' question. 'Whom' is a little formal for grade 1, and 'Who' would be easier to read. That is a minor issue."
    }
   ]
  },
@@ -181,8 +281,8 @@
  "noPassage": [
   {
    "id": "mcguffey-first-reader-t0-026#0",
-   "choice": "a ball",
-   "confidence": 0.3,
+   "choice": "Rab",
+   "confidence": 0.5,
    "model": {
     "model": "haiku",
     "effort": "low"

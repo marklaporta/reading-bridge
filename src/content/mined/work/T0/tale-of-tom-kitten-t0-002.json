@@ -2,7 +2,8 @@
  "id": "tale-of-tom-kitten-t0-002",
  "band": "T0",
  "force": [
-  "words.same-meaning@T0"
+  "details.fuzzy-match@T0",
+  "details.distractors@T0"
  ],
  "previous": [
   {
@@ -422,6 +423,104 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The word \"naughty\" is less common for a young reader, and the sentence shows it means behaving badly."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "What does \"naughty\" mean here?",
+      "word": "naughty",
+      "answer": "bad",
+      "lures": [
+       [
+        "good",
+        "opposite"
+       ],
+       [
+        "happy",
+        "plausible"
+       ],
+       [
+        "sleepy",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says Tom was very naughty and scratched, so naughty means behaving badly."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "bad",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "good",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "happy",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "sleepy",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "Naughty means bad/misbehaving, supported by 'and he scratched' as an example of bad behavior. 'Good' is an antonym and a plausible distractor but is ruled out by the context. Word-meaning flags: contextDecides=false (naughty has one common meaning, not an old-fashioned or idiomatic sense), commonLurePlausible=false (no wrong choice is a common or literal meaning of 'naughty'; good is an opposite, not a meaning), definitionConfirmed=false (the sentence implies but does not explicitly define the word; scratching is only a hint). Question is simple and suitable for grade 1, though the context is thin: a single sentence gives limited evidence, so a reader relies mostly on prior vocabulary knowledge."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "tale-of-tom-kitten-t0-002#0",
+     "choice": "bad",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -431,30 +530,36 @@
   },
   "skills": [
    {
-    "skill": "words.same-meaning@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The word \"naughty\" is less common for a young reader, and the sentence shows it means behaving badly."
+    "why": "The answer restates 'naughty' in other words ('behaved badly') and is supported by the one sentence."
+   },
+   {
+    "skill": "details.distractors@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The wrong choices reuse other parts of the sentence ('was naughty') and a close idea ('very kind'), so a careful reader must check what Tom actually did."
    }
   ],
   "questions": [
    {
-    "skill": "words.same-meaning@T0",
-    "prompt": "What does \"naughty\" mean here?",
-    "word": "naughty",
-    "answer": "bad",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "How did Tom behave?",
+    "answer": "He behaved badly",
     "lures": [
      [
-      "good",
+      "He was very kind",
       "opposite"
      ],
      [
-      "happy",
+      "He was very sleepy",
       "plausible"
      ],
      [
-      "sleepy",
+      "He was very hungry",
       "plausible"
      ]
     ],
@@ -462,7 +567,31 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The sentence says Tom was very naughty and scratched, so naughty means behaving badly."
+    "explain": "The sentence says Tom was 'very naughty,' which means he behaved badly."
+   },
+   {
+    "skill": "details.distractors@T0",
+    "prompt": "What did Tom do?",
+    "answer": "He scratched",
+    "lures": [
+     [
+      "He was naughty",
+      "word-match"
+     ],
+     [
+      "He was very kind",
+      "opposite"
+     ],
+     [
+      "He hid under bed",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says 'he scratched.' Being naughty is a trait, not the action he did."
    }
   ]
  },
@@ -480,11 +609,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The one-sentence text is simple and suits grade 1. Q2 has two defensible answers, and the two questions are very similar and share a distractor.",
   "questions": [
    {
     "n": 1,
-    "choice": "bad",
+    "choice": "He behaved badly",
     "evidence": [
      "s1"
     ],
@@ -493,19 +622,44 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "good",
+      "choice": "He was very kind",
       "obviousWithoutReading": false
      },
      {
-      "choice": "happy",
-      "obviousWithoutReading": false
+      "choice": "He was very hungry",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "sleepy",
+      "choice": "He was very sleepy",
       "obviousWithoutReading": true
      }
     ],
-    "note": "Naughty means bad/misbehaving, supported by 'and he scratched' as an example of bad behavior. 'Good' is an antonym and a plausible distractor but is ruled out by the context. Word-meaning flags: contextDecides=false (naughty has one common meaning, not an old-fashioned or idiomatic sense), commonLurePlausible=false (no wrong choice is a common or literal meaning of 'naughty'; good is an opposite, not a meaning), definitionConfirmed=false (the sentence implies but does not explicitly define the word; scratching is only a hint). Question is simple and suitable for grade 1, though the context is thin: a single sentence gives limited evidence, so a reader relies mostly on prior vocabulary knowledge."
+    "note": "'Behaved badly' paraphrases 'naughty', so this is a fair fuzzy-match. Hungry and sleepy are states, not kinds of behavior, so they are weak lures."
+   },
+   {
+    "n": 2,
+    "choice": "He scratched",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": false,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "He was very kind",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He was naughty",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "He hid under bed",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "'He was naughty' is also true of the text and answers 'What did Tom do?' for many readers, so there are two defensible answers. The intended key is probably 'He scratched'. The question needs rewording, such as 'What did Tom do with his claws?', or the 'naughty' choice needs replacing with a false action. 'He was very kind' repeats Q1's lure."
    }
   ]
  },
@@ -513,8 +667,17 @@
  "noPassage": [
   {
    "id": "tale-of-tom-kitten-t0-002#0",
-   "choice": "bad",
-   "confidence": 0.85,
+   "choice": "He behaved badly",
+   "confidence": 0.9,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  },
+  {
+   "id": "tale-of-tom-kitten-t0-002#1",
+   "choice": "He was naughty",
+   "confidence": 0.8,
    "model": {
     "model": "haiku",
     "effort": "low"

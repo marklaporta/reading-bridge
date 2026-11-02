@@ -6,7 +6,7 @@ import { nodeView } from '../src/graph/view';
 import { gates, NODES } from '../src/graph/graph';
 
 const b = bank();
-const node = 'details.find-stated@T0';
+const node = 'details.exact-match@T0';
 const items = b.byTarget.get(node)!;
 const byPassage = (n: number) => items.filter((i, k, all) => all.findIndex((j) => j.passageId === i.passageId) === k)[n];
 const high: Estimates = { [node]: { theta: 3, variance: 0.2, updatedAt: 0 } };
@@ -105,7 +105,7 @@ describe('reviews', () => {
 describe('statuses', () => {
   it('starts with the T0 roots on the frontier and the rest locked', () => {
     const s = statuses({}, {}, b, T0);
-    expect(s['details.find-stated@T0']).toBe('frontier');
+    expect(s['details.exact-match@T0']).toBe('frontier');
     expect(s['details.key-details@T3']).toBe('locked');
     expect(s['central.theme@T7']).toBe('locked');
   });
@@ -118,8 +118,8 @@ describe('skills with no items yet ("coming later")', () => {
     for (const n of NODES) if (!n.available) expect(['locked', 'skipped'], n.id).toContain(st[n.id]);
     // An unavailable skill counts as satisfied as soon as its own gates are.
     for (const n of NODES.filter((x) => !x.available && gates(x).length === 0)) expect(satisfied(n.id, {}, {}, bk, 0), n.id).toBe(true);
-    // No reading skill waits on grammar or strategy, whether or not they have items yet.
-    for (const n of NODES.filter((x) => x.available && !/^(conventions|strategy)\./.test(x.id))) expect(gates(n).some((g) => /^(conventions|strategy)\./.test(g.id)), n.id).toBe(false);
+    // Grammar and strategy are the newest strands: no reading skill waits on them.
+    for (const n of NODES.filter((x) => x.available && x.strand !== 'conventions' && x.strand !== 'strategy')) expect(gates(n).some((g) => /^(conventions|strategy)\./.test(g.id)), n.id).toBe(false);
   });
 });
 

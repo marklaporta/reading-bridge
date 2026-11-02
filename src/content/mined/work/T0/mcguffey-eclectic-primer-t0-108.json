@@ -2,7 +2,7 @@
  "id": "mcguffey-eclectic-primer-t0-108",
  "band": "T0",
  "force": [
-  "words.same-meaning@T0"
+  "details.fuzzy-match@T0"
  ],
  "previous": [
   {
@@ -100,6 +100,24 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -107,8 +125,41 @@
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence says the boys are out on the ice. The answer restates 'ice' as 'frozen water' in other words."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "Where are the boys?",
+    "answer": "on frozen water",
+    "lures": [
+     [
+      "on wet sand",
+      "plausible"
+     ],
+     [
+      "in a warm kitchen",
+      "not-in-text"
+     ],
+     [
+      "on a grassy hill",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says the boys are out on the ice, which means frozen water."
+   }
+  ]
  },
  "vocabPolicy": 1,
  "graphVersion": 2,
@@ -116,7 +167,53 @@
   "writer": {
    "model": "haiku",
    "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "on frozen water",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "on wet sand",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "on a grassy hill",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "in a warm kitchen",
+      "obviousWithoutReading": true
+     }
+    ],
+    "note": "Text says 'on the ice'; the correct choice 'on frozen water' is a paraphrase, so it fits a fuzzy-match skill only loosely. A grade 1 reader must know ice = frozen water, which is a vocabulary inference rather than a direct detail match. Only one answer is defensible. Wet sand and grassy hill are plausible outdoor places to someone who hasn't read the text; the kitchen is clearly off. Skill fit is borderline: the paraphrase is a reasonable fuzzy match, but I flag skillOk false because the match requires a synonym leap (ice to frozen water) rather than simple detail retrieval."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "mcguffey-eclectic-primer-t0-108#0",
+   "choice": "on frozen water",
+   "confidence": 0.4,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
 }

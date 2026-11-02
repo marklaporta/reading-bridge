@@ -1,6 +1,10 @@
 {
  "id": "mcguffey-second-reader-t0-001",
  "band": "T0",
+ "force": [
+  "details.fuzzy-match@T0",
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +101,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The passage directly states what punctuation marks do."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What do punctuation marks do?",
+      "answer": "make sense clear",
+      "lures": [
+       [
+        "break up the words",
+        "plausible"
+       ],
+       [
+        "make writing pretty",
+        "plausible"
+       ],
+       [
+        "help us write faster",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says punctuation marks make the sense clear."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "make sense clear",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "make writing pretty",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "break up the words",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "help us write faster",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Single-sentence text; only one choice matches the stated purpose."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-second-reader-t0-001#0",
+     "choice": "make sense clear",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,29 +206,29 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The passage directly states what punctuation marks do."
+    "why": "The one sentence says punctuation makes the sense clearer. The answer can be given in other words."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What do punctuation marks do?",
-    "answer": "make sense clear",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "What are punctuation marks used for?",
+    "answer": "Making meaning clearer",
     "lures": [
      [
-      "break up the words",
+      "Making sense harder",
+      "opposite"
+     ],
+     [
+      "Showing who speaks",
       "plausible"
      ],
      [
-      "make writing pretty",
-      "plausible"
-     ],
-     [
-      "help us write faster",
+      "Making sentences shorter",
       "plausible"
      ]
     ],
@@ -136,10 +236,11 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says punctuation marks make the sense clear."
+    "explain": "Sentence s1 says punctuation marks are used to make the sense more clear."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -153,11 +254,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Short single-sentence text; question is simple and suits grade 1, though 'sense' and 'clearer' are slightly abstract.",
   "questions": [
    {
     "n": 1,
-    "choice": "make sense clear",
+    "choice": "Making meaning clearer",
     "evidence": [
      "s1"
     ],
@@ -166,19 +267,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "make writing pretty",
+      "choice": "Making sense harder",
       "obviousWithoutReading": false
      },
      {
-      "choice": "break up the words",
+      "choice": "Making sentences shorter",
       "obviousWithoutReading": false
      },
      {
-      "choice": "help us write faster",
+      "choice": "Showing who speaks",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Single-sentence text; only one choice matches the stated purpose."
+    "note": "The text says marks make the sense more clear; 'meaning clearer' is a close paraphrase. 'Showing who speaks' is true of quotation marks in general, but the text does not say it, so only one choice is supported. 'Making sense harder' is the opposite of the text but not absurd to a child who has not read it."
    }
   ]
  },
@@ -186,7 +287,7 @@
  "noPassage": [
   {
    "id": "mcguffey-second-reader-t0-001#0",
-   "choice": "make sense clear",
+   "choice": "Making meaning clearer",
    "confidence": 0.9,
    "model": {
     "model": "haiku",

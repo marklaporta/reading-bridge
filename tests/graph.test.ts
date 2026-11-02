@@ -46,9 +46,10 @@ describe('skill graph', () => {
   });
 
   it('every node leans on literal understanding at its band, or is one of the foundations it rests on', () => {
-    const foundations = ['details.find-stated', 'details.key-details', 'words.same-meaning', 'sentences.who-or-what', 'sentences.linking-words', 'sentences.sentence-meaning'];
+    const foundations = ['details.exact-match', 'details.fuzzy-match', 'details.distractors', 'details.find-stated', 'details.key-details', 'words.same-meaning', 'sentences.who-or-what', 'sentences.linking-words', 'sentences.sentence-meaning'];
     for (const n of NODES) {
-      if (n.id === 'words.same-meaning@T0') continue;
+      // The ladder's first rung is where reading starts.
+      if (n.id === 'details.exact-match@T0') continue;
       expect(n.prereqs.length, n.id).toBeGreaterThan(0);
       // Grammar and punctuation work on a sentence or two, not a passage.
       if (!foundations.includes(`${n.strand}.${n.step}`) && n.strand !== 'conventions') expect(n.prereqs.some((p) => p.id === levelNode(n.band)), n.id).toBe(true);
@@ -56,8 +57,8 @@ describe('skill graph', () => {
   });
 
   it('every node has a skill to step back to besides an easier text, except the starting skills', () => {
-    // Vocabulary is the floor (below it is decoding), and two one-sentence skills lean only on reading the sentence.
-    const starts = ['words.same-meaning', 'characters.who-feels@T0', 'pov.said-vs-true@T0'];
+    // Vocabulary is the floor (below it is decoding), and the ladder's first rung is reading the sentence's own words.
+    const starts = ['words.same-meaning', 'characters.who-feels@T0', 'pov.said-vs-true@T0', 'details.exact-match@T0'];
     const bare = NODES.filter((n) => !n.prereqs.some((p) => p.kind === 'step' || p.kind === 'key')).map((n) => n.id);
     expect(bare.filter((id) => !starts.some((s) => id.startsWith(s)))).toEqual([]);
   });

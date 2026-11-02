@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-eclectic-primer-t0-136",
  "band": "T0",
+ "force": [
+  "details.fuzzy-match@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -162,6 +165,167 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The passage directly states what we could see: ships at sea."
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The passage uses 'look' and 'see' in similar ways, showing they have related meanings."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What could we see?",
+      "answer": "ships",
+      "lures": [
+       [
+        "the sea",
+        "too-narrow"
+       ],
+       [
+        "far out",
+        "word-match"
+       ],
+       [
+        "people",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says we could see the ships at sea."
+     },
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "Which word is like 'look'?",
+      "answer": "see",
+      "lures": [
+       [
+        "listen",
+        "opposite"
+       ],
+       [
+        "run",
+        "plausible"
+       ],
+       [
+        "far",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The text uses 'look' and 'see' together to show they are alike."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "ships",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "people",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "the sea",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "far out",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "'the sea' is a plausible lure since it also appears in the sentence, but 'ships' is the thing seen."
+     },
+     {
+      "n": 2,
+      "choice": "see",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "far",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "run",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "listen",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t0-136#0",
+     "choice": "ships",
+     "confidence": 0.25,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "mcguffey-eclectic-primer-t0-136#1",
+     "choice": "see",
+     "confidence": 0.95,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -171,71 +335,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The passage directly states what we could see: ships at sea."
-   },
-   {
-    "skill": "words.same-meaning@T0",
-    "evidence": [
-     "s1"
-    ],
-    "why": "The passage uses 'look' and 'see' in similar ways, showing they have related meanings."
+    "why": "The sentence says the ships were seen at sea. The answer can be stated in other words as 'on the ocean' without copying the text."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What could we see?",
-    "answer": "ships",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "Where could they see the ships?",
+    "answer": "on the ocean",
     "lures": [
      [
-      "the sea",
-      "too-narrow"
+      "in a big town",
+      "not-in-text"
      ],
      [
-      "far out",
-      "word-match"
+      "on the lake",
+      "close"
      ],
      [
-      "people",
-      "plausible"
+      "at the park",
+      "not-in-text"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says we could see the ships at sea."
-   },
-   {
-    "skill": "words.same-meaning@T0",
-    "prompt": "Which word is like 'look'?",
-    "answer": "see",
-    "lures": [
-     [
-      "listen",
-      "opposite"
-     ],
-     [
-      "run",
-      "plausible"
-     ],
-     [
-      "far",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "inferred",
-    "explain": "The text uses 'look' and 'see' together to show they are alike."
+    "explain": "Sentence s1 says the ships could be seen at sea, which means on the ocean."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -249,11 +383,11 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The one-sentence text is simple and suits grade 1.",
   "questions": [
    {
     "n": 1,
-    "choice": "ships",
+    "choice": "on the ocean",
     "evidence": [
      "s1"
     ],
@@ -262,44 +396,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "people",
+      "choice": "at the park",
       "obviousWithoutReading": true
      },
      {
-      "choice": "the sea",
+      "choice": "in a big town",
+      "obviousWithoutReading": true
+     },
+     {
+      "choice": "on the lake",
       "obviousWithoutReading": false
-     },
-     {
-      "choice": "far out",
-      "obviousWithoutReading": true
      }
     ],
-    "note": "'the sea' is a plausible lure since it also appears in the sentence, but 'ships' is the thing seen."
-   },
-   {
-    "n": 2,
-    "choice": "see",
-    "evidence": [
-     "s1"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "far",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "run",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "listen",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": ""
+    "note": "'At sea' is matched to 'on the ocean', which fits a fuzzy-match detail skill. A lake is not stated in the text, and 'sea' rules it out. Lake is a plausible lure because ships can be on lakes, but it is still wrong. Some 6-year-olds may not know that 'sea' and 'ocean' mean about the same thing, but this is the intended skill."
    }
   ]
  },
@@ -307,17 +416,8 @@
  "noPassage": [
   {
    "id": "mcguffey-eclectic-primer-t0-136#0",
-   "choice": "ships",
-   "confidence": 0.25,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "mcguffey-eclectic-primer-t0-136#1",
-   "choice": "see",
-   "confidence": 0.95,
+   "choice": "on the ocean",
+   "confidence": 0.85,
    "model": {
     "model": "haiku",
     "effort": "low"

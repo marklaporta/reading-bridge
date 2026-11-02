@@ -83,7 +83,7 @@ describe('node styling', () => {
 
 describe('path to SAT', () => {
   it('runs from where she is to a T7 node along prerequisite edges', () => {
-    const reached = new Set(['details.find-stated@T0', 'details.find-stated@T1', 'details.key-details@T2']);
+    const reached = new Set(['details.exact-match@T0', 'details.find-stated@T1', 'details.key-details@T2']);
     const path = pathToSat(reached);
     expect(reached.has(path[0])).toBe(true);
     expect(NODE[path[path.length - 1]].band).toBe('T7');

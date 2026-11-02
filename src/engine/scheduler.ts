@@ -373,7 +373,8 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
   const planned: Planned[] = [{ itemId: best.item.id, mode: best.cand.mode, predicted: best.p, source: best.source, ...(best.cand.probe ? { probe: true } : {}) }];
   const used = new Set([best.item.target]);
   // New work after this block is measured from this question's difficulty when it is new work.
-  let newB = best.cand.mode !== 'review' ? best.item.b : ctx.lastNewB;
+  // (Remediation and review don't move it: the step rule is between new-work questions.)
+  let newB = best.cand.mode === 'new' ? best.item.b : ctx.lastNewB;
   const candByNode = new Map(cands.filter((c) => !c.probe).map((c) => [c.node, c]));
   const companions = (bank.byPassage.get(best.item.passageId) ?? [])
     .filter((i) => !used.has(i.target) && sourceOf(i) !== undefined)

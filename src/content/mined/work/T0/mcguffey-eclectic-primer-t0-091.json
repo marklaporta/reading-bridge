@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-eclectic-primer-t0-091",
  "band": "T0",
+ "force": [
+  "details.fuzzy-match@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +100,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text explicitly states what happens as a consequence: 'they will drown.'"
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "If the boat can not get to them, what happens?",
+      "answer": "Will drown",
+      "lures": [
+       [
+        "Will live",
+        "opposite"
+       ],
+       [
+        "Get wet",
+        "plausible"
+       ],
+       [
+        "Get scared",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The passage states they will drown."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Will drown",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Get wet",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Will live",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Get scared",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t0-091#0",
+     "choice": "Will drown",
+     "confidence": 0.2,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,29 +205,29 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.fuzzy-match@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text explicitly states what happens as a consequence: 'they will drown.'"
+    "why": "The sentence says they will drown. The answer restates that in other words: they die underwater."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "If the boat can not get to them, what happens?",
-    "answer": "Will drown",
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "What happens if the boat can't reach them?",
+    "answer": "They die underwater",
     "lures": [
      [
-      "Will live",
+      "They will be rescued",
       "opposite"
      ],
      [
-      "Get wet",
+      "They get very wet",
       "plausible"
      ],
      [
-      "Get scared",
+      "They are very cold",
       "plausible"
      ]
     ],
@@ -136,10 +235,11 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The passage states they will drown."
+    "explain": "Sentence s1 says that if the boat cannot get to them, they will drown. Drowning means dying underwater."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -153,32 +253,32 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Single sentence, simple wording. Fine for grade 1, though the text is very short and 'drown' may be a slightly hard word.",
   "questions": [
    {
     "n": 1,
-    "choice": "Will drown",
+    "choice": "They die underwater",
     "evidence": [
      "s1"
     ],
-    "oneAnswer": true,
+    "oneAnswer": false,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "Get wet",
+      "choice": "They get very wet",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Will live",
+      "choice": "They are very cold",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Get scared",
-      "obviousWithoutReading": false
+      "choice": "They will be rescued",
+      "obviousWithoutReading": true
      }
     ],
-    "note": ""
+    "note": "The text says they will drown; 'die underwater' is a paraphrase, so the question tests vocabulary/inference of 'drown' rather than literal detail matching, and a reader could argue 'get very wet' is also true of drowning. 'They die underwater' is the best answer but 'very wet' is not strictly excluded by the text. Suggest changing the choice to something like 'They will drown' with clearly wrong lures (e.g., 'They will fly away'), or make the lures clearly distinct from drowning. 'Rescued' is the opposite of the text and is obviously wrong."
    }
   ]
  },
@@ -186,8 +286,8 @@
  "noPassage": [
   {
    "id": "mcguffey-eclectic-primer-t0-091#0",
-   "choice": "Will drown",
-   "confidence": 0.2,
+   "choice": "They will be rescued",
+   "confidence": 0.6,
    "model": {
     "model": "haiku",
     "effort": "low"

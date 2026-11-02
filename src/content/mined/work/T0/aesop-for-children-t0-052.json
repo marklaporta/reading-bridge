@@ -1,6 +1,9 @@
 {
  "id": "aesop-for-children-t0-052",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +100,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states what the Cat does."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What does the Cat do?",
+      "answer": "eats us",
+      "lures": [
+       [
+        "leaves us alone",
+        "opposite"
+       ],
+       [
+        "hunts us",
+        "close"
+       ],
+       [
+        "plays with us",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says 'he eats us.'"
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "eats us",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "hunts us",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "plays with us",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "leaves us alone",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "All lures are plausible cat-related actions, not obviously wrong without reading, but text clearly states 'eats us' as the one correct answer."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t0-052#0",
+     "choice": "hunts us",
+     "confidence": 0.55,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,40 +205,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states what the Cat does."
+    "why": "The one sentence states plainly what the Cat does and who it does it to, so a who/what question can be answered from it alone, with the other words in the sentence as lures."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What does the Cat do?",
-    "answer": "eats us",
+    "skill": "details.distractors@T0",
+    "prompt": "What does the Cat eat?",
+    "answer": "us",
     "lures": [
      [
-      "leaves us alone",
-      "opposite"
+      "the Cat",
+      "other-character"
      ],
      [
-      "hunts us",
-      "close"
+      "he",
+      "other-character"
      ],
      [
-      "plays with us",
-      "plausible"
+      "eats",
+      "word-match"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says 'he eats us.'"
+    "explain": "Sentence s1 says the Cat eats us. The Cat is the one doing the eating, and 'he' and 'eats' are also in the sentence but do not name what is eaten."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -153,32 +253,32 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The text is a single short sentence. The question is simple and matches the text directly, though the choices include grammatical words that make it a bit odd.",
   "questions": [
    {
     "n": 1,
-    "choice": "eats us",
+    "choice": "us",
     "evidence": [
      "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "hunts us",
+      "choice": "he",
       "obviousWithoutReading": false
      },
      {
-      "choice": "plays with us",
-      "obviousWithoutReading": false
+      "choice": "eats",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "leaves us alone",
+      "choice": "the Cat",
       "obviousWithoutReading": false
      }
     ],
-    "note": "All lures are plausible cat-related actions, not obviously wrong without reading, but text clearly states 'eats us' as the one correct answer."
+    "note": "Only 'us' is what the Cat eats; 'the Cat' is the eater and 'he' refers to the Cat. The question is answerable but it is a trivial one-sentence lookup, and the choices (pronouns, a verb) mix word types, so it tests grammar-like word picking more than detail retrieval with real distractors. 'eats' is clearly a different kind of answer (a verb, not a thing eaten). 'he' and 'the Cat' are plausible lures only for a reader who confuses the subject with the object."
    }
   ]
  },
@@ -186,8 +286,8 @@
  "noPassage": [
   {
    "id": "aesop-for-children-t0-052#0",
-   "choice": "hunts us",
-   "confidence": 0.55,
+   "choice": "the Cat",
+   "confidence": 0.15,
    "model": {
     "model": "haiku",
     "effort": "low"

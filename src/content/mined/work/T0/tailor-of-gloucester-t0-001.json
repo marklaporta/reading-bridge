@@ -2,7 +2,8 @@
  "id": "tailor-of-gloucester-t0-001",
  "band": "T0",
  "force": [
-  "words.same-meaning@T0"
+  "details.fuzzy-match@T0",
+  "details.distractors@T0"
  ],
  "previous": [
   {
@@ -100,6 +101,24 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -107,8 +126,41 @@
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence says who worked and worked: 'the tailor.' The answer restates 'tailor' as 'clothes maker' in other words, and the wrong choices are other trades that are not in the sentence."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "Who worked and worked?",
+    "answer": "A clothes maker",
+    "lures": [
+     [
+      "A shoe maker",
+      "plausible"
+     ],
+     [
+      "A bread maker",
+      "plausible"
+     ],
+     [
+      "A farm worker",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s1 says 'The tailor worked and worked,' and a tailor is someone who makes clothes."
+   }
+  ]
  },
  "vocabPolicy": 1,
  "graphVersion": 2,
@@ -116,7 +168,53 @@
   "writer": {
    "model": "haiku",
    "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "A clothes maker",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": false,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "A shoe maker",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "A bread maker",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "A farm worker",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The text says 'tailor' and the correct choice says 'clothes maker', so a reader must know that a tailor makes clothes. That is a fair paraphrase match for a fuzzy-match detail skill, and only one choice fits. Level concern: 'tailor' is the only support for the answer, and a grade 1 reader may not know the word. A reader who doesn't know it can't use the text to rule out the shoe maker, who is a plausible lure. The question tests vocabulary knowledge more than finding a detail in the text. Consider a short context clue in the text, or accept it as a vocabulary-linked item."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "tailor-of-gloucester-t0-001#0",
+   "choice": "A clothes maker",
+   "confidence": 0.9,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
 }

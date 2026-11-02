@@ -49,7 +49,7 @@ describe('episodes', () => {
 
   it('caps depth at 3 and never revisits a node in one chain', () => {
     let s = { ...emptyRemediation() };
-    const chain = ['central.main-idea@T2', 'details.key-details@T2', 'details.find-stated@T1', 'details.find-stated@T0', 'words.same-meaning@T0'];
+    const chain = ['central.main-idea@T2', 'details.key-details@T2', 'details.find-stated@T1', 'details.exact-match@T0', 'words.same-meaning@T0'];
     for (let d = 0; d < chain.length - 1; d++) {
       const [node, below] = [chain[d], chain[d + 1]];
       let log = s.log;

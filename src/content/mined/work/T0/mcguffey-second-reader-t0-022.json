@@ -2,7 +2,7 @@
  "id": "mcguffey-second-reader-t0-022",
  "band": "T0",
  "force": [
-  "pov.said-vs-true@T0"
+  "details.fuzzy-match@T0"
  ],
  "previous": [
   {
@@ -326,6 +326,23 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -333,15 +350,95 @@
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence says where bees live, and the answer can be given in other words (a bee home) rather than copied from the text."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "Where do bees live?",
+    "answer": "In a bee home",
+    "lures": [
+     [
+      "In a flower",
+      "plausible"
+     ],
+     [
+      "In a wooden box",
+      "close"
+     ],
+     [
+      "In a sunny field",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says bees live in a house called a hive, so a hive is a bee home."
+   }
+  ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "haiku",
    "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "Short, simple, grade-appropriate text and question.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "In a bee home",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "In a wooden box",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "In a sunny field",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "In a flower",
+      "obviousWithoutReading": true
+     }
+    ],
+    "note": "'Bee home' paraphrases 'a house called a hive', so it fits the fuzzy-match skill. The text never mentions wood or boxes, so 'wooden box' is unsupported, though it is plausible from outside knowledge since many real hives are wooden boxes. That makes it a strong lure. 'Sunny field' is also plausible for bees without reading. Only 'In a flower' is easy to dismiss. Based on the text alone, exactly one answer is supported."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "mcguffey-second-reader-t0-022#0",
+   "choice": "In a bee home",
+   "confidence": 0.4,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
 }

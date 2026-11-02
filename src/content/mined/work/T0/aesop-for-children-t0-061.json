@@ -2,23 +2,122 @@
  "id": "aesop-for-children-t0-061",
  "band": "T0",
  "force": [
-  "characters.who-feels@T0"
+  "details.fuzzy-match@T0",
+  "details.distractors@T0"
  ],
- "previous": [],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The sentence says the Snake was stiff and frozen with the cold, so a child can answer why it was stiff by restating the cold in other words."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.fuzzy-match@T0",
+    "prompt": "Why was the Snake stiff?",
+    "answer": "It was freezing",
+    "lures": [
+     [
+      "It was very hot",
+      "opposite"
+     ],
+     [
+      "It ate too much",
+      "plausible"
+     ],
+     [
+      "It was hiding",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says the Snake was stiff and frozen with the cold, so the cold is why it was stiff."
+   }
+  ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
    "model": "haiku",
    "effort": "low"
+  },
+  "reviewer": {
+   "model": "sonnet",
+   "effort": "low"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "It was freezing",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "It ate too much",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "It was hiding",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "It was very hot",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Text says the Snake was 'stiff and frozen with the cold'. 'Freezing' matches 'frozen with the cold' closely, and 'very hot' is the opposite, so only one answer is defensible. 'Very hot' is wrong but not obviously so without reading, since a child could guess. Wording is simple and suits grade 1. The question tests a literal detail with a near-synonym match, which fits the skill."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "aesop-for-children-t0-061#0",
+   "choice": "It was freezing",
+   "confidence": 0.8,
+   "model": {
+    "model": "haiku",
+    "effort": "low"
+   }
+  }
+ ]
 }

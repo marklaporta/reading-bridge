@@ -92,7 +92,14 @@ interface StepDef {
 // never implied by the order steps are listed in.
 const STEPS: Record<Strand, StepDef[]> = {
   details: [
-    { key: 'find-stated', name: 'Find what the text says', description: 'Find an answer the text states in words.', tip: 'The answer is in the text. Find the words that tell you.', from: 'T0', to: 'T2', tier: 0, needs: [['words.same-meaning', 0.3], ['sentences.who-or-what', 0.3]] },
+    // The one-sentence ladder (T0 only): the same words, then the same idea in other
+    // words, then wrong choices taken from the sentence itself. Literal understanding at
+    // T0, and so every skill at T1, waits for all three (see items.ts for how T0 literal
+    // questions are sorted onto the rungs).
+    { key: 'exact-match', name: 'Find the same words', description: 'Answer from one sentence using its own words: the answer is in the sentence word for word, and the wrong choices are not.', tip: 'Find the words in the sentence that answer the question.', from: 'T0', to: 'T0', tier: 0 },
+    { key: 'fuzzy-match', name: 'Same idea, other words', description: 'Answer from one sentence when the answer says it in other words: a word that means the same, or the same idea put another way.', tip: 'The answer may use different words that mean the same thing.', from: 'T0', to: 'T0', tier: 0, needs: [['details.exact-match', 1]] },
+    { key: 'distractors', name: 'Watch for tricky choices', description: 'Answer from one sentence when the wrong choices also come from the sentence: another person, thing or action in it, or a word close in meaning.', tip: 'Some wrong choices are in the sentence too. Check which one answers the question.', from: 'T0', to: 'T0', tier: 0, needs: [['details.fuzzy-match', 1]] },
+    { key: 'find-stated', name: 'Find what the text says', description: 'Find an answer the text states in words.', tip: 'The answer is in the text. Find the words that tell you.', from: 'T0', to: 'T2', tier: 0, needs: [['words.same-meaning', 0.3], ['sentences.who-or-what', 0.3], ['details.distractors', 1]] },
     { key: 'key-details', name: 'Key details', description: 'Answer who, what, where, when or how from what the text says ("According to the text, ...").', tip: 'Find the part of the text that answers who, what, where, when or how.', from: 'T2', to: 'T7', tier: 1, needs: [['details.find-stated', 0.5], ['sentences.sentence-meaning', 0.3], ['sentences.who-or-what', 0.3], ['words.same-meaning', 0.3]], sat: 'Central Ideas and Details' },
     { key: 'across-paragraphs', name: 'Details across paragraphs', description: 'Join details from two parts of a longer text to answer one question.', tip: 'Some answers are in two places. Look in more than one paragraph.', from: 'T3', to: 'T5', tier: 2, needs: [['details.key-details', 0.5], ['sentences.who-or-what', 0.3], ['sentences.linking-words', 0.3]] },
     { key: 'cite-evidence', name: 'Pick the best evidence', description: 'Choose the quotation from the text that best shows a claim about it is true.', tip: 'Pick the quote that proves the answer, not just one that mentions it.', from: 'T5', to: 'T7', tier: 3, needs: [['details.across-paragraphs', 0.5], ['details.key-details', 0.4], ['infer.figure-out', 0.3], ['infer.strongest-inference', 0.3]], sat: 'Command of Evidence: Textual' },
@@ -112,7 +119,7 @@ const STEPS: Record<Strand, StepDef[]> = {
     { key: 'theme', name: 'Theme', description: 'Find the big idea about life a story or poem explores.', tip: 'A theme is a big idea about life, not just what happened.', from: 'T4', to: 'T7', tier: 4, needs: [['central.central-message', 0.5], ['characters.traits-motives', 0.3], ['characters.interactions', 0.3], ['central.main-idea', 0.3]] },
   ],
   characters: [
-    { key: 'who-feels', name: 'Who feels what', description: 'Keep two people’s feelings apart.', tip: 'Two people feel different things. Check who the question asks about.', from: 'T0', to: 'T1', tier: 0, needs: [['sentences.who-or-what', 0.3]] },
+    { key: 'who-feels', name: 'Who feels what', description: 'Keep two people’s feelings apart.', tip: 'Two people feel different things. Check who the question asks about.', from: 'T0', to: 'T1', tier: 0, needs: [['sentences.who-or-what', 0.3], ['details.exact-match', 0.5]] },
     { key: 'sequence', name: 'What happened when', description: 'Put events in order: what happened first, before or after something else.', tip: 'Look for words like first, then, after and at last.', from: 'T1', to: 'T4', tier: 1, needs: [['sentences.linking-words', 0.3]] },
     // The id says sequence-cause for history; since v2 it is cause and effect only (order is `sequence`).
     { key: 'sequence-cause', name: 'Why things happen', description: 'Find what caused something to happen, or what it led to.', tip: 'Look for words like because, so and that is why.', from: 'T2', to: 'T7', tier: 1, needs: [['characters.sequence', 0.4], ['sentences.linking-words', 0.4], ['infer.figure-out', 0.3]] },
@@ -120,7 +127,7 @@ const STEPS: Record<Strand, StepDef[]> = {
     { key: 'interactions', name: 'How people and ideas change', description: 'Explain how characters, events and ideas affect each other.', tip: 'Ask how one person or event changes another.', from: 'T5', to: 'T7', tier: 3, needs: [['characters.traits-motives', 0.5], ['characters.sequence-cause', 0.4]] },
   ],
   words: [
-    { key: 'same-meaning', name: 'Words that mean the same', description: 'Match a word to one that means the same.', tip: '“Glad” means happy. Pick the word that means the same.', from: 'T0', to: 'T7', tier: 0 },
+    { key: 'same-meaning', name: 'Words that mean the same', description: 'Match a word to one that means the same.', tip: '“Glad” means happy. Pick the word that means the same.', from: 'T0', to: 'T7', tier: 0, needs: [['details.exact-match', 0.5]] },
     { key: 'word-parts', name: 'Word parts', description: 'Use a prefix, suffix or root (un-, re-, -ful, -less) to work out what a word means.', tip: 'Un- means not. -ful means full of. Break the word into parts.', from: 'T1', to: 'T4', tier: 1, needs: [['words.same-meaning', 0.4]] },
     { key: 'non-literal', name: 'Phrases that don’t mean what they say', description: 'Work out what an idiom, simile or metaphor really means.', tip: 'Some phrases don’t mean what the words say. Read the next sentence for help.', from: 'T1', to: 'T6', tier: 1, needs: [['words.same-meaning', 0.4], ['words.context-clues', 0.3], ['infer.figure-out', 0.3], ['infer.strongest-inference', 0.3]] },
     { key: 'context-clues', name: 'Clues to new words', description: 'Use the sentences around a new word to work out its meaning.', tip: 'Read the sentences around a new word. They tell you what it means.', from: 'T2', to: 'T5', tier: 2, needs: [['words.same-meaning', 0.4], ['sentences.sentence-meaning', 0.3]] },
@@ -154,7 +161,7 @@ const STEPS: Record<Strand, StepDef[]> = {
     { key: 'text-structure', name: 'What a part does', description: 'Tell what a sentence or section does in the text as a whole ("the function of the underlined sentence").', tip: 'How does this part help the whole text?', from: 'T5', to: 'T7', tier: 3, needs: [['structure.paragraph-roles', 0.5], ['structure.org-patterns', 0.4], ['pov.author-purpose', 0.4], ['central.main-idea', 0.3]], sat: 'Text Structure and Purpose' },
   ],
   pov: [
-    { key: 'said-vs-true', name: 'Said or true?', description: 'Tell what someone says from what is true.', tip: '“Jill said Jack was happy” tells us what Jill said, not how Jack felt.', from: 'T0', to: 'T1', tier: 0, needs: [['sentences.who-or-what', 0.3]] },
+    { key: 'said-vs-true', name: 'Said or true?', description: 'Tell what someone says from what is true.', tip: '“Jill said Jack was happy” tells us what Jill said, not how Jack felt.', from: 'T0', to: 'T1', tier: 0, needs: [['sentences.who-or-what', 0.3], ['details.exact-match', 0.5]] },
     { key: 'who-is-telling', name: 'Who is telling the story', description: 'Tell whether a person in the story is telling it.', tip: 'If the story says “I,” a person in it is telling it.', from: 'T1', to: 'T3', tier: 1, needs: [['pov.said-vs-true', 0.5], ['sentences.who-or-what', 0.4]] },
     { key: 'fact-opinion', name: 'Facts and opinions', description: 'Tell a fact from what the author thinks.', tip: 'A fact can be checked. An opinion tells what someone thinks.', from: 'T2', to: 'T4', tier: 2, needs: [['details.key-details', 0.3], ['pov.said-vs-true', 0.3]] },
     { key: 'author-purpose', name: 'Why the author wrote it', description: 'Tell the main purpose of a text: what the author wants to tell, explain, show or persuade us of.', tip: 'Ask: why did the author write this? To tell a story, teach facts, or change your mind?', from: 'T2', to: 'T7', tier: 2, needs: [['central.main-idea', 0.4]], sat: 'Text Structure and Purpose' },
@@ -231,7 +238,7 @@ const LEVEL_WEIGHT = 0.3;
  * way round). Grammar and punctuation (conventions) work on a sentence or two, so they
  * take no level edge either.
  */
-const FOUNDATIONS = new Set(['details.find-stated', 'details.key-details', 'words.same-meaning', 'sentences.who-or-what', 'sentences.linking-words', 'sentences.sentence-meaning']);
+const FOUNDATIONS = new Set(['details.exact-match', 'details.fuzzy-match', 'details.distractors', 'details.find-stated', 'details.key-details', 'words.same-meaning', 'sentences.who-or-what', 'sentences.linking-words', 'sentences.sentence-meaning']);
 export const GATE_WEIGHT = 0.4;
 /**
  * Whether literal understanding at a band gates every skill there. On, a strong reader
@@ -308,6 +315,7 @@ function buildNodes(available: Set<string>): SkillNode[] {
 
 /** Nodes that have items today (see src/engine/items.ts, which checks this list). */
 export const AVAILABLE = new Set<string>([
+  'details.exact-match@T0', 'details.fuzzy-match@T0', 'details.distractors@T0',
   'details.find-stated@T0', 'details.find-stated@T1', 'details.key-details@T2', 'details.key-details@T3', 'details.across-paragraphs@T3',
   'infer.feelings-from-actions@T1', 'infer.said-or-figured@T2', 'infer.figure-out@T2', 'infer.figure-out@T3', 'infer.predict@T2',
   'central.central-message@T2', 'central.main-idea@T2', 'central.main-idea@T3', 'central.central-message@T3',
@@ -319,6 +327,9 @@ export const AVAILABLE = new Set<string>([
 ]);
 
 export const NODES: SkillNode[] = buildNodes(AVAILABLE);
+
+/** Skills with no questions of their own that stand for the skills under them: learned when those are. */
+export const SUMMITS = new Set(['details.find-stated@T0']);
 
 /** Mark nodes as having items (called once by the item bank for mined real-text items). */
 export function markAvailable(ids: Iterable<string>) {

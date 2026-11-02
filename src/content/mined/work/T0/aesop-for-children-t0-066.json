@@ -1,6 +1,9 @@
 {
  "id": "aesop-for-children-t0-066",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +100,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states what quality you should have: 'Be wise.'"
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What should you be?",
+      "answer": "wise",
+      "lures": [
+       [
+        "silly",
+        "opposite"
+       ],
+       [
+        "kind",
+        "plausible"
+       ],
+       [
+        "good",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says 'Be wise.'"
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "wise",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "good",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "kind",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "silly",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Single short sentence directly states the answer; distractors are plausible-sounding traits so not obviously wrong without reading, but text clearly supports only 'wise'."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "aesop-for-children-t0-066#0",
+     "choice": "wise",
+     "confidence": 0.35,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -106,40 +205,41 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states what quality you should have: 'Be wise.'"
+    "why": "The one sentence names a clear quality (wise) and several other actions and things (shun, the quack) that a careless reader could pick instead."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What should you be?",
+    "skill": "details.distractors@T0",
+    "prompt": "What should we be?",
     "answer": "wise",
     "lures": [
      [
-      "silly",
-      "opposite"
+      "shun the quack",
+      "other-character"
      ],
      [
-      "kind",
-      "plausible"
+      "the quack",
+      "other-character"
      ],
      [
-      "good",
-      "plausible"
+      "wise and shun",
+      "half-right"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says 'Be wise.'"
+    "explain": "The sentence says to be wise. The other choices are words from the sentence, but they are actions or things, not what we should be."
    }
   ]
  },
+ "vocabPolicy": 1,
  "graphVersion": 2,
  "models": {
   "writer": {
@@ -153,7 +253,7 @@
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The text is one short sentence, but 'shun' and 'quack' (a fake doctor) are hard words for grade 1. The question only needs the easy word 'wise', so it still works.",
   "questions": [
    {
     "n": 1,
@@ -166,19 +266,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "good",
+      "choice": "the quack",
       "obviousWithoutReading": false
      },
      {
-      "choice": "kind",
-      "obviousWithoutReading": false
+      "choice": "shun the quack",
+      "obviousWithoutReading": true
      },
      {
-      "choice": "silly",
-      "obviousWithoutReading": false
+      "choice": "wise and shun",
+      "obviousWithoutReading": true
      }
     ],
-    "note": "Single short sentence directly states the answer; distractors are plausible-sounding traits so not obviously wrong without reading, but text clearly supports only 'wise'."
+    "note": "Only 'wise' answers 'What should we be?'. 'Shun the quack' is something we should do, not be. 'Wise and shun' mixes an adjective with a verb and is not a sensible answer. The distractors reuse words from the text, which fits the skill, though a child skimming might pick 'wise and shun'."
    }
   ]
  },
@@ -187,7 +287,7 @@
   {
    "id": "aesop-for-children-t0-066#0",
    "choice": "wise",
-   "confidence": 0.35,
+   "confidence": 0.3,
    "model": {
     "model": "haiku",
     "effort": "low"

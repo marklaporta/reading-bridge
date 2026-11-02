@@ -93,7 +93,7 @@ describe('scheduler', () => {
   });
 
   it('skips a rapid guess when updating the learner', () => {
-    const item = b.byTarget.get('details.find-stated@T0')![0];
+    const item = b.byTarget.get('details.exact-match@T0')![0];
     const r = recordAnswer(emptyLearner(), item, { correct: true, rapid: true, slow: false, now: T0 }, b);
     expect(r.state.estimates).toEqual({});
     expect(r.state.history[item.id]).toBe(T0);
