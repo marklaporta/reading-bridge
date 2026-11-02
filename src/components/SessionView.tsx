@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { FocusTimer } from '../engine/focus';
 import { bank } from '../engine/items';
-import { advance, activityRef, currentExpected, currentItem, dismissTip, nudgeNow, pick, RESUME_WINDOW_MS, tick, type AppState } from '../engine/session';
+import { clockText, itemTimeLimit } from '../engine/pacing';
+import { advance, activityRef, beginTimedItem, expireItem, currentExpected, currentItem, dismissTip, nudgeNow, pick, RESUME_WINDOW_MS, tick, type AppState } from '../engine/session';
 import { friendlyName, NODE } from '../graph/graph';
 import { timeback } from '../timeback/mock';
 import { hintFor, Passage, Ring } from './Passage';
@@ -23,6 +24,7 @@ export function SessionView({ app, onChange, onEnd }: Props) {
   const block = s.block;
   const latest = useRef(app);
   latest.current = app;
+  const [clockNow, setClockNow] = useState(Date.now());
   const [focused, setFocused] = useState(s.focusedSeconds);
   const [confirmStop, setConfirmStop] = useState(false);
   const [gain, setGain] = useState<{ xp: number; key: number } | null>(null);
@@ -78,7 +80,24 @@ export function SessionView({ app, onChange, onEnd }: Props) {
     setRushed(false);
   }, [block?.passageId, block?.index, s.tip]);
 
-  const missed = (block?.wrongPicks.length ?? 0) > 0;
+  useEffect(() => {
+    if (!item || itemTimeLimit(item) === undefined || s.tip || block?.solved || s.answers.some((a) => a.itemId === item.id)) return;
+    const check = () => {
+      const now = Date.now();
+      setClockNow(now);
+      const armed = beginTimedItem(latest.current, now, b);
+      const next = expireItem(armed, now, b);
+      if (next !== latest.current) {
+        latest.current = next;
+        onChange(next);
+      }
+    };
+    check();
+    const id = setInterval(check, 250);
+    return () => clearInterval(id);
+  }, [item?.id, s.tip, block?.solved, s.answers.length]);
+
+  const missed = !!block?.timedOut || (block?.wrongPicks.length ?? 0) > 0;
   useEffect(() => {
     if (missed) document.querySelector('.passage .evidence')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }, [missed]);
@@ -125,6 +144,11 @@ export function SessionView({ app, onChange, onEnd }: Props) {
           {currentPlannedMode(app) === 'review' && <span className="badge">Review</span>}
         </div>
         <div className="session-meters">
+          {itemTimeLimit(item) !== undefined && !s.tip && (
+            <span className="countdown" role="timer" aria-label="Time left for this question">
+              {clockText(block.timedOut ? 0 : block.deadline === undefined ? itemTimeLimit(item)! : (block.deadline - clockNow) / 1000)} left
+            </span>
+          )}
           <span className="xp-live" aria-label="XP this session">
             <span className="xp-number">{Math.round(sessionXp)}</span> XP
             {gain && (
@@ -170,7 +194,7 @@ export function SessionView({ app, onChange, onEnd }: Props) {
             )}
             {block.solved && (
               <div className={`feedback ${missed ? 'try' : 'good'}`} role="status">
-                <strong>{missed ? 'That’s it.' : 'Yes!'}</strong> {q.explanation}
+                <strong>{block.timedOut ? 'Time’s up. This counts as a miss.' : missed ? 'That’s it.' : 'Yes!'}</strong> {q.explanation}
               </div>
             )}
             {rushed && (

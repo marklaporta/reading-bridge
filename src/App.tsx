@@ -15,6 +15,8 @@ import {
   type ProfileIndex,
 } from './engine/profiles';
 import { timeback } from './timeback/mock';
+import { SatView } from './components/SatView';
+import { expireSatModule } from './engine/sat';
 import { Home } from './components/Home';
 import { SessionView } from './components/SessionView';
 import { Summary } from './components/Summary';
@@ -30,7 +32,7 @@ const START_OVER = DEV_PARAMS.get('startOver');
 /** Dev only: ?map[&path][&node=<id>] shows the skill map for a new reader (for screenshots). */
 const MAP_PREVIEW = DEV_PARAMS.has('map');
 
-type Screen = { kind: 'home' } | { kind: 'session' } | { kind: 'summary'; summary: SummaryData } | { kind: 'map'; highlight?: string[]; from: 'home' | 'summary'; summary?: SummaryData };
+type Screen = { kind: 'home' } | { kind: 'sat' } | { kind: 'session' } | { kind: 'summary'; summary: SummaryData } | { kind: 'map'; highlight?: string[]; from: 'home' | 'summary'; summary?: SummaryData };
 
 // sessionStorage outlives a reload but not a closed tab: it tells "came back to
 // this tab" from "opened the app again", for both the session and the reader.
@@ -56,12 +58,12 @@ const tabSet = (k: string, v: string | null) => {
 function openReader(index: ProfileIndex, id: string): { app: AppState; screen: Screen } {
   const p = index.profiles.find((x) => x.id === id)!;
   timeback.setLearner(learnerOf(p));
-  const saved = loadProfileState(id);
+  const saved = expireSatModule(loadProfileState(id), Date.now());
   const sameTab = !!saved.session && tabGet(TAB_RUN) === saved.session.runId;
   const { app, resumed } = onOpen(saved, Date.now(), sameTab, timeback);
   saveProfileState(id, app);
   tabSet(TAB_READER, id);
-  return { app, screen: resumed ? { kind: 'session' } : { kind: 'home' } };
+  return { app, screen: app.satModule ? { kind: 'sat' } : resumed ? { kind: 'session' } : { kind: 'home' } };
 }
 
 function boot() {
@@ -112,6 +114,7 @@ function ReadingApp() {
 
   const start = (minutes: number) => {
     const next = startSession(app, minutes, Date.now());
+    if (!next.session) return;
     tabSet(TAB_RUN, next.session!.runId);
     update(next);
     setScreen({ kind: 'session' });
@@ -175,7 +178,8 @@ function ReadingApp() {
           setScreen({ kind: 'home' });
         }}
       />
-      {screen.kind === 'home' && <Home app={app} onStart={start} onMap={() => setScreen({ kind: 'map', from: 'home' })} />}
+      {screen.kind === 'home' && <Home app={app} onStart={start} onMap={() => setScreen({ kind: 'map', from: 'home' })} onSat={() => setScreen({ kind: 'sat' })} />}
+      {screen.kind === 'sat' && <SatView key={readerId} app={app} onChange={update} onClose={() => setScreen({ kind: 'home' })} />}
       {screen.kind === 'session' && app.session && <SessionView key={app.session.runId} app={app} onChange={update} onEnd={end} />}
       {screen.kind === 'summary' && (
         <Summary

@@ -6,6 +6,8 @@ import { BAND_INFO, BANDS, bandIndex, friendlyName, NODE, type Band } from '../g
 import { PRACTICE_ACTIVITY_ID, type ActivityRef, type CompletionMetrics, type TimebackAdapter } from '../timeback/adapter';
 import { expectedSeconds, isRapid, rapidFloorSeconds, shouldNudge } from './expected-time';
 import { bank, type Bank, type Item } from './items';
+import { itemTimeLimit } from './pacing';
+import type { SatModule, SatResult } from './sat';
 import { emptyLearner, recordAnswer, type LearnerState } from './learner';
 import { eased, nextBlock, type Mode, type Planned, type SessionContext, type Source } from './scheduler';
 import { DAY, dueBy, highestBandWorked, RULES_VERSION, statuses, type Status } from './srs';
@@ -32,6 +34,7 @@ export interface AnswerRecord {
   source?: Source;
   /** Counted as reading: not a rapid guess and not under the reading floor (easing and mastery use only these). */
   valid?: boolean;
+  timedOut?: boolean;
 }
 
 export interface BlockState {
@@ -43,6 +46,9 @@ export interface BlockState {
   /** Last checked pair, for choose-two feedback (also survives a reload). */
   checkedPicks?: number[];
   solved: boolean;
+  /** Wall-clock deadline, persisted across reloads; only on-the-clock items. */
+  deadline?: number;
+  timedOut?: boolean;
   /** Whether easing was on when the block was planned: crossing the line re-plans the rest. */
   eased?: boolean;
 }
@@ -71,6 +77,9 @@ export interface SessionRecord {
 
 export interface AppState {
   version: 3;
+  satModule?: SatModule;
+  satResult?: SatResult;
+  satReadyAt?: number;
   learnerName: string;
   learner: LearnerState;
   totalXp: number;
@@ -124,6 +133,7 @@ function withTip(app: AppState, s: SessionRecord, b: Bank): SessionRecord {
 }
 
 export function startSession(app: AppState, minutes: number, now: number, b = bank()): AppState {
+  if (app.satModule) return app;
   const s: SessionRecord = {
     runId: newRunId(),
     minutes,
@@ -186,28 +196,54 @@ export interface PickResult {
  * it decides a rapid guess, so time spent on earlier questions counts as reading.
  */
 export function pick(app: AppState, choice: number | readonly number[], msSinceShown: number, now: number, b = bank(), msReading = msSinceShown): PickResult {
+  if (app.session?.block?.deadline !== undefined && now >= app.session.block.deadline) {
+    const expired = expireItem(app, now, b);
+    if (expired !== app) return { app: expired, right: false, xp: 0 };
+  }
+  return submit(app, choice, msSinceShown, now, b, msReading);
+}
+
+/** Starts only when the question is visible, after its tip. */
+export function beginTimedItem(app: AppState, now: number, b = bank()): AppState {
+  const s = app.session;
+  const item = currentItem(s, b);
+  if (!s?.block || s.tip || !item || s.block.deadline !== undefined || s.block.solved || s.answers.some((a) => a.itemId === item.id)) return app;
+  const seconds = itemTimeLimit(item);
+  return seconds === undefined ? app : { ...app, session: { ...s, block: { ...s.block, deadline: now + seconds * 1000 } } };
+}
+
+export function expireItem(app: AppState, now: number, b = bank()): AppState {
+  const s = app.session;
+  const block = s?.block;
+  const item = currentItem(s, b);
+  if (!s || !block || !item || itemTimeLimit(item) === undefined || block.deadline === undefined || now < block.deadline || block.solved || s.answers.some((a) => a.itemId === item.id)) return app;
+  const ms = itemTimeLimit(item)! * 1000;
+  return submit(app, [], ms, now, b, ms, true).app;
+}
+
+function submit(app: AppState, choice: number | readonly number[], msSinceShown: number, now: number, b: Bank, msReading: number, timedOut = false): PickResult {
   const s = app.session!;
   const block = s.block!;
   const item = currentItem(s, b)!;
   const planned = block.items[block.index];
   const picks = typeof choice === 'number' ? [choice] : [...choice];
-  const right = isCorrect(item.question, choice);
-  if (block.solved || !validPick(item.question, choice) || picks.some((i) => block.wrongPicks.includes(i))) return { app, right: false, xp: 0 };
+  const right = !timedOut && isCorrect(item.question, choice);
+  if (block.solved || (!timedOut && (!validPick(item.question, choice) || picks.some((i) => block.wrongPicks.includes(i))))) return { app, right: false, xp: 0 };
   const first = block.wrongPicks.length === 0 && !s.answers.some((a) => a.itemId === item.id);
   let next: AppState = app;
   let xp = 0;
   if (first) {
     const expected = currentExpected(s, b);
-    const rapid = isRapid(Math.max(msReading, msSinceShown), currentFloor(s, b), right);
+    const rapid = !timedOut && isRapid(Math.max(msReading, msSinceShown), currentFloor(s, b), right);
     // Mastery needs time to read: since the passage appeared (the floor for this
     // question), and on this question's own words. Faster than that, even a right
     // answer keeps its XP (above) but counts for nothing toward mastery.
-    const underFloor = Math.max(msReading, msSinceShown) < currentFloor(s, b) * 1000 || msSinceShown < rapidFloorSeconds(item, true) * 1000;
+    const underFloor = !timedOut && (Math.max(msReading, msSinceShown) < currentFloor(s, b) * 1000 || msSinceShown < rapidFloorSeconds(item, true) * 1000);
     const slow = msSinceShown > expected * 4000;
     const r = recordAnswer(app.learner, item, { correct: right, rapid: rapid || underFloor, slow, now, probe: planned.probe }, b);
     const ev = r.effect.events;
     const remediated = r.state.remediation.episodes.flatMap((e) => e.weak.length ? e.weak : [e.node]);
-    const record: AnswerRecord = { itemId: item.id, target: item.target, band: item.band, mode: planned.mode, correct: right, rapid, ms: msSinceShown, expectedSeconds: expected, predicted: r.effect.predicted, at: now, source: planned.source, valid: !(rapid || underFloor) };
+    const record: AnswerRecord = { itemId: item.id, target: item.target, band: item.band, mode: planned.mode, correct: right, rapid, ms: msSinceShown, expectedSeconds: expected, predicted: r.effect.predicted, at: now, source: planned.source, valid: !(rapid || underFloor), ...(timedOut ? { timedOut: true } : {}) };
     xp = right && !rapid ? expected / 60 : 0;
     const ix = bandIndex(item.band);
     next = {
@@ -230,7 +266,7 @@ export function pick(app: AppState, choice: number | readonly number[], msSinceS
   const ns = next.session!;
   return {
     app: { ...next, session: { ...ns, lastActiveAt: now, block: {
-      ...ns.block!, solved: right,
+      ...ns.block!, solved: right || timedOut, ...(timedOut ? { timedOut: true } : {}),
       checkedPicks: Array.isArray(item.question.answer) ? picks : undefined,
       wrongPicks: [...ns.block!.wrongPicks, ...picks.filter((i) => !answerIndices(item.question).includes(i))],
     } } },
@@ -258,7 +294,7 @@ export function advance(app: AppState, now: number, b = bank()): { app: AppState
   // block (not yet shown, so free to be chosen again) is planned afresh on the new side.
   const crossed = block && block.eased !== undefined && eased(contextOf({ ...s, block: undefined })) !== block.eased;
   if (block && block.index + 1 < block.items.length && !crossed) {
-    const ns = withTip(app, { ...s, lastActiveAt: now, block: { ...block, index: block.index + 1, wrongPicks: [], checkedPicks: undefined, solved: false } }, b);
+    const ns = withTip(app, { ...s, lastActiveAt: now, block: { ...block, index: block.index + 1, wrongPicks: [], checkedPicks: undefined, solved: false, deadline: undefined, timedOut: undefined } }, b);
     return { app: { ...app, session: ns }, done: false };
   }
   const ns = plan(app, { ...s, lastActiveAt: now, block: undefined }, now, b);
@@ -337,6 +373,7 @@ export function summarize(app: AppState, s: SessionRecord, now: number, reason: 
  * answers), add its XP and clear it. Safe to call twice.
  */
 export function finishSession(app: AppState, now: number, reason: 'time' | 'early' | 'auto', adapter: TimebackAdapter, b = bank()): { app: AppState; summary?: Summary } {
+  app = expireItem(app, now, b);
   const s = app.session;
   if (!s) return { app };
   const summary = summarize(app, s, now, reason, b);
@@ -370,9 +407,11 @@ export function finishSession(app: AppState, now: number, reason: 'time' | 'earl
  * otherwise finish it for her (reporting what it had) and show a short card.
  */
 export function onOpen(app: AppState, now: number, sameTab: boolean, adapter: TimebackAdapter, b = bank()): { app: AppState; resumed: boolean } {
+  const lastActiveAt = app.session?.lastActiveAt ?? now;
+  app = expireItem(app, now, b);
   const s = app.session;
   if (!s) return { app, resumed: false };
-  if (sameTab && now - s.lastActiveAt <= RESUME_WINDOW_MS && !timeUp(s)) {
+  if (sameTab && now - lastActiveAt <= RESUME_WINDOW_MS && !timeUp(s)) {
     // Items can disappear between versions; re-plan if the saved one is gone.
     if (s.block && !currentItem(s, b)) return { app: { ...app, session: plan(app, s, now, b) }, resumed: true };
     return { app, resumed: true };

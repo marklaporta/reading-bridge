@@ -29,6 +29,7 @@
 // (speed < 1) only accepts reviews where it is the target.
 import { BANDS, bandIndex, DEPENDENTS, embedded, gates, levelNode, NODE, NODES, T2_BRIDGE } from '../graph/graph';
 import type { Bank, Item } from './items';
+import { needsHard } from './tiers';
 import { standardP, type Estimates } from './model';
 
 /** 'skipped': a skill with no questions yet whose prerequisites are met. It never blocks
@@ -72,6 +73,8 @@ export interface NodeProgress {
   placedAt?: number;
   /** The item whose right answer placed it. */
   placedBy?: string;
+  /** Last three distinct hard target items; a spaced pass is at least half a day later and due. */
+  hardRecord?: { itemId: string; correct: boolean; spaced: boolean }[];
 }
 
 export const DAY = 86_400_000;
@@ -190,21 +193,31 @@ export interface SrsEvents {
 
 export const noEvents = (): SrsEvents => ({ started: [], developed: [], confirmed: [], lapsed: [], reviewedImplicitly: [], lapsedConfirmed: [] });
 
-function passReview(p: NodeProgress, id: string, now: number, events: SrsEvents) {
+export function hardEvidence(p: NodeProgress, bank: Bank, id: string) {
+  if (!needsHard(bank, id)) return true;
+  const recent = (p.hardRecord ?? []).slice(-3);
+  return new Set(recent.filter((r) => r.correct).map((r) => r.itemId)).size >= 2 && recent.some((r) => r.correct && r.spaced);
+}
+
+function confirm(p: NodeProgress, id: string, now: number, events: SrsEvents, bank: Bank) {
+  if (p.status === 'reviewing' && p.passedGaps.some((g) => g >= 0.8) && p.passedGaps.some((g) => g >= 6) && hardEvidence(p, bank, id)) {
+    p.status = 'confirmed';
+    p.confirmedAt = now;
+    events.confirmed.push(id);
+  }
+}
+
+function passReview(p: NodeProgress, id: string, now: number, events: SrsEvents, bank: Bank, spaced = true) {
   const gap = (now - p.lastReviewAt) / DAY;
   const timing = clamp(gap / Math.max(1, p.intervalDays), 0.5, 1.5);
-  p.passedGaps = [...p.passedGaps, +gap.toFixed(2)];
+  if (spaced) p.passedGaps = [...p.passedGaps, +gap.toFixed(2)];
   p.intervalDays = Math.max(1, p.intervalDays * GROWTH * p.speed * timing);
   p.lastReviewAt = now;
   p.due = now + p.intervalDays * DAY;
   p.consecutiveMisses = 0;
   p.implicitCredit = 0;
   p.speed = Math.min(2, p.speed * 1.05);
-  if (p.status === 'reviewing' && p.passedGaps.some((g) => g >= 0.8) && p.passedGaps.some((g) => g >= 6)) {
-    p.status = 'confirmed';
-    p.confirmedAt = now;
-    events.confirmed.push(id);
-  }
+  confirm(p, id, now, events, bank);
 }
 
 /**
@@ -221,6 +234,8 @@ export function applyAnswer(
   probe = false,
   /** Each tag's share of the blame for a miss (model.ts); without it every strong tag takes the miss. */
   blame?: Record<string, number>,
+  /** Timed-module results review the target even before its due date, without acquisition credit. */
+  moduleReview = false,
 ): { progress: ProgressMap; events: SrsEvents } {
   const out = { ...progress };
   const events = noEvents();
@@ -230,6 +245,14 @@ export function applyAnswer(
     const prev = out[t.node];
     if (!prev && !strong) continue;
     const p: NodeProgress = prev ? { ...prev, passages: [...prev.passages], passedGaps: [...prev.passedGaps] } : fresh(now);
+    if (isTarget && item.tier === 'hard') {
+      const spaced = (p.status === 'reviewing' || p.status === 'confirmed') && (now - p.lastReviewAt) / DAY >= 0.5 && reviewDue(p, now);
+      p.hardRecord = [...(p.hardRecord ?? []).filter((r) => r.itemId !== item.id), { itemId: item.id, correct, spaced: correct && spaced }].slice(-3);
+    }
+    if (moduleReview && isTarget && p.status !== 'reviewing' && p.status !== 'confirmed') {
+      if (prev) out[t.node] = p;
+      continue;
+    }
     if (isTarget && probe) {
       p.probedAt = now;
       if (correct) p.probePassed = true;
@@ -269,7 +292,7 @@ export function applyAnswer(
       const counts = strong && (isTarget || p.speed >= 1);
       // A miss counts against a review when this node is the target, or most likely the cause.
       if (!correct && strong && (isTarget || !blame || (blame[t.node] ?? 0) >= MISS_SHARE)) {
-        const failedReview = gapDays >= 0.5 && reviewDue(p, now);
+        const failedReview = (moduleReview && isTarget) || (gapDays >= 0.5 && reviewDue(p, now));
         p.consecutiveMisses++;
         p.speed = Math.max(0.5, p.speed * 0.85);
         p.intervalDays = Math.max(1, p.intervalDays * 0.5);
@@ -297,17 +320,22 @@ export function applyAnswer(
           events.lapsed.push(t.node);
           if (prev?.status === 'confirmed') events.lapsedConfirmed!.push(t.node);
         }
-      } else if (correct && gapDays >= 0.5 && reviewDue(p, now)) {
-        if (counts) passReview(p, t.node, now, events);
+      } else if (correct && ((moduleReview && isTarget) || (gapDays >= 0.5 && reviewDue(p, now)))) {
+        if (counts) passReview(p, t.node, now, events, bank, gapDays >= 0.5 && reviewDue(p, now));
         else if (!strong && p.speed >= 1) {
           p.implicitCredit += t.weight;
           if (p.implicitCredit >= 1) {
-            passReview(p, t.node, now, events);
+            passReview(p, t.node, now, events, bank);
             events.reviewedImplicitly!.push(t.node);
           }
         }
       } else if (correct) p.consecutiveMisses = 0;
     }
+    if (p.status === 'confirmed' && !hardEvidence(p, bank, t.node)) {
+      p.status = 'reviewing';
+      p.confirmedAt = undefined;
+    }
+    if (correct && isTarget && item.band === 'T7') confirm(p, t.node, now, events, bank);
     out[t.node] = p;
   }
   // Penalties flow up: when a skill lapses, the developed skills locked behind it come
@@ -321,6 +349,7 @@ export function applyAnswer(
       out[d] = { ...prev, intervalDays, due: Math.min(prev.due, prev.lastReviewAt + intervalDays * DAY) };
     }
   }
+  if (moduleReview) return { progress: out, events };
   // Placement (as Math Academy's encompassings): a right answer on a skill at a harder
   // band shows the same skill on easier texts is there. Below developed, those easier
   // nodes are marked developed (placed) with a first review in about a day; they are
@@ -379,7 +408,7 @@ export function applyAnswer(
     if (correct) {
       p.implicitCredit += w >= EMBED_FULL ? 1 : w;
       if (p.implicitCredit >= 1) {
-        passReview(p, id, now, events);
+        passReview(p, id, now, events, bank);
         events.reviewedImplicitly!.push(id);
       }
     } else p.implicitCredit = Math.max(0, p.implicitCredit - 0.5 * w);
@@ -415,8 +444,9 @@ export function applyAnswer(
  * evidence rule (1 right to test out, then 3 right; placement on 1 right). 2: 5 right
  * on 2 passages (or what a thin skill has), placement only from a skill with that.
  * 3: the one-sentence ladder at T0; literal understanding at T0 is earned through it.
+ * 4: T7 confirmation also needs hard target evidence where the bank has five hard items.
  */
-export const RULES_VERSION = 3;
+export const RULES_VERSION = 4;
 
 /**
  * Re-apply the current rules to statuses saved under older ones: a skill marked
@@ -425,11 +455,18 @@ export const RULES_VERSION = 3;
  * it back; one placed by a harder skill stays only if that skill has its evidence now.
  * Estimates are left alone. Returns the nodes that went back.
  */
-export function reapplyRules(progress: ProgressMap, bank: Bank): { progress: ProgressMap; demoted: string[] } {
+export function reapplyRules(progress: ProgressMap, bank: Bank, fromVersion = 1): { progress: ProgressMap; demoted: string[] } {
   const out: ProgressMap = {};
   const demoted: string[] = [];
   const holds = (id: string, p: NodeProgress | undefined) => !!p && enoughAnswers(p, bank, id);
   for (const [id, p] of Object.entries(progress)) {
+    if (fromVersion >= 3) {
+      if (p.status === 'confirmed' && !hardEvidence(p, bank, id)) {
+        out[id] = { ...p, status: 'reviewing', confirmedAt: undefined };
+        demoted.push(id);
+      } else out[id] = p;
+      continue;
+    }
     // A skill with no questions now (literal understanding at T0, since the ladder) holds
     // no status of its own: it stands for the skills under it.
     if (NODE[id] && !NODE[id].available) {
@@ -444,7 +481,10 @@ export function reapplyRules(progress: ProgressMap, bank: Bank): { progress: Pro
     const placerP = placer ? progress[placer] : undefined;
     const keep = p.placedAt !== undefined ? !!placer && holds(placer, placerP) : holds(id, p);
     if (keep) {
-      out[id] = p;
+      if (p.status === 'confirmed' && !hardEvidence(p, bank, id)) {
+        out[id] = { ...p, status: 'reviewing', confirmedAt: undefined };
+        demoted.push(id);
+      } else out[id] = p;
       continue;
     }
     const { developedAt: _d, confirmedAt: _c, placedAt: _p, placedBy: _b, ...rest } = p;

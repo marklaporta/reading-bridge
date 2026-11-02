@@ -53,7 +53,7 @@ function valid(x: unknown): x is AppState {
 /** Statuses saved under older rules are re-checked against the current ones (srs.ts reapplyRules). */
 export function currentRules(app: AppState, b: Bank): AppState {
   if ((app.rulesVersion ?? 1) >= RULES_VERSION) return app;
-  const { progress } = reapplyRules(app.learner.progress, b);
+  const { progress } = reapplyRules(app.learner.progress, b, app.rulesVersion ?? 1);
   return { ...app, rulesVersion: RULES_VERSION, learner: { ...app.learner, progress } };
 }
 

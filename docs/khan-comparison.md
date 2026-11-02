@@ -35,6 +35,8 @@ Khan is a well-organised *course*, not an adaptive *engine*. Its strengths are c
 
 6. **SAT difficulty tiers inside T7, with the hardest tier required.** Khan splits each SAT skill into Foundations, Medium, Advanced and added a hardest-items Challenge unit with closely matched choices. Since "SAT ready" means a perfect score for every reader, tag T7 items by tier (how close the best lure is) and require the hard tier before a T7 node counts as confirmed.
 
+Implementation of items 6–7: [T7 tiers, confirmation rules, timed module and per-skill counts](t7-tiers.md).
+
 7. **A real timed module as the final SAT gate.** Khan leaves timing to Bluebook: 27 questions in 32 minutes, with module 2 adapting to module 1. Make "on-the-clock" actually timed and add a full timed module (mixed types, real time limit) as the last check for SAT ready. Use timed results only as review evidence, never to slow acquisition.
 
 8. **Long-read sets beside short items from T3 up.** Khan pairs focused skill drills with long-passage practice (G4 has 13-paragraph stories). We already treat a passage as a set of challenges; add a stamina dimension so that at T3-T5 she sometimes gets a long passage with 5-8 questions across skills, not only short excerpts.

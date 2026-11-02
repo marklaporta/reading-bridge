@@ -5,6 +5,8 @@
 // corpus (src/content/mined/), registered with registerSource().
 import { BAND_INFO, BANDS, bandIndex, GATE_WEIGHT, markAvailable, markUnavailable, NODE, NODES, nodeId, type Band, type Strand } from '../graph/graph';
 import mined from '../content/mined/bank.json';
+import reviews from '../content/t7-reviews.json';
+import { tierOf, type Tier, type TierReview } from './tiers';
 import excluded from '../content/mined/excluded.json';
 import data from '../content/data/bank.json';
 import grammar from '../content/grammar/bank.json';
@@ -53,6 +55,9 @@ export interface Item {
   skills: SkillTag[];
   /** Difficulty on the target skill. */
   b: number;
+  /** Every T7 item has a tier; lower bands keep their existing difficulty rules. */
+  tier?: Tier;
+  sourceId?: string;
   question: Question;
   origin: Origin;
   /** Two texts side by side. */
@@ -233,6 +238,7 @@ export const encompassed = (target: string) => NODE[target].prereqs.filter((p) =
 
 /** A question before it is tagged. */
 export interface RawItem {
+  sourceId?: string;
   passage: PassageRecord;
   target: string;
   question: Omit<Question, 'id'>;
@@ -271,6 +277,8 @@ function toItem(raw: RawItem): Item {
     skills,
     b,
     question: { ...q, id },
+    ...(raw.passage.band === 'T7' ? { tier: tierOf({ band: 'T7', b, question: { ...q, id } }, nodeBaseB(raw.target), raw.sourceId ? (reviews as Record<string, TierReview>)[raw.sourceId] : undefined) } : {}),
+    ...(raw.sourceId ? { sourceId: raw.sourceId } : {}),
     origin: raw.passage.origin,
     twoTexts: f.twoTexts,
     encompasses: encompassed(raw.target),
@@ -483,6 +491,7 @@ function minedItems(items: (MinedItem | ChooseTwoItem)[] = MINED.items): RawItem
     return [
       {
         passage: { id: p.id, originalId: p.sourcePassageId ?? p.id, band: p.band, words: p.words, origin: 'mined' as const, sourceUrl: p.sourceUrl ?? texts[0].sourceUrl, fk: p.fk },
+        sourceId: m.id,
         target: m.target,
         evidenceParagraphs,
         question: {
@@ -547,6 +556,7 @@ function dataItems(): RawItem[] {
     return [
       {
         passage: { id: p.id, originalId: p.id, band: p.band, words: p.words, origin: 'data' as const, sourceUrl: p.sourceUrl },
+        sourceId: m.id,
         target: m.target,
         skills: m.skills,
         question: {
@@ -598,6 +608,7 @@ function grammarItems(): RawItem[] {
     return [
       {
         passage: { id: p.id, originalId: p.id, band: p.band, words: p.words, origin: 'mined' as const, sourceUrl: p.sourceUrl },
+        sourceId: m.id,
         target: m.target,
         question: {
           sentences,

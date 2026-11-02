@@ -14,6 +14,7 @@
 // early miss can't keep a band shut while she does well below it.
 import { BANDS, bandIndex, embedded, gates, levelNode, NODE, stepsBack, T2_BRIDGE } from '../graph/graph';
 import type { Bank, Item } from './items';
+import type { Tier } from './tiers';
 import type { LearnerState } from './learner';
 import { estimate, predict } from './model';
 import { pausedNodes, remediationTargets } from './remediation';
@@ -360,6 +361,20 @@ export function probeNode(state: LearnerState, bank: Bank, now: number): string 
   return id;
 }
 
+/** Move through tiers on local evidence; review practice aims at hard items. */
+export function preferredTier(state: LearnerState, target: string): Tier {
+  const p = state.progress[target];
+  if (p?.status === 'reviewing' || p?.status === 'confirmed') return 'hard';
+  const right = (p?.recentTarget ?? []).filter(Boolean).length;
+  return right >= 4 ? 'hard' : right >= 2 ? 'medium' : 'easy';
+}
+
+function tierPenalty(state: LearnerState, item: Item) {
+  if (item.band !== 'T7' || !item.tier) return 0;
+  const rank = { easy: 0, medium: 1, hard: 2 };
+  return 1.2 * Math.abs(rank[item.tier] - rank[preferredTier(state, item.target)]);
+}
+
 function fresh(item: Item, state: LearnerState, ctx: SessionContext, now: number) {
   if (ctx.served.has(item.id)) return false;
   const last = state.history[item.id];
@@ -471,7 +486,7 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       if (c.mode === 'remediation' && !relaxed && p < 0.55) continue;
       // Catch-up work on a lagging strand is often easier than her pitch (she reads above
       // it): being too easy costs it a quarter as much, being too hard the same.
-      let score = c.priority - (c.catchUp && p > pT ? 2 : 8) * Math.abs(p - pT);
+      let score = c.priority - tierPenalty(state, item) - (c.catchUp && p > pT ? 2 : 8) * Math.abs(p - pT);
       // Repetition compression: other due reviews this item also covers.
       // That includes due skills the item embeds (graph.ts embedded): new work that builds on
       // a due skill reviews it, so it needn't be re-tested on its own.
@@ -510,7 +525,7 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       const pT = Math.min(0.95, (c?.pTarget ?? NEW_P) + shift);
       // Companions are new work or review like any other question: new work keeps the step rule.
       const ok = c ? p >= 0.6 : (s === 'reviewing' || s === 'confirmed') && p >= 0.75;
-      return { i, c, p, ok, score: (c?.priority ?? 0) - 8 * Math.abs(p - pT) };
+      return { i, c, p, ok, score: (c?.priority ?? 0) - tierPenalty(state, i) - 8 * Math.abs(p - pT) };
     })
     .filter((x) => x.ok)
     .sort((a, b) => b.score - a.score);
