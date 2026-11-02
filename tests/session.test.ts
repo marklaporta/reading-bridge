@@ -6,6 +6,7 @@ import { loadState, migrate, saveState, STATE_KEY } from '../src/engine/store';
 import { sessionXp, type SessionAnswer } from '../src/engine/xp';
 import type { ActivityRef, CompletionMetrics, TimebackAdapter, TimeWindow } from '../src/timeback/adapter';
 import { emptyProgress, recordRun } from '../src/engine/progress';
+import { RULES_VERSION } from '../src/engine/srs';
 
 const b = bank();
 const T0 = Date.UTC(2026, 0, 5, 15);
@@ -259,23 +260,59 @@ describe('persistence', () => {
 });
 
 describe('migration from the lesson ladder', () => {
-  it('passed lessons become developed nodes due for a first review', () => {
+  it('passed lessons give their skills a start on the evidence (3 right), not mastery', () => {
     let old = emptyProgress();
     for (const id of ['L01a', 'L02a', 'L03a', 'L04b', 'L04c', 'L05a', 'N01a']) old = recordRun(old, id, { passed: true, accuracy: 0.9, xp: 3 });
     const app = migrate(old, T0, b);
     expect(app.totalXp).toBe(21);
-    expect(app.learner.progress['details.find-stated@T0'].status).toBe('reviewing');
-    expect(app.learner.progress['details.key-details@T2'].due).toBe(T0 + 86_400_000);
+    expect(app.rulesVersion).toBe(RULES_VERSION);
+    expect(app.learner.progress['details.find-stated@T0']).toMatchObject({ status: 'developing', correct: 3 });
+    expect(app.learner.progress['details.key-details@T2'].status).toBe('developing');
     expect(app.learner.progress['central.main-idea@T2']).toBeUndefined();
-    // She doesn't restart at the beginning: the first new work is beyond T0.
-    const s = startSession(app, 15, T0, b).session!;
-    expect(currentItem(s, b)!.band).not.toBe('T0');
   });
 
   it('loads old progress from storage when there is no new state', () => {
     const store = new MemStorage();
     store.setItem('reading-bridge:progress:v2', JSON.stringify(recordRun(emptyProgress(), 'L01a', { passed: true, accuracy: 1, xp: 2 })));
     const app = loadState(store, T0, b);
-    expect(app.learner.progress['details.find-stated@T0'].status).toBe('reviewing');
+    expect(app.learner.progress['details.find-stated@T0'].status).toBe('developing');
+  });
+});
+
+describe('statuses saved under older rules', () => {
+  const node = 'details.find-stated@T0';
+  const items = b.byTarget.get(node)!;
+  const reviewing = (correct: number, passages: string[], extra = {}) =>
+    ({ status: 'reviewing', firstSeenAt: T0, lastPracticed: T0, correct, passages, attemptsTarget: correct, seenTarget: correct, seenComponent: 0, intervalDays: 1, due: T0 + 86_400_000, lastReviewAt: T0, passedGaps: [], consecutiveMisses: 0, implicitCredit: 0, speed: 1, developedAt: T0, ...extra }) as never;
+  const saved = (rulesVersion: number | undefined, progress: Record<string, unknown>) => {
+    const store = new MemStorage();
+    const app = emptyApp();
+    store.setItem('reading-bridge:state:v3', JSON.stringify({ ...app, rulesVersion, learner: { ...app.learner, progress, estimates: { [node]: { theta: 3, variance: 0.3, updatedAt: T0 } } } }));
+    return loadState(store, T0, b);
+  };
+
+  it('a skill developed on 3 right under the old rules goes back to developing on load, estimates kept', () => {
+    const app = saved(undefined, { [node]: reviewing(3, ['a', 'b']) });
+    expect(app.rulesVersion).toBe(RULES_VERSION);
+    expect(app.learner.progress[node]).toMatchObject({ status: 'developing', correct: 3, intervalDays: 0 });
+    expect(app.learner.progress[node].developedAt).toBeUndefined();
+    expect(app.learner.estimates[node].theta).toBe(3);
+  });
+
+  it('one with the evidence the current rules ask for stays developed', () => {
+    expect(saved(undefined, { [node]: reviewing(6, ['a', 'b']) }).learner.progress[node].status).toBe('reviewing');
+  });
+
+  it('a skill placed by a harder one stays only if that one has its evidence now', () => {
+    const harder = 'details.find-stated@T1';
+    const by = b.byTarget.get(harder)![0].id;
+    const placed = reviewing(0, [], { placedAt: T0, placedBy: by });
+    expect(saved(undefined, { [node]: placed, [harder]: reviewing(1, ['x']) }).learner.progress[node].status).toBe('developing');
+    expect(saved(undefined, { [node]: placed, [harder]: reviewing(5, ['x', 'y']) }).learner.progress[node].status).toBe('reviewing');
+  });
+
+  it('a state already under the current rules is left alone', () => {
+    expect(saved(RULES_VERSION, { [node]: reviewing(3, ['a', 'b']) }).learner.progress[node].status).toBe('reviewing');
+    expect(items.length).toBeGreaterThan(5);
   });
 });

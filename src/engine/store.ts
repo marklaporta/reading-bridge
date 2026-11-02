@@ -6,7 +6,7 @@ import { emptyProgress, type Progress } from './progress';
 import { bank, type Bank } from './items';
 import { emptyApp, type AppState } from './session';
 import type { NodeProgress } from './srs';
-import { DAY } from './srs';
+import { DAY, reapplyRules, RULES_VERSION } from './srs';
 
 export const STATE_KEY = 'reading-bridge:state:v3';
 export const OLD_KEY = 'reading-bridge:progress:v2';
@@ -50,6 +50,13 @@ function valid(x: unknown): x is AppState {
   );
 }
 
+/** Statuses saved under older rules are re-checked against the current ones (srs.ts reapplyRules). */
+export function currentRules(app: AppState, b: Bank): AppState {
+  if ((app.rulesVersion ?? 1) >= RULES_VERSION) return app;
+  const { progress } = reapplyRules(app.learner.progress, b);
+  return { ...app, rulesVersion: RULES_VERSION, learner: { ...app.learner, progress } };
+}
+
 function parse(raw: string | null): AppState | undefined {
   if (!raw) return undefined;
   try {
@@ -72,7 +79,7 @@ export function loadState(storage = defaultStorage(), now = Date.now(), b?: Bank
   } catch {
     saved = undefined;
   }
-  if (saved) return saved;
+  if (saved) return currentRules(saved, b ?? bank());
   if (!migrateOld) return emptyApp();
   let old: Progress | undefined;
   try {
@@ -121,7 +128,7 @@ export const LESSON_NODES: Record<string, string[]> = {
 /** Moderate confidence for a migrated node: predicted about 0.9 on its standard item. */
 const MIGRATED_MARGIN = 2;
 
-/** Old lesson progress -> a learner model where passed lessons' nodes are developed, due for a first review. */
+/** Old lesson progress -> a learner model where passed lessons' nodes have a start on the evidence (3 right on 2 passages). */
 export function migrate(old: Progress, now: number, b: Bank): AppState {
   const app = emptyApp(old.learnerName);
   const estimates = { ...app.learner.estimates };
@@ -150,5 +157,7 @@ export function migrate(old: Progress, now: number, b: Bank): AppState {
       };
     }
   }
-  return { ...app, totalXp: old.totalXp, learner: { ...app.learner, estimates, progress } };
+  // Earned under the old lesson rules: re-checked like any other saved state, so these
+  // skills start as developing (3 right) and need the current evidence to count.
+  return currentRules({ ...app, totalXp: old.totalXp, learner: { ...app.learner, estimates, progress }, rulesVersion: 1 }, b);
 }

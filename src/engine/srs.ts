@@ -318,6 +318,43 @@ export function applyAnswer(
   return { progress: out, events };
 }
 
+/**
+ * The version of the rules a skill's status was earned under. 1: anything before the
+ * evidence rule (1 right to test out, then 3 right; placement on 1 right). 2: 5 right
+ * on 2 passages (or what a thin skill has), placement only from a skill with that.
+ */
+export const RULES_VERSION = 2;
+
+/**
+ * Re-apply the current rules to statuses saved under older ones: a skill marked
+ * developed (reviewing or confirmed) without the right answers the current rules ask
+ * for goes back to developing, keeping its counts, so a few more right answers bring
+ * it back; one placed by a harder skill stays only if that skill has its evidence now.
+ * Estimates are left alone. Returns the nodes that went back.
+ */
+export function reapplyRules(progress: ProgressMap, bank: Bank): { progress: ProgressMap; demoted: string[] } {
+  const out: ProgressMap = {};
+  const demoted: string[] = [];
+  const holds = (id: string, p: NodeProgress | undefined) => !!p && enoughAnswers(p, bank, id);
+  for (const [id, p] of Object.entries(progress)) {
+    if (p.status !== 'reviewing' && p.status !== 'confirmed') {
+      out[id] = p;
+      continue;
+    }
+    const placer = p.placedBy ? bank.byId.get(p.placedBy)?.target : undefined;
+    const placerP = placer ? progress[placer] : undefined;
+    const keep = p.placedAt !== undefined ? !!placer && holds(placer, placerP) : holds(id, p);
+    if (keep) {
+      out[id] = p;
+      continue;
+    }
+    const { developedAt: _d, confirmedAt: _c, placedAt: _p, placedBy: _b, ...rest } = p;
+    out[id] = { ...rest, status: 'developing', intervalDays: 0, due: 0, passedGaps: [], consecutiveMisses: 0, implicitCredit: 0, probePassed: false };
+    demoted.push(id);
+  }
+  return { progress: out, demoted };
+}
+
 /** Whether a prerequisite no longer holds a node back. */
 export function satisfied(id: string, progress: ProgressMap, estimates: Estimates, bank: Bank, now: number, depth = 0): boolean {
   const n = NODE[id];
