@@ -6,7 +6,7 @@ import { emptyLearner, recordAnswer, type LearnerState } from '../../src/engine/
 import { eased, nextBlock, type SessionContext } from '../../src/engine/scheduler';
 import { makeRng, type Rng } from '../../src/engine/rng';
 import { sigma } from '../../src/engine/model';
-import { DAY } from '../../src/engine/srs';
+import { DAY, type SrsEvents } from '../../src/engine/srs';
 
 export interface Learner {
   /** True ability per node. */
@@ -47,6 +47,8 @@ export interface Served {
   source?: string;
   /** Catch-up work on a lagging strand (scheduler.ts balanceStrands). */
   catchUp?: boolean;
+  /** What the answer did to skill statuses (srs.ts). */
+  events?: SrsEvents;
   predicted: number;
   correct: boolean;
   blame: Record<string, number>;
@@ -71,7 +73,7 @@ export function runSession(l: Learner, state: LearnerState, n: number, now: numb
       const correct = l.rng() < trueP(l, item);
       const r = recordAnswer(state, item, { correct, rapid: false, slow: false, now: t, probe: planned.probe }, b);
       state = r.state;
-      served.push({ item, mode: planned.mode, probe: planned.probe, source: planned.source, catchUp: planned.catchUp, predicted: r.effect.predicted, correct, blame: r.effect.blame, at: t });
+      served.push({ item, mode: planned.mode, probe: planned.probe, source: planned.source, catchUp: planned.catchUp, events: r.effect.events, predicted: r.effect.predicted, correct, blame: r.effect.blame, at: t });
       ctx.answered++;
       if (correct) ctx.correct++;
       ctx.valid!++;

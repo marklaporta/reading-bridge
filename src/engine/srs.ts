@@ -2,16 +2,21 @@
 // -> reviewing -> confirmed:
 // - frontier: every prerequisite is satisfied: developed, or tested out (enough
 //   evidence, below).
-// - enough evidence: at least 5 right answers on at least 2 passages, counting items
-//   where the node is the target or a component with weight >= 0.5, and the cautious
-//   estimate of success on its standard item (one standard deviation down) >= 0.75.
-//   A few right answers in a row is weak evidence with four choices (a guesser gets
-//   2 in a row 1 time in 16), so nothing changes status on less.
-// - developed (reviewing): enough evidence and predicted success >= 0.9.
+// - enough evidence (local, Mark: move on when the evidence supports it, confirm with
+//   spaced reviews): at least 5 right answers on at least 2 passages, counting items
+//   where the node is the target or a component with weight >= 0.5, and at least 75%
+//   right in her last 10 such answers. A few right answers in a row is weak evidence
+//   with four choices (a guesser gets 2 in a row 1 time in 16), so nothing changes
+//   status on less. The model's estimate picks and pitches questions; it doesn't gate.
+// - developed (reviewing): enough evidence.
 // - reviews at about 1 day, then the interval grows about 2.3x, scaled by the node's
-//   learning speed and by how early or late the review came. A miss halves the
-//   interval; two misses in a row send the node back to developing, and bring the
-//   developed skills gated on it up for review sooner.
+//   learning speed and by how early or late the review came. A failed review (a miss
+//   when it is due) sends the node back to developing (2 right answers short), with a
+//   first interval half the one it failed; a miss in practice halves the interval, two
+//   in a row send it back. Either brings the developed skills gated on it up sooner.
+// - embedded credit: an item tests its skills and, with decaying weight, everything
+//   they rest on (graph.ts embedded). A right answer is a review of an embedded skill
+//   when due, so a skill isn't re-tested while she does well on what builds on it.
 // - confirmed: passed a review about a day after the last one and another about a
 //   week after, with no missed review since.
 // - a review counts as passed only when it is due (or nearly: within the last quarter
@@ -22,9 +27,9 @@
 // An item's encompassed nodes (the same skill on an easier text) take a right answer as
 // a review when due. Low-weight components give implicit review credit; a node that learns slowly
 // (speed < 1) only accepts reviews where it is the target.
-import { BANDS, bandIndex, DEPENDENTS, gates, levelNode, NODE, NODES } from '../graph/graph';
+import { BANDS, bandIndex, DEPENDENTS, embedded, gates, levelNode, NODE, NODES } from '../graph/graph';
 import type { Bank, Item } from './items';
-import { standardP, standardPLow, type Estimates } from './model';
+import { standardP, type Estimates } from './model';
 
 /** 'skipped': a skill with no questions yet whose prerequisites are met. It never blocks
  *  what comes after it, but it is never developed or confirmed and earns nothing. */
@@ -59,6 +64,8 @@ export interface NodeProgress {
   probePassed?: boolean;
   /** Her last few answers with this node as the target, newest last. */
   recentTarget?: boolean[];
+  /** Her last RECORD answers with this skill as the target or a strong component, newest last. */
+  record?: boolean[];
   /** Developed by placement (a right answer on the same skill at a harder band), not by practice here. */
   placedAt?: number;
   /** The item whose right answer placed it. */
@@ -78,8 +85,14 @@ export const PLACE_P = TESTED_OUT_P;
 export const PROBE_DECAY_DAYS = 14;
 const probeHolds = (p: NodeProgress, now: number) =>
   !!p.probePassed && p.probedAt !== undefined && now - p.probedAt < PROBE_DECAY_DAYS * DAY && (p.recentTarget ?? []).slice(-3).filter((r) => !r).length < 2;
+/** Her own recent record on a skill (target or strong component): the last RECORD answers. */
+export const RECORD = 10;
+/** Advancing needs at least this share right in that record (Mark: local evidence, then reviews to confirm). */
+export const RECORD_P = 0.75;
+/** A skill embedded in an item at this weight or more takes a right answer as a full review when due. */
+export const EMBED_FULL = 0.7;
 /** Evidence needed before a skill counts as developed or tested out (see the top). */
-export const EVIDENCE = { correct: 5, passages: 2, lowP: 0.75 };
+export const EVIDENCE = { correct: 5, passages: 2 };
 /**
  * The evidence a skill can actually ask for: a skill with fewer questions than
  * EVIDENCE.correct needs as many right as it has (on at least 2 passages), so a thin
@@ -102,8 +115,16 @@ const enoughAnswers = (p: NodeProgress, bank: Bank, id: string) => {
   const need = evidenceNeed(bank, id);
   return p.correct >= need.correct && p.passages.length >= need.passages;
 };
-const enoughEvidence = (p: NodeProgress, estimates: Estimates, id: string, b: number, now: number, bank: Bank) =>
-  enoughAnswers(p, bank, id) && standardPLow(estimates, id, b, now) >= EVIDENCE.lowP;
+/**
+ * Local evidence for advancing: enough right answers on enough passages, and her recent
+ * record on the skill at RECORD_P or better. (The model's estimate still picks and
+ * pitches questions; it no longer holds a reader back once she shows the skill.)
+ * Confirmation comes later, from spaced reviews.
+ */
+const enoughEvidence = (p: NodeProgress, bank: Bank, id: string) => {
+  const r = p.record ?? [];
+  return enoughAnswers(p, bank, id) && r.length >= Math.min(RECORD, evidenceNeed(bank, id).correct) && r.filter(Boolean).length / r.length >= RECORD_P;
+};
 /** How early in its interval a review may come and still count as passed. */
 const EARLY = 0.25;
 /** A component takes a miss against its review only with at least this share of the blame. */
@@ -141,9 +162,13 @@ export interface SrsEvents {
   developed: string[];
   confirmed: string[];
   lapsed: string[];
+  /** Reviews passed by a right answer on an item that embeds the skill (no explicit re-test). */
+  reviewedImplicitly?: string[];
+  /** Lapses of skills that had been confirmed. */
+  lapsedConfirmed?: string[];
 }
 
-export const noEvents = (): SrsEvents => ({ started: [], developed: [], confirmed: [], lapsed: [] });
+export const noEvents = (): SrsEvents => ({ started: [], developed: [], confirmed: [], lapsed: [], reviewedImplicitly: [], lapsedConfirmed: [] });
 
 function passReview(p: NodeProgress, id: string, now: number, events: SrsEvents) {
   const gap = (now - p.lastReviewAt) / DAY;
@@ -199,22 +224,23 @@ export function applyAnswer(
     } else p.seenComponent++;
     p.lastPracticed = now;
 
+    if (strong) p.record = [...(p.record ?? []), correct].slice(-RECORD);
     if (p.status === 'seen' || p.status === 'developing') {
       if (isTarget) p.attemptsTarget++;
       if (correct && strong) {
         p.correct++;
         if (!p.passages.includes(item.passageId)) p.passages.push(item.passageId);
       }
-      const sb = bank.standardB.get(t.node) ?? t.b;
-      if (standardP(estimates, t.node, sb, now) >= DEVELOPED_P && enoughEvidence(p, estimates, t.node, sb, now, bank)) {
+      if (enoughEvidence(p, bank, t.node)) {
         if (p.status === 'seen') events.started.push(t.node);
         p.status = 'reviewing';
         p.developedAt = now;
         // 1.5 when developed in the fewest tries the evidence rule allows, 1 at half again as many.
         p.speed = clamp((1.5 * EVIDENCE.correct) / Math.max(1, p.attemptsTarget), 0.5, 1.5);
-        p.intervalDays = 1;
+        // A first interval of a day, or half the last one for a skill that lapsed.
+        p.intervalDays = Math.max(1, p.intervalDays || 1);
         p.lastReviewAt = now;
-        p.due = now + DAY;
+        p.due = now + p.intervalDays * DAY;
         events.developed.push(t.node);
       }
     } else {
@@ -223,13 +249,23 @@ export function applyAnswer(
       const counts = strong && (isTarget || p.speed >= 1);
       // A miss counts against a review when this node is the target, or most likely the cause.
       if (!correct && strong && (isTarget || !blame || (blame[t.node] ?? 0) >= MISS_SHARE)) {
+        const failedReview = gapDays >= 0.5 && reviewDue(p, now);
         p.consecutiveMisses++;
         p.speed = Math.max(0.5, p.speed * 0.85);
         p.intervalDays = Math.max(1, p.intervalDays * 0.5);
         // Retention is shown again from here: gaps passed before a miss don't count toward confirmed.
         p.passedGaps = [];
         p.due = now + p.intervalDays * DAY;
-        if (p.consecutiveMisses >= 2) {
+        if (failedReview) {
+          // A failed review sends it back to developing: a couple more right answers bring
+          // it back, with a first interval half the one it failed.
+          p.status = 'developing';
+          p.correct = Math.max(0, p.correct - 2);
+          p.consecutiveMisses = 0;
+          p.probePassed = false;
+          events.lapsed.push(t.node);
+          if (prev?.status === 'confirmed') events.lapsedConfirmed!.push(t.node);
+        } else if (p.consecutiveMisses >= 2) {
           p.status = 'developing';
           p.correct = 0;
           p.passages = [];
@@ -237,12 +273,16 @@ export function applyAnswer(
           p.consecutiveMisses = 0;
           p.probePassed = false;
           events.lapsed.push(t.node);
+          if (prev?.status === 'confirmed') events.lapsedConfirmed!.push(t.node);
         }
       } else if (correct && gapDays >= 0.5 && reviewDue(p, now)) {
         if (counts) passReview(p, t.node, now, events);
         else if (!strong && p.speed >= 1) {
           p.implicitCredit += t.weight;
-          if (p.implicitCredit >= 1) passReview(p, t.node, now, events);
+          if (p.implicitCredit >= 1) {
+            passReview(p, t.node, now, events);
+            events.reviewedImplicitly!.push(t.node);
+          }
         }
       } else if (correct) p.consecutiveMisses = 0;
     }
@@ -293,27 +333,34 @@ export function applyAnswer(
       events.developed.push(at);
     }
   }
-  // The same skill on an easier text: a right answer is its review when due (full
-  // credit, as Math Academy's encompassings); a miss isn't held against it. Slow
-  // learners (speed < 1) get explicit reviews instead.
-  if (correct) {
-    // The whole chain down the same skill, as for placement (PLACE_DEPTH bands), so a
-    // reader working well above a skill isn't kept on explicit reviews of it.
-    const chain = new Set(item.encompasses ?? []);
-    for (let at = item.target, d = 0; d < PLACE_DEPTH; d++) {
-      const down = NODE[at]?.prereqs.find((q) => q.kind === 'band' && q.weight >= 1);
-      if (!down) break;
-      at = down.id;
-      if (NODE[at]?.available) chain.add(at);
+  // Embedded skills (graph.ts embedded: everything the item's skills rest on, across
+  // strands, with decaying weight). A right answer is their review when due: in full
+  // where strongly embedded (EMBED_FULL), as partial credit otherwise. So exact matches
+  // aren't re-tested while she does well on what builds on them. A miss counts only
+  // weakly against them (partial credit lost), never a lapse; blame stays as it is.
+  const own = new Set(item.skills.map((t) => t.node));
+  const embeds = new Map<string, number>();
+  for (const t of item.skills) {
+    if (t.role !== 'target' && t.weight < STRONG_WEIGHT) continue;
+    for (const [id, w] of embedded(t.node)) {
+      const ww = w * (t.role === 'target' ? 1 : t.weight);
+      if (!own.has(id) && ww > (embeds.get(id) ?? 0)) embeds.set(id, ww);
     }
-    for (const id of chain) {
-      const prev = out[id];
-      if (!prev || (prev.status !== 'reviewing' && prev.status !== 'confirmed') || prev.speed < 1) continue;
-      if ((now - prev.lastReviewAt) / DAY < 0.5 || !reviewDue(prev, now)) continue;
-      const p = { ...prev, passages: [...prev.passages], passedGaps: [...prev.passedGaps] };
-      passReview(p, id, now, events);
-      out[id] = p;
-    }
+  }
+  for (const id of item.encompasses ?? []) if (!own.has(id)) embeds.set(id, 1);
+  for (const [id, w] of embeds) {
+    const prev = out[id];
+    if (!prev || (prev.status !== 'reviewing' && prev.status !== 'confirmed')) continue;
+    if ((now - prev.lastReviewAt) / DAY < 0.5 || !reviewDue(prev, now)) continue;
+    const p = { ...prev, passages: [...prev.passages], passedGaps: [...prev.passedGaps] };
+    if (correct) {
+      p.implicitCredit += w >= EMBED_FULL ? 1 : w;
+      if (p.implicitCredit >= 1) {
+        passReview(p, id, now, events);
+        events.reviewedImplicitly!.push(id);
+      }
+    } else p.implicitCredit = Math.max(0, p.implicitCredit - 0.5 * w);
+    out[id] = p;
   }
   return { progress: out, events };
 }
@@ -371,7 +418,7 @@ export function satisfied(id: string, progress: ProgressMap, estimates: Estimate
   if (!n.available) return gates(n).every((q) => satisfied(q.id, progress, estimates, bank, now, depth + 1));
   // A passed placement probe skips ahead, but only on enough right answers.
   if (p && probeHolds(p, now) && enoughAnswers(p, bank, id)) return true;
-  return !!p && enoughEvidence(p, estimates, id, bank.standardB.get(id)!, now, bank);
+  return !!p && enoughEvidence(p, bank, id);
 }
 
 /** Highest band index among satisfied nodes with items (-1 if none). */

@@ -12,12 +12,12 @@
 // missed probe waits a day before that band is probed again. While the level node has
 // had only a few tries, the probe may also go by what its prerequisites predict, so one
 // early miss can't keep a band shut while she does well below it.
-import { BANDS, bandIndex, gates, levelNode, NODE, stepsBack } from '../graph/graph';
+import { BANDS, bandIndex, embedded, gates, levelNode, NODE, stepsBack } from '../graph/graph';
 import type { Bank, Item } from './items';
 import type { LearnerState } from './learner';
 import { estimate, predict } from './model';
 import { pausedNodes, remediationTargets } from './remediation';
-import { DAY, dueReviews, reachedBand, satisfied, STRONG_WEIGHT, statuses, type Status } from './srs';
+import { DAY, dueReviews, EMBED_FULL, reachedBand, satisfied, STRONG_WEIGHT, statuses, type Status } from './srs';
 
 export type Mode = 'new' | 'review' | 'remediation';
 
@@ -444,7 +444,10 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       // it): being too easy costs it a quarter as much, being too hard the same.
       let score = c.priority - (c.catchUp && p > pT ? 2 : 8) * Math.abs(p - pT);
       // Repetition compression: other due reviews this item also covers.
-      score += 0.5 * (item.skills.filter((t) => t.role === 'component' && t.weight >= STRONG_WEIGHT && due.has(t.node)).length + item.encompasses.filter((id) => due.has(id)).length);
+      // That includes due skills the item embeds (graph.ts embedded): new work that builds on
+      // a due skill reviews it, so it needn't be re-tested on its own.
+      const covers = new Set([...item.skills.filter((t) => t.role === 'component' && t.weight >= STRONG_WEIGHT).map((t) => t.node), ...item.encompasses, ...[...embedded(item.target)].filter(([, w]) => w >= EMBED_FULL).map(([id]) => id)]);
+      score += 0.5 * [...covers].filter((id) => due.has(id)).length;
       // A due review is a short check and isn't held back much by a strand run.
       if (sameStrandRun(item.strand)) score -= c.mode === 'review' ? 0.5 : 2;
       if (sameTargetRun(item.target)) score -= SAME_SKILL_RUN;

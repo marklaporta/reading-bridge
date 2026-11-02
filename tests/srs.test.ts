@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { bank, type Item } from '../src/engine/items';
 import type { Estimates } from '../src/engine/model';
-import { applyAnswer, bypassedSkills, DAY, dueReviews, EVIDENCE, evidenceNeed, satisfied, statuses, type ProgressMap } from '../src/engine/srs';
+import { applyAnswer, bypassedSkills, DAY, dueReviews, EMBED_FULL, EVIDENCE, evidenceNeed, satisfied, statuses, type ProgressMap } from '../src/engine/srs';
 import { nodeView } from '../src/graph/view';
-import { gates, NODES } from '../src/graph/graph';
+import { embedded, gates, NODES } from '../src/graph/graph';
 
 const b = bank();
 const node = 'details.exact-match@T0';
@@ -33,10 +33,19 @@ describe('developing to developed', () => {
     expect(r.progress[node].due).toBe(T0 + N * 1000 + DAY);
   });
 
-  it('is not developed while predicted success is low', () => {
+  // Mark: move on when the local evidence supports it (reviews confirm it later).
+  it('develops on local evidence even while the model is pessimistic', () => {
     const low: Estimates = { [node]: { theta: -3, variance: 0.2, updatedAt: 0 } };
     let p: ProgressMap = {};
-    for (let i = 0; i < 6; i++) p = answer(p, byPassage(i), true, T0 + i, low).progress;
+    for (let i = 0; i < N; i++) p = answer(p, byPassage(i), true, T0 + i, low).progress;
+    expect(p[node].status).toBe('reviewing');
+  });
+
+  it('is not developed while her recent record is under 75%, however many right', () => {
+    let p: ProgressMap = {};
+    // 6 right and 4 wrong in her last 10.
+    [true, false, true, false, true, false, true, false, true, true].forEach((right, i) => (p = answer(p, byPassage(i), right, T0 + i).progress));
+    expect(p[node].correct).toBeGreaterThanOrEqual(N);
     expect(p[node].status).toBe('developing');
   });
 });
@@ -66,16 +75,29 @@ describe('reviews', () => {
     expect(gaps[0]).toBeCloseTo(1, 0);
   });
 
-  it('a miss shortens the interval; two in a row send the node back to developing', () => {
+  it('a failed review sends it back to developing, 2 right short, with half the interval when it comes back', () => {
     let p = developed(T0);
-    const t1 = p[node].due;
-    p = answer(p, byPassage(N + 1), true, t1).progress;
+    p = answer(p, byPassage(N + 1), true, p[node].due).progress;
     const interval = p[node].intervalDays;
-    p = answer(p, byPassage(N + 2), false, p[node].due).progress;
-    expect(p[node].intervalDays).toBeLessThan(interval);
-    const r = answer(p, byPassage(N + 3), false, p[node].due);
-    expect(r.progress[node].status).toBe('developing');
+    const correct = p[node].correct;
+    const r = answer(p, byPassage(N + 2), false, p[node].due);
     expect(r.events.lapsed).toContain(node);
+    expect(r.progress[node]).toMatchObject({ status: 'developing', correct: correct - 2 });
+    p = r.progress;
+    let t = p[node].lastPracticed;
+    for (let k = 0; k < 2; k++) p = answer(p, byPassage(N + 3 + k), true, (t += 1000)).progress;
+    expect(p[node].status).toBe('reviewing');
+    expect(p[node].intervalDays).toBeCloseTo(Math.max(1, interval / 2), 5);
+  });
+
+  it('a miss in practice (not due) halves the interval; two in a row send it back', () => {
+    let p = developed(T0);
+    const interval = p[node].intervalDays;
+    p = answer(p, byPassage(N + 1), false, T0 + 1000).progress;
+    expect(p[node].status).toBe('reviewing');
+    expect(p[node].intervalDays).toBeLessThanOrEqual(interval);
+    const r = answer(p, byPassage(N + 2), false, T0 + 2000);
+    expect(r.progress[node].status).toBe('developing');
   });
 
   it('early reviews grow the interval less than on-time ones', () => {
@@ -150,5 +172,41 @@ describe('thin skills', () => {
       expect(need.passages, n.id).toBeLessThanOrEqual(new Set(items.map((i) => i.passageId)).size);
       expect(need.passages, n.id).toBe(2);
     }
+  });
+});
+
+describe('embedded credit (Mark: no need to re-test addition while multiplication goes well)', () => {
+  const bk = bank();
+  const exact = 'details.exact-match@T0';
+  const exactItems = bk.byTarget.get(exact)!;
+  const byP = (n: number) => exactItems.filter((i, k, all) => all.findIndex((j) => j.passageId === i.passageId) === k)[n];
+  const distractor = bk.byTarget.get('details.distractors@T0')![0];
+  const devExact = () => {
+    let p: ProgressMap = {};
+    for (let i = 0; i < N; i++) p = applyAnswer(p, byP(i), true, T0 + i, {}, bk).progress;
+    expect(p[exact].status).toBe('reviewing');
+    return p;
+  };
+
+  it('the closure follows prerequisites across rungs and bands, weaker with each step', () => {
+    const e = embedded('details.find-stated@T1');
+    expect(e.get('details.distractors@T0')!).toBeGreaterThan(e.get('details.exact-match@T0')!);
+    expect(e.get('details.exact-match@T0')!).toBeGreaterThanOrEqual(EMBED_FULL);
+    expect(embedded('details.distractors@T0').get(exact)).toBeGreaterThanOrEqual(EMBED_FULL);
+  });
+
+  it('a right answer on an item that embeds a due skill is its review: no explicit re-test', () => {
+    const p = devExact();
+    const r = applyAnswer(p, distractor, true, p[exact].due, {}, bk);
+    expect(r.events.reviewedImplicitly).toContain(exact);
+    expect(r.progress[exact].passedGaps).toHaveLength(1);
+    expect(r.progress[exact].due).toBeGreaterThan(p[exact].due);
+  });
+
+  it('a miss on it counts only weakly: no lapse of the embedded skill', () => {
+    const p = devExact();
+    const r = applyAnswer(p, distractor, false, p[exact].due, {}, bk);
+    expect(r.progress[exact].status).toBe('reviewing');
+    expect(r.events.lapsed).not.toContain(exact);
   });
 });

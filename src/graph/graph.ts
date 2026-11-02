@@ -364,6 +364,35 @@ export function stepsBack(id: string, depth = 0): string[] {
 export const DEPENDENTS: Record<string, string[]> = Object.fromEntries(NODES.map((n) => [n.id, [] as string[]]));
 for (const n of NODES) for (const p of n.prereqs) DEPENDENTS[p.id].push(n.id);
 
+/**
+ * The skills a skill embeds (Math Academy's encompassings, extended across strands):
+ * everything it rests on, transitively through its prerequisite links, with the
+ * weight multiplied along the way and EMBED_DECAY per step; the strongest path counts.
+ * Like multiplication and addition: doing fuzzy matches well shows exact matches are
+ * there. Links weaker than EMBED_MIN in the end are left out.
+ */
+export const EMBED_DECAY = 0.9;
+export const EMBED_MIN = 0.25;
+const embedCache = new Map<string, Map<string, number>>();
+export function embedded(id: string): Map<string, number> {
+  const hit = embedCache.get(id);
+  if (hit) return hit;
+  const out = new Map<string, number>();
+  const visit = (at: string, w: number, depth: number) => {
+    if (depth > 8) return;
+    for (const p of NODE[at]?.prereqs ?? []) {
+      const pw = w * p.weight * EMBED_DECAY;
+      if (pw < EMBED_MIN || (out.get(p.id) ?? 0) >= pw) continue;
+      out.set(p.id, pw);
+      visit(p.id, pw, depth + 1);
+    }
+  };
+  visit(id, 1 / EMBED_DECAY, 0);
+  out.delete(id);
+  embedCache.set(id, out);
+  return out;
+}
+
 /** Friendly name with the band, e.g. "Main idea (grade 3)". */
 export function friendlyName(id: string) {
   const n = NODE[id];
