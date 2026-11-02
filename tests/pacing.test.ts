@@ -17,8 +17,7 @@ describe('a perfect reader', () => {
     expect(r.served.every((v) => v.correct)).toBe(true);
     for (const b of BANDS) expect(first[b], b).toBeGreaterThanOrEqual(0);
     for (let i = 1; i < BANDS.length; i++) expect(first[BANDS[i]]).toBeGreaterThan(first[BANDS[i - 1]]);
-    // About 44 since the one-sentence ladder (3 rungs of 5 right before T1); about 55 with
-    // the strand balance (grammar and other strands kept in step).
+    // T3 first appears at index 47, T7 at 280 with the expanded foundations and per-skill bars.
     expect(first.T3).toBeLessThanOrEqual(60);
     expect(first.T7).toBeLessThan(400);
   });
@@ -81,18 +80,18 @@ describe('reading load grows gradually (the grade 2 to 3 bridge)', () => {
     for (const lv of [4.5, 2.5]) expect(worstJump(runDays(makeLearner(lv, 101), 8, 20).served)).toBeLessThanOrEqual(LENGTH_FALLBACK + 1e-9);
   });
 
-  // 2.57 since the one-sentence ladder holds her on short items longer before T1.
+  // Measured worst jump: 1.625 with the expanded foundations and per-skill bars.
   it('even a perfect reader, who can run out of short enough items, stays within 3 times', () => {
     expect(worstJump(runDays(makeLearner(30, 7), 15, 40).served)).toBeLessThanOrEqual(3);
   });
 });
 
 describe('the length cap never closes a skill', () => {
-  // (Average readers, since foundational skills need 90%, often stay below T2 for 160
-  // questions: see the foundational-skills report. Strong readers show the cap opens.)
+  // Average readers can stay below T2 for 160 questions; strong readers show the cap opens.
   it('strong readers reach T2 within about two sessions (median of 20), all within 160 questions', () => {
     const firsts = Array.from({ length: 20 }, (_, i) => runDays(makeLearner(4.5, (i + 1) * 101), 8, 20).served.findIndex((v) => v.item.band === 'T2'));
     const sorted = firsts.map((f) => (f < 0 ? Infinity : f)).sort((a, b) => a - b);
+    // Measured middle index: 32; all 20 reach T2 within 160 questions.
     expect(sorted[10]).toBeLessThanOrEqual(40);
     expect(firsts.filter((f) => f < 0)).toHaveLength(0);
   }, 120_000);

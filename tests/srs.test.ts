@@ -7,7 +7,7 @@ import { embedded, gates, NODES } from '../src/graph/graph';
 
 const b = bank();
 // An ordinary (not foundational) skill: 5 right on 2 passages and 75% of her last 10.
-const node = 'infer.feelings-from-actions@T1';
+const node = 'infer.feelings-from-actions@T2';
 const items = b.byTarget.get(node)!;
 const byPassage = (n: number) => items.filter((i, k, all) => all.findIndex((j) => j.passageId === i.passageId) === k)[n];
 const high: Estimates = { [node]: { theta: 3, variance: 0.2, updatedAt: 0 } };

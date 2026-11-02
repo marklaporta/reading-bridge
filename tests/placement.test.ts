@@ -14,8 +14,8 @@ const high = (ids: string[]): Estimates => Object.fromEntries(ids.map((id) => [i
 
 describe('placement', () => {
   // An ordinary skill's chain (foundational skills, like literal understanding, are never placed).
-  const chain = ['infer.figure-out@T4', 'infer.figure-out@T3', 'infer.figure-out@T2'];
-  const items = b.byTarget.get('infer.figure-out@T4')!;
+  const chain = ['characters.traits-motives@T4', 'characters.traits-motives@T3', 'characters.traits-motives@T2'];
+  const items = b.byTarget.get('characters.traits-motives@T4')!;
   // One item per passage: all but one of the right answers needed come first.
   const distinct = items.filter((i, k) => items.findIndex((j) => j.passageId === i.passageId) === k);
   const before = distinct.slice(0, EVIDENCE.correct - 1);
@@ -48,7 +48,7 @@ describe('placement', () => {
       expect(bands).toBeLessThanOrEqual(PLACE_DEPTH);
     }
     // Nothing placed in another strand.
-    expect(placed.every((id) => id.startsWith('infer.'))).toBe(true);
+    expect(placed.every((id) => id.startsWith('characters.'))).toBe(true);
   });
 
   it('places nothing the model does not already expect, and nothing on a miss', () => {
@@ -79,12 +79,14 @@ describe('placement', () => {
 });
 
 describe('foundational skills are earned, never placed', () => {
-  it('a right answer on a harder literal question places no easier literal skill', () => {
-    const lit = ['details.key-details@T3', 'details.key-details@T2', 'details.find-stated@T1'];
-    const hard = b.byTarget.get('details.key-details@T3')!;
+  it.each([
+    ['details.key-details@T3', 'details.key-details@T2', 'details.find-stated@T1'],
+    ['infer.figure-out@T4', 'infer.figure-out@T3', 'infer.figure-out@T2'],
+  ])('right answers on %s place no easier foundational skill', (...chain) => {
+    const hard = b.byTarget.get(chain[0])!;
     const distinct = hard.filter((i, k) => hard.findIndex((j) => j.passageId === i.passageId) === k);
     let p: ProgressMap = {};
-    for (const i of distinct.slice(0, 8)) p = applyAnswer(p, i, true, T0, high(lit), b).progress;
+    for (const i of distinct.slice(0, 8)) p = applyAnswer(p, i, true, T0, high(chain), b).progress;
     expect(Object.entries(p).filter(([, x]) => x.placedAt !== undefined).map(([id]) => id)).toEqual([]);
   });
 });

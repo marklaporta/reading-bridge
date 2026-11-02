@@ -3,10 +3,10 @@
 // served before exact matches are developed, and what builds on them waits if they slip.
 import { describe, expect, it } from 'vitest';
 import { bank } from '../src/engine/items';
-import { applyAnswer, EVIDENCE, gatesHeld, RECORD_P_FOUNDATION, type ProgressMap } from '../src/engine/srs';
-import { bandIndex, embedded, FOUNDATIONAL, NODES } from '../src/graph/graph';
+import { applyAnswer, EVIDENCE, gatesHeld, satisfied, type ProgressMap } from '../src/engine/srs';
+import { bandIndex, embedded, FOUNDATIONAL, NODE, NODES } from '../src/graph/graph';
 import { emptyLearner, recordAnswer } from '../src/engine/learner';
-import { candidates, nextBlock, type SessionContext } from '../src/engine/scheduler';
+import { candidates, NEW_P, nextBlock, type SessionContext } from '../src/engine/scheduler';
 import { makeLearner, runDays } from './helpers/sim';
 
 const b = bank();
@@ -64,7 +64,7 @@ describe('exact word matches come first', () => {
         expect(right.length, `${level}/${seed}`).toBeGreaterThanOrEqual(EVIDENCE.correct);
         expect(new Set(right.map((v) => v.item.passageId)).size).toBeGreaterThanOrEqual(2);
         const last10 = before.slice(-10);
-        expect(last10.filter((v) => v.correct).length / last10.length, `${level}/${seed}`).toBeGreaterThanOrEqual(RECORD_P_FOUNDATION);
+        expect(last10.filter((v) => v.correct).length / last10.length, `${level}/${seed}`).toBeGreaterThanOrEqual(0.9);
         expect(before.some((v) => v.events?.developed.includes(EXACT)), `${level}/${seed}`).toBe(true);
       }
   });
@@ -100,6 +100,70 @@ describe('exact word matches come first', () => {
 });
 
 describe('foundational skills (graph.ts FOUNDATIONAL)', () => {
+  it('only the three T0 rungs use 90%; every other foundation uses 85%', () => {
+    const rungs = ['details.exact-match@T0', 'details.fuzzy-match@T0', 'details.distractors@T0'];
+    expect(NODES.filter((n) => n.foundationBar === 0.9).map((n) => n.id)).toEqual(rungs);
+    for (const n of NODES) expect(n.foundationBar, n.id).toBe(n.foundational ? rungs.includes(n.id) ? 0.9 : 0.85 : undefined);
+    const additions = {
+      'infer.figure-out': ['T2', 'T3', 'T4', 'T5'],
+      'infer.strongest-inference': ['T5', 'T6'],
+      'pov.author-purpose': ['T6'],
+      'central.main-idea': ['T2', 'T6'],
+      'sentences.linking-words': ['T6'],
+      'details.across-paragraphs': ['T3'],
+      'conventions.commas': ['T2', 'T3'],
+      'infer.feelings-from-actions': ['T1'],
+      'characters.sequence-cause': ['T2'],
+    };
+    for (const [step, bands] of Object.entries(additions)) expect(NODES.filter((n) => n.foundational && `${n.strand}.${n.step}` === step).map((n) => n.band), step).toEqual(bands);
+  });
+
+  it('develops each foundation at its own bar over both the full record and the last 10', () => {
+    const T = Date.UTC(2026, 0, 5);
+    for (const n of NODES.filter((n) => n.foundational && n.available)) {
+      const item = b.byTarget.get(n.id)![0];
+      const fresh = applyAnswer({}, item, true, T, {}, b).progress[n.id];
+      for (const right of [16, 17, 18]) {
+        const record = Array.from({ length: 20 }, (_, i) => i >= 20 - right);
+        const progress: ProgressMap = { [n.id]: { ...fresh, correct: right, passages: ['a', 'b'], record, probePassed: true, probedAt: T } };
+        const meetsBar = right / 20 >= n.foundationBar!;
+        expect(satisfied(n.id, progress, {}, b, T), `${n.id}: ${right}/20`).toBe(meetsBar);
+        // Replay the final right answer through development, with the same resulting record.
+        const before = { [n.id]: { ...progress[n.id], correct: right - 1, record: record.slice(0, -1) } };
+        expect(applyAnswer(before, item, true, T + 1, {}, b).events.developed.includes(n.id), `${n.id}: ${right}/20`).toBe(meetsBar);
+      }
+      const recentMisses = [...Array<boolean>(17).fill(true), false, false, false];
+      const progress: ProgressMap = { [n.id]: { ...fresh, correct: 17, passages: ['a', 'b'], record: recentMisses } };
+      expect(satisfied(n.id, progress, {}, b, T), `${n.id}: 7/10 recently`).toBe(false);
+    }
+  });
+
+  it('pitches new work at each foundation bar, including when its gateway priority is boosted', () => {
+    const T = Date.UTC(2026, 0, 5);
+    const full: ProgressMap = Object.fromEntries(NODES.filter((n) => n.available).map((n) => {
+      const p = applyAnswer({}, b.byTarget.get(n.id)![0], true, T, {}, b).progress[n.id];
+      return [n.id, { ...p, status: 'reviewing', correct: 20, passages: ['a', 'b'], due: T + 86_400_000 }];
+    }));
+    for (const n of NODES.filter((n) => n.available)) {
+      const progress: ProgressMap = { ...full, [n.id]: { ...full[n.id], status: 'developing', correct: 1, record: [true] } };
+      const cs = candidates({ ...emptyLearner(), progress }, b, T).filter((c) => c.node === n.id && c.mode === 'new' && !c.probe);
+      expect(cs, n.id).toHaveLength(1);
+      expect(cs[0].pTarget, n.id).toBe(n.foundationBar ?? NEW_P);
+    }
+    const id = 'details.key-details@T2';
+    const progress: ProgressMap = { ...full, [id]: { ...full[id], status: 'developing', correct: 1, record: [true] } };
+    delete progress['details.key-details@T3'];
+    const gateway = candidates({ ...emptyLearner(), progress }, b, T).find((c) => c.node === id && c.mode === 'new' && !c.probe)!;
+    expect(gateway.priority).toBeGreaterThan(0.6 + 0.1 * bandIndex(NODE[id].band));
+    expect(gateway.pTarget).toBe(0.85);
+  });
+
+  it('no two foundational skills embed each other', () => {
+    const foundations = NODES.filter((n) => n.foundational);
+    for (const [i, a] of foundations.entries())
+      for (const other of foundations.slice(i + 1)) expect(embedded(a.id).has(other.id) && embedded(other.id).has(a.id), `${a.id} / ${other.id}`).toBe(false);
+  });
+
   it('each blocks every skill that embeds it, at its band or above, until it is developed', () => {
     const T = Date.UTC(2026, 0, 5);
     const all = NODES.filter((n) => n.available);
@@ -120,6 +184,10 @@ describe('foundational skills (graph.ts FOUNDATIONAL)', () => {
   });
 
   it('every listed step names a real skill', () => {
-    for (const f of FOUNDATIONAL) expect(NODES.some((n) => `${n.strand}.${n.step}` === f.step), f.step).toBe(true);
+    expect(new Set(FOUNDATIONAL.map((f) => f.step)).size).toBe(FOUNDATIONAL.length);
+    for (const f of FOUNDATIONAL) {
+      expect(NODES.some((n) => `${n.strand}.${n.step}` === f.step), f.step).toBe(true);
+      expect(f.why.length, f.step).toBeGreaterThan(0);
+    }
   });
 });

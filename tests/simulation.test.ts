@@ -23,7 +23,7 @@ describe('simulation', () => {
     expect(mean(ps)).toBeLessThan(0.85);
   });
 
-  // 0.829 once the length cap stopped holding average readers off T2 (more first tries at harder text).
+  // Measured mean: 0.8729 with the expanded foundations and per-skill bars.
   it('sessions land at 82 to 88% on average', () => {
     const accs = results.flatMap((r) =>
       r.runs.flatMap((x) => Array.from({ length: 8 }, (_, d) => x.served.slice(d * 20, d * 20 + 20)).filter((s) => s.length).map((s) => s.filter((q) => q.correct).length / s.length)),
@@ -56,10 +56,9 @@ describe('simulation', () => {
     // questions, so each learner only has to get there within the first session or so.
     const strong = results.find((r) => r.name === 'strong')!;
     const firsts = strong.runs.map((x) => x.served.findIndex((s) => s.item.band === 'T3')).map((f) => (f < 0 ? Infinity : f));
-    // Since literal understanding is foundational (90% to develop) one of three can stay on
-    // T2 literal questions for 160; the other two get there within about six sessions.
+    // Measured first indices: 41, 40, 43 with the 85% literal-understanding bar.
     expect([...firsts].sort((a, b) => a - b)[0]).toBeLessThanOrEqual(50);
-    expect([...firsts].sort((a, b) => a - b)[1]).toBeLessThanOrEqual(120);
+    expect([...firsts].sort((a, b) => a - b)[1]).toBeLessThanOrEqual(50);
   });
 
   it('a weak reader stays on easy texts', () => {

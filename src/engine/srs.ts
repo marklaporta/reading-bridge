@@ -93,11 +93,10 @@ export const RECORD = 10;
 export const RECORD_P = 0.75;
 /**
  * Foundational skills (graph.ts FOUNDATIONAL): everything later embeds them, so they need
- * RECORD_P_FOUNDATION (90%) on her last answers, and two misses on items that embed one
+ * their own bar on her last answers, and two misses on items that embed one
  * strongly, within EMBED_MISS_WINDOW, count as a failed review of it.
  */
 const foundational = (id: string) => !!NODE[id]?.foundational;
-export const RECORD_P_FOUNDATION = 0.9;
 /** How many answers a foundation's record looks back over, and how many it needs at least. */
 export const FOUNDATION_RECORD = 20;
 export const FOUNDATION_MIN_RECORD = 5;
@@ -138,10 +137,11 @@ const enoughEvidence = (p: NodeProgress, bank: Bank, id: string) => {
   const r = p.record ?? [];
   if (!enoughAnswers(p, bank, id)) return false;
   const share = (xs: boolean[]) => xs.filter(Boolean).length / xs.length;
-  // A foundation: 90% over her last 20 answers (at least 10), and over the last 10 too, so
+  // A foundation: its bar over her last 20 answers (at least 5), and over the last 10 too, so
   // a lucky run doesn't carry a reader who is right 60 or 70% of the time.
-  // (A full record of RECORD answers, or as many as the skill has questions: a thin one can't trap her.)
-  if (foundational(id)) return r.length >= Math.min(FOUNDATION_MIN_RECORD, bank.byTarget.get(id)?.length ?? RECORD) && share(r) >= RECORD_P_FOUNDATION && share(r.slice(-RECORD)) >= RECORD_P_FOUNDATION;
+  // (Or as many answers as the skill has questions: a thin one can't trap her.)
+  const bar = NODE[id]?.foundationBar;
+  if (bar !== undefined) return r.length >= Math.min(FOUNDATION_MIN_RECORD, bank.byTarget.get(id)?.length ?? RECORD) && share(r) >= bar && share(r.slice(-RECORD)) >= bar;
   const last = r.slice(-RECORD);
   return last.length >= Math.min(RECORD, evidenceNeed(bank, id).correct) && share(last) >= RECORD_P;
 };

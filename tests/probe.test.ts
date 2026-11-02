@@ -61,12 +61,9 @@ describe('placement probe', () => {
     expect(NODE[id!].step === 'find-stated' || NODE[id!].step === 'key-details').toBe(true);
   });
 
-  // About 9 before the evidence rule (2 right could open a band); about 34 at 5 right on 2
-  // passages; about 45 with the one-sentence ladder.
   it('a strong reader reaches grade 3 texts in about 50 questions (median of 9 learners)', () => {
     const firsts = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((s) => runDays(makeLearner(4.5, s * 101), 3, 20).served.findIndex((v) => v.item.band === 'T3'));
-    // 5 of 9 within 60 questions since literal understanding is foundational (90% to develop):
-    // a strong reader at about 87% on T2 literal questions stays on them.
+    // Measured: 7 of 9 within 60 questions, median index 43 with the 85% literal-understanding bar.
     expect(firsts.filter((f) => f >= 0).length).toBeGreaterThanOrEqual(5);
     expect(median(firsts.map((f) => (f < 0 ? Infinity : f)))).toBeLessThanOrEqual(55);
   });
