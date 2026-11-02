@@ -8,7 +8,7 @@ import { FABLES, FIGURED, SAID, type Fable, type PassageQuestion, type PassageSt
 import { LONG_TEXTS, type LongText } from './longtexts';
 import { FACTS, factQuestions, type FactPassage } from './nonfiction';
 import { PAIRS, type Pair, type PairQuestion } from './pairs';
-import type { Choice, Question, Sentence } from './types';
+import type { Choice, SingleQuestion as Question, Sentence } from './types';
 import variants from './variants.json';
 
 type TextKind = 'fable' | 'fact' | 'long';

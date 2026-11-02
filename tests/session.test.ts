@@ -1,3 +1,4 @@
+import { wrongAnswer } from './helpers/answers';
 import { describe, expect, it } from 'vitest';
 import { bank } from '../src/engine/items';
 import { expectedSeconds, isRapid, rapidFloorSeconds, wpmAt } from '../src/engine/expected-time';
@@ -36,7 +37,7 @@ class MemStorage {
 function answer(app: AppState, right: boolean, at: number, secs?: number) {
   const item = currentItem(app.session, b)!;
   const ms = (secs ?? currentExpected(app.session!, b)) * 1000;
-  const choice = right ? item.question.answer : (item.question.answer + 1) % item.question.choices.length;
+  const choice = right ? item.question.answer : wrongAnswer(item.question);
   let r = pick(dismissTip(app), choice, ms, at, b);
   if (!right) r = pick(r.app, item.question.answer, ms, at, b);
   return advance(r.app, at, b);

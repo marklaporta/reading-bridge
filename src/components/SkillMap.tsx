@@ -521,6 +521,7 @@ function NodePanel({ id, app, status, look, onSelect, onClose }: { id: string; a
           <h3>Example question</h3>
           <p className="example-text">{example.question.sentences.filter((s) => !s.role).map((s) => s.text.replace(/\*\*/g, '')).join(' ').slice(0, 180)}…</p>
           <p className="example-prompt">{example.question.prompt}</p>
+          {Array.isArray(example.question.answer) && <p>Choose two.</p>}
           <ul>
             {example.question.choices.map((c) => (
               <li key={c.text}>{c.text}</li>

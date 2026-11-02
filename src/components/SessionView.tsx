@@ -5,6 +5,7 @@ import { advance, activityRef, currentExpected, currentItem, dismissTip, nudgeNo
 import { friendlyName, NODE } from '../graph/graph';
 import { timeback } from '../timeback/mock';
 import { hintFor, Passage, Ring } from './Passage';
+import { QuestionChoices } from './QuestionChoices';
 
 const AUTO_NEXT_MS = 1100;
 
@@ -102,7 +103,7 @@ export function SessionView({ app, onChange, onEnd }: Props) {
   // Dev-only hook so automated browser tests can answer correctly.
   if (import.meta.env.DEV) Object.assign(window as object, { __answer: q.answer, __expected: currentExpected(s, b) });
 
-  const choose = (i: number) => {
+  const choose = (i: number | number[]) => {
     const now = Date.now();
     const ms = now - shownAt.current;
     const withTime = tick(latest.current, timer.current?.focusedSeconds ?? focused, now);
@@ -161,16 +162,7 @@ export function SessionView({ app, onChange, onEnd }: Props) {
           <section className="question" aria-label="Question">
             <h2 className="pane-label">Question</h2>
             <p className="prompt">{q.prompt}</p>
-            <div className="choices">
-              {q.choices.map((c, i) => {
-                const state = block.solved && i === q.answer ? 'right' : block.wrongPicks.includes(i) ? 'wrong' : '';
-                return (
-                  <button key={c.text} className={`choice ${state}`} onClick={() => choose(i)} disabled={block.solved || block.wrongPicks.includes(i)}>
-                    {c.text}
-                  </button>
-                );
-              })}
-            </div>
+            <QuestionChoices key={item.id} q={q} solved={block.solved} wrongPicks={block.wrongPicks} checkedPicks={block.checkedPicks} onCheck={choose} />
             {missed && !block.solved && (
               <div className="feedback try" role="status">
                 <strong>Not quite.</strong> {hintFor(q.choices[block.wrongPicks[block.wrongPicks.length - 1]], q)}

@@ -110,7 +110,7 @@ export function skillP(e: NodeEstimate, b: number) {
 
 /** Chance she gets the item right (first try), from every skill it demands. */
 export function predict(est: Estimates, item: Pick<Item, 'skills' | 'question'>, now = 0): number {
-  const g = guessRate(item as Item);
+  const g = guessRate(item);
   let q = 1;
   for (const t of item.skills) q *= Math.pow(skillP(estimate(est, t.node, now), t.b), t.weight);
   return g + (1 - g) * q;
@@ -137,7 +137,7 @@ export function update(est: Estimates, item: Pick<Item, 'skills' | 'question'>, 
   const predicted = predict(est, item, now);
   const blame = blameShares(est, item.skills, now);
   if (evidence <= 0) return { estimates: est, predicted, blame };
-  const g = guessRate(item as Item);
+  const g = guessRate(item);
   const sig = item.skills.map((t) => sigma(estimate(est, t.node, now).theta - t.b));
   const q = item.skills.reduce((acc, t, i) => acc * Math.pow(sig[i], t.weight), 1);
   const p = g + (1 - g) * q;

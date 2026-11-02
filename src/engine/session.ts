@@ -10,6 +10,7 @@ import { emptyLearner, recordAnswer, type LearnerState } from './learner';
 import { eased, nextBlock, type Mode, type Planned, type SessionContext, type Source } from './scheduler';
 import { DAY, dueBy, highestBandWorked, RULES_VERSION, statuses, type Status } from './srs';
 import { sessionXp, type SessionXp } from './xp';
+import { answerIndices, isCorrect, validPick } from '../content/types';
 
 export const MINUTE_CHOICES = [5, 10, 15, 20, 25] as const;
 export const DEFAULT_MINUTES = 15;
@@ -39,6 +40,8 @@ export interface BlockState {
   index: number;
   /** Wrong picks on the current question (after the first one is recorded). */
   wrongPicks: number[];
+  /** Last checked pair, for choose-two feedback (also survives a reload). */
+  checkedPicks?: number[];
   solved: boolean;
   /** Whether easing was on when the block was planned: crossing the line re-plans the rest. */
   eased?: boolean;
@@ -177,18 +180,19 @@ export interface PickResult {
 }
 
 /**
- * She picked a choice. The first pick on a question is her answer: it updates the
+ * She picked a choice or checked a pair. The first submission is her answer: it updates the
  * model and is saved straight away. Later picks only finish the question.
  * `msReading` is the time since the passage first appeared (defaults to `msSinceShown`):
  * it decides a rapid guess, so time spent on earlier questions counts as reading.
  */
-export function pick(app: AppState, choice: number, msSinceShown: number, now: number, b = bank(), msReading = msSinceShown): PickResult {
+export function pick(app: AppState, choice: number | readonly number[], msSinceShown: number, now: number, b = bank(), msReading = msSinceShown): PickResult {
   const s = app.session!;
   const block = s.block!;
   const item = currentItem(s, b)!;
   const planned = block.items[block.index];
-  const right = choice === item.question.answer;
-  if (block.solved || block.wrongPicks.includes(choice)) return { app, right: false, xp: 0 };
+  const picks = typeof choice === 'number' ? [choice] : [...choice];
+  const right = isCorrect(item.question, choice);
+  if (block.solved || !validPick(item.question, choice) || picks.some((i) => block.wrongPicks.includes(i))) return { app, right: false, xp: 0 };
   const first = block.wrongPicks.length === 0 && !s.answers.some((a) => a.itemId === item.id);
   let next: AppState = app;
   let xp = 0;
@@ -225,7 +229,11 @@ export function pick(app: AppState, choice: number, msSinceShown: number, now: n
   }
   const ns = next.session!;
   return {
-    app: { ...next, session: { ...ns, lastActiveAt: now, block: { ...ns.block!, solved: right, wrongPicks: right ? ns.block!.wrongPicks : [...ns.block!.wrongPicks, choice] } } },
+    app: { ...next, session: { ...ns, lastActiveAt: now, block: {
+      ...ns.block!, solved: right,
+      checkedPicks: Array.isArray(item.question.answer) ? picks : undefined,
+      wrongPicks: [...ns.block!.wrongPicks, ...picks.filter((i) => !answerIndices(item.question).includes(i))],
+    } } },
     right,
     xp,
   };
@@ -250,7 +258,7 @@ export function advance(app: AppState, now: number, b = bank()): { app: AppState
   // block (not yet shown, so free to be chosen again) is planned afresh on the new side.
   const crossed = block && block.eased !== undefined && eased(contextOf({ ...s, block: undefined })) !== block.eased;
   if (block && block.index + 1 < block.items.length && !crossed) {
-    const ns = withTip(app, { ...s, lastActiveAt: now, block: { ...block, index: block.index + 1, wrongPicks: [], solved: false } }, b);
+    const ns = withTip(app, { ...s, lastActiveAt: now, block: { ...block, index: block.index + 1, wrongPicks: [], checkedPicks: undefined, solved: false } }, b);
     return { app: { ...app, session: ns }, done: false };
   }
   const ns = plan(app, { ...s, lastActiveAt: now, block: undefined }, now, b);
