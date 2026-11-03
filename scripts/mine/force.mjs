@@ -19,7 +19,7 @@ if (!repo) {
 }
 const { NODES } = await import(pathToFileURL(path.join(repo, 'src/graph/graph.ts')).href);
 const MINED = path.join(repo, 'src/content/mined');
-const BANDS = ['T0', 'T1', 'T2', 'T3', 'T4'];
+const BANDS = ['T0', 'T1', 'T2', 'T3', 'T4', 'T5'];
 const ALL = Object.fromEntries(BANDS.map((b) => [b, JSON.parse(fs.readFileSync(path.join(MINED, `${b}.json`), 'utf8')).passages]));
 const items = JSON.parse(fs.readFileSync(path.join(MINED, 'items.json'), 'utf8')).items;
 
@@ -70,7 +70,9 @@ const TARGETS = [
   ['details.across-paragraphs@T3', 24, (p) => paras(p) >= 4, (s, p) => paras(p)],
   ['structure.paragraph-roles@T3', 24, (p) => paras(p) >= 3, (s, p) => paras(p) + (nonfiction(p) ? 3 : 0)],
   // (2) Near-open skills.
-  ['central.retell@T1', 16, (p) => story(p), (s) => count(/\b(then|next|at last|after|when|first)\b/gi, s)],
+  ['central.retell@T1', 48, (p) => story(p), (s) => count(/\b(then|next|at last|after|when|first)\b/gi, s)],
+  // Top-up (2026-11-02): main idea at T5 closed under 8 real items.
+  ['central.main-idea@T5', 100, (p) => p.paragraphs.length >= 2, (s, p) => p.paragraphs.length + count(/\b(most|important|because|therefore|so|chief|main)\b/gi, s)],
   ['characters.sequence@T3', 16, (p) => story(p), (s) => count(/\b(then|next|at last|after|when|first|before)\b/gi, s)],
   ['characters.sequence@T4', 16, (p) => story(p), (s) => count(/\b(then|next|at last|after|when|first|before)\b/gi, s)],
   ['infer.predict@T3', 16, (p) => story(p), (s) => count(/\b(would|will|going to|tomorrow|next|decided|plan)\b/gi, s)],

@@ -2,7 +2,7 @@
  "id": "mother-west-winds-children-t1-005",
  "band": "T1",
  "force": [
-  "words.same-meaning@T1"
+  "central.retell@T1"
  ],
  "previous": [
   {
@@ -569,6 +569,106 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T1",
+      "evidence": [
+       "s3"
+      ],
+      "why": "'Grasp' is a less common word, and here it means a hold or grip that Bowser has on the hound's prey."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T1",
+      "prompt": "Which word means the same as \"grasp\" here?",
+      "answer": "grip",
+      "lures": [
+       [
+        "understand",
+        "plausible"
+       ],
+       [
+        "chase",
+        "plausible"
+       ],
+       [
+        "wish",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "Sentence 3 says she slipped out of his grasp, so grasp means his grip on her."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "grip",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "contextDecides": true,
+      "commonLurePlausible": true,
+      "definitionConfirmed": true,
+      "lures": [
+       {
+        "choice": "wish",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "chase",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "understand",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Here 'grasp' is a noun meaning a hold. 'Slip out of his grasp' shows he is trying to catch her. 'Understand' is the common verb sense and works as a lure, and 'chase' fits the scene. Only 'grip' fits the sentence."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mother-west-winds-children-t1-005#0",
+     "choice": "grip",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -578,50 +678,56 @@
   },
   "skills": [
    {
-    "skill": "words.same-meaning@T1",
+    "skill": "central.retell@T1",
     "evidence": [
+     "s1",
+     "s2",
      "s3"
     ],
-    "why": "'Grasp' is a less common word, and here it means a hold or grip that Bowser has on the hound's prey."
+    "why": "The passage gives three clear events in order."
    }
   ],
   "questions": [
    {
-    "skill": "words.same-meaning@T1",
-    "prompt": "Which word means the same as \"grasp\" here?",
-    "answer": "grip",
+    "skill": "central.retell@T1",
+    "prompt": "Which order is right?",
+    "answer": "Bowser chases; she acts tired, escapes.",
     "lures": [
      [
-      "understand",
-      "plausible"
+      "She acts tired, escapes; Bowser chases.",
+      "close"
      ],
      [
-      "chase",
-      "plausible"
+      "Bowser chases; she escapes, acts tired.",
+      "close"
      ],
      [
-      "wish",
-      "plausible"
+      "Bowser chases; she acts tired, stops.",
+      "half-right"
      ]
     ],
     "evidence": [
+     "s1",
+     "s2",
      "s3"
     ],
     "kind": "stated",
-    "explain": "Sentence 3 says she slipped out of his grasp, so grasp means his grip on her."
+    "explain": "Bowser starts after her, she pretends to be tired, and she keeps slipping away."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "low"
   },
   "reviewer": {
-   "model": "sonnet",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
   }
  },
  "review": {
@@ -630,31 +736,30 @@
   "questions": [
    {
     "n": 1,
-    "choice": "grip",
+    "choice": "Bowser chases; she acts tired, escapes.",
     "evidence": [
+     "s1",
+     "s2",
      "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
-    "contextDecides": true,
-    "commonLurePlausible": true,
-    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "wish",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "chase",
+      "choice": "Bowser chases; she escapes, acts tired.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "understand",
+      "choice": "Bowser chases; she acts tired, stops.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "She acts tired, escapes; Bowser chases.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Here 'grasp' is a noun meaning a hold. 'Slip out of his grasp' shows he is trying to catch her. 'Understand' is the common verb sense and works as a lure, and 'chase' fits the scene. Only 'grip' fits the sentence."
+    "note": "Only the selected choice follows the text's order. Here, 'escapes' means slipping out of Bowser's grasp."
    }
   ]
  },
@@ -662,10 +767,11 @@
  "noPassage": [
   {
    "id": "mother-west-winds-children-t1-005#0",
-   "choice": "grip",
-   "confidence": 0.6,
+   "choice": "Bowser chases; she acts tired, escapes.",
+   "confidence": 0.55,
    "model": {
-    "model": "haiku",
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

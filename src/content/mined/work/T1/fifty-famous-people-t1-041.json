@@ -1,6 +1,9 @@
 {
  "id": "fifty-famous-people-t1-041",
  "band": "T1",
+ "force": [
+  "central.retell@T1"
+ ],
  "previous": [
   {
    "writer": {
@@ -232,6 +235,233 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T1",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The passage directly states what the character let go of in a clear, simple sentence."
+     },
+     {
+      "skill": "characters.sequence@T1",
+      "evidence": [
+       "s2",
+       "s3"
+      ],
+      "why": "The passage shows two clear actions in order: first he lets go of the fox (s2), then he widens the passageway (s3)."
+     },
+     {
+      "skill": "sentences.who-or-what@T1",
+      "evidence": [
+       "s2"
+      ],
+      "why": "The pronoun 'it' appears immediately after 'the fox' is mentioned, making the reference clear."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T1",
+      "prompt": "What did he let go?",
+      "answer": "the fox",
+      "lures": [
+       [
+        "the passageway",
+        "word-match"
+       ],
+       [
+        "the rope",
+        "plausible"
+       ],
+       [
+        "a bird",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "The text says he let go of the fox."
+     },
+     {
+      "skill": "characters.sequence@T1",
+      "prompt": "What did he do first?",
+      "answer": "He let the fox go",
+      "lures": [
+       [
+        "He widened the passageway",
+        "opposite"
+       ],
+       [
+        "The fox ran out",
+        "other-character"
+       ],
+       [
+        "He found the fox",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "He let the fox go before he widened the passageway."
+     },
+     {
+      "skill": "sentences.who-or-what@T1",
+      "prompt": "What is 'it' in the story?",
+      "answer": "the fox",
+      "lures": [
+       [
+        "the passageway",
+        "word-match"
+       ],
+       [
+        "the cage",
+        "plausible"
+       ],
+       [
+        "his hand",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "The fox ran out right after he let go, so 'it' is the fox."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "the fox",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "a bird",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "the rope",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "the passageway",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "He let the fox go",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He found the fox",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The fox ran out",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He widened the passageway",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'He found the fox' is not stated in text at all, could confuse but is clearly not first per sequence shown"
+     },
+     {
+      "n": 3,
+      "choice": "the fox",
+      "evidence": [
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "the cage",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "the passageway",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "his hand",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "fifty-famous-people-t1-041#0",
+     "choice": "the fox",
+     "confidence": 0.15,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fifty-famous-people-t1-041#1",
+     "choice": "He found the fox",
+     "confidence": 0.25,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "fifty-famous-people-t1-041#2",
+     "choice": "the fox",
+     "confidence": 0.15,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -241,112 +471,54 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T1",
-    "evidence": [
-     "s2"
-    ],
-    "why": "The passage directly states what the character let go of in a clear, simple sentence."
-   },
-   {
-    "skill": "characters.sequence@T1",
+    "skill": "central.retell@T1",
     "evidence": [
      "s2",
      "s3"
     ],
-    "why": "The passage shows two clear actions in order: first he lets go of the fox (s2), then he widens the passageway (s3)."
-   },
-   {
-    "skill": "sentences.who-or-what@T1",
-    "evidence": [
-     "s2"
-    ],
-    "why": "The pronoun 'it' appears immediately after 'the fox' is mentioned, making the reference clear."
+    "why": "The passage gives two main events in a clear order."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T1",
-    "prompt": "What did he let go?",
-    "answer": "the fox",
+    "skill": "central.retell@T1",
+    "prompt": "Which order?",
+    "answer": "The fox leaves; he widens the passage.",
     "lures": [
      [
-      "the passageway",
-      "word-match"
+      "He widens the passage; then the fox leaves.",
+      "reversed"
      ],
      [
-      "the rope",
+      "He catches the fox, then rests.",
       "plausible"
      ],
      [
-      "a bird",
-      "plausible"
+      "He releases the fox, then rests.",
+      "half-right"
      ]
     ],
     "evidence": [
-     "s2"
+     "s2",
+     "s3"
     ],
     "kind": "stated",
-    "explain": "The text says he let go of the fox."
-   },
-   {
-    "skill": "characters.sequence@T1",
-    "prompt": "What did he do first?",
-    "answer": "He let the fox go",
-    "lures": [
-     [
-      "He widened the passageway",
-      "opposite"
-     ],
-     [
-      "The fox ran out",
-      "other-character"
-     ],
-     [
-      "He found the fox",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "He let the fox go before he widened the passageway."
-   },
-   {
-    "skill": "sentences.who-or-what@T1",
-    "prompt": "What is 'it' in the story?",
-    "answer": "the fox",
-    "lures": [
-     [
-      "the passageway",
-      "word-match"
-     ],
-     [
-      "the cage",
-      "plausible"
-     ],
-     [
-      "his hand",
-      "plausible"
-     ]
-    ],
-    "evidence": [
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "The fox ran out right after he let go, so 'it' is the fox."
+    "explain": "The fox runs out before he begins making the passage wider."
    }
   ]
  },
- "graphVersion": 2,
+ "vocabPolicy": 1,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "low"
   },
   "reviewer": {
-   "model": "sonnet",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
   }
  },
  "review": {
@@ -355,78 +527,29 @@
   "questions": [
    {
     "n": 1,
-    "choice": "the fox",
+    "choice": "The fox leaves; he widens the passage.",
     "evidence": [
-     "s2"
+     "s2",
+     "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "a bird",
-      "obviousWithoutReading": true
+      "choice": "He releases the fox, then rests.",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "the rope",
-      "obviousWithoutReading": true
+      "choice": "He catches the fox, then rests.",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "the passageway",
+      "choice": "He widens the passage; then the fox leaves.",
       "obviousWithoutReading": false
      }
     ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "He let the fox go",
-    "evidence": [
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He found the fox",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "The fox ran out",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He widened the passageway",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": "'He found the fox' is not stated in text at all, could confuse but is clearly not first per sequence shown"
-   },
-   {
-    "n": 3,
-    "choice": "the fox",
-    "evidence": [
-     "s2"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "the cage",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "the passageway",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "his hand",
-      "obviousWithoutReading": true
-     }
-    ],
-    "note": ""
+    "note": "Only the selected choice retells the events in the stated order. The short prompt and choices are suitable for this age."
    }
   ]
  },
@@ -434,28 +557,11 @@
  "noPassage": [
   {
    "id": "fifty-famous-people-t1-041#0",
-   "choice": "the fox",
-   "confidence": 0.15,
+   "choice": "He widens the passage; then the fox leaves.",
+   "confidence": 0.55,
    "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "fifty-famous-people-t1-041#1",
-   "choice": "He found the fox",
-   "confidence": 0.25,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "fifty-famous-people-t1-041#2",
-   "choice": "the fox",
-   "confidence": 0.15,
-   "model": {
-    "model": "haiku",
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

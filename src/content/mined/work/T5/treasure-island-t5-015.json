@@ -1,6 +1,9 @@
 {
  "id": "treasure-island-t5-015",
  "band": "T5",
+ "force": [
+  "central.main-idea@T5"
+ ],
  "previous": [
   {
    "writer": {
@@ -246,6 +249,238 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.key-details@T5",
+      "evidence": [
+       "s9"
+      ],
+      "why": "The doctor states a precise number of shots fired on his side, giving a clear factual detail to ask about."
+     },
+     {
+      "skill": "details.across-paragraphs@T5",
+      "evidence": [
+       "s9",
+       "s15",
+       "s16"
+      ],
+      "why": "The reader must combine the doctor's count with the squire's and Gray's counts from a different paragraph to see which direction had the most shots."
+     },
+     {
+      "skill": "characters.sequence-cause@T5",
+      "evidence": [
+       "s17",
+       "s19"
+      ],
+      "why": "The text gives a clear cause (uneven shot counts suggesting the main attack would come from the north) and effect (the captain's reasoning for keeping his defenses unchanged)."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.key-details@T5",
+      "prompt": "According to the text, how many shots were fired on Dr. Livesey's side of the stockade?",
+      "answer": "Three shots were fired.",
+      "lures": [
+       [
+        "Seven shots were fired.",
+        "other-character"
+       ],
+       [
+        "Two shots were fired.",
+        "close"
+       ],
+       [
+        "Nine shots were fired.",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s9"
+      ],
+      "kind": "stated",
+      "explain": "Dr. Livesey says plainly, 'Three shots were fired on this side.'"
+     },
+     {
+      "skill": "details.across-paragraphs@T5",
+      "prompt": "Combining the doctor's report with the squire's and Gray's counts, from which direction did the attack mainly come?",
+      "answer": "From the north",
+      "lures": [
+       [
+        "From the east",
+        "word-match"
+       ],
+       [
+        "From the west",
+        "other-character"
+       ],
+       [
+        "From the south",
+        "not-in-text"
+       ]
+      ],
+      "evidence": [
+       "s9",
+       "s15",
+       "s16"
+      ],
+      "kind": "inferred",
+      "explain": "The doctor counted three shots on his side, while many more (seven to nine) came from the north, showing that side had the heaviest fire."
+     },
+     {
+      "skill": "characters.sequence-cause@T5",
+      "prompt": "Why did Captain Smollett keep his defense plan the same even though most shots seemed to come from one direction?",
+      "answer": "He feared the mutineers could use any weak point to attack if he left it unguarded.",
+      "lures": [
+       [
+        "He believed the doctor had miscounted the shots.",
+        "not-in-text"
+       ],
+       [
+        "He wanted to surprise the pirates with a counterattack.",
+        "plausible"
+       ],
+       [
+        "He thought the attack from the north was fake.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s19"
+      ],
+      "kind": "stated",
+      "explain": "The text says he argued that if the mutineers crossed the stockade, they would take any unprotected loophole and shoot the defenders down."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Three shots were fired.",
+      "evidence": [
+       "s9"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Seven shots were fired.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Two shots were fired.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Nine shots were fired.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 2,
+      "choice": "From the north",
+      "evidence": [
+       "s15",
+       "s17"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "From the east",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "From the west",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "From the south",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     },
+     {
+      "n": 3,
+      "choice": "He feared the mutineers could use any weak point to attack if he left it unguarded.",
+      "evidence": [
+       "s19"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "He believed the doctor had miscounted the shots.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He thought the attack from the north was fake.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "He wanted to surprise the pirates with a counterattack.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "treasure-island-t5-015#0",
+     "choice": "Seven shots were fired.",
+     "confidence": 0.1,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "treasure-island-t5-015#1",
+     "choice": "From the north",
+     "confidence": 0.15,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    },
+    {
+     "id": "treasure-island-t5-015#2",
+     "choice": "He feared the mutineers could use any weak point to attack if he left it unguarded.",
+     "confidence": 0.3,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -255,115 +490,67 @@
   },
   "skills": [
    {
-    "skill": "details.key-details@T5",
+    "skill": "central.main-idea@T5",
     "evidence": [
-     "s9"
-    ],
-    "why": "The doctor states a precise number of shots fired on his side, giving a clear factual detail to ask about."
-   },
-   {
-    "skill": "details.across-paragraphs@T5",
-    "evidence": [
+     "s7",
      "s9",
+     "s10",
      "s15",
-     "s16"
-    ],
-    "why": "The reader must combine the doctor's count with the squire's and Gray's counts from a different paragraph to see which direction had the most shots."
-   },
-   {
-    "skill": "characters.sequence-cause@T5",
-    "evidence": [
      "s17",
-     "s19"
+     "s18",
+     "s19",
+     "s21",
+     "s22"
     ],
-    "why": "The text gives a clear cause (uneven shot counts suggesting the main attack would come from the north) and effect (the captain's reasoning for keeping his defenses unchanged)."
+    "why": "The passage shows the defenders assessing gunfire and maintaining their defenses as the pirates attack."
    }
   ],
   "questions": [
    {
-    "skill": "details.key-details@T5",
-    "prompt": "According to the text, how many shots were fired on Dr. Livesey's side of the stockade?",
-    "answer": "Three shots were fired.",
+    "skill": "central.main-idea@T5",
+    "prompt": "What is the passage mostly about?",
+    "answer": "The defenders judge where the pirates will attack and keep guarding their stronghold.",
     "lures": [
      [
-      "Seven shots were fired.",
-      "other-character"
+      "The doctor explains how he counted three shots by watching flashes from the woods.",
+      "too-narrow"
      ],
      [
-      "Two shots were fired.",
-      "close"
-     ],
-     [
-      "Nine shots were fired.",
-      "other-character"
-     ]
-    ],
-    "evidence": [
-     "s9"
-    ],
-    "kind": "stated",
-    "explain": "Dr. Livesey says plainly, 'Three shots were fired on this side.'"
-   },
-   {
-    "skill": "details.across-paragraphs@T5",
-    "prompt": "Combining the doctor's report with the squire's and Gray's counts, from which direction did the attack mainly come?",
-    "answer": "From the north",
-    "lures": [
-     [
-      "From the east",
-      "word-match"
-     ],
-     [
-      "From the west",
-      "other-character"
-     ],
-     [
-      "From the south",
-      "not-in-text"
-     ]
-    ],
-    "evidence": [
-     "s9",
-     "s15",
-     "s16"
-    ],
-    "kind": "inferred",
-    "explain": "The doctor counted three shots on his side, while many more (seven to nine) came from the north, showing that side had the heaviest fire."
-   },
-   {
-    "skill": "characters.sequence-cause@T5",
-    "prompt": "Why did Captain Smollett keep his defense plan the same even though most shots seemed to come from one direction?",
-    "answer": "He feared the mutineers could use any weak point to attack if he left it unguarded.",
-    "lures": [
-     [
-      "He believed the doctor had miscounted the shots.",
-      "not-in-text"
-     ],
-     [
-      "He wanted to surprise the pirates with a counterattack.",
+      "The captain moves all his men north to meet the pirates at the stockade.",
       "plausible"
      ],
      [
-      "He thought the attack from the north was fake.",
-      "opposite"
+      "The defenders leave their stronghold after the pirates damage the doctor's musket with gunfire.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s19"
+     "s7",
+     "s9",
+     "s10",
+     "s15",
+     "s17",
+     "s18",
+     "s19",
+     "s21",
+     "s22"
     ],
-    "kind": "stated",
-    "explain": "The text says he argued that if the mutineers crossed the stockade, they would take any unprotected loophole and shoot the defenders down."
+    "kind": "inferred",
+    "explain": "The defenders use the shots to identify the main attack's direction but continue protecting every side as the pirates charge."
    }
   ]
  },
- "graphVersion": 2,
+ "vocabPolicy": 1,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   }
  },
@@ -373,79 +560,33 @@
   "questions": [
    {
     "n": 1,
-    "choice": "Three shots were fired.",
-    "evidence": [
-     "s9"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "Seven shots were fired.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Two shots were fired.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "Nine shots were fired.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
-   },
-   {
-    "n": 2,
-    "choice": "From the north",
+    "choice": "The defenders judge where the pirates will attack and keep guarding their stronghold.",
     "evidence": [
      "s15",
-     "s17"
+     "s16",
+     "s17",
+     "s18",
+     "s19",
+     "s21"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "From the east",
+      "choice": "The defenders leave their stronghold after the pirates damage the doctor's musket with gunfire.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "From the west",
+      "choice": "The captain moves all his men north to meet the pirates at the stockade.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "From the south",
+      "choice": "The doctor explains how he counted three shots by watching flashes from the woods.",
       "obviousWithoutReading": false
      }
     ],
-    "note": ""
-   },
-   {
-    "n": 3,
-    "choice": "He feared the mutineers could use any weak point to attack if he left it unguarded.",
-    "evidence": [
-     "s19"
-    ],
-    "oneAnswer": true,
-    "levelOk": true,
-    "skillOk": true,
-    "lures": [
-     {
-      "choice": "He believed the doctor had miscounted the shots.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He thought the attack from the north was fake.",
-      "obviousWithoutReading": false
-     },
-     {
-      "choice": "He wanted to surprise the pirates with a counterattack.",
-      "obviousWithoutReading": false
-     }
-    ],
-    "note": ""
+    "note": "The selected choice captures the defenders' assessment and response. The doctor's explanation is a supporting detail; the other choices describe actions the defenders do not take."
    }
   ]
  },
@@ -453,41 +594,13 @@
  "noPassage": [
   {
    "id": "treasure-island-t5-015#0",
-   "choice": "Seven shots were fired.",
-   "confidence": 0.1,
+   "choice": "The defenders judge where the pirates will attack and keep guarding their stronghold.",
+   "confidence": 0.69,
    "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "treasure-island-t5-015#1",
-   "choice": "From the north",
-   "confidence": 0.15,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  },
-  {
-   "id": "treasure-island-t5-015#2",
-   "choice": "He feared the mutineers could use any weak point to attack if he left it unguarded.",
-   "confidence": 0.3,
-   "model": {
-    "model": "haiku",
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }
- ],
- "retag": {
-  "1": {
-   "from": "details.across-paragraphs@T5",
-   "target": "details.across-paragraphs@T5",
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   },
-   "graphVersion": 2
-  }
- }
+ ]
 }

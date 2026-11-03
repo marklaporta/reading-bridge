@@ -2,10 +2,106 @@
  "id": "old-mother-west-wind-t1-004",
  "band": "T1",
  "force": [
-  "pov.said-vs-true@T1",
   "central.retell@T1"
  ],
- "previous": [],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "pov.said-vs-true@T1",
+      "evidence": [
+       "s3"
+      ],
+      "why": "Peter Rabbit says a specific thing in s3, so the reader can tell what he said apart from what is true."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "pov.said-vs-true@T1",
+      "prompt": "What did Peter Rabbit say it might be?",
+      "answer": "the yolk of an egg",
+      "lures": [
+       [
+        "the shell of an egg",
+        "close"
+       ],
+       [
+        "a stone from the garden",
+        "plausible"
+       ],
+       [
+        "something no one knew",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s3"
+      ],
+      "kind": "stated",
+      "explain": "In s3, Peter Rabbit says it MIGHT be the yolk of an egg."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "the yolk of an egg",
+      "evidence": [
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "a stone from the garden",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "the shell of an egg",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "something no one knew",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "The answer is clear from s3. The question only checks recall of Peter's words and never asks the reader to separate what he said from what is true. To test said-vs-true, it could ask whether Peter was sure, using the 'MIGHT' in s3 and 'No one seemed to know' in s1. 'Something no one knew' is not something a person would say it 'might be', so a reader can rule it out without the text. It does borrow s1's wording, but it does not answer the question."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "old-mother-west-wind-t1-004#0",
+     "choice": "the shell of an egg",
+     "confidence": 0.3,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -13,49 +109,56 @@
   },
   "skills": [
    {
-    "skill": "pov.said-vs-true@T1",
+    "skill": "central.retell@T1",
     "evidence": [
+     "s1",
+     "s2",
      "s3"
     ],
-    "why": "Peter Rabbit says a specific thing in s3, so the reader can tell what he said apart from what is true."
+    "why": "The passage shows uncertainty first, followed by Peter's guess."
    }
   ],
   "questions": [
    {
-    "skill": "pov.said-vs-true@T1",
-    "prompt": "What did Peter Rabbit say it might be?",
-    "answer": "the yolk of an egg",
+    "skill": "central.retell@T1",
+    "prompt": "Which retelling is in order?",
+    "answer": "No one knew. Peter guessed.",
     "lures": [
      [
-      "the shell of an egg",
+      "Peter knew. Then the others guessed.",
+      "reversed"
+     ],
+     [
+      "Peter guessed. Then the others knew.",
       "close"
      ],
      [
-      "a stone from the garden",
-      "plausible"
-     ],
-     [
-      "something no one knew",
-      "word-match"
+      "Others guessed. Then Peter said nothing.",
+      "opposite"
      ]
     ],
     "evidence": [
+     "s1",
+     "s2",
      "s3"
     ],
     "kind": "stated",
-    "explain": "In s3, Peter Rabbit says it MIGHT be the yolk of an egg."
+    "explain": "At first no one seemed to know, and then Peter said it might be an egg yolk."
    }
   ]
  },
- "graphVersion": 2,
+ "vocabPolicy": 1,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
   }
  },
  "review": {
@@ -64,28 +167,30 @@
   "questions": [
    {
     "n": 1,
-    "choice": "the yolk of an egg",
+    "choice": "No one knew. Peter guessed.",
     "evidence": [
+     "s1",
+     "s2",
      "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "a stone from the garden",
+      "choice": "Others guessed. Then Peter said nothing.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "the shell of an egg",
+      "choice": "Peter knew. Then the others guessed.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "something no one knew",
-      "obviousWithoutReading": true
+      "choice": "Peter guessed. Then the others knew.",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "The answer is clear from s3. The question only checks recall of Peter's words and never asks the reader to separate what he said from what is true. To test said-vs-true, it could ask whether Peter was sure, using the 'MIGHT' in s3 and 'No one seemed to know' in s1. 'Something no one knew' is not something a person would say it 'might be', so a reader can rule it out without the text. It does borrow s1's wording, but it does not answer the question."
+    "note": "The selected retelling preserves the event order. Peter's words 'It MIGHT be' show that he guessed. 'No one knew' reasonably simplifies 'No one seemed to know' for this age."
    }
   ]
  },
@@ -93,10 +198,11 @@
  "noPassage": [
   {
    "id": "old-mother-west-wind-t1-004#0",
-   "choice": "the shell of an egg",
+   "choice": "No one knew. Peter guessed.",
    "confidence": 0.3,
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

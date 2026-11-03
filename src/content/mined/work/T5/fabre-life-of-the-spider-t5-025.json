@@ -2,7 +2,7 @@
  "id": "fabre-life-of-the-spider-t5-025",
  "band": "T5",
  "force": [
-  "pov.author-vs-others@T5"
+  "central.main-idea@T5"
  ],
  "previous": [
   {
@@ -475,6 +475,24 @@
      }
     }
    ]
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "sonnet",
+     "effort": "medium"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -482,16 +500,109 @@
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "central.main-idea@T5",
+    "evidence": [
+     "s1",
+     "s4",
+     "s5",
+     "s7",
+     "s8"
+    ],
+    "why": "The first paragraph explains how the spider's shelter is securely supported."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "central.main-idea@T5",
+    "prompt": "What is the first paragraph mostly about?",
+    "answer": "The spider's shelter stays firmly in place because of its many silk supports.",
+    "lures": [
+     [
+      "Some threads supporting the spider's shelter stretch along the stone for nine inches.",
+      "too-narrow"
+     ],
+     [
+      "The spider's shelter gains most of its strength from the stone roof's weight.",
+      "plausible"
+     ],
+     [
+      "The spider's shelter needs frequent repairs because strong winds tear its supporting threads loose.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s4",
+     "s5",
+     "s7",
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "The paragraph describes the shelter's many attached threads and explains that these supports hold it securely."
+   }
+  ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "The spider's shelter stays firmly in place because of its many silk supports.",
+    "evidence": [
+     "s4",
+     "s5",
+     "s7",
+     "s8"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Some threads supporting the spider's shelter stretch along the stone for nine inches.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "The spider's shelter gains most of its strength from the stone roof's weight.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "The spider's shelter needs frequent repairs because strong winds tear its supporting threads loose.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The selected choice summarizes the paragraph's explanation of stability. The nine-inch threads are a supporting detail, not the main idea. The other choices misstate the source of strength or contradict the shelter's secure anchoring."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "fabre-life-of-the-spider-t5-025#0",
+   "choice": "The spider's shelter stays firmly in place because of its many silk supports.",
+   "confidence": 0.5,
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ]
 }

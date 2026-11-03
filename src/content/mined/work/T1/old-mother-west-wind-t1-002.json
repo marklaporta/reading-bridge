@@ -2,8 +2,7 @@
  "id": "old-mother-west-wind-t1-002",
  "band": "T1",
  "force": [
-  "words.non-literal@T1",
-  "words.same-meaning@T1"
+  "central.retell@T1"
  ],
  "previous": [
   {
@@ -476,6 +475,24 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -483,16 +500,104 @@
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "central.retell@T1",
+    "evidence": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "why": "Johnny wakes, sits up, and cannot remember where he is."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "central.retell@T1",
+    "prompt": "Which retelling is right?",
+    "answer": "Johnny woke, sat up, felt lost.",
+    "lures": [
+     [
+      "Johnny woke, lay down, felt lost.",
+      "half-right"
+     ],
+     [
+      "Johnny sat up, then fell asleep.",
+      "plausible"
+     ],
+     [
+      "Johnny woke, knew where, sat up.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "Johnny opens his eyes, sits up, and cannot remember where he is."
+   }
+  ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "low"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Johnny woke, sat up, felt lost.",
+    "evidence": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Johnny woke, lay down, felt lost.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Johnny woke, knew where, sat up.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Johnny sat up, then fell asleep.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The correct choice retells the main events in order. Here, 'felt lost' reasonably summarizes not remembering where he was."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "old-mother-west-wind-t1-002#0",
+   "choice": "Johnny woke, sat up, felt lost.",
+   "confidence": 0.4,
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ]
 }

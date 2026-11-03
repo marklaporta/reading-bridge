@@ -2,7 +2,7 @@
  "id": "mcguffey-first-reader-t1-023",
  "band": "T1",
  "force": [
-  "words.non-literal@T1"
+  "central.retell@T1"
  ],
  "previous": [
   {
@@ -100,6 +100,24 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -107,16 +125,101 @@
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "central.retell@T1",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "why": "The passage shows a request followed by Robert running to help."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "central.retell@T1",
+    "prompt": "What happens, in order?",
+    "answer": "She asks; Robert runs to help.",
+    "lures": [
+     [
+      "Robert asks; she runs to help.",
+      "reversed"
+     ],
+     [
+      "She asks; Robert walks to help.",
+      "close"
+     ],
+     [
+      "Robert runs; then she asks him.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "She asks Robert for a drink, and he runs to get it."
+   }
+  ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "low"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "She asks; Robert runs to help.",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Robert runs; then she asks him.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Robert asks; she runs to help.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "She asks; Robert walks to help.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The question tests retelling two events in order: she asks for a drink, and Robert runs to get it."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "mcguffey-first-reader-t1-023#0",
+   "choice": "She asks; Robert runs to help.",
+   "confidence": 0.55,
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ]
 }
