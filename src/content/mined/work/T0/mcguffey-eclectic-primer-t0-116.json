@@ -1,6 +1,9 @@
 {
  "id": "mcguffey-eclectic-primer-t0-116",
  "band": "T0",
+ "force": [
+  "details.distractors@T0"
+ ],
  "previous": [
   {
    "writer": {
@@ -97,6 +100,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.find-stated@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The text directly states a specific action the boys should perform. A natural question can ask what object they ring, with the answer stated clearly in s1."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.find-stated@T0",
+      "prompt": "What do the boys ring?",
+      "answer": "The bell",
+      "lures": [
+       [
+        "The door",
+        "plausible"
+       ],
+       [
+        "A phone",
+        "plausible"
+       ],
+       [
+        "Their hands",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The text says the boys ring the bell."
+     }
+    ]
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The bell",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Their hands",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "The door",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "A phone",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": ""
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t0-116#0",
+     "choice": "The bell",
+     "confidence": 0.25,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -106,29 +205,29 @@
   },
   "skills": [
    {
-    "skill": "details.find-stated@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The text directly states a specific action the boys should perform. A natural question can ask what object they ring, with the answer stated clearly in s1."
+    "why": "Distinguish the stated detail from similar choices or other words in the sentence."
    }
   ],
   "questions": [
    {
-    "skill": "details.find-stated@T0",
-    "prompt": "What do the boys ring?",
-    "answer": "The bell",
+    "skill": "details.distractors@T0",
+    "prompt": "What should the boys do after running?",
+    "answer": "ring the bell",
     "lures": [
      [
-      "The door",
+      "run",
+      "true-irrelevant"
+     ],
+     [
+      "bring the bell",
       "plausible"
      ],
      [
-      "A phone",
-      "plausible"
-     ],
-     [
-      "Their hands",
+      "hide the bell",
       "plausible"
      ]
     ],
@@ -136,28 +235,43 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The text says the boys ring the bell."
+    "explain": "The boys are told to run and ring the bell."
    }
   ]
  },
- "graphVersion": 2,
+ "vocabPolicy": 1,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
-   "effort": "low"
+   "model": "codex-session",
+   "method": "in-session authoring and child-level review"
   },
   "reviewer": {
-   "model": "sonnet",
-   "effort": "low"
+   "model": "codex-session",
+   "method": "in-session author review; not independent or blind"
   }
  },
+ "provenance": {
+  "task": "T0 distractor top-up",
+  "sourceCheck": "Exact sentence verified against the local corpus raw text.",
+  "independentReview": {
+   "status": "not-run",
+   "reason": "Claude CLI was not logged in; Codex CLI could not initialize in the filesystem sandbox."
+  },
+  "noPassageCheck": {
+   "status": "not-run",
+   "reason": "CLI model stages unavailable. No blind choice or confidence has been fabricated."
+  },
+  "lureTypeReview": "Source-word traps use word-match; other plausible people or objects are not labeled as near synonyms. Scope, negation and partially correct choices are labeled explicitly."
+ },
  "review": {
+  "mode": "in-session author review; not independent or blind",
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Read as a six- to seven-year-old: one short corpus sentence, modern word senses, no violence or frightening content.",
   "questions": [
    {
     "n": 1,
-    "choice": "The bell",
+    "choice": "ring the bell",
     "evidence": [
      "s1"
     ],
@@ -166,32 +280,41 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Their hands",
-      "obviousWithoutReading": true
+      "choice": "run",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "The door",
-      "obviousWithoutReading": true
+      "choice": "bring the bell",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "A phone",
-      "obviousWithoutReading": true
+      "choice": "hide the bell",
+      "obviousWithoutReading": false
      }
     ],
-    "note": ""
+    "wordSense": [
+     {
+      "choice": "ring the bell",
+      "supported": true
+     },
+     {
+      "choice": "run",
+      "supported": false
+     },
+     {
+      "choice": "bring the bell",
+      "supported": false
+     },
+     {
+      "choice": "hide the bell",
+      "supported": false
+     }
+    ],
+    "wordSenseNote": "The boys are told to run and ring the bell. The other choices are not the detail asked for.",
+    "note": "The boys are told to run and ring the bell. The other choices are not the detail asked for."
    }
   ]
  },
- "done": true,
- "noPassage": [
-  {
-   "id": "mcguffey-eclectic-primer-t0-116#0",
-   "choice": "The bell",
-   "confidence": 0.25,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  }
- ]
+ "wordSensePolicy": 1,
+ "done": true
 }

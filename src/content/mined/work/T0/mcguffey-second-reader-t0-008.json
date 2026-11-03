@@ -2,7 +2,7 @@
  "id": "mcguffey-second-reader-t0-008",
  "band": "T0",
  "force": [
-  "words.same-meaning@T0"
+  "details.distractors@T0"
  ],
  "previous": [
   {
@@ -422,6 +422,107 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The word 'fine' is used in the less common sense of 'very good' to describe the apples, and the reader must match it to a word with that meaning."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T0",
+      "prompt": "In this sentence, what does \"fine\" mean?",
+      "word": "fine",
+      "answer": "good",
+      "lures": [
+       [
+        "thin",
+        "literal"
+       ],
+       [
+        "bad",
+        "opposite"
+       ],
+       [
+        "sour",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "The sentence says there is a basket of fine apples on the stool, so 'fine' here means very good, not thin."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Single short sentence with simple words; fine for grade 1, though the context is thin for a word-meaning item.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "good",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "contextDecides": false,
+      "commonLurePlausible": true,
+      "definitionConfirmed": false,
+      "lures": [
+       {
+        "choice": "bad",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "sour",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "thin",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Good' is the common meaning of 'fine' here and the only sensible one for apples. 'Thin' is a real meaning of 'fine' (fine thread), so it works as a plausible lure, though 'thin apples' makes little sense. The sentence has no clue that confirms the meaning. It only describes the apples, so the item rests mostly on prior vocabulary knowledge. 'Sour' is a plausible apple-related distractor but does not mean 'fine'."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-second-reader-t0-008#0",
+     "choice": "good",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -431,97 +532,116 @@
   },
   "skills": [
    {
-    "skill": "words.same-meaning@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The word 'fine' is used in the less common sense of 'very good' to describe the apples, and the reader must match it to a word with that meaning."
+    "why": "Distinguish the stated detail from similar choices or other words in the sentence."
    }
   ],
   "questions": [
    {
-    "skill": "words.same-meaning@T0",
-    "prompt": "In this sentence, what does \"fine\" mean?",
-    "word": "fine",
-    "answer": "good",
+    "skill": "details.distractors@T0",
+    "prompt": "What are the apples in?",
+    "answer": "a basket",
     "lures": [
      [
-      "thin",
-      "literal"
+      "a stool",
+      "word-match"
      ],
      [
-      "bad",
-      "opposite"
+      "a bag",
+      "plausible"
      ],
      [
-      "sour",
+      "a box",
       "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
-    "kind": "inferred",
-    "explain": "The sentence says there is a basket of fine apples on the stool, so 'fine' here means very good, not thin."
+    "kind": "stated",
+    "explain": "The apples are in a basket, which is on the stool."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
-   "effort": "low"
+   "model": "codex-session",
+   "method": "in-session authoring and child-level review"
   },
   "reviewer": {
-   "model": "sonnet",
-   "effort": "low"
+   "model": "codex-session",
+   "method": "in-session author review; not independent or blind"
   }
  },
+ "provenance": {
+  "task": "T0 distractor top-up",
+  "sourceCheck": "Exact sentence verified against the local corpus raw text.",
+  "independentReview": {
+   "status": "not-run",
+   "reason": "Claude CLI was not logged in; Codex CLI could not initialize in the filesystem sandbox."
+  },
+  "noPassageCheck": {
+   "status": "not-run",
+   "reason": "CLI model stages unavailable. No blind choice or confidence has been fabricated."
+  },
+  "lureTypeReview": "Source-word traps use word-match; other plausible people or objects are not labeled as near synonyms. Scope, negation and partially correct choices are labeled explicitly."
+ },
  "review": {
+  "mode": "in-session author review; not independent or blind",
   "appropriate": true,
-  "appropriateNote": "Single short sentence with simple words; fine for grade 1, though the context is thin for a word-meaning item.",
+  "appropriateNote": "Read as a six- to seven-year-old: one short corpus sentence, modern word senses, no violence or frightening content.",
   "questions": [
    {
     "n": 1,
-    "choice": "good",
+    "choice": "a basket",
     "evidence": [
      "s1"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
-    "contextDecides": false,
-    "commonLurePlausible": true,
-    "definitionConfirmed": false,
     "lures": [
      {
-      "choice": "bad",
+      "choice": "a stool",
       "obviousWithoutReading": false
      },
      {
-      "choice": "sour",
+      "choice": "a bag",
       "obviousWithoutReading": false
      },
      {
-      "choice": "thin",
+      "choice": "a box",
       "obviousWithoutReading": false
      }
     ],
-    "note": "'Good' is the common meaning of 'fine' here and the only sensible one for apples. 'Thin' is a real meaning of 'fine' (fine thread), so it works as a plausible lure, though 'thin apples' makes little sense. The sentence has no clue that confirms the meaning. It only describes the apples, so the item rests mostly on prior vocabulary knowledge. 'Sour' is a plausible apple-related distractor but does not mean 'fine'."
+    "wordSense": [
+     {
+      "choice": "a basket",
+      "supported": true
+     },
+     {
+      "choice": "a stool",
+      "supported": false
+     },
+     {
+      "choice": "a bag",
+      "supported": false
+     },
+     {
+      "choice": "a box",
+      "supported": false
+     }
+    ],
+    "wordSenseNote": "The apples are in a basket, which is on the stool. The other choices are not the detail asked for.",
+    "note": "The apples are in a basket, which is on the stool. The other choices are not the detail asked for."
    }
   ]
  },
- "done": true,
- "noPassage": [
-  {
-   "id": "mcguffey-second-reader-t0-008#0",
-   "choice": "good",
-   "confidence": 0.9,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  }
- ]
+ "wordSensePolicy": 1,
+ "done": true
 }

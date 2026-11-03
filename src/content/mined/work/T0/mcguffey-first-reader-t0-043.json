@@ -326,6 +326,103 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.distractors@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence names two things, the sun and the pond, and gives each one action or description. Wrong choices can come from the same sentence, so the reader must read carefully to match the right thing to the right action."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.distractors@T0",
+      "prompt": "What has set?",
+      "answer": "the sun",
+      "lures": [
+       [
+        "the pond",
+        "other-character"
+       ],
+       [
+        "has set",
+        "word-match"
+       ],
+       [
+        "is still",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says, \"The sun has set,\" so the sun is what has set."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "the sun",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "has set",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "the pond",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "is still",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "The sentence says the sun has set, so one answer fits. 'has set' and 'is still' repeat verb phrases from the text, so they are the wrong kind of answer to 'What?'. 'the pond' is a plausible noun, so it works as a real distractor. The question is short and suits grade 1."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-first-reader-t0-043#0",
+     "choice": "the sun",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -339,55 +436,69 @@
     "evidence": [
      "s1"
     ],
-    "why": "The sentence names two things, the sun and the pond, and gives each one action or description. Wrong choices can come from the same sentence, so the reader must read carefully to match the right thing to the right action."
+    "why": "Distinguish the stated detail from similar choices or other words in the sentence."
    }
   ],
   "questions": [
    {
     "skill": "details.distractors@T0",
-    "prompt": "What has set?",
-    "answer": "the sun",
+    "prompt": "What is still?",
+    "answer": "the pond",
     "lures": [
      [
-      "the pond",
-      "other-character"
-     ],
-     [
-      "has set",
+      "the sun",
       "word-match"
      ],
      [
-      "is still",
-      "other-character"
+      "the sky",
+      "plausible"
+     ],
+     [
+      "the wind",
+      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The sentence says, \"The sun has set,\" so the sun is what has set."
+    "explain": "The sentence says the pond is still."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
-   "effort": "low"
+   "model": "codex-session",
+   "method": "in-session authoring and child-level review"
   },
   "reviewer": {
-   "model": "sonnet",
-   "effort": "low"
+   "model": "codex-session",
+   "method": "in-session author review; not independent or blind"
   }
  },
+ "provenance": {
+  "task": "T0 distractor top-up",
+  "sourceCheck": "Exact sentence verified against the local corpus raw text.",
+  "independentReview": {
+   "status": "not-run",
+   "reason": "Claude CLI was not logged in; Codex CLI could not initialize in the filesystem sandbox."
+  },
+  "noPassageCheck": {
+   "status": "not-run",
+   "reason": "CLI model stages unavailable. No blind choice or confidence has been fabricated."
+  },
+  "lureTypeReview": "Source-word traps use word-match; other plausible people or objects are not labeled as near synonyms. Scope, negation and partially correct choices are labeled explicitly."
+ },
  "review": {
+  "mode": "in-session author review; not independent or blind",
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "Read as a six- to seven-year-old: one short corpus sentence, modern word senses, no violence or frightening content.",
   "questions": [
    {
     "n": 1,
-    "choice": "the sun",
+    "choice": "the pond",
     "evidence": [
      "s1"
     ],
@@ -396,32 +507,41 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "has set",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "the pond",
+      "choice": "the sun",
       "obviousWithoutReading": false
      },
      {
-      "choice": "is still",
-      "obviousWithoutReading": true
+      "choice": "the sky",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "the wind",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "The sentence says the sun has set, so one answer fits. 'has set' and 'is still' repeat verb phrases from the text, so they are the wrong kind of answer to 'What?'. 'the pond' is a plausible noun, so it works as a real distractor. The question is short and suits grade 1."
+    "wordSense": [
+     {
+      "choice": "the pond",
+      "supported": true
+     },
+     {
+      "choice": "the sun",
+      "supported": false
+     },
+     {
+      "choice": "the sky",
+      "supported": false
+     },
+     {
+      "choice": "the wind",
+      "supported": false
+     }
+    ],
+    "wordSenseNote": "Still means not moving here and describes the pond. Set means the sun has gone down.",
+    "note": "Still means not moving here and describes the pond. Set means the sun has gone down."
    }
   ]
  },
- "done": true,
- "noPassage": [
-  {
-   "id": "mcguffey-first-reader-t0-043#0",
-   "choice": "the sun",
-   "confidence": 0.6,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  }
- ]
+ "wordSensePolicy": 1,
+ "done": true
 }

@@ -117,3 +117,39 @@ Rerun the vocabulary skills with:
 node scripts/mine/force.mjs . --only '^words\.' --queue --again
 node scripts/mine/llm.mjs . --ids "$(cat scripts/mine/forced-ids.txt)" --calls 4 --max-calls 4
 ```
+
+## 7. T0 distractor top-up
+
+`t0-topup.json` records additional, exact one-sentence selections from the local
+corpus. `mine.mjs` finds each selection with its usual cleaner and sentence cutter,
+applies the unchanged T0 length, reading-level and content checks, and appends a
+stable named id without renumbering existing passages. A missing, duplicate or
+out-of-band selection fails the mining run.
+
+The November 2026 top-up adds 80 `details.distractors@T0` questions on 67 sentences:
+32 unused mined sentences and 35 additional cuts. None of these sentences was
+already serving a T0 item. Thirteen sentences support two different detail
+questions. The forced jobs and per-passage work files retain the
+normal format; earlier runs remain under `previous`. Collect rebuilds the bank,
+source credits and item gates without overrides or gate changes.
+
+`tests/t0-topup.test.ts` checks the served bank as well as the saved targets:
+`onLadder` reclassifies T0 questions from their actual choices, so an item with
+only near-meaning lures can otherwise leave the distractor rung at runtime.
+All 80 additions stay on that rung, bringing its served count from 23 to 103.
+
+Review provenance matters for this batch: questions were authored and reviewed
+in-session, including all four choices, evidence, modern word senses and child
+appropriateness. The work files label this **author review, not independent or
+blind review**. The normal CLI stages were attempted, but Claude was not logged
+in and Codex could not initialize in the filesystem sandbox. No no-passage
+choices or confidence scores were invented. `provenance.independentReview` and
+`provenance.noPassageCheck` record those stages as not run. Collect currently
+accepts an absent no-passage result; a passing `needsPassage` flag for this batch
+therefore does not represent a completed no-passage check.
+
+After CLI access is restored, clear `review`, `done` and `wordSensePolicy` only
+on work files whose `provenance.task` is `T0 distractor top-up`, then run
+`llm.mjs --ids` with those passage ids to obtain the independent reviewer and
+no-passage outputs. Preserve the writer and previous runs. Recollect and refresh
+coverage and topic tags after that review.

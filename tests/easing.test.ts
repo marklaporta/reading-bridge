@@ -11,7 +11,9 @@ import { advance, currentItem, dismissTip, emptyApp, startSession, type AnswerRe
 import { makeRng } from '../src/engine/rng';
 import { makeLearner, runDays } from './helpers/sim';
 
-const SEEDS = 200;
+// The larger T0 pool increases variation in the paired runs. Use more learners
+// while keeping the same positive-effect and 95% confidence requirements.
+const SEEDS = 400;
 const ctx = (answered: number, correct: number, valid = answered, validCorrect = correct): SessionContext => ({ answered, correct, valid, validCorrect, strands: [], served: new Set() });
 
 describe('easing rules', () => {
