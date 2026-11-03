@@ -2,7 +2,7 @@
  "id": "fifty-famous-stories-retold-t1-017",
  "band": "T1",
  "force": [
-  "pov.said-vs-true@T1"
+  "central.retell@T1"
  ],
  "previous": [
   {
@@ -474,6 +474,102 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "pov.said-vs-true@T1",
+      "evidence": [
+       "s4"
+      ],
+      "why": "The leader says in his own words what he will do, so a reader can match the speech to what was said."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "pov.said-vs-true@T1",
+      "prompt": "What did the leader say he will do?",
+      "answer": "Break the lines, then let every man fight.",
+      "lures": [
+       [
+        "Let his friends fight for him.",
+        "opposite"
+       ],
+       [
+        "Go home and rest with his friends.",
+        "plausible"
+       ],
+       [
+        "Run away from the lines and hide.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s4"
+      ],
+      "kind": "stated",
+      "explain": "In sentence 4 the leader says he will break the lines and let every man fight as bravely as he can."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "A short battle-charge passage with no graphic violence. The phrase 'break the lines' is military language that some 6–8 year olds may not understand, but it can be answered by matching words.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Break the lines, then let every man fight.",
+      "evidence": [
+       "s4"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": false,
+      "lures": [
+       {
+        "choice": "Go home and rest with his friends.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Run away from the lines and hide.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Let his friends fight for him.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Only the correct choice matches s4, which it nearly copies word for word. The question is answerable and suits the age, but it is plain literal recall of a quote. It does not test said-vs-true, which would need the reader to tell what a character says apart from what is actually true or happens; this passage gives nothing to compare against. The key is also the longest choice and repeats the text's wording ('lines', 'every man fight'), so it gives itself away. Suggest relabeling the skill as literal recall of dialogue, or using a passage where a claim can be checked against events."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "fifty-famous-stories-retold-t1-017#0",
+     "choice": "Break the lines, then let every man fight.",
+     "confidence": 0.5,
+     "model": {
+      "model": "sonnet",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "opus",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
   }
  ],
  "writer": {
@@ -483,79 +579,88 @@
   },
   "skills": [
    {
-    "skill": "pov.said-vs-true@T1",
+    "skill": "central.retell@T1",
     "evidence": [
-     "s4"
+     "s1",
+     "s2",
+     "s3"
     ],
-    "why": "The leader says in his own words what he will do, so a reader can match the speech to what was said."
+    "why": "The passage shows him running forward before calling to his friends."
    }
   ],
   "questions": [
    {
-    "skill": "pov.said-vs-true@T1",
-    "prompt": "What did the leader say he will do?",
-    "answer": "Break the lines, then let every man fight.",
+    "skill": "central.retell@T1",
+    "prompt": "Which retelling is in order?",
+    "answer": "He runs, then calls his friends.",
     "lures": [
      [
-      "Let his friends fight for him.",
-      "opposite"
+      "He calls, then runs with friends.",
+      "close"
      ],
      [
-      "Go home and rest with his friends.",
-      "plausible"
+      "His friends run, then call him.",
+      "reversed"
      ],
      [
-      "Run away from the lines and hide.",
-      "opposite"
+      "He runs, then follows his friends.",
+      "half-right"
      ]
     ],
     "evidence": [
-     "s4"
+     "s1",
+     "s2",
+     "s3"
     ],
     "kind": "stated",
-    "explain": "In sentence 4 the leader says he will break the lines and let every man fight as bravely as he can."
+    "explain": "He runs forward, then calls to his friends to follow him."
    }
   ]
  },
- "graphVersion": 2,
+ "vocabPolicy": 1,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "low"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
   }
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "A short battle-charge passage with no graphic violence. The phrase 'break the lines' is military language that some 6–8 year olds may not understand, but it can be answered by matching words.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "Break the lines, then let every man fight.",
+    "choice": "He runs, then calls his friends.",
     "evidence": [
-     "s4"
+     "s1",
+     "s2",
+     "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "Go home and rest with his friends.",
+      "choice": "He calls, then runs with friends.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Run away from the lines and hide.",
+      "choice": "His friends run, then call him.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Let his friends fight for him.",
+      "choice": "He runs, then follows his friends.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Only the correct choice matches s4, which it nearly copies word for word. The question is answerable and suits the age, but it is plain literal recall of a quote. It does not test said-vs-true, which would need the reader to tell what a character says apart from what is actually true or happens; this passage gives nothing to compare against. The key is also the longest choice and repeats the text's wording ('lines', 'every man fight'), so it gives itself away. Suggest relabeling the skill as literal recall of dialogue, or using a passage where a claim can be checked against events."
+    "note": "He runs forward first, then calls to his friends. Only the selected retelling matches that order."
    }
   ]
  },
@@ -563,10 +668,11 @@
  "noPassage": [
   {
    "id": "fifty-famous-stories-retold-t1-017#0",
-   "choice": "Break the lines, then let every man fight.",
-   "confidence": 0.5,
+   "choice": "He calls, then runs with friends.",
+   "confidence": 0.3,
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

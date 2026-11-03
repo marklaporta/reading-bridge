@@ -2,7 +2,7 @@
  "id": "old-granny-fox-t1-030",
  "band": "T1",
  "force": [
-  "words.same-meaning@T1"
+  "central.retell@T1"
  ],
  "previous": [
   {
@@ -106,6 +106,110 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T1",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "'Sniffed' is used to mean he smelled something, and the next sentence shows he followed his nose. The common sense of crying is ruled out by the passage."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T1",
+      "prompt": "In the story, what does the word \"sniffed\" mean here?",
+      "word": "sniffed",
+      "answer": "smelled",
+      "lures": [
+       [
+        "cried",
+        "plausible"
+       ],
+       [
+        "tasted",
+        "plausible"
+       ],
+       [
+        "stopped",
+        "word-match"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "stated",
+      "explain": "He sniffed again, and then he followed his nose, so he was smelling something."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "smelled",
+      "evidence": [
+       "s1",
+       "s3"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "contextDecides": false,
+      "commonLurePlausible": false,
+      "definitionConfirmed": true,
+      "lures": [
+       {
+        "choice": "cried",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "tasted",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "stopped",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Sniffed means smelled, and 'followed his nose' in s3 confirms it. The word has only one common meaning, so context does not decide it. Sniffing can also go with crying, so 'cried' is a mild lure. 'Stopped' appears in s1 as a separate action, so it is distinct but could tempt a reader who skims. Skill is synonym matching, which fits. Question and choices are fine for grade 1 to 2."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "old-granny-fox-t1-030#0",
+     "choice": "smelled",
+     "confidence": 0.9,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -115,53 +219,56 @@
   },
   "skills": [
    {
-    "skill": "words.same-meaning@T1",
+    "skill": "central.retell@T1",
     "evidence": [
      "s1",
-     "s2"
+     "s2",
+     "s3"
     ],
-    "why": "'Sniffed' is used to mean he smelled something, and the next sentence shows he followed his nose. The common sense of crying is ruled out by the passage."
+    "why": "The passage gives three clear events in order."
    }
   ],
   "questions": [
    {
-    "skill": "words.same-meaning@T1",
-    "prompt": "In the story, what does the word \"sniffed\" mean here?",
-    "word": "sniffed",
-    "answer": "smelled",
+    "skill": "central.retell@T1",
+    "prompt": "Which retelling is in order?",
+    "answer": "He stops, sniffs, reaches the river.",
     "lures": [
      [
-      "cried",
-      "plausible"
+      "He reaches the river, stops, sniffs.",
+      "close"
      ],
      [
-      "tasted",
-      "plausible"
+      "He sniffs, reaches the river, stops.",
+      "close"
      ],
      [
-      "stopped",
-      "word-match"
+      "He stops, reaches the river, sniffs.",
+      "close"
      ]
     ],
     "evidence": [
      "s1",
-     "s2"
+     "s2",
+     "s3"
     ],
     "kind": "stated",
-    "explain": "He sniffed again, and then he followed his nose, so he was smelling something."
+    "explain": "He stops and sniffs, sniffs again, then follows his nose to the river."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "low"
   },
   "reviewer": {
-   "model": "sonnet",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
   }
  },
  "review": {
@@ -170,32 +277,30 @@
   "questions": [
    {
     "n": 1,
-    "choice": "smelled",
+    "choice": "He stops, sniffs, reaches the river.",
     "evidence": [
      "s1",
+     "s2",
      "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
-    "contextDecides": false,
-    "commonLurePlausible": false,
-    "definitionConfirmed": true,
     "lures": [
      {
-      "choice": "cried",
+      "choice": "He reaches the river, stops, sniffs.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "tasted",
+      "choice": "He stops, reaches the river, sniffs.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "stopped",
+      "choice": "He sniffs, reaches the river, stops.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Sniffed means smelled, and 'followed his nose' in s3 confirms it. The word has only one common meaning, so context does not decide it. Sniffing can also go with crying, so 'cried' is a mild lure. 'Stopped' appears in s1 as a separate action, so it is distinct but could tempt a reader who skims. Skill is synonym matching, which fits. Question and choices are fine for grade 1 to 2."
+    "note": "Only the selected choice follows the text's event order. Omitting the repeated sniff is acceptable in a brief retelling."
    }
   ]
  },
@@ -203,10 +308,11 @@
  "noPassage": [
   {
    "id": "old-granny-fox-t1-030#0",
-   "choice": "smelled",
-   "confidence": 0.9,
+   "choice": "He reaches the river, stops, sniffs.",
+   "confidence": 0.4,
    "model": {
-    "model": "haiku",
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

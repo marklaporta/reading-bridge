@@ -2,9 +2,110 @@
  "id": "adventures-of-reddy-fox-t1-007",
  "band": "T1",
  "force": [
-  "words.same-meaning@T1"
+  "central.retell@T1"
  ],
- "previous": [],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.same-meaning@T1",
+      "evidence": [
+       "s1"
+      ],
+      "why": "'Shivered' is a less common word here. Its meaning in this sentence (trembling from fear) is shown by the context of the story."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.same-meaning@T1",
+      "prompt": "In this story, 'shivered' means the same as which word?",
+      "answer": "trembled",
+      "lures": [
+       [
+        "chilled",
+        "literal"
+       ],
+       [
+        "calmed",
+        "opposite"
+       ],
+       [
+        "hid",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "inferred",
+      "explain": "Reddy Fox was frightened by what he heard, so 'shivered' means trembled, not 'chilled' from cold."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "trembled",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "contextDecides": false,
+      "commonLurePlausible": true,
+      "definitionConfirmed": false,
+      "lures": [
+       {
+        "choice": "hid",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "chilled",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "calmed",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "'Trembled' is the only true synonym of 'shivered'. 'Chilled' is a plausible lure because shivering is linked to cold, but it means 'made cold', not 'shook'. The passage doesn't state the meaning outright, but s3 (scare him) hints at fear-trembling. 'Shivered' is used in its ordinary sense, so context isn't needed to pick the meaning."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "adventures-of-reddy-fox-t1-007#0",
+     "choice": "trembled",
+     "confidence": 0.8,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -12,83 +113,87 @@
   },
   "skills": [
    {
-    "skill": "words.same-meaning@T1",
+    "skill": "central.retell@T1",
     "evidence": [
-     "s1"
+     "s1",
+     "s2",
+     "s3"
     ],
-    "why": "'Shivered' is a less common word here. Its meaning in this sentence (trembling from fear) is shown by the context of the story."
+    "why": "The passage tells how Reddy reacted and what he thought."
    }
   ],
   "questions": [
    {
-    "skill": "words.same-meaning@T1",
-    "prompt": "In this story, 'shivered' means the same as which word?",
-    "answer": "trembled",
+    "skill": "central.retell@T1",
+    "prompt": "Which tells the right order?",
+    "answer": "Reddy shivered, then didn't believe Granny.",
     "lures": [
      [
-      "chilled",
-      "literal"
+      "Reddy didn't believe Granny, then shivered.",
+      "reversed"
      ],
      [
-      "calmed",
-      "opposite"
+      "Reddy shivered, then believed Granny's words.",
+      "half-right"
      ],
      [
-      "hid",
-      "plausible"
+      "Granny shivered, then didn't believe Reddy.",
+      "reversed"
      ]
     ],
     "evidence": [
-     "s1"
+     "s1",
+     "s2",
+     "s3"
     ],
-    "kind": "inferred",
-    "explain": "Reddy Fox was frightened by what he heard, so 'shivered' means trembled, not 'chilled' from cold."
+    "kind": "stated",
+    "explain": "Reddy shivered and then thought Granny was just trying to scare him."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "low"
   },
   "reviewer": {
-   "model": "sonnet",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
   }
  },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question treats sentence order as a definite order of events, but the text does not establish when Reddy's disbelief began.",
   "questions": [
    {
     "n": 1,
-    "choice": "trembled",
+    "choice": "Reddy shivered, then didn't believe Granny.",
     "evidence": [
-     "s1"
+     "s1",
+     "s2"
     ],
-    "oneAnswer": true,
+    "oneAnswer": false,
     "levelOk": true,
     "skillOk": true,
-    "contextDecides": false,
-    "commonLurePlausible": true,
-    "definitionConfirmed": false,
     "lures": [
      {
-      "choice": "hid",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "chilled",
+      "choice": "Granny shivered, then didn't believe Reddy.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "calmed",
-      "obviousWithoutReading": true
+      "choice": "Reddy didn't believe Granny, then shivered.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Reddy shivered, then believed Granny's words.",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "'Trembled' is the only true synonym of 'shivered'. 'Chilled' is a plausible lure because shivering is linked to cold, but it means 'made cold', not 'shook'. The passage doesn't state the meaning outright, but s3 (scare him) hints at fear-trembling. 'Shivered' is used in its ordinary sense, so context isn't needed to pick the meaning."
+    "note": "The selected choice follows sentence order, but 'then' adds timing that is not stated. Reddy could already have disbelieved Granny before he shivered, so the third choice cannot be securely ruled out."
    }
   ]
  },
@@ -96,10 +201,11 @@
  "noPassage": [
   {
    "id": "adventures-of-reddy-fox-t1-007#0",
-   "choice": "trembled",
-   "confidence": 0.8,
+   "choice": "Reddy didn't believe Granny, then shivered.",
+   "confidence": 0.3,
    "model": {
-    "model": "haiku",
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

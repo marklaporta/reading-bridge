@@ -2,7 +2,7 @@
  "id": "fifty-famous-people-t1-024",
  "band": "T1",
  "force": [
-  "words.non-literal@T1"
+  "central.retell@T1"
  ],
  "previous": [
   {
@@ -100,6 +100,107 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "words.non-literal@T1",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "why": "The phrase \"two balls of fire\" is a figure of speech. Sentence s2 says these are the wolf's eyes, so the reader must work out what the phrase means here."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "words.non-literal@T1",
+      "prompt": "What does \"two balls of fire\" mean here?",
+      "word": "two balls of fire",
+      "answer": "two glowing eyes",
+      "lures": [
+       [
+        "two round balls of fire",
+        "literal"
+       ],
+       [
+        "a fire in the dark",
+        "plausible"
+       ],
+       [
+        "a wolf's fire pit",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "kind": "inferred",
+      "explain": "Sentence s2 says these were the eyes of the wolf, so the balls of fire are glowing eyes."
+     }
+    ]
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "two glowing eyes",
+      "evidence": [
+       "s1",
+       "s2"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "a wolf's fire pit",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "a fire in the dark",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "two round balls of fire",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "s2 says these were the eyes of the wolf, so the fire-like things are eyes. 'Two round balls of fire' is the literal reading and is a plausible lure for someone who hasn't read the text. The passage rules it out by naming them eyes. Metaphor is simple and suits grades 1-2. Note: 'two glowing eyes' is a mild paraphrase (glowing is not stated) but it is clearly the only defensible choice."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "fifty-famous-people-t1-024#0",
+     "choice": "two glowing eyes",
+     "confidence": 0.85,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ],
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -109,53 +210,54 @@
   },
   "skills": [
    {
-    "skill": "words.non-literal@T1",
+    "skill": "central.retell@T1",
     "evidence": [
      "s1",
      "s2"
     ],
-    "why": "The phrase \"two balls of fire\" is a figure of speech. Sentence s2 says these are the wolf's eyes, so the reader must work out what the phrase means here."
+    "why": "The passage shows what he sees first and what he knows next."
    }
   ],
   "questions": [
    {
-    "skill": "words.non-literal@T1",
-    "prompt": "What does \"two balls of fire\" mean here?",
-    "word": "two balls of fire",
-    "answer": "two glowing eyes",
+    "skill": "central.retell@T1",
+    "prompt": "Which retelling is in order?",
+    "answer": "Sees lights, then knows they're eyes.",
     "lures": [
      [
-      "two round balls of fire",
+      "Knows they're eyes, then sees lights.",
+      "opposite"
+     ],
+     [
+      "Sees eyes, then knows they're fire.",
       "literal"
      ],
      [
-      "a fire in the dark",
-      "plausible"
-     ],
-     [
-      "a wolf's fire pit",
-      "plausible"
+      "Sees lights, then follows the wolf.",
+      "half-right"
      ]
     ],
     "evidence": [
      "s1",
      "s2"
     ],
-    "kind": "inferred",
-    "explain": "Sentence s2 says these were the eyes of the wolf, so the balls of fire are glowing eyes."
+    "kind": "stated",
+    "explain": "He first sees what looks like fire, then knows these are the wolf's eyes."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "low"
   },
   "reviewer": {
-   "model": "sonnet",
-   "effort": "low"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
   }
  },
  "review": {
@@ -164,7 +266,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "two glowing eyes",
+    "choice": "Sees lights, then knows they're eyes.",
     "evidence": [
      "s1",
      "s2"
@@ -174,19 +276,19 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "a wolf's fire pit",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "a fire in the dark",
+      "choice": "Sees eyes, then knows they're fire.",
       "obviousWithoutReading": false
      },
      {
-      "choice": "two round balls of fire",
+      "choice": "Knows they're eyes, then sees lights.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Sees lights, then follows the wolf.",
       "obviousWithoutReading": false
      }
     ],
-    "note": "s2 says these were the eyes of the wolf, so the fire-like things are eyes. 'Two round balls of fire' is the literal reading and is a plausible lure for someone who hasn't read the text. The passage rules it out by naming them eyes. Metaphor is simple and suits grades 1-2. Note: 'two glowing eyes' is a mild paraphrase (glowing is not stated) but it is clearly the only defensible choice."
+    "note": "Only the first choice correctly retells both events in order. 'Lights' is a reasonable simple paraphrase of what looked like two balls of fire."
    }
   ]
  },
@@ -194,10 +296,11 @@
  "noPassage": [
   {
    "id": "fifty-famous-people-t1-024#0",
-   "choice": "two glowing eyes",
-   "confidence": 0.85,
+   "choice": "Sees lights, then knows they're eyes.",
+   "confidence": 0.6,
    "model": {
-    "model": "haiku",
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

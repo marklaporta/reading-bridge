@@ -2,7 +2,7 @@
  "id": "adventures-of-peter-cottontail-t1-002",
  "band": "T1",
  "force": [
-  "words.non-literal@T1"
+  "central.retell@T1"
  ],
  "previous": [
   {
@@ -103,6 +103,24 @@
     }
    },
    "graphVersion": 2
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2,
+   "vocabPolicy": 1
   }
  ],
  "writer": {
@@ -110,16 +128,101 @@
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "central.retell@T1",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "why": "The passage gives three clear events in order."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "central.retell@T1",
+    "prompt": "Which retelling is in order?",
+    "answer": "Jimmy waited, heard thumps, then sprang.",
+    "lures": [
+     [
+      "Jimmy sprang, heard thumps, then waited.",
+      "reversed"
+     ],
+     [
+      "Jimmy waited, then sprang, then heard thumps.",
+      "reversed"
+     ],
+     [
+      "Jimmy heard thumps, sprang, then waited.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Jimmy was waiting, then heard thumps and sprang."
+   }
+  ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "low"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Jimmy waited, heard thumps, then sprang.",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Jimmy waited, then sprang, then heard thumps.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Jimmy heard thumps, sprang, then waited.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Jimmy sprang, heard thumps, then waited.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "The text clearly places waiting first, hearing the thumps next, and springing last."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "adventures-of-peter-cottontail-t1-002#0",
+   "choice": "Jimmy waited, heard thumps, then sprang.",
+   "confidence": 0.3,
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ]
 }
