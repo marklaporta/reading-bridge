@@ -82,7 +82,7 @@ Only **27/27** earns the saved “SAT ready” flag. A later module below that c
 
 Counts are after the existing screening, deduplication and availability gates. `central.theme@T7` (7 source questions) and `words.same-meaning@T7` (2) remain unavailable under the pre-existing minimum-eight gate; they do not block the module and are not represented as mastered. `conventions.modifiers@T7` now opens with 13 items after its corpus top-up.
 
-**1559 items: 191 easy, 1103 medium, 265 hard; 32 skills; 18 confirmation fallbacks.**
+**1557 items: 191 easy, 1101 medium, 265 hard; 32 skills; 18 confirmation fallbacks.**
 
 | T7 skill | Easy | Medium | Hard | Confirmation fallback |
 |---|---:|---:|---:|---|
@@ -112,7 +112,7 @@ Counts are after the existing screening, deduplication and availability gates. `
 | strategy.close-calls@T7 | 0 | 16 | 3 | Yes: <5 hard |
 | strategy.find-the-part@T7 | 4 | 20 | 3 | Yes: <5 hard |
 | strategy.on-the-clock@T7 | 2 | 17 | 3 | Yes: <5 hard |
-| strategy.question-task@T7 | 0 | 14 | 4 | Yes: <5 hard |
+| strategy.question-task@T7 | 0 | 12 | 4 | Yes: <5 hard |
 | strategy.why-wrong@T7 | 0 | 10 | 8 | — |
 | structure.text-structure@T7 | 0 | 84 | 8 | — |
 | visuals.quantitative@T7 | 0 | 15 | 5 | — |

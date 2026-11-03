@@ -10,6 +10,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { choiceProblems, giveawayProblems, trimTo } from '../mine/checks.mjs';
+import { questionTaskGiveawayProblems, questionTaskCheckProblems } from './checks.mjs';
 
 const root = process.argv[2] ?? '.';
 const args = process.argv.slice(3);
@@ -128,6 +129,13 @@ Rules for every question:
 
 `;
 
+const QUESTION_TASK_BANDS = {
+  T4: `Mildly disguise the task in state-test wording, such as "What is this account mostly about?" or "Which detail best shows that <claim>?" The key must paraphrase the operation: for "mostly about", use "The point tying together <topic> across the account", never "mostly about" or "main". Lures are other task types applied to the SAME topic or sentence. "As used in the text, '<X>' most nearly means" is allowed only at T4, with all four choices focused on that same word in that same sentence (its contextual sense versus a stated fact, evidence, or a deduction about what it describes).`,
+  T5: `Surface words must tempt the wrong task: "According to the text, why did <X> ...?" asks for a reason explicitly given, despite "why" tempting a deduction; "Which detail best shows that <claim>?" asks for proof, despite "detail" tempting recall. Include the surface-word trap and a neighbouring task among the lures. For vocabulary, ask which replacement preserves what the writer conveys with a quoted expression; do not use the direct "what does X mean" / "most nearly means" formula.`,
+  T6: `Use SAT-format stems and require a close distinction: an explicitly stated reason versus an inferred one; evidence for a supplied claim versus the claim itself; the whole-text point versus a central but narrower detail; a word's contextual sense versus what its whole sentence asserts. Forms include "The text most strongly suggests that ...", "Based on the text, how would <narrator> most likely respond to ...?", "Which quotation from the text would most effectively illustrate <claim>?", and "Which choice best describes the function of <quoted sentence> in developing <claim>?" For vocabulary, ask for a replacement preserving the expression's use, not the direct meaning formula. At least two lures must represent these close distinctions.`,
+  T7: `Use full SAT wording, including longer stems that supply a claim and ask "Which quotation ... would most directly support/weaken ...?" or "Which finding, if true, would most directly support/weaken ...?" Vary these with "Which choice most logically completes the text?" and "Which choice best describes the overall structure/function ...?" where the task fits the five categories below. Lures must be the nearest neighbouring tasks: selecting proof versus restating the claim, recalling a cause versus deducing a consequence, interpreting an expression versus its entire sentence, or identifying the overall point versus a central detail. Use scope and support-versus-weaken traps where appropriate; no direct word-meaning formula.`,
+};
+
 const STEP_RULES = {
   'find-the-part': `How to write it:
 - Choose one specific thing a reader might need to look up in this text (a fact, a reason, a change, a claim). Write it as a short question in plain words.
@@ -135,10 +143,16 @@ const STEP_RULES = {
 - Form "paragraph": the prompt is: Which paragraph would you read to answer this question: "<your question>"  The choices are "Paragraph 1", "Paragraph 2" and so on (four of them). Put the key words of the question in a wrong paragraph too, so skimming for one word is not enough.
 - Never put the answer itself in your question. The evidence is the sentence(s) that answer it.`,
   'question-task': `How to write it:
-- Write one real test question ("the stem") about this text, of the kind named in the seed's "task", in SAT or state-test style (for example "Which choice best states the main idea of the text?", "As used in the text, what does the word X most nearly mean?", "Which quotation from the text most effectively illustrates the claim that ...?", "Which choice most logically completes the text?", "Which choice best describes the function of the underlined sentence in the text as a whole?", "According to the text, why did ...?"). Make the stem specific to this text.
+- Write one real test question ("the stem") about this text, of the kind named in the seed's "task", using the band rule below. Disguise the task through authentic test wording, not vague or tricky instructions. Never announce the category with "Which choice best states the main idea?" or "What does the word X mean?" The only direct vocabulary formula allowed is the T4 exception below.
 - The prompt is: A test question about this text asks: "<stem>" What does this question want you to find?
-- The choices are four kinds of answer, each worded for this text, such as: "A fact the text states about <topic>", "The main point of the whole text", "What the word '<word>' means in this sentence", "A quotation that supports the claim about <topic>", "What most likely happens or follows from <...>". Use only these five kinds. The answer is the task the stem asks for. The wrong choices are tasks a hasty reader could confuse it with (trap type "close" or "plausible"). Make the right task follow from the stem's wording, not from a lucky guess: e.g. "most logically completes" is about what follows, "most effectively illustrates the claim" is evidence, "According to the text" is a stated detail.
-- Evidence: the sentence(s) the stem is about.`,
+- Keep exactly the five answer categories in the skill: a stated detail, the main idea, word/phrase meaning in context, evidence for a claim, and what most logically follows (including inferences, not just later events). Each item has exactly FOUR choices, not five: one key and three lures. Describe the requested operation precisely, without answering the embedded reading question. A lure may use the right category at the wrong scope if it is clearly wrong for this stem.
+- All four choices must concern the SAME topic and the SAME focal word, sentence, claim, or event. Repeat the topic or short quotation across choices where useful; never let only the key mention the stem's subject. A scope lure may widen/narrow the operation on that same subject, but must not switch to a different event, character, sentence, or topic. Keep length, detail, and grammatical style parallel.
+- At least TWO lures must genuinely tempt a reader at this band: the task suggested by a surface word, a neighbouring task, or the right task at the wrong scope. Use trap types "word-match", "close", "scope", or "plausible" as appropriate. Do not fill the remaining slot with an unrelated or absurd task. For a word/phrase stem, every choice must concern that same expression in context; contrast its sense with what the sentence states, proves, or implies about the same subject.
+- Paraphrase task language in the key. A child must interpret the requested operation, not match vocabulary. Avoid key-only echoes such as main/mainly, mean/means/meaning, evidence, quotation, support/supporting, logically, complete/completes, follow/follows, or according to. A task word shared with a lure may be legitimate, but merely sprinkling it into a wrong choice does not make that choice tempting. The code rejects a distinctive task word shared only by stem and key, or a key sharing at least two more content words with the stem than every lure (ignoring topic words common to all choices).
+- Distinguish an explicitly supplied reason from a new deduction, even when both ask "why"; distinguish selecting proof for a supplied claim from summarising that claim; distinguish an expression's sense from paraphrasing its entire sentence. For evidence, the key might describe "A passage detail that makes <claim> more credible" while a close lure describes "A restatement of what <claim> asserts about <topic>". For what follows, describe a justified deduction about the topic rather than echoing "logically completes".
+- Do not invent a sixth structure/function category. Use function wording only for a justified inference about a sentence's role in developing a claim (what follows), and structure wording only when the requested answer identifies the overall point developed across the text (main idea). Pure organisation labels do not fit these five categories: choose another stem rather than force a false category match.
+- Make references self-contained: quote and locate a focal sentence instead of claiming it is underlined. A completion stem must include a short text-grounded setup ending in a blank inside the prompt; do not change the supplied passage or refer to a nonexistent blank. A hypothetical finding must be clearly hypothetical and evaluate a claim grounded in this text. Evidence-for-a-claim includes evaluating evidence that weakens it: the key must preserve that direction.
+- Evidence: the sentence(s) the stem is about. Explain the operation and the most tempting competing task, not just "this word signals that category".`,
   'why-wrong': `How to write it:
 - Each seed gives a reading question already asked about this text, its right answer, and ONE wrong choice to explain ("lureToExplain", with the trap type the question's writer gave it).
 - The prompt is: For the question "<question>", why is the choice "<lureToExplain>" wrong?  (Copy both exactly.)
@@ -172,6 +186,11 @@ function seedBlock(node, seed, k) {
   return `=== Seed ${head.seed} ===\n${JSON.stringify(head)}\nText: "${p.title}" by ${p.author}\n${render(p)}\n`;
 }
 
+function writerPrompt(node, batchSeeds) {
+  const bandRule = node.step === 'question-task' ? `\n\nDifficulty for ${node.band}: ${QUESTION_TASK_BANDS[node.band]}` : '';
+  return COMMON(node) + STEP_RULES[node.step] + bandRule + '\n\n' + batchSeeds.map((s, k) => seedBlock(node, s, k)).join('\n');
+}
+
 const WRITER_SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -197,7 +216,7 @@ const WRITER_SCHEMA = {
   },
 };
 
-const CHECK_SCHEMA = {
+const CHECK_SCHEMA = (node) => ({
   type: 'object',
   additionalProperties: false,
   required: ['answers'],
@@ -207,7 +226,7 @@ const CHECK_SCHEMA = {
       items: {
         type: 'object',
         additionalProperties: false,
-        required: ['id', 'pick', 'evidence', 'oneAnswer', 'levelOk', 'skillFit', 'obvious', 'problem'],
+        required: ['id', 'pick', 'evidence', 'oneAnswer', 'levelOk', 'skillFit', 'obvious', 'problem', ...(node.step === 'question-task' ? ['tempting', 'wordingGiveaway'] : [])],
         properties: {
           id: { type: 'string' },
           pick: { type: 'string', enum: ['A', 'B', 'C', 'D'] },
@@ -217,11 +236,15 @@ const CHECK_SCHEMA = {
           skillFit: { type: 'boolean' },
           obvious: { type: 'array', items: { type: 'string', enum: ['A', 'B', 'C', 'D'] } },
           problem: { type: 'string' },
+          ...(node.step === 'question-task' ? {
+            tempting: { type: 'array', items: { type: 'string', enum: ['A', 'B', 'C', 'D'] } },
+            wordingGiveaway: { type: 'boolean' },
+          } : {}),
         },
       },
     },
   },
-};
+});
 
 /** The checker sees the choices in a fixed shuffled order and never the key. */
 function shuffled(q, id) {
@@ -256,6 +279,16 @@ For each question, read the text and answer it yourself, then report:
 - "skillFit": ${node.step === 'on-the-clock' ? 'true if it is a standard SAT Reading and Writing question (main idea, purpose, inference, evidence, words in context, structure, or a stated detail) that a strong reader can answer in about 70 seconds with one clear step of reasoning; the timing itself is handled by the app.' : 'true if answering it really takes the named skill (not just general reading).'}
 - "obvious": letters of wrong choices that are obviously wrong to someone who has NOT read the text (absurd, off-topic, a joke, or a different kind of answer from the others).
 - "problem": empty, or one sentence on what is wrong.
+${node.step === 'question-task' ? `
+Question-task checks (judge the embedded stem, not just the wrapper):
+- Difficulty for ${node.band}: ${QUESTION_TASK_BANDS[node.band]}
+- Set "levelOk" false and report "too easy for band" in "problem" if matching words between stem and choices can identify the right choice without understanding the requested operation. Readability alone is not enough. Also reject a generic task-label stem or a direct word-meaning formula above T4.
+- "wordingGiveaway": true if the right choice is singled out by repeated task words, uniquely repeating the focal topic/expression, or a blatant paraphrase that requires no task distinction. Superficial addition of the same word to an otherwise implausible lure does not fix a giveaway. A pass requires false.
+- "tempting": the distinct letters of genuinely tempting WRONG choices for this band (exclude your pick and anything marked "obvious"). Count a lure only if you can explain the surface-word confusion, neighbouring task, or scope error that would attract a reader. A pass requires at least TWO; report the count and missing trap in "problem" if fewer. Shared topic words alone do not make a lure tempting. Do not mark a lure "obvious" merely because it names another of the five tasks; judge whether that confusion is plausible at this band.
+- All FOUR choices must describe operations on the same topic and focal expression, sentence, claim, or event, with comparable length and style. A scope contrast must stay on that subject. Flag off-topic choices in "obvious" and set "skillFit" false for any violation, even if only one lure violates this rule.
+- The five categories are stated detail, main idea, word/phrase meaning in context, evidence for a claim, and what logically follows. Preserve exact scope and direction (including support versus weaken). Do not accept a sixth structure/function category or equate pure organisation labels with a main idea. A sentence's inferred role may fit what follows; the overall point developed across a text may fit main idea. Reject a forced match with "skillFit": false.
+- Reject nonexistent underlining or completion blanks, unsupported claims, and claims that hypothetical findings are in the passage. The task must be clear and grounded in the supplied text.
+` : ''}
 Do not run commands or read files. Reply only with the JSON the schema asks for, one entry per question, copying each question's id (q1, q2, ...).
 
 ${blocks.join('\n')}`;
@@ -300,6 +333,26 @@ async function retry(fn, tag) {
 
 const norm = (t) => String(t).replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
 
+let archivedSeeds;
+function quotesWrongChoice(seed, prompt) {
+  const quotesLure = (item) => {
+    const lure = item?.lures?.[seed.lure]?.[0];
+    return lure && prompt.includes(lure.slice(0, 20));
+  };
+  if (quotesLure(seedItem(seed.itemId))) return true;
+  // Mined ids can be retired or reused. Check the archived prompt AND choice,
+  // preserving existing strategy work without admitting archived items as new seeds.
+  const matches = (item) => item?.prompt && norm(prompt).includes(norm(item.prompt)) && quotesLure(item);
+  const overridesFile = join(root, 'src/content/mined/overrides.json');
+  archivedSeeds ??= existsSync(overridesFile) ? JSON.parse(readFileSync(overridesFile, 'utf8')).items ?? {} : {};
+  const archived = archivedSeeds[seed.itemId];
+  if (!archived?.drop && matches(archived?.set)) return true;
+  const file = join(root, 'src/content/mined/work', passageFor(seed).band, `${seed.passageId}.json`);
+  if (!existsSync(file)) return false;
+  const work = JSON.parse(readFileSync(file, 'utf8'));
+  return [...(work.previous ?? []), work].some((w) => w.writer?.questions?.some(matches));
+}
+
 /** Code gates; the checker's verdict is added at collect. */
 function codeProblems(node, seed, q) {
   const out = [];
@@ -323,9 +376,9 @@ function codeProblems(node, seed, q) {
   } else {
     out.push(...giveawayProblems(p.paragraphs.flat().join(' '), { prompt: q.prompt, answer: q.answer, lures }).filter((x) => node.step === 'on-the-clock' || x.startsWith('length')));
   }
+  if (node.step === 'question-task') out.push(...questionTaskGiveawayProblems(q));
   if (node.step === 'why-wrong') {
-    const it = seedItem(seed.itemId);
-    if (!q.prompt.includes(it.lures[seed.lure][0].slice(0, 20))) out.push('prompt does not quote the wrong choice');
+    if (!quotesWrongChoice(seed, q.prompt)) out.push('prompt does not quote the wrong choice');
   }
   return out;
 }
@@ -340,6 +393,7 @@ function checkProblems(node, batch, k, q) {
   if (c.levelOk !== true) out.push('checker: wrong reading level');
   if (c.skillFit !== true) out.push('checker: does not test the skill');
   if (c.obvious.filter((l) => !ch['ABCD'.indexOf(l)]?.key).length > 1) out.push(`checker: ${c.obvious.length} wrong choices obvious without the text`);
+  if (node.step === 'question-task') out.push(...questionTaskCheckProblems(c, ch));
   if (out.length && c.problem) out.push(`checker says: ${c.problem}`);
   return out;
 }
@@ -356,15 +410,14 @@ const save = (node, w) => writeFileSync(workFile(node), JSON.stringify(w, null, 
 async function runBatch(node, w, b) {
   const tag = `${node.id}#${b.n}`;
   if (!b.questions) {
-    const prompt = COMMON(node) + STEP_RULES[node.step] + '\n\n' + b.seeds.map((s, k) => seedBlock(node, s, k)).join('\n');
-    const r = await retry(() => codex(prompt, WRITER_SCHEMA, WRITER_EFFORT, `${tag}-w`), tag);
+    const r = await retry(() => codex(writerPrompt(node, b.seeds), WRITER_SCHEMA, WRITER_EFFORT, `${tag}-w`), tag);
     b.questions = r.questions;
     b.writer = { model: MODEL, effort: WRITER_EFFORT };
     save(node, w);
     console.log(`${tag}: wrote ${b.questions.length}`);
   }
   if (!b.check) {
-    b.check = await retry(() => codex(checkerPrompt(node, b), CHECK_SCHEMA, CHECKER_EFFORT, `${tag}-c`), tag);
+    b.check = await retry(() => codex(checkerPrompt(node, b), CHECK_SCHEMA(node), CHECKER_EFFORT, `${tag}-c`), tag);
     b.checker = { model: MODEL, effort: CHECKER_EFFORT };
     save(node, w);
     console.log(`${tag}: checked`);
@@ -456,6 +509,6 @@ if (flag('collect') || flag('run')) {
 if (flag('preview')) {
   const node = STRATEGY.find((n) => n.id.includes(opt('preview')));
   const s = seeds(node).slice(0, BATCH);
-  console.log(COMMON(node) + STEP_RULES[node.step] + '\n\n' + s.map((x, k) => seedBlock(node, x, k)).join('\n'));
+  console.log(writerPrompt(node, s));
 }
 

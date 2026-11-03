@@ -23,8 +23,12 @@ What each step asks:
   question: ...?" The choices are sentences copied from the text (or paragraph numbers);
   the wrong ones share the question's key words.
 - **question-task** (T4-T7): a real SAT or state-test stem about the text; "What does this
-  question want you to find?" The choices are the five tasks the skill names (a stated
-  detail, the main idea, a word's meaning here, evidence for a claim, what follows).
+  question want you to find?" Four choices describe tasks from the skill's five categories
+  (stated detail, main idea, contextual meaning, evidence, what follows), all on the same
+  topic. Stems progress from mild disguise (T4), through misleading surface cues (T5) and
+  close task distinctions (T6), to full SAT wording and scope traps (T7). Code rejects
+  unique task-word echoes and excess stem overlap; the checker requires at least two
+  tempting lures, band-appropriate difficulty, and no wording giveaway.
 - **why-wrong** (T3-T7): a passed reading question on the same passage and one of its
   wrong choices, rotating through the trap types; the choices are reasons (opposite, goes
   too far, half right, true but doesn't answer, not in the text, another part); the wrong
