@@ -65,11 +65,14 @@ if (!repo) {
 }
 
 const { NODES, BAND_INFO, BANDS, GRAPH_VERSION } = await import(pathToFileURL(path.join(repo, 'src/graph/graph.ts')).href);
-const { normSkill, choiceProblems, giveawayProblems, lengthProblems, LENGTH_CAP, trimTo, SAID, FIGURED, vocabPolicy, vocabProblems } = await import(pathToFileURL(path.join(repo, 'scripts/mine/checks.mjs')).href);
+const { normSkill, choiceProblems, giveawayProblems, lengthProblems, LENGTH_CAP, trimTo, SAID, FIGURED, vocabPolicy, vocabProblems, wordSenseProblems, wordSenseReviewProblems } = await import(pathToFileURL(path.join(repo, 'scripts/mine/checks.mjs')).href);
 /** Runs written from this version on carry the vocabulary rule and verdicts (README.md, "Vocabulary gate"). */
 const VOCAB_POLICY = 1;
+// As with the vocabulary gate, older saved reviews remain usable at --collect.
+// New reviews must explicitly judge all choices on flagged questions.
+const WORD_SENSE_POLICY = 1;
 const VOCAB_RULE = `- WORD-MEANING SKILLS (words.same-meaning, words.context-clues, words.non-literal, words.multiple-meaning, words.word-choice): ask about a word or phrase whose meaning HERE is decided by the passage: a word used in a less common sense, an old-fashioned or unusual use, or an idiom. One wrong choice must be the word's common or literal meaning, which the passage rules out. Add "word": the exact word or phrase from the text. For readers up to grade 1 (T0, T1) a plain "What does X mean here?" is also fine when X is a word a young reader is still learning (not a sight word like "look" or "big") and the sentence confirms the meaning.`;
-const { mapTarget, needsRetag, validateMap } = await import(pathToFileURL(path.join(repo, 'scripts/mine/nodemap.mjs')).href);
+const { mapTarget, needsRetag, validateMap, nodeMapForVersion } = await import(pathToFileURL(path.join(repo, 'scripts/mine/nodemap.mjs')).href);
 const { applyOverrides } = await import(pathToFileURL(path.join(repo, 'scripts/mine/overrides.mjs')).href);
 const MAP_FILE = path.join(repo, 'scripts/mine/node-map.json');
 const NODE_MAP = fs.existsSync(MAP_FILE) ? JSON.parse(fs.readFileSync(MAP_FILE, 'utf8')) : {};
@@ -460,7 +463,9 @@ const shuffleKey = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>>
 const choicesOf = (q) => [q.answer, ...q.lures.map((l) => l[0])].sort((a, b) => shuffleKey(a) - shuffleKey(b));
 
 function reviewerPrompt(p, qs) {
-  const blind = qs.map((q, i) => ({ n: i + 1, skill: q.skill, prompt: q.prompt, choices: choicesOf(q) }));
+  const passageText = numbered(p).flat().map((x) => x.text).join(' ');
+  const blind = qs.map((q, i) => ({ n: i + 1, skill: q.skill, prompt: q.prompt, choices: choicesOf(q), wordSenseCandidates: wordSenseProblems(passageText, q) }));
+  const senseRule = blind.some((q) => q.wordSenseCandidates.length) ? `WORD SENSE: For each question with wordSenseCandidates, check the senses against the actual passage, including old-fashioned uses. Could a choice rely on one sense while the text supports another? Could another choice be defensible under a different sense still plausible in this text? Judge every choice without assuming any is the key. Add "wordSense": [{"choice":"<exact choice>","supported":true or false}] for ALL four choices, and "wordSenseNote" naming any conflict and the two senses. supported is true only if that choice answers this question defensibly in context. If the text leaves two readings genuinely open, mark both supported. A common or literal meaning clearly ruled out by the passage is a valid wrong choice: do NOT mark it supported just because the word can mean that elsewhere. For example, "draw Bess and her doll in the cart" means pull the cart, not make a picture. The candidate list only requests a judgement; it is not evidence of an error.\n\n` : '';
   return `You review reading questions for readers aged ${AGE[p.band]} (${BAND_INFO[p.band].gradeLabel}) on a real public-domain text. Be strict about whether each question has exactly one defensible answer from the text. The text keeps its author's own wording; don't flag old-fashioned style unless it would confuse a reader this age.
 
 TEXT:
@@ -469,7 +474,7 @@ ${textOf(p)}
 QUESTIONS (answer each yourself from the text alone; the key is not shown):
 ${JSON.stringify(blind, null, 1)}
 
-${qs.some((q) => vocabPolicy(q.skill)) ? 'For word-meaning questions (words.*) also give: "contextDecides": true only if this passage decides the meaning, because the word is used in a less common, old-fashioned or idiomatic sense, or the passage clearly rules out a meaning a reader would otherwise pick; false if the right choice is simply the word\'s only or most common meaning. "commonLurePlausible": true if one wrong choice is the word\'s common or literal meaning and would look right to someone who has not read the text. "definitionConfirmed": true if the sentence itself confirms the right choice\'s meaning.\n\n' : ''}${qs.some((q) => String(q.skill).startsWith('conventions.')) ? 'For grammar and usage questions be stricter still: mark oneAnswer false if any second choice is acceptable in any common variety of standard English, or if the right choice depends on a style rule rather than grammar.\n\n' : ''}For each question give: the exact text of the choice you pick; the sentence ids that prove it; whether exactly one choice is defensible; whether the question and choices suit this age's reading level; whether it really tests the named skill; and for every choice you did NOT pick, whether it is obviously wrong to someone who has not read the text (absurd, off-topic, a joke, or clearly a different kind of answer).${ADVERSARIAL ? ' Also say, for every choice you did NOT pick, whether a reader who has the text but reads it carelessly could plausibly pick it (a tempting misreading).' : ''}
+${senseRule}${qs.some((q) => vocabPolicy(q.skill)) ? 'For word-meaning questions (words.*) also give: "contextDecides": true only if this passage decides the meaning, because the word is used in a less common, old-fashioned or idiomatic sense, or the passage clearly rules out a meaning a reader would otherwise pick; false if the right choice is simply the word\'s only or most common meaning. "commonLurePlausible": true if one wrong choice is the word\'s common or literal meaning and would look right to someone who has not read the text. "definitionConfirmed": true if the sentence itself confirms the right choice\'s meaning.\n\n' : ''}${qs.some((q) => String(q.skill).startsWith('conventions.')) ? 'For grammar and usage questions be stricter still: mark oneAnswer false if any second choice is acceptable in any common variety of standard English, or if the right choice depends on a style rule rather than grammar.\n\n' : ''}For each question give: the exact text of the choice you pick; the sentence ids that prove it; whether exactly one choice is defensible; whether the question and choices suit this age's reading level; whether it really tests the named skill; and for every choice you did NOT pick, whether it is obviously wrong to someone who has not read the text (absurd, off-topic, a joke, or clearly a different kind of answer).${ADVERSARIAL ? ' Also say, for every choice you did NOT pick, whether a reader who has the text but reads it carelessly could plausibly pick it (a tempting misreading).' : ''}
 
 Reply with JSON only:
 {"appropriate":true,"appropriateNote":"","questions":[{"n":1,"choice":"<exact choice>","evidence":["s1"],"oneAnswer":true,"levelOk":true,"skillOk":true,"lures":[{"choice":"<exact text>","obviousWithoutReading":false${ADVERSARIAL ? ',"temptingWithText":true' : ''}}],"note":""}]}`;
@@ -573,6 +578,7 @@ async function processPassage(p) {
     // One tier up when any question targets inference, argument, structure or purpose, or two texts.
     const m = stage('reviewer', p.band, qs.map((q) => q.skill));
     w.review = await claude(m, reviewerPrompt(p, qs));
+    w.wordSensePolicy = WORD_SENSE_POLICY;
     w.models = { ...w.models, reviewer: m };
     save();
   }
@@ -792,6 +798,13 @@ function verdicts(p, w) {
     gates.length = len.length === 0;
     problems.push(...len);
     const r = (w.review?.questions ?? []).find((x) => x.n === i + 1);
+    if (w.wordSensePolicy >= WORD_SENSE_POLICY || r?.wordSense !== undefined) {
+      const candidates = wordSenseProblems(numbered(p).flat().map((x) => x.text).join(' '), q);
+      const sense = candidates.length ? wordSenseReviewProblems(q, r) : [];
+      gates.wordSense = sense.length === 0;
+      problems.push(...sense);
+      if (sense.length && r?.wordSenseNote) problems.push(`word sense note: ${r.wordSenseNote}`);
+    }
     gates.blind = !!r && same(r.choice) === same(q.answer);
     if (!gates.blind) problems.push(`blind answer: picked "${r?.choice}", key "${q.answer}"`);
     gates.oneAnswer = !!r?.oneAnswer;
@@ -880,8 +893,8 @@ function collect() {
       for (const w of runs) verdicts(p, w).forEach((v, i) => {
         if (w.onlyPassed && !v.passed) return;
         // Map the raw tag onto the current graph (renames, splits, removals).
-        // Tags written against the current graph need no mapping (a split id like text-structure@T7 still exists).
-        const mapped = mapTarget(v.q.skill, w.graphVersion === GRAPH_VERSION ? {} : NODE_MAP, validNode, w.retag?.[i]?.target);
+        // Don't reapply the v1 -> v2 splits to v2 runs after a later graph bump.
+        const mapped = mapTarget(v.q.skill, nodeMapForVersion(NODE_MAP, w.graphVersion), validNode, w.retag?.[i]?.target);
         if (!['same', 'renamed', 'retagged'].includes(mapped.status)) {
           v.passed = false;
           v.problems.push(mapped.problem);

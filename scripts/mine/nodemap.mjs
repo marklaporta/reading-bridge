@@ -5,6 +5,11 @@
 //   { "old.id@T2": null }                   removed (needs a retag, or the item is dropped)
 // Ids not in the map stay as they are.
 
+// node-map.json describes the v1 -> v2 migration. Later graph additions do not
+// make v2 questions need that split again (v3 added short-text demands).
+export const NODE_MAP_VERSION = 2;
+export const nodeMapForVersion = (map, graphVersion = 1) => graphVersion >= NODE_MAP_VERSION ? {} : map;
+
 /**
  * Map one target. `retagged` is a target chosen by `llm.mjs --retag`, if any;
  * `valid(id)` says whether an id exists in the current graph.

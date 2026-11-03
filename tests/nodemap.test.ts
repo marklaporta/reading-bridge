@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error: plain JS module used by the mining scripts
-import { mapTarget, needsRetag, validateMap } from '../scripts/mine/nodemap.mjs';
+import { mapTarget, needsRetag, validateMap, nodeMapForVersion } from '../scripts/mine/nodemap.mjs';
 import { NODE } from '../src/graph/graph';
 
 const valid = (id: string) => !!NODE[id];
@@ -31,5 +31,18 @@ describe('node id mapping for mined items', () => {
     expect(mapTarget('a@T2', {}, valid, 'nope@T2')).toMatchObject({ status: 'invalid' });
     expect(validateMap({ 'central.main-idea@T2': 'central.big-idea@T2', 'x@T1': null }, valid)).toEqual(['central.main-idea@T2 -> central.big-idea@T2: not in the graph']);
     expect(validateMap(map, valid)).toEqual([]);
+  });
+
+  it('does not reapply v1 splits to v2 runs when the graph later advances to v3', () => {
+    const target = 'characters.sequence-cause@T2';
+    const splits = { [target]: [target, 'characters.sequence@T2'] };
+    for (const version of [undefined, 1]) {
+      expect(mapTarget(target, nodeMapForVersion(splits, version), valid).status).toBe('split');
+    }
+    for (const version of [2, 3]) {
+      expect(mapTarget(target, nodeMapForVersion(splits, version), valid)).toEqual({ target, status: 'same' });
+      expect(mapTarget('missing@T2', nodeMapForVersion(splits, version), valid).status).toBe('invalid');
+      expect(mapTarget(target, nodeMapForVersion(splits, version), valid, 'characters.sequence@T2').status).toBe('retagged');
+    }
   });
 });

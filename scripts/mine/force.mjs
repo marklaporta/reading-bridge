@@ -157,8 +157,8 @@ if (process.argv.includes('--queue')) {
     const w = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { id, band };
     if (w.force && !w.done) continue;
     if (w.force && w.force.join() === force.join() && !again) continue;
-    const { writer, review, noPassage, models, graphVersion, vocabPolicy, previous = [] } = w;
-    const prev = writer ? [...previous, { writer, review, noPassage, models, graphVersion, vocabPolicy }] : previous;
+    const { writer, review, noPassage, models, graphVersion, vocabPolicy, wordSensePolicy, previous = [] } = w;
+    const prev = writer ? [...previous, { writer, review, noPassage, models, graphVersion, vocabPolicy, wordSensePolicy }] : previous;
     fs.writeFileSync(file, JSON.stringify({ id, band, force, previous: prev }, null, 1));
   }
   fs.writeFileSync(path.join(repo, 'scripts/mine/forced-ids.txt'), [...byPassage.keys()].join(',') + '\n');
