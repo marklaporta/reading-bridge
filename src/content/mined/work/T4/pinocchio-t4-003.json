@@ -796,53 +796,150 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s4",
-     "s12",
-     "s21"
+     "s8",
+     "s11",
+     "s12"
     ],
-    "why": "The narrator describes events, while Pinocchio's own spoken thoughts in quotation marks give his personal view, so the two can be told apart."
+    "why": "The passage clearly presents the view about disobedience as Pinocchio's own thought."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which idea is Pinocchio's own view, not just the narrator telling what happens?",
-    "answer": "Boys who disobey always lose out in the long run.",
+    "prompt": "Whose view is expressed in the statement that disobedient boys are \"certainly far from happy\"?",
+    "answer": "Pinocchio's view, expressed as he thinks about his behavior.",
     "lures": [
      [
-      "The road was so muddy that he sank to his knees.",
+      "The author's view, expressed as he directly advises readers.",
+      "reversed"
+     ],
+     [
+      "Pinocchio's worry, expressed as he wonders whether the Fairy will forgive him.",
       "true-irrelevant"
      ],
      [
-      "A huge Serpent with fiery eyes lay across his path.",
-      "true-irrelevant"
-     ],
-     [
-      "He raced along the road like a fast greyhound.",
-      "word-match"
+      "The Fairy's view, expressed as she teaches Pinocchio obedience.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s4",
-     "s12",
-     "s21"
+     "s8",
+     "s11",
+     "s12"
     ],
     "kind": "stated",
-    "explain": "In s12 Pinocchio says in his own words that disobedient boys lose out, while the other choices are the narrator's descriptions."
+    "explain": "The words \"he said to himself\" introduce Pinocchio's thoughts, including his view about disobedient boys."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is expressed in the statement that disobedient boys are \"certainly far from happy\"?",
+    "answer": "Pinocchio's view, expressed as he thinks about his behavior.",
+    "lures": [
+     [
+      "The author's view, expressed as he directly advises readers.",
+      "reversed"
+     ],
+     [
+      "The Fairy's view, expressed as she teaches Pinocchio obedience.",
+      "plausible"
+     ],
+     [
+      "His father's view, expressed as he warns his son.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8",
+     "s11",
+     "s12"
+    ],
+    "kind": "stated",
+    "explain": "The words \"he said to himself\" introduce Pinocchio's thoughts, including his view about disobedient boys."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Pinocchio's hope, expressed as he imagines receiving his father's affection.",
+       "true-irrelevant"
+      ],
+      [
+       "Pinocchio's worry, expressed as he wonders whether the Fairy will forgive him.",
+       "true-irrelevant"
+      ],
+      [
+       "Pinocchio's view, expressed as he gives his father advice about obedience.",
+       "half-right"
+      ],
+      [
+       "Pinocchio's view, expressed as he blames his unhappiness on obeying others.",
+       "half-right"
+      ],
+      [
+       "All disobedient boys' shared view, expressed as they reflect on their behavior.",
+       "scope"
+      ],
+      [
+       "The Serpent's view, expressed as it warns Pinocchio about his behavior.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Pinocchio's view, expressed as he gives his father advice about obedience.",
+     "Pinocchio's worry, expressed as he wonders whether the Fairy will forgive him.",
+     "Pinocchio's hope, expressed as he imagines receiving his father's affection.",
+     "The author's view, expressed as he directly advises readers.",
+     "All disobedient boys' shared view, expressed as they reflect on their behavior.",
+     "The Serpent's view, expressed as it warns Pinocchio about his behavior.",
+     "The Fairy's view, expressed as she teaches Pinocchio obedience.",
+     "His father's view, expressed as he warns his son.",
+     "Pinocchio's view, expressed as he thinks about his behavior.",
+     "Pinocchio's view, expressed as he blames his unhappiness on obeying others."
+    ],
+    "probs": [
+     0.005,
+     0.025,
+     0.005,
+     0.04,
+     0.005,
+     0.005,
+     0.025,
+     0.015,
+     0.865,
+     0.01
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -850,9 +947,10 @@
   "questions": [
    {
     "n": 1,
-    "choice": "Boys who disobey always lose out in the long run.",
+    "choice": "Pinocchio's view, expressed as he thinks about his behavior.",
     "evidence": [
      "s8",
+     "s11",
      "s12"
     ],
     "oneAnswer": true,
@@ -860,19 +958,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "A huge Serpent with fiery eyes lay across his path.",
-      "obviousWithoutReading": false
+      "choice": "Pinocchio's worry, expressed as he wonders whether the Fairy will forgive him.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He raced along the road like a fast greyhound.",
-      "obviousWithoutReading": false
+      "choice": "The author's view, expressed as he directly advises readers.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The road was so muddy that he sank to his knees.",
-      "obviousWithoutReading": false
+      "choice": "The Fairy's view, expressed as she teaches Pinocchio obedience.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key is Pinocchio's own belief, spoken to himself in s8–s12. The three lures are events the narrator reports (s21, s6, s4), so they are clearly not his opinions. Weakness: the key is the only choice phrased as a general belief, while all three lures are concrete events. A test-wise reader could pick it by form alone without reading the text. Consider adding one lure that is also a general statement but comes from the narrator, for example 'It had rained for many days' (s4) reworded, or a narrator judgment such as 'he kept on bravely' (s5). That would make readers check who is speaking."
+    "note": "The quotation belongs to Pinocchio's reflection on disobedience. His worry about forgiveness comes later, in s16. The moral language could be mistaken for direct advice from the author or a lesson from the Fairy, but neither is speaking here. The question appropriately tests attribution of a stated view."
    }
   ]
  },
@@ -880,10 +981,25 @@
  "noPassage": [
   {
    "id": "pinocchio-t4-003#0",
-   "choice": "Boys who disobey always lose out in the long run.",
-   "confidence": 0.7,
+   "choice": "Pinocchio's view, expressed as he thinks about his behavior.",
+   "confidence": 0.81,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "pinocchio-t4-003#0",
+   "choice": "Pinocchio's view, expressed as he thinks about his behavior.",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

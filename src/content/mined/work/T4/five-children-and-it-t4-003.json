@@ -697,83 +697,184 @@
     "skill": "pov.author-vs-others@T4",
     "evidence": [
      "s2",
-     "s4",
+     "s7",
      "s8",
-     "s15",
-     "s16"
+     "s14"
     ],
-    "why": "Characters argue about the paper, while the narrator speaks directly to the reader about the soda syphon, so the narrator's own view can be told apart from the characters' views."
+    "why": "The passage separates the author's comments about the picnic from the characters' views."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which idea is the narrator's own view, not the view of a character?",
-    "answer": "Trying a soda syphon teaches more than imagining it does.",
+    "prompt": "Which statement gives the author's own view, rather than a character's view?",
+    "answer": "Eating with your fingers is a greasy and difficult business.",
     "lures": [
      [
-      "The paper was needed to keep rain-water germs off the food.",
-      "reported"
+      "Paper dishes soon become spotty because rain-water soaks through the paper.",
+      "half-right"
      ],
      [
-      "The kitchen paper was not a necessity of life for the picnic.",
-      "reported"
+      "Eating with your fingers is greasy but makes carving chicken easier.",
+      "half-right"
      ],
      [
-      "Carving the chicken with that one-bladed knife was easy work.",
-      "opposite"
+      "The kitchen paper is not really a necessity of life.",
+      "reported"
      ]
     ],
     "evidence": [
-     "s15",
-     "s16"
+     "s2",
+     "s7",
+     "s8",
+     "s14"
     ],
     "kind": "stated",
-    "explain": "In s15-s16 the narrator tells the reader that imagination will not help but experience will; the other ideas come from Cyril (s4-s8) and Anthea (s2)."
+    "explain": "In s14, the author describes eating with fingers as greasy and difficult; the other views appear in the characters' speech."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Which statement gives the author's own view, rather than a character's view?",
+    "answer": "Eating with your fingers is a greasy and difficult business.",
+    "lures": [
+     [
+      "The kitchen paper is not really a necessity of life.",
+      "reported"
+     ],
+     [
+      "Those little waggly things give you every illness imaginable.",
+      "reported"
+     ],
+     [
+      "The paper is just as necessary as bread, meat, and water.",
+      "reported"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s7",
+     "s8",
+     "s14"
+    ],
+    "kind": "stated",
+    "explain": "In s14, the author describes eating with fingers as greasy and difficult; the other views appear in the characters' speech."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Eating with your fingers is greasy but makes carving chicken easier.",
+       "half-right"
+      ],
+      [
+       "Paper dishes soon become spotty because rain-water soaks through the paper.",
+       "half-right"
+      ],
+      [
+       "The knife has a broken blade, so carving the meat is impossible.",
+       "half-right"
+      ],
+      [
+       "Every part of having a picnic outdoors is difficult and unpleasant.",
+       "scope"
+      ],
+      [
+       "Imagination teaches you how a syphon behaves better than experience can.",
+       "reversed"
+      ],
+      [
+       "Rain-water leaves dangerous little creatures behind on surfaces when it dries.",
+       "reported"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Every part of having a picnic outdoors is difficult and unpleasant.",
+     "Imagination teaches you how a syphon behaves better than experience can.",
+     "The paper is just as necessary as bread, meat, and water.",
+     "Eating with your fingers is greasy but makes carving chicken easier.",
+     "The kitchen paper is not really a necessity of life.",
+     "Paper dishes soon become spotty because rain-water soaks through the paper.",
+     "The knife has a broken blade, so carving the meat is impossible.",
+     "Eating with your fingers is a greasy and difficult business.",
+     "Those little waggly things give you every illness imaginable.",
+     "Rain-water leaves dangerous little creatures behind on surfaces when it dries."
+    ],
+    "probs": [
+     0.04,
+     0.02,
+     0.08,
+     0.04,
+     0.39,
+     0.06,
+     0.03,
+     0.24,
+     0.06,
+     0.04
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The text is suitable for this age. One excerpt problem: in the original, Anthea asks what 'germans' are between s5 and s6. With that line cut, s6 reads as Cyril answering a question nobody asked. That gap, plus Cyril's 'germans' for 'germs', may confuse 9-11 year olds. Consider restoring the line or adding a short gloss.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "Trying a soda syphon teaches more than imagining it does.",
+    "choice": "Eating with your fingers is a greasy and difficult business.",
     "evidence": [
-     "s15",
-     "s16"
+     "s14"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The kitchen paper was not a necessity of life for the picnic.",
-      "obviousWithoutReading": false
+      "choice": "Eating with your fingers is greasy but makes carving chicken easier.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Carving the chicken with that one-bladed knife was easy work.",
-      "obviousWithoutReading": false
+      "choice": "The kitchen paper is not really a necessity of life.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The paper was needed to keep rain-water germs off the food.",
-      "obviousWithoutReading": false
+      "choice": "Paper dishes soon become spotty because rain-water soaks through the paper.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key is the narrator speaking directly to the reader in s15-s16: you can't imagine it, but experience will teach you. The two character-view lures work well. 'Not a necessity' is Anthea's view (s2), and 'needed to keep germs off' is Cyril's view (s4-s5, s8). The 'easy work' lure is wrong because the narrator presents carving with a broken one-bladed knife as hard (s12-s13). Note that it is wrong because it contradicts the narrator, not because it belongs to a character, so it tests a slightly different idea from the other two lures."
+    "note": "Only the selected choice accurately conveys the narrator's own comment. The necessity claim belongs to Anthea (s2). The other choices combine details from the passage with unsupported claims about easier carving or rain-water causing spots. The question appropriately tests distinguishing narrative commentary from a character's view."
    }
   ]
  },
@@ -781,10 +882,25 @@
  "noPassage": [
   {
    "id": "five-children-and-it-t4-003#0",
-   "choice": "The kitchen paper was not a necessity of life for the picnic.",
-   "confidence": 0.3,
+   "choice": "Eating with your fingers is greasy but makes carving chicken easier.",
+   "confidence": 0.4,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "five-children-and-it-t4-003#0",
+   "choice": "Eating with your fingers is a greasy and difficult business.",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

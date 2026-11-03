@@ -493,51 +493,144 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s14",
      "s16"
     ],
-    "why": "The author reports that others criticize him over Louisiana, so a question can ask whose view is whose and how Lincoln's view differs."
+    "why": "Lincoln reports his critics' belief about his role in Louisiana's new government."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which statement shows a view held by people who criticize the author, not the author's own view?",
-    "answer": "The author has had a part in setting up and keeping up the new Louisiana government.",
+    "prompt": "Whose view is that Lincoln helped set up and support Louisiana's new state government?",
+    "answer": "People who criticize Lincoln for his role in Louisiana.",
     "lures": [
      [
-      "The credit for the recent victories belongs to General Grant and his men.",
-      "other-character"
+      "Lincoln himself, as he explains his work on Louisiana's government.",
+      "reversed"
      ],
      [
-      "Rebuilding the national authority is a hard task that is full of difficulty.",
-      "true-irrelevant"
+      "Lincoln's critics, who praise his support for Louisiana's new government.",
+      "half-right"
      ],
      [
-      "The loyal people disagree about how reconstruction should be carried out.",
-      "reported"
+      "Louisiana officials who asked Lincoln to defend their new government.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s14",
      "s16"
     ],
     "kind": "stated",
-    "explain": "In s16 Lincoln says he is censured for some supposed agency in the Louisiana government, so that claim comes from his critics; the other statements are his own views."
+    "explain": "Lincoln says others criticize him for his supposed role in creating and supporting Louisiana's government."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view is that Lincoln helped set up and support Louisiana's new state government?",
+    "answer": "People who criticize Lincoln for his role in Louisiana.",
+    "lures": [
+     [
+      "Lincoln himself, as he explains his work on Louisiana's government.",
+      "reversed"
+     ],
+     [
+      "General Grant, as he describes Lincoln's help with government plans.",
+      "plausible"
+     ],
+     [
+      "Loyal people who all agree on Lincoln's plans for reconstruction.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s16"
+    ],
+    "kind": "stated",
+    "explain": "Lincoln says others criticize him for his supposed role in creating and supporting Louisiana's government."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Everyone considering how national authority should be restored after war.",
+       "scope"
+      ],
+      [
+       "People whom Lincoln criticizes for establishing Louisiana's new state government.",
+       "reversed"
+      ],
+      [
+       "Lincoln's critics, who praise his support for Louisiana's new government.",
+       "half-right"
+      ],
+      [
+       "The soldiers Lincoln credits with bringing about the recent victories.",
+       "true-irrelevant"
+      ],
+      [
+       "The navy members who were ready but unable to participate.",
+       "true-irrelevant"
+      ],
+      [
+       "Louisiana officials who asked Lincoln to defend their new government.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The soldiers Lincoln credits with bringing about the recent victories.",
+     "People who criticize Lincoln for his role in Louisiana.",
+     "Everyone considering how national authority should be restored after war.",
+     "Lincoln's critics, who praise his support for Louisiana's new government.",
+     "Lincoln himself, as he explains his work on Louisiana's government.",
+     "Loyal people who all agree on Lincoln's plans for reconstruction.",
+     "People whom Lincoln criticizes for establishing Louisiana's new state government.",
+     "General Grant, as he describes Lincoln's help with government plans.",
+     "The navy members who were ready but unable to participate.",
+     "Louisiana officials who asked Lincoln to defend their new government."
+    ],
+    "probs": [
+     0.005,
+     0.65,
+     0.01,
+     0.015,
+     0.28,
+     0.005,
+     0.01,
+     0.005,
+     0.005,
+     0.015
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -545,9 +638,8 @@
   "questions": [
    {
     "n": 1,
-    "choice": "The author has had a part in setting up and keeping up the new Louisiana government.",
+    "choice": "People who criticize Lincoln for his role in Louisiana.",
     "evidence": [
-     "s15",
      "s16"
     ],
     "oneAnswer": true,
@@ -555,19 +647,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The loyal people disagree about how reconstruction should be carried out.",
-      "obviousWithoutReading": false
+      "choice": "Lincoln's critics, who praise his support for Louisiana's new government.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The credit for the recent victories belongs to General Grant and his men.",
-      "obviousWithoutReading": false
+      "choice": "Lincoln himself, as he explains his work on Louisiana's government.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Rebuilding the national authority is a hard task that is full of difficulty.",
-      "obviousWithoutReading": false
+      "choice": "Louisiana officials who asked Lincoln to defend their new government.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "Correct answer is stated in s16. The critics 'censure' the speaker for a 'supposed agency' in the Louisiana government. The word 'supposed' marks this as their charge, not his own claim. Each wrong choice is the speaker's own view: s14 (the loyal people disagree), s8 (credit goes to Grant and his men) and s11 (reconstruction is full of difficulty). All lures are on-topic and believable. Possible improvement: the passage is a speech, so 'speaker' would fit better than 'author'. You could also add a word-help note for 'censured', but 'criticize' in the prompt already gives enough support."
+    "note": "Sentence s16 attributes the supposed involvement to those censuring Lincoln, rather than presenting it as his own claim. The question tests attribution of viewpoints. A careless reader could misunderstand 'censured' as praise or mistake Lincoln's report of criticism for his own account of his work. No request from Louisiana officials appears."
    }
   ]
  },
@@ -575,10 +670,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-024#0",
-   "choice": "The author has had a part in setting up and keeping up the new Louisiana government.",
-   "confidence": 0.35,
+   "choice": "People who criticize Lincoln for his role in Louisiana.",
+   "confidence": 0.97,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-024#0",
+   "choice": "People who criticize Lincoln for his role in Louisiana.",
+   "confidence": 0.95,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

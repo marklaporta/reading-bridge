@@ -496,94 +496,210 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s14",
-     "s15",
+     "s6",
+     "s13",
      "s16"
     ],
-    "why": "The author separates his own view (the best part was what he learned) from his playfellows' view (they like the Grasshopper's hind-legs as food)."
+    "why": "The narrator contrasts what others told him about the Wolf with his own observation of the Grasshopper."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the author's view of his catch differ from the view of his playfellows?",
-    "answer": "He treasures what he learned, while they like the legs as food.",
+    "prompt": "How does the narrator's knowledge about the singing Grasshopper differ from his knowledge about the Wolf?",
+    "answer": "He learned about the Grasshopper by observing it, but learned about the Wolf from other people.",
     "lures": [
      [
-      "He treasures the tasty legs, while they care about what was learned.",
+      "He learned about the Wolf by observing it, but learned about the Grasshopper from other people.",
       "reversed"
      ],
      [
-      "He treasures what he learned, while they laugh at the Grasshopper's song.",
+      "He learned about both the Grasshopper and the Wolf from stories that other people told him.",
       "half-right"
      ],
      [
-      "He sees the catch as a waste, while they think the long wait was worth it.",
-      "plausible"
+      "He learned about both the Grasshopper and the Wolf by watching them himself near the bushes.",
+      "half-right"
      ]
     ],
     "evidence": [
-     "s14",
-     "s15"
+     "s6",
+     "s13",
+     "s16"
     ],
     "kind": "stated",
-    "explain": "The playfellows taught him to like the hind-legs (s14), but he says the best part was not the haunches but what he learned (s15)."
+    "explain": "The narrator says others told him about the Wolf, while personal observation taught him that the Grasshopper sings."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the narrator's knowledge about the singing Grasshopper differ from his knowledge about the Wolf?",
+    "answer": "He learned about the Grasshopper by observing it, but learned about the Wolf from other people.",
+    "lures": [
+     [
+      "He learned about the Wolf by observing it, but learned about the Grasshopper from other people.",
+      "reversed"
+     ],
+     [
+      "He learned about both the Grasshopper and the Wolf by watching them himself near the bushes.",
+      "half-right"
+     ],
+     [
+      "He learned about both the Grasshopper and the Wolf from stories that other people told him.",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s13",
+     "s16"
+    ],
+    "kind": "stated",
+    "explain": "The narrator says others told him about the Wolf, while personal observation taught him that the Grasshopper sings."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "text",
+       "type"
+      ],
+      [
+       "text",
+       "type"
+      ],
+      [
+       "text",
+       "type"
+      ],
+      [
+       "text",
+       "type"
+      ],
+      [
+       "text",
+       "type"
+      ],
+      [
+       "text",
+       "type"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "text",
+     "text",
+     "text",
+     "text",
+     "text",
+     "text",
+     "He learned about both the Grasshopper and the Wolf from stories that other people told him.",
+     "He learned about the Grasshopper by observing it, but learned about the Wolf from other people.",
+     "He learned about the Wolf by observing it, but learned about the Grasshopper from other people.",
+     "He learned about both the Grasshopper and the Wolf by watching them himself near the bushes."
+    ],
+    "probs": [
+     0.005,
+     0.005,
+     0.005,
+     0.005,
+     0.005,
+     0.005,
+     0.07,
+     0.78,
+     0.08,
+     0.04
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question is age-appropriate and has exactly one text-supported answer.",
   "questions": [
    {
     "n": 1,
-    "choice": "He treasures what he learned, while they like the legs as food.",
+    "choice": "He learned about the Grasshopper by observing it, but learned about the Wolf from other people.",
     "evidence": [
-     "s14",
-     "s15"
+     "s6",
+     "s16"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "He treasures what he learned, while they laugh at the Grasshopper's song.",
-      "obviousWithoutReading": false
+      "choice": "He learned about both the Grasshopper and the Wolf from stories that other people told him.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He treasures the tasty legs, while they care about what was learned.",
-      "obviousWithoutReading": false
+      "choice": "He learned about the Wolf by observing it, but learned about the Grasshopper from other people.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He sees the catch as a waste, while they think the long wait was worth it.",
-      "obviousWithoutReading": false
+      "choice": "He learned about both the Grasshopper and the Wolf by watching them himself near the bushes.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The answer is well supported. In s14, the playfellows taught him to like the hind-legs as food. In s15, he says the best part was what he learned, not the 'two haunches.' Choice A is a strong lure because s17 mentions laughter, but that laughter greeted his story about the sun. The text never says the playfellows laughed at the Grasshopper's song. Choice C reverses the two views. Choice D contradicts s15. The playfellows' view is only implied, but s14 shows it clearly enough for this age."
+    "note": "The question tests the distinction between the narrator's firsthand knowledge and information supplied by others. The distractors plausibly confuse his playfellows' teaching with his discovery, reverse the sources of knowledge, or mistake the Wolf's reported presence for an actual sighting."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-016#0",
+   "choice": "He learned about the Grasshopper by observing it, but learned about the Wolf from other people.",
+   "confidence": 0.57,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-016#0",
-   "choice": "He treasures what he learned, while they like the legs as food.",
-   "confidence": 0.5,
+   "choice": "He learned about the Grasshopper by observing it, but learned about the Wolf from other people.",
+   "confidence": 0.55,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

@@ -486,16 +486,208 @@
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "evidence": [
+     "s1"
+    ],
+    "why": "The author explicitly identifies the disappointment as his own feeling."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How is the disappointment in sentence 1 presented?",
+    "answer": "As the author's own reaction to the spiders' behavior",
+    "lures": [
+     [
+      "As the spiders' response to the author's expectations of their departure",
+      "reversed"
+     ],
+     [
+      "As the author's general dissatisfaction with the behavior of all spiders",
+      "scope"
+     ],
+     [
+      "As an earlier writer's reaction that the author questions",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The words \"my intense disappointment\" identify the feeling as the author's own."
+   }
+  ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
- "done": true
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How is the disappointment in sentence 1 presented?",
+    "answer": "As the author's own reaction to the spiders' behavior",
+    "lures": [
+     [
+      "As another observer's reaction that the author is reporting",
+      "plausible"
+     ],
+     [
+      "As an earlier writer's reaction that the author questions",
+      "plausible"
+     ],
+     [
+      "As the author's memory of someone else's unhappy reaction",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The words \"my intense disappointment\" identify the feeling as the author's own."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "As the author's admiration for the beauty of the egg-bag",
+       "true-irrelevant"
+      ],
+      [
+       "As an explanation of July heat's role in opening the bag",
+       "true-irrelevant"
+      ],
+      [
+       "As the author's general dissatisfaction with the behavior of all spiders",
+       "scope"
+      ],
+      [
+       "As the author's personal regret that the bag is too small",
+       "half-right"
+      ],
+      [
+       "As the spiders' response to the author's expectations of their departure",
+       "reversed"
+      ],
+      [
+       "As concern that emerging before the moult will harm the spiders",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "As the spiders' response to the author's expectations of their departure",
+     "As the author's admiration for the beauty of the egg-bag",
+     "As the author's general dissatisfaction with the behavior of all spiders",
+     "As the author's own reaction to the spiders' behavior",
+     "As the author's memory of someone else's unhappy reaction",
+     "As an earlier writer's reaction that the author questions",
+     "As an explanation of July heat's role in opening the bag",
+     "As concern that emerging before the moult will harm the spiders",
+     "As the author's personal regret that the bag is too small",
+     "As another observer's reaction that the author is reporting"
+    ],
+    "probs": [
+     0.12,
+     0.01,
+     0.05,
+     0.48,
+     0.03,
+     0.13,
+     0.01,
+     0.03,
+     0.02,
+     0.12
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "As the author's own reaction to the spiders' behavior",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "As the spiders' response to the author's expectations of their departure",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "As the author's general dissatisfaction with the behavior of all spiders",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "As an earlier writer's reaction that the author questions",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
+     }
+    ],
+    "note": "“To my intense disappointment” explicitly identifies the author's reaction. The first two distractors invite misattributing the feeling or overgeneralizing its scope. No earlier writer is mentioned, making the final distractor weak."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "fabre-life-of-the-spider-t5-014#0",
+   "choice": "As the author's own reaction to the spiders' behavior",
+   "confidence": 0.65,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-014#0",
+   "choice": "As the author's own reaction to the spiders' behavior",
+   "confidence": 0.55,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ]
 }

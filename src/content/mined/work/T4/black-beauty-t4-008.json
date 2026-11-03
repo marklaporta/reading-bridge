@@ -217,94 +217,202 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s2",
-     "s7",
-     "s12"
+     "s2"
     ],
-    "why": "The horse narrator gives his own view in s7, while the salesman (s2) and the owner (s12) give views the narrator only reports."
+    "why": "The passage clearly identifies whose opinion it is that the horse is a bargain."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which of these is the horse narrator's own view, not the view of another person?",
-    "answer": "The streets of London seemed to go on without any end.",
+    "prompt": "Whose opinion is it that the horse is a bargain for cab work?",
+    "answer": "The salesman who sells the horse",
     "lures": [
      [
-      "The horse has a great deal of quality and is a bargain.",
-      "other-character"
+      "The new owner who buys the horse",
+      "reversed"
      ],
      [
-      "The horse is a good one for his new owner to have.",
-      "reported"
+      "The person who wishes the owner luck",
+      "reversed"
      ],
      [
-      "The price paid for the horse was much too high.",
+      "The innkeeper where the horse is fed",
       "plausible"
      ]
     ],
     "evidence": [
-     "s2",
-     "s7",
-     "s12"
+     "s2"
     ],
     "kind": "stated",
-    "explain": "In s7 the narrator says \"I thought we should never come to the end of them,\" while the bargain claim is the salesman's (s2) and the \"good one\" idea is the owner's (s12)."
+    "explain": "In s2, the salesman says the horse is a bargain for cab work."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose opinion is it that the horse is a bargain for cab work?",
+    "answer": "The salesman who sells the horse",
+    "lures": [
+     [
+      "The new owner who buys the horse",
+      "reversed"
+     ],
+     [
+      "The horse who tells us the story",
+      "reversed"
+     ],
+     [
+      "The person who wishes the owner luck",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "In s2, the salesman says the horse is a bargain for cab work."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The young woman who runs outside",
+       "true-irrelevant"
+      ],
+      [
+       "The little girl who follows the woman",
+       "true-irrelevant"
+      ],
+      [
+       "The little boy who leaves the house",
+       "true-irrelevant"
+      ],
+      [
+       "Everyone involved in the horse's sale",
+       "scope"
+      ],
+      [
+       "The innkeeper where the horse is fed",
+       "plausible"
+      ],
+      [
+       "All the drivers at the cab stand",
+       "scope"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The young woman who runs outside",
+     "The innkeeper where the horse is fed",
+     "The horse who tells us the story",
+     "The new owner who buys the horse",
+     "The little boy who leaves the house",
+     "The person who wishes the owner luck",
+     "Everyone involved in the horse's sale",
+     "All the drivers at the cab stand",
+     "The salesman who sells the horse",
+     "The little girl who follows the woman"
+    ],
+    "probs": [
+     0.03,
+     0.04,
+     0.025,
+     0.5,
+     0.01,
+     0.1,
+     0.01,
+     0.025,
+     0.25,
+     0.01
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one explicit answer and uses age-appropriate language.",
   "questions": [
    {
     "n": 1,
-    "choice": "The streets of London seemed to go on without any end.",
+    "choice": "The salesman who sells the horse",
     "evidence": [
-     "s6",
-     "s7"
+     "s2"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The price paid for the horse was much too high.",
-      "obviousWithoutReading": false
+      "choice": "The innkeeper where the horse is fed",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "The horse has a great deal of quality and is a bargain.",
-      "obviousWithoutReading": false
+      "choice": "The new owner who buys the horse",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The horse is a good one for his new owner to have.",
-      "obviousWithoutReading": false
+      "choice": "The person who wishes the owner luck",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
-    ]
+    ],
+    "note": "The salesman explicitly calls the horse a bargain, testing attribution of an opinion to its speaker. A careless reader might confuse this with the buyer's decision or the later exchange about getting a good horse. The innkeeper is a weak lure: the text mentions an inn but no innkeeper."
    }
-  ],
-  "note": "Only the first choice is the horse's own view: 'I thought we should never come to the end of them' (s7). The bargain choice is the salesman's view (s2). The good-horse choice is the owner's view (s12) in answer to the man at the cab stand (s11). The price choice is nobody's view in the text: the friend sets the price firmly (s1) and no one calls it too high. Because it is not another person's view, it is a weaker lure than the other two. It is still clearly wrong, so only one choice can be defended. Consider replacing it with another character's stated view, such as the cab-stand man's 'I wish you luck with him' (s13), so that all lures test narrator-versus-others. 'Governor' and 'thoroughfare' are old-fashioned but do not affect the question."
+  ]
  },
  "done": true,
  "noPassage": [
   {
    "id": "black-beauty-t4-008#0",
-   "choice": "The streets of London seemed to go on without any end.",
-   "confidence": 0.5,
+   "choice": "The innkeeper where the horse is fed",
+   "confidence": 0.3,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "black-beauty-t4-008#0",
+   "choice": "The new owner who buys the horse",
+   "confidence": 0.45,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

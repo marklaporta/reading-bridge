@@ -474,54 +474,146 @@
     "skill": "pov.author-vs-others@T4",
     "evidence": [
      "s21",
-     "s22",
-     "s24",
-     "s8"
+     "s22"
     ],
-    "why": "Toad boasts about his house in his own words, while the narrator separately reports what Toad does, so a reader can tell a character's opinion from the narrator's account."
+    "why": "The passage clearly presents the praise of Toad's house as Toad's opinion, rather than the author's."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which of these is Toad's own opinion, not something the narrator tells us happened?",
-    "answer": "His house is the finest one anywhere",
+    "prompt": "Whose opinion is it that Toad's house is the finest house anywhere?",
+    "answer": "Toad's opinion about his own house.",
     "lures": [
      [
-      "Toad turned very red when he saw the nudge",
-      "true-irrelevant"
+      "Toad's opinion, which Rat then openly agrees with.",
+      "half-right"
      ],
      [
-      "Toad was resting with a map on his knees",
-      "true-irrelevant"
+      "The Rat's opinion about Toad's fine house.",
+      "reversed"
      ],
      [
-      "Toad shook the paws of both his visitors",
-      "true-irrelevant"
+      "All three animals' shared opinion about Toad's house.",
+      "scope"
      ]
     ],
     "evidence": [
      "s21",
-     "s22",
-     "s24",
-     "s8"
+     "s22"
     ],
     "kind": "stated",
-    "explain": "Toad says his house is the finest on the river or anywhere else, so that is his view; the other choices are events the narrator reports."
+    "explain": "Toad calls his house the finest on the river and then adds that it is the finest anywhere."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose opinion is it that Toad's house is the finest house anywhere?",
+    "answer": "Toad's opinion about his own house.",
+    "lures": [
+     [
+      "The author's opinion about Toad's fine house.",
+      "reversed"
+     ],
+     [
+      "The Rat's opinion about Toad's fine house.",
+      "reversed"
+     ],
+     [
+      "The Mole's opinion about Toad's fine house.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s21",
+     "s22"
+    ],
+    "kind": "stated",
+    "explain": "Toad calls his house the finest on the river and then adds that it is the finest anywhere."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The Rat's opinion about Toad's changing hobbies.",
+       "true-irrelevant"
+      ],
+      [
+       "Toad's opinion about his visitors arriving luckily.",
+       "true-irrelevant"
+      ],
+      [
+       "Toad's opinion about urgently needing his friends' help.",
+       "true-irrelevant"
+      ],
+      [
+       "All three animals' shared opinion about Toad's house.",
+       "scope"
+      ],
+      [
+       "Toad's opinion, which Rat then openly agrees with.",
+       "half-right"
+      ],
+      [
+       "Toad's opinion about the Rat's own house.",
+       "reversed"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The author's opinion about Toad's fine house.",
+     "Toad's opinion about his visitors arriving luckily.",
+     "The Rat's opinion about Toad's fine house.",
+     "Toad's opinion about his own house.",
+     "The Mole's opinion about Toad's fine house.",
+     "Toad's opinion about urgently needing his friends' help.",
+     "Toad's opinion about the Rat's own house.",
+     "The Rat's opinion about Toad's changing hobbies.",
+     "All three animals' shared opinion about Toad's house.",
+     "Toad's opinion, which Rat then openly agrees with."
+    ],
+    "probs": [
+     0.005,
+     0.002,
+     0.015,
+     0.94,
+     0.005,
+     0.002,
+     0.001,
+     0.002,
+     0.008,
+     0.02
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -529,7 +621,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "His house is the finest one anywhere",
+    "choice": "Toad's opinion about his own house.",
     "evidence": [
      "s21",
      "s22"
@@ -539,19 +631,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Toad shook the paws of both his visitors",
-      "obviousWithoutReading": true
+      "choice": "The Rat's opinion about Toad's fine house.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Toad turned very red when he saw the nudge",
-      "obviousWithoutReading": true
+      "choice": "All three animals' shared opinion about Toad's house.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Toad was resting with a map on his knees",
-      "obviousWithoutReading": true
+      "choice": "Toad's opinion, which Rat then openly agrees with.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key is correct and is the only defensible answer: Toad says it in s21–s22, and the three lures are actions the narrator reports (s8, s11, s24). The weakness is that a child can answer without reading. Every lure is a plain narrated action that starts with 'Toad', while the key is the only value-judgment and the only choice phrased differently ('His house...'). It reads as a generic fact-vs-opinion item. To tie it to the text, use lures that are also claims made in the passage but by a different voice. Examples: the Rat's claim that Toad is tired of boating (s3–s4), the Mole's remark about the 'delightful residence' (s20), or the narrator's description of the lawns as 'gay' and 'flower-decked' (s8). Then the reader has to work out who says what. Match the grammar of all four choices so the key doesn't stand out. A stronger follow-up could ask how the narrator signals that Toad's boast isn't fully reliable ('could not help adding', the nudge in s23)."
+    "note": "Toad alone calls his house the finest anywhere. The question tests attribution of an opinion to a character. Careless readers might mistake Mole's polite compliment or Toad's claim that Rat likes the house for agreement with Toad's boast; Rat never openly agrees."
    }
   ]
  },
@@ -559,10 +654,25 @@
  "noPassage": [
   {
    "id": "wind-in-the-willows-t4-002#0",
-   "choice": "His house is the finest one anywhere",
-   "confidence": 0.85,
+   "choice": "Toad's opinion about his own house.",
+   "confidence": 0.97,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "wind-in-the-willows-t4-002#0",
+   "choice": "Toad's opinion about his own house.",
+   "confidence": 0.96,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

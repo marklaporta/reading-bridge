@@ -521,98 +521,212 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s11",
-     "s12",
-     "s13",
-     "s14"
+     "s3",
+     "s5",
+     "s6"
     ],
-    "why": "The author reports a common idea (the young feed on the mother's skin) and then gives his own view that it must be given up, with reasons."
+    "why": "The author clearly identifies his observations as firsthand."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "What is the author's view of the idea that the young spiders feed on their mother's skin?",
-    "answer": "He rejects it, because he never sees them feed on her skin.",
+    "prompt": "How does the author know what the youngsters do while their mother eats?",
+    "answer": "He watches the mothers eat and observes the youngsters for himself.",
     "lures": [
      [
-      "He accepts it, because the young stay calm on her back.",
-      "opposite"
-     ],
-     [
-      "He rejects it, because the mother becomes thin and weak.",
+      "He watches the mothers eat and checks the youngsters for swallowed food.",
       "half-right"
      ],
      [
-      "He is unsure of it, because he has not watched closely enough.",
-      "close"
+      "He observes meals outside the burrow and compares them with meals inside.",
+      "half-right"
+     ],
+     [
+      "He guesses how the youngsters behave based on what they need.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s11",
-     "s12",
-     "s13",
-     "s14"
+     "s3",
+     "s5",
+     "s6"
     ],
     "kind": "stated",
-    "explain": "Sentences 12 and 13 say the notion must be given up because the young are never seen putting their mouths to the mother's skin."
+    "explain": "The author says he watched the mothers eat and saw the youngsters stay on their backs."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author know what the youngsters do while their mother eats?",
+    "answer": "He watches the mothers eat and observes the youngsters for himself.",
+    "lures": [
+     [
+      "He hears from other observers how the youngsters behave during meals.",
+      "plausible"
+     ],
+     [
+      "He reads accounts describing how the youngsters act when their mother eats.",
+      "plausible"
+     ],
+     [
+      "He guesses how the youngsters behave based on what they need.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s5",
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "The author says he watched the mothers eat and saw the youngsters stay on their backs."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He notes that the mother stays healthy and even puts on flesh.",
+       "true-irrelevant"
+      ],
+      [
+       "He explains that the mother usually devours her prey inside the burrow.",
+       "true-irrelevant"
+      ],
+      [
+       "He watches the mothers eat and checks the youngsters for swallowed food.",
+       "half-right"
+      ],
+      [
+       "He observes meals outside the burrow and compares them with meals inside.",
+       "half-right"
+      ],
+      [
+       "He studies feeding habits in other spiders and applies his findings here.",
+       "scope"
+      ],
+      [
+       "He offers food directly to the youngsters and records how they respond.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He hears from other observers how the youngsters behave during meals.",
+     "He studies feeding habits in other spiders and applies his findings here.",
+     "He guesses how the youngsters behave based on what they need.",
+     "He observes meals outside the burrow and compares them with meals inside.",
+     "He explains that the mother usually devours her prey inside the burrow.",
+     "He notes that the mother stays healthy and even puts on flesh.",
+     "He watches the mothers eat and observes the youngsters for himself.",
+     "He offers food directly to the youngsters and records how they respond.",
+     "He reads accounts describing how the youngsters act when their mother eats.",
+     "He watches the mothers eat and checks the youngsters for swallowed food."
+    ],
+    "probs": [
+     0.02,
+     0.03,
+     0.08,
+     0.06,
+     0.02,
+     0.04,
+     0.44,
+     0.05,
+     0.02,
+     0.24
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question has one supported answer and suits the age group, but it does not test the named skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "He rejects it, because he never sees them feed on her skin.",
+    "choice": "He watches the mothers eat and observes the youngsters for himself.",
     "evidence": [
-     "s11",
-     "s12",
-     "s13"
+     "s3",
+     "s4",
+     "s5",
+     "s6"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "He is unsure of it, because he has not watched closely enough.",
-      "obviousWithoutReading": false
+      "choice": "He guesses how the youngsters behave based on what they need.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He rejects it, because the mother becomes thin and weak.",
-      "obviousWithoutReading": false
+      "choice": "He observes meals outside the burrow and compares them with meals inside.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He accepts it, because the young stay calm on her back.",
-      "obviousWithoutReading": false
+      "choice": "He watches the mothers eat and checks the youngsters for swallowed food.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "s11 states the common idea ('One thinks...'), and s12 rejects it ('We must give up this notion'). s13 supplies the reason in the key. s14 gives a second reason: the mother stays plump. That reason directly contradicts choice B, which makes B a good lure that tests careful reading rather than a second correct answer. Choice A is ruled out by the author's close watching (s3, s5-s8, s13). Choice D misreads s9, which is about the young not being hungry during her meals, not about feeding on her skin. The question fits the skill well: it contrasts what others think (s11) with the author's own conclusion (s12-s14). Vocabulary is suitable for grades 6-8."
+    "note": "This tests recognition of firsthand observation, not the author's viewpoint versus others' viewpoints. The first lure may attract readers who confuse his initial belief or inference about hunger with observation. The second uses both meal locations mentioned, but meals inside are explicitly out of sight. No checking for swallowed food is described."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-021#0",
+   "choice": "He watches the mothers eat and observes the youngsters for himself.",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-021#0",
-   "choice": "He rejects it, because he never sees them feed on her skin.",
-   "confidence": 0.45,
+   "choice": "He watches the mothers eat and observes the youngsters for himself.",
+   "confidence": 0.4,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

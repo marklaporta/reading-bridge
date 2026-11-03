@@ -750,82 +750,185 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s14",
-     "s16",
-     "s23"
+     "s17",
+     "s18",
+     "s19"
     ],
-    "why": "Toad and Rat hold different views about how sick Toad is, and the text shows each one through what the character says or thinks."
+    "why": "The passage clearly identifies the belief that Toad is very ill as Rat's own thought."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which idea about Toad's illness is Rat's own view, not Toad's?",
-    "answer": "Toad has often imagined he was very sick before.",
+    "prompt": "Whose view is expressed in “O, he must be really bad!”?",
+    "answer": "Rat's view, as he reacts to Toad's request.",
     "lures": [
      [
-      "Talking can do very little in a case like this.",
-      "other-character"
+      "Rat's view, as he recalls Toad's earlier illnesses.",
+      "half-right"
      ],
      [
-      "Someone should have noticed his illness sooner.",
-      "other-character"
+      "Rat's view, after a doctor confirms Toad's condition.",
+      "half-right"
      ],
      [
-      "A lawyer would be the best way to cheer Toad up.",
-      "plausible"
+      "Everyone's view, as they discuss Toad's worsening condition.",
+      "scope"
      ]
     ],
     "evidence": [
-     "s23",
-     "s14",
-     "s7"
+     "s17",
+     "s18",
+     "s19"
     ],
     "kind": "stated",
-    "explain": "In s23 Rat thinks Toad has fancied himself bad before, while the other ideas are things Toad says in s7 and s14."
+    "explain": "Sentence 19 says that Rat said these words to himself."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is expressed in “O, he must be really bad!”?",
+    "answer": "Rat's view, as he reacts to Toad's request.",
+    "lures": [
+     [
+      "Toad's view, as he asks Rat for help.",
+      "other-character"
+     ],
+     [
+      "The author's view, as he describes Toad's illness.",
+      "plausible"
+     ],
+     [
+      "The doctor's view, as he considers Toad's condition.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s17",
+     "s18",
+     "s19"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 19 says that Rat said these words to himself."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Rat's view, as he recalls Toad's earlier illnesses.",
+       "half-right"
+      ],
+      [
+       "Rat's view, after a doctor confirms Toad's condition.",
+       "half-right"
+      ],
+      [
+       "Everyone's view, as they discuss Toad's worsening condition.",
+       "scope"
+      ],
+      [
+       "Toad's view, as he reacts to Rat's illness.",
+       "reversed"
+      ],
+      [
+       "The lawyer's view, as he considers Toad's request.",
+       "plausible"
+      ],
+      [
+       "Rat's view, as he judges Toad's bad behaviour.",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Rat's view, as he judges Toad's bad behaviour.",
+     "The author's view, as he describes Toad's illness.",
+     "The lawyer's view, as he considers Toad's request.",
+     "Everyone's view, as they discuss Toad's worsening condition.",
+     "Rat's view, after a doctor confirms Toad's condition.",
+     "Rat's view, as he reacts to Toad's request.",
+     "Rat's view, as he recalls Toad's earlier illnesses.",
+     "The doctor's view, as he considers Toad's condition.",
+     "Toad's view, as he reacts to Rat's illness.",
+     "Toad's view, as he asks Rat for help."
+    ],
+    "probs": [
+     0.015,
+     0.005,
+     0.01,
+     0.015,
+     0.015,
+     0.9,
+     0.015,
+     0.01,
+     0.005,
+     0.01
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one supported answer and uses age-appropriate language.",
   "questions": [
    {
     "n": 1,
-    "choice": "Toad has often imagined he was very sick before.",
+    "choice": "Rat's view, as he reacts to Toad's request.",
     "evidence": [
-     "s23"
+     "s15",
+     "s17",
+     "s18",
+     "s19"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "A lawyer would be the best way to cheer Toad up.",
-      "obviousWithoutReading": true
+      "choice": "Everyone's view, as they discuss Toad's worsening condition.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Someone should have noticed his illness sooner.",
-      "obviousWithoutReading": false
+      "choice": "Rat's view, after a doctor confirms Toad's condition.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Talking can do very little in a case like this.",
-      "obviousWithoutReading": false
+      "choice": "Rat's view, as he recalls Toad's earlier illnesses.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only the key is Rat's view (s23). C and D are Toad's (s7-s8, s14). B is nobody's view: Rat expects the doctor, not the lawyer, to cheer Toad up (s24). B's idea that a lawyer cheers up a sick friend sounds odd even without reading, so it is a weak lure; consider swapping in a believable Toad view, such as 'Toad needs a lawyer to come see him' (s15). The skill fits as Rat's view versus Toad's, though there is no narrator viewpoint here."
+    "note": "Sentence s19 explicitly identifies Rat's private thought, prompted by Toad's request for a lawyer. A careless reader might confuse discussion of fetching a doctor with a completed visit, or connect the thought to Rat's later recollection in s23. The item tests viewpoint attribution, though three choices name Rat, so much of the discrimination depends on identifying the immediate context."
    }
   ]
  },
@@ -833,10 +936,25 @@
  "noPassage": [
   {
    "id": "wind-in-the-willows-t4-006#0",
-   "choice": "Talking can do very little in a case like this.",
-   "confidence": 0.3,
+   "choice": "Rat's view, as he reacts to Toad's request.",
+   "confidence": 0.94,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "wind-in-the-willows-t4-006#0",
+   "choice": "Rat's view, as he reacts to Toad's request.",
+   "confidence": 0.96,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

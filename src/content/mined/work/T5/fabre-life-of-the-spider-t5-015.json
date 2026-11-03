@@ -477,70 +477,165 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "The passage describes a trapped bird being exhausted and repeatedly forced into flight. This animal cruelty may be upsetting, but there are no graphic injuries. There are no slurs, racial or ethnic depictions, romance, or strongly frightening scenes."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s1",
-     "s6",
+     "s7",
      "s9"
     ],
-    "why": "The author's own opinion of the snare shows in loaded words like 'villainies', 'convict's stake' and 'diabolical contrivance', with no fowler's view given."
+    "why": "The author's disapproving description of the device can be distinguished from the fowler's use of it."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which statement best describes the author's own view of the fowling-snare?",
-    "answer": "It is a clever but cruel trick played on birds",
+    "prompt": "Whose view does the phrase \"diabolical contrivance\" express in sentence 9?",
+    "answer": "The author's view that the device is cruel.",
     "lures": [
      [
-      "It is a fair and harmless way to catch wild birds",
-      "opposite"
+      "The author's view that the device is cruel but necessary.",
+      "half-right"
      ],
      [
-      "It is a skillful craft that hunters should be proud of",
-      "close"
+      "The fowler's view that the device is cruel.",
+      "reversed"
      ],
      [
-      "It is a needed method that helps people find food",
-      "plausible"
+      "The author's view that the bird struggles to escape.",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
-     "s1",
-     "s6",
+     "s7",
      "s9"
     ],
     "kind": "inferred",
-    "explain": "The author calls the snare an 'ingenious villainy' and a 'diabolical contrivance', and compares the tied bird to a convict, showing he sees it as clever but cruel."
+    "explain": "The author calls the bird a sufferer and describes the device as diabolical, expressing disapproval of its cruelty."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view does the phrase \"diabolical contrivance\" express in sentence 9?",
+    "answer": "The author's view that the device is cruel.",
+    "lures": [
+     [
+      "The fowler's view that the device is cruel.",
+      "reversed"
+     ],
+     [
+      "The author's view that the device is harmless.",
+      "opposite"
+     ],
+     [
+      "The fowler's view that the device is unreliable.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s7",
+     "s9"
+    ],
+    "kind": "inferred",
+    "explain": "The author calls the bird a sufferer and describes the device as diabolical, expressing disapproval of its cruelty."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The author's view that the nets resemble closing shutters.",
+       "true-irrelevant"
+      ],
+      [
+       "The author's view that the bird struggles to escape.",
+       "true-irrelevant"
+      ],
+      [
+       "The author's view that every human invention is cruel.",
+       "scope"
+      ],
+      [
+       "The author's view that the device is cruel but necessary.",
+       "half-right"
+      ],
+      [
+       "The bird's view that the fowler needs its help.",
+       "reversed"
+      ],
+      [
+       "The author's view that the device is poorly designed.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The author's view that the device is harmless.",
+     "The author's view that the device is cruel.",
+     "The author's view that the bird struggles to escape.",
+     "The author's view that the nets resemble closing shutters.",
+     "The author's view that the device is cruel but necessary.",
+     "The author's view that every human invention is cruel.",
+     "The bird's view that the fowler needs its help.",
+     "The author's view that the device is poorly designed.",
+     "The fowler's view that the device is cruel.",
+     "The fowler's view that the device is unreliable."
+    ],
+    "probs": [
+     0.005,
+     0.85,
+     0.02,
+     0.01,
+     0.045,
+     0.01,
+     0.005,
+     0.015,
+     0.03,
+     0.01
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one defensible answer and is suitable for grades 6–8.",
   "questions": [
    {
     "n": 1,
-    "choice": "It is a clever but cruel trick played on birds",
+    "choice": "The author's view that the device is cruel.",
     "evidence": [
      "s1",
-     "s6",
      "s7",
      "s9"
     ],
@@ -549,19 +644,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "It is a needed method that helps people find food",
-      "obviousWithoutReading": false
+      "choice": "The author's view that the bird struggles to escape.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It is a skillful craft that hunters should be proud of",
-      "obviousWithoutReading": false
+      "choice": "The author's view that the device is cruel but necessary.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "It is a fair and harmless way to catch wild birds",
-      "obviousWithoutReading": false
+      "choice": "The fowler's view that the device is cruel.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The answer is well supported. In s1, 'ingenious villainies' means clever but wicked. The author also calls the decoy a 'sufferer' tied to a 'convict's stake' (s6–s7) and calls the lever a 'diabolical contrivance' (s9). The text says nothing about food or pride, so B and C have no support, and D goes against the author's tone. Words like 'villainies' and 'diabolical contrivance' are hard for this age, but 'ingenious' and the clear negative tone make the meaning reachable. The skill fit is reasonable but weak. The passage gives no stated opinion from anyone else, such as the fowler. The 'others' side comes only from distractors B and C, which stand in for a hunter's possible view. This is fine for an author's-view item, but it is not a true author-vs-others contrast."
+    "note": "“Diabolical” expresses the author's condemnation, reinforced by “villainies” and “sufferer.” The escape choice confuses the bird's behavior with the judgment expressed by the phrase. Nothing suggests necessity. The fowler choice could tempt readers who confuse the device's operator with the voice describing it. The question tests attribution of an evaluative viewpoint."
    }
   ]
  },
@@ -569,10 +667,25 @@
  "noPassage": [
   {
    "id": "fabre-life-of-the-spider-t5-015#0",
-   "choice": "It is a clever but cruel trick played on birds",
-   "confidence": 0.4,
+   "choice": "The author's view that the device is cruel.",
+   "confidence": 0.65,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-015#0",
+   "choice": "The author's view that the device is cruel.",
+   "confidence": 0.7,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

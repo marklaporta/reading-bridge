@@ -488,61 +488,156 @@
     "evidence": [
      "s3",
      "s5",
-     "s6",
-     "s7"
+     "s6"
     ],
-    "why": "The passage mixes Douglas's reported words with Lincoln's own argument, so a reader can tell whose view a statement is."
+    "why": "The passage contrasts Douglas's lack of concern about the vote with Lincoln's objection to that view."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which statement shows the view of the author (Lincoln), not the view of Judge Douglas?",
-    "answer": "A person who sees slavery as wrong cannot say he does not care if it is voted up or down.",
+    "prompt": "How does Lincoln's view differ from the view he reports Douglas holding?",
+    "answer": "Douglas does not care how people vote on slavery; Lincoln says this view cannot fit seeing slavery as wrong.",
     "lures": [
      [
-      "Slaves should be allowed to go into a new Territory like other property.",
-      "reported"
+      "Douglas accepts indifference toward votes on slavery; Lincoln argues that indifference toward the outcome of any public vote is morally wrong.",
+      "scope"
      ],
      [
-      "The people of the Territories should not care whether slavery is voted up or voted down.",
-      "reported"
+      "Douglas speaks about slaves entering new Territories as property; Lincoln discusses that comparison after examining Douglas's remarks about voting on slavery.",
+      "true-irrelevant"
      ],
      [
-      "A person who sees nothing wrong in slavery can say that people have a right to do wrong.",
-      "reversed"
+      "Douglas expresses indifference toward votes on slavery; Lincoln objects because Douglas fails to clarify whether he speaks personally or proposes national policy.",
+      "half-right"
      ]
     ],
     "evidence": [
      "s3",
      "s5",
-     "s7",
-     "s8"
+     "s6"
     ],
-    "kind": "inferred",
-    "explain": "In s5 Lincoln argues in his own voice that someone who sees a wrong cannot be indifferent; the other claims come from Douglas or twist Lincoln's point."
+    "kind": "stated",
+    "explain": "Douglas says he does not care how slavery is voted on, while Lincoln says someone who sees slavery as wrong cannot logically say that."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does Lincoln's view differ from the view he reports Douglas holding?",
+    "answer": "Douglas does not care how people vote on slavery; Lincoln says this view cannot fit seeing slavery as wrong.",
+    "lures": [
+     [
+      "Lincoln does not care how people vote on slavery; Douglas says this view cannot fit seeing slavery as wrong.",
+      "reversed"
+     ],
+     [
+      "Douglas does not care how people vote on slavery; Lincoln agrees that voting makes slavery right in a new Territory.",
+      "half-right"
+     ],
+     [
+      "Douglas believes people should vote against slavery in new Territories; Lincoln believes they should decide without considering right and wrong.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s5",
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "Douglas says he does not care how slavery is voted on, while Lincoln says someone who sees slavery as wrong cannot logically say that."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Douglas speaks about slaves entering new Territories as property; Lincoln discusses that comparison after examining Douglas's remarks about voting on slavery.",
+       "true-irrelevant"
+      ],
+      [
+       "Douglas accepts indifference toward votes on slavery; Lincoln argues that indifference toward the outcome of any public vote is morally wrong.",
+       "scope"
+      ],
+      [
+       "Douglas expresses indifference toward votes on slavery; Lincoln objects because Douglas fails to clarify whether he speaks personally or proposes national policy.",
+       "half-right"
+      ],
+      [
+       "Douglas treats voting as a way to settle slavery's status; Lincoln says the voting result determines whether slavery should be considered wrong.",
+       "reversed"
+      ],
+      [
+       "Douglas supports treating slaves like other property in new Territories; Lincoln objects only to extending that treatment beyond the new Territories.",
+       "scope"
+      ],
+      [
+       "Douglas favors allowing slaves into new Territories like other property; Lincoln proposes postponing that decision until both sides agree about equality.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Douglas does not care how people vote on slavery; Lincoln agrees that voting makes slavery right in a new Territory.",
+     "Douglas does not care how people vote on slavery; Lincoln says this view cannot fit seeing slavery as wrong.",
+     "Douglas accepts indifference toward votes on slavery; Lincoln argues that indifference toward the outcome of any public vote is morally wrong.",
+     "Douglas expresses indifference toward votes on slavery; Lincoln objects because Douglas fails to clarify whether he speaks personally or proposes national policy.",
+     "Douglas speaks about slaves entering new Territories as property; Lincoln discusses that comparison after examining Douglas's remarks about voting on slavery.",
+     "Douglas treats voting as a way to settle slavery's status; Lincoln says the voting result determines whether slavery should be considered wrong.",
+     "Douglas supports treating slaves like other property in new Territories; Lincoln objects only to extending that treatment beyond the new Territories.",
+     "Douglas favors allowing slaves into new Territories like other property; Lincoln proposes postponing that decision until both sides agree about equality.",
+     "Douglas believes people should vote against slavery in new Territories; Lincoln believes they should decide without considering right and wrong.",
+     "Lincoln does not care how people vote on slavery; Douglas says this view cannot fit seeing slavery as wrong."
+    ],
+    "probs": [
+     0.002,
+     0.955,
+     0.015,
+     0.005,
+     0.01,
+     0.003,
+     0.003,
+     0.003,
+     0.002,
+     0.002
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "A primary-source excerpt from Lincoln's debate with Douglas about whether slavery should spread into the Territories. The topic is serious but suitable for grades 6 to 8 civics and history reading.",
+  "appropriateNote": "The question has one defensible answer and suits grades 6–8.",
   "questions": [
    {
     "n": 1,
-    "choice": "A person who sees slavery as wrong cannot say he does not care if it is voted up or down.",
+    "choice": "Douglas does not care how people vote on slavery; Lincoln says this view cannot fit seeing slavery as wrong.",
     "evidence": [
      "s3",
      "s5",
@@ -553,19 +648,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "A person who sees nothing wrong in slavery can say that people have a right to do wrong.",
-      "obviousWithoutReading": false
+      "choice": "Douglas accepts indifference toward votes on slavery; Lincoln argues that indifference toward the outcome of any public vote is morally wrong.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Slaves should be allowed to go into a new Territory like other property.",
-      "obviousWithoutReading": false
+      "choice": "Douglas expresses indifference toward votes on slavery; Lincoln objects because Douglas fails to clarify whether he speaks personally or proposes national policy.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The people of the Territories should not care whether slavery is voted up or voted down.",
-      "obviousWithoutReading": false
+      "choice": "Douglas speaks about slaves entering new Territories as property; Lincoln discusses that comparison after examining Douglas's remarks about voting on slavery.",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
      }
     ],
-    "note": "The key comes from s5, which is Lincoln's own claim answering Douglas's 'don't care' line in s3. Choice C restates Douglas's view (s8). Choice D distorts Douglas's 'don't care' quote (s3), so it is Douglas-side, not Lincoln's. Choice A garbles s6 and s7: Lincoln says a person who sees nothing wrong can say 'don't care', and a person who thinks slavery is wrong cannot claim a right to do wrong. A is therefore not Lincoln's view. A student who knows Lincoln opposed slavery might rule out C and D without reading, but neither is absurd. Reading level: the passage is hard for this age ('upon the score of equality', 'institute a comparison', and 'that institution' or 'it' standing for slavery before s6 names it). It is fine for grade 8 and may need support for grade 6. The choices themselves are plainly worded."
+    "note": "The first choice correctly contrasts the reported position with Lincoln's criticism. The second overgeneralizes his argument to any public vote. The third contradicts s4, where he explicitly sets aside the distinction between personal sentiment and national policy. The fourth accurately describes topics and their order, which may tempt a careless reader, but visibly offers a different kind of answer: it does not identify differing views."
    }
   ]
  },
@@ -573,10 +671,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-013#0",
-   "choice": "A person who sees slavery as wrong cannot say he does not care if it is voted up or down.",
-   "confidence": 0.8,
+   "choice": "Douglas does not care how people vote on slavery; Lincoln says this view cannot fit seeing slavery as wrong.",
+   "confidence": 0.98,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-013#0",
+   "choice": "Douglas does not care how people vote on slavery; Lincoln says this view cannot fit seeing slavery as wrong.",
+   "confidence": 0.98,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

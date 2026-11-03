@@ -509,6 +509,123 @@
      "graphVersion": 2
     }
    }
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": [
+      "Discusses slavery and uprisings without graphic violence or racial slurs; contains no romance or intensely frightening scenes."
+     ]
+    },
+    "skills": [
+     {
+      "skill": "central.main-idea@T5",
+      "evidence": [
+       "s11",
+       "s12",
+       "s15",
+       "s17",
+       "s18",
+       "s19"
+      ],
+      "why": "The final paragraph clearly centers on Lincoln's rejection of an accusation against his party as unsupported."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "central.main-idea@T5",
+      "prompt": "What is the final paragraph (sentences 11\u201319) mostly about?",
+      "answer": "Lincoln argues that his opponents have no proof that his party encouraged uprisings among enslaved people.",
+      "lures": [
+       [
+        "Lincoln states that John Brown was not a Republican and took part in the Harper's Ferry event.",
+        "too-narrow"
+       ],
+       [
+        "Lincoln admits that some Republicans encouraged uprisings among enslaved people but argues that their actions were justified.",
+        "opposite"
+       ],
+       [
+        "Lincoln urges his opponents to work with Republicans on a new policy to prevent uprisings among enslaved people.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s11",
+       "s12",
+       "s15",
+       "s17",
+       "s18",
+       "s19"
+      ],
+      "kind": "stated",
+      "explain": "Lincoln denies the accusation, points to the failure to prove it, and criticizes repeating an unsupported charge."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 3,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The question has one defensible main-idea answer and suits readers aged 11\u201314.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Lincoln argues that his opponents have no proof that his party encouraged uprisings among enslaved people.",
+      "evidence": [
+       "s11",
+       "s12",
+       "s15",
+       "s17",
+       "s18",
+       "s19"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Lincoln admits that some Republicans encouraged uprisings among enslaved people but argues that their actions were justified.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Lincoln states that John Brown was not a Republican and took part in the Harper's Ferry event.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Lincoln urges his opponents to work with Republicans on a new policy to prevent uprisings among enslaved people.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The correct choice captures the paragraph's central argument. The John Brown choice states a supporting detail, not what the paragraph is mostly about. The other choices describe claims or proposals the paragraph does not make."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "lincoln-speeches-and-letters-t5-014#0",
+     "choice": "Lincoln argues that his opponents have no proof that his party encouraged uprisings among enslaved people.",
+     "confidence": 0.8,
+     "model": {
+      "engine": "codex",
+      "model": "gpt-6-astra",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -523,84 +640,185 @@
      "s2",
      "s4",
      "s5",
-     "s11",
-     "s12",
-     "s15"
+     "s6"
     ],
-    "why": "The author (speaking for his party) answers charges made by opponents, so a reader can tell the opponents' claims from the author's view."
+    "why": "Lincoln reports his opponents' claim about who made slavery a bigger issue, then gives his own view."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which statement is the view of the people the author is arguing against, NOT the author's own view?",
-    "answer": "The author's party has stirred up slave insurrections.",
+    "prompt": "How does Lincoln's view of why slavery became a bigger issue differ from his opponents' view?",
+    "answer": "His opponents blame his side, but he blames their side for giving up the old policy.",
     "lures": [
      [
-      "John Brown was not a Republican.",
-      "other-character"
+      "His opponents accuse his side of stirring up rebellions, but he challenges them to identify a guilty Republican.",
+      "true-irrelevant"
      ],
      [
-      "The old policy of the fathers was discarded by the other side.",
-      "opposite"
+      "His opponents blame his side, but he says slavery's growing prominence caused their abandonment of the old policy.",
+      "reversed"
      ],
      [
-      "Going back to the old policy would bring back the old peace.",
-      "close"
+      "His opponents call their own side conservative, but he questions whether their claim rests on a solid foundation.",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
+     "s2",
+     "s4",
      "s5",
-     "s10",
-     "s11",
-     "s15"
+     "s6"
     ],
     "kind": "stated",
-    "explain": "In s11 the author says 'You charge' this, and then denies it; the other three are the author's own claims."
+    "explain": "Lincoln reports that his opponents blame his side, but says their decision to discard the old policy caused the dispute."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does Lincoln's view of why slavery became a bigger issue differ from his opponents' view?",
+    "answer": "His opponents blame his side, but he blames their side for giving up the old policy.",
+    "lures": [
+     [
+      "His opponents blame his side, but he says neither side has changed how much attention slavery receives.",
+      "half-right"
+     ],
+     [
+      "His opponents blame their own side, but he blames his side for resisting changes to the old policy.",
+      "reversed"
+     ],
+     [
+      "His opponents blame the old policy, but he says the old policy never affected how much attention slavery received.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s4",
+     "s5",
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "Lincoln reports that his opponents blame his side, but says their decision to discard the old policy caused the dispute."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "His opponents accuse his side of stirring up rebellions, but he challenges them to identify a guilty Republican.",
+       "true-irrelevant"
+      ],
+      [
+       "His opponents blame his side, but he blames their side for abandoning every policy established by the fathers.",
+       "scope"
+      ],
+      [
+       "His opponents blame his side, but he agrees that his party first proposed changing the old policy.",
+       "half-right"
+      ],
+      [
+       "His opponents blame his side, but he says slavery's growing prominence caused their abandonment of the old policy.",
+       "reversed"
+      ],
+      [
+       "His opponents blame his side, but he argues that both sides increased attention by misunderstanding each other's intentions.",
+       "plausible"
+      ],
+      [
+       "His opponents call their own side conservative, but he questions whether their claim rests on a solid foundation.",
+       "true-irrelevant"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "His opponents blame his side, but he blames their side for giving up the old policy.",
+     "His opponents accuse his side of stirring up rebellions, but he challenges them to identify a guilty Republican.",
+     "His opponents blame his side, but he says slavery's growing prominence caused their abandonment of the old policy.",
+     "His opponents blame his side, but he blames their side for abandoning every policy established by the fathers.",
+     "His opponents blame his side, but he agrees that his party first proposed changing the old policy.",
+     "His opponents blame the old policy, but he says the old policy never affected how much attention slavery received.",
+     "His opponents blame his side, but he argues that both sides increased attention by misunderstanding each other's intentions.",
+     "His opponents blame their own side, but he blames his side for resisting changes to the old policy.",
+     "His opponents call their own side conservative, but he questions whether their claim rests on a solid foundation.",
+     "His opponents blame his side, but he says neither side has changed how much attention slavery receives."
+    ],
+    "probs": [
+     0.9,
+     0.025,
+     0.025,
+     0.015,
+     0.003,
+     0.004,
+     0.006,
+     0.002,
+     0.017,
+     0.003
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one supported answer and is suitable for grades 6\u20138, though two distractors address visibly different disputes.",
   "questions": [
    {
     "n": 1,
-    "choice": "The author's party has stirred up slave insurrections.",
+    "choice": "His opponents blame his side, but he blames their side for giving up the old policy.",
     "evidence": [
-     "s11",
-     "s12"
+     "s2",
+     "s4",
+     "s5",
+     "s6"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The old policy of the fathers was discarded by the other side.",
-      "obviousWithoutReading": false
+      "choice": "His opponents accuse his side of stirring up rebellions, but he challenges them to identify a guilty Republican.",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
      },
      {
-      "choice": "John Brown was not a Republican.",
-      "obviousWithoutReading": false
+      "choice": "His opponents blame his side, but he says slavery's growing prominence caused their abandonment of the old policy.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Going back to the old policy would bring back the old peace.",
-      "obviousWithoutReading": false
+      "choice": "His opponents call their own side conservative, but he questions whether their claim rests on a solid foundation.",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
      }
     ],
-    "note": "The key comes from the opponents' charge in s11, which the author denies in s12. Each lure is the author's own claim: discarding the old policy (s5), John Brown not being a Republican (s15), and returning to the old policy to restore the old peace (s8-s10). One small risk: the key is the only choice phrased as a negative claim about the author's side, which a test-savvy reader might spot. Still, without the text it is not obviously right. 'Insurrections' is a hard word, but it appears in the passage and grade 6-8 readers can work it out from context."
+    "note": "The question tests the speaker's explanation against his opponents' explanation. The second and fourth choices accurately describe other disputes in the passage, making them tempting to careless readers, but their mismatch with the question is apparent without reading. The third choice reverses the stated cause and effect."
    }
   ]
  },
@@ -608,10 +826,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-014#0",
-   "choice": "The author's party has stirred up slave insurrections.",
-   "confidence": 0.6,
+   "choice": "His opponents blame his side, but he blames their side for giving up the old policy.",
+   "confidence": 0.97,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-014#0",
+   "choice": "His opponents blame his side, but he blames their side for giving up the old policy.",
+   "confidence": 0.97,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

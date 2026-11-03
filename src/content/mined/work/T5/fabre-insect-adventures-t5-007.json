@@ -486,6 +486,130 @@
      "graphVersion": 2
     }
    }
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "central.main-idea@T5",
+      "evidence": [
+       "s3",
+       "s4",
+       "s5",
+       "s6",
+       "s10",
+       "s13",
+       "s15",
+       "s17"
+      ],
+      "why": "The passage gives several examples of a sentry keeping other insects away from her burrow."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "central.main-idea@T5",
+      "prompt": "What is the passage mostly about?",
+      "answer": "A sentry protects her burrow by driving away insects that approach.",
+      "lures": [
+       [
+        "A Leaf-cutting Bee searches old galleries for a place to live.",
+        "too-narrow"
+       ],
+       [
+        "An Ant approaches a burrow to find the source of its fragrance.",
+        "too-narrow"
+       ],
+       [
+        "A sentry leaves her burrow to help other insects find homes.",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s3",
+       "s4",
+       "s5",
+       "s6",
+       "s10",
+       "s13",
+       "s15",
+       "s17"
+      ],
+      "kind": "stated",
+      "explain": "The sentry drives away the Ant and blocks the Leaf-cutting Bee from entering her burrow."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 3,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "A sentry protects her burrow by driving away insects that approach.",
+      "evidence": [
+       "s3",
+       "s4",
+       "s5",
+       "s6",
+       "s10",
+       "s12",
+       "s13",
+       "s14",
+       "s15",
+       "s16",
+       "s17"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "An Ant approaches a burrow to find the source of its fragrance.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A Leaf-cutting Bee searches old galleries for a place to live.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "A sentry leaves her burrow to help other insects find homes.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The correct choice covers both encounters. The Ant and Leaf-cutting Bee choices describe supporting details, while the final choice contradicts the sentry's actions."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "fabre-insect-adventures-t5-007#0",
+     "choice": "A sentry protects her burrow by driving away insects that approach.",
+     "confidence": 0.42,
+     "model": {
+      "engine": "codex",
+      "model": "gpt-6-astra",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -498,92 +622,209 @@
     "skill": "pov.author-vs-others@T5",
     "evidence": [
      "s1",
-     "s9"
+     "s9",
+     "s10"
     ],
-    "why": "The author speaks as a firsthand observer ('See for yourselves', 'my colonies of Wild Bees'), so a reader can tell this is a firsthand account, not a secondhand one."
+    "why": "The author's references to his own colonies support identifying a firsthand account."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the author most likely know what the bees and the Ant do at the burrow?",
-    "answer": "He has watched them himself in the bee colonies he keeps.",
+    "prompt": "Which statement best describes how the author knows about the bees' behavior?",
+    "answer": "He gives a firsthand account of bees visiting his own colonies.",
     "lures": [
      [
-      "He has heard the story from other people who study insects.",
-      "opposite"
+      "He watches bees at his colonies after removing sentries from their burrows.",
+      "half-right"
      ],
      [
-      "He has read about these events in older books on bees.",
+      "He describes how Leaf-cutting Bees use old galleries dug by other insects.",
+      "true-irrelevant"
+     ],
+     [
+      "He shares another observer's account of bees visiting nearby wild colonies.",
       "plausible"
-     ],
-     [
-      "He is guessing, because insects cannot be watched up close.",
-      "not-in-text"
      ]
     ],
     "evidence": [
      "s1",
-     "s9"
+     "s9",
+     "s10"
     ],
     "kind": "inferred",
-    "explain": "The author says 'See for yourselves' and mentions 'my colonies of Wild Bees', which shows he is describing what he saw firsthand."
+    "explain": "The author invites readers to see for themselves and describes visits to 'my colonies,' suggesting that he watches the bees himself."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which statement best describes how the author knows about the bees' behavior?",
+    "answer": "He gives a firsthand account of bees visiting his own colonies.",
+    "lures": [
+     [
+      "He shares another observer's account of bees visiting nearby wild colonies.",
+      "plausible"
+     ],
+     [
+      "He retells an account from a book about bees guarding their burrows.",
+      "plausible"
+     ],
+     [
+      "He repeats his visitors' reports about bees looking for empty burrows.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s9",
+     "s10"
+    ],
+    "kind": "inferred",
+    "explain": "The author invites readers to see for themselves and describes visits to 'my colonies,' suggesting that he watches the bees himself."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He describes how Leaf-cutting Bees use old galleries dug by other insects.",
+       "true-irrelevant"
+      ],
+      [
+       "He explains how the grandmother returns to her post after repelling ants.",
+       "true-irrelevant"
+      ],
+      [
+       "He bases his account only on encounters inside the bees' underground galleries.",
+       "scope"
+      ],
+      [
+       "He watches bees at his colonies after removing sentries from their burrows.",
+       "half-right"
+      ],
+      [
+       "He observes visiting Leaf-cutting Bees driving the original occupants from their burrows.",
+       "reversed"
+      ],
+      [
+       "He tests bees' responses by placing honey near the entrances of burrows.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He explains how the grandmother returns to her post after repelling ants.",
+     "He observes visiting Leaf-cutting Bees driving the original occupants from their burrows.",
+     "He describes how Leaf-cutting Bees use old galleries dug by other insects.",
+     "He shares another observer's account of bees visiting nearby wild colonies.",
+     "He gives a firsthand account of bees visiting his own colonies.",
+     "He watches bees at his colonies after removing sentries from their burrows.",
+     "He repeats his visitors' reports about bees looking for empty burrows.",
+     "He tests bees' responses by placing honey near the entrances of burrows.",
+     "He bases his account only on encounters inside the bees' underground galleries.",
+     "He retells an account from a book about bees guarding their burrows."
+    ],
+    "probs": [
+     0.03,
+     0.04,
+     0.05,
+     0.04,
+     0.55,
+     0.2,
+     0.025,
+     0.025,
+     0.015,
+     0.025
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Real public-domain nature writing (Fabre) about insect behavior. Suitable for ages 11 to 14. Some words, such as 'unscrupulous adventuress', 'Robinia' and 'heirs', and the inverted 'Follows a not very serious contest' are demanding but readable in context. None of them blocks this question.",
+  "appropriateNote": "The question has one supported answer and suits the age group, though some distractors are weak.",
   "questions": [
    {
     "n": 1,
-    "choice": "He has watched them himself in the bee colonies he keeps.",
+    "choice": "He gives a firsthand account of bees visiting his own colonies.",
     "evidence": [
-     "s1",
-     "s9"
+     "s9",
+     "s10"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "He has heard the story from other people who study insects.",
-      "obviousWithoutReading": false
+      "choice": "He describes how Leaf-cutting Bees use old galleries dug by other insects.",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
      },
      {
-      "choice": "He has read about these events in older books on bees.",
-      "obviousWithoutReading": false
+      "choice": "He shares another observer's account of bees visiting nearby wild colonies.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "He is guessing, because insects cannot be watched up close.",
-      "obviousWithoutReading": true
+      "choice": "He watches bees at his colonies after removing sentries from their burrows.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "s9 says 'my colonies of Wild Bees', and s1 says 'See for yourselves', which shows first-hand observation. s10 adds that he notes fine details, like the sentry's 'few gestures on the threshold', which fits direct watching. Nothing in the text supports hearsay or books. The fourth lure rests on a claim most readers know is false (insects can be watched up close), so it can be ruled out without reading. Consider replacing it with something plausible, such as 'He imagines what probably happens, based on how other animals behave.' 'Colonies he keeps' is a fair paraphrase of 'my colonies'."
+    "note": "In s9, 'my colonies' identifies the author's own colonies; s10 describes behavior there. This tests recognition of firsthand observation rather than another person's account. The first distractor repeats a true detail from s7 but answers what the author describes, not how he knows it. Neither another observer nor removal of sentries appears in the text."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-007#0",
+   "choice": "He gives a firsthand account of bees visiting his own colonies.",
+   "confidence": 0.52,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-007#0",
-   "choice": "He has watched them himself in the bee colonies he keeps.",
-   "confidence": 0.55,
+   "choice": "He gives a firsthand account of bees visiting his own colonies.",
+   "confidence": 0.4,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

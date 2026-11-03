@@ -460,25 +460,69 @@
      "s17",
      "s18"
     ],
-    "why": "The passage reports the teacher's opinion of Lamp-Wick through Pinocchio's words, and it differs from the views of Lamp-Wick and Pinocchio."
+    "why": "Pinocchio repeats his teacher's warning, allowing readers to distinguish a reported view from the storyteller's own statement."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Whose view is it that Lamp-Wick is a bad companion who will lead Pinocchio astray?",
-    "answer": "The teacher, who warned Pinocchio about him",
+    "prompt": "Whose view is being reported in the warning that Lamp-Wick is a bad companion who will lead Pinocchio astray?",
+    "answer": "It is the teacher's view of Lamp-Wick.",
     "lures": [
      [
-      "Lamp-Wick, who says he gave good advice",
-      "other-character"
+      "It is the storyteller's direct view of Lamp-Wick.",
+      "reversed"
      ],
      [
-      "Pinocchio, who thanks his friend for everything",
-      "other-character"
+      "It is Pinocchio's own view of Lamp-Wick.",
+      "reversed"
      ],
      [
-      "The storyteller, who speaks to the children",
+      "It is the Fairy's view of Lamp-Wick.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s17",
+     "s18"
+    ],
+    "kind": "stated",
+    "explain": "Pinocchio says that the teacher used to give this warning about Lamp-Wick."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 3,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is being reported in the warning that Lamp-Wick is a bad companion who will lead Pinocchio astray?",
+    "answer": "It is the teacher's view of Lamp-Wick.",
+    "lures": [
+     [
+      "It is Pinocchio's own view of Lamp-Wick.",
+      "reversed"
+     ],
+     [
+      "It is Lamp-Wick's own view of himself.",
+      "reversed"
+     ],
+     [
+      "It is the storyteller's direct view of Lamp-Wick.",
       "reversed"
      ]
     ],
@@ -487,52 +531,106 @@
      "s18"
     ],
     "kind": "stated",
-    "explain": "Pinocchio repeats what the teacher used to say about Lamp-Wick in s17 and s18, so this is the teacher's view and not Pinocchio's or Lamp-Wick's."
+    "explain": "Pinocchio says that the teacher used to give this warning about Lamp-Wick."
    }
-  ]
- },
- "vocabPolicy": 1,
- "graphVersion": 2,
- "models": {
-  "writer": {
-   "model": "sonnet",
-   "effort": "medium"
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "It is Lamp-Wick's view of the teacher.",
+       "reversed"
+      ],
+      [
+       "It is the teacher's view of Pinocchio.",
+       "reversed"
+      ],
+      [
+       "It is the teacher's view of all the boys.",
+       "scope"
+      ],
+      [
+       "It is everyone's shared view of Lamp-Wick.",
+       "scope"
+      ],
+      [
+       "It is the Fairy's view of Lamp-Wick.",
+       "plausible"
+      ],
+      [
+       "It is the other boys' view of Pinocchio.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
   },
-  "reviewer": {
-   "model": "opus",
-   "effort": "medium"
-  }
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "It is the Fairy's view of Lamp-Wick.",
+     "It is the other boys' view of Pinocchio.",
+     "It is Lamp-Wick's own view of himself.",
+     "It is the storyteller's direct view of Lamp-Wick.",
+     "It is the teacher's view of Lamp-Wick.",
+     "It is the teacher's view of Pinocchio.",
+     "It is Lamp-Wick's view of the teacher.",
+     "It is everyone's shared view of Lamp-Wick.",
+     "It is the teacher's view of all the boys.",
+     "It is Pinocchio's own view of Lamp-Wick."
+    ],
+    "probs": [
+     0.03,
+     0.005,
+     0.005,
+     0.1,
+     0.82,
+     0.005,
+     0.005,
+     0.01,
+     0.005,
+     0.015
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one clearly supported answer and is suitable for grades 4–5.",
   "questions": [
    {
     "n": 1,
-    "choice": "The teacher, who warned Pinocchio about him",
+    "choice": "It is the teacher's view of Lamp-Wick.",
     "evidence": [
      "s17",
-     "s18",
-     "s21"
+     "s18"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Lamp-Wick, who says he gave good advice",
-      "obviousWithoutReading": false
+      "choice": "It is the Fairy's view of Lamp-Wick.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "The storyteller, who speaks to the children",
-      "obviousWithoutReading": false
+      "choice": "It is the storyteller's direct view of Lamp-Wick.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Pinocchio, who thanks his friend for everything",
-      "obviousWithoutReading": false
+      "choice": "It is Pinocchio's own view of Lamp-Wick.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only the teacher holds this view. Pinocchio repeats the warning in s17-s18 but rejects it (s16, s23). Lamp-Wick calls himself generous (s22). The storyteller hints at trouble ahead in s26 but never calls Lamp-Wick a bad companion. That makes the storyteller a fair lure that tests the narrator-versus-character distinction, not a second correct answer."
+    "note": "Pinocchio explicitly quotes the teacher's warning. The question tests whose viewpoint is expressed, distinguishing a reported opinion from the storyteller's view. Careless readers might attribute the warning to Pinocchio because he speaks it, or to the storyteller because it appears in the narrative."
    }
   ]
  },
@@ -540,10 +638,25 @@
  "noPassage": [
   {
    "id": "pinocchio-t4-005#0",
-   "choice": "The storyteller, who speaks to the children",
-   "confidence": 0.4,
+   "choice": "It is the teacher's view of Lamp-Wick.",
+   "confidence": 0.86,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "pinocchio-t4-005#0",
+   "choice": "It is the teacher's view of Lamp-Wick.",
+   "confidence": 0.88,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

@@ -643,85 +643,176 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s3",
-     "s7",
-     "s10",
-     "s11",
      "s16"
     ],
-    "why": "The passage mixes the narrator's own report (s11) with opinions the characters speak aloud (s3, s7, s10, s16), so a reader can tell the narrator's view from a character's."
+    "why": "The passage clearly identifies whose belief about pushing the chair is being reported."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which of these is the narrator telling us, rather than something a character says or thinks?",
-    "answer": "Heidi's eyes sparkled as she remembered the mountain flowers.",
+    "prompt": "Whose view is expressed in the words “I am sure I could push you up” ?",
+    "answer": "Heidi's, as she offers to help.",
     "lures": [
      [
-      "If you sit down among them you never want to get up again.",
-      "reported"
+      "The grandfather's, as he arranges seats.",
+      "true-irrelevant"
      ],
      [
-      "If you could come up higher, then you would indeed see something!",
-      "reported"
+      "Heidi's, as she offers to stop.",
+      "half-right"
      ],
      [
-      "I am sure I could push you up, the chair goes so easily.",
-      "reported"
+      "Clara's, as she asks to go.",
+      "other-character"
      ]
     ],
     "evidence": [
-     "s11",
-     "s7",
-     "s10",
      "s16"
     ],
     "kind": "stated",
-    "explain": "Sentence s11 is the narrator describing Heidi, while the other choices are things Heidi says in her own words."
+    "explain": "The words “said Heidi” show that the belief belongs to Heidi."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is expressed in the words “I am sure I could push you up” ?",
+    "answer": "Heidi's, as she offers to help.",
+    "lures": [
+     [
+      "Clara's, as she asks to go.",
+      "other-character"
+     ],
+     [
+      "Grandmamma's, as she stops the chair.",
+      "other-character"
+     ],
+     [
+      "The author's, while describing the events.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s16"
+    ],
+    "kind": "stated",
+    "explain": "The words “said Heidi” show that the belief belongs to Heidi."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The grandfather's, as he arranges seats.",
+       "true-irrelevant"
+      ],
+      [
+       "Clara's, as she admires the flowers.",
+       "true-irrelevant"
+      ],
+      [
+       "Heidi's, as she requests Clara's help.",
+       "reversed"
+      ],
+      [
+       "Heidi's, as she offers to stop.",
+       "half-right"
+      ],
+      [
+       "Everyone's, as they offer to push.",
+       "scope"
+      ],
+      [
+       "The grandfather's, as he explains the chair.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The grandfather's, as he explains the chair.",
+     "Grandmamma's, as she stops the chair.",
+     "Clara's, as she admires the flowers.",
+     "Heidi's, as she offers to help.",
+     "Heidi's, as she offers to stop.",
+     "Heidi's, as she requests Clara's help.",
+     "The grandfather's, as he arranges seats.",
+     "Everyone's, as they offer to push.",
+     "Clara's, as she asks to go.",
+     "The author's, while describing the events."
+    ],
+    "probs": [
+     0.015,
+     0.005,
+     0.005,
+     0.92,
+     0.01,
+     0.005,
+     0.01,
+     0.005,
+     0.02,
+     0.005
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The answer is clear and age-appropriate, but the question tests speaker identification rather than distinguishing the author's view from others' views.",
   "questions": [
    {
     "n": 1,
-    "choice": "Heidi's eyes sparkled as she remembered the mountain flowers.",
+    "choice": "Heidi's, as she offers to help.",
     "evidence": [
-     "s11"
+     "s16"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "If you sit down among them you never want to get up again.",
-      "obviousWithoutReading": true
+      "choice": "Heidi's, as she offers to stop.",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
      },
      {
-      "choice": "If you could come up higher, then you would indeed see something!",
-      "obviousWithoutReading": true
+      "choice": "The grandfather's, as he arranges seats.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "I am sure I could push you up, the chair goes so easily.",
-      "obviousWithoutReading": true
+      "choice": "Clara's, as she asks to go.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key paraphrases s11, where the narrator describes Heidi's eyes sparkling. The lures are Heidi's spoken lines from s10, s7 and s16. Exactly one answer is defensible. Weakness: the key is the only third-person sentence, and every lure uses 'I' or 'you' like dialogue. A student can spot the answer by grammar alone without reading the passage. Spotting narration by its form is part of this skill, but the item does not check whether the student knows which lines are actually dialogue in the text. To fix this, add a lure that is a character's line in third person, such as 'the chair goes so easily'. Or add a narrator line containing 'you'. Another option is a third-person statement that only sounds like narration but is really Heidi's speech, such as 'Grandfather calls them Bright Eyes.'"
+    "note": "Sentence s16 explicitly names Heidi as the speaker. No choice represents the author's view. Offering to stop contradicts the quoted offer to push someone up. Clara is a plausible confusion because she speaks immediately beforehand about wanting to go higher."
    }
   ]
  },
@@ -729,10 +820,25 @@
  "noPassage": [
   {
    "id": "heidi-t4-004#0",
-   "choice": "Heidi's eyes sparkled as she remembered the mountain flowers.",
-   "confidence": 0.8,
+   "choice": "Heidi's, as she offers to help.",
+   "confidence": 0.95,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "heidi-t4-004#0",
+   "choice": "Heidi's, as she offers to help.",
+   "confidence": 0.95,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

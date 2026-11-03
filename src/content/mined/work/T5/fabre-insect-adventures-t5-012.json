@@ -497,96 +497,205 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s27",
-     "s6",
-     "s17",
-     "s14"
+     "s2"
     ],
-    "why": "The passage mixes the author's observations of caterpillar behavior with his own opinion in s27, so a reader can tell the author's view from reported facts."
+    "why": "The author describes his own attempt to feed the caterpillars, supporting a question about firsthand knowledge."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which statement shows the author's own opinion rather than a fact he reports about the caterpillars?",
-    "answer": "The caterpillars are lucky because they know nothing about owning property.",
+    "prompt": "Which choice best describes the source of the author's account of caterpillars refusing other evergreen leaves?",
+    "answer": "He describes his own attempts to feed them different evergreen leaves.",
     "lures": [
      [
-      "The caterpillars would starve before they would eat spruce or yew leaves.",
-      "true-irrelevant"
+      "He describes his own feeding attempts, including cedar among the rejected leaves.",
+      "half-right"
      ],
      [
-      "Owners and newcomers at a nest do not quarrel with each other.",
-      "true-irrelevant"
+      "He reports his own feeding trials with every kind of evergreen tree.",
+      "scope"
      ],
      [
-      "Sometimes the caterpillars lose their own ribbon and find another band's.",
-      "true-irrelevant"
+      "He repeats other gardeners' accounts of feeding them different evergreen leaves.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s27",
-     "s6",
-     "s17",
-     "s14"
+     "s2",
+     "s5"
     ],
     "kind": "stated",
-    "explain": "In s27 the author calls the caterpillars lucky and links property to strife, which is his judgment; the other choices report what he saw them do."
+    "explain": "The words “I offer them other foliage” show that the author tried feeding them himself."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which choice best describes the source of the author's account of caterpillars refusing other evergreen leaves?",
+    "answer": "He describes his own attempts to feed them different evergreen leaves.",
+    "lures": [
+     [
+      "He repeats other gardeners' accounts of feeding them different evergreen leaves.",
+      "plausible"
+     ],
+     [
+      "He shares information from books about feeding them different evergreen leaves.",
+      "plausible"
+     ],
+     [
+      "He guesses which evergreen leaves they refuse based on their smell.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s5"
+    ],
+    "kind": "stated",
+    "explain": "The words “I offer them other foliage” show that the author tried feeding them himself."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He describes how caterpillars follow silk ribbons to find their way home.",
+       "true-irrelevant"
+      ],
+      [
+       "He explains how caterpillars share their silk to make a warm shelter.",
+       "true-irrelevant"
+      ],
+      [
+       "He reports his own feeding trials with every kind of evergreen tree.",
+       "scope"
+      ],
+      [
+       "He describes his own feeding attempts, including cedar among the rejected leaves.",
+       "half-right"
+      ],
+      [
+       "He describes their refusal as the reason he offered them unfamiliar leaves.",
+       "reversed"
+      ],
+      [
+       "He bases his account on examining how their stomachs process evergreen leaves.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He explains how caterpillars share their silk to make a warm shelter.",
+     "He describes their refusal as the reason he offered them unfamiliar leaves.",
+     "He describes how caterpillars follow silk ribbons to find their way home.",
+     "He repeats other gardeners' accounts of feeding them different evergreen leaves.",
+     "He shares information from books about feeding them different evergreen leaves.",
+     "He reports his own feeding trials with every kind of evergreen tree.",
+     "He describes his own feeding attempts, including cedar among the rejected leaves.",
+     "He bases his account on examining how their stomachs process evergreen leaves.",
+     "He describes his own attempts to feed them different evergreen leaves.",
+     "He guesses which evergreen leaves they refuse based on their smell."
+    ],
+    "probs": [
+     0.005,
+     0.02,
+     0.005,
+     0.04,
+     0.03,
+     0.06,
+     0.31,
+     0.01,
+     0.5,
+     0.02
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one text-supported answer and suits readers aged 11–14.",
   "questions": [
    {
     "n": 1,
-    "choice": "The caterpillars are lucky because they know nothing about owning property.",
+    "choice": "He describes his own attempts to feed them different evergreen leaves.",
     "evidence": [
-     "s27"
+     "s2"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The caterpillars would starve before they would eat spruce or yew leaves.",
-      "obviousWithoutReading": false
+      "choice": "He repeats other gardeners' accounts of feeding them different evergreen leaves.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Sometimes the caterpillars lose their own ribbon and find another band's.",
-      "obviousWithoutReading": false
+      "choice": "He reports his own feeding trials with every kind of evergreen tree.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Owners and newcomers at a nest do not quarrel with each other.",
-      "obviousWithoutReading": false
+      "choice": "He describes his own feeding attempts, including cedar among the rejected leaves.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    " note": ""
+    "note": "“I offer them” identifies the author's firsthand experience. No other gardeners' accounts are mentioned. A careless reader could mistake the listed evergreens for every kind or overlook that cedar is accepted (s7–s8). The question tests recognition of the author's own observations as the source."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-012#0",
+   "choice": "He describes his own attempts to feed them different evergreen leaves.",
+   "confidence": 0.54,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-012#0",
-   "choice": "The caterpillars are lucky because they know nothing about owning property.",
-   "confidence": 0.9,
+   "choice": "He describes his own attempts to feed them different evergreen leaves.",
+   "confidence": 0.4,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

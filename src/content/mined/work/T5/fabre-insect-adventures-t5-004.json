@@ -73,7 +73,7 @@
      },
      {
       "skill": "words.non-literal@T5",
-      "prompt": "In sentence 7, \"She pluckily sets to\" means that the Stelis-wasp—",
+      "prompt": "In sentence 7, \"She pluckily sets to\" means that the Stelis-wasp\u2014",
       "answer": "bravely begins her work.",
       "lures": [
        [
@@ -491,6 +491,115 @@
      }
     }
    ]
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "central.main-idea@T5",
+      "evidence": [
+       "s2",
+       "s8",
+       "s12",
+       "s13"
+      ],
+      "why": "The passage describes how a Stelis-wasp enters a sealed Mason-bee home and lays eggs beside the bee\u2019s eggs."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "central.main-idea@T5",
+      "prompt": "What is the passage mostly about?",
+      "answer": "How a Stelis-wasp breaks into a Mason-bee\u2019s sealed home to lay her own eggs",
+      "lures": [
+       [
+        "How a Mason-bee repairs her damaged home to protect her eggs from a Stelis-wasp",
+        "plausible"
+       ],
+       [
+        "How a Stelis-wasp gathers enough honey to feed her young before building her own home",
+        "plausible"
+       ],
+       [
+        "How the thick layer of plaster covering a Mason-bee\u2019s home is difficult to break through",
+        "too-narrow"
+       ]
+      ],
+      "evidence": [
+       "s2",
+       "s8",
+       "s12",
+       "s13"
+      ],
+      "kind": "stated",
+      "explain": "The passage follows the Stelis-wasp as she breaks through the sealed home and lays eggs where honey will feed her young."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 3,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "How a Stelis-wasp breaks into a Mason-bee\u2019s sealed home to lay her own eggs",
+      "evidence": [
+       "s2",
+       "s3",
+       "s8",
+       "s12"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "How a Mason-bee repairs her damaged home to protect her eggs from a Stelis-wasp",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "How a Stelis-wasp gathers enough honey to feed her young before building her own home",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "How the thick layer of plaster covering a Mason-bee\u2019s home is difficult to break through",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The selected choice covers both the wasp\u2019s actions and their purpose. The plaster\u2019s hardness is a supporting detail, not the passage\u2019s main idea; the other choices describe events not stated in the text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "fabre-insect-adventures-t5-004#0",
+     "choice": "How a Stelis-wasp breaks into a Mason-bee\u2019s sealed home to lay her own eggs",
+     "confidence": 0.75,
+     "model": {
+      "engine": "codex",
+      "model": "gpt-6-astra",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -502,52 +611,144 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s10",
-     "s8",
-     "s11"
+     "s10"
     ],
-    "why": "The author steps in with a firsthand detail (his own try at breaking the plaster) that is separate from his account of what the wasp does."
+    "why": "The author explicitly describes his own experience of trying to break the plaster."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which of these is something the author himself did, rather than something the Stelis-wasp did?",
-    "answer": "He tried to break the plaster with his knife and found it hard.",
+    "prompt": "Which experience does the author explicitly report having himself?",
+    "answer": "Trying to break the hard plaster with his knife.",
     "lures": [
      [
-      "He gnawed through the cell's lid until he could see the honey.",
-      "other-character"
-     ],
-     [
-      "He watched the wasp break the plaster with the point of a knife.",
+      "Trying the plaster with his knife and finding it soft.",
       "half-right"
      ],
      [
-      "He measured the plaster and found it two fifths of an inch thick.",
+      "Using his knife on the plaster to help the wasp enter.",
+      "half-right"
+     ],
+     [
+      "Watching the Mason-bee cover her cells with rough plaster.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s10",
-     "s8"
+     "s10"
     ],
     "kind": "stated",
-    "explain": "In s10 the author says \"I find it hard to break the plaster with the point of my knife,\" which is his own experience; the gnawing and digging are the wasp's actions."
+    "explain": "The author says he finds the plaster hard to break with the point of his knife."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which experience does the author explicitly report having himself?",
+    "answer": "Trying to break the hard plaster with his knife.",
+    "lures": [
+     [
+      "Watching the Mason-bee cover her cells with rough plaster.",
+      "plausible"
+     ],
+     [
+      "Measuring the shaft the Stelis-wasp made through the plaster.",
+      "plausible"
+     ],
+     [
+      "Watching the young grubs share the honey inside a cell.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s10"
+    ],
+    "kind": "stated",
+    "explain": "The author says he finds the plaster hard to break with the point of his knife."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Gnawing through the cell\u2019s lid to reach the honey.",
+       "true-irrelevant"
+      ],
+      [
+       "Laying several eggs on the surface of the provisions.",
+       "true-irrelevant"
+      ],
+      [
+       "Trying the plaster with his knife and finding it soft.",
+       "half-right"
+      ],
+      [
+       "Using his knife on the plaster to help the wasp enter.",
+       "half-right"
+      ],
+      [
+       "Comparing the strength of several different Mason-bee domes.",
+       "plausible"
+      ],
+      [
+       "Removing a mortar plug to count the eggs inside.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Measuring the shaft the Stelis-wasp made through the plaster.",
+     "Removing a mortar plug to count the eggs inside.",
+     "Trying to break the hard plaster with his knife.",
+     "Laying several eggs on the surface of the provisions.",
+     "Watching the young grubs share the honey inside a cell.",
+     "Using his knife on the plaster to help the wasp enter.",
+     "Comparing the strength of several different Mason-bee domes.",
+     "Trying the plaster with his knife and finding it soft.",
+     "Watching the Mason-bee cover her cells with rough plaster.",
+     "Gnawing through the cell\u2019s lid to reach the honey."
+    ],
+    "probs": [
+     0.05,
+     0.025,
+     0.79,
+     0.001,
+     0.025,
+     0.015,
+     0.015,
+     0.02,
+     0.058,
+     0.001
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -555,7 +756,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "He tried to break the plaster with his knife and found it hard.",
+    "choice": "Trying to break the hard plaster with his knife.",
     "evidence": [
      "s10"
     ],
@@ -564,31 +765,49 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He gnawed through the cell's lid until he could see the honey.",
-      "obviousWithoutReading": true
+      "choice": "Using his knife on the plaster to help the wasp enter.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He measured the plaster and found it two fifths of an inch thick.",
-      "obviousWithoutReading": false
+      "choice": "Trying the plaster with his knife and finding it soft.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "He watched the wasp break the plaster with the point of a knife.",
-      "obviousWithoutReading": true
+      "choice": "Watching the Mason-bee cover her cells with rough plaster.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only s10 shows the author acting. Choice 2 is the wasp's action (s8), and a man gnawing a cell lid is absurd on its face. Choice 4 is also absurd, since a wasp cannot use a knife, so it gives itself away without reading. Choice 3 is the riskiest lure. s3 gives the thickness in the author's own voice, and a careful reader could argue he must have measured it. The text never says he did, so the key still holds, but you could tighten it with something like 'He counted the eggs the wasp laid.' Choices 2 and 4 are weak because they are guessable; replace one with a plausible author action that the text does not state."
+    "note": "Sentence s10 explicitly reports the author's own experience. Helping the wasp adds an unstated purpose; finding the plaster soft contradicts s10. The description of the bee's finished work could be mistaken for an explicit report of watching her build. The question appropriately distinguishes the author's personal experience from descriptions of the insects."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-004#0",
+   "choice": "Trying to break the hard plaster with his knife.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-004#0",
-   "choice": "He tried to break the plaster with his knife and found it hard.",
-   "confidence": 0.6,
+   "choice": "Trying to break the hard plaster with his knife.",
+   "confidence": 0.35,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

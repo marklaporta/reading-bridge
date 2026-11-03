@@ -2,24 +2,127 @@
  "id": "adventures-of-reddy-fox-t1-006",
  "band": "T1",
  "force": [
-  "pov.said-vs-true@T1",
   "central.retell@T1"
  ],
- "previous": [],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   },
+   "graphVersion": 2
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "central.retell@T1",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "why": "The passage gives two events in a clear order."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "central.retell@T1",
+    "prompt": "What happens in order?",
+    "answer": "Quiet, then Billy stands and stretches.",
+    "lures": [
+     [
+      "Billy stands and stretches, then quiet.",
+      "reversed"
+     ],
+     [
+      "Quiet, then Billy sits and stretches.",
+      "half-right"
+     ],
+     [
+      "Talking, then Billy stands and stretches.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "No one speaks, and then Billy stands up and stretches."
+   }
+  ]
  },
- "graphVersion": 2,
+ "vocabPolicy": 1,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "low"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
   }
  },
- "done": true
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Quiet, then Billy stands and stretches.",
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Billy stands and stretches, then quiet.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Quiet, then Billy sits and stretches.",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Talking, then Billy stands and stretches.",
+      "obviousWithoutReading": false
+     }
+    ],
+    "note": "Exactly one choice matches both events in order. The simple wording suits ages 6–8 and tests retelling in sequence."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "adventures-of-reddy-fox-t1-006#0",
+   "choice": "Quiet, then Billy stands and stretches.",
+   "confidence": 0.35,
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ]
 }

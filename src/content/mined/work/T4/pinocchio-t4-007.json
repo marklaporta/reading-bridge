@@ -494,68 +494,174 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s6",
+     "s1",
+     "s3",
+     "s4",
+     "s5",
      "s8",
      "s9",
-     "s10",
      "s21",
      "s22"
     ],
-    "why": "Farmer John's mocking view of Pinocchio's school (s9) differs from the narrator's view that Pinocchio's hard work and study were rewarded (s21-s22)."
+    "why": "The passage separates characters' spoken views from the author's account of Pinocchio's success."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Farmer John laughs and says, \"How you must have studied!\" How is the narrator's view of Pinocchio different from the Farmer's view?",
-    "answer": "The narrator shows that Pinocchio works hard at his studies and is rewarded for it.",
+    "prompt": "Which idea does the author present, rather than a character saying it?",
+    "answer": "Pinocchio's steady effort helped him succeed in his work and studies.",
     "lures": [
      [
-      "The narrator thinks Pinocchio should be ashamed of having had a donkey as a friend in school.",
-      "reversed"
+      "Steady effort guarantees success for anyone, whatever difficulties stand in the way.",
+      "scope"
      ],
      [
-      "The narrator agrees that Pinocchio did not study much, because he went to work on the farm.",
-      "close"
+      "Pinocchio sold baskets, using the money mainly to buy supplies for school.",
+      "half-right"
      ],
      [
-      "The narrator says Pinocchio is only able to learn to read because the Farmer gave him a book.",
-      "plausible"
+      "Pinocchio could hardly have studied well with donkeys in his school.",
+      "reported"
      ]
     ],
     "evidence": [
+     "s1",
+     "s3",
+     "s4",
+     "s5",
+     "s8",
      "s9",
-     "s18",
      "s21",
      "s22"
     ],
-    "kind": "inferred",
-    "explain": "The Farmer mocks Pinocchio's schooling in s9, but the narrator describes his hard work and says his diligence was rewarded in s21-s22."
+    "kind": "stated",
+    "explain": "The author says Pinocchio's diligence was rewarded with success in his studies and work."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Which idea does the author present, rather than a character saying it?",
+    "answer": "Pinocchio's steady effort helped him succeed in his work and studies.",
+    "lures": [
+     [
+      "The farmer has more reason to be upset because he paid.",
+      "reported"
+     ],
+     [
+      "The little donkey had been both Pinocchio's friend and his classmate.",
+      "reported"
+     ],
+     [
+      "Pinocchio could hardly have studied well with donkeys in his school.",
+      "reported"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s3",
+     "s4",
+     "s5",
+     "s8",
+     "s9",
+     "s21",
+     "s22"
+    ],
+    "kind": "stated",
+    "explain": "The author says Pinocchio's diligence was rewarded with success in his studies and work."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Steady effort guarantees success for anyone, whatever difficulties stand in the way.",
+       "scope"
+      ],
+      [
+       "Pinocchio worked steadily, but his success was limited to earning money.",
+       "scope"
+      ],
+      [
+       "Pinocchio learned to read, then gave up working to continue his studies.",
+       "half-right"
+      ],
+      [
+       "Pinocchio sold baskets, using the money mainly to buy supplies for school.",
+       "half-right"
+      ],
+      [
+       "Saving fifty pennies allowed Pinocchio to begin learning how to make baskets.",
+       "reversed"
+      ],
+      [
+       "Pinocchio's father guided his studies and taught him how to write.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Pinocchio's father guided his studies and taught him how to write.",
+     "Saving fifty pennies allowed Pinocchio to begin learning how to make baskets.",
+     "Steady effort guarantees success for anyone, whatever difficulties stand in the way.",
+     "Pinocchio worked steadily, but his success was limited to earning money.",
+     "Pinocchio's steady effort helped him succeed in his work and studies.",
+     "The little donkey had been both Pinocchio's friend and his classmate.",
+     "Pinocchio sold baskets, using the money mainly to buy supplies for school.",
+     "Pinocchio learned to read, then gave up working to continue his studies.",
+     "Pinocchio could hardly have studied well with donkeys in his school.",
+     "The farmer has more reason to be upset because he paid."
+    ],
+    "probs": [
+     0.025,
+     0.02,
+     0.045,
+     0.02,
+     0.72,
+     0.035,
+     0.025,
+     0.01,
+     0.075,
+     0.025
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one text-supported answer and is suitable for readers aged 9–11.",
   "questions": [
    {
     "n": 1,
-    "choice": "The narrator shows that Pinocchio works hard at his studies and is rewarded for it.",
+    "choice": "Pinocchio's steady effort helped him succeed in his work and studies.",
     "evidence": [
-     "s17",
-     "s18",
      "s21",
      "s22"
     ],
@@ -564,19 +670,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The narrator agrees that Pinocchio did not study much, because he went to work on the farm.",
-      "obviousWithoutReading": false
+      "choice": "Steady effort guarantees success for anyone, whatever difficulties stand in the way.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The narrator thinks Pinocchio should be ashamed of having had a donkey as a friend in school.",
-      "obviousWithoutReading": false
+      "choice": "Pinocchio sold baskets, using the money mainly to buy supplies for school.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The narrator says Pinocchio is only able to learn to read because the Farmer gave him a book.",
-      "obviousWithoutReading": false
+      "choice": "Pinocchio could hardly have studied well with donkeys in his school.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Sound item. Farmer John mocks Pinocchio's schooling (s8-s9). The narrator shows Pinocchio studying by lamplight (s17) and learning to read quickly (s18). The narrator also says outright that his diligence was rewarded and he succeeded in his studies (s21-s22). That is a clear contrast between a character's view and the narrator's. B is contradicted by s17-s18. D is contradicted by s18, where he bought the book himself. C misreads s10 and has no support in the narrator's voice. Small risk: readers must see that the Farmer's 'How you must have studied!' is sarcasm. The prompt's word 'laughs' and s10's 'ashamed and hurt' give enough support for grades 4-5."
+    "note": "The narrator explicitly connects Pinocchio's diligence with success. The first lure overgeneralizes his experience; the second confuses money for food with spending on a book; the third reflects Farmer John's mockery rather than the narrator's view. Talking about donkeys at school is not inherently absurd in a children's fantasy. The question tests the intended distinction between the author's narration and a character's expressed view."
    }
   ]
  },
@@ -584,10 +693,25 @@
  "noPassage": [
   {
    "id": "pinocchio-t4-007#0",
-   "choice": "The narrator shows that Pinocchio works hard at his studies and is rewarded for it.",
-   "confidence": 0.35,
+   "choice": "Pinocchio's steady effort helped him succeed in his work and studies.",
+   "confidence": 0.66,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "pinocchio-t4-007#0",
+   "choice": "Pinocchio's steady effort helped him succeed in his work and studies.",
+   "confidence": 0.85,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

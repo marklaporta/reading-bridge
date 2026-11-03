@@ -732,53 +732,151 @@
     "evidence": [
      "s10",
      "s14",
-     "s15",
-     "s17"
+     "s17",
+     "s18"
     ],
-    "why": "The narrator gives an opinion of Anthea (well-brought-up) that differs from Anthea's own spoken and private thoughts, so a reader can tell the author's view from hers."
+    "why": "The author comments on Anthea's upbringing, while other statements report Anthea's own views."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which idea is the author's own view, and not something Anthea says or thinks?",
-    "answer": "Folding her nightgown neatly shows she was well brought up.",
+    "prompt": "Which statement gives the author's own view rather than a view held by Anthea?",
+    "answer": "Anthea's careful folding shows that she is a well-brought-up little girl.",
     "lures": [
      [
-      "She will always get up at five from now on.",
-      "reported"
+      "Anthea's careful folding shows that all the children have been brought up well.",
+      "scope"
      ],
      [
-      "The early morning was too awfully pretty for anything.",
-      "reported"
+      "Anthea thinks her neat folding proves that she is a well-brought-up little girl.",
+      "reversed"
      ],
      [
-      "Telling the others would not make her plan any better.",
+      "The early morning is so pretty that getting up early is worth the effort.",
       "reported"
      ]
     ],
     "evidence": [
      "s10",
      "s14",
-     "s15",
-     "s17"
+     "s17",
+     "s18"
     ],
-    "kind": "inferred",
-    "explain": "In s10 the narrator says the folded nightgown shows what kind of girl she was; the other ideas are Anthea's own words or thoughts in s14, s15 and s17."
+    "kind": "stated",
+    "explain": "In s10, the author tells readers that Anthea's careful folding shows her good upbringing."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Which statement gives the author's own view rather than a view held by Anthea?",
+    "answer": "Anthea's careful folding shows that she is a well-brought-up little girl.",
+    "lures": [
+     [
+      "Getting up at five is something Anthea should do every morning.",
+      "reported"
+     ],
+     [
+      "Anthea's plan would not improve if she told the others about it.",
+      "reported"
+     ],
+     [
+      "Anthea would rather carry out her plan alone, whether right or wrong.",
+      "reported"
+     ]
+    ],
+    "evidence": [
+     "s10",
+     "s14",
+     "s17",
+     "s18"
+    ],
+    "kind": "stated",
+    "explain": "In s10, the author tells readers that Anthea's careful folding shows her good upbringing."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Anthea's careful folding shows that all the children have been brought up well.",
+       "scope"
+      ],
+      [
+       "Anthea chooses the romantic window route, hoping that Martha will notice her leaving.",
+       "half-right"
+      ],
+      [
+       "Anthea understands the clock's language, so she knows her own plan will succeed.",
+       "half-right"
+      ],
+      [
+       "Anthea thinks her neat folding proves that she is a well-brought-up little girl.",
+       "reversed"
+      ],
+      [
+       "The early morning is so pretty that getting up early is worth the effort.",
+       "reported"
+      ],
+      [
+       "The Psammead's bad temper shows that Anthea should have stayed in bed.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Anthea's careful folding shows that all the children have been brought up well.",
+     "Anthea's plan would not improve if she told the others about it.",
+     "The early morning is so pretty that getting up early is worth the effort.",
+     "Anthea understands the clock's language, so she knows her own plan will succeed.",
+     "Anthea chooses the romantic window route, hoping that Martha will notice her leaving.",
+     "Anthea thinks her neat folding proves that she is a well-brought-up little girl.",
+     "Getting up at five is something Anthea should do every morning.",
+     "The Psammead's bad temper shows that Anthea should have stayed in bed.",
+     "Anthea's careful folding shows that she is a well-brought-up little girl.",
+     "Anthea would rather carry out her plan alone, whether right or wrong."
+    ],
+    "probs": [
+     0.18,
+     0.02,
+     0.46,
+     0.01,
+     0.005,
+     0.015,
+     0.015,
+     0.005,
+     0.26,
+     0.03
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -786,7 +884,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "Folding her nightgown neatly shows she was well brought up.",
+    "choice": "Anthea's careful folding shows that she is a well-brought-up little girl.",
     "evidence": [
      "s10"
     ],
@@ -795,19 +893,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Telling the others would not make her plan any better.",
-      "obviousWithoutReading": false
+      "choice": "Anthea's careful folding shows that all the children have been brought up well.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The early morning was too awfully pretty for anything.",
-      "obviousWithoutReading": false
+      "choice": "The early morning is so pretty that getting up early is worth the effort.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "She will always get up at five from now on.",
-      "obviousWithoutReading": false
+      "choice": "Anthea thinks her neat folding proves that she is a well-brought-up little girl.",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
      }
     ],
-    "note": "Only s10 has the narrator speaking directly to the reader ('that will show you the kind of well-brought-up little girl she was'), so it is clearly the author's own view. The lures are good. The first is Anthea's private thought, framed as 'she was quite sure' in s17. The third comes from what she says aloud in s15, and the fourth from what she says in s14. All three stay on topic and look reasonable, so a reader has to work out who holds each view. The phrase 'too awfully pretty for anything' is old-fashioned but clear enough for this age group."
+    "note": "Sentence s10 directly supplies the narrator's judgment. The other choices overgeneralize to all the children, give Anthea's morning reaction, or attribute the narrator's judgment to Anthea. The question suits the age and tests the intended distinction, although 'Anthea thinks' makes one distractor rejectable without reading."
    }
   ]
  },
@@ -815,10 +916,25 @@
  "noPassage": [
   {
    "id": "five-children-and-it-t4-002#0",
-   "choice": "Folding her nightgown neatly shows she was well brought up.",
-   "confidence": 0.5,
+   "choice": "Anthea's careful folding shows that she is a well-brought-up little girl.",
+   "confidence": 0.65,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "five-children-and-it-t4-002#0",
+   "choice": "Anthea's careful folding shows that she is a well-brought-up little girl.",
+   "confidence": 0.65,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

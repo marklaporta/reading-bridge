@@ -478,51 +478,146 @@
     "skill": "pov.author-vs-others@T5",
     "evidence": [
      "s12",
-     "s13",
-     "s9"
+     "s13"
     ],
-    "why": "The passage separates what the narrator tells us (why the locomotive stopped) from what the engineer believes (the train behind is in distress), so a question can ask whose view a statement is."
+    "why": "The passage clearly attributes the belief that the train is in distress to the engineer."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which idea is the engineer's own belief, rather than a fact the narrator tells us?",
-    "answer": "The train left behind was in distress.",
+    "prompt": "Whose view does the narrator report when saying that \"the train left behind was in distress\"?",
+    "answer": "The engineer's view of the situation.",
     "lures": [
      [
-      "The locomotive stopped because its fire burned low.",
-      "true-irrelevant"
+      "The engineer and stoker's shared assessment.",
+      "half-right"
      ],
      [
-      "He knew how the engine came loose from the cars.",
-      "opposite"
+      "The narrator's own view of the situation.",
+      "reversed"
      ],
      [
-      "The train from Omaha had come to rescue them.",
-      "plausible"
+      "Fix's own view of the situation.",
+      "other-character"
      ]
     ],
     "evidence": [
-     "s13",
-     "s9"
+     "s12",
+     "s13"
     ],
     "kind": "stated",
-    "explain": "Sentence 13 says the engineer did not doubt the train was in distress, while the fire explanation in sentence 9 comes from the narrator."
+    "explain": "Sentence 13 says the engineer did not doubt that the train left behind was in distress."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view does the narrator report when saying that \"the train left behind was in distress\"?",
+    "answer": "The engineer's view of the situation.",
+    "lures": [
+     [
+      "Fix's own view of the situation.",
+      "other-character"
+     ],
+     [
+      "The stoker's view of the situation.",
+      "plausible"
+     ],
+     [
+      "The narrator's own view of the situation.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s12",
+     "s13"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 13 says the engineer did not doubt that the train left behind was in distress."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The engineer and stoker's shared assessment.",
+       "half-right"
+      ],
+      [
+       "All the stranded passengers' collective view.",
+       "scope"
+      ],
+      [
+       "The station workers' shared assessment.",
+       "scope"
+      ],
+      [
+       "Fix's hope of returning home peacefully.",
+       "true-irrelevant"
+      ],
+      [
+       "The telegraph sender's assessment of events.",
+       "plausible"
+      ],
+      [
+       "The expected Omaha train crew's assessment.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The narrator's own view of the situation.",
+     "The engineer and stoker's shared assessment.",
+     "Fix's own view of the situation.",
+     "Fix's hope of returning home peacefully.",
+     "The engineer's view of the situation.",
+     "All the stranded passengers' collective view.",
+     "The telegraph sender's assessment of events.",
+     "The station workers' shared assessment.",
+     "The expected Omaha train crew's assessment.",
+     "The stoker's view of the situation."
+    ],
+    "probs": [
+     0.08,
+     0.5,
+     0.06,
+     0.01,
+     0.25,
+     0.02,
+     0.015,
+     0.015,
+     0.01,
+     0.04
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -530,8 +625,9 @@
   "questions": [
    {
     "n": 1,
-    "choice": "The train left behind was in distress.",
+    "choice": "The engineer's view of the situation.",
     "evidence": [
+     "s12",
      "s13"
     ],
     "oneAnswer": true,
@@ -539,31 +635,49 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The train from Omaha had come to rescue them.",
-      "obviousWithoutReading": false
+      "choice": "The narrator's own view of the situation.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He knew how the engine came loose from the cars.",
-      "obviousWithoutReading": false
+      "choice": "The engineer and stoker's shared assessment.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The locomotive stopped because its fire burned low.",
-      "obviousWithoutReading": false
+      "choice": "Fix's own view of the situation.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "s13 marks the answer as the engineer's belief ('he did not doubt that...'). The Omaha choice is wrong because s6 says that train was not due until the next day. The choice about knowing how the engine came loose is contradicted by s13 ('He could not imagine how'). The low-fire choice is a fact the narrator states in s9, not the engineer's belief. The answer is also true in the story, but the question asks whose idea it is, so that is fine."
+    "note": "In s13, 'he did not doubt' explicitly attributes the assessment to the engineer. The question tests distinguishing a character's view from the narrator's."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-022#0",
+   "choice": "The engineer and stoker's shared assessment.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-022#0",
-   "choice": "The train from Omaha had come to rescue them.",
-   "confidence": 0.4,
+   "choice": "The engineer and stoker's shared assessment.",
+   "confidence": 0.65,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

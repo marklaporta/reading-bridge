@@ -500,26 +500,26 @@
      "s8",
      "s9"
     ],
-    "why": "The author calls the Angular Epeira example 'my observations', so it is a firsthand account. This supports a question about firsthand versus secondhand information."
+    "why": "The author identifies the spider account as one of his own observations, supporting a question about firsthand knowledge."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the author know about the Angular Epeira and her web between the laurestine-shrubs?",
-    "answer": "He watched the spider himself and is sharing his own observations.",
+    "prompt": "How did the author learn about the Angular Epeira described in sentences 9–13?",
+    "answer": "He observed the spider himself and describes what he saw.",
     "lures": [
      [
-      "He is repeating what other nature writers have said about spiders.",
-      "plausible"
+      "He followed the spider from her shelter to discover her web.",
+      "reversed"
      ],
      [
-      "He is guessing from old webs how the spiders must behave.",
-      "plausible"
+      "He examined the spider's web but never found the spider herself.",
+      "half-right"
      ],
      [
-      "He is describing a private telegraph-wire he built for the spiders.",
-      "word-match"
+      "He read about the spider in another writer's detailed account.",
+      "plausible"
      ]
     ],
     "evidence": [
@@ -527,21 +527,117 @@
      "s9"
     ],
     "kind": "stated",
-    "explain": "Sentence 8 says 'Of my observations on this subject, let me relate the following,' so the example comes from the author's own watching."
+    "explain": "In sentence 8, the author introduces the account as one of his own observations."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How did the author learn about the Angular Epeira described in sentences 9–13?",
+    "answer": "He observed the spider himself and describes what he saw.",
+    "lures": [
+     [
+      "He learned about the spider from reports by other observers.",
+      "plausible"
+     ],
+     [
+      "He read about the spider in another writer's detailed account.",
+      "plausible"
+     ],
+     [
+      "He imagined the spider's behavior based on descriptions of similar spiders.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8",
+     "s9"
+    ],
+    "kind": "stated",
+    "explain": "In sentence 8, the author introduces the account as one of his own observations."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He describes the spider's shelter as a chamber of dead leaves.",
+       "true-irrelevant"
+      ],
+      [
+       "He studied every kind of Epeira and reports their shared habits.",
+       "scope"
+      ],
+      [
+       "He examined the spider's web but never found the spider herself.",
+       "half-right"
+      ],
+      [
+       "He followed the spider from her shelter to discover her web.",
+       "reversed"
+      ],
+      [
+       "He raised the spider indoors and recorded how she built webs.",
+       "plausible"
+      ],
+      [
+       "He explains how older spiders receive signals while resting elsewhere.",
+       "true-irrelevant"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He imagined the spider's behavior based on descriptions of similar spiders.",
+     "He raised the spider indoors and recorded how she built webs.",
+     "He describes the spider's shelter as a chamber of dead leaves.",
+     "He explains how older spiders receive signals while resting elsewhere.",
+     "He observed the spider himself and describes what he saw.",
+     "He read about the spider in another writer's detailed account.",
+     "He examined the spider's web but never found the spider herself.",
+     "He learned about the spider from reports by other observers.",
+     "He followed the spider from her shelter to discover her web.",
+     "He studied every kind of Epeira and reports their shared habits."
+    ],
+    "probs": [
+     0.015,
+     0.06,
+     0.005,
+     0.01,
+     0.66,
+     0.08,
+     0.025,
+     0.06,
+     0.065,
+     0.02
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -549,30 +645,34 @@
   "questions": [
    {
     "n": 1,
-    "choice": "He watched the spider himself and is sharing his own observations.",
+    "choice": "He observed the spider himself and describes what he saw.",
     "evidence": [
      "s8",
      "s9",
-     "s11"
+     "s11",
+     "s13"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "He is guessing from old webs how the spiders must behave.",
-      "obviousWithoutReading": false
+      "choice": "He read about the spider in another writer's detailed account.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "He is describing a private telegraph-wire he built for the spiders.",
-      "obviousWithoutReading": true
+      "choice": "He examined the spider's web but never found the spider herself.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He is repeating what other nature writers have said about spiders.",
-      "obviousWithoutReading": false
+      "choice": "He followed the spider from her shelter to discover her web.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "S8 ('Of my observations on this subject, let me relate the following') shows he watched it himself, and s9-s13 give first-hand detail such as finding her retreat by following the wire. The correct choice reuses the word 'observations' from s8, which makes it easy to match by wording alone. The lure about building a telegraph-wire is silly enough to reject without reading, since the 'telegraph' is the spider's own silk line (s7). Consider swapping it for a believable choice, such as 'He read about it in a scientist's notebook.'"
+    "note": "Sentence 8 explicitly introduces the author's own observations, supporting the named skill. A careless reader might mistake the abandoned web and hidden spider for failure to find her, or confuse following the wire to the shelter with following the spider to the web."
    }
   ]
  },
@@ -580,10 +680,25 @@
  "noPassage": [
   {
    "id": "fabre-life-of-the-spider-t5-019#0",
-   "choice": "He watched the spider himself and is sharing his own observations.",
-   "confidence": 0.85,
+   "choice": "He observed the spider himself and describes what he saw.",
+   "confidence": 0.4,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-019#0",
+   "choice": "He observed the spider himself and describes what he saw.",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

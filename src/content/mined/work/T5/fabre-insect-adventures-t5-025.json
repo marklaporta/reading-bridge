@@ -450,64 +450,162 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s3",
+     "s6",
      "s11",
-     "s12"
+     "s12",
+     "s13"
     ],
-    "why": "The author describes the spider's web-building as a firsthand observer, so a question can ask how he knows what he reports."
+    "why": "The author identifies himself as the observer, supporting a question about firsthand versus secondhand information."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the author know how the young Garden Spider begins her web?",
-    "answer": "He has watched her at work himself, close up in the garden.",
+    "prompt": "How does the author get the information he shares about the spider building her web?",
+    "answer": "He watches the spider himself as she moves and spins her threads.",
     "lures": [
      [
-      "He is repeating what other Inspectors of Spiders' Webs told him.",
+      "He observes her first movements, then imagines how she draws out her threads.",
+      "half-right"
+     ],
+     [
+      "He uses the finished frame to work backward and reconstruct the spider’s movements.",
       "reversed"
      ],
      [
-      "He is guessing from how the old spiders weave at night.",
-      "true-irrelevant"
-     ],
-     [
-      "He read about it in an older book on spiders and gardens.",
-      "plausible"
+      "He watches young spiders working by day and older spiders weaving at night.",
+      "half-right"
      ]
     ],
     "evidence": [
-     "s3",
+     "s6",
      "s11",
-     "s12"
+     "s12",
+     "s13"
     ],
-    "kind": "inferred",
-    "explain": "He invites readers to watch with him and describes a spider he surprises 'in the act,' so this is a firsthand account."
+    "kind": "stated",
+    "explain": "The author calls them the spiders he watches and describes observing one laying the foundations of her web."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author get the information he shares about the spider building her web?",
+    "answer": "He watches the spider himself as she moves and spins her threads.",
+    "lures": [
+     [
+      "He learns from a gardener who watches spiders spinning in the rosemary hedge.",
+      "plausible"
+     ],
+     [
+      "He reads a book explaining how spiders lay the foundations of their webs.",
+      "plausible"
+     ],
+     [
+      "He listens to other observers describing the spiders they watch weaving each evening.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s11",
+     "s12",
+     "s13"
+    ],
+    "kind": "stated",
+    "explain": "The author calls them the spiders he watches and describes observing one laying the foundations of her web."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He follows every spider in the garden throughout the whole web-building season.",
+       "scope"
+      ],
+      [
+       "He observes her first movements, then imagines how she draws out her threads.",
+       "half-right"
+      ],
+      [
+       "He watches young spiders working by day and older spiders weaving at night.",
+       "half-right"
+      ],
+      [
+       "He uses the finished frame to work backward and reconstruct the spider’s movements.",
+       "reversed"
+      ],
+      [
+       "He moves rosemary branches to test how the spider repairs her damaged web.",
+       "plausible"
+      ],
+      [
+       "He examines collected threads through a magnifying glass to discover how she spins.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He uses the finished frame to work backward and reconstruct the spider’s movements.",
+     "He moves rosemary branches to test how the spider repairs her damaged web.",
+     "He follows every spider in the garden throughout the whole web-building season.",
+     "He examines collected threads through a magnifying glass to discover how she spins.",
+     "He observes her first movements, then imagines how she draws out her threads.",
+     "He learns from a gardener who watches spiders spinning in the rosemary hedge.",
+     "He listens to other observers describing the spiders they watch weaving each evening.",
+     "He watches young spiders working by day and older spiders weaving at night.",
+     "He reads a book explaining how spiders lay the foundations of their webs.",
+     "He watches the spider himself as she moves and spins her threads."
+    ],
+    "probs": [
+     0.035,
+     0.015,
+     0.005,
+     0.015,
+     0.1,
+     0.01,
+     0.01,
+     0.025,
+     0.015,
+     0.77
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question has one defensible answer and suits the age group, but it does not test the named skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "He has watched her at work himself, close up in the garden.",
+    "choice": "He watches the spider himself as she moves and spins her threads.",
     "evidence": [
-     "s3",
-     "s6",
      "s11",
      "s12",
      "s13",
@@ -515,34 +613,52 @@
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "He is guessing from how the old spiders weave at night.",
-      "obviousWithoutReading": false
+      "choice": "He uses the finished frame to work backward and reconstruct the spider’s movements.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "He read about it in an older book on spiders and gardens.",
-      "obviousWithoutReading": false
+      "choice": "He observes her first movements, then imagines how she draws out her threads.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "He is repeating what other Inspectors of Spiders' Webs told him.",
-      "obviousWithoutReading": false
+      "choice": "He watches young spiders working by day and older spiders weaving at night.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only one choice is supported. The author says 'The Spiders I watch' (s6), stands in front of one spider (s11), and describes her movements in close detail (s12-14). s7 contrasts young and old spiders but gives no sign he is guessing from the old ones. Nothing mentions a book. s5 says few people hold the playful 'Inspector' title and never mentions others telling him anything. The question fits the skill because it asks where the author's knowledge comes from: his own observation rather than other sources. The 'Inspectors' lure reuses a phrase from the text, so a careful reader has to see that the title is a joke the author gives himself."
+    "note": "The author directly observes the spider building her web. The third choice echoes s7, but the passage does not establish that he watches older spiders at night. Neither reconstruction nor imagined thread production is suggested. The question tests how the author obtains information, rather than distinguishing his viewpoint from others’ viewpoints."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-025#0",
+   "choice": "He watches the spider himself as she moves and spins her threads.",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-025#0",
-   "choice": "He has watched her at work himself, close up in the garden.",
-   "confidence": 0.6,
+   "choice": "He watches the spider himself as she moves and spins her threads.",
+   "confidence": 0.5,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

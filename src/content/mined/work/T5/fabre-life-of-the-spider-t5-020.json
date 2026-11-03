@@ -496,85 +496,188 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s5",
      "s14",
      "s15",
-     "s16"
+     "s16",
+     "s17"
     ],
-    "why": "The author narrates in the first person and takes part in the observation, so the passage supports a question about firsthand versus secondhand accounts. It reports no other people's views, so a question contrasting the author's view with someone else's is not supported."
+    "why": "The narrator describes an experiment he performs himself, supporting a question about firsthand knowledge."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which detail best shows that the author is giving a firsthand account of how the spider's web works?",
-    "answer": "He sets an insect on the web himself and watches it.",
+    "prompt": "What makes the narrator's description of the trapped insect in sentences 14–17 a firsthand account?",
+    "answer": "The narrator places an insect on the web and observes it.",
     "lures": [
      [
-      "He retells what other scientists have written about spiders.",
-      "opposite"
+      "The narrator witnesses a moth getting caught before studying daytime hunters.",
+      "true-irrelevant"
      ],
      [
-      "He repeats a weather forecast given by a neighbor.",
-      "word-match"
+      "The narrator places an insect on the web and frees it.",
+      "half-right"
      ],
      [
-      "He reports what the moths feel as they fly.",
+      "The narrator observes every kind of spider catching insects in daylight.",
+      "scope"
+     ]
+    ],
+    "evidence": [
+     "s14",
+     "s15",
+     "s16",
+     "s17"
+    ],
+    "kind": "stated",
+    "explain": "The narrator says he places the insect on the web himself, then describes its struggles."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 3,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "What makes the narrator's description of the trapped insect in sentences 14–17 a firsthand account?",
+    "answer": "The narrator places an insect on the web and observes it.",
+    "lures": [
+     [
+      "The narrator repeats his neighbour's account of an insect getting caught.",
+      "plausible"
+     ],
+     [
+      "The narrator summarizes other observers' reports of insects caught in webs.",
+      "plausible"
+     ],
+     [
+      "The narrator retells a written description of an insect struggling helplessly.",
       "plausible"
      ]
     ],
     "evidence": [
      "s14",
      "s15",
-     "s16"
+     "s16",
+     "s17"
     ],
     "kind": "stated",
-    "explain": "In s14 the author says he places a victim on the web, and in s15-s16 he describes what he sees happen, so he saw it himself."
+    "explain": "The narrator says he places the insect on the web himself, then describes its struggles."
    }
-  ]
- },
- "vocabPolicy": 1,
- "graphVersion": 2,
- "models": {
-  "writer": {
-   "model": "sonnet",
-   "effort": "medium"
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The narrator watches the clouds clear and the moths begin flying.",
+       "true-irrelevant"
+      ],
+      [
+       "The narrator witnesses a moth getting caught before studying daytime hunters.",
+       "true-irrelevant"
+      ],
+      [
+       "The narrator places an insect on the web and frees it.",
+       "half-right"
+      ],
+      [
+       "The narrator chooses daytime spiders and observes them leaving their webs.",
+       "half-right"
+      ],
+      [
+       "The narrator observes every kind of spider catching insects in daylight.",
+       "scope"
+      ],
+      [
+       "The narrator tests the web himself by pulling its threads apart.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
   },
-  "reviewer": {
-   "model": "opus",
-   "effort": "medium"
-  }
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The narrator watches the clouds clear and the moths begin flying.",
+     "The narrator places an insect on the web and observes it.",
+     "The narrator repeats his neighbour's account of an insect getting caught.",
+     "The narrator places an insect on the web and frees it.",
+     "The narrator observes every kind of spider catching insects in daylight.",
+     "The narrator tests the web himself by pulling its threads apart.",
+     "The narrator chooses daytime spiders and observes them leaving their webs.",
+     "The narrator retells a written description of an insect struggling helplessly.",
+     "The narrator summarizes other observers' reports of insects caught in webs.",
+     "The narrator witnesses a moth getting caught before studying daytime hunters."
+    ],
+    "probs": [
+     0.015,
+     0.64,
+     0.005,
+     0.09,
+     0.025,
+     0.025,
+     0.015,
+     0.005,
+     0.005,
+     0.175
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question is age-appropriate and has one defensible answer, but it does not test the named skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "He sets an insect on the web himself and watches it.",
+    "choice": "The narrator places an insect on the web and observes it.",
     "evidence": [
      "s14",
      "s15",
-     "s16"
+     "s16",
+     "s17"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "He reports what the moths feel as they fly.",
-      "obviousWithoutReading": false
+      "choice": "The narrator places an insect on the web and frees it.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He repeats a weather forecast given by a neighbor.",
-      "obviousWithoutReading": false
+      "choice": "The narrator observes every kind of spider catching insects in daylight.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He retells what other scientists have written about spiders.",
-      "obviousWithoutReading": true
+      "choice": "The narrator witnesses a moth getting caught before studying daytime hunters.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s14 ('I myself place on the lime-snare a victim of my selecting') directly shows a firsthand account. 'Other scientists' is the opposite of firsthand, so it can be ruled out from the question alone. The neighbor lure is a reasonable trap: the 'neighbour' is actually the spider (s2-s3), and the forecast is about weather, not how the web works. The moths lure fails because the text never describes what moths feel. Consider replacing the 'other scientists' choice with a text-based distractor that is less obviously wrong."
+    "note": "This tests recognition of firsthand observation, not the author's viewpoint versus others' viewpoints. A careless reader could mistake a released limb for the narrator freeing the insect, overgeneralize the daytime observations to every spider, or select the true moth episode despite its falling outside sentences 14–17."
    }
   ]
  },
@@ -582,10 +685,25 @@
  "noPassage": [
   {
    "id": "fabre-life-of-the-spider-t5-020#0",
-   "choice": "He sets an insect on the web himself and watches it.",
-   "confidence": 0.85,
+   "choice": "The narrator places an insect on the web and observes it.",
+   "confidence": 0.6,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-020#0",
+   "choice": "The narrator places an insect on the web and observes it.",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

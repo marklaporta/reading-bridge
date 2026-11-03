@@ -727,53 +727,150 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s5",
+     "s7",
      "s9",
      "s10"
     ],
-    "why": "The old man gives his own opinion about risky leaps in his speech, so a reader can tell whose view it is from the other characters and the narrator."
+    "why": "The passage clearly identifies the old man as the speaker who values human and horse lives above hunting success."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Whose view is it that a man's life and a horse's life are worth more than a fox's tail?",
-    "answer": "The old man who talks with James",
+    "prompt": "Whose view is expressed in the statement, “A man's life and a horse's life are worth more than a fox's tail”?",
+    "answer": "The old man expresses this view.",
     "lures": [
      [
-      "James, who looks after the horses",
-      "other-character"
+      "The old man attributes this view to the newspaper.",
+      "reversed"
      ],
      [
-      "The horse who tells the story",
+      "The second hostler expresses this view.",
+      "reversed"
+     ],
+     [
+      "The traveler expresses this view about his horse.",
       "plausible"
-     ],
-     [
-      "Towler, who lounges in the stable",
-      "other-character"
      ]
     ],
     "evidence": [
-     "s5",
+     "s7",
      "s9",
      "s10"
     ],
     "kind": "stated",
-    "explain": "The old man says this in his own speech, after he says some leaps are too risky (s10)."
+    "explain": "The speech beginning in s7 identifies the old man as the person who gives this opinion in s10."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is expressed in the statement, “A man's life and a horse's life are worth more than a fox's tail”?",
+    "answer": "The old man expresses this view.",
+    "lures": [
+     [
+      "James expresses this view during their talk.",
+      "reversed"
+     ],
+     [
+      "The narrator expresses this view directly.",
+      "reversed"
+     ],
+     [
+      "The second hostler expresses this view.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s7",
+     "s9",
+     "s10"
+    ],
+    "kind": "stated",
+    "explain": "The speech beginning in s7 identifies the old man as the person who gives this opinion in s10."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Everyone in the stable shares this view.",
+       "scope"
+      ],
+      [
+       "The old man supports bold riding without limits.",
+       "half-right"
+      ],
+      [
+       "The old man attributes this view to the newspaper.",
+       "reversed"
+      ],
+      [
+       "The old man describes the dangerous jumping place.",
+       "true-irrelevant"
+      ],
+      [
+       "The traveler expresses this view about his horse.",
+       "plausible"
+      ],
+      [
+       "The young master's view is recalled in conversation.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The old man supports bold riding without limits.",
+     "The old man describes the dangerous jumping place.",
+     "The traveler expresses this view about his horse.",
+     "The second hostler expresses this view.",
+     "The narrator expresses this view directly.",
+     "James expresses this view during their talk.",
+     "Everyone in the stable shares this view.",
+     "The young master's view is recalled in conversation.",
+     "The old man expresses this view.",
+     "The old man attributes this view to the newspaper."
+    ],
+    "probs": [
+     0.005,
+     0.008,
+     0.012,
+     0.015,
+     0.008,
+     0.008,
+     0.004,
+     0.012,
+     0.91,
+     0.018
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -781,7 +878,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "The old man who talks with James",
+    "choice": "The old man expresses this view.",
     "evidence": [
      "s7",
      "s9",
@@ -792,19 +889,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "James, who looks after the horses",
-      "obviousWithoutReading": false
+      "choice": "The traveler expresses this view about his horse.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Towler, who lounges in the stable",
-      "obviousWithoutReading": false
+      "choice": "The second hostler expresses this view.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "The horse who tells the story",
-      "obviousWithoutReading": false
+      "choice": "The old man attributes this view to the newspaper.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The tag 'said the old man' in s7 begins one continuous speech that runs through s10, so the view is his alone. James only says the master rides little now (s1); Towler only answers 'All right' (s15). The narrator-horse lure suits the skill well, because it separates the storyteller from a character whose opinion is quoted."
+    "note": "The quotation continues the old man's speech and expresses his own opinion. This tests attribution of a viewpoint to a character. The earlier newspaper reference could tempt a careless reader, but it concerns the accident, not this opinion."
    }
   ]
  },
@@ -812,10 +912,25 @@
  "noPassage": [
   {
    "id": "black-beauty-t4-002#0",
-   "choice": "The old man who talks with James",
-   "confidence": 0.35,
+   "choice": "The old man expresses this view.",
+   "confidence": 0.45,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "black-beauty-t4-002#0",
+   "choice": "The old man expresses this view.",
+   "confidence": 0.7,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

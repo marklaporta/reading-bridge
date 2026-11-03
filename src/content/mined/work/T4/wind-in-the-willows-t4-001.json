@@ -642,60 +642,154 @@
     "skill": "pov.author-vs-others@T4",
     "evidence": [
      "s12",
-     "s16",
-     "s23"
+     "s13",
+     "s14",
+     "s15"
     ],
-    "why": "The Rat gives his own opinion of Toad, while the narrator describes the house and boat-house, so the reader can tell a character's view from the narrator's account."
+    "why": "Rat's spoken opinion of Toad can be distinguished from the author's view."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which of these is the Rat's own opinion, not something the narrator simply tells us?",
-    "answer": "Toad is the best of all the animals.",
+    "prompt": "Whose view is expressed in the statement that Toad is “the best of animals”?",
+    "answer": "Rat's view of what Toad is like.",
     "lures": [
      [
-      "The boat-house seems empty and deserted.",
-      "true-irrelevant"
+      "Mole's view of what Toad is like.",
+      "reversed"
      ],
      [
-      "The lawns reach down to the water's edge.",
-      "true-irrelevant"
+      "The author's view of what Toad is like.",
+      "reversed"
      ],
      [
-      "Toad Hall is built of old red brick.",
-      "true-irrelevant"
+      "Toad's view of what he himself is like.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s12",
-     "s16",
-     "s23"
+     "s12"
     ],
-    "kind": "inferred",
-    "explain": "The Rat says Toad is \"the best of animals\" (s12); the other choices are details the narrator describes (s16, s23)."
+    "kind": "stated",
+    "explain": "The words “replied Rat” show that this praise expresses Rat's opinion."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is expressed in the statement that Toad is “the best of animals”?",
+    "answer": "Rat's view of what Toad is like.",
+    "lures": [
+     [
+      "Mole's view of what Toad is like.",
+      "reversed"
+     ],
+     [
+      "Toad's view of what he himself is like.",
+      "plausible"
+     ],
+     [
+      "The author's view of what Toad is like.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s12"
+    ],
+    "kind": "stated",
+    "explain": "The words “replied Rat” show that this praise expresses Rat's opinion."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Rat's view of what all animals are like.",
+       "scope"
+      ],
+      [
+       "Toad's view of what Rat is like.",
+       "reversed"
+      ],
+      [
+       "Rat's view of what Mole is like.",
+       "other-character"
+      ],
+      [
+       "Rat's view of how fine Toad's house is.",
+       "true-irrelevant"
+      ],
+      [
+       "Mole's view of how much he wants to meet Toad.",
+       "true-irrelevant"
+      ],
+      [
+       "Rat's view of how clever Toad is.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Rat's view of how fine Toad's house is.",
+     "Rat's view of what Mole is like.",
+     "Rat's view of what Toad is like.",
+     "Toad's view of what he himself is like.",
+     "Mole's view of what Toad is like.",
+     "Mole's view of how much he wants to meet Toad.",
+     "Rat's view of how clever Toad is.",
+     "The author's view of what Toad is like.",
+     "Rat's view of what all animals are like.",
+     "Toad's view of what Rat is like."
+    ],
+    "probs": [
+     0.005,
+     0.005,
+     0.94,
+     0.015,
+     0.01,
+     0.003,
+     0.01,
+     0.008,
+     0.002,
+     0.002
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question is clear, age-appropriate, and has one answer explicitly supported by the text.",
   "questions": [
    {
     "n": 1,
-    "choice": "Toad is the best of all the animals.",
+    "choice": "Rat's view of what Toad is like.",
     "evidence": [
      "s12"
     ],
@@ -704,19 +798,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Toad Hall is built of old red brick.",
-      "obviousWithoutReading": false
+      "choice": "Toad's view of what he himself is like.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The boat-house seems empty and deserted.",
-      "obviousWithoutReading": false
+      "choice": "Mole's view of what Toad is like.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The lawns reach down to the water's edge.",
-      "obviousWithoutReading": false
+      "choice": "The author's view of what Toad is like.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only the key is spoken by the Rat (s12). The narrator gives the red brick and lawns (s16) and the deserted boat-house (s23). The word 'seems' makes the boat-house lure sound like an opinion, but it is the narrator's description, so it is a fair distractor. A test-wise reader might guess the key because 'best of all' is clearly evaluative and two lures sound like plain facts, but no lure is absurd."
+    "note": "Sentence s12 explicitly attributes the statement to Rat. A careless reader might associate the praise with Toad's boastfulness, confuse it with Mole's praise in s11, or mistake a character's opinion for the author's view. The question tests the named distinction through direct speaker attribution."
    }
   ]
  },
@@ -724,10 +821,25 @@
  "noPassage": [
   {
    "id": "wind-in-the-willows-t4-001#0",
-   "choice": "Toad is the best of all the animals.",
-   "confidence": 0.8,
+   "choice": "Rat's view of what Toad is like.",
+   "confidence": 0.94,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "wind-in-the-willows-t4-001#0",
+   "choice": "Rat's view of what Toad is like.",
+   "confidence": 0.93,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

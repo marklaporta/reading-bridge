@@ -510,82 +510,186 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s9",
+     "s7",
      "s10",
+     "s11",
      "s14"
     ],
-    "why": "The passage describes how an ambitious 'towering genius' thinks, and it also gives the author's own warning about that kind of person, so a reader can tell the two views apart."
+    "why": "The passage distinguishes an ambitious person's attitude toward fame from the author's advice about protecting the government."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which statement shows the author's own view, not the view of the ambitious \"towering genius\" he describes?",
-    "answer": "Such an ambitious person can be stopped only by a united people.",
+    "prompt": "Whose view is described in sentence 10: serving under another leader does not bring enough glory?",
+    "answer": "The ambitious person who refuses to follow in any earlier leader's footsteps.",
     "lures": [
      [
-      "Serving under any chief is not enough glory for a great mind.",
-      "other-character"
+      "Every qualified man who seeks a position in Congress or the presidential chair.",
+      "scope"
      ],
      [
-      "Adding to the fame of earlier leaders is not worth the effort.",
-      "other-character"
+      "The gifted person who seeks distinction but considers following earlier leaders the best route.",
+      "half-right"
      ],
      [
-      "A seat in Congress is too small a prize for great talent.",
-      "reported"
+      "The chief who believes that serving under him brings his followers insufficient glory.",
+      "reversed"
      ]
     ],
     "evidence": [
-     "s9",
+     "s7",
      "s10",
-     "s14"
+     "s11"
     ],
     "kind": "stated",
-    "explain": "Sentences 9 and 10 give the genius's own attitudes, while sentence 14 is the author saying that people must be united and intelligent to frustrate such a man's design."
+    "explain": "Sentence 10 continues describing the attitude of the ambitious genius introduced in sentence 7."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view is described in sentence 10: serving under another leader does not bring enough glory?",
+    "answer": "The ambitious person who refuses to follow in any earlier leader's footsteps.",
+    "lures": [
+     [
+      "The good men who would be satisfied with winning a seat in Congress.",
+      "other-character"
+     ],
+     [
+      "The author, who believes people must stand together to protect their government and laws.",
+      "other-character"
+     ],
+     [
+      "The people, who must unite and understand their government to defend it against threats.",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s7",
+     "s10",
+     "s11"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 10 continues describing the attitude of the ambitious genius introduced in sentence 7."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Every qualified man who seeks a position in Congress or the presidential chair.",
+       "scope"
+      ],
+      [
+       "The illustrious predecessors whose achievements have already earned them lasting monuments of fame.",
+       "true-irrelevant"
+      ],
+      [
+       "The chief who believes that serving under him brings his followers insufficient glory.",
+       "reversed"
+      ],
+      [
+       "The gifted person who seeks distinction but considers following earlier leaders the best route.",
+       "half-right"
+      ],
+      [
+       "The people as a whole, who reject serving under anyone in their government.",
+       "scope"
+      ],
+      [
+       "The defender of freedom who believes that freeing slaves is the only worthy achievement.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The chief who believes that serving under him brings his followers insufficient glory.",
+     "The people as a whole, who reject serving under anyone in their government.",
+     "The illustrious predecessors whose achievements have already earned them lasting monuments of fame.",
+     "The author, who believes people must stand together to protect their government and laws.",
+     "Every qualified man who seeks a position in Congress or the presidential chair.",
+     "The defender of freedom who believes that freeing slaves is the only worthy achievement.",
+     "The ambitious person who refuses to follow in any earlier leader's footsteps.",
+     "The good men who would be satisfied with winning a seat in Congress.",
+     "The people, who must unite and understand their government to defend it against threats.",
+     "The gifted person who seeks distinction but considers following earlier leaders the best route."
+    ],
+    "probs": [
+     0.01,
+     0.002,
+     0.004,
+     0.003,
+     0.015,
+     0.006,
+     0.94,
+     0.004,
+     0.002,
+     0.014
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "This is a public-domain political speech (Lincoln's 1838 Lyceum Address) suitable for grades 6 to 8. The mentions of slavery and historical conquerors are handled in a non-graphic, civic context.",
+  "appropriateNote": "The question has one supported answer and is suitable for grades 6–8.",
   "questions": [
    {
     "n": 1,
-    "choice": "Such an ambitious person can be stopped only by a united people.",
+    "choice": "The ambitious person who refuses to follow in any earlier leader's footsteps.",
     "evidence": [
-     "s14"
+     "s7",
+     "s10",
+     "s11",
+     "s12"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Serving under any chief is not enough glory for a great mind.",
-      "obviousWithoutReading": false
+      "choice": "The chief who believes that serving under him brings his followers insufficient glory.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Adding to the fame of earlier leaders is not worth the effort.",
-      "obviousWithoutReading": false
+      "choice": "Every qualified man who seeks a position in Congress or the presidential chair.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "A seat in Congress is too small a prize for great talent.",
-      "obviousWithoutReading": false
+      "choice": "The gifted person who seeks distinction but considers following earlier leaders the best route.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "In s14 the author speaks in his own voice about how the threat must be met. Choice 2 restates s10 and choice 3 restates s9, both of which give the genius's attitude. Choice 4 is the strongest lure because the author answers 'Never!' in s5-6. But s2 shows the author respects able men who are content with a seat in Congress, so 'too small a prize' is the genius's judgment, not his. Minor point: 'only' is slightly stronger than 'it will require' in s14, but it is a fair paraphrase."
+    "note": "The question tests attribution of a viewpoint: 'It' in sentence 10 refers to 'Towering genius,' whose refusal to follow predecessors is explicit in sentence 11. The distractors invite confusion with the chief, the qualified office seekers, or a description that combines accurate traits with a reversed attitude toward predecessors."
    }
   ]
  },
@@ -593,10 +697,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-001#0",
-   "choice": "Such an ambitious person can be stopped only by a united people.",
-   "confidence": 0.5,
+   "choice": "The ambitious person who refuses to follow in any earlier leader's footsteps.",
+   "confidence": 0.98,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-001#0",
+   "choice": "The ambitious person who refuses to follow in any earlier leader's footsteps.",
+   "confidence": 0.97,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

@@ -23,7 +23,8 @@ describe('a perfect reader', () => {
   });
 
   it('keeps climbing as she demonstrates skills, including the short-text demands', () => {
-    for (let i = 1; i < 6; i++) expect(first[BANDS[i]] - first[BANDS[i - 1]], BANDS[i]).toBeLessThanOrEqual(40);
+    // T4 to T5 is 48 since main-idea@T5 opened with real items (more T5 work to show).
+    for (let i = 1; i < 6; i++) expect(first[BANDS[i]] - first[BANDS[i - 1]], BANDS[i]).toBeLessThanOrEqual(50);
   });
 });
 

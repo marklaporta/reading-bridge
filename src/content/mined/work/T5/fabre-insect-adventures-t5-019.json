@@ -488,92 +488,221 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s7",
-     "s8"
+     "s1",
+     "s6",
+     "s11",
+     "s17",
+     "s18"
     ],
-    "why": "The author gives a firsthand account and states his own opinion of the Bumble-bee's choice with the words 'She was very foolish.'"
+    "why": "The author gives a firsthand account of his own attempts to catch Tarantulas."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "What is the author's own opinion of the Bumble-bee going into the burrow?",
-    "answer": "She made a foolish mistake by going in",
+    "prompt": "Which statement best describes how the events in the passage are presented?",
+    "answer": "The author tells what he did and observed while catching Tarantulas.",
     "lures": [
      [
-      "She made a smart choice by going in",
-      "opposite"
+      "The author recounts his experiments, presenting the successful attempt before the failure.",
+      "half-right"
      ],
      [
-      "She had no choice because the bottle trapped her",
+      "The author explains that Tarantulas become timid when outside their own burrows.",
+      "true-irrelevant"
+     ],
+     [
+      "The author alternates between his capture attempts and descriptions of laboratory experiments.",
       "plausible"
-     ],
-     [
-      "She was a cunning hunter setting a trap",
-      "other-character"
      ]
     ],
     "evidence": [
-     "s7",
-     "s8"
+     "s1",
+     "s6",
+     "s11",
+     "s17",
+     "s18"
     ],
     "kind": "stated",
-    "explain": "In s8 the author says directly, 'She was very foolish,' after describing the Bee entering the burrow."
+    "explain": "The author repeatedly uses “I” to describe his own actions, including setting the bottle and removing the Bumble-bee."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which statement best describes how the events in the passage are presented?",
+    "answer": "The author tells what he did and observed while catching Tarantulas.",
+    "lures": [
+     [
+      "The author retells another collector's account of using Bumble-bees to catch Tarantulas.",
+      "plausible"
+     ],
+     [
+      "The author presents the events through the trapped Bumble-bee's thoughts and feelings.",
+      "reversed"
+     ],
+     [
+      "The author presents the events through the Tarantula's own explanation of her capture.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s6",
+     "s11",
+     "s17",
+     "s18"
+    ],
+    "kind": "stated",
+    "explain": "The author repeatedly uses “I” to describe his own actions, including setting the bottle and removing the Bumble-bee."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The author explains that Tarantulas become timid when outside their own burrows.",
+       "true-irrelevant"
+      ],
+      [
+       "The author describes the bottle used to guide a Bumble-bee into a burrow.",
+       "true-irrelevant"
+      ],
+      [
+       "The author focuses entirely on his unsuccessful attempt to imitate a Bee.",
+       "scope"
+      ],
+      [
+       "The author recounts his experiments, presenting the successful attempt before the failure.",
+       "half-right"
+      ],
+      [
+       "The author presents his laboratory colony as the reason he began catching Tarantulas.",
+       "reversed"
+      ],
+      [
+       "The author alternates between his capture attempts and descriptions of laboratory experiments.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The author presents his laboratory colony as the reason he began catching Tarantulas.",
+     "The author tells what he did and observed while catching Tarantulas.",
+     "The author retells another collector's account of using Bumble-bees to catch Tarantulas.",
+     "The author alternates between his capture attempts and descriptions of laboratory experiments.",
+     "The author recounts his experiments, presenting the successful attempt before the failure.",
+     "The author focuses entirely on his unsuccessful attempt to imitate a Bee.",
+     "The author describes the bottle used to guide a Bumble-bee into a burrow.",
+     "The author presents the events through the Tarantula's own explanation of her capture.",
+     "The author presents the events through the trapped Bumble-bee's thoughts and feelings.",
+     "The author explains that Tarantulas become timid when outside their own burrows."
+    ],
+    "probs": [
+     0.03,
+     0.65,
+     0.045,
+     0.08,
+     0.055,
+     0.035,
+     0.04,
+     0.01,
+     0.01,
+     0.045
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "Public-domain natural-history passage (Fabre, on catching Tarantulas). The spider kills the bee, but nothing graphic is described; it suits ages 11 to 14. Older words such as 'procure', 'perpendicular' and 'booty' may need context, but none affects this question.",
+  "appropriate": false,
+  "appropriateNote": "The question has one best answer but does not adequately test the named perspective skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "She made a foolish mistake by going in",
+    "choice": "The author tells what he did and observed while catching Tarantulas.",
     "evidence": [
-     "s8"
+     "s1",
+     "s4",
+     "s6",
+     "s9",
+     "s11",
+     "s12",
+     "s17"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "She made a smart choice by going in",
-      "obviousWithoutReading": false
+      "choice": "The author alternates between his capture attempts and descriptions of laboratory experiments.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "She had no choice because the bottle trapped her",
-      "obviousWithoutReading": false
+      "choice": "The author recounts his experiments, presenting the successful attempt before the failure.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "She was a cunning hunter setting a trap",
-      "obviousWithoutReading": false
+      "choice": "The author explains that Tarantulas become timid when outside their own burrows.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s8 states the author's judgment directly: 'She was very foolish.' This makes the answer unambiguous. 'No choice because the bottle trapped her' is the strongest lure, since the bottle does cover the burrow mouth. It is still not the author's opinion, and s7 says she went in 'without much hesitation', which presents it as her choice. 'Cunning hunter' takes 'wily' (s5), which the author uses for the Tarantula, and applies it to the wrong animal. That makes it a good lure. Skill fit is acceptable, but the text has no competing viewpoint to set against the author's. The question tests finding the author's stated opinion more than telling the author's view apart from others'."
+    "note": "The selected choice best describes the whole account. The laboratory appears only at the end, and the failed attempt precedes the successful method. The final choice accurately reflects s16 but describes one detail rather than how the events are presented overall. The question tests recognition of a firsthand account more than distinguishing the author's perspective from others' perspectives."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-019#0",
+   "choice": "The author tells what he did and observed while catching Tarantulas.",
+   "confidence": 0.64,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-019#0",
-   "choice": "She made a foolish mistake by going in",
-   "confidence": 0.4,
+   "choice": "The author tells what he did and observed while catching Tarantulas.",
+   "confidence": 0.45,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

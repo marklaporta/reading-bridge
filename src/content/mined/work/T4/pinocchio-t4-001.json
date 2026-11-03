@@ -459,61 +459,155 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Brief mention of the Cricket’s death and Pinocchio’s distress from hunger; neither is graphic. No slurs, racial or ethnic depictions, or romance."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s5",
      "s14",
-     "s15",
-     "s17"
+     "s15"
     ],
-    "why": "The narrator's own feeling toward Pinocchio ('Poor Pinocchio') can be told apart from Pinocchio's own spoken thoughts in quotation marks."
+    "why": "The passage clearly presents Pinocchio’s judgment of his own actions through his speech."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which words show how the narrator feels about Pinocchio, instead of what Pinocchio himself thinks?",
-    "answer": "Poor Pinocchio ran to the fireplace",
+    "prompt": "Whose view is directly expressed in the words “It was wrong of me to disobey Father and to run away from home”?",
+    "answer": "Pinocchio’s own view, spoken to himself.",
     "lures": [
      [
-      "It was wrong of me to disobey Father.",
-      "reported"
+      "Pinocchio’s own view, spoken to his Father.",
+      "half-right"
      ],
      [
-      "Oh, how horrible it is to be hungry!",
-      "reported"
+      "The narrator’s view, shared with the reader.",
+      "reversed"
      ],
      [
-      "The Talking Cricket was right.",
-      "reported"
+      "The text leaves the speaker’s identity unclear.",
+      "not-in-text"
      ]
     ],
     "evidence": [
-     "s5",
      "s14",
-     "s15",
-     "s17"
+     "s15"
     ],
-    "kind": "inferred",
-    "explain": "'Poor Pinocchio' is the narrator showing pity, while the other lines are Pinocchio's own words in quotation marks."
+    "kind": "stated",
+    "explain": "Sentence s14 introduces these words by saying that Pinocchio spoke to himself."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is directly expressed in the words “It was wrong of me to disobey Father and to run away from home”?",
+    "answer": "Pinocchio’s own view, spoken to himself.",
+    "lures": [
+     [
+      "The narrator’s view, shared with the reader.",
+      "reversed"
+     ],
+     [
+      "His Father’s view, spoken directly to Pinocchio.",
+      "plausible"
+     ],
+     [
+      "The Talking Cricket’s view, spoken to Pinocchio.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s14",
+     "s15"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s14 introduces these words by saying that Pinocchio spoke to himself."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The narrator’s account of Pinocchio’s growing hunger.",
+       "true-irrelevant"
+      ],
+      [
+       "Every disobedient child’s view, voiced by Pinocchio.",
+       "scope"
+      ],
+      [
+       "Pinocchio’s own view, spoken to his Father.",
+       "half-right"
+      ],
+      [
+       "Pinocchio’s judgment that his Father had disobeyed him.",
+       "reversed"
+      ],
+      [
+       "Pinocchio and his Father’s shared view, discussed together.",
+       "plausible"
+      ],
+      [
+       "The text leaves the speaker’s identity unclear.",
+       "not-in-text"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "His Father’s view, spoken directly to Pinocchio.",
+     "Pinocchio’s own view, spoken to his Father.",
+     "Pinocchio’s judgment that his Father had disobeyed him.",
+     "Pinocchio and his Father’s shared view, discussed together.",
+     "Pinocchio’s own view, spoken to himself.",
+     "The text leaves the speaker’s identity unclear.",
+     "The narrator’s view, shared with the reader.",
+     "Every disobedient child’s view, voiced by Pinocchio.",
+     "The narrator’s account of Pinocchio’s growing hunger.",
+     "The Talking Cricket’s view, spoken to Pinocchio."
+    ],
+    "probs": [
+     0.005,
+     0.08,
+     0.001,
+     0.003,
+     0.87,
+     0.015,
+     0.008,
+     0.005,
+     0.003,
+     0.01
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -521,32 +615,33 @@
   "questions": [
    {
     "n": 1,
-    "choice": "Poor Pinocchio ran to the fireplace",
+    "choice": "Pinocchio’s own view, spoken to himself.",
     "evidence": [
-     "s5",
      "s12",
      "s14",
-     "s15",
-     "s17"
+     "s15"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Oh, how horrible it is to be hungry!",
-      "obviousWithoutReading": false
+      "choice": "Pinocchio’s own view, spoken to his Father.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The Talking Cricket was right.",
-      "obviousWithoutReading": false
+      "choice": "The text leaves the speaker’s identity unclear.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "It was wrong of me to disobey Father.",
-      "obviousWithoutReading": true
+      "choice": "The narrator’s view, shared with the reader.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The narrator's word 'Poor' (s5, and again in s12) shows the narrator's sympathy for Pinocchio. The other three choices are Pinocchio's own words, spoken while he 'wept and wailed to himself' (s14–s17). One weakness: the answer is the only choice written in the third person. The others are first-person or exclamations, so a test-wise child could pick it by form alone. 'It was wrong of me' is plainly Pinocchio speaking, even without reading the text. Consider adding a lure that is narration without a judgment, such as 'He ran about the room', so the reader has to notice the word 'Poor', not just the shift in grammatical person."
+    "note": "The text identifies Pinocchio and explicitly says he speaks to himself. The question tests distinguishing a character’s expressed view from the narrator’s. Careless readers might mistake the mention of Father for direct address or attribute the judgment to the narrator; the unclear-speaker choice has little textual appeal."
    }
   ]
  },
@@ -554,10 +649,25 @@
  "noPassage": [
   {
    "id": "pinocchio-t4-001#0",
-   "choice": "Poor Pinocchio ran to the fireplace",
-   "confidence": 0.7,
+   "choice": "Pinocchio’s own view, spoken to himself.",
+   "confidence": 0.93,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "pinocchio-t4-001#0",
+   "choice": "Pinocchio’s own view, spoken to himself.",
+   "confidence": 0.94,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

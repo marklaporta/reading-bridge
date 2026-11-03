@@ -479,91 +479,303 @@
      }
     }
    ]
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": [
+      "Includes historical racial terminology and a suggestion to limit voting rights to certain Black people, which may need context.",
+      "Mentions soldiers risking and losing their lives, without graphic violence. No romance or intensely frightening content."
+     ]
+    },
+    "skills": [
+     {
+      "skill": "central.main-idea@T5",
+      "evidence": [
+       "s7",
+       "s8",
+       "s9"
+      ],
+      "why": "The second paragraph clearly connects soldiers' greater sacrifice with their deserving the highest honor."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "central.main-idea@T5",
+      "prompt": "What is the second paragraph (sentences s6\u2013s9) mostly about?",
+      "answer": "Soldiers deserve the highest honor because they risk their lives in war.",
+      "lures": [
+       [
+        "War places heavy demands on the money and belongings of all people.",
+        "too-narrow"
+       ],
+       [
+        "Soldiers need more help from the public to support their families during war.",
+        "plausible"
+       ],
+       [
+        "The public deserves greater honor than soldiers because everyone suffers during war.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s7",
+       "s8",
+       "s9"
+      ],
+      "kind": "stated",
+      "explain": "Lincoln says war falls most heavily on soldiers because they risk their lives, so they deserve the highest merit."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 3,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Soldiers deserve the highest honor because they risk their lives in war.",
+      "evidence": [
+       "s7",
+       "s8",
+       "s9"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "The public deserves greater honor than soldiers because everyone suffers during war.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Soldiers need more help from the public to support their families during war.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "War places heavy demands on the money and belongings of all people.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The paragraph emphasizes soldiers' sacrifice and concludes that they deserve the highest merit. The final choice reflects a supporting detail, but misses the paragraph's main point."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "lincoln-speeches-and-letters-t5-023#0",
+     "choice": "Soldiers deserve the highest honor because they risk their lives in war.",
+     "confidence": 0.45,
+     "model": {
+      "engine": "codex",
+      "model": "gpt-6-astra",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Uses dated racial language and suggests voting rights for only some Black people; historical context would help readers.",
+    "Mentions soldiers suffering and dying in war without graphic detail. No romance or intensely frightening content."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
      "s8",
-     "s10"
+     "s9"
     ],
-    "why": "Sentence s8 passes on a saying that others have used, while s7, s9 and s10 give the author's own views, so the passage supports a question about whose view a statement is."
+    "why": "Lincoln distinguishes a saying attributed to others from his own praise of soldiers."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which of these is the author's own view, not a saying he reports from others?",
-    "answer": "The fairs for soldiers and their families are a remarkable sign of this war.",
+    "prompt": "How does Lincoln present the statement that a man will give everything for his life?",
+    "answer": "As a saying from others that supports his own praise of soldiers.",
     "lures": [
      [
-      "All that a man hath will he give for his life.",
-      "reported"
+      "As a saying from others that supports equal praise for everyone contributing to the war.",
+      "scope"
      ],
      [
-      "The war has fallen more heavily on other people than on soldiers.",
+      "As a familiar saying that supports his request for families to give more possessions.",
+      "half-right"
+     ],
+     [
+      "As a belief held by others that Lincoln argues soldiers have proved wrong.",
       "opposite"
-     ],
-     [
-      "The fairs would work better if soldiers ran them instead of women.",
-      "plausible"
      ]
     ],
     "evidence": [
      "s8",
-     "s10"
+     "s9"
     ],
     "kind": "stated",
-    "explain": "In s10 the author himself calls the fairs remarkable, while in s8 the line about a man giving all for his life is introduced with 'it has been said.'"
+    "explain": "Lincoln introduces the saying with \"it has been said\" and uses it to explain why soldiers deserve the highest praise."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does Lincoln present the statement that a man will give everything for his life?",
+    "answer": "As a saying from others that supports his own praise of soldiers.",
+    "lures": [
+     [
+      "As a soldier's personal account that Lincoln shares to explain the war.",
+      "plausible"
+     ],
+     [
+      "As a belief held by others that Lincoln argues soldiers have proved wrong.",
+      "opposite"
+     ],
+     [
+      "As his own new claim that he asks the soldiers to agree with.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s8",
+     "s9"
+    ],
+    "kind": "stated",
+    "explain": "Lincoln introduces the saying with \"it has been said\" and uses it to explain why soldiers deserve the highest praise."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "As a saying from others that supports equal praise for everyone contributing to the war.",
+       "scope"
+      ],
+      [
+       "As a familiar saying that supports his request for families to give more possessions.",
+       "half-right"
+      ],
+      [
+       "As a saying whose truth is established by the praise soldiers receive for their service.",
+       "reversed"
+      ],
+      [
+       "As an explanation of how women's fairs provide relief for suffering soldiers and their families.",
+       "true-irrelevant"
+      ],
+      [
+       "As a literal description of soldiers buying their lives back by surrendering their possessions.",
+       "literal"
+      ],
+      [
+       "As a warning that soldiers will abandon their country's cause when their lives are threatened.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "As a familiar saying that supports his request for families to give more possessions.",
+     "As his own new claim that he asks the soldiers to agree with.",
+     "As a warning that soldiers will abandon their country's cause when their lives are threatened.",
+     "As a literal description of soldiers buying their lives back by surrendering their possessions.",
+     "As a saying from others that supports equal praise for everyone contributing to the war.",
+     "As a soldier's personal account that Lincoln shares to explain the war.",
+     "As an explanation of how women's fairs provide relief for suffering soldiers and their families.",
+     "As a saying whose truth is established by the praise soldiers receive for their service.",
+     "As a belief held by others that Lincoln argues soldiers have proved wrong.",
+     "As a saying from others that supports his own praise of soldiers."
+    ],
+    "probs": [
+     0.015,
+     0.005,
+     0.005,
+     0.005,
+     0.03,
+     0.005,
+     0.015,
+     0.01,
+     0.06,
+     0.85
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage joins two separate Lincoln texts without marking the break: a private letter (s1–s5) and a public speech at a soldiers' fair (s6–s11). Readers may be confused by the sudden change from 'My dear Sir' to 'I appear to say but a word.' A short note or section break would help. The period term 'coloured people' is historical wording and is acceptable in context.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "The fairs for soldiers and their families are a remarkable sign of this war.",
+    "choice": "As a saying from others that supports his own praise of soldiers.",
     "evidence": [
-     "s10"
+     "s8",
+     "s9"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The fairs would work better if soldiers ran them instead of women.",
-      "obviousWithoutReading": false
+      "choice": "As a familiar saying that supports his request for families to give more possessions.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "All that a man hath will he give for his life.",
-      "obviousWithoutReading": false
+      "choice": "As a saying from others that supports equal praise for everyone contributing to the war.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The war has fallen more heavily on other people than on soldiers.",
-      "obviousWithoutReading": false
+      "choice": "As a belief held by others that Lincoln argues soldiers have proved wrong.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key is clearly supported by s10, where the author says nothing 'has been more remarkable than these fairs.' Choice 2 is a fair lure because s8 introduces it with 'it has been said.' Its old-fashioned wording may hint that it is a quotation, but a reader still needs the text to be sure. Choice 3 contradicts s7, and nothing in the text supports choice 1, which goes against s11's praise of women. Choices 1 and 3 are not the author's views and are not reported sayings either, so they test reading accuracy more than the author-versus-others distinction. That is acceptable, but the skill would be tested more sharply if they were views the text gives to other people."
+    "note": "\u201cIt has been said\u201d introduces others' words; Lincoln uses them to support his conclusion that soldiers deserve the highest merit. The distractors invite misreading contributions as a request, shared sacrifice as equal merit, or soldiers' willingness to die as a refutation of the saying."
    }
   ]
  },
@@ -571,10 +783,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-023#0",
-   "choice": "The fairs for soldiers and their families are a remarkable sign of this war.",
-   "confidence": 0.6,
+   "choice": "As a saying from others that supports his own praise of soldiers.",
+   "confidence": 0.88,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-023#0",
+   "choice": "As a saying from others that supports his own praise of soldiers.",
+   "confidence": 0.96,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

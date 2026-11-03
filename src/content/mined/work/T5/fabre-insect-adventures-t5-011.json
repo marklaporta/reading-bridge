@@ -477,6 +477,121 @@
      "graphVersion": 2
     }
    }
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "central.main-idea@T5",
+      "evidence": [
+       "s12",
+       "s13",
+       "s14",
+       "s15",
+       "s16",
+       "s17"
+      ],
+      "why": "The final paragraph describes the eggs\u2019 appearance and location, supporting a clear main-idea question."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "central.main-idea@T5",
+      "prompt": "What is the final paragraph (sentences s11\u2013s17) mostly about?",
+      "answer": "What Pine Moth eggs look like and where they can be found.",
+      "lures": [
+       [
+        "How Pine Moth mothers choose the pine-trees where they lay their eggs.",
+        "plausible"
+       ],
+       [
+        "How the scales covering Pine Moth eggs protect them from winter weather.",
+        "plausible"
+       ],
+       [
+        "How Pine Moth eggs are grouped in clusters laid by one mother.",
+        "too-narrow"
+       ]
+      ],
+      "evidence": [
+       "s12",
+       "s13",
+       "s14",
+       "s15",
+       "s16",
+       "s17"
+      ],
+      "kind": "stated",
+      "explain": "The paragraph locates the eggs on pine foliage and describes their shape, size, color, and covering."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 3,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "What Pine Moth eggs look like and where they can be found.",
+      "evidence": [
+       "s12",
+       "s13",
+       "s14",
+       "s15",
+       "s16",
+       "s17"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "How Pine Moth mothers choose the pine-trees where they lay their eggs.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "How the scales covering Pine Moth eggs protect them from winter weather.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "How Pine Moth eggs are grouped in clusters laid by one mother.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The selected choice covers both location and appearance. The cluster choice describes a supporting detail in s13, not the paragraph's main idea. The other choices introduce explanations the text does not provide."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "fabre-insect-adventures-t5-011#0",
+     "choice": "What Pine Moth eggs look like and where they can be found.",
+     "confidence": 0.3,
+     "model": {
+      "engine": "codex",
+      "model": "gpt-6-astra",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -491,26 +606,26 @@
      "s8",
      "s9"
     ],
-    "why": "The author writes in the first person and says he watches the nests daily near his door, so the passage supports a question on firsthand versus secondhand knowledge."
+    "why": "The author identifies his own observations as the source of his account."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the author learn the Pine Caterpillar's story that he tells?",
-    "answer": "He watches the nests himself, close to his own door",
+    "prompt": "Which statement best describes how the author gets the information for his account of the caterpillars?",
+    "answer": "He observes the caterpillars himself in nests near his door.",
     "lures": [
      [
-      "He hears it from other nature students who studied the pines",
-      "reported"
+      "He observes the caterpillars himself after moving their nests inside his house.",
+      "half-right"
      ],
      [
-      "He reads about it in an old book on pine moths",
-      "plausible"
+      "He removes the caterpillars\u2019 nests each winter to protect his pine-needles.",
+      "true-irrelevant"
      ],
      [
-      "He gets the story from the Caterpillars themselves in a talk",
-      "literal"
+      "He opens the nests with his forked stick to examine their contents.",
+      "word-match"
      ]
     ],
     "evidence": [
@@ -518,51 +633,150 @@
      "s9"
     ],
     "kind": "stated",
-    "explain": "The author says he has about thirty nests near his door and sees the story 'daily before my eyes,' so his account is firsthand."
+    "explain": "The author says the nests are daily before his eyes, allowing him to watch the caterpillars' story unfold."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which statement best describes how the author gets the information for his account of the caterpillars?",
+    "answer": "He observes the caterpillars himself in nests near his door.",
+    "lures": [
+     [
+      "He gathers neighbors' reports about caterpillars nesting near their homes.",
+      "plausible"
+     ],
+     [
+      "He reads books about the caterpillars that live in pines.",
+      "plausible"
+     ],
+     [
+      "He learns from a gardener who removes nests each winter.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8",
+     "s9"
+    ],
+    "kind": "stated",
+    "explain": "The author says the nests are daily before his eyes, allowing him to watch the caterpillars' story unfold."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He removes the caterpillars\u2019 nests each winter to protect his pine-needles.",
+       "true-irrelevant"
+      ],
+      [
+       "He limits his investigation to the appearance of the moth\u2019s eggs.",
+       "scope"
+      ],
+      [
+       "He observes the caterpillars himself after moving their nests inside his house.",
+       "half-right"
+      ],
+      [
+       "He leaves the caterpillars undisturbed because he already knows their story.",
+       "reversed"
+      ],
+      [
+       "He compares fallen pine-needles to estimate how much the caterpillars eat.",
+       "plausible"
+      ],
+      [
+       "He opens the nests with his forked stick to examine their contents.",
+       "word-match"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He leaves the caterpillars undisturbed because he already knows their story.",
+     "He compares fallen pine-needles to estimate how much the caterpillars eat.",
+     "He removes the caterpillars\u2019 nests each winter to protect his pine-needles.",
+     "He opens the nests with his forked stick to examine their contents.",
+     "He gathers neighbors' reports about caterpillars nesting near their homes.",
+     "He observes the caterpillars himself in nests near his door.",
+     "He observes the caterpillars himself after moving their nests inside his house.",
+     "He learns from a gardener who removes nests each winter.",
+     "He limits his investigation to the appearance of the moth\u2019s eggs.",
+     "He reads books about the caterpillars that live in pines."
+    ],
+    "probs": [
+     0.01,
+     0.02,
+     0.01,
+     0.18,
+     0.02,
+     0.65,
+     0.04,
+     0.02,
+     0.01,
+     0.04
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question has one supported answer and suits the age group, but it does not test the named skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "He watches the nests himself, close to his own door",
+    "choice": "He observes the caterpillars himself in nests near his door.",
     "evidence": [
      "s8",
      "s9"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "He gets the story from the Caterpillars themselves in a talk",
-      "obviousWithoutReading": true
+      "choice": "He removes the caterpillars\u2019 nests each winter to protect his pine-needles.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He hears it from other nature students who studied the pines",
-      "obviousWithoutReading": false
+      "choice": "He opens the nests with his forked stick to examine their contents.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He reads about it in an old book on pine moths",
-      "obviousWithoutReading": false
+      "choice": "He observes the caterpillars himself after moving their nests inside his house.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s8–s9 say he has about thirty nests near his door and sees the story 'unfolded at full length' before his eyes. The 'compact' and 'tell it to me' in s5–s7 are playful, not a real talk. The talking-Caterpillars lure works as a trap for readers who take s7 literally. But a reader who has not seen the text could still rule it out as fantasy. Consider rewording it to something like 'He makes a deal and gets the facts from the Caterpillars' to reduce that giveaway. The skill fit is reasonable: it separates the author's own first-hand observation from outside sources (other students, books)."
+    "note": "Sentences s8\u2013s9 establish direct observation near his door. The first distractor repeats his earlier protective action; the second changes the stick\u2019s purpose; the third confuses proximity to his home with relocation indoors. The question tests how the author gathers information, but all choices describe his own actions, so it does not distinguish his perspective from others\u2019 perspectives."
    }
   ]
  },
@@ -570,10 +784,25 @@
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-011#0",
-   "choice": "He watches the nests himself, close to his own door",
-   "confidence": 0.75,
+   "choice": "He observes the caterpillars himself in nests near his door.",
+   "confidence": 0.4,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-011#0",
+   "choice": "He observes the caterpillars himself in nests near his door.",
+   "confidence": 0.45,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

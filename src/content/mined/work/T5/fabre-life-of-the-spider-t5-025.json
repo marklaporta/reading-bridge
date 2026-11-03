@@ -475,6 +475,117 @@
      }
     }
    ]
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "central.main-idea@T5",
+      "evidence": [
+       "s1",
+       "s4",
+       "s5",
+       "s7",
+       "s8"
+      ],
+      "why": "The first paragraph explains how the spider's shelter is securely supported."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "central.main-idea@T5",
+      "prompt": "What is the first paragraph mostly about?",
+      "answer": "The spider's shelter stays firmly in place because of its many silk supports.",
+      "lures": [
+       [
+        "Some threads supporting the spider's shelter stretch along the stone for nine inches.",
+        "too-narrow"
+       ],
+       [
+        "The spider's shelter gains most of its strength from the stone roof's weight.",
+        "plausible"
+       ],
+       [
+        "The spider's shelter needs frequent repairs because strong winds tear its supporting threads loose.",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1",
+       "s4",
+       "s5",
+       "s7",
+       "s8"
+      ],
+      "kind": "stated",
+      "explain": "The paragraph describes the shelter's many attached threads and explains that these supports hold it securely."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 3,
+   "models": {
+    "writer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    },
+    "reviewer": {
+     "engine": "codex",
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "The spider's shelter stays firmly in place because of its many silk supports.",
+      "evidence": [
+       "s4",
+       "s5",
+       "s7",
+       "s8"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Some threads supporting the spider's shelter stretch along the stone for nine inches.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The spider's shelter gains most of its strength from the stone roof's weight.",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "The spider's shelter needs frequent repairs because strong winds tear its supporting threads loose.",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "The selected choice summarizes the paragraph's explanation of stability. The nine-inch threads are a supporting detail, not the main idea. The other choices misstate the source of strength or contradict the shelter's secure anchoring."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "fabre-life-of-the-spider-t5-025#0",
+     "choice": "The spider's shelter stays firmly in place because of its many silk supports.",
+     "confidence": 0.5,
+     "model": {
+      "engine": "codex",
+      "model": "gpt-6-astra",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -482,16 +593,209 @@
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "evidence": [
+     "s6"
+    ],
+    "why": "The author explicitly identifies his own measurements as firsthand evidence."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author know that some threads are fully nine inches long?",
+    "answer": "He measured the threads himself at the shelter.",
+    "lures": [
+     [
+      "He observed the threads clinging along the stone's surface.",
+      "true-irrelevant"
+     ],
+     [
+      "He examined how the supports were arranged around the hammock.",
+      "true-irrelevant"
+     ],
+     [
+      "He estimated their length by looking at the shelter.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "The author says, \"I have measured some fully nine inches long,\" identifying his own firsthand work."
+   }
+  ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
- "done": true
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author know that some threads are fully nine inches long?",
+    "answer": "He measured the threads himself at the shelter.",
+    "lures": [
+     [
+      "He learned their length from another person's measurements.",
+      "plausible"
+     ],
+     [
+      "He estimated their length by looking at the shelter.",
+      "close"
+     ],
+     [
+      "He judged their length by comparing them with tent ropes.",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "The author says, \"I have measured some fully nine inches long,\" identifying his own firsthand work."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He observed the threads clinging along the stone's surface.",
+       "true-irrelevant"
+      ],
+      [
+       "He examined how the supports were arranged around the hammock.",
+       "true-irrelevant"
+      ],
+      [
+       "He measured some threads, then declared every thread equally long.",
+       "half-right"
+      ],
+      [
+       "He measured the threads using the smallest snail-shells as units.",
+       "half-right"
+      ],
+      [
+       "He calculated their length from the spacing between the arches.",
+       "plausible"
+      ],
+      [
+       "He found their length by counting clusters beneath the slab.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He found their length by counting clusters beneath the slab.",
+     "He measured the threads himself at the shelter.",
+     "He examined how the supports were arranged around the hammock.",
+     "He judged their length by comparing them with tent ropes.",
+     "He estimated their length by looking at the shelter.",
+     "He calculated their length from the spacing between the arches.",
+     "He learned their length from another person's measurements.",
+     "He measured some threads, then declared every thread equally long.",
+     "He measured the threads using the smallest snail-shells as units.",
+     "He observed the threads clinging along the stone's surface."
+    ],
+    "probs": [
+     0.02,
+     0.63,
+     0.025,
+     0.025,
+     0.09,
+     0.035,
+     0.08,
+     0.025,
+     0.025,
+     0.045
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": false,
+  "appropriateNote": "The question has one clear answer and suits the age group, but it does not test the named skill.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "He measured the threads himself at the shelter.",
+    "evidence": [
+     "s5",
+     "s6"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "He examined how the supports were arranged around the hammock.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He estimated their length by looking at the shelter.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "He observed the threads clinging along the stone's surface.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Sentence s6 explicitly says the author measured the threads. The distractors offer plausible observation methods and echo nearby details, but none overrides that statement. This tests factual recall about the author's actions, not distinguishing the author's perspective from others' perspectives."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "fabre-life-of-the-spider-t5-025#0",
+   "choice": "He examined how the supports were arranged around the hammock.",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-025#0",
+   "choice": "He measured the threads himself at the shelter.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ]
 }

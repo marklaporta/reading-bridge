@@ -494,87 +494,185 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s2",
      "s4",
-     "s6",
-     "s7",
-     "s9"
+     "s6"
     ],
-    "why": "The passage reports Douglas's questions and then gives the author's own, different view about what the fathers did with slavery."
+    "why": "Lincoln challenges Douglas's suggestion that the founders' approach to slavery is still in place."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the author's view about the way the fathers left slavery differ from the view in Judge Douglas's question in sentence 4?",
-    "answer": "The author thinks Douglas has changed the fathers' position, while Douglas suggests it should simply stay as it was.",
+    "prompt": "How does Lincoln's view differ from the view Douglas suggests about the founders' approach to slavery?",
+    "answer": "Lincoln says Douglas has changed that approach, while Douglas suggests they are still following it.",
     "lures": [
      [
-      "The author thinks the fathers wanted slavery to spread, while Douglas thinks the fathers wanted to end it.",
-      "opposite"
+      "Lincoln describes slavery as headed toward extinction, while Douglas asks why the Union cannot remain half slave.",
+      "true-irrelevant"
      ],
      [
-      "The author thinks the Union can last half slave and half free, while Douglas thinks it cannot.",
+      "Lincoln offers reasons for his opinion, while Douglas raises questions about whether the divided Union can endure.",
+      "true-irrelevant"
+     ],
+     [
+      "Lincoln says Douglas has changed the founders' approach, while Douglas admits the change but calls it necessary.",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s6",
+     "s8",
+     "s10"
+    ],
+    "kind": "inferred",
+    "explain": "Douglas asks why they cannot leave things as the founders arranged them, but Lincoln says Douglas has already changed that arrangement."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 3,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does Lincoln's view differ from the view Douglas suggests about the founders' approach to slavery?",
+    "answer": "Lincoln says Douglas has changed that approach, while Douglas suggests they are still following it.",
+    "lures": [
+     [
+      "Douglas says Lincoln has changed that approach, while Lincoln suggests they are still following it.",
       "reversed"
      ],
      [
-      "The author thinks the fathers left no clear policy, while Douglas thinks they set a firm one.",
+      "Lincoln wants to replace the founders' approach, while Douglas wants to keep their original approach.",
+      "half-right"
+     ],
+     [
+      "Lincoln says the founders encouraged slavery to spread, while Douglas says they tried to limit it.",
       "plausible"
      ]
     ],
     "evidence": [
      "s4",
      "s6",
-     "s7",
-     "s9"
+     "s8",
+     "s10"
     ],
-    "kind": "stated",
-    "explain": "Douglas asks why things can't stay as the fathers placed them (s4), but the author says Douglas and his friends changed that position (s6, s9)."
+    "kind": "inferred",
+    "explain": "Douglas asks why they cannot leave things as the founders arranged them, but Lincoln says Douglas has already changed that arrangement."
    }
-  ]
- },
- "vocabPolicy": 1,
- "graphVersion": 2,
- "models": {
-  "writer": {
-   "model": "sonnet",
-   "effort": "medium"
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Lincoln offers reasons for his opinion, while Douglas raises questions about whether the divided Union can endure.",
+       "true-irrelevant"
+      ],
+      [
+       "Lincoln describes slavery as headed toward extinction, while Douglas asks why the Union cannot remain half slave.",
+       "true-irrelevant"
+      ],
+      [
+       "Lincoln says Douglas has abandoned all the founders' policies, while Douglas suggests their whole program remains unchanged.",
+       "scope"
+      ],
+      [
+       "Lincoln says Douglas has changed the founders' approach, while Douglas admits the change but calls it necessary.",
+       "half-right"
+      ],
+      [
+       "Douglas suggests they still follow the founders' approach, while Lincoln argues that their approach required immediate abolition.",
+       "half-right"
+      ],
+      [
+       "Lincoln says the founders left their approach unclear, while Douglas claims they settled the slavery question completely.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
   },
-  "reviewer": {
-   "model": "opus",
-   "effort": "medium"
-  }
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Douglas says Lincoln has changed that approach, while Lincoln suggests they are still following it.",
+     "Lincoln says Douglas has changed the founders' approach, while Douglas admits the change but calls it necessary.",
+     "Douglas suggests they still follow the founders' approach, while Lincoln argues that their approach required immediate abolition.",
+     "Lincoln says Douglas has abandoned all the founders' policies, while Douglas suggests their whole program remains unchanged.",
+     "Lincoln describes slavery as headed toward extinction, while Douglas asks why the Union cannot remain half slave.",
+     "Lincoln wants to replace the founders' approach, while Douglas wants to keep their original approach.",
+     "Lincoln offers reasons for his opinion, while Douglas raises questions about whether the divided Union can endure.",
+     "Lincoln says the founders encouraged slavery to spread, while Douglas says they tried to limit it.",
+     "Lincoln says the founders left their approach unclear, while Douglas claims they settled the slavery question completely.",
+     "Lincoln says Douglas has changed that approach, while Douglas suggests they are still following it."
+    ],
+    "probs": [
+     0.005,
+     0.025,
+     0.015,
+     0.005,
+     0.1,
+     0.01,
+     0.025,
+     0.005,
+     0.01,
+     0.8
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The intended answer is strongest, but another choice gives a defensible contrast, so the question needs revision.",
   "questions": [
    {
     "n": 1,
-    "choice": "The author thinks Douglas has changed the fathers' position, while Douglas suggests it should simply stay as it was.",
+    "choice": "Lincoln says Douglas has changed that approach, while Douglas suggests they are still following it.",
     "evidence": [
      "s4",
      "s5",
      "s6"
     ],
-    "oneAnswer": true,
+    "oneAnswer": false,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The author thinks the fathers wanted slavery to spread, while Douglas thinks the fathers wanted to end it.",
-      "obviousWithoutReading": false
+      "choice": "Lincoln says Douglas has changed the founders' approach, while Douglas admits the change but calls it necessary.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The author thinks the Union can last half slave and half free, while Douglas thinks it cannot.",
-      "obviousWithoutReading": false
+      "choice": "Lincoln describes slavery as headed toward extinction, while Douglas asks why the Union cannot remain half slave.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The author thinks the fathers left no clear policy, while Douglas thinks they set a firm one.",
-      "obviousWithoutReading": false
+      "choice": "Lincoln offers reasons for his opinion, while Douglas raises questions about whether the divided Union can endure.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Choice 4 matches s4 and s6. Choice 1 reverses the author's view in s7-s8. Choice 2 reverses the positions in s2-s3, and it also moves away from the question's focus on how the fathers left slavery. A careful test-taker might rule it out for that reason alone, but it is not absurd. Choice 3 contradicts s8."
+    "note": "The selected choice directly contrasts their interpretations of the founders' approach (s4–s6). However, the extinction-versus-half-slave choice is also defensible: s7 describes Lincoln's understanding of that approach, and s4 explicitly connects Douglas's question in s2 to the founders' arrangement. The first choice invents an admission by Douglas. The third describes how they present their positions rather than their differing views of the founders' approach. The language suits grades 6–8, and the question tests the speaker's viewpoint against another person's."
    }
   ]
  },
@@ -582,10 +680,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-012#0",
-   "choice": "The author thinks Douglas has changed the fathers' position, while Douglas suggests it should simply stay as it was.",
-   "confidence": 0.3,
+   "choice": "Lincoln says Douglas has changed that approach, while Douglas suggests they are still following it.",
+   "confidence": 0.92,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-012#0",
+   "choice": "Lincoln says Douglas has changed that approach, while Douglas suggests they are still following it.",
+   "confidence": 0.94,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }
