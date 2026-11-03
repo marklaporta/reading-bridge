@@ -677,13 +677,12 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `wind-in-the-willows-t3-006` | T3 | *The Wind in the Willows*, Kenneth Grahame | X. THE FURTHER ADVENTURES OF TOAD | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `wind-in-the-willows-t3-007` | T3 | *The Wind in the Willows*, Kenneth Grahame | XI. “LIKE SUMMER TEMPESTS CAME HIS TEARS” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `wonderful-wizard-of-oz-t3-001` | T3 | *The Wonderful Wizard of Oz*, L. Frank Baum | Chapter XV The Discovery of Oz, the Terrible | [Project Gutenberg](https://www.gutenberg.org/ebooks/55) | none |
-| `andersens-fairy-tales-t4-002` | T4 | *Andersen's Fairy Tales*, H. C. Andersen | VI. The Best That the Galoshes Gave | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
 | `andersens-fairy-tales-t4-003` | T4 | *Andersen's Fairy Tales*, H. C. Andersen | THE FIR TREE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
 | `andersens-fairy-tales-t4-004` | T4 | *Andersen's Fairy Tales*, H. C. Andersen | THE FIR TREE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | modern spelling: to-morrow → tomorrow; modern spelling: To-morrow → Tomorrow |
 | `andersens-fairy-tales-t4-005` | T4 | *Andersen's Fairy Tales*, H. C. Andersen | THE SNOW QUEEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
 | `andersens-fairy-tales-t4-006` | T4 | *Andersen's Fairy Tales*, H. C. Andersen | THE ELDERBUSH | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
 | `andersens-fairy-tales-t4-007` | T4 | *Andersen's Fairy Tales*, H. C. Andersen | THE OLD HOUSE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
-| `andersens-fairy-tales-t4-008` | T4 | *Andersen's Fairy Tales*, H. C. Andersen | THE HAPPY FAMILY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
+| `andersens-fairy-tales-t4-008` | T4 | *Andersen's Fairy Tales*, H. C. Andersen | THE HAPPY FAMILY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | restored the ant’s source reply about the queen’s palace before Mother Snail rejects the ant-hill |
 | `black-beauty-t4-001` | T4 | *Black Beauty*, Anna Sewell | Part I | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
 | `black-beauty-t4-002` | T4 | *Black Beauty*, Anna Sewell | Part I | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
 | `black-beauty-t4-003` | T4 | *Black Beauty*, Anna Sewell | Part I | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
@@ -696,7 +695,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `blue-fairy-book-t4-001` | T4 | *The Blue Fairy Book*, Andrew Lang | ALADDIN AND THE WONDERFUL LAMP | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
 | `blue-fairy-book-t4-002` | T4 | *The Blue Fairy Book*, Andrew Lang | ALADDIN AND THE WONDERFUL LAMP | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
 | `blue-fairy-book-t4-004` | T4 | *The Blue Fairy Book*, Andrew Lang | BEAUTY AND THE BEAST | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | modern spelling: any one → anyone |
-| `blue-fairy-book-t4-005` | T4 | *The Blue Fairy Book*, Andrew Lang | WHY THE SEA IS SALT | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
+| `blue-fairy-book-t4-005` | T4 | *The Blue Fairy Book*, Andrew Lang | WHY THE SEA IS SALT | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | restored the source introduction of the old man, the missing question and answer, and the poor man’s knock at the hall |
 | `blue-fairy-book-t4-006` | T4 | *The Blue Fairy Book*, Andrew Lang | THE HISTORY OF WHITTINGTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
 | `blue-fairy-book-t4-007` | T4 | *The Blue Fairy Book*, Andrew Lang | SNOW-WHITE AND ROSE-RED | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
 | `blue-fairy-book-t4-009` | T4 | *The Blue Fairy Book*, Andrew Lang | TRUSTY JOHN | [Project Gutenberg](https://www.gutenberg.org/ebooks/503) | none |
@@ -707,7 +706,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `grimms-fairy-tales-t4-001` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | HANS IN LUCK | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
 | `grimms-fairy-tales-t4-002` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | THE STRAW, THE COAL, AND THE BEAN | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
 | `grimms-fairy-tales-t4-003` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | THE VALIANT LITTLE TAILOR | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
-| `grimms-fairy-tales-t4-006` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | THE RAVEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
+| `grimms-fairy-tales-t4-006` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | THE RAVEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | corrected the source typo “It is lucky for that” to “It is lucky that” by removing the stray word |
 | `grimms-fairy-tales-t4-010` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | IRON HANS | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
 | `grimms-fairy-tales-t4-011` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | IRON HANS | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
 | `grimms-fairy-tales-t4-012` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | SNOW-WHITE AND ROSE-RED | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
@@ -719,7 +718,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `heidi-t4-006` | T4 | *Heidi*, Johanna Spyri | CHAPTER XXII. SOMETHING UNEXPECTED HAPPENS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | modern spelling: to-day → today |
 | `heidi-t4-007` | T4 | *Heidi*, Johanna Spyri | CHAPTER XXIII. "GOOD-BYE TILL WE MEET AGAIN" | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | modern spelling: any one → anyone |
 | `heidi-t4-008` | T4 | *Heidi*, Johanna Spyri | CHAPTER XXIII. "GOOD-BYE TILL WE MEET AGAIN" | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
-| `mcguffey-fourth-reader-t4-001` | T4 | *McGuffey's Fourth Eclectic Reader*, William Holmes McGuffey | LXXXVI. BRANDYWINE FORD. (Concluded.) (242) | [Project Gutenberg](https://www.gutenberg.org/ebooks/14880) | none |
+| `mcguffey-fourth-reader-t4-001` | T4 | *McGuffey's Fourth Eclectic Reader*, William Holmes McGuffey | LXXXVI. BRANDYWINE FORD. (Concluded.) (242) | [Project Gutenberg](https://www.gutenberg.org/ebooks/14880) | removed lesson paragraph numbers 6–10; restored the source reply in which Gilbert shakes his head and asks for Roger’s bridle |
 | `pinocchio-t4-001` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 5 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t4-002` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 14 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t4-003` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 20 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
@@ -749,17 +748,17 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `wonderful-wizard-of-oz-t4-004` | T4 | *The Wonderful Wizard of Oz*, L. Frank Baum | Chapter XVII How the Balloon Was Launched | [Project Gutenberg](https://www.gutenberg.org/ebooks/55) | none |
 | `wonderful-wizard-of-oz-t4-005` | T4 | *The Wonderful Wizard of Oz*, L. Frank Baum | Chapter XXI The Lion Becomes the King of Beasts | [Project Gutenberg](https://www.gutenberg.org/ebooks/55) | none |
 | `a-little-princess-t5-001` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
-| `a-little-princess-t5-003` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
+| `a-little-princess-t5-003` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | restored Sara’s omitted reply that she likes French before Miss Minchin interrupts |
 | `a-little-princess-t5-004` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
 | `a-little-princess-t5-005` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
 | `a-little-princess-t5-007` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
 | `a-little-princess-t5-008` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
 | `a-little-princess-t5-009` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
-| `a-little-princess-t5-011` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
+| `a-little-princess-t5-011` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | restored Sara’s sparrow-and-crumbs request before Lottie’s answer |
 | `a-little-princess-t5-012` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
 | `a-little-princess-t5-016` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
 | `a-little-princess-t5-019` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
-| `a-little-princess-t5-024` | T5 | *A Little Princess*, Frances Hodgson Burnett | THE LITTLE GIRL IN THE ATTIC. | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
+| `a-little-princess-t5-024` | T5 | *A Little Princess*, Frances Hodgson Burnett | THE LITTLE GIRL IN THE ATTIC. | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | restored Sara’s question about the gifts before the reply |
 | `a-little-princess-t5-025` | T5 | *A Little Princess*, Frances Hodgson Burnett | THE LITTLE GIRL IN THE ATTIC. | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
 | `anne-of-green-gables-t5-002` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER III. Marilla Cuthbert Is Surprised | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-005` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER VII. Anne Says Her Prayers | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
@@ -769,23 +768,21 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `anne-of-green-gables-t5-011` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XIV. Anne’s Confession | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-012` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XIV. Anne’s Confession | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-013` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XVII. A New Interest in Life | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
-| `anne-of-green-gables-t5-014` | T5 | *Anne of Green Gables*, L. M. Montgomery | “TO ANNE | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
+| `anne-of-green-gables-t5-014` | T5 | *Anne of Green Gables*, L. M. Montgomery | “TO ANNE | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | removed an orphaned letter postscript and signature before the school passage |
 | `anne-of-green-gables-t5-015` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XIX. A Concert, a Catastrophe, and a Confession | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-018` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXII. Anne Is Invited Out to Tea | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-019` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXVI. The Story Club Is Formed | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-021` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXIX. An Epoch in Anne’s Life | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-022` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXXIII. The Hotel Concert | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-023` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXXIII. The Hotel Concert | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
-| `anne-of-green-gables-t5-024` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXXVI. The Glory and the Dream | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
+| `anne-of-green-gables-t5-024` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXXVI. The Glory and the Dream | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | restored Anne’s question about Matthew’s health before Marilla’s answer |
 | `anne-of-green-gables-t5-025` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXXVII. The Reaper Whose Name Is Death | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `around-the-world-in-eighty-days-t5-001` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER III. IN WHICH A CONVERSATION TAKES PLACE WHICH SEEMS LIKELY TO COST PHIL | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-002` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER VI. IN WHICH FIX, THE DETECTIVE, BETRAYS A VERY NATURAL IMPATIENCE | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-003` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER VII. WHICH ONCE MORE DEMONSTRATES THE USELESSNESS OF PASSPORTS AS AIDS T | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-004` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER X. IN WHICH PASSEPARTOUT IS ONLY TOO GLAD TO GET OFF WITH THE LOSS OF HI | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-005` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XII. IN WHICH PHILEAS FOGG AND HIS COMPANIONS VENTURE ACROSS THE INDIAN  | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
-| `around-the-world-in-eighty-days-t5-006` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XII. IN WHICH PHILEAS FOGG AND HIS COMPANIONS VENTURE ACROSS THE INDIAN  | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | modern spelling: to-morrow → tomorrow |
 | `around-the-world-in-eighty-days-t5-007` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XIII. IN WHICH PASSEPARTOUT RECEIVES A NEW PROOF THAT FORTUNE FAVORS THE | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
-| `around-the-world-in-eighty-days-t5-008` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XIII. IN WHICH PASSEPARTOUT RECEIVES A NEW PROOF THAT FORTUNE FAVORS THE | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-009` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XIII. IN WHICH PASSEPARTOUT RECEIVES A NEW PROOF THAT FORTUNE FAVORS THE | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-010` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XVIII. IN WHICH PHILEAS FOGG, PASSEPARTOUT, AND FIX GO EACH ABOUT HIS BU | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-011` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XVIII. IN WHICH PHILEAS FOGG, PASSEPARTOUT, AND FIX GO EACH ABOUT HIS BU | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
@@ -828,7 +825,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fabre-insect-adventures-t5-025` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE BUILDING OF A SPIDER’S WEB | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
 | `fabre-life-of-the-spider-t5-002` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER I: THE BLACK-BELLIED TARANTULA | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-003` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER II: THE BANDED EPEIRA | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
-| `fabre-life-of-the-spider-t5-004` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER II: THE BANDED EPEIRA | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
+| `fabre-life-of-the-spider-t5-004` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER II: THE BANDED EPEIRA | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | rejoined a sentence incorrectly split at the scientific-name abbreviation |
 | `fabre-life-of-the-spider-t5-005` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER II: THE BANDED EPEIRA | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-006` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER III: THE NARBONNE LYCOSA | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-007` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER III: THE NARBONNE LYCOSA | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
@@ -838,8 +835,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fabre-life-of-the-spider-t5-012` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER VII: THE SPIDERS' EXODUS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-014` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER VII: THE SPIDERS' EXODUS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-015` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER IX: THE GARDEN SPIDERS: BUILDING THE WEB | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
-| `fabre-life-of-the-spider-t5-016` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER IX: THE GARDEN SPIDERS: BUILDING THE WEB | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
-| `fabre-life-of-the-spider-t5-017` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER X: THE GARDEN SPIDERS: MY NEIGHBOUR | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
+| `fabre-life-of-the-spider-t5-017` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER X: THE GARDEN SPIDERS: MY NEIGHBOUR | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | corrected OCR “As goon as” to “As soon as” |
 | `fabre-life-of-the-spider-t5-018` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER XI: THE GARDEN SPIDERS: THE LIME-SNARE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-019` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER XII: THE GARDEN SPIDERS: THE TELEGRAPH-WIRE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-020` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER XIII: THE GARDEN SPIDERS: PAIRING AND HUNTING | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | modern spelling: to-day → today |
@@ -848,8 +844,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fabre-life-of-the-spider-t5-025` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER XVI: THE CLOTHO SPIDER | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `jungle-book-t5-001` | T5 | *The Jungle Book*, Rudyard Kipling | THE JUNGLE BOOK | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
 | `jungle-book-t5-002` | T5 | *The Jungle Book*, Rudyard Kipling | THE JUNGLE BOOK | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
-| `jungle-book-t5-005` | T5 | *The Jungle Book*, Rudyard Kipling | THAT HE SANG AT THE COUNCIL ROCK WHEN HE DANCED ON SHERE KHAN’S HIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | modern spelling: to-day → today |
-| `jungle-book-t5-006` | T5 | *The Jungle Book*, Rudyard Kipling | THAT HE SANG AT THE COUNCIL ROCK WHEN HE DANCED ON SHERE KHAN’S HIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
 | `jungle-book-t5-007` | T5 | *The Jungle Book*, Rudyard Kipling | THAT HE SANG AT THE COUNCIL ROCK WHEN HE DANCED ON SHERE KHAN’S HIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
 | `jungle-book-t5-008` | T5 | *The Jungle Book*, Rudyard Kipling | THAT HE SANG AT THE COUNCIL ROCK WHEN HE DANCED ON SHERE KHAN’S HIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
 | `jungle-book-t5-012` | T5 | *The Jungle Book*, Rudyard Kipling | THAT HE SANG AT THE COUNCIL ROCK WHEN HE DANCED ON SHERE KHAN’S HIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
@@ -858,7 +852,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `jungle-book-t5-015` | T5 | *The Jungle Book*, Rudyard Kipling | THAT HE SANG AT THE COUNCIL ROCK WHEN HE DANCED ON SHERE KHAN’S HIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
 | `jungle-book-t5-016` | T5 | *The Jungle Book*, Rudyard Kipling | THAT HE SANG AT THE COUNCIL ROCK WHEN HE DANCED ON SHERE KHAN’S HIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
 | `kidnapped-t5-001` | T5 | *Kidnapped*, Robert Louis Stevenson | I MAKE ACQUAINTANCE OF MY UNCLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
-| `kidnapped-t5-002` | T5 | *Kidnapped*, Robert Louis Stevenson | I MAKE ACQUAINTANCE OF MY UNCLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
+| `kidnapped-t5-002` | T5 | *Kidnapped*, Robert Louis Stevenson | I MAKE ACQUAINTANCE OF MY UNCLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | restored the letter context and David’s reply about the unbroken seal |
 | `kidnapped-t5-003` | T5 | *Kidnapped*, Robert Louis Stevenson | I GO TO THE QUEEN’S FERRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `kidnapped-t5-004` | T5 | *Kidnapped*, Robert Louis Stevenson | WHAT BEFELL AT THE QUEEN’S FERRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | removed a bracketed note or footnote marker |
 | `kidnapped-t5-005` | T5 | *Kidnapped*, Robert Louis Stevenson | I GO TO SEA IN THE BRIG COVENANT OF DYSART | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | removed a bracketed note or footnote marker |
@@ -872,20 +866,18 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `kidnapped-t5-015` | T5 | *Kidnapped*, Robert Louis Stevenson | THE DEATH OF THE RED FOX | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `kidnapped-t5-016` | T5 | *Kidnapped*, Robert Louis Stevenson | THE DEATH OF THE RED FOX | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | removed a bracketed note or footnote marker |
 | `kidnapped-t5-017` | T5 | *Kidnapped*, Robert Louis Stevenson | I TALK WITH ALAN IN THE WOOD OF LETTERMORE | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | modern spelling: any one → anyone |
-| `kidnapped-t5-018` | T5 | *Kidnapped*, Robert Louis Stevenson | THE FLIGHT IN THE HEATHER: THE ROCKS | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
+| `kidnapped-t5-018` | T5 | *Kidnapped*, Robert Louis Stevenson | THE FLIGHT IN THE HEATHER: THE ROCKS | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | removed a dangling introduction to an omitted psalm |
 | `kidnapped-t5-019` | T5 | *Kidnapped*, Robert Louis Stevenson | CLUNY’S CAGE | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `kidnapped-t5-020` | T5 | *Kidnapped*, Robert Louis Stevenson | CLUNY’S CAGE | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | removed a bracketed note or footnote marker |
 | `kidnapped-t5-021` | T5 | *Kidnapped*, Robert Louis Stevenson | THE FLIGHT IN THE HEATHER: THE QUARREL | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `kidnapped-t5-023` | T5 | *Kidnapped*, Robert Louis Stevenson | END OF THE FLIGHT: WE PASS THE FORTH | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `kidnapped-t5-024` | T5 | *Kidnapped*, Robert Louis Stevenson | I COME TO MR. RANKEILLOR | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
-| `kidnapped-t5-025` | T5 | *Kidnapped*, Robert Louis Stevenson | I COME TO MR. RANKEILLOR | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `lincoln-speeches-and-letters-t5-001` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | LINCOLN'S SPEECHES AND LETTERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-002` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-003` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-004` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: any one → anyone |
 | `lincoln-speeches-and-letters-t5-005` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-006` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: to-day → today; modern spelling: to-morrow → tomorrow |
-| `lincoln-speeches-and-letters-t5-007` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: any one → anyone |
 | `lincoln-speeches-and-letters-t5-009` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-010` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-011` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: to-day → today |
@@ -902,27 +894,26 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `lincoln-speeches-and-letters-t5-024` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | ABRAHAM LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-025` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | "YOU DON'T WEAR HOOPS--AND I WILL ... PARDON YOUR BROTHER" | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: to-day → today |
 | `little-women-t5-001` | T5 | *Little Women*, Louisa May Alcott | CHAPTER TWO A MERRY CHRISTMAS | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
-| `little-women-t5-002` | T5 | *Little Women*, Louisa May Alcott | CHAPTER THREE THE LAURENCE BOY | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
+| `little-women-t5-002` | T5 | *Little Women*, Louisa May Alcott | CHAPTER THREE THE LAURENCE BOY | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | removed duplicated OCR word “you” |
 | `little-women-t5-003` | T5 | *Little Women*, Louisa May Alcott | CHAPTER FIVE BEING NEIGHBORLY | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
-| `little-women-t5-004` | T5 | *Little Women*, Louisa May Alcott | CHAPTER SIX BETH FINDS THE PALACE BEAUTIFUL | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
-| `little-women-t5-005` | T5 | *Little Women*, Louisa May Alcott | CHAPTER NINE MEG GOES TO VANITY FAIR | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
+| `little-women-t5-004` | T5 | *Little Women*, Louisa May Alcott | CHAPTER SIX BETH FINDS THE PALACE BEAUTIFUL | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | restored Beth’s reply to complete the final dialogue turn |
+| `little-women-t5-005` | T5 | *Little Women*, Louisa May Alcott | CHAPTER NINE MEG GOES TO VANITY FAIR | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | restored the questions distinguishing Mr. Laurence from Laurie |
 | `little-women-t5-006` | T5 | *Little Women*, Louisa May Alcott | WEEKLY REPORT | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
 | `little-women-t5-007` | T5 | *Little Women*, Louisa May Alcott | CHAPTER ELEVEN EXPERIMENTS | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
 | `little-women-t5-009` | T5 | *Little Women*, Louisa May Alcott | CHAPTER FIFTEEN A TELEGRAM | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
 | `little-women-t5-010` | T5 | *Little Women*, Louisa May Alcott | CHAPTER SIXTEEN LETTERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
 | `little-women-t5-011` | T5 | *Little Women*, Louisa May Alcott | CHAPTER NINETEEN AMY’S WILL | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
 | `little-women-t5-012` | T5 | *Little Women*, Louisa May Alcott | CHAPTER TWENTY-ONE LAURIE MAKES MISCHIEF, AND JO MAKES PEACE | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
-| `little-women-t5-013` | T5 | *Little Women*, Louisa May Alcott | CHAPTER TWENTY-THREE AUNT MARCH SETTLES THE QUESTION | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
+| `little-women-t5-013` | T5 | *Little Women*, Louisa May Alcott | CHAPTER TWENTY-THREE AUNT MARCH SETTLES THE QUESTION | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | restored Mr. Brooke’s question before Meg’s reply |
 | `little-women-t5-014` | T5 | *Little Women*, Louisa May Alcott | CHAPTER TWENTY-FIVE THE FIRST WEDDING | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
-| `little-women-t5-016` | T5 | *Little Women*, Louisa May Alcott | CHAPTER TWENTY-NINE CALLS | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
+| `little-women-t5-016` | T5 | *Little Women*, Louisa May Alcott | CHAPTER TWENTY-NINE CALLS | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | restored Jo’s question about how to behave before Amy’s answer |
 | `little-women-t5-017` | T5 | *Little Women*, Louisa May Alcott | CHAPTER THIRTY CONSEQUENCES | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
 | `little-women-t5-021` | T5 | *Little Women*, Louisa May Alcott | CHAPTER THIRTY-NINE LAZY LAURENCE | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
 | `little-women-t5-024` | T5 | *Little Women*, Louisa May Alcott | CHAPTER FORTY-FOUR MY LORD AND LADY | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
-| `little-women-t5-025` | T5 | *Little Women*, Louisa May Alcott | IN THE GARRET | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
-| `merry-adventures-of-robin-hood-t5-001` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | PROLOGUE | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
-| `merry-adventures-of-robin-hood-t5-003` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | "BY WOODS AND GROVES FULL FAIR--" | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
+| `little-women-t5-025` | T5 | *Little Women*, Louisa May Alcott | IN THE GARRET | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | restored Jo’s final speech after the dangling dialogue introduction |
+| `merry-adventures-of-robin-hood-t5-001` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | PROLOGUE | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | removed the corrupt parenthetical aside “I bow” |
+| `merry-adventures-of-robin-hood-t5-003` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | "BY WOODS AND GROVES FULL FAIR--" | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | restored the Tinker’s question before the landlord’s reply |
 | `merry-adventures-of-robin-hood-t5-004` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | "BY WOODS AND GROVES FULL FAIR--" | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
-| `merry-adventures-of-robin-hood-t5-005` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | "BY WOODS AND GROVES FULL FAIR--" | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
 | `merry-adventures-of-robin-hood-t5-007` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | "BY WOODS AND GROVES FULL FAIR--" | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
 | `merry-adventures-of-robin-hood-t5-008` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | THE GOOD KNIGHT AND HIS LOVE | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
 | `merry-adventures-of-robin-hood-t5-009` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | THE GOOD KNIGHT AND HIS LOVE | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
@@ -938,21 +929,20 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `merry-adventures-of-robin-hood-t5-021` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | THE LOVING YOUTH AND THE SCORNFUL MAID | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
 | `merry-adventures-of-robin-hood-t5-022` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | THE LOVING YOUTH AND THE SCORNFUL MAID | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
 | `merry-adventures-of-robin-hood-t5-024` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | THE LOVING YOUTH AND THE SCORNFUL MAID | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
-| `merry-adventures-of-robin-hood-t5-025` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | THE LOVING YOUTH AND THE SCORNFUL MAID | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
-| `secret-garden-t5-001` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER VI. “THERE WAS SOMEONE CRYING—THERE WAS!” | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
+| `secret-garden-t5-001` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER VI. “THERE WAS SOMEONE CRYING—THERE WAS!” | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | restored the original portrait-context sentence before Mary says the girl stares at her |
 | `secret-garden-t5-004` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER IX. THE STRANGEST HOUSE ANYONE EVER LIVED IN | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
 | `secret-garden-t5-009` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XIII. “I AM COLIN” | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
 | `secret-garden-t5-010` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XIII. “I AM COLIN” | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
 | `secret-garden-t5-011` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XIV. A YOUNG RAJAH | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
 | `secret-garden-t5-013` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XV. NEST BUILDING | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
-| `secret-garden-t5-014` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XVI. “I WON’T!” SAID MARY | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
-| `secret-garden-t5-015` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XVI. “I WON’T!” SAID MARY | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
+| `secret-garden-t5-014` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XVI. “I WON’T!” SAID MARY | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | restored Mary’s question about Colin before Martha’s answer |
+| `secret-garden-t5-015` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XVI. “I WON’T!” SAID MARY | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | restored Martha’s identification of the parcel’s sender |
 | `secret-garden-t5-016` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XX. “I SHALL LIVE FOREVER—AND EVER—AND EVER!” | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
 | `secret-garden-t5-017` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XX. “I SHALL LIVE FOREVER—AND EVER—AND EVER!” | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
 | `secret-garden-t5-018` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XXII. WHEN THE SUN WENT DOWN | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
 | `secret-garden-t5-019` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XXIII. MAGIC | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
 | `secret-garden-t5-020` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XXIV. “LET THEM LAUGH” | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
-| `secret-garden-t5-021` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XXIV. “LET THEM LAUGH” | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
+| `secret-garden-t5-021` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XXIV. “LET THEM LAUGH” | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | corrected OCR punctuation and rejoined “Your appetite is improving” |
 | `secret-garden-t5-025` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XXVII. IN THE GARDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
 | `swiss-family-robinson-t5-001` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 1 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
 | `swiss-family-robinson-t5-002` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 1 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
@@ -969,7 +959,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `swiss-family-robinson-t5-014` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 9 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
 | `swiss-family-robinson-t5-016` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 12 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
 | `swiss-family-robinson-t5-017` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 12 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
-| `swiss-family-robinson-t5-018` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 12 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
+| `swiss-family-robinson-t5-018` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 12 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | restored Franz’s guess about the animal before his father corrects him |
 | `swiss-family-robinson-t5-019` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 13 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
 | `swiss-family-robinson-t5-020` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 13 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
 | `swiss-family-robinson-t5-021` | T5 | *Swiss Family Robinson*, Johann David Wyss | Chapter 13 | [Project Gutenberg](https://www.gutenberg.org/ebooks/3836) | none |
@@ -995,19 +985,16 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `treasure-island-t5-004` | T5 | *Treasure Island*, Robert Louis Stevenson | VI The Captain’s Papers | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-006` | T5 | *Treasure Island*, Robert Louis Stevenson | X The Voyage | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-007` | T5 | *Treasure Island*, Robert Louis Stevenson | X The Voyage | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
-| `treasure-island-t5-008` | T5 | *Treasure Island*, Robert Louis Stevenson | XII Council of War | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
+| `treasure-island-t5-008` | T5 | *Treasure Island*, Robert Louis Stevenson | XII Council of War | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | restored the doctor’s and squire’s replies in the discussion of Silver |
 | `treasure-island-t5-009` | T5 | *Treasure Island*, Robert Louis Stevenson | XV The Man of the Island | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-010` | T5 | *Treasure Island*, Robert Louis Stevenson | PART FOUR--The Stockade | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-011` | T5 | *Treasure Island*, Robert Louis Stevenson | PART FOUR--The Stockade | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
-| `treasure-island-t5-012` | T5 | *Treasure Island*, Robert Louis Stevenson | XXVII Narrative Continued by the Doctor: The Jolly-boat’s Last Trip | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-013` | T5 | *Treasure Island*, Robert Louis Stevenson | XXVII Narrative Continued by the Doctor: The Jolly-boat’s Last Trip | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-014` | T5 | *Treasure Island*, Robert Louis Stevenson | XX Silver’s Embassy | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-015` | T5 | *Treasure Island*, Robert Louis Stevenson | XXI The Attack | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
-| `treasure-island-t5-016` | T5 | *Treasure Island*, Robert Louis Stevenson | XXI The Attack | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-017` | T5 | *Treasure Island*, Robert Louis Stevenson | XXIV The Cruise of the Coracle | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-018` | T5 | *Treasure Island*, Robert Louis Stevenson | XXV I Strike the Jolly Roger | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-019` | T5 | *Treasure Island*, Robert Louis Stevenson | XXVI Israel Hands | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
-| `treasure-island-t5-020` | T5 | *Treasure Island*, Robert Louis Stevenson | XXVII “Pieces of Eight” | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-021` | T5 | *Treasure Island*, Robert Louis Stevenson | XXVII “Pieces of Eight” | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-022` | T5 | *Treasure Island*, Robert Louis Stevenson | XXVIII In the Enemy’s Camp | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-023` | T5 | *Treasure Island*, Robert Louis Stevenson | XXX On Parole | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
@@ -1838,22 +1825,18 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `wind-in-the-willows-t4-009` | T4 | *The Wind in the Willows*, Kenneth Grahame | XI. “LIKE SUMMER TEMPESTS CAME HIS TEARS” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `heidi-t4-001` | T4 | *Heidi*, Johanna Spyri | CHAPTER III. OUT WITH THE GOATS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
 | `anne-of-green-gables-t5-006` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER VIII. Anne’s Bringing-up Is Begun | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
-| `little-women-t5-007` | T5 | *Little Women*, Louisa May Alcott | CHAPTER ELEVEN EXPERIMENTS | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
-| `pinocchio-t4-007` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 36 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `tom-sawyer-t5-002` | T5 | *The Adventures of Tom Sawyer, Complete*, Mark Twain | CHAPTER VI | [Project Gutenberg](https://www.gutenberg.org/ebooks/74) | none |
 | `pinocchio-t4-005` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 31 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `around-the-world-in-eighty-days-t5-002` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER VI. IN WHICH FIX, THE DETECTIVE, BETRAYS A VERY NATURAL IMPATIENCE | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `merry-adventures-of-robin-hood-t5-020` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | THE LOVING YOUTH AND THE SCORNFUL MAID | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
 | `heidi-t4-004` | T4 | *Heidi*, Johanna Spyri | CHAPTER XX. NEWS FROM DISTANT FRIENDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
 | `secret-garden-t5-016` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XX. “I SHALL LIVE FOREVER—AND EVER—AND EVER!” | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
-| `a-little-princess-t5-014` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
+| `a-little-princess-t5-014` | T5 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | restored the original lead-in establishing that Sara’s opening speech is a private thought |
 | `secret-garden-t5-019` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XXIII. MAGIC | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
 | `fabre-insect-adventures-t5-008` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE COTTON-BEES AND RESIN-BEES | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
 | `fabre-life-of-the-spider-t5-005` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER II: THE BANDED EPEIRA | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-insect-adventures-t5-018` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE NEST | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
-| `fabre-life-of-the-spider-t5-004` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER II: THE BANDED EPEIRA | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
-| `fabre-insect-adventures-t5-019` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE TARANTULA | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
-| `fabre-life-of-the-spider-t5-001` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER I: THE BLACK-BELLIED TARANTULA | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
+| `fabre-life-of-the-spider-t5-004` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER II: THE BANDED EPEIRA | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | rejoined a sentence incorrectly split at the scientific-name abbreviation |
 | `fabre-insect-adventures-t5-007` | T5 | *Insect Adventures*, Jean-Henri Fabre | THE DOORKEEPERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/45812) | none |
 | `fabre-life-of-the-spider-t5-022` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER XIV: THE GARDEN SPIDERS: THE QUESTION OF PROPERTY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `kidnapped-t5-010` | T5 | *Kidnapped*, Robert Louis Stevenson | THE LOSS OF THE BRIG | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
@@ -1864,8 +1847,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `black-beauty-t4-009` | T4 | *Black Beauty*, Anna Sewell | Part III | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | modern spelling: to-day → today |
 | `lincoln-speeches-and-letters-t5-004` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: any one → anyone |
 | `little-women-t5-022` | T5 | *Little Women*, Louisa May Alcott | CHAPTER THIRTY-NINE LAZY LAURENCE | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
-| `lincoln-speeches-and-letters-t5-005` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
-| `pinocchio-t4-007` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 36 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `lincoln-speeches-and-letters-t5-007` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | HUMOROUS ACCOUNT OF HIS EXPERIENCES WITH A LADY HE WAS REQUESTED TO MARRY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: any one → anyone |
 | `merry-adventures-of-robin-hood-t5-017` | T5 | *The Merry Adventures of Robin Hood*, Howard Pyle | THE LOVING YOUTH AND THE SCORNFUL MAID | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
 | `lincoln-speeches-and-letters-t5-024` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | ABRAHAM LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
