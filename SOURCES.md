@@ -210,7 +210,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `mcguffey-first-reader-t0-105` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XLVI. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-112` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XLVIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-116` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON L. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
-| `mcguffey-first-reader-t0-120` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t0-120` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | corrected final punctuation on a direct question: period → question mark |
 | `mcguffey-first-reader-t0-128` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-129` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LXI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-130` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LXI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
@@ -232,7 +232,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `mcguffey-second-reader-t0-058` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | THE STORY TELLER (CONCLUDED) | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-066` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | A GOOD OLD MAN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-079` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | THE BROKEN WINDOW. (CONCLUDED.) | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
-| `mcguffey-second-reader-t0-080` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | THE BROKEN WINDOW. (CONCLUDED.) | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-085` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | POOR DAVY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-089` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | BESSIE. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `story-of-miss-moppet-t0-002` | T0 | *The Story of Miss Moppet*, Beatrix Potter | FREDERICK WARNE | [Project Gutenberg](https://www.gutenberg.org/ebooks/14848) | none |
@@ -242,7 +241,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `tale-of-benjamin-bunny-t0-003` | T0 | *The Tale of Benjamin Bunny*, Beatrix Potter | FROM OLD MR. BUNNY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14407) | none |
 | `tale-of-jemima-puddle-duck-t0-001` | T0 | *The Tale of Jemima Puddle-Duck*, Beatrix Potter | A FARMYARD TALE FOR RALPH AND BETSY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14814) | none |
 | `tale-of-mrs-tiggy-winkle-t0-001` | T0 | *The Tale of Mrs. Tiggy-Winkle*, Beatrix Potter | THE REAL LITTLE LUCIE OF NEWLANDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/15137) | none |
-| `tale-of-tom-kitten-t0-001` | T0 | *The Tale of Tom Kitten*, Beatrix Potter | DEDICATED TO ALL PICKLES, --ESPECIALLY TO THOSE THAT GET UPON MY GARDEN WALL | [Project Gutenberg](https://www.gutenberg.org/ebooks/14837) | none |
+| `tale-of-tom-kitten-t0-001` | T0 | *The Tale of Tom Kitten*, Beatrix Potter | DEDICATED TO ALL PICKLES, --ESPECIALLY TO THOSE THAT GET UPON MY GARDEN WALL | [Project Gutenberg](https://www.gutenberg.org/ebooks/14837) | removed an illustration-dependent parenthesis: (this one is Moppet) |
 | `tale-of-tom-kitten-t0-003` | T0 | *The Tale of Tom Kitten*, Beatrix Potter | DEDICATED TO ALL PICKLES, --ESPECIALLY TO THOSE THAT GET UPON MY GARDEN WALL | [Project Gutenberg](https://www.gutenberg.org/ebooks/14837) | none |
 | `tale-of-tom-kitten-t0-004` | T0 | *The Tale of Tom Kitten*, Beatrix Potter | DEDICATED TO ALL PICKLES, --ESPECIALLY TO THOSE THAT GET UPON MY GARDEN WALL | [Project Gutenberg](https://www.gutenberg.org/ebooks/14837) | none |
 | `tale-of-tom-kitten-t0-005` | T0 | *The Tale of Tom Kitten*, Beatrix Potter | DEDICATED TO ALL PICKLES, --ESPECIALLY TO THOSE THAT GET UPON MY GARDEN WALL | [Project Gutenberg](https://www.gutenberg.org/ebooks/14837) | none |
@@ -255,12 +254,10 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `aesop-for-children-t0-056` | T0 | *The Aesop for Children*, Aesop | THE FARMER AND THE CRANES | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t0-065` | T0 | *The Aesop for Children*, Aesop | THE CAT AND THE BIRDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t0-087` | T0 | *The Aesop for Children*, Aesop | TWO TRAVELERS AND A BEAR | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
-| `aesop-for-children-t0-088` | T0 | *The Aesop for Children*, Aesop | THE PORCUPINE AND THE SNAKES | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t0-089` | T0 | *The Aesop for Children*, Aesop | THE FOX AND THE MONKEY | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t0-090` | T0 | *The Aesop for Children*, Aesop | THE MOTHER AND THE WOLF | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t0-100` | T0 | *The Aesop for Children*, Aesop | THE BEES AND WASPS, AND THE HORNET | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t0-104` | T0 | *The Aesop for Children*, Aesop | THE CAT AND THE OLD RAT | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
-| `aesop-for-children-t0-111` | T0 | *The Aesop for Children*, Aesop | THE LION, THE ASS, AND THE FOX | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t0-115` | T0 | *The Aesop for Children*, Aesop | THE NORTH WIND AND THE SUN | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t0-118` | T0 | *The Aesop for Children*, Aesop | THE COCK AND THE FOX | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `mcguffey-eclectic-primer-t1-001` | T1 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
@@ -355,15 +352,12 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fifty-famous-stories-retold-t1-021` | T1 | *Fifty Famous Stories Retold*, James Baldwin | THE STORY OF CINCINNATUS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t1-028` | T1 | *Fifty Famous Stories Retold*, James Baldwin | JULIUS CÆSAR. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t1-032` | T1 | *Fifty Famous Stories Retold*, James Baldwin | THE BRAVE THREE HUNDRED. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t1-036` | T1 | *Fifty Famous Stories Retold*, James Baldwin | THE KING AND HIS HAWK. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
+| `fifty-famous-stories-retold-t1-036` | T1 | *Fifty Famous Stories Retold*, James Baldwin | THE KING AND HIS HAWK. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | rejoined a printed syllable split: moun-tain → mountain |
 | `fifty-famous-stories-retold-t1-047` | T1 | *Fifty Famous Stories Retold*, James Baldwin | THE INCHCAPE ROCK. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `fifty-famous-stories-retold-t1-057` | T1 | *Fifty Famous Stories Retold*, James Baldwin | PICCIOLA. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
-| `mcguffey-third-reader-t1-005` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | LET IT RAIN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | none |
+| `fifty-famous-stories-retold-t1-057` | T1 | *Fifty Famous Stories Retold*, James Baldwin | PICCIOLA. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | rejoined a printed syllable split: with-ered → withered |
 | `mcguffey-third-reader-t1-012` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | THE YOUNG TEACHER. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | none |
-| `mcguffey-third-reader-t1-016` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | LESSON XV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | none |
-| `mcguffey-third-reader-t1-030` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | 134 ECLECTIC SERIES. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | none |
-| `mcguffey-third-reader-t1-034` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | WHEN TO SAY NO. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | none |
-| `mcguffey-third-reader-t1-038` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | 160 ECLECTIC SERIES. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | none |
+| `mcguffey-third-reader-t1-034` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | WHEN TO SAY NO. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | removed a trailing paragraph number: 4. |
+| `mcguffey-third-reader-t1-038` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | 160 ECLECTIC SERIES. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | removed a trailing paragraph number: 8. |
 | `mcguffey-third-reader-t1-041` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | LESSON LXIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | none |
 | `mother-west-winds-children-t1-001` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | DANNY MEADOW MOUSE LEARNS WHY HIS TAIL IS SHORT | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
 | `mother-west-winds-children-t1-005` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | REDDY FOX DISOBEYS | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
@@ -376,7 +370,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `old-granny-fox-t1-009` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER IV Quacker The Duck Grows Curious | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-014` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER VIII What Farmer Brown’s Boy Did | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-017` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER IX Reddy Fox Hears About Granny Fox | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
-| `old-granny-fox-t1-024` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XIII Granny Fox Admits Growing Old | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | modern spelling: every one → everyone |
+| `old-granny-fox-t1-024` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XIII Granny Fox Admits Growing Old | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | modern spelling: every one → everyone; corrected a joined word: everyone of → every one of |
 | `old-granny-fox-t1-030` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XV Reddy Fights A Battle | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-031` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XVI Reddy Is Made Truly Happy | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-032` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XVII Granny Fox Promises Reddy Bowser’s Dinner | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |

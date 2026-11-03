@@ -25,13 +25,13 @@ export const FEELINGS: Feeling[] = [
   { word: 'happy', valence: 'good', synonyms: ['glad', 'cheerful'], confusable: ['excited'] },
   { word: 'proud', valence: 'good', synonyms: [] },
   { word: 'excited', valence: 'good', synonyms: ['thrilled'], confusable: ['happy'] },
-  { word: 'calm', valence: 'good', synonyms: ['relaxed', 'peaceful'] },
-  { word: 'sad', valence: 'bad', synonyms: ['unhappy'] },
+  { word: 'calm', valence: 'good', synonyms: ['relaxed', 'peaceful'], confusable: ['happy', 'tired'] },
+  { word: 'sad', valence: 'bad', synonyms: ['unhappy'], confusable: ['angry', 'worried', 'scared', 'embarrassed'] },
   { word: 'angry', valence: 'bad', synonyms: ['mad'] },
   { word: 'scared', valence: 'bad', synonyms: ['afraid', 'frightened'], confusable: ['worried'] },
   { word: 'embarrassed', valence: 'bad', synonyms: [] },
   { word: 'worried', valence: 'bad', synonyms: ['nervous'], confusable: ['scared'] },
-  { word: 'tired', valence: 'bad', synonyms: ['sleepy'] },
+  { word: 'tired', valence: 'bad', synonyms: ['sleepy'], confusable: ['calm'] },
 ];
 
 export const FEELINGS_WITH_SYNONYMS = FEELINGS.filter((f) => f.synonyms.length > 0);

@@ -92,7 +92,7 @@ function synonymFeeling(rng: Rng, close: number): Omit<Question, 'id'> {
   const sent = s(1, `${name} was ${syn}.`);
   return {
     sentences: [sent],
-    prompt: `How did ${name} feel?`,
+    prompt: `Which word means "${syn}"?`,
     ...buildChoices(rng, { correct: f.word, total: 4, close, answerFeeling: f, avoid: f.confusable }),
     evidence: [sent.id],
     answerKind: 'stated',
@@ -157,17 +157,17 @@ function saidVsTrue(rng: Rng, step: Step): Omit<Question, 'id'> {
   if (kind === 'what-said') {
     return {
       sentences: step === 'c' ? [said, extra] : [said],
-      prompt: `What does ${a} think about how ${b} feels?`,
+      prompt: `What does ${a} say?`,
       ...buildChoices(rng, {
-        correct: `${a} thinks ${b} is ${f.word}`,
+        correct: `${b} is ${f.word}`,
         total: 4,
         close: 0,
         fixed: [
           ...(step === 'c'
-            ? [{ text: `${a} thinks ${b} is ${fc.word}`, lure: 'other-character' as const, hint: `That's how ${c} felt. The question asks what ${a} said about ${b}.` }]
+            ? [{ text: `${b} is ${fc.word}`, lure: 'other-character' as const, hint: `That's how ${c} felt. The question asks what ${a} said about ${b}.` }]
             : []),
           ...sample(rng, opposites(f).filter((x) => x !== fc), step === 'c' ? 2 : 3).map((x) => ({
-            text: `${a} thinks ${b} is ${x.word}`,
+            text: `${b} is ${x.word}`,
             lure: 'opposite' as const,
           })),
         ],

@@ -154,6 +154,28 @@ describe('fables (levels 6 to 8)', () => {
 });
 
 describe('teaching quality', () => {
+  it('keeps relaxed and peaceful separate from happy and tired in synonym choices', () => {
+    const qs = allQuestions('L02').filter((q) => /was (relaxed|peaceful)\./.test(q.sentences[0].text));
+    expect(new Set(qs.map((q) => q.sentences[0].text.match(/was (\w+)/)![1]))).toEqual(new Set(['relaxed', 'peaceful']));
+    for (const q of qs) {
+      expect(q.choices[q.answer].text).toBe('calm');
+      expect(q.choices.map((c) => c.text)).not.toContain('happy');
+      expect(q.choices.map((c) => c.text)).not.toContain('tired');
+      expect(q.prompt).toMatch(/^Which word means/);
+    }
+  });
+
+  it('asks about what a character says without claiming to know their thoughts', () => {
+    const qs = allQuestions('L04').filter((q) => q.prompt.startsWith('What does'));
+    expect(qs.length).toBeGreaterThan(0);
+    for (const q of qs) {
+      const [, speaker, person, feeling] = q.sentences[0].text.match(/^(\w+) said (\w+) was (\w+)\.$/)!;
+      expect(q.prompt).toBe(`What does ${speaker} say?`);
+      expect(q.choices[q.answer].text).toBe(`${person} is ${feeling}`);
+      expect(q.choices.every((c) => c.text.split(' ').length <= 4)).toBe(true);
+    }
+  });
+
   it('synonym questions never offer a feeling that also fits the story word', () => {
     for (const q of allQuestions('L02')) {
       const answer = FEELINGS.find((f) => f.word === q.choices[q.answer].text)!;

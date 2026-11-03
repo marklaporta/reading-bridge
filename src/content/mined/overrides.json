@@ -3171,7 +3171,7 @@
     "answer": "Black marks"
    },
    "set": {
-    "prompt": "What was before and behind each ear?",
+    "prompt": "What was in front of and behind each ear?",
     "answer": "A black mark",
     "lures": [
      [
@@ -3191,9 +3191,10 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "There was a black mark before and behind each ear."
+    "explain": "A black mark was in front of and behind each ear.",
+    "target": "details.find-stated@T1"
    },
-   "reason": "The general “near the ears” wording could also include the bill; ask the precise location."
+   "reason": "Use the spatial in front of instead of the confusing before."
   },
   "burgess-bird-book-t1-032-r1-q2": {
    "match": {
@@ -4038,25 +4039,26 @@
     "answer": "They went to roost.",
     "lures": [
      [
-      "They flew to nests.",
-      "other-character"
+      "They kept looking for food.",
+      "plausible"
      ],
      [
       "They stood at the gate.",
-      "other-character"
+      "plausible"
      ],
      [
       "They came from the pasture.",
-      "other-character"
+      "plausible"
      ]
     ],
     "evidence": [
      "s2"
     ],
     "kind": "stated",
-    "explain": "The chickens went to roost. The birds flew to nests, and the cows came home."
+    "explain": "The chickens went to roost. The birds flew to nests, and the cows came home.",
+    "target": "details.find-stated@T1"
    },
-   "reason": "Chickens are birds, so two original animal choices overlap; ask for the action assigned to chickens."
+   "reason": "Chickens are birds, so flying to nests can overlap with the first sentence; replace that lure."
   },
   "fifty-famous-people-t1-048-q2": {
    "match": {
@@ -4605,32 +4607,8 @@
     "prompt": "How does Rose feel about the question?",
     "answer": "It seems strange to her"
    },
-   "set": {
-    "prompt": "Who is Rose speaking to?",
-    "answer": "Her dad",
-    "lures": [
-     [
-      "Her mum",
-      "other-character"
-     ],
-     [
-      "Her friend",
-      "other-character"
-     ],
-     [
-      "Her teacher",
-      "other-character"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2"
-    ],
-    "kind": "stated",
-    "explain": "Rose calls the person 'father,' so she is speaking to her dad.",
-    "target": "details.find-stated@T1"
-   },
-   "reason": "The missing question leaves the kind of reaction uncertain; the person Rose addresses is clear."
+   "reason": "The drama label introduces a cut reply with no preceding question or referent for any; removing the orphan reply would leave too little text for T1.",
+   "drop": true
   },
   "mcguffey-third-reader-t1-005-q3": {
    "match": {
@@ -4651,11 +4629,11 @@
     "lures": [
      [
       "Charles had stayed close by.",
-      "opposite"
+      "plausible"
      ],
      [
-      "Charles had gone back home.",
-      "close"
+      "Charles had gone next door.",
+      "plausible"
      ],
      [
       "Charles had hidden nearby.",
@@ -4666,9 +4644,10 @@
      "s2"
     ],
     "kind": "stated",
-    "explain": "The text says someone thought Charles had gone a long way off."
+    "explain": "The text says someone thought Charles had gone a long way off.",
+    "target": "details.find-stated@T1"
    },
-   "reason": "Keep the stated thought without implying the excerpt identifies the observer; make all choices parallel reports about Charles. (shortened to pass the code gates)"
+   "reason": "Going home can also mean going far away; replace that compatible destination."
   },
   "mcguffey-third-reader-t1-012-q2": {
    "match": {
@@ -4709,12 +4688,13 @@
      ]
     ],
     "evidence": [
-     "s3"
+     "s1"
     ],
     "kind": "stated",
-    "explain": "Harry and Annie are named first, then 'they' refers to both of them."
+    "explain": "Harry and Annie are named first, then 'they' refers to both of them.",
+    "target": "sentences.who-or-what@T1"
    },
-   "reason": "The singular lures can be rejected from they, and children at school overlaps the key; use distinct plural groups."
+   "reason": "Remove the passage heading and paragraph number; remap evidence from s3 to the remaining sentence s1."
   },
   "mcguffey-third-reader-t1-016-q1": {
    "match": {
@@ -4739,42 +4719,21 @@
      ]
     ],
     "evidence": [
-     "s3"
+     "s1"
     ],
     "kind": "stated",
-    "explain": "Harry and Annie lived a mile from town."
+    "explain": "Harry and Annie lived a mile from town.",
+    "target": "details.find-stated@T1"
    },
-   "reason": "At home is also true of where they lived; use mutually exclusive distances. (shortened to pass the code gates)"
+   "reason": "Remove the passage heading and paragraph number; remap evidence from s3 to the remaining sentence s1."
   },
   "mcguffey-third-reader-t1-030-q1": {
    "match": {
     "prompt": "What were the boys' names?",
     "answer": "Henry and James"
    },
-   "set": {
-    "prompt": "Which two names does the text give?",
-    "answer": "Henry and James",
-    "lures": [
-     [
-      "Henry and George",
-      "close"
-     ],
-     [
-      "James and John",
-      "close"
-     ],
-     [
-      "George and John",
-      "not-in-text"
-     ]
-    ],
-    "evidence": [
-     "s1"
-    ],
-    "kind": "stated",
-    "explain": "The text names Henry and James."
-   },
-   "reason": "The original choices mix names with a label and a one-person subset; ask for the two supplied names with parallel pairs."
+   "reason": "The excerpt ends at Henry’s speaker label before his speech; removing the broken turn leaves only a nine-word sentence, below this T1 slice.",
+   "drop": true
   },
   "mcguffey-third-reader-t1-030-q2": {
    "match": {
@@ -5236,7 +5195,7 @@
    },
    "set": {
     "prompt": "How was the Fox acting?",
-    "answer": "As if she could not think",
+    "answer": "As if she could not think clearly",
     "lures": [
      [
       "As if she needed a nap",
@@ -5255,9 +5214,10 @@
      "s2"
     ],
     "kind": "stated",
-    "explain": "She acted as if she could not think clearly. The text does not say how she truly felt."
+    "explain": "She acted as if she could not think clearly. The text does not say how she truly felt.",
+    "target": "details.find-stated@T1"
    },
-   "reason": "The text describes behavior without establishing what is actually wrong; ask about the appearance of her behavior. (shortened to pass the code gates)"
+   "reason": "Lost her senses means not thinking clearly, rather than being unable to think at all."
   },
   "old-granny-fox-t1-006-q3": {
    "match": {
@@ -79689,6 +79649,1314 @@
     "explain": "Peter thought Creaker was not pretty until the sun showed his colors."
    },
    "reason": "Word-sense review: iridescence as rainbow-like sheen overlaps the changing-colors key. Ask about homely instead: the contrast with beautiful supports unattractive, not the warm-and-cozy sense. The text rules out that common meaning, preserving the vocabulary gate."
+  },
+  "mcguffey-eclectic-primer-t0-002-q1": {
+   "match": {
+    "prompt": "Which animal comes first in the sentence?",
+    "answer": "rat"
+   },
+   "set": {
+    "prompt": "What is with the cat?",
+    "answer": "rat",
+    "lures": [
+     [
+      "cat",
+      "other-character"
+     ],
+     [
+      "dog",
+      "plausible"
+     ],
+     [
+      "mouse",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text names a rat and a cat together.",
+    "target": "details.distractors@T0"
+   },
+   "reason": "Replace positional word trivia with the relationship between the two named animals."
+  },
+  "mcguffey-eclectic-primer-t0-011-q1": {
+   "match": {
+    "prompt": "Who ran?",
+    "answer": "the lad"
+   },
+   "set": {
+    "prompt": "Who ran?",
+    "answer": "the lad",
+    "lures": [
+     [
+      "the man",
+      "plausible"
+     ],
+     [
+      "the man and lad",
+      "plausible"
+     ],
+     [
+      "no one",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says \"the lad ran.\" The man sat, so the man did not run.",
+    "target": "details.distractors@T0"
+   },
+   "reason": "Make every choice answer who ran, without a second choice naming the lad in a contradictory sentence."
+  },
+  "mcguffey-eclectic-primer-t0-042-q1": {
+   "match": {
+    "prompt": "Where is the cat?",
+    "answer": "on the rug"
+   },
+   "set": {
+    "prompt": "Where is the cat?",
+    "answer": "on that mat",
+    "lures": [
+     [
+      "under the bed",
+      "not-in-text"
+     ],
+     [
+      "in the box",
+      "plausible"
+     ],
+     [
+      "on the roof",
+      "not-in-text"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The cat is on the mat.",
+    "target": "details.fuzzy-match@T0"
+   },
+   "reason": "A mat need not be a rug; use an equivalent location without assuming its material."
+  },
+  "mcguffey-eclectic-primer-t0-050-q1": {
+   "match": {
+    "prompt": "What does the cat see?",
+    "answer": "a bird's home"
+   },
+   "set": {
+    "prompt": "What does the cat see?",
+    "answer": "a bird's home",
+    "lures": [
+     [
+      "a fox",
+      "plausible"
+     ],
+     [
+      "a soft bed",
+      "plausible"
+     ],
+     [
+      "a mouse",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says the cat sees the nest, and a nest is a bird's home.",
+    "target": "details.fuzzy-match@T0"
+   },
+   "reason": "The cat can get the eggs, so seeing the eggs is defensible; replace that lure."
+  },
+  "mcguffey-eclectic-primer-t0-080-q1": {
+   "match": {
+    "prompt": "When can it NOT see well?",
+    "answer": "by day"
+   },
+   "set": {
+    "prompt": "When can it NOT see well?",
+    "answer": "by day",
+    "lures": [
+     [
+      "only at night",
+      "plausible"
+     ],
+     [
+      "day and night",
+      "plausible"
+     ],
+     [
+      "never",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says it can not see well by day, so the answer is by day, not at night.",
+    "target": "details.distractors@T0"
+   },
+   "reason": "Being in the sun overlaps with by day; use nonoverlapping time choices."
+  },
+  "mcguffey-eclectic-primer-t0-119-r1-q1": {
+   "match": {
+    "prompt": "What does the person ask?",
+    "answer": "What is it?"
+   },
+   "set": {
+    "prompt": "What does the person ask?",
+    "answer": "What is it?",
+    "lures": [
+     [
+      "Where is it?",
+      "plausible"
+     ],
+     [
+      "Is it there?",
+      "plausible"
+     ],
+     [
+      "Whose is it?",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text states the person asks 'What is it?'",
+    "target": "details.find-stated@T0"
+   },
+   "reason": "What is that can mean the same question as what is it; replace it."
+  },
+  "mcguffey-first-reader-t0-024-r1-q1": {
+   "match": {
+    "prompt": "What does the speaker want?",
+    "answer": "a pan and eggs"
+   },
+   "set": {
+    "prompt": "What does the speaker want?",
+    "answer": "a pan and eggs",
+    "lures": [
+     [
+      "Nell",
+      "other-character"
+     ],
+     [
+      "a bowl and spoon",
+      "plausible"
+     ],
+     [
+      "a pan and milk",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The speaker asks Nell for the pan and the eggs.",
+    "target": "details.distractors@T0"
+   },
+   "reason": "Helping Nell cook is plausible; replace that lure with different requested things."
+  },
+  "mcguffey-first-reader-t0-037-q1": {
+   "match": {
+    "prompt": "Why keep going past the pond?",
+    "answer": "It is warm"
+   },
+   "set": {
+    "prompt": "Why keep going past the pond?",
+    "answer": "It is very warm",
+    "lures": [
+     [
+      "It is cold",
+      "opposite"
+     ],
+     [
+      "It is late",
+      "plausible"
+     ],
+     [
+      "It is dirty",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The speaker says not to stop because it is hot. Hot means very warm.",
+    "target": "details.fuzzy-match@T0"
+   },
+   "reason": "Hot is not equivalent to merely warm; preserve the degree of heat."
+  },
+  "mcguffey-first-reader-t0-039-q1": {
+   "match": {
+    "prompt": "Who will we go to see?",
+    "answer": "Tom"
+   },
+   "set": {
+    "prompt": "Who will we go to see?",
+    "answer": "Tom",
+    "lures": [
+     [
+      "his top",
+      "word-match"
+     ],
+     [
+      "We",
+      "other-character"
+     ],
+     [
+      "Nell",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says we will go to see Tom; his top is a thing they will also see, not the person they go to see.",
+    "target": "details.distractors@T0"
+   },
+   "reason": "Tom may be a friend; replace that defensible lure with a different person."
+  },
+  "mcguffey-first-reader-t0-044-q1": {
+   "match": {
+    "prompt": "Where is the dog?",
+    "answer": "next to Tom"
+   },
+   "set": {
+    "prompt": "Where is the dog?",
+    "answer": "together with Tom",
+    "lures": [
+     [
+      "far from Tom",
+      "opposite"
+     ],
+     [
+      "at the gate",
+      "plausible"
+     ],
+     [
+      "in the barn",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The dog is with Tom. They are together.",
+    "target": "details.fuzzy-match@T0"
+   },
+   "reason": "Being with Tom does not mean being next to him; paraphrase the relationship accurately."
+  },
+  "mcguffey-first-reader-t0-078-r1-q1": {
+   "match": {
+    "prompt": "What does the sun do?",
+    "answer": "shines bright"
+   },
+   "set": {
+    "prompt": "How does the sun shine?",
+    "answer": "shines bright",
+    "lures": [
+     [
+      "shines dim",
+      "plausible"
+     ],
+     [
+      "does not shine",
+      "plausible"
+     ],
+     [
+      "only at night",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text says 'The sun shines bright.'",
+    "target": "details.find-stated@T0"
+   },
+   "reason": "The sun does make heat; ask about its light and use clearly wrong light descriptions."
+  },
+  "mcguffey-first-reader-t0-089-q1": {
+   "match": {
+    "prompt": "What do the trees do well?",
+    "answer": "Block the sun"
+   },
+   "set": {
+    "prompt": "What do the trees do well?",
+    "answer": "Block the sun",
+    "lures": [
+     [
+      "Grow very tall",
+      "plausible"
+     ],
+     [
+      "Are very large",
+      "plausible"
+     ],
+     [
+      "Let all sunlight through",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The sentence says the trees make a good shade, which means they block the sun.",
+    "target": "details.fuzzy-match@T0"
+   },
+   "reason": "Keeping rain away is also plausible for trees; replace it with the opposite of making shade."
+  },
+  "mcguffey-first-reader-t0-128-q1": {
+   "match": {
+    "prompt": "How long did Mary blow?",
+    "answer": "a long time"
+   },
+   "set": {
+    "prompt": "How long did Mary blow?",
+    "answer": "a long time",
+    "lures": [
+     [
+      "a short time",
+      "plausible"
+     ],
+     [
+      "just one second",
+      "plausible"
+     ],
+     [
+      "all night",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s1 says Mary blew and blew a long time.",
+    "target": "details.distractors@T0"
+   },
+   "reason": "Blew and blew also conveys a long time; replace that overlapping lure."
+  },
+  "mcguffey-first-reader-t0-129-q1": {
+   "match": {
+    "prompt": "What did she find out?",
+    "answer": "They said no"
+   },
+   "set": {
+    "prompt": "What did she find out?",
+    "answer": "They would disobey",
+    "lures": [
+     [
+      "They obeyed her",
+      "opposite"
+     ],
+     [
+      "She lost them",
+      "plausible"
+     ],
+     [
+      "She was happy",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "They would not obey her. That means they would disobey her.",
+    "target": "details.fuzzy-match@T0"
+   },
+   "reason": "Not obeying does not mean speaking the word no; use the actual meaning."
+  },
+  "mcguffey-second-reader-t0-005-q1": {
+   "match": {
+    "prompt": "What moves through the branches?",
+    "answer": "a chilly breeze"
+   },
+   "set": {
+    "prompt": "What moves through the branches?",
+    "answer": "cold moving air",
+    "lures": [
+     [
+      "a warm breeze",
+      "opposite"
+     ],
+     [
+      "the tall trees",
+      "word-match"
+     ],
+     [
+      "a loud bird",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Wind is moving air. The text says this wind is cold.",
+    "target": "details.fuzzy-match@T0"
+   },
+   "reason": "A breeze adds an unsupported gentle strength to wind; paraphrase only the stated temperature."
+  },
+  "mcguffey-second-reader-t0-009-r1-q1": {
+   "match": {
+    "prompt": "What was new?",
+    "answer": "the book"
+   },
+   "set": {
+    "prompt": "What was new?",
+    "answer": "the book",
+    "lures": [
+     [
+      "Harry",
+      "other-character"
+     ],
+     [
+      "Kate",
+      "other-character"
+     ],
+     [
+      "the chair",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 1 says Harry and Kate read a story in a new book, so the book is the new thing.",
+    "target": "details.distractors@T0"
+   },
+   "reason": "A story in a new book may also be new; remove that defensible lure."
+  },
+  "mcguffey-second-reader-t0-012-q1": {
+   "match": {
+    "prompt": "What is the cat resting on?",
+    "answer": "a rug"
+   },
+   "set": {
+    "prompt": "What is the cat doing?",
+    "answer": "sleeping",
+    "lures": [
+     [
+      "eating",
+      "plausible"
+     ],
+     [
+      "running",
+      "plausible"
+     ],
+     [
+      "playing",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The cat is asleep. That means it is sleeping.",
+    "target": "details.fuzzy-match@T0"
+   },
+   "reason": "A mat need not be a rug; ask about asleep using the equivalent sleeping."
+  },
+  "mcguffey-second-reader-t0-018-q1": {
+   "match": {
+    "prompt": "Where did he go after his play?",
+    "answer": "to his house"
+   },
+   "set": {
+    "prompt": "Where did he go after his play?",
+    "answer": "where he lives",
+    "lures": [
+     [
+      "to the park",
+      "plausible"
+     ],
+     [
+      "to the school",
+      "plausible"
+     ],
+     [
+      "to the theater",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "He would go home after playing. Home is where he lives.",
+    "target": "details.fuzzy-match@T0"
+   },
+   "reason": "Home need not be a house; use the equivalent place where he lives."
+  },
+  "mcguffey-second-reader-t0-042-r1-q1": {
+   "match": {
+    "prompt": "What did Jessie do?",
+    "answer": "Jessie jumped and laughed."
+   },
+   "set": {
+    "prompt": "What did Jessie do?",
+    "answer": "jumped and laughed",
+    "lures": [
+     [
+      "jumped and cried",
+      "plausible"
+     ],
+     [
+      "sat and laughed",
+      "plausible"
+     ],
+     [
+      "ran and sang",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text says, 'Jessie jumped and laughed.'",
+    "target": "details.find-stated@T0"
+   },
+   "reason": "Jessie laughed is also true; make every choice contain two actions, within the T0 length cap."
+  },
+  "mcguffey-second-reader-t0-043-r2-q1": {
+   "match": {
+    "prompt": "How long did they stay?",
+    "answer": "all day"
+   },
+   "set": {
+    "prompt": "How long did they stay?",
+    "answer": "all day",
+    "lures": [
+     [
+      "all night",
+      "opposite"
+     ],
+     [
+      "a short time",
+      "opposite"
+     ],
+     [
+      "only the morning",
+      "too-narrow"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text says 'stayed all day.'",
+    "target": "details.find-stated@T0"
+   },
+   "reason": "All day can include all morning; only makes the shorter duration clearly wrong."
+  },
+  "mcguffey-second-reader-t0-058-q1": {
+   "match": {
+    "prompt": "How long until the dog came back?",
+    "answer": "A few hours"
+   },
+   "set": {
+    "prompt": "How long until the dog came back?",
+    "answer": "One or two hours",
+    "lures": [
+     [
+      "Right away",
+      "opposite"
+     ],
+     [
+      "The next day",
+      "plausible"
+     ],
+     [
+      "A whole week",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The dog was heard coming back in an hour or two: one or two hours.",
+    "target": "details.fuzzy-match@T0"
+   },
+   "reason": "An hour or two does not mean a few hours; retain the exact time range."
+  },
+  "mcguffey-second-reader-t0-080-q1": {
+   "match": {
+    "prompt": "What did George say?",
+    "answer": "He had not."
+   },
+   "reason": "The cut sentence never says what George had not done; only copying an incomplete denial is possible.",
+   "drop": true
+  },
+  "aesop-for-children-t0-004-q1": {
+   "match": {
+    "prompt": "Where is he stuck?",
+    "answer": "in his house"
+   },
+   "set": {
+    "prompt": "Where is he stuck?",
+    "answer": "where he lives",
+    "lures": [
+     [
+      "at his school",
+      "not-in-text"
+     ],
+     [
+      "in the park",
+      "not-in-text"
+     ],
+     [
+      "at the store",
+      "not-in-text"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "He cannot leave home. Home is where he lives.",
+    "target": "details.fuzzy-match@T0"
+   },
+   "reason": "Cannot leave home does not establish being inside a house; avoid inventing a building."
+  },
+  "aesop-for-children-t0-021-q2": {
+   "match": {
+    "prompt": "What do we do before them?",
+    "answer": "We bow"
+   },
+   "set": {
+    "prompt": "What do we do so we don't break?",
+    "answer": "We bow",
+    "lures": [
+     [
+      "We do not bow",
+      "opposite"
+     ],
+     [
+      "They bow to us",
+      "other-character"
+     ],
+     [
+      "We break",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text says we bow, and so we do not break.",
+    "target": "details.distractors@T0"
+   },
+   "reason": "Remove the confusing before them from the prompt and ask about the stated action."
+  },
+  "aesop-for-children-t0-088-q1": {
+   "match": {
+    "prompt": "If you give a finger, what do you lose?",
+    "answer": "a hand"
+   },
+   "reason": "An isolated figurative warning about losing body parts has no context for a literal T0 question; giving a finger also makes the finger lure defensible.",
+   "drop": true
+  },
+  "aesop-for-children-t0-111-r2-q1": {
+   "match": {
+    "prompt": "What was the Ass asked to do?",
+    "answer": "divide the spoil"
+   },
+   "reason": "The isolated archaic divide the spoil has no context identifying what is shared; an age-appropriate meaning cannot be recovered without adding story content.",
+   "drop": true
+  },
+  "mcguffey-first-reader-t1-014-q1": {
+   "match": {
+    "prompt": "What happened, in order?",
+    "answer": "James got Mary. Kate made the bed."
+   },
+   "set": {
+    "prompt": "What happened, in order?",
+    "answer": "James went; Kate made the bed.",
+    "lures": [
+     [
+      "Kate made the bed; James went.",
+      "plausible"
+     ],
+     [
+      "Kate went; James made the bed.",
+      "plausible"
+     ],
+     [
+      "James went; Kate wrecked the bed.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "James went to get Mary to play. Then Kate made the doll's bed.",
+    "target": "central.retell@T1"
+   },
+   "reason": "Going to get Mary does not establish getting her; retell both stated events and remove the partial true lure."
+  },
+  "mcguffey-first-reader-t1-022-r2-q1": {
+   "match": {
+    "prompt": "What does grandma wear when she reads?",
+    "answer": "Her glasses"
+   },
+   "set": {
+    "prompt": "What does grandma put on to read?",
+    "answer": "Her glasses",
+    "lures": [
+     [
+      "An easy-chair",
+      "word-match"
+     ],
+     [
+      "Gray hair",
+      "word-match"
+     ],
+     [
+      "A book",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 3 says, 'She wears glasses when she reads.'",
+    "target": "details.find-stated@T1"
+   },
+   "reason": "Gray hair can also be worn; ask what grandma puts on to read, which identifies the glasses."
+  },
+  "adventures-of-johnny-chuck-t1-008-r2-q1": {
+   "match": {
+    "prompt": "What did Jimmy Skunk do?",
+    "answer": "He put someone out of their home"
+   },
+   "set": {
+    "prompt": "What does the speaker say Jimmy did?",
+    "answer": "Put someone out of their home",
+    "lures": [
+     [
+      "Let someone stay in their home",
+      "plausible"
+     ],
+     [
+      "Fixed up their old home",
+      "plausible"
+     ],
+     [
+      "Built someone a new home",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "The speaker says Jimmy put someone out of their home. The passage does not show that this is true.",
+    "target": "details.find-stated@T1"
+   },
+   "reason": "The passage gives an accusation, not an established fact about Jimmy."
+  },
+  "adventures-of-johnny-chuck-t1-015-r1-q1": {
+   "match": {
+    "prompt": "Where did Johnny want to run?",
+    "answer": "To the old stone wall"
+   },
+   "set": {
+    "prompt": "Where did Johnny want to run?",
+    "answer": "To the old stone wall",
+    "lures": [
+     [
+      "To where Polly was",
+      "plausible"
+     ],
+     [
+      "To the old barn",
+      "plausible"
+     ],
+     [
+      "To the deep pond",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text says Johnny's first thought was to run to the old stone wall.",
+    "target": "details.find-stated@T1"
+   },
+   "reason": "A stone wall can be a hiding place; replace the overlapping purpose with distinct destinations."
+  },
+  "adventures-of-peter-cottontail-t1-008-r2-q1": {
+   "match": {
+    "prompt": "What did Sammy Jay do?",
+    "answer": "scratched his head"
+   },
+   "set": {
+    "prompt": "What did Sammy Jay do?",
+    "answer": "scratched his head",
+    "lures": [
+     [
+      "rested his chin in his hands",
+      "plausible"
+     ],
+     [
+      "flapped his wings",
+      "plausible"
+     ],
+     [
+      "closed his eyes",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text says 'Sammy Jay scratched his head.'",
+    "target": "details.find-stated@T1"
+   },
+   "reason": "Thoughtfully supports thinking hard as well as scratching his head; replace that true lure and complete the chin choice."
+  },
+  "adventures-of-reddy-fox-t1-016-r2-q2": {
+   "match": {
+    "prompt": "What happened at the start?",
+    "answer": "Everybody looked"
+   },
+   "set": {
+    "prompt": "What had happened before everybody looked?",
+    "answer": "The boy climbed out.",
+    "lures": [
+     [
+      "The boy climbed in.",
+      "plausible"
+     ],
+     [
+      "The boy ran home.",
+      "plausible"
+     ],
+     [
+      "The boy dug deeper.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "The boy had already climbed out of the hole when everybody looked.",
+    "target": "characters.sequence@T1"
+   },
+   "reason": "Had climbed out puts the climb before everybody looked; the original key and explanation reversed the event order."
+  },
+  "aesop-for-children-t1-002-q1": {
+   "match": {
+    "prompt": "What happens, in order?",
+    "answer": "Cock woke at dawn, then forgot."
+   },
+   "set": {
+    "prompt": "What happens in this part?",
+    "answer": "Cock wakes, unsure where he is.",
+    "lures": [
+     [
+      "Cock sleeps through the dawn.",
+      "plausible"
+     ],
+     [
+      "Cock wakes and eats some seed.",
+      "plausible"
+     ],
+     [
+      "Cock wakes and knows his home.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Cock wakes at dawn. For a moment, he does not remember where he is.",
+    "target": "central.retell@T1"
+   },
+   "reason": "For the moment he forgot describes confusion on waking, not a separate later act of forgetting."
+  },
+  "blacky-the-crow-t1-003-q1": {
+   "match": {
+    "prompt": "How did the character feel?",
+    "answer": "excited"
+   },
+   "reason": "The excerpt never identifies what there might be three of; faster wingbeats could show fear as well as excitement.",
+   "drop": true
+  },
+  "blacky-the-crow-t1-029-r1-q2": {
+   "match": {
+    "prompt": "What did the boy say about his shooting?",
+    "answer": "He wasn't a very good shot."
+   },
+   "set": {
+    "prompt": "What did the boy say about his shooting?",
+    "answer": "He wasn't a very good shot.",
+    "lures": [
+     [
+      "He always hit his target.",
+      "plausible"
+     ],
+     [
+      "He had never tried shooting.",
+      "plausible"
+     ],
+     [
+      "He was the best shot.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "The boy said this in the last sentence of the passage.",
+    "target": "details.find-stated@T1"
+   },
+   "reason": "I guess makes uncertainty about shooting defensible; replace that lure."
+  },
+  "blacky-the-crow-t1-029-r1-q3": {
+   "match": {
+    "prompt": "In the first sentence, who is 'he'?",
+    "answer": "Farmer Brown's boy"
+   },
+   "set": {
+    "prompt": "Who does “he” mean in “said he”?",
+    "answer": "Farmer Brown's boy",
+    "lures": [
+     [
+      "Farmer Brown",
+      "plausible"
+     ],
+     [
+      "Farmer Brown’s dog",
+      "plausible"
+     ],
+     [
+      "Farmer Brown’s father",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Farmer Brown’s boy grins. “Said he” tells us that this boy is speaking.",
+    "target": "sentences.who-or-what@T1"
+   },
+   "reason": "There is no he in the first sentence, and a young boy is also the key; locate the actual pronoun and replace the overlapping lure."
+  },
+  "burgess-animal-book-t1-045-q1": {
+   "match": {
+    "prompt": "What color was the animal's coat?",
+    "answer": "Yellowish to reddish-brown"
+   },
+   "set": {
+    "prompt": "What color was the animal's coat?",
+    "answer": "Yellowish to reddish-brown",
+    "lures": [
+     [
+      "Black with light stripes",
+      "plausible"
+     ],
+     [
+      "Brown and white patches",
+      "plausible"
+     ],
+     [
+      "Gray with black spots",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "The text says 'His coat was yellowish to reddish-brown.'",
+    "target": "details.find-stated@T1"
+   },
+   "reason": "Reddish and black can describe the stated coat and dark spots too; use an unambiguously different coat."
+  },
+  "fifty-famous-people-t1-023-q1": {
+   "match": {
+    "prompt": "Which tells what happened, in order?",
+    "answer": "Men hunted a wolf to a cave."
+   },
+   "set": {
+    "prompt": "What happened, in order?",
+    "answer": "They met, then tracked a wolf.",
+    "lures": [
+     [
+      "They tracked a wolf, then met.",
+      "plausible"
+     ],
+     [
+      "They met, then fled from a wolf.",
+      "plausible"
+     ],
+     [
+      "A wolf met them, then fled.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "The men and boys first came together. Then they tracked the wolf to a cave.",
+    "target": "central.retell@T1"
+   },
+   "reason": "The original one-event retell competed with the true climb-to-the-hills lure; all choices now retell two events."
+  },
+  "fifty-famous-people-t1-035-q1": {
+   "match": {
+    "prompt": "In sentence 2, what does \"thought more of\" mean?",
+    "answer": "liked"
+   },
+   "set": {
+    "prompt": "What does “thought more of” mean here?",
+    "answer": "cared more about",
+    "lures": [
+     [
+      "believed in",
+      "plausible"
+     ],
+     [
+      "never cared about",
+      "plausible"
+     ],
+     [
+      "often forgot about",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "They cared more about hunting and fighting than about learning.",
+    "target": "words.same-meaning@T1"
+   },
+   "reason": "Thought more of means valued more, not simply liked; preserve the comparison."
+  },
+  "fifty-famous-people-t1-037-r2-q1": {
+   "match": {
+    "prompt": "How did King Astyages feel?",
+    "answer": "happy"
+   },
+   "set": {
+    "prompt": "How did King Astyages feel?",
+    "answer": "happy",
+    "lures": [
+     [
+      "sad",
+      "plausible"
+     ],
+     [
+      "angry",
+      "plausible"
+     ],
+     [
+      "worried",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "The text says 'this pleased him very much.' Pleased means happy.",
+    "target": "details.find-stated@T1"
+   },
+   "reason": "Pride is defensible when the king is pleased with Cyrus; replace that overlapping feeling."
+  },
+  "mcguffey-third-reader-t1-041-r1-q1": {
+   "match": {
+    "prompt": "What will papa and mamma be like when they return?",
+    "answer": "cold"
+   },
+   "set": {
+    "prompt": "Will papa and mamma feel warm or cold?",
+    "answer": "cold",
+    "lures": [
+     [
+      "warm",
+      "plausible"
+     ],
+     [
+      "hot",
+      "plausible"
+     ],
+     [
+      "neither",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text says papa and mamma will be cold when they return from their ride.",
+    "target": "details.find-stated@T1"
+   },
+   "reason": "Tired after a long ride is plausible; ask specifically about temperature."
+  },
+  "mother-west-winds-children-t1-013-q1": {
+   "match": {
+    "prompt": "What was Bobby Coon doing?",
+    "answer": "He was asleep."
+   },
+   "set": {
+    "prompt": "What is Bobby Coon doing now?",
+    "answer": "He was asleep.",
+    "lures": [
+     [
+      "He was out all night.",
+      "word-match"
+     ],
+     [
+      "He was awake.",
+      "opposite"
+     ],
+     [
+      "He was playing.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text says Bobby Coon was asleep.",
+    "target": "details.find-stated@T1"
+   },
+   "reason": "Out all night is also true at an earlier time; specify now to disambiguate the question."
+  },
+  "old-granny-fox-t1-009-q1": {
+   "match": {
+    "prompt": "In \"If he kept on,\" what does \"kept on\" mean?",
+    "answer": "kept swimming"
+   },
+   "set": {
+    "prompt": "In \"If he kept on,\" what does \"kept on\" mean?",
+    "answer": "kept going",
+    "lures": [
+     [
+      "held on tight",
+      "literal"
+     ],
+     [
+      "stopped to rest",
+      "opposite"
+     ],
+     [
+      "stayed by shore",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "“Kept on” means kept going. If Quacker continued, he would soon reach land.",
+    "target": "words.non-literal@T1"
+   },
+   "reason": "The excerpt supports continuing to move but never establishes swimming; do not infer a mode of travel from Quacker."
+  },
+  "mcguffey-eclectic-primer-t0-042-r2-q1": {
+   "match": {
+    "prompt": "What does the cat see?",
+    "answer": "A rat"
+   },
+   "set": {
+    "prompt": "What does the cat see?",
+    "answer": "A rat",
+    "lures": [
+     [
+      "A mouse",
+      "plausible"
+     ],
+     [
+      "A fox",
+      "plausible"
+     ],
+     [
+      "A dog",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "The text says the cat sees a rat.",
+    "target": "details.find-stated@T0"
+   },
+   "reason": "A cat on a mat could also see that mat; replace the overlapping location lure with another animal."
+  },
+  "mcguffey-first-reader-t0-012-q1": {
+   "match": {
+    "prompt": "What did Ned do?",
+    "answer": "fed the hen"
+   },
+   "set": {
+    "prompt": "Which animal did Ned feed?",
+    "answer": "the hen",
+    "lures": [
+     [
+      "the dog",
+      "plausible"
+     ],
+     [
+      "the cat",
+      "plausible"
+     ],
+     [
+      "the pig",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Ned has fed the hen.",
+    "target": "details.find-stated@T0"
+   },
+   "reason": "Feeding the hen can include looking at it; ask which animal Ned fed so every lure is distinct."
   }
  }
 }
