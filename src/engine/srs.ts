@@ -24,6 +24,8 @@
 //   against a component's review only when it takes most of the blame.
 // - a placement probe (see scheduler.ts) passed on a band's level node satisfies it at
 //   once, which opens the band.
+// - last-resort practice reviews developed skills without acquisition, placement or
+//   bridge credit. Misses still count against the skill and its review schedule.
 // An item's encompassed nodes (the same skill on an easier text) take a right answer as
 // a review when due. Low-weight components give implicit review credit; a node that learns slowly
 // (speed < 1) only accepts reviews where it is the target.
@@ -236,6 +238,8 @@ export function applyAnswer(
   blame?: Record<string, number>,
   /** Timed-module results review the target even before its due date, without acquisition credit. */
   moduleReview = false,
+  /** Recently seen practice can review developed skills, but cannot supply acquisition or placement evidence. */
+  practice = false,
 ): { progress: ProgressMap; events: SrsEvents } {
   const out = { ...progress };
   const events = noEvents();
@@ -244,6 +248,7 @@ export function applyAnswer(
     const strong = isTarget || t.weight >= STRONG_WEIGHT;
     const prev = out[t.node];
     if (!prev && !strong) continue;
+    if (practice && correct && (!prev || prev.status === 'seen' || prev.status === 'developing')) continue;
     const p: NodeProgress = prev ? { ...prev, passages: [...prev.passages], passedGaps: [...prev.passedGaps] } : fresh(now);
     if (isTarget && item.tier === 'hard') {
       const spaced = (p.status === 'reviewing' || p.status === 'confirmed') && (now - p.lastReviewAt) / DAY >= 0.5 && reviewDue(p, now);
@@ -253,13 +258,13 @@ export function applyAnswer(
       if (prev) out[t.node] = p;
       continue;
     }
-    if (isTarget && probe) {
+    if (isTarget && probe && !practice) {
       p.probedAt = now;
       if (correct) p.probePassed = true;
     }
     if (isTarget) {
       p.seenTarget++;
-      p.recentTarget = [...(p.recentTarget ?? []), correct].slice(-5);
+      if (!practice || !correct) p.recentTarget = [...(p.recentTarget ?? []), correct].slice(-5);
       if (p.status === 'seen') {
         p.status = 'developing';
         events.started.push(t.node);
@@ -267,14 +272,14 @@ export function applyAnswer(
     } else p.seenComponent++;
     p.lastPracticed = now;
 
-    if (strong) p.record = [...(p.record ?? []), correct].slice(-FOUNDATION_RECORD);
+    if (strong && (!practice || !correct)) p.record = [...(p.record ?? []), correct].slice(-FOUNDATION_RECORD);
     if (p.status === 'seen' || p.status === 'developing') {
       if (isTarget) p.attemptsTarget++;
       if (correct && strong) {
         p.correct++;
         if (!p.passages.includes(item.passageId)) p.passages.push(item.passageId);
       }
-      if (enoughEvidence(p, bank, t.node)) {
+      if (!practice && enoughEvidence(p, bank, t.node)) {
         if (p.status === 'seen') events.started.push(t.node);
         p.status = 'reviewing';
         p.developedAt = now;
@@ -357,7 +362,7 @@ export function applyAnswer(
   // down through full-weight band links, at most PLACE_DEPTH bands, and only once the
   // harder skill itself has enough right answers to go on (EVIDENCE).
   const placer = out[item.target];
-  if (correct && placer && (placer.status === 'reviewing' || placer.status === 'confirmed' || enoughAnswers(placer, bank, item.target))) {
+  if (!practice && correct && placer && (placer.status === 'reviewing' || placer.status === 'confirmed' || enoughAnswers(placer, bank, item.target))) {
     let at = item.target;
     for (let depth = 0; depth < PLACE_DEPTH; depth++) {
       const down = NODE[at]?.prereqs.find((q) => q.kind === 'band' && q.weight >= 1);

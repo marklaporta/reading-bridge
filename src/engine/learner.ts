@@ -1,6 +1,7 @@
 // Everything the engine knows about the learner, and the one function that applies
 // an answer to it: model update, review schedule, miss log and remediation.
 import type { Bank, Item } from './items';
+import type { Source } from './scheduler';
 import { countTopicAnswer, emptyTopicRun, type TopicRun } from './topics';
 import { adoptPrior, update, type Estimates } from './model';
 import { afterAnswer, emptyRemediation, logAnswer, type RemediationState } from './remediation';
@@ -10,7 +11,7 @@ export interface LearnerState {
   topicRun: TopicRun;
   estimates: Estimates;
   progress: ProgressMap;
-  /** When each item was last served (ms): never repeat one within 30 days. */
+  /** When each item was last answered (ms), for the scheduler's repeat windows. */
   history: Record<string, number>;
   remediation: RemediationState;
   /** Nodes whose tip she has seen. */
@@ -33,6 +34,8 @@ export interface AnswerInput {
   now: number;
   /** A placement probe (scheduler.ts): a pass opens the next band. */
   probe?: boolean;
+  /** Last-resort practice reviews known skills, without evidence for advancing. */
+  source?: Source;
 }
 
 export interface AnswerEffect {
@@ -52,13 +55,19 @@ export function recordAnswer(state: LearnerState, item: Item, input: AnswerInput
     const { predicted, blame } = update(state.estimates, item, input.correct, input.now, 0);
     return { state: { ...state, history, topicRun }, effect: { predicted, blame, events: noEvents() } };
   }
-  const evidence = input.slow && input.correct ? 0.7 : 1;
+  const practice = input.source === 'practice';
+  // Recent repeats don't estimate ability: counting only their misses would bias it down.
+  const evidence = practice ? 0 : input.slow && input.correct ? 0.7 : 1;
   // A passed probe counts on its prerequisites' word as well as its own (model.adoptPrior).
-  const before = input.probe && input.correct ? adoptPrior(state.estimates, item.target, input.now) : state.estimates;
+  const before = input.probe && input.correct && !practice ? adoptPrior(state.estimates, item.target, input.now) : state.estimates;
   const { estimates, predicted, blame } = update(before, item, input.correct, input.now, evidence);
-  const { progress, events } = applyAnswer(state.progress, item, input.correct, input.now, estimates, bank, input.probe, blame);
-  const log = logAnswer(state.remediation.log, { itemId: item.id, correct: input.correct, predicted, blame, at: input.now }, item.skills);
-  const remediation = afterAnswer({ ...state.remediation, log }, { target: item.target, correct: input.correct }, estimates, progress, bank, input.now, newId);
+  const { progress, events } = applyAnswer(state.progress, item, input.correct, input.now, estimates, bank, input.probe, blame, false, practice);
+  // Remembering a recent answer cannot clear remediation either; misses still count.
+  let remediation = state.remediation;
+  if (!practice || !input.correct) {
+    const log = logAnswer(remediation.log, { itemId: item.id, correct: input.correct, predicted, blame, at: input.now }, item.skills);
+    remediation = afterAnswer({ ...remediation, log }, { target: item.target, correct: input.correct }, estimates, progress, bank, input.now, newId);
+  }
   const recent = [...(state.recent ?? []), input.correct].slice(-RECENT);
   return { state: { ...state, estimates, progress, history, remediation, recent, topicRun }, effect: { predicted, blame, events } };
 }

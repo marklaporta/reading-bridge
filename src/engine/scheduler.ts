@@ -26,8 +26,9 @@ export type Mode = 'new' | 'review' | 'remediation';
  * Where a question came from, in the order a skill falls back when it runs out:
  * a real-text question she has never answered, a real-text one she answered long
  * enough ago to have forgotten it, then an AI-written passage (template or retelling).
+ * Only when both planning passes run out, recently seen items return as practice.
  */
-export type Source = 'fresh' | 'repeat' | 'ai';
+export type Source = 'fresh' | 'repeat' | 'ai' | 'practice';
 
 export interface Planned {
   itemId: string;
@@ -65,10 +66,12 @@ export interface SessionContext {
 }
 
 export const NO_REPEAT_DAYS = 30;
-/** A real-text question comes back only after this many days and FORGET_ANSWERS other answers. */
+/** Ordinary real-text repeats wait this many days and FORGET_ANSWERS other answers. */
 export const FORGET_DAYS = 14;
 export const FORGET_ANSWERS = 50;
-const SOURCE_ORDER: Record<Source, number> = { fresh: 0, repeat: 1, ai: 2 };
+/** Last-resort practice still leaves two days between answers on the same item. */
+export const PRACTICE_DAYS = 2;
+const SOURCE_ORDER: Record<Source, number> = { fresh: 0, repeat: 1, ai: 2, practice: 3 };
 export const NEW_P = 0.8;
 export const REVIEW_P = 0.9;
 const MAX_PER_PASSAGE = 3;
@@ -385,15 +388,18 @@ function fresh(item: Item, state: LearnerState, ctx: SessionContext, now: number
 
 /** Plan the next passage, or undefined when nothing is left to ask. */
 export function nextBlock(state: LearnerState, bank: Bank, ctx: SessionContext, now: number): Block | undefined {
-  return plan(state, bank, ctx, now, false) ?? plan(state, bank, ctx, now, true);
+  return plan(state, bank, ctx, now, 'strict') ?? plan(state, bank, ctx, now, 'relaxed') ?? plan(state, bank, ctx, now, 'practice');
 }
 
 /**
  * One planning pass. The relaxed pass runs only when the strict one finds nothing
  * (every fresh item too hard, or a node's items used up): it also offers extra
- * practice on developed skills and accepts harder items.
+ * practice on developed skills and accepts harder items. The last pass keeps those
+ * rules but allows recently seen items, oldest first, without acquisition credit.
  */
-function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number, relaxed: boolean): Block | undefined {
+function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number, pass: 'strict' | 'relaxed' | 'practice'): Block | undefined {
+  const relaxed = pass !== 'strict';
+  const practice = pass === 'practice';
   const status = statuses(state.progress, state.estimates, bank, now);
   const cands = candidates(state, bank, now, status);
   const shift = easing(ctx);
@@ -450,11 +456,14 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
   const lengthRatio = (item: Item) => (recentWords ? (bank.passages.get(item.passageId)?.words ?? 0) / recentWords : 1);
   const sourceOf = (item: Item): Source | undefined => {
     if (ctx.served.has(item.id)) return undefined;
-    if (item.origin !== 'mined' && item.origin !== 'data') return fresh(item, state, ctx, now) ? 'ai' : undefined;
     const last = state.history[item.id];
+    if (practice) return last !== undefined && now - last >= PRACTICE_DAYS * DAY ? 'practice' : undefined;
+    if (item.origin !== 'mined' && item.origin !== 'data') return fresh(item, state, ctx, now) ? 'ai' : undefined;
     if (last === undefined) return 'fresh';
     return now - last >= FORGET_DAYS * DAY && answersSince(last) >= FORGET_ANSWERS ? 'repeat' : undefined;
   };
+  // Last-resort practice chooses the oldest eligible item across skills, then learning value.
+  const older = (a: Item, b: Item) => practice && state.history[a.id] !== state.history[b.id] ? state.history[a.id] < state.history[b.id] : undefined;
 
   type Choice = { item: Item; score: number; rank: number; p: number; source: Source };
   let best: { item: Item; cand: Candidate; score: number; p: number; source: Source; alternatives: Choice[] } | undefined;
@@ -511,9 +520,9 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
       // then AI-written); among repeats, the one seen longest ago.
       const rank = score + (source === 'repeat' ? 1e-6 * (now - state.history[item.id]) / DAY : 0);
       alternatives.push({ item, score, rank, p, source });
-      if (!nodeBest || SOURCE_ORDER[source] < SOURCE_ORDER[nodeBest.source] || (source === nodeBest.source && rank > nodeBest.rank)) nodeBest = { item, score, rank, p, source };
+      if (!nodeBest || (older(item, nodeBest.item) ?? (SOURCE_ORDER[source] < SOURCE_ORDER[nodeBest.source] || (source === nodeBest.source && rank > nodeBest.rank)))) nodeBest = { item, score, rank, p, source };
     }
-    if (nodeBest && (!best || nodeBest.score > best.score)) best = { item: nodeBest.item, cand: c, score: nodeBest.score, p: nodeBest.p, source: nodeBest.source, alternatives };
+    if (nodeBest && (!best || (older(nodeBest.item, best.item) ?? nodeBest.score > best.score))) best = { item: nodeBest.item, cand: c, score: nodeBest.score, p: nodeBest.p, source: nodeBest.source, alternatives };
   }
   if (!best) return undefined;
   // Decide the skill with the original scores first. A theme cannot change that
@@ -521,7 +530,7 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
   // remediation keep their original item. One-sentence foundations need identical
   // difficulty; longer texts allow only a tiny difference. Only unread passages get a boost.
   const topic = state.topicRun?.topic;
-  if (topic && best.cand.mode === 'new') {
+  if (topic && !practice && best.cand.mode === 'new') {
     const themed = best.alternatives.filter(x => x.source === best!.source && x.item.tier === best!.item.tier &&
       (x.item.band === 'T0' ? x.item.b === best!.item.b : Math.abs(x.item.b - best!.item.b) <= 0.05) &&
       best!.score - x.score <= TOPIC_PREFERENCE_WEIGHT && Math.abs(x.p - best!.p) <= 0.01 &&
@@ -531,7 +540,9 @@ function plan(state: LearnerState, bank: Bank, ctx: SessionContext, now: number,
   }
 
   // Fill the passage with up to two more questions on other skills she can work on.
-  const planned: Planned[] = [{ itemId: best.item.id, mode: best.cand.mode, predicted: best.p, source: best.source, ...(best.cand.probe ? { probe: true } : {}), ...(best.cand.catchUp ? { catchUp: true } : {}) }];
+  const planned: Planned[] = [{ itemId: best.item.id, mode: best.cand.mode, predicted: best.p, source: best.source, ...(best.cand.probe && !practice ? { probe: true } : {}), ...(best.cand.catchUp ? { catchUp: true } : {}) }];
+  // Re-plan after each repeat so a passage companion cannot jump ahead of older items.
+  if (practice) return { passageId: best.item.passageId, items: planned };
   const used = new Set([best.item.target]);
   // New work after this block is measured from this question's difficulty when it is new work.
   // (Remediation and review don't move it: the step rule is between new-work questions.)

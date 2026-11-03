@@ -77,7 +77,7 @@ export function runSession(l: Learner, state: LearnerState, n: number, now: numb
       if (planned !== block.items[0] && eased(ctx) !== blockEased) break;
       const item = b.byId.get(planned.itemId)!;
       const correct = l.rng() < trueP(l, item);
-      const r = recordAnswer(state, item, { correct, rapid: false, slow: false, now: t, probe: planned.probe }, b);
+      const r = recordAnswer(state, item, { correct, rapid: false, slow: false, now: t, probe: planned.probe, source: planned.source }, b);
       state = r.state;
       served.push({ item, topic: state.topicRun.topic ?? undefined, passageStart: planned === block.items[0], mode: planned.mode, probe: planned.probe, source: planned.source, catchUp: planned.catchUp, events: r.effect.events, predicted: r.effect.predicted, correct, blame: r.effect.blame, at: t });
       ctx.answered++;

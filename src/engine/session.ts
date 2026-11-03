@@ -31,7 +31,7 @@ export interface AnswerRecord {
   expectedSeconds: number;
   predicted: number;
   at: number;
-  /** Which fallback served it: fresh real text, a forgotten repeat, or AI-written. */
+  /** Which fallback served it: fresh real text, a forgotten repeat, AI-written, or recent practice. */
   source?: Source;
   /** Counted as reading: not a rapid guess and not under the reading floor (easing and mastery use only these). */
   valid?: boolean;
@@ -242,7 +242,7 @@ function submit(app: AppState, choice: number | readonly number[], msSinceShown:
     // answer keeps its XP (above) but counts for nothing toward mastery.
     const underFloor = !timedOut && (Math.max(msReading, msSinceShown) < currentFloor(s, b) * 1000 || msSinceShown < rapidFloorSeconds(item, true) * 1000);
     const slow = msSinceShown > expected * 4000;
-    const r = recordAnswer(app.learner, item, { correct: right, rapid: rapid || underFloor, slow, now, probe: planned.probe }, b);
+    const r = recordAnswer(app.learner, item, { correct: right, rapid: rapid || underFloor, slow, now, probe: planned.probe, source: planned.source }, b);
     const ev = r.effect.events;
     const remediated = r.state.remediation.episodes.flatMap((e) => e.weak.length ? e.weak : [e.node]);
     const record: AnswerRecord = { itemId: item.id, target: item.target, band: item.band, mode: planned.mode, correct: right, rapid, ms: msSinceShown, expectedSeconds: expected, predicted: r.effect.predicted, at: now, source: planned.source, valid: !(rapid || underFloor), ...(timedOut ? { timedOut: true } : {}) };
