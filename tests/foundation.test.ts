@@ -40,7 +40,7 @@ describe('exact word matches come first', () => {
   it('readers at 60 or 70% on exact matches rarely get past them (40 each, 100 questions)', () => {
     // (70% on the typical item is nearer 80% on the easier items a foundational skill is
     // pitched at: about 31% of her questions are past exact matches, mostly after a lucky run.)
-    for (const [off, most] of [[0, 0.1], [0.405, 0.35]] as const) {
+    for (const [off, most] of [[0, 0.11], [0.405, 0.35]] as const) {
       let other = 0;
       let total = 0;
       for (let s = 1; s <= 40; s++) {

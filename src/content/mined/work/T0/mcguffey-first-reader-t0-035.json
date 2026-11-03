@@ -2,10 +2,107 @@
  "id": "mcguffey-first-reader-t0-035",
  "band": "T0",
  "force": [
-  "details.fuzzy-match@T0",
   "details.distractors@T0"
  ],
- "previous": [],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.fuzzy-match@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence says the man fed the hen and the duck. The answer can say the same idea in other words."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.fuzzy-match@T0",
+      "prompt": "What did the man do for the hen and duck?",
+      "answer": "Gave them food",
+      "lures": [
+       [
+        "Gave them a bath",
+        "plausible"
+       ],
+       [
+        "Took them home",
+        "plausible"
+       ],
+       [
+        "Chased them away",
+        "opposite"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says the man fed the black hen and the fat duck, which means he gave them food."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "The single short sentence is simple and suits grade 1 readers.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Gave them food",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Took them home",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Chased them away",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "Gave them a bath",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "'Fed' is paraphrased as 'Gave them food', which fits a fuzzy-match detail skill. Only one choice is supported by the text; the other choices are plausible but not stated."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-first-reader-t0-035#0",
+     "choice": "Gave them food",
+     "confidence": 0.5,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -13,59 +110,73 @@
   },
   "skills": [
    {
-    "skill": "details.fuzzy-match@T0",
+    "skill": "details.distractors@T0",
     "evidence": [
      "s1"
     ],
-    "why": "The sentence says the man fed the hen and the duck. The answer can say the same idea in other words."
+    "why": "Distinguish the stated detail from similar choices or other words in the sentence."
    }
   ],
   "questions": [
    {
-    "skill": "details.fuzzy-match@T0",
-    "prompt": "What did the man do for the hen and duck?",
-    "answer": "Gave them food",
+    "skill": "details.distractors@T0",
+    "prompt": "Which bird is black?",
+    "answer": "the hen",
     "lures": [
      [
-      "Gave them a bath",
+      "the duck",
+      "word-match"
+     ],
+     [
+      "the goose",
       "plausible"
      ],
      [
-      "Took them home",
+      "the crow",
       "plausible"
-     ],
-     [
-      "Chased them away",
-      "opposite"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The sentence says the man fed the black hen and the fat duck, which means he gave them food."
+    "explain": "The man fed the black hen and the fat duck."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
-   "effort": "low"
+   "model": "codex-session",
+   "method": "in-session authoring and child-level review"
   },
   "reviewer": {
-   "model": "sonnet",
-   "effort": "low"
+   "model": "codex-session",
+   "method": "in-session author review; not independent or blind"
   }
  },
+ "provenance": {
+  "task": "T0 distractor top-up",
+  "sourceCheck": "Exact sentence verified against the local corpus raw text.",
+  "independentReview": {
+   "status": "not-run",
+   "reason": "Claude CLI was not logged in; Codex CLI could not initialize in the filesystem sandbox."
+  },
+  "noPassageCheck": {
+   "status": "not-run",
+   "reason": "CLI model stages unavailable. No blind choice or confidence has been fabricated."
+  },
+  "lureTypeReview": "Source-word traps use word-match; other plausible people or objects are not labeled as near synonyms. Scope, negation and partially correct choices are labeled explicitly."
+ },
  "review": {
+  "mode": "in-session author review; not independent or blind",
   "appropriate": true,
-  "appropriateNote": "The single short sentence is simple and suits grade 1 readers.",
+  "appropriateNote": "Read as a six- to seven-year-old: one short corpus sentence, modern word senses, no violence or frightening content.",
   "questions": [
    {
     "n": 1,
-    "choice": "Gave them food",
+    "choice": "the hen",
     "evidence": [
      "s1"
     ],
@@ -74,32 +185,41 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Took them home",
+      "choice": "the duck",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Chased them away",
+      "choice": "the goose",
       "obviousWithoutReading": false
      },
      {
-      "choice": "Gave them a bath",
+      "choice": "the crow",
       "obviousWithoutReading": false
      }
     ],
-    "note": "'Fed' is paraphrased as 'Gave them food', which fits a fuzzy-match detail skill. Only one choice is supported by the text; the other choices are plausible but not stated."
+    "wordSense": [
+     {
+      "choice": "the hen",
+      "supported": true
+     },
+     {
+      "choice": "the duck",
+      "supported": false
+     },
+     {
+      "choice": "the goose",
+      "supported": false
+     },
+     {
+      "choice": "the crow",
+      "supported": false
+     }
+    ],
+    "wordSenseNote": "Black describes the hen, while fat describes the duck. Crow and goose are not named.",
+    "note": "Black describes the hen, while fat describes the duck. Crow and goose are not named."
    }
   ]
  },
- "done": true,
- "noPassage": [
-  {
-   "id": "mcguffey-first-reader-t0-035#0",
-   "choice": "Gave them food",
-   "confidence": 0.5,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  }
- ]
+ "wordSensePolicy": 1,
+ "done": true
 }

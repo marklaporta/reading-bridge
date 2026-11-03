@@ -4,7 +4,105 @@
  "force": [
   "details.distractors@T0"
  ],
- "previous": [],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.distractors@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence names two people and two tools, so a reader must match Ned to the ax and not to the saw or to John."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.distractors@T0",
+      "prompt": "What does Ned have?",
+      "answer": "an ax",
+      "lures": [
+       [
+        "a saw",
+        "other-character"
+       ],
+       [
+        "John has",
+        "other-character"
+       ],
+       [
+        "a hat",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says John has a saw, and Ned has an ax."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Simple one-sentence text and a clear question suited to grade 1.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "an ax",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "a hat",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "a saw",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "John has",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "Only 'an ax' is correct; the saw belongs to John. 'John has' is a sentence fragment, not an item, so it is clearly a different kind of answer and is easy to rule out without reading. 'a hat' is plausible without the text."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t0-111#0",
+     "choice": "a hat",
+     "confidence": 0.25,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -16,25 +114,25 @@
     "evidence": [
      "s1"
     ],
-    "why": "The sentence names two people and two tools, so a reader must match Ned to the ax and not to the saw or to John."
+    "why": "Distinguish the stated detail from similar choices or other words in the sentence."
    }
   ],
   "questions": [
    {
     "skill": "details.distractors@T0",
-    "prompt": "What does Ned have?",
-    "answer": "an ax",
+    "prompt": "Who has a saw?",
+    "answer": "John",
     "lures": [
      [
-      "a saw",
-      "other-character"
+      "Ned",
+      "word-match"
      ],
      [
-      "John has",
-      "other-character"
+      "Tom",
+      "plausible"
      ],
      [
-      "a hat",
+      "Nat",
       "plausible"
      ]
     ],
@@ -42,29 +140,43 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The sentence says John has a saw, and Ned has an ax."
+    "explain": "John has a saw, and Ned has an ax."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
-   "effort": "low"
+   "model": "codex-session",
+   "method": "in-session authoring and child-level review"
   },
   "reviewer": {
-   "model": "sonnet",
-   "effort": "low"
+   "model": "codex-session",
+   "method": "in-session author review; not independent or blind"
   }
  },
+ "provenance": {
+  "task": "T0 distractor top-up",
+  "sourceCheck": "Exact sentence verified against the local corpus raw text.",
+  "independentReview": {
+   "status": "not-run",
+   "reason": "Claude CLI was not logged in; Codex CLI could not initialize in the filesystem sandbox."
+  },
+  "noPassageCheck": {
+   "status": "not-run",
+   "reason": "CLI model stages unavailable. No blind choice or confidence has been fabricated."
+  },
+  "lureTypeReview": "Source-word traps use word-match; other plausible people or objects are not labeled as near synonyms. Scope, negation and partially correct choices are labeled explicitly."
+ },
  "review": {
+  "mode": "in-session author review; not independent or blind",
   "appropriate": true,
-  "appropriateNote": "Simple one-sentence text and a clear question suited to grade 1.",
+  "appropriateNote": "Read as a six- to seven-year-old: one short corpus sentence, modern word senses, no violence or frightening content.",
   "questions": [
    {
     "n": 1,
-    "choice": "an ax",
+    "choice": "John",
     "evidence": [
      "s1"
     ],
@@ -73,32 +185,41 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "a hat",
+      "choice": "Ned",
       "obviousWithoutReading": false
      },
      {
-      "choice": "a saw",
+      "choice": "Tom",
       "obviousWithoutReading": false
      },
      {
-      "choice": "John has",
-      "obviousWithoutReading": true
+      "choice": "Nat",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "Only 'an ax' is correct; the saw belongs to John. 'John has' is a sentence fragment, not an item, so it is clearly a different kind of answer and is easy to rule out without reading. 'a hat' is plausible without the text."
+    "wordSense": [
+     {
+      "choice": "John",
+      "supported": true
+     },
+     {
+      "choice": "Ned",
+      "supported": false
+     },
+     {
+      "choice": "Tom",
+      "supported": false
+     },
+     {
+      "choice": "Nat",
+      "supported": false
+     }
+    ],
+    "wordSenseNote": "John has the saw; Ned has the ax. The passage describes tools, without any threat or harm.",
+    "note": "John has the saw; Ned has the ax. The passage describes tools, without any threat or harm."
    }
   ]
  },
- "done": true,
- "noPassage": [
-  {
-   "id": "mcguffey-eclectic-primer-t0-111#0",
-   "choice": "a hat",
-   "confidence": 0.25,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  }
- ]
+ "wordSensePolicy": 1,
+ "done": true
 }

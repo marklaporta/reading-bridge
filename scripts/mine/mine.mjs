@@ -356,6 +356,34 @@ for (const { c, book, id } of extrasT2) {
   stats.T2.kept++;
 }
 
+// Hand-selected extra T0 sentences use the same cutter and band checks. Stable
+// named ids keep both the existing numbered passages and their work files intact.
+const topUpFile = path.join(repoDir, 'scripts/mine/t0-topup.json');
+const topUps = fs.existsSync(topUpFile) ? JSON.parse(fs.readFileSync(topUpFile, 'utf8')) : [];
+for (const { id, book: slug, text } of topUps) {
+  const book = books.find((b) => b.slug === slug);
+  if (!book || !id.startsWith(`${slug}-t0-topup-`)) throw new Error(`Invalid T0 top-up source: ${id}`);
+  if (!cleaned.has(slug)) cleaned.set(slug, clean(fs.readFileSync(path.join(corpusDir, book.file), 'utf8'), book.wordCount < SHORT_DOC_WORDS));
+  const c = candidates('T0', cleaned.get(slug), slug).find((c) => c.paragraphs.flat().join(' ') === text);
+  if (!c) throw new Error(`T0 top-up is not a whole corpus sentence: ${id}`);
+  const why = reject('T0', slug, c.paragraphs.flat(), c.chapter);
+  if (why) throw new Error(`T0 top-up ${id}: ${why}`);
+  if (byBand.T0.some((p) => p.id === id || p.paragraphs.flat().join(' ') === text)) throw new Error(`Duplicate T0 top-up: ${id}`);
+  byBand.T0.push({
+    id, band: 'T0', book: slug, title: book.title, author: book.author, gutenbergId: book.gutenbergId,
+    sourceUrl: `https://www.gutenberg.org/ebooks/${book.gutenbergId}`, bookBand: book.band, chapter: c.chapter || undefined,
+    paragraphs: c.paragraphs, ...readability(c.paragraphs.flat()), edits: c.edits,
+    screen: { keyword: 'pass', model: 'pending' }, affordances: 'pending', topUp: true,
+  });
+  const s = stats.T0.books[slug] ??= { candidates: 0, passed: 0, kept: 0 };
+  s.candidates++;
+  s.passed++;
+  s.kept++;
+  stats.T0.candidates++;
+  stats.T0.kept++;
+}
+stats.T0.topUps = topUps.length;
+
 for (const [slug, x] of Object.entries(EXTRA)) {
   const book = books.find((b) => b.slug === slug);
   const raw = fs.readFileSync(path.join(corpusDir, book.file), 'utf8').replace(/\r/g, '').split(/\n\s*\n/).map((b) => b.split('\n').map((l) => l.trim()).join(' ').replace(/\s+/g, ' ').trim());

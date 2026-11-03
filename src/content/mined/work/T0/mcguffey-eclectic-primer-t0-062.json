@@ -2,23 +2,144 @@
  "id": "mcguffey-eclectic-primer-t0-062",
  "band": "T0",
  "force": [
-  "characters.who-feels@T0"
+  "details.distractors@T0"
  ],
- "previous": [],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [],
+    "questions": []
+   },
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    }
+   }
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "details.distractors@T0",
+    "evidence": [
+     "s1"
+    ],
+    "why": "Distinguish the stated detail from similar choices or other words in the sentence."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "details.distractors@T0",
+    "prompt": "Who is kind to Ann?",
+    "answer": "Sue",
+    "lures": [
+     [
+      "Ann",
+      "word-match"
+     ],
+     [
+      "Mary",
+      "plausible"
+     ],
+     [
+      "Nell",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1"
+    ],
+    "kind": "stated",
+    "explain": "Sue is kind to Ann."
+   }
+  ]
  },
- "graphVersion": 2,
+ "vocabPolicy": 1,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
-   "effort": "low"
+   "model": "codex-session",
+   "method": "in-session authoring and child-level review"
+  },
+  "reviewer": {
+   "model": "codex-session",
+   "method": "in-session author review; not independent or blind"
   }
  },
+ "provenance": {
+  "task": "T0 distractor top-up",
+  "sourceCheck": "Exact sentence verified against the local corpus raw text.",
+  "independentReview": {
+   "status": "not-run",
+   "reason": "Claude CLI was not logged in; Codex CLI could not initialize in the filesystem sandbox."
+  },
+  "noPassageCheck": {
+   "status": "not-run",
+   "reason": "CLI model stages unavailable. No blind choice or confidence has been fabricated."
+  },
+  "lureTypeReview": "Source-word traps use word-match; other plausible people or objects are not labeled as near synonyms. Scope, negation and partially correct choices are labeled explicitly."
+ },
+ "review": {
+  "mode": "in-session author review; not independent or blind",
+  "appropriate": true,
+  "appropriateNote": "Read as a six- to seven-year-old: one short corpus sentence, modern word senses, no violence or frightening content.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Sue",
+    "evidence": [
+     "s1"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": true,
+    "lures": [
+     {
+      "choice": "Ann",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Mary",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "Nell",
+      "obviousWithoutReading": false
+     }
+    ],
+    "wordSense": [
+     {
+      "choice": "Sue",
+      "supported": true
+     },
+     {
+      "choice": "Ann",
+      "supported": false
+     },
+     {
+      "choice": "Mary",
+      "supported": false
+     },
+     {
+      "choice": "Nell",
+      "supported": false
+     }
+    ],
+    "wordSenseNote": "Kind means caring here. Sue gives the kindness and Ann receives it.",
+    "note": "Kind means caring here. Sue gives the kindness and Ann receives it."
+   }
+  ]
+ },
+ "wordSensePolicy": 1,
  "done": true
 }

@@ -2,7 +2,6 @@
  "id": "mcguffey-eclectic-primer-t0-074",
  "band": "T0",
  "force": [
-  "details.fuzzy-match@T0",
   "details.distractors@T0"
  ],
  "previous": [
@@ -520,6 +519,103 @@
    },
    "graphVersion": 2,
    "vocabPolicy": 1
+  },
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.distractors@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The sentence names Sue, Mary, the doll, and loving, and it says who will let Mary hold the doll, so wrong choices can be taken from the sentence and only careful reading picks Sue."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.distractors@T0",
+      "prompt": "Who will let Mary hold the doll?",
+      "answer": "Sue",
+      "lures": [
+       [
+        "Mary",
+        "reversed"
+       ],
+       [
+        "doll",
+        "other-character"
+       ],
+       [
+        "loves",
+        "other-character"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says Sue will let her hold the doll, so Sue is the one who lets Mary hold it."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "One-sentence text with simple words, suitable for grade 1.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "Sue",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Mary",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "doll",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "loves",
+        "obviousWithoutReading": true
+       }
+      ],
+      "note": "Sue is the only person who lets Mary hold the doll. Mary is a plausible name distractor because she appears in the question. 'doll' and 'loves' are not people, so they are the wrong kind of answer to a 'Who' question."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t0-074#0",
+     "choice": "Sue",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
   }
  ],
  "writer": {
@@ -533,55 +629,69 @@
     "evidence": [
      "s1"
     ],
-    "why": "The sentence names Sue, Mary, the doll, and loving, and it says who will let Mary hold the doll, so wrong choices can be taken from the sentence and only careful reading picks Sue."
+    "why": "Distinguish the stated detail from similar choices or other words in the sentence."
    }
   ],
   "questions": [
    {
     "skill": "details.distractors@T0",
-    "prompt": "Who will let Mary hold the doll?",
-    "answer": "Sue",
+    "prompt": "Who will get to hold the doll?",
+    "answer": "Mary",
     "lures": [
      [
-      "Mary",
-      "reversed"
+      "Sue",
+      "word-match"
      ],
      [
-      "doll",
-      "other-character"
+      "Ann",
+      "plausible"
      ],
      [
-      "loves",
-      "other-character"
+      "Nell",
+      "plausible"
      ]
     ],
     "evidence": [
      "s1"
     ],
     "kind": "stated",
-    "explain": "The sentence says Sue will let her hold the doll, so Sue is the one who lets Mary hold it."
+    "explain": "Sue will let Mary hold the doll."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
-   "effort": "low"
+   "model": "codex-session",
+   "method": "in-session authoring and child-level review"
   },
   "reviewer": {
-   "model": "sonnet",
-   "effort": "low"
+   "model": "codex-session",
+   "method": "in-session author review; not independent or blind"
   }
  },
+ "provenance": {
+  "task": "T0 distractor top-up",
+  "sourceCheck": "Exact sentence verified against the local corpus raw text.",
+  "independentReview": {
+   "status": "not-run",
+   "reason": "Claude CLI was not logged in; Codex CLI could not initialize in the filesystem sandbox."
+  },
+  "noPassageCheck": {
+   "status": "not-run",
+   "reason": "CLI model stages unavailable. No blind choice or confidence has been fabricated."
+  },
+  "lureTypeReview": "Source-word traps use word-match; other plausible people or objects are not labeled as near synonyms. Scope, negation and partially correct choices are labeled explicitly."
+ },
  "review": {
+  "mode": "in-session author review; not independent or blind",
   "appropriate": true,
-  "appropriateNote": "One-sentence text with simple words, suitable for grade 1.",
+  "appropriateNote": "Read as a six- to seven-year-old: one short corpus sentence, modern word senses, no violence or frightening content.",
   "questions": [
    {
     "n": 1,
-    "choice": "Sue",
+    "choice": "Mary",
     "evidence": [
      "s1"
     ],
@@ -590,32 +700,41 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Mary",
+      "choice": "Sue",
       "obviousWithoutReading": false
      },
      {
-      "choice": "doll",
-      "obviousWithoutReading": true
+      "choice": "Ann",
+      "obviousWithoutReading": false
      },
      {
-      "choice": "loves",
-      "obviousWithoutReading": true
+      "choice": "Nell",
+      "obviousWithoutReading": false
      }
     ],
-    "note": "Sue is the only person who lets Mary hold the doll. Mary is a plausible name distractor because she appears in the question. 'doll' and 'loves' are not people, so they are the wrong kind of answer to a 'Who' question."
+    "wordSense": [
+     {
+      "choice": "Mary",
+      "supported": true
+     },
+     {
+      "choice": "Sue",
+      "supported": false
+     },
+     {
+      "choice": "Ann",
+      "supported": false
+     },
+     {
+      "choice": "Nell",
+      "supported": false
+     }
+    ],
+    "wordSenseNote": "Sue will let Mary hold the doll. The other choices are not the detail asked for.",
+    "note": "Sue will let Mary hold the doll. The other choices are not the detail asked for."
    }
   ]
  },
- "done": true,
- "noPassage": [
-  {
-   "id": "mcguffey-eclectic-primer-t0-074#0",
-   "choice": "Sue",
-   "confidence": 0.6,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  }
- ]
+ "wordSensePolicy": 1,
+ "done": true
 }

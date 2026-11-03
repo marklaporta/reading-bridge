@@ -164,38 +164,63 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `mcguffey-eclectic-primer-t0-002` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | Lesson 1 | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-007` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON III. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-011` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON IV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-eclectic-primer-t0-015` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON V.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-025` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON VI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-028` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON VII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-eclectic-primer-t0-031` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON VII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-032` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON VII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-eclectic-primer-t0-033` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON VIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-035` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON IX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-036` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON X.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-042` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON X.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-eclectic-primer-t0-043` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON X.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-046` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON X.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-eclectic-primer-t0-047` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON X.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-eclectic-primer-t0-048` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON X.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-049` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XI | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-050` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XI | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-eclectic-primer-t0-053` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-eclectic-primer-t0-055` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-056` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-eclectic-primer-t0-062` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XVI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-070` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XIX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-eclectic-primer-t0-073` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XX.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-eclectic-primer-t0-074` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XX.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-077` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XX.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-080` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-eclectic-primer-t0-088` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-eclectic-primer-t0-111` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXXI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-112` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXXII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-eclectic-primer-t0-116` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXXIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-119` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXXV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-123` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXXV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-126` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXXVII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-eclectic-primer-t0-134` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XLIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-140` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XLVII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-143` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON L. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t0-147` | T0 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON LI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-first-reader-t0-005` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON III. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t0-006` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON IV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t0-007` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON IV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-008` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON IV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-012` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON VII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-015` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON VIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t0-017` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON IX. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t0-018` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON IX. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t0-020` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON IX. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-024` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | I to i y v o | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-026` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | I to i y v o | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t0-031` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-033` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t0-035` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-037` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-039` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-040` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t0-043` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XVI. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-044` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XVI. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t0-046` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XVI. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-047` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XVI. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t0-048` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XVI. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-050` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XIX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-058` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-061` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
@@ -203,11 +228,14 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `mcguffey-first-reader-t0-065` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-071` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-072` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t0-073` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-078` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXIX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t0-082` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXXI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-083` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXXI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-088` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXXII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-089` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXXII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-105` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XLVI. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t0-109` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XLVII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-112` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XLVIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-116` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON L. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-120` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | corrected final punctuation on a direct question: period → question mark |
@@ -216,6 +244,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `mcguffey-first-reader-t0-130` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LXI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t0-134` | T0 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LXIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-second-reader-t0-005` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | EVENING AT HOME. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
+| `mcguffey-second-reader-t0-008` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | EVENING AT HOME. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-009` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | EVENING AT HOME. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-010` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | EVENING AT HOME. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-011` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | BUBBLES. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
@@ -226,8 +255,10 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `mcguffey-second-reader-t0-031` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | SAM AND HARRY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-034` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | THE BOAT UPSET. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-040` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | THE BEAR AND THE CHILDREN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
+| `mcguffey-second-reader-t0-041` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | MAMMA'S PRESENT. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-042` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | MAMMA'S PRESENT. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-043` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | MARY'S STORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
+| `mcguffey-second-reader-t0-044` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | MARY'S STORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-047` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | RALPH WICK. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-058` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | THE STORY TELLER (CONCLUDED) | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
 | `mcguffey-second-reader-t0-066` | T0 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | A GOOD OLD MAN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
@@ -241,6 +272,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `tale-of-benjamin-bunny-t0-003` | T0 | *The Tale of Benjamin Bunny*, Beatrix Potter | FROM OLD MR. BUNNY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14407) | none |
 | `tale-of-jemima-puddle-duck-t0-001` | T0 | *The Tale of Jemima Puddle-Duck*, Beatrix Potter | A FARMYARD TALE FOR RALPH AND BETSY | [Project Gutenberg](https://www.gutenberg.org/ebooks/14814) | none |
 | `tale-of-mrs-tiggy-winkle-t0-001` | T0 | *The Tale of Mrs. Tiggy-Winkle*, Beatrix Potter | THE REAL LITTLE LUCIE OF NEWLANDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/15137) | none |
+| `tale-of-mrs-tiggy-winkle-t0-002` | T0 | *The Tale of Mrs. Tiggy-Winkle*, Beatrix Potter | THE REAL LITTLE LUCIE OF NEWLANDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/15137) | none |
 | `tale-of-tom-kitten-t0-001` | T0 | *The Tale of Tom Kitten*, Beatrix Potter | DEDICATED TO ALL PICKLES, --ESPECIALLY TO THOSE THAT GET UPON MY GARDEN WALL | [Project Gutenberg](https://www.gutenberg.org/ebooks/14837) | removed an illustration-dependent parenthesis: (this one is Moppet) |
 | `tale-of-tom-kitten-t0-003` | T0 | *The Tale of Tom Kitten*, Beatrix Potter | DEDICATED TO ALL PICKLES, --ESPECIALLY TO THOSE THAT GET UPON MY GARDEN WALL | [Project Gutenberg](https://www.gutenberg.org/ebooks/14837) | none |
 | `tale-of-tom-kitten-t0-004` | T0 | *The Tale of Tom Kitten*, Beatrix Potter | DEDICATED TO ALL PICKLES, --ESPECIALLY TO THOSE THAT GET UPON MY GARDEN WALL | [Project Gutenberg](https://www.gutenberg.org/ebooks/14837) | none |
@@ -260,6 +292,41 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `aesop-for-children-t0-104` | T0 | *The Aesop for Children*, Aesop | THE CAT AND THE OLD RAT | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t0-115` | T0 | *The Aesop for Children*, Aesop | THE NORTH WIND AND THE SUN | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t0-118` | T0 | *The Aesop for Children*, Aesop | THE COCK AND THE FOX | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `burgess-animal-book-t0-topup-fba4632cc8` | T0 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XII A Lumberman and Engineer | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
+| `burgess-bird-book-t0-topup-166d53200a` | T0 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t0-topup-b22b49ef3d` | T0 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-bird-book-t0-topup-6bb18f699f` | T0 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `fifty-famous-people-t0-topup-40efa95b7c` | T0 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE BOY AND THE WOLF | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-people-t0-topup-7e70ed2757` | T0 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | OUR FIRST GREAT PAINTER | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-people-t0-topup-e9820f4dd1` | T0 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | WHICH WAS THE KING? | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-stories-retold-t0-topup-38ee7569a2` | T0 | *Fifty Famous Stories Retold*, James Baldwin | THE WHITE SHIP. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
+| `mcguffey-third-reader-t0-topup-53b240a942` | T0 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | CASTLE-BUILDING. (CONCLUDED) | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | none |
+| `old-mother-west-wind-t0-topup-61dbb96b3c` | T0 | *Old Mother West Wind*, Thornton W. Burgess | CHAPTER VI REDDY FOX GOES FISHING | [Project Gutenberg](https://www.gutenberg.org/ebooks/2557) | none |
+| `old-mother-west-wind-t0-topup-468ea2d625` | T0 | *Old Mother West Wind*, Thornton W. Burgess | CHAPTER IX PETER RABBIT PLAYS A JOKE | [Project Gutenberg](https://www.gutenberg.org/ebooks/2557) | none |
+| `old-mother-west-wind-t0-topup-fda082203b` | T0 | *Old Mother West Wind*, Thornton W. Burgess | CHAPTER XVI SPOTTY THE TURTLE WINS A RACE | [Project Gutenberg](https://www.gutenberg.org/ebooks/2557) | none |
+| `winnie-the-pooh-t0-topup-22f7e9940f` | T0 | *Winnie-the-Pooh*, A. A. Milne | IN WHICH EEYORE HAS A BIRTHDAY AND GETS TWO PRESENTS | [Project Gutenberg](https://www.gutenberg.org/ebooks/67098) | none |
+| `grimms-fairy-tales-t0-topup-1bdcfc37ac` | T0 | *Grimms' Fairy Tales*, Jacob Grimm | CLEVER HANS | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
+| `grimms-fairy-tales-t0-topup-68b8fbce29` | T0 | *Grimms' Fairy Tales*, Jacob Grimm | CLEVER HANS | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
+| `anne-of-green-gables-t0-topup-c243fafa13` | T0 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER IV. Morning at Green Gables | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
+| `anne-of-green-gables-t0-topup-44e528bc52` | T0 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XI. Anne’s Impressions of Sunday-school | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
+| `anne-of-green-gables-t0-topup-59c5574609` | T0 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XVI. Diana Is Invited to Tea with Tragic Results | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
+| `around-the-world-in-eighty-days-t0-topup-a3658e0c63` | T0 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XXVI. IN WHICH PHILEAS FOGG AND PARTY TRAVEL BY THE PACIFIC RAILROAD | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
+| `little-women-t0-topup-106e11dddf` | T0 | *Little Women*, Louisa May Alcott | CHAPTER THIRTY CONSEQUENCES | [Project Gutenberg](https://www.gutenberg.org/ebooks/514) | none |
+| `jacob-s-room-t0-topup-f853736d54` | T0 | *Jacob's Room*, Virginia Woolf | CHAPTER THREE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5670) | modern spelling: any one → anyone |
+| `merry-adventures-of-robin-hood-t0-topup-ba23bdc9a5` | T0 | *The Merry Adventures of Robin Hood*, Howard Pyle | THE LOVING YOUTH AND THE SCORNFUL MAID | [Project Gutenberg](https://www.gutenberg.org/ebooks/10148) | none |
+| `a-little-princess-t0-topup-98c412d5c4` | T0 | *A Little Princess*, Frances Hodgson Burnett | MISS MINCHIN, | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
+| `burgess-animal-book-t0-topup-4ee0b3f35f` | T0 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XXXVII Thunderfoot, Fleetfoot and Longcoat | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
+| `burgess-animal-book-t0-topup-3b6c2e0847` | T0 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XXIX Yowler and His Cousin Tufty | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | modern spelling: any one → anyone |
+| `burgess-bird-book-t0-topup-c08587e805` | T0 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `anne-of-green-gables-t0-topup-32d2510dfe` | T0 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXV. Matthew Insists on Puffed Sleeves | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
+| `middlemarch-t0-topup-b78685504f` | T0 | *Middlemarch*, George Eliot | CHAPTER LIX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/145) | none |
+| `old-granny-fox-t0-topup-fb2962fb2d` | T0 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XXVII Prickly Porky Takes A Sun Bath | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
+| `grimms-fairy-tales-t0-topup-190521c27e` | T0 | *Grimms' Fairy Tales*, Jacob Grimm | THE ELVES AND THE SHOEMAKER | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
+| `black-beauty-t0-topup-601b102cfc` | T0 | *Black Beauty*, Anna Sewell | Part II | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
+| `peter-pan-t0-topup-de6c931a1c` | T0 | *Peter Pan*, J. M. Barrie | Chapter III. COME AWAY, COME AWAY! | [Project Gutenberg](https://www.gutenberg.org/ebooks/16) | none |
+| `burgess-animal-book-t0-topup-d7a84edbc4` | T0 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XII A Lumberman and Engineer | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
+| `burgess-animal-book-t0-topup-c02264847c` | T0 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER II Peter and Jumper go to School | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
+| `five-children-and-it-t0-topup-d889a3a0e6` | T0 | *Five Children and It*, E. Nesbit | CHAPTER 8 BIGGER THAN THE BAKER'S BOY | [Project Gutenberg](https://www.gutenberg.org/ebooks/778) | none |
 | `mcguffey-eclectic-primer-t1-001` | T1 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t1-004` | T1 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXXI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t1-008` | T1 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XLV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |

@@ -4,7 +4,105 @@
  "force": [
   "details.distractors@T0"
  ],
- "previous": [],
+ "previous": [
+  {
+   "writer": {
+    "screen": {
+     "ok": true,
+     "issues": []
+    },
+    "skills": [
+     {
+      "skill": "details.distractors@T0",
+      "evidence": [
+       "s1"
+      ],
+      "why": "The one sentence names two people and two actions, so a reader must find which action belongs to Nat and not Ann."
+     }
+    ],
+    "questions": [
+     {
+      "skill": "details.distractors@T0",
+      "prompt": "What did Nat do?",
+      "answer": "ran",
+      "lures": [
+       [
+        "Ann",
+        "other-character"
+       ],
+       [
+        "sat",
+        "other-character"
+       ],
+       [
+        "walked",
+        "plausible"
+       ]
+      ],
+      "evidence": [
+       "s1"
+      ],
+      "kind": "stated",
+      "explain": "The sentence says Ann sat and Nat ran, so Nat is the one who ran."
+     }
+    ]
+   },
+   "vocabPolicy": 1,
+   "graphVersion": 2,
+   "models": {
+    "writer": {
+     "model": "haiku",
+     "effort": "low"
+    },
+    "reviewer": {
+     "model": "sonnet",
+     "effort": "low"
+    }
+   },
+   "review": {
+    "appropriate": true,
+    "appropriateNote": "Text is very short and simple, suitable for grade 1.",
+    "questions": [
+     {
+      "n": 1,
+      "choice": "ran",
+      "evidence": [
+       "s1"
+      ],
+      "oneAnswer": true,
+      "levelOk": true,
+      "skillOk": true,
+      "lures": [
+       {
+        "choice": "Ann",
+        "obviousWithoutReading": true
+       },
+       {
+        "choice": "sat",
+        "obviousWithoutReading": false
+       },
+       {
+        "choice": "walked",
+        "obviousWithoutReading": false
+       }
+      ],
+      "note": "Nat ran; Ann sat is the distractor action. 'Ann' is a name, a different kind of answer to 'What did Nat do?', so it is obviously wrong. 'walked' is plausible without reading but not in the text. Only one answer is supported."
+     }
+    ]
+   },
+   "noPassage": [
+    {
+     "id": "mcguffey-eclectic-primer-t0-015#0",
+     "choice": "ran",
+     "confidence": 0.6,
+     "model": {
+      "model": "haiku",
+      "effort": "low"
+     }
+    }
+   ]
+  }
+ ],
  "writer": {
   "screen": {
    "ok": true,
@@ -16,25 +114,25 @@
     "evidence": [
      "s1"
     ],
-    "why": "The one sentence names two people and two actions, so a reader must find which action belongs to Nat and not Ann."
+    "why": "Distinguish the stated detail from similar choices or other words in the sentence."
    }
   ],
   "questions": [
    {
     "skill": "details.distractors@T0",
-    "prompt": "What did Nat do?",
-    "answer": "ran",
+    "prompt": "Who ran?",
+    "answer": "Nat",
     "lures": [
      [
       "Ann",
-      "other-character"
+      "word-match"
      ],
      [
-      "sat",
-      "other-character"
+      "Ann and Nat",
+      "word-match"
      ],
      [
-      "walked",
+      "No one",
       "plausible"
      ]
     ],
@@ -42,29 +140,43 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "The sentence says Ann sat and Nat ran, so Nat is the one who ran."
+    "explain": "Ann sat, and Nat ran."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "haiku",
-   "effort": "low"
+   "model": "codex-session",
+   "method": "in-session authoring and child-level review"
   },
   "reviewer": {
-   "model": "sonnet",
-   "effort": "low"
+   "model": "codex-session",
+   "method": "in-session author review; not independent or blind"
   }
  },
+ "provenance": {
+  "task": "T0 distractor top-up",
+  "sourceCheck": "Exact sentence verified against the local corpus raw text.",
+  "independentReview": {
+   "status": "not-run",
+   "reason": "Claude CLI was not logged in; Codex CLI could not initialize in the filesystem sandbox."
+  },
+  "noPassageCheck": {
+   "status": "not-run",
+   "reason": "CLI model stages unavailable. No blind choice or confidence has been fabricated."
+  },
+  "lureTypeReview": "Source-word traps use word-match; other plausible people or objects are not labeled as near synonyms. Scope, negation and partially correct choices are labeled explicitly."
+ },
  "review": {
+  "mode": "in-session author review; not independent or blind",
   "appropriate": true,
-  "appropriateNote": "Text is very short and simple, suitable for grade 1.",
+  "appropriateNote": "Read as a six- to seven-year-old: one short corpus sentence, modern word senses, no violence or frightening content.",
   "questions": [
    {
     "n": 1,
-    "choice": "ran",
+    "choice": "Nat",
     "evidence": [
      "s1"
     ],
@@ -74,31 +186,40 @@
     "lures": [
      {
       "choice": "Ann",
-      "obviousWithoutReading": true
-     },
-     {
-      "choice": "sat",
       "obviousWithoutReading": false
      },
      {
-      "choice": "walked",
+      "choice": "Ann and Nat",
+      "obviousWithoutReading": false
+     },
+     {
+      "choice": "No one",
       "obviousWithoutReading": false
      }
     ],
-    "note": "Nat ran; Ann sat is the distractor action. 'Ann' is a name, a different kind of answer to 'What did Nat do?', so it is obviously wrong. 'walked' is plausible without reading but not in the text. Only one answer is supported."
+    "wordSense": [
+     {
+      "choice": "Nat",
+      "supported": true
+     },
+     {
+      "choice": "Ann",
+      "supported": false
+     },
+     {
+      "choice": "Ann and Nat",
+      "supported": false
+     },
+     {
+      "choice": "No one",
+      "supported": false
+     }
+    ],
+    "wordSenseNote": "Ann sat, and Nat ran. The other choices change the named person, thing, action, direction, or detail; they are not supported by this sentence.",
+    "note": "Ann sat, and Nat ran. The other choices change the named person, thing, action, direction, or detail; they are not supported by this sentence."
    }
   ]
  },
- "done": true,
- "noPassage": [
-  {
-   "id": "mcguffey-eclectic-primer-t0-015#0",
-   "choice": "ran",
-   "confidence": 0.6,
-   "model": {
-    "model": "haiku",
-    "effort": "low"
-   }
-  }
- ]
+ "wordSensePolicy": 1,
+ "done": true
 }
