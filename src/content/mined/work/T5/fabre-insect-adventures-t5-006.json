@@ -510,29 +510,27 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s11",
-     "s12",
-     "s13"
+     "s11"
     ],
-    "why": "The author says he is watching the Bee colony, so the passage is a firsthand account, and a question can ask how he knows what the Gnats do."
+    "why": "The author explicitly identifies the account as based on personal observation."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the author know what the Gnats do near the Bees' burrows?",
-    "answer": "He watches a Bee colony himself and sees it",
+    "prompt": "How does the author know about the Gnats in this Bee colony?",
+    "answer": "By personally watching the Gnats in the Bee colony.",
     "lures": [
      [
-      "He reads what other scientists have written about it",
-      "reversed"
+      "By watching the burrows but only guessing what Gnats do.",
+      "half-right"
      ],
      [
-      "Beekeepers who work nearby tell him about it",
-      "plausible"
+      "By watching Gnats only while the Bees are away harvesting.",
+      "half-right"
      ],
      [
-      "He guesses it from how the Gnat looks",
+      "By reading another observer's account of Gnats in a colony.",
       "plausible"
      ]
     ],
@@ -540,29 +538,124 @@
      "s11"
     ],
     "kind": "stated",
-    "explain": "The author says he is watching the colony of Bees, so his account is firsthand."
+    "explain": "The author calls it “the colony of Bees I am watching,” identifying a firsthand account."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author know about the Gnats in this Bee colony?",
+    "answer": "By personally watching the Gnats in the Bee colony.",
+    "lures": [
+     [
+      "By reading another observer's account of Gnats in a colony.",
+      "plausible"
+     ],
+     [
+      "By listening to a beekeeper describe Gnats near the burrows.",
+      "plausible"
+     ],
+     [
+      "By hearing a visitor report how Gnats follow the Bees.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s11"
+    ],
+    "kind": "stated",
+    "explain": "The author calls it “the colony of Bees I am watching,” identifying a firsthand account."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "By describing the Gnat’s dark-red eyes and black legs.",
+       "true-irrelevant"
+      ],
+      [
+       "By explaining how the Bee returns with pollen-covered legs.",
+       "true-irrelevant"
+      ],
+      [
+       "By studying every Bee colony where these Gnats live.",
+       "scope"
+      ],
+      [
+       "By watching the burrows but only guessing what Gnats do.",
+       "half-right"
+      ],
+      [
+       "By watching Gnats only while the Bees are away harvesting.",
+       "half-right"
+      ],
+      [
+       "By examining the pollen that Gnats leave near burrows.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "By examining the pollen that Gnats leave near burrows.",
+     "By hearing a visitor report how Gnats follow the Bees.",
+     "By watching the burrows but only guessing what Gnats do.",
+     "By listening to a beekeeper describe Gnats near the burrows.",
+     "By describing the Gnat’s dark-red eyes and black legs.",
+     "By explaining how the Bee returns with pollen-covered legs.",
+     "By watching Gnats only while the Bees are away harvesting.",
+     "By personally watching the Gnats in the Bee colony.",
+     "By studying every Bee colony where these Gnats live.",
+     "By reading another observer's account of Gnats in a colony."
+    ],
+    "probs": [
+     0.015,
+     0.035,
+     0.06,
+     0.035,
+     0.025,
+     0.015,
+     0.045,
+     0.62,
+     0.01,
+     0.14
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question has one supported answer and suitable wording, but it does not directly test the named skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "He watches a Bee colony himself and sees it",
+    "choice": "By personally watching the Gnats in the Bee colony.",
     "evidence": [
      "s11",
      "s12",
@@ -570,34 +663,52 @@
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "He reads what other scientists have written about it",
-      "obviousWithoutReading": false
+      "choice": "By watching the burrows but only guessing what Gnats do.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He guesses it from how the Gnat looks",
-      "obviousWithoutReading": false
+      "choice": "By watching Gnats only while the Bees are away harvesting.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Beekeepers who work nearby tell him about it",
-      "obviousWithoutReading": false
+      "choice": "By reading another observer's account of Gnats in a colony.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "s11 ('the colony of Bees I am watching') shows the author observes the Gnats himself, and s12–s18 describe what he sees as it happens. The text mentions no other scientists, books, or beekeepers. The appearance description (s4–s10) is separate from how he knows their behavior. Weak point: someone who hasn't read the text could guess 'watches it himself', because the other choices are less typical for a nature description. Still, each wrong choice is a real way a writer could learn about animals, so none is obviously wrong."
+    "note": "Sentence s11 explicitly establishes firsthand observation. The question tests how the author obtains information, rather than distinguishing the author's viewpoint from others' viewpoints. Careless readers might mistake waiting near burrows for limited observation or misapply the reference to harvesting."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-006#0",
+   "choice": "By personally watching the Gnats in the Bee colony.",
+   "confidence": 0.61,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-006#0",
-   "choice": "He watches a Bee colony himself and sees it",
-   "confidence": 0.6,
+   "choice": "By personally watching the Gnats in the Bee colony.",
+   "confidence": 0.45,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

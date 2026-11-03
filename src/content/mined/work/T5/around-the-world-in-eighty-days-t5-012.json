@@ -490,47 +490,142 @@
     "evidence": [
      "s13"
     ],
-    "why": "The narrator calls Fix a 'sly rascal' while Fix is comforting Passepartout, so the narrator's view differs from the view Fix presents."
+    "why": "The author's description of Fix is distinct from the comforting words Fix says to Passepartout."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "In sentence 13, the narrator calls Fix a \"sly rascal\" as he tries to comfort Passepartout. What does this show about the narrator's view of Fix?",
-    "answer": "The narrator doubts that Fix is sincere in trying to comfort him",
+    "prompt": "In sentence 13, whose view does the phrase “the sly rascal!” express?",
+    "answer": "The author's view of Fix.",
     "lures": [
      [
-      "The narrator thinks Fix is a kind friend to Passepartout",
-      "opposite"
+      "Passepartout's own view of Fix.",
+      "reversed"
      ],
      [
-      "The narrator believes Mr. Fogg can still catch the next boat",
-      "reported"
+      "Fix's own view of Passepartout.",
+      "reversed"
      ],
      [
-      "The narrator thinks Fix is as worried about the delay as Passepartout",
-      "close"
+      "Fix's own view of himself.",
+      "reversed"
      ]
     ],
     "evidence": [
      "s13"
     ],
-    "kind": "inferred",
-    "explain": "The words 'the sly rascal' are the narrator's own comment, which suggests Fix's comforting words are not honest, even though Fix presents them as kindness."
+    "kind": "stated",
+    "explain": "The author inserts “the sly rascal!” into the narration rather than reporting it as a character's words or thoughts."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "In sentence 13, whose view does the phrase “the sly rascal!” express?",
+    "answer": "The author's view of Fix.",
+    "lures": [
+     [
+      "Passepartout's own view of Fix.",
+      "reversed"
+     ],
+     [
+      "The captain's view of Fix.",
+      "plausible"
+     ],
+     [
+      "Fix's own view of himself.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s13"
+    ],
+    "kind": "stated",
+    "explain": "The author inserts “the sly rascal!” into the narration rather than reporting it as a character's words or thoughts."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The crew's amused view of Passepartout.",
+       "true-irrelevant"
+      ],
+      [
+       "Fix's reassuring view of Fogg's timing.",
+       "true-irrelevant"
+      ],
+      [
+       "The author's view of all travellers.",
+       "scope"
+      ],
+      [
+       "Fix's own view of Passepartout.",
+       "reversed"
+      ],
+      [
+       "The pilot's private view of Fix.",
+       "plausible"
+      ],
+      [
+       "The author's view of the captain.",
+       "other-character"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Fix's own view of Passepartout.",
+     "Fix's own view of himself.",
+     "Passepartout's own view of Fix.",
+     "The author's view of Fix.",
+     "The author's view of all travellers.",
+     "The pilot's private view of Fix.",
+     "The captain's view of Fix.",
+     "Fix's reassuring view of Fogg's timing.",
+     "The author's view of the captain.",
+     "The crew's amused view of Passepartout."
+    ],
+    "probs": [
+     0.24,
+     0.015,
+     0.61,
+     0.09,
+     0.002,
+     0.008,
+     0.012,
+     0.005,
+     0.003,
+     0.015
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -538,7 +633,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "The narrator doubts that Fix is sincere in trying to comfort him",
+    "choice": "The author's view of Fix.",
     "evidence": [
      "s13"
     ],
@@ -547,19 +642,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The narrator believes Mr. Fogg can still catch the next boat",
-      "obviousWithoutReading": true
+      "choice": "Fix's own view of Passepartout.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The narrator thinks Fix is as worried about the delay as Passepartout",
-      "obviousWithoutReading": false
+      "choice": "Fix's own view of himself.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "The narrator thinks Fix is a kind friend to Passepartout",
-      "obviousWithoutReading": true
+      "choice": "Passepartout's own view of Fix.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only the 'sincere' choice fits: 'the sly rascal!' is the narrator's aside, showing the narrator distrusts Fix's comfort even though Fix appears consoling. Weakness: the prompt quotes 'sly rascal', so the question can be answered from the prompt alone. That makes the 'kind friend' lure obviously wrong. The 'next boat' lure is about Fogg, not about the narrator's view of Fix, so it is a different kind of answer. Only the 'as worried' lure needs the passage to reject. Suggested fixes: quote the sentence without labeling the phrase, or ask what the aside reveals compared with how Passepartout sees Fix. Also replace the off-target Fogg lure with a plausible view of Fix, for example 'The narrator thinks Fix is giving sensible advice.'"
+    "note": "The exclamation is a narrator's aside describing Fix, rather than speech or an attributed thought. 'Narrator's view' would be more precise than 'author's view.' Careless readers might confuse whom the phrase describes or attribute it to Passepartout because the passage focuses on his feelings."
    }
   ]
  },
@@ -567,10 +665,25 @@
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-012#0",
-   "choice": "The narrator doubts that Fix is sincere in trying to comfort him",
-   "confidence": 0.9,
+   "choice": "Passepartout's own view of Fix.",
+   "confidence": 0.65,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-012#0",
+   "choice": "Passepartout's own view of Fix.",
+   "confidence": 0.68,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

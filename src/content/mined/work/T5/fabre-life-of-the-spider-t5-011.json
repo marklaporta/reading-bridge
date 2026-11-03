@@ -487,80 +487,189 @@
     "skill": "pov.author-vs-others@T5",
     "evidence": [
      "s1",
-     "s6"
+     "s2",
+     "s6",
+     "s7"
     ],
-    "why": "The writer uses 'I' to describe what he does and sees, so the passage is a firsthand account that the reader can tell apart from a secondhand report."
+    "why": "The author's actions and observations clearly support distinguishing a firsthand account from a secondhand report."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which detail best shows that this passage is a firsthand account of the spiders?",
-    "answer": "The writer tells what he did himself, such as placing a reed above the cage.",
+    "prompt": "Which statement best describes how the author knows about the spiders' actions?",
+    "answer": "He watches them himself while giving them new objects to climb.",
     "lures": [
      [
-      "The writer repeats what other scientists have said about the spiders.",
+      "He bases his account entirely on watching their departures on sunny days.",
+      "scope"
+     ],
+     [
+      "He observes their floating threads, then measures how far each spider travels.",
+      "half-right"
+     ],
+     [
+      "He reads an account by someone who watches them climb a reed.",
       "plausible"
-     ],
-     [
-      "The writer retells a story that a helper told him about the spiders.",
-      "reversed"
-     ],
-     [
-      "The writer explains exactly what the spiders themselves wish to do.",
-      "close"
      ]
     ],
     "evidence": [
      "s1",
-     "s6"
+     "s2",
+     "s6",
+     "s7"
     ],
     "kind": "inferred",
-    "explain": "Sentences like 'I top the trellis' and 'I take a nine-foot reed' show the writer doing and seeing these things himself."
+    "explain": "The author places the branch and reed himself and describes the spiders climbing them, showing that his account is firsthand."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which statement best describes how the author knows about the spiders' actions?",
+    "answer": "He watches them himself while giving them new objects to climb.",
+    "lures": [
+     [
+      "He learns about them from someone who places branches above their cage.",
+      "plausible"
+     ],
+     [
+      "He reads an account by someone who watches them climb a reed.",
+      "plausible"
+     ],
+     [
+      "He combines reports from people who see them land after their journeys.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s6",
+     "s7"
+    ],
+    "kind": "inferred",
+    "explain": "The author places the branch and reed himself and describes the spiders climbing them, showing that his account is firsthand."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He bases his account entirely on watching their departures on sunny days.",
+       "scope"
+      ],
+      [
+       "He watches them climb while testing how they behave without any sunlight.",
+       "half-right"
+      ],
+      [
+       "He observes their floating threads, then measures how far each spider travels.",
+       "half-right"
+      ],
+      [
+       "He follows their climbing routes to decide where to place the reed.",
+       "reversed"
+      ],
+      [
+       "He compares spiders kept inside the cage with others living on nearby supports.",
+       "plausible"
+      ],
+      [
+       "He tests their movements by directing air currents across the threads they produce.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He compares spiders kept inside the cage with others living on nearby supports.",
+     "He follows their climbing routes to decide where to place the reed.",
+     "He combines reports from people who see them land after their journeys.",
+     "He learns about them from someone who places branches above their cage.",
+     "He reads an account by someone who watches them climb a reed.",
+     "He bases his account entirely on watching their departures on sunny days.",
+     "He watches them climb while testing how they behave without any sunlight.",
+     "He tests their movements by directing air currents across the threads they produce.",
+     "He watches them himself while giving them new objects to climb.",
+     "He observes their floating threads, then measures how far each spider travels."
+    ],
+    "probs": [
+     0.04,
+     0.025,
+     0.015,
+     0.025,
+     0.1,
+     0.1,
+     0.025,
+     0.035,
+     0.6,
+     0.035
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one text-supported answer and is suitable for grades 6–8.",
   "questions": [
    {
     "n": 1,
-    "choice": "The writer tells what he did himself, such as placing a reed above the cage.",
+    "choice": "He watches them himself while giving them new objects to climb.",
     "evidence": [
      "s1",
-     "s6"
+     "s2",
+     "s6",
+     "s7",
+     "s9",
+     "s10"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The writer explains exactly what the spiders themselves wish to do.",
-      "obviousWithoutReading": false
+      "choice": "He reads an account by someone who watches them climb a reed.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "The writer retells a story that a helper told him about the spiders.",
-      "obviousWithoutReading": true
+      "choice": "He bases his account entirely on watching their departures on sunny days.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The writer repeats what other scientists have said about the spiders.",
-      "obviousWithoutReading": true
+      "choice": "He observes their floating threads, then measures how far each spider travels.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key is defensible: s1 ('I top the trellis') and s6 ('I take a nine-foot reed... and place it above the cage') show the writer's own actions. Lure A is a fair distractor. It echoes s4, but 'One would say that they wished' is a guess, not exact knowledge, and it is not proof of a firsthand account. Lures B and C both describe secondhand accounts, so they contradict the word 'firsthand' in the prompt. A student who knows the term can reject them without reading the text. That leaves only A and D, so the question is weak on needing the text. Suggest replacing B or C with a distractor that is tied to the text but not firsthand evidence. For example: 'The writer describes the threads as invisible unless they come between the eyes and the sun' (s10). It is an observation, but the 'I' actions in s1 and s6 prove firsthand more directly."
+    "note": "The first-person actions and detailed observations establish firsthand knowledge. The question tests recognition of the author's direct involvement rather than reliance on another observer. Sunny departures could distract from his earlier observations; the reference to great distances could be mistaken for measured travel. Neither measurement nor reading someone else's account is supported."
    }
   ]
  },
@@ -568,10 +677,25 @@
  "noPassage": [
   {
    "id": "fabre-life-of-the-spider-t5-011#0",
-   "choice": "The writer tells what he did himself, such as placing a reed above the cage.",
-   "confidence": 0.9,
+   "choice": "He watches them himself while giving them new objects to climb.",
+   "confidence": 0.45,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-011#0",
+   "choice": "He watches them himself while giving them new objects to climb.",
+   "confidence": 0.45,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

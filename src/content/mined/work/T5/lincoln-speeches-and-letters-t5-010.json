@@ -527,61 +527,158 @@
     "skill": "pov.author-vs-others@T5",
     "evidence": [
      "s5",
-     "s7",
-     "s12"
+     "s7"
     ],
-    "why": "The passage quotes a claim that the people would be 'perfectly free,' and the author then gives his own different view of what that claim was really for."
+    "why": "Lincoln contrasts the reported promise of freedom with his view that the Court decision would take that freedom away."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "The people were said to be \"perfectly free,\" \"subject only to the Constitution.\" What does the author think about this claim?",
-    "answer": "He thinks it was part of a plan that later made the people's freedom meaningless.",
+    "prompt": "How does Lincoln's view differ from the claim that people would be left \"perfectly free\"?",
+    "answer": "The claim promises people freedom to choose, but Lincoln says the Court decision would leave them no freedom.",
     "lures": [
      [
-      "He thinks it honestly protected the people's freedom to decide about slavery for themselves.",
-      "opposite"
+      "The claim promises people freedom to choose, but Lincoln says the Court would remove their freedom in every political matter.",
+      "scope"
      ],
      [
-      "He thinks the Court's decision was held up so the people could talk about it freely.",
+      "The claim promises people freedom to choose, but Lincoln says the Court would merely delay their choice until after the election.",
       "half-right"
      ],
      [
-      "He thinks outsiders saw right away how the Constitution would limit the people's freedom.",
-      "plausible"
+      "The claim promises people freedom to choose, but Lincoln says the rejected amendment would have taken that freedom from them.",
+      "reversed"
      ]
     ],
     "evidence": [
      "s5",
-     "s6",
      "s7",
-     "s12"
+     "s8",
+     "s9"
     ],
-    "kind": "inferred",
-    "explain": "The author says the phrase made a 'niche' for the Dred Scott decision to declare the people's freedom 'no freedom at all,' so he sees it as part of a plan."
+    "kind": "stated",
+    "explain": "Lincoln reports the promise of perfect freedom in s5, then says in s7 that the decision would make it \"no freedom at all.\""
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does Lincoln's view differ from the claim that people would be left \"perfectly free\"?",
+    "answer": "The claim promises people freedom to choose, but Lincoln says the Court decision would leave them no freedom.",
+    "lures": [
+     [
+      "The claim promises people freedom to choose, but Lincoln says the Court decision would give them even greater freedom.",
+      "opposite"
+     ],
+     [
+      "The claim promises people freedom to choose, but Lincoln says the presidential election would let people choose the Court's decision.",
+      "plausible"
+     ],
+     [
+      "The claim promises people freedom to choose, but Lincoln says the rejected amendment would have taken that freedom from them.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s5",
+     "s7",
+     "s8",
+     "s9"
+    ],
+    "kind": "stated",
+    "explain": "Lincoln reports the promise of perfect freedom in s5, then says in s7 that the decision would make it \"no freedom at all.\""
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The claim promises people freedom to choose, but Lincoln notes that a Senator's opinion was withheld until after the election.",
+       "true-irrelevant"
+      ],
+      [
+       "The claim promises people freedom to choose, but Lincoln says the outgoing President congratulated others on their endorsement.",
+       "true-irrelevant"
+      ],
+      [
+       "The claim promises people freedom to choose, but Lincoln says the Court would remove their freedom in every political matter.",
+       "scope"
+      ],
+      [
+       "The claim promises people freedom to choose, but Lincoln says the Court would merely delay their choice until after the election.",
+       "half-right"
+      ],
+      [
+       "Lincoln promises people freedom to choose, but the claim warns that the Constitution would prevent them from making that choice.",
+       "reversed"
+      ],
+      [
+       "The claim promises people freedom to choose, but Lincoln says only people with legal training could make a responsible choice.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The claim promises people freedom to choose, but Lincoln says the Court would merely delay their choice until after the election.",
+     "The claim promises people freedom to choose, but Lincoln says only people with legal training could make a responsible choice.",
+     "The claim promises people freedom to choose, but Lincoln says the rejected amendment would have taken that freedom from them.",
+     "The claim promises people freedom to choose, but Lincoln says the outgoing President congratulated others on their endorsement.",
+     "Lincoln promises people freedom to choose, but the claim warns that the Constitution would prevent them from making that choice.",
+     "The claim promises people freedom to choose, but Lincoln says the Court would remove their freedom in every political matter.",
+     "The claim promises people freedom to choose, but Lincoln says the presidential election would let people choose the Court's decision.",
+     "The claim promises people freedom to choose, but Lincoln notes that a Senator's opinion was withheld until after the election.",
+     "The claim promises people freedom to choose, but Lincoln says the Court decision would leave them no freedom.",
+     "The claim promises people freedom to choose, but Lincoln says the Court decision would give them even greater freedom."
+    ],
+    "probs": [
+     0.025,
+     0.005,
+     0.015,
+     0.005,
+     0.005,
+     0.025,
+     0.005,
+     0.01,
+     0.895,
+     0.01
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one defensible answer and appropriately tests the contrast between Lincoln's view and the quoted claim.",
   "questions": [
    {
     "n": 1,
-    "choice": "He thinks it was part of a plan that later made the people's freedom meaningless.",
+    "choice": "The claim promises people freedom to choose, but Lincoln says the Court decision would leave them no freedom.",
     "evidence": [
      "s5",
      "s7"
@@ -591,19 +688,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He thinks outsiders saw right away how the Constitution would limit the people's freedom.",
-      "obviousWithoutReading": false
+      "choice": "The claim promises people freedom to choose, but Lincoln says the Court would merely delay their choice until after the election.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He thinks it honestly protected the people's freedom to decide about slavery for themselves.",
-      "obviousWithoutReading": false
+      "choice": "The claim promises people freedom to choose, but Lincoln says the rejected amendment would have taken that freedom from them.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He thinks the Court's decision was held up so the people could talk about it freely.",
-      "obviousWithoutReading": false
+      "choice": "The claim promises people freedom to choose, but Lincoln says the Court would remove their freedom in every political matter.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s7 says the phrase was 'an exactly fitted niche' for the Dred Scott decision to 'declare the perfect freedom of the people to be just no freedom at all.' That supports the 'part of a plan' answer. Choice A contradicts s6, which says outsiders could not then see what the Constitution had to do with it. Choice C is the opposite of the author's view. Choice D misreads s10–s12: the delay was meant to protect the 'perfectly free' argument for the election, not to let people talk. The passage is hard for this age, but the question and choices use plain wording. The skill fits because the question compares a claim others made with the author's own view of it."
+    "note": "The correct answer directly reflects s7, with freedom understood in the passage's slavery context. The distractors plausibly confuse delaying the decision with delaying people's choice, reverse the amendment's purpose, or extend 'no freedom at all' beyond its contextual scope. The question and choices are clear enough for grades 6–8."
    }
   ]
  },
@@ -611,10 +711,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-010#0",
-   "choice": "He thinks it was part of a plan that later made the people's freedom meaningless.",
-   "confidence": 0.55,
+   "choice": "The claim promises people freedom to choose, but Lincoln says the Court decision would leave them no freedom.",
+   "confidence": 0.96,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-010#0",
+   "choice": "The claim promises people freedom to choose, but Lincoln says the Court decision would leave them no freedom.",
+   "confidence": 0.97,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

@@ -459,78 +459,177 @@
      "s13",
      "s14"
     ],
-    "why": "The narrator reports what he found (a clean, smooth coat), while James's doubt is shown only by his actions, so the two views can be compared."
+    "why": "The horse's firsthand account contrasts his view of the cleaning with James's apparent doubt."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "After the hostler finished, James felt the horse's coat. How was James's view different from what the narrator found?",
-    "answer": "James doubted the cleaning was done well, but the narrator's coat was smooth.",
+    "prompt": "How does the horse's view of his cleaning differ from what James seems to think at first?",
+    "answer": "The horse is pleased with the cleaning, while James seems unsure that it was done well.",
     "lures": [
      [
-      "James trusted the cleaning was done well, but the narrator's coat was rough.",
-      "opposite"
-     ],
-     [
-      "James thought the hostler was too slow, but the narrator found him quick.",
-      "plausible"
-     ],
-     [
-      "James praised the hostler's work, but the narrator felt it was too light.",
+      "James is pleased with the cleaning, while the horse seems unsure that it was done well.",
       "reversed"
+     ],
+     [
+      "The horse is pleased with the cleaning, while James seems unsure that the horse needed cleaning at all.",
+      "half-right"
+     ],
+     [
+      "The horse thinks the cleaning was too rough, while James seems pleased with the man's work.",
+      "plausible"
      ]
     ],
     "evidence": [
      "s13",
      "s14"
     ],
-    "kind": "inferred",
-    "explain": "James felt the coat 'as if he thought I could not be thoroughly done,' but the narrator says it was 'as clean and smooth as silk.'"
+    "kind": "stated",
+    "explain": "The horse praises the light, quick cleaning, but describes James checking him as if he doubted the work."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "How does the horse's view of his cleaning differ from what James seems to think at first?",
+    "answer": "The horse is pleased with the cleaning, while James seems unsure that it was done well.",
+    "lures": [
+     [
+      "James is pleased with the cleaning, while the horse seems unsure that it was done well.",
+      "reversed"
+     ],
+     [
+      "The horse thinks the cleaning was too rough, while James seems pleased with the man's work.",
+      "plausible"
+     ],
+     [
+      "The horse thinks the cleaning took too long, while James seems worried that it was too quick.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s13",
+     "s14"
+    ],
+    "kind": "stated",
+    "explain": "The horse praises the light, quick cleaning, but describes James checking him as if he doubted the work."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The horse appreciates James's careful driving, while James stays nearby as the horses are rubbed down and cleaned.",
+       "true-irrelevant"
+      ],
+      [
+       "The horse notices the hostler's quick work with the harness, while James checks the horse's coat after cleaning.",
+       "true-irrelevant"
+      ],
+      [
+       "The horse is pleased with the cleaning, while James seems unsure that the horse needed cleaning at all.",
+       "half-right"
+      ],
+      [
+       "James seems unsure about the cleaning, while the horse thinks the other hostler would have done a better job.",
+       "half-right"
+      ],
+      [
+       "The horse trusts everyone who works at the hotel, while James doubts whether any of them can care for horses.",
+       "scope"
+      ],
+      [
+       "The horse thinks the cleaning will help him rest, while James thinks it will prepare him for more travel.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "James is pleased with the cleaning, while the horse seems unsure that it was done well.",
+     "The horse thinks the cleaning took too long, while James seems worried that it was too quick.",
+     "The horse thinks the cleaning was too rough, while James seems pleased with the man's work.",
+     "The horse thinks the cleaning will help him rest, while James thinks it will prepare him for more travel.",
+     "The horse is pleased with the cleaning, while James seems unsure that the horse needed cleaning at all.",
+     "The horse trusts everyone who works at the hotel, while James doubts whether any of them can care for horses.",
+     "The horse appreciates James's careful driving, while James stays nearby as the horses are rubbed down and cleaned.",
+     "The horse notices the hostler's quick work with the harness, while James checks the horse's coat after cleaning.",
+     "James seems unsure about the cleaning, while the horse thinks the other hostler would have done a better job.",
+     "The horse is pleased with the cleaning, while James seems unsure that it was done well."
+    ],
+    "probs": [
+     0.025,
+     0.01,
+     0.045,
+     0.005,
+     0.02,
+     0.005,
+     0.005,
+     0.01,
+     0.015,
+     0.86
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question is clear and uniquely answerable, but it compares a narrator’s perspective with a character’s, not the author’s perspective with others’.",
   "questions": [
    {
     "n": 1,
-    "choice": "James doubted the cleaning was done well, but the narrator's coat was smooth.",
+    "choice": "The horse is pleased with the cleaning, while James seems unsure that it was done well.",
     "evidence": [
      "s13",
      "s14"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "James thought the hostler was too slow, but the narrator found him quick.",
-      "obviousWithoutReading": false
+      "choice": "James is pleased with the cleaning, while the horse seems unsure that it was done well.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "James praised the hostler's work, but the narrator felt it was too light.",
-      "obviousWithoutReading": false
+      "choice": "The horse thinks the cleaning was too rough, while James seems pleased with the man's work.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "James trusted the cleaning was done well, but the narrator's coat was rough.",
-      "obviousWithoutReading": false
+      "choice": "The horse is pleased with the cleaning, while James seems unsure that the horse needed cleaning at all.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s14 says James felt the horse over 'as if he thought I could not be thoroughly done,' but the coat was 'as clean and smooth as silk.' That matches choice 2. Choice 1 fails because speed was never James's worry. Choice 3 misreads 'lightly' in s13, which means gently and quickly, not poorly; James also gives no praise. Choice 4 reverses both halves. The question contrasts James's doubt with what the narrator found, which fits the named point-of-view skill."
+    "note": "The horse praises the light, quick cleaning; James initially doubts its thoroughness. The distractors invite reversed perspectives, confusing speed with roughness and James’s later satisfaction with his initial reaction, or confusing necessity with thoroughness. The skill mismatch concerns the author versus the fictional horse narrator."
    }
   ]
  },
@@ -538,10 +637,25 @@
  "noPassage": [
   {
    "id": "black-beauty-t4-001#0",
-   "choice": "James trusted the cleaning was done well, but the narrator's coat was rough.",
-   "confidence": 0.6,
+   "choice": "The horse is pleased with the cleaning, while James seems unsure that it was done well.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "black-beauty-t4-001#0",
+   "choice": "The horse is pleased with the cleaning, while James seems unsure that it was done well.",
+   "confidence": 0.65,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

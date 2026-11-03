@@ -491,26 +491,26 @@
      "s13",
      "s14"
     ],
-    "why": "The author reports what other people wrongly believe about the structures and contrasts it with what he knows to be true."
+    "why": "The author contrasts his knowledge of who built the structures with visitors' mistaken first impression."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does what people first think about the many-coloured structures differ from what the author knows?",
-    "answer": "People think the author made them, but he knows the Lycosae did.",
+    "prompt": "How does the author's understanding of the structures differ from visitors' first impression?",
+    "answer": "The author knows spiders built the structures, while visitors at first believe that the author built them.",
     "lures": [
      [
-      "People think the Lycosae made them, but he knows he made them.",
-      "reversed"
-     ],
-     [
-      "People think the author made them, but he knows they are badly made.",
+      "The author knows spiders built the structures, while visitors at first believe that birds were responsible for building them.",
       "half-right"
      ],
      [
-      "People think a bird made them, but he knows the Lycosae did.",
-      "word-match"
+      "The author knows spiders everywhere build such elaborate structures, while visitors believe that only humans can construct elaborate buildings.",
+      "scope"
+     ],
+     [
+      "The author considers the structures complete enough for shelter, while visitors at first believe that the towers still need roofs.",
+      "plausible"
      ]
     ],
     "evidence": [
@@ -518,21 +518,117 @@
      "s14"
     ],
     "kind": "stated",
-    "explain": "Sentence 13 says viewers take the structures for the author's own work, but he knows the real builder is the spider."
+    "explain": "In s13, visitors assume the structures are the author's work and are surprised when he reveals their real maker."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author's understanding of the structures differ from visitors' first impression?",
+    "answer": "The author knows spiders built the structures, while visitors at first believe that the author built them.",
+    "lures": [
+     [
+      "The author believes he helped spiders build the structures, while visitors at first think spiders built them alone.",
+      "plausible"
+     ],
+     [
+      "The author believes spiders built the structures for experiments, while visitors at first think spiders built them for shelter.",
+      "word-match"
+     ],
+     [
+      "The author thinks the structures required little skill, while visitors at first recognize them as impressive examples of spiders' work.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s13",
+     "s14"
+    ],
+    "kind": "stated",
+    "explain": "In s13, visitors assume the structures are the author's work and are surprised when he reveals their real maker."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The author first believes that visitors built the structures, while visitors know that spiders are responsible for building them.",
+       "reversed"
+      ],
+      [
+       "The author knows spiders built the structures, while visitors at first believe that birds were responsible for building them.",
+       "half-right"
+      ],
+      [
+       "The author knows spiders everywhere build such elaborate structures, while visitors believe that only humans can construct elaborate buildings.",
+       "scope"
+      ],
+      [
+       "The author describes flat stones arranged around the opening, while bands of silk hold the pieces of the tower together.",
+       "true-irrelevant"
+      ],
+      [
+       "The author describes colours mixed without any particular order, while some awkward pieces remain on the outside of the structures.",
+       "true-irrelevant"
+      ],
+      [
+       "The author considers the structures complete enough for shelter, while visitors at first believe that the towers still need roofs.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The author describes flat stones arranged around the opening, while bands of silk hold the pieces of the tower together.",
+     "The author knows spiders built the structures, while visitors at first believe that birds were responsible for building them.",
+     "The author thinks the structures required little skill, while visitors at first recognize them as impressive examples of spiders' work.",
+     "The author knows spiders built the structures, while visitors at first believe that the author built them.",
+     "The author considers the structures complete enough for shelter, while visitors at first believe that the towers still need roofs.",
+     "The author describes colours mixed without any particular order, while some awkward pieces remain on the outside of the structures.",
+     "The author believes he helped spiders build the structures, while visitors at first think spiders built them alone.",
+     "The author first believes that visitors built the structures, while visitors know that spiders are responsible for building them.",
+     "The author believes spiders built the structures for experiments, while visitors at first think spiders built them for shelter.",
+     "The author knows spiders everywhere build such elaborate structures, while visitors believe that only humans can construct elaborate buildings."
+    ],
+    "probs": [
+     0.005,
+     0.13,
+     0.015,
+     0.68,
+     0.055,
+     0.005,
+     0.025,
+     0.015,
+     0.02,
+     0.05
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -540,7 +636,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "People think the author made them, but he knows the Lycosae did.",
+    "choice": "The author knows spiders built the structures, while visitors at first believe that the author built them.",
     "evidence": [
      "s13",
      "s14"
@@ -550,19 +646,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "People think a bird made them, but he knows the Lycosae did.",
-      "obviousWithoutReading": false
+      "choice": "The author knows spiders built the structures, while visitors at first believe that birds were responsible for building them.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "People think the Lycosae made them, but he knows he made them.",
-      "obviousWithoutReading": false
+      "choice": "The author considers the structures complete enough for shelter, while visitors at first believe that the towers still need roofs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "People think the author made them, but he knows they are badly made.",
-      "obviousWithoutReading": false
+      "choice": "The author knows spiders everywhere build such elaborate structures, while visitors believe that only humans can construct elaborate buildings.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "S13 says onlookers assume the structures are the author's own work, and he reveals the real builder. S14 confirms the builder is the spider. Choice 1 misuses the bird comparison in s12. Choice 2 reverses who made them. Choice 3 contradicts s11–12, which praise the building, and its contrast isn't about who made it. Minor issue: choices 3 and 4 share the same first half, which may let a test-savvy reader narrow the options, but that doesn't give the answer away."
+    "note": "The question clearly tests the author's knowledge against visitors' initial interpretation. The bird comparison in s12 could tempt a careless reader. The final distractor overgeneralizes both perspectives and contradicts the structures' novelty in s2. The roof distractor has no textual support and is weak."
    }
   ]
  },
@@ -570,10 +669,25 @@
  "noPassage": [
   {
    "id": "fabre-life-of-the-spider-t5-008#0",
-   "choice": "People think the author made them, but he knows the Lycosae did.",
-   "confidence": 0.5,
+   "choice": "The author knows spiders built the structures, while visitors at first believe that the author built them.",
+   "confidence": 0.35,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-008#0",
+   "choice": "The author knows spiders built the structures, while visitors at first believe that the author built them.",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

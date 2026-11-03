@@ -480,7 +480,9 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Discusses slavery and includes the historical political label “Black Republicanism.” References revolt and “blood, and thunder,” but contains no graphic violence, romance, or intensely frightening scenes."
+   ]
   },
   "skills": [
    {
@@ -488,85 +490,186 @@
     "evidence": [
      "s1",
      "s2",
-     "s3",
      "s8",
-     "s12"
+     "s9"
     ],
-    "why": "Lincoln reports the view of his opponents (Republican ideas lead to violence) and then argues against it, so a reader can tell whose view is whose."
+    "why": "The author directly rejects his opponents’ claim that Republican ideas encourage revolt."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which idea belongs to the people Lincoln is speaking to, NOT to Lincoln himself?",
-    "answer": "Republican beliefs lead directly to violent acts like Harper's Ferry.",
+    "prompt": "How does the author’s view of Republican ideas differ from the view he reports his opponents holding?",
+    "answer": "The author says Republican ideas do not encourage revolt, while his opponents say those ideas lead to revolt.",
     "lures": [
      [
-      "Republicans tell Southerners not to interfere with their slaves.",
-      "reversed"
+      "The author says Republican ideas do not encourage revolt, while his opponents agree but blame individual Republicans for deliberately helping.",
+      "half-right"
      ],
      [
-      "Slaves would barely know of the Republican party without false reports.",
-      "reversed"
+      "The author says Republican ideas follow the nation's founders, while his opponents say the founders supported interference with slavery.",
+      "half-right"
      ],
      [
-      "Republicans share beliefs that the nation's founders also held.",
-      "reversed"
+      "The author says Republican ideas sometimes encourage revolt, while his opponents say those ideas always lead directly to revolt.",
+      "close"
      ]
     ],
     "evidence": [
      "s1",
      "s2",
-     "s3",
      "s8",
-     "s12"
+     "s9"
     ],
     "kind": "stated",
-    "explain": "In s1 'some of you' insist Republican ideas lead to such results, but Lincoln answers 'We do not believe it' (s2), and the other three choices are his own claims."
+    "explain": "In s1 the opponents blame Republican ideas for such events, but in s2 and s9 the author rejects that claim."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author’s view of Republican ideas differ from the view he reports his opponents holding?",
+    "answer": "The author says Republican ideas do not encourage revolt, while his opponents say those ideas lead to revolt.",
+    "lures": [
+     [
+      "The author says Republican ideas lead to revolt, while his opponents say those ideas do not encourage revolt.",
+      "reversed"
+     ],
+     [
+      "The author says Republican ideas do not encourage revolt, while his opponents agree but blame individual Republicans for deliberately helping.",
+      "half-right"
+     ],
+     [
+      "The author says Republican ideas sometimes encourage revolt, while his opponents say those ideas always lead directly to revolt.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s8",
+     "s9"
+    ],
+    "kind": "stated",
+    "explain": "In s1 the opponents blame Republican ideas for such events, but in s2 and s9 the author rejects that claim."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The author says Republicans resisted the election accusations, while his opponents had expected those accusations to help them win.",
+       "true-irrelevant"
+      ],
+      [
+       "The author says Republican ideas prevent all slave revolts, while his opponents say those ideas cause every slave revolt.",
+       "scope"
+      ],
+      [
+       "The author says Republican ideas declare slavery wrong, while his opponents say Republicans should express that belief more openly.",
+       "half-right"
+      ],
+      [
+       "The author says Republican ideas follow the nation's founders, while his opponents say the founders supported interference with slavery.",
+       "half-right"
+      ],
+      [
+       "The author says Republican ideas should reach slaves directly, while his opponents say those ideas should remain within political debates.",
+       "plausible"
+      ],
+      [
+       "The author says Republican ideas encourage peaceful resistance by slaves, while his opponents say those ideas encourage violent resistance instead.",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The author says Republican ideas should reach slaves directly, while his opponents say those ideas should remain within political debates.",
+     "The author says Republican ideas do not encourage revolt, while his opponents agree but blame individual Republicans for deliberately helping.",
+     "The author says Republican ideas declare slavery wrong, while his opponents say Republicans should express that belief more openly.",
+     "The author says Republican ideas lead to revolt, while his opponents say those ideas do not encourage revolt.",
+     "The author says Republican ideas follow the nation's founders, while his opponents say the founders supported interference with slavery.",
+     "The author says Republicans resisted the election accusations, while his opponents had expected those accusations to help them win.",
+     "The author says Republican ideas sometimes encourage revolt, while his opponents say those ideas always lead directly to revolt.",
+     "The author says Republican ideas do not encourage revolt, while his opponents say those ideas lead to revolt.",
+     "The author says Republican ideas prevent all slave revolts, while his opponents say those ideas cause every slave revolt.",
+     "The author says Republican ideas encourage peaceful resistance by slaves, while his opponents say those ideas encourage violent resistance instead."
+    ],
+    "probs": [
+     0.01,
+     0.025,
+     0.005,
+     0.005,
+     0.025,
+     0.005,
+     0.015,
+     0.885,
+     0.01,
+     0.015
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "An excerpt from Lincoln's Cooper Union address. It discusses slavery and the Harper's Ferry raid in a political, non-graphic way, which suits grades 6-8. The passage never names its author or audience, so the prompt's 'Lincoln' and 'the people Lincoln is speaking to' rely on context the student may not have. Consider adding a one-line intro naming the speaker and his Southern audience.",
+  "appropriateNote": "The question has one text-supported answer and is suitable for grades 6–8.",
   "questions": [
    {
     "n": 1,
-    "choice": "Republican beliefs lead directly to violent acts like Harper's Ferry.",
+    "choice": "The author says Republican ideas do not encourage revolt, while his opponents say those ideas lead to revolt.",
     "evidence": [
      "s1",
-     "s2"
+     "s2",
+     "s8",
+     "s9"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Slaves would barely know of the Republican party without false reports.",
-      "obviousWithoutReading": false
+      "choice": "The author says Republican ideas do not encourage revolt, while his opponents agree but blame individual Republicans for deliberately helping.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Republicans share beliefs that the nation's founders also held.",
-      "obviousWithoutReading": false
+      "choice": "The author says Republican ideas follow the nation's founders, while his opponents say the founders supported interference with slavery.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Republicans tell Southerners not to interfere with their slaves.",
-      "obviousWithoutReading": false
+      "choice": "The author says Republican ideas sometimes encourage revolt, while his opponents say those ideas always lead directly to revolt.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s1 credits this claim to 'you' (the audience), and s2 has Lincoln reject it ('We do not believe it'). The key is clear and well supported. The other choices are Lincoln's own views: s11-s12, s3, and s8. Small mismatch: the text says 'necessarily lead to such results,' while the choice says 'lead directly to violent acts.' This is close enough. Flaw to fix: the third choice misreads s8. Lincoln says Republicans protest against any interference with the Southerners' slaves, meaning Republicans themselves will not interfere. The choice instead says Republicans tell Southerners not to interfere with their own slaves. The choice is still wrong, so the key is unaffected, but it misstates Lincoln's position. Suggested rewording: 'Republicans oppose any interference with Southerners' slaves.'"
+    "note": "The question directly tests the author's view against his account of opponents' views. The first distractor reverses the concession in s1; the second combines references to founders and interference but invents an opposing claim; the third could attract readers who mistake the concession that slavery is wrong in s10 for an admission that Republican ideas encourage revolt."
    }
   ]
  },
@@ -574,10 +677,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-015#0",
-   "choice": "Republican beliefs lead directly to violent acts like Harper's Ferry.",
-   "confidence": 0.8,
+   "choice": "The author says Republican ideas do not encourage revolt, while his opponents say those ideas lead to revolt.",
+   "confidence": 0.97,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-015#0",
+   "choice": "The author says Republican ideas do not encourage revolt, while his opponents say those ideas lead to revolt.",
+   "confidence": 0.96,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

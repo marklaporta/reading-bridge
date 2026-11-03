@@ -491,80 +491,176 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s3",
-     "s9",
-     "s10"
+     "s6"
     ],
-    "why": "The passage reports different views: the passengers' impatience, the narrator's remark on Fogg's calm, and Aouda's amazement. A question can ask whose view is whose."
+    "why": "The passage reports the captain's estimate of the delay, allowing readers to distinguish his judgment from the author's."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which statement describes Aouda's own view of Phileas Fogg during the storm?",
-    "answer": "She is amazed that he stays as calm as ever.",
+    "prompt": "Whose judgment does the author report when stating that the ship would reach Hong Kong twenty hours late?",
+    "answer": "The captain's judgment about when the ship would arrive.",
     "lures": [
      [
-      "She grows impatient with the long, huge waves.",
-      "other-character"
+      "The captain's judgment about the delay, confirmed by arriving late.",
+      "half-right"
      ],
      [
-      "She thinks the storm is part of his plan.",
+      "The author's own judgment about when the ship would arrive.",
       "reversed"
      ],
      [
-      "She fears he will lose the bet and be upset.",
-      "plausible"
+      "Phileas Fogg's judgment about when the ship would arrive.",
+      "reversed"
      ]
     ],
     "evidence": [
-     "s10"
+     "s6"
     ],
     "kind": "stated",
-    "explain": "Sentence 10 says Aouda was amazed to find him as calm as he had always been."
+    "explain": "Sentence s6 directly identifies the captain as the person who estimated the delay."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose judgment does the author report when stating that the ship would reach Hong Kong twenty hours late?",
+    "answer": "The captain's judgment about when the ship would arrive.",
+    "lures": [
+     [
+      "The author's own judgment about when the ship would arrive.",
+      "reversed"
+     ],
+     [
+      "Phileas Fogg's judgment about when the ship would arrive.",
+      "reversed"
+     ],
+     [
+      "Aouda's judgment about when the ship would arrive.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s6 directly identifies the captain as the person who estimated the delay."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The entire crew's shared judgment about when the ship would arrive.",
+       "scope"
+      ],
+      [
+       "The captain's judgment about how long the storm would last.",
+       "half-right"
+      ],
+      [
+       "Aouda's judgment about how calmly Fogg was facing the storm.",
+       "true-irrelevant"
+      ],
+      [
+       "The passengers' feelings about the waves slowing the ship's progress.",
+       "true-irrelevant"
+      ],
+      [
+       "Phileas Fogg's judgment about when the Yokohama boat would depart.",
+       "plausible"
+      ],
+      [
+       "The captain's judgment about the delay, confirmed by arriving late.",
+       "half-right"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The entire crew's shared judgment about when the ship would arrive.",
+     "The captain's judgment about the delay, confirmed by arriving late.",
+     "The captain's judgment about how long the storm would last.",
+     "The author's own judgment about when the ship would arrive.",
+     "Phileas Fogg's judgment about when the ship would arrive.",
+     "Aouda's judgment about when the ship would arrive.",
+     "Aouda's judgment about how calmly Fogg was facing the storm.",
+     "The captain's judgment about when the ship would arrive.",
+     "Phileas Fogg's judgment about when the Yokohama boat would depart.",
+     "The passengers' feelings about the waves slowing the ship's progress."
+    ],
+    "probs": [
+     0.025,
+     0.09,
+     0.025,
+     0.025,
+     0.025,
+     0.005,
+     0.005,
+     0.77,
+     0.015,
+     0.015
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question is age-appropriate and has one fully supported answer.",
   "questions": [
    {
     "n": 1,
-    "choice": "She is amazed that he stays as calm as ever.",
+    "choice": "The captain's judgment about when the ship would arrive.",
     "evidence": [
-     "s10"
+     "s6"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "She grows impatient with the long, huge waves.",
-      "obviousWithoutReading": false
+      "choice": "The captain's judgment about the delay, confirmed by arriving late.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "She thinks the storm is part of his plan.",
-      "obviousWithoutReading": false
+      "choice": "The author's own judgment about when the ship would arrive.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "She fears he will lose the bet and be upset.",
-      "obviousWithoutReading": false
+      "choice": "Phileas Fogg's judgment about when the ship would arrive.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only s10 states Aouda's view, and it matches the key directly. Each lure is a view held by someone else, so the question tests the named skill well. The impatience belongs to the passengers (s3). 'Part of his programme' is the narrator's 'it seemed as if' impression (s9). The risk of losing the wager is the narrator's statement (s8), and the text says Fogg shows no annoyance. All lures sound plausible to someone who has not read the text."
+    "note": "Sentence s6 explicitly attributes the estimate to the captain. The passage does not report the ship's arrival, so the choice claiming confirmation adds unsupported information. Careless readers could overlook that addition, confuse the author's reporting with his own judgment, or attribute the estimate to Fogg because the following paragraph focuses on his response to the delay."
    }
   ]
  },
@@ -572,10 +668,25 @@
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-010#0",
-   "choice": "She is amazed that he stays as calm as ever.",
-   "confidence": 0.8,
+   "choice": "The captain's judgment about when the ship would arrive.",
+   "confidence": 0.7,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-010#0",
+   "choice": "The captain's judgment about when the ship would arrive.",
+   "confidence": 0.79,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

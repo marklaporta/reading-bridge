@@ -734,87 +734,184 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s13",
-     "s20",
-     "s36",
-     "s37"
+     "s10",
+     "s12",
+     "s13"
     ],
-    "why": "Toad, Mole and Rat each state a different view of the same events, so a reader can tell whose view each statement is."
+    "why": "The passage clearly presents the claim about the only way to travel as Toad’s opinion."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which idea is Toad's own view, not the view of the Rat or the Mole?",
-    "answer": "Racing along the road is the only way to travel.",
+    "prompt": "Whose opinion is expressed in the words “The only way to travel!”?",
+    "answer": "This is the opinion of Toad.",
     "lures": [
      [
-      "Toad will act this way for days and cannot be helped.",
-      "other-character"
+      "This is Toad's opinion, learned from the Rat.",
+      "half-right"
      ],
      [
-      "Toad should stop acting like such a fool.",
-      "other-character"
+      "This is Toad's opinion, held for many years.",
+      "half-right"
      ],
      [
-      "Slow little carts are the best way to travel.",
-      "opposite"
+      "This is the opinion of whoever overturned their cart.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s13",
-     "s20",
-     "s37"
+     "s10",
+     "s12",
+     "s13"
     ],
     "kind": "stated",
-    "explain": "Toad says in s13 that fast travel is 'the only way to travel'; the Rat (s37) and the Mole (s20) hold the other views."
+    "explain": "The text identifies Toad as the speaker expressing this opinion about travel."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose opinion is expressed in the words “The only way to travel!”?",
+    "answer": "This is the opinion of Toad.",
+    "lures": [
+     [
+      "This is the opinion of the author.",
+      "reversed"
+     ],
+     [
+      "This is the opinion of the Rat.",
+      "reversed"
+     ],
+     [
+      "This is the opinion of the Mole.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s10",
+     "s12",
+     "s13"
+    ],
+    "kind": "stated",
+    "explain": "The text identifies Toad as the speaker expressing this opinion about travel."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "This is the opinion of all three friends.",
+       "scope"
+      ],
+      [
+       "This is Toad's opinion, learned from the Rat.",
+       "half-right"
+      ],
+      [
+       "This is Toad's opinion, held for many years.",
+       "half-right"
+      ],
+      [
+       "This is the Mole's opinion, which excites Toad.",
+       "reversed"
+      ],
+      [
+       "This is the opinion of whoever overturned their cart.",
+       "plausible"
+      ],
+      [
+       "This is the opinion of people in the towns.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "This is the opinion of the Rat.",
+     "This is the opinion of the Mole.",
+     "This is Toad's opinion, learned from the Rat.",
+     "This is the opinion of Toad.",
+     "This is the opinion of people in the towns.",
+     "This is the opinion of all three friends.",
+     "This is the Mole's opinion, which excites Toad.",
+     "This is the opinion of the author.",
+     "This is the opinion of whoever overturned their cart.",
+     "This is Toad's opinion, held for many years."
+    ],
+    "probs": [
+     0.008,
+     0.008,
+     0.012,
+     0.91,
+     0.005,
+     0.008,
+     0.005,
+     0.009,
+     0.025,
+     0.01
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "This is a passage from The Wind in the Willows and suits this age. The Mole's 'stop being an ass' is an old-fashioned insult meaning 'a donkey, a fool'. It is mild in context, but a teacher may want to point that out.",
+  "appropriateNote": "The question has one text-supported answer and is suitable for ages 9–11, though some distractors are weak.",
   "questions": [
    {
     "n": 1,
-    "choice": "Racing along the road is the only way to travel.",
+    "choice": "This is the opinion of Toad.",
     "evidence": [
      "s9",
-     "s11",
-     "s12",
-     "s13",
-     "s27"
+     "s10",
+     "s13"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "Slow little carts are the best way to travel.",
-      "obviousWithoutReading": false
+      "choice": "This is Toad's opinion, learned from the Rat.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Toad will act this way for days and cannot be helped.",
-      "obviousWithoutReading": false
+      "choice": "This is the opinion of whoever overturned their cart.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Toad should stop acting like such a fool.",
-      "obviousWithoutReading": false
+      "choice": "This is Toad's opinion, held for many years.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Exactly one choice is defensible. Toad calls speedy travel 'The real way to travel! The only way to travel!' (s12-s13). The other three choices are wrong for clear reasons. 'Slow little carts' is the opposite of Toad's view, since he calls carts 'Horrid little carts' (s29). The 'act this way for days' choice is the Rat's view (s32-s37). The 'acting like a fool' choice is the Mole's view (s20, where 'ass' is glossed as 'fool'). Each wrong choice comes from the text, so none can be ruled out without reading. Skill mismatch: the tag says author-vs-others, but this question only asks the reader to tell apart three characters' views (Toad, Rat, Mole). It never asks how the author's or narrator's view differs from a character's. Either retag it as a character point-of-view skill, or rewrite it to contrast the narrator's view with Toad's. For example, the narrator calls Toad's state 'a sort of a trance' (s7), and the Rat calls him 'quite useless for all practical purposes' (s37). Small wording point: 'Racing along the road' paraphrases Toad's 'speed on my reckless way' (s27) fairly, but the text never names a motor-car, so the paraphrase is reasonable."
+    "note": "The dialogue attribution in s10 identifies Toad as the speaker. The question tests basic attribution of an opinion to a character rather than the author. Nothing suggests Rat taught Toad this opinion or that the cart's destroyer speaks these words. The reference to 'years' in s24 could tempt a careless reader, but s22–s25 and s36 establish that Toad's enthusiasm is new."
    }
   ]
  },
@@ -822,10 +919,25 @@
  "noPassage": [
   {
    "id": "wind-in-the-willows-t4-003#0",
-   "choice": "Racing along the road is the only way to travel.",
-   "confidence": 0.8,
+   "choice": "This is the opinion of Toad.",
+   "confidence": 0.98,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "wind-in-the-willows-t4-003#0",
+   "choice": "This is the opinion of Toad.",
+   "confidence": 0.98,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

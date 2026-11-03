@@ -814,80 +814,188 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
+     "s7",
      "s8",
-     "s13"
+     "s10",
+     "s11"
     ],
-    "why": "The teacher calls Peter's reading a miracle, but the narrator describes Heidi as sitting innocently with nothing supernatural about her, which shows a different view."
+    "why": "Readers can distinguish the teacher's view of Peter's progress from the storyteller's view."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "The teacher talks as if a miracle has happened. How does the author describe Heidi?",
-    "answer": "She looks like an ordinary child sitting on her bench.",
+    "prompt": "Whose view is expressed when Peter's new ability to read is called a miracle?",
+    "answer": "The teacher's view of Peter's progress.",
     "lures": [
      [
-      "She looks proud because she knows she worked a miracle.",
-      "plausible"
+      "The storyteller's view of Peter's progress.",
+      "reversed"
      ],
      [
-      "She stands up quickly to take credit for Peter's reading.",
-      "opposite"
+      "The grandmother's view of hearing hymns again.",
+      "true-irrelevant"
      ],
      [
-      "She looks worried about what the teacher will say next.",
+      "The grandmother's view of Peter's progress.",
       "plausible"
      ]
     ],
     "evidence": [
+     "s7",
      "s8",
-     "s13"
+     "s10",
+     "s11"
     ],
     "kind": "stated",
-    "explain": "Sentence s13 says Heidi sat innocently with no appearance of anything supernatural, unlike the teacher's idea of a miracle."
+    "explain": "The teacher is speaking when he calls Peter's new reading ability a miracle."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is expressed when Peter's new ability to read is called a miracle?",
+    "answer": "The teacher's view of Peter's progress.",
+    "lures": [
+     [
+      "The storyteller's view of Peter's progress.",
+      "reversed"
+     ],
+     [
+      "The mother's view of Peter's progress.",
+      "close"
+     ],
+     [
+      "The grandmother's view of Peter's progress.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s7",
+     "s8",
+     "s10",
+     "s11"
+    ],
+    "kind": "stated",
+    "explain": "The teacher is speaking when he calls Peter's new reading ability a miracle."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The teacher's view of Peter's school attendance.",
+       "true-irrelevant"
+      ],
+      [
+       "The grandmother's view of hearing hymns again.",
+       "true-irrelevant"
+      ],
+      [
+       "The teacher's view of every pupil's progress.",
+       "scope"
+      ],
+      [
+       "Peter's view of the teacher's learning progress.",
+       "reversed"
+      ],
+      [
+       "Heidi's view of the teacher's patient efforts.",
+       "plausible"
+      ],
+      [
+       "The pastor's view of Peter's reading progress.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The grandmother's view of Peter's progress.",
+     "Heidi's view of the teacher's patient efforts.",
+     "The teacher's view of Peter's progress.",
+     "The storyteller's view of Peter's progress.",
+     "Peter's view of the teacher's learning progress.",
+     "The mother's view of Peter's progress.",
+     "The teacher's view of every pupil's progress.",
+     "The pastor's view of Peter's reading progress.",
+     "The teacher's view of Peter's school attendance.",
+     "The grandmother's view of hearing hymns again."
+    ],
+    "probs": [
+     0.16,
+     0.015,
+     0.63,
+     0.065,
+     0.002,
+     0.012,
+     0.006,
+     0.07,
+     0.01,
+     0.03
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one clear answer and is suitable for ages 9–11.",
   "questions": [
    {
     "n": 1,
-    "choice": "She looks like an ordinary child sitting on her bench.",
+    "choice": "The teacher's view of Peter's progress.",
     "evidence": [
-     "s13"
+     "s7",
+     "s8",
+     "s10",
+     "s11"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "She looks worried about what the teacher will say next.",
-      "obviousWithoutReading": false
+      "choice": "The grandmother's view of Peter's progress.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "She stands up quickly to take credit for Peter's reading.",
-      "obviousWithoutReading": false
+      "choice": "The storyteller's view of Peter's progress.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "She looks proud because she knows she worked a miracle.",
-      "obviousWithoutReading": false
+      "choice": "The grandmother's view of hearing hymns again.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s13 says Heidi was 'sitting innocently on her bench with no appearance of anything supernatural about her,' which supports the key. The question fits the skill well. The teacher calls Heidi's work a miracle, but the author's own description shows her as plain and ordinary. 'Innocently' rules out 'worried' and 'proud', and 'sitting' rules out 'stands up'. All three wrong choices are believable without reading the text. The excerpt has a seam: s1-s5 happen at home and s6 on happen at school. This does not affect this question."
+    "note": "The teacher explicitly calls Peter's reading a miracle. The question tests distinguishing a character's opinion from the storyteller's. Careless readers might confuse the grandmother's joy with amazement at Peter's progress or hearing hymns again, or mistake the narration describing the teacher's astonishment for the storyteller's own view."
    }
   ]
  },
@@ -895,10 +1003,25 @@
  "noPassage": [
   {
    "id": "heidi-t4-003#0",
-   "choice": "She looks like an ordinary child sitting on her bench.",
-   "confidence": 0.7,
+   "choice": "The grandmother's view of Peter's progress.",
+   "confidence": 0.85,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "heidi-t4-003#0",
+   "choice": "The grandmother's view of Peter's progress.",
+   "confidence": 0.75,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

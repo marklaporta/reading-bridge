@@ -446,63 +446,160 @@
     "evidence": [
      "s5",
      "s10",
-     "s14",
+     "s13",
      "s18"
     ],
-    "why": "The horse narrator gives his own opinion in s5, which differs from the opinions John and the master voice in their dialogue, so the passage supports a fair question on whose view is whose."
+    "why": "The passage distinguishes the horse narrator's own view from views expressed by John and the master."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which of these is the view of the horse telling the story, not the view of a person in the story?",
-    "answer": "Horses can tell more from a voice than many men can.",
+    "prompt": "Which view does the horse telling the story give as his own?",
+    "answer": "Horses can learn more from a voice than many people can.",
     "lures": [
      [
-      "Young horses are often spoiled by wrong treatment.",
-      "other-character"
+      "Horses understand every human feeling better than any person ever could.",
+      "scope"
      ],
      [
-      "John is the best man to train horses for others.",
+      "Horses can recognize sadness in voices but cannot recognize other feelings.",
+      "half-right"
+     ],
+     [
+      "Young horses can be frightened and spoiled when people treat them badly.",
       "reported"
-     ],
-     [
-      "John could never repay all the kindness he was shown.",
-      "other-character"
      ]
     ],
     "evidence": [
      "s5",
      "s10",
-     "s14",
+     "s13",
      "s18"
     ],
     "kind": "stated",
-    "explain": "In s5 the horse narrator says 'I believe we horses can tell more by the voice than many men can,' while the other ideas are spoken by John or the master."
+    "explain": "In s5, the horse narrator says he believes horses understand voices better than many people do."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Which view does the horse telling the story give as his own?",
+    "answer": "Horses can learn more from a voice than many people can.",
+    "lures": [
+     [
+      "Young horses can be frightened and spoiled when people treat them badly.",
+      "reported"
+     ],
+     [
+      "John would be well suited to a job training young horses.",
+      "reported"
+     ],
+     [
+      "The master and mistress have given John more than he can repay.",
+      "reported"
+     ]
+    ],
+    "evidence": [
+     "s5",
+     "s10",
+     "s13",
+     "s18"
+    ],
+    "kind": "stated",
+    "explain": "In s5, the horse narrator says he believes horses understand voices better than many people do."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "John has several good job offers but chooses to wait before accepting.",
+       "true-irrelevant"
+      ],
+      [
+       "The master offers to help John by speaking to his London agent.",
+       "true-irrelevant"
+      ],
+      [
+       "Horses understand every human feeling better than any person ever could.",
+       "scope"
+      ],
+      [
+       "Horses can recognize sadness in voices but cannot recognize other feelings.",
+       "half-right"
+      ],
+      [
+       "People learn more from horses' voices than horses learn from people's voices.",
+       "reversed"
+      ],
+      [
+       "Horses feel less upset by farewells when their owners speak cheerfully.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "John would be well suited to a job training young horses.",
+     "Young horses can be frightened and spoiled when people treat them badly.",
+     "The master offers to help John by speaking to his London agent.",
+     "Horses can recognize sadness in voices but cannot recognize other feelings.",
+     "Horses feel less upset by farewells when their owners speak cheerfully.",
+     "The master and mistress have given John more than he can repay.",
+     "People learn more from horses' voices than horses learn from people's voices.",
+     "Horses can learn more from a voice than many people can.",
+     "Horses understand every human feeling better than any person ever could.",
+     "John has several good job offers but chooses to wait before accepting."
+    ],
+    "probs": [
+     0.08,
+     0.12,
+     0.01,
+     0.015,
+     0.035,
+     0.025,
+     0.015,
+     0.67,
+     0.02,
+     0.01
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one supported answer and suits grades 4–5, though the final distractor is implausibly extreme.",
   "questions": [
    {
     "n": 1,
-    "choice": "Horses can tell more from a voice than many men can.",
+    "choice": "Horses can learn more from a voice than many people can.",
     "evidence": [
-     "s4",
      "s5"
     ],
     "oneAnswer": true,
@@ -510,19 +607,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "John is the best man to train horses for others.",
-      "obviousWithoutReading": false
+      "choice": "Young horses can be frightened and spoiled when people treat them badly.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "John could never repay all the kindness he was shown.",
-      "obviousWithoutReading": false
+      "choice": "Horses can recognize sadness in voices but cannot recognize other feelings.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Young horses are often spoiled by wrong treatment.",
-      "obviousWithoutReading": false
+      "choice": "Horses understand every human feeling better than any person ever could.",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
      }
     ],
-    "note": "Only s5 is the narrator's own opinion ('I believe we horses...'). The other choices come from people in the story: the master (s13-14), John (s18) and John (s10). Mild cue risk: the key is the only choice that speaks of what horses can do, which a non-reader might link to 'the horse telling the story.' Choice 4 also mentions horses, so this cue is weakened. Acceptable."
+    "note": "Sentence s5 explicitly states the narrator's belief. The first distractor expresses John's view in s10. The second draws on s4 but adds an unsupported limit. The last replaces the narrator's limited comparison with an implausible absolute. The question tests distinguishing the narrator's own view from another character's."
    }
   ]
  },
@@ -530,10 +630,25 @@
  "noPassage": [
   {
    "id": "black-beauty-t4-003#0",
-   "choice": "Horses can tell more from a voice than many men can.",
-   "confidence": 0.6,
+   "choice": "Horses can learn more from a voice than many people can.",
+   "confidence": 0.85,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "black-beauty-t4-003#0",
+   "choice": "Horses can learn more from a voice than many people can.",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

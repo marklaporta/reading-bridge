@@ -504,86 +504,182 @@
     "skill": "pov.author-vs-others@T5",
     "evidence": [
      "s1",
-     "s7",
-     "s17",
-     "s19"
+     "s2",
+     "s7"
     ],
-    "why": "The letter reports the brother's wish to move to Missouri and gives the writer's different view of what the brother really needs."
+    "why": "Lincoln reports his brother's plan to move and clearly states his own opposing view."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the writer's view of the move to Missouri differ from his brother's view?",
-    "answer": "The brother hopes a move will help him, but the writer thinks work is what he needs.",
+    "prompt": "How does Lincoln's view differ from his brother's plan?",
+    "answer": "His brother wants to move to Missouri, but Lincoln thinks he should stay where he is and work.",
     "lures": [
      [
-      "The brother wants to stay on the land, but the writer wants him to leave it.",
-      "opposite"
+      "Lincoln intends to keep forty acres for their mother, and he thinks renting that land could help provide for her needs.",
+      "true-irrelevant"
      ],
      [
-      "The brother wants to farm in Missouri, but the writer thinks the soil there is poor.",
-      "plausible"
+      "His brother wants to move to Missouri, but Lincoln thinks he should first arrange for their mother to move with him.",
+      "half-right"
      ],
      [
-      "The brother wants to keep the land for their mother, but the writer wants to sell it.",
-      "reversed"
+      "His brother wants to move to Missouri, but Lincoln thinks anyone who leaves a family farm is making a foolish choice.",
+      "scope"
      ]
     ],
     "evidence": [
      "s1",
-     "s7",
-     "s17",
-     "s19"
+     "s2",
+     "s7"
     ],
-    "kind": "inferred",
-    "explain": "The brother is eager to sell and move (s1), but the writer says he is poor because he has idled, and the cure is to go to work (s17, s19)."
+    "kind": "stated",
+    "explain": "Lincoln reports his brother's wish to move in s1 but says in s7 that his current home is the best place to work."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does Lincoln's view differ from his brother's plan?",
+    "answer": "His brother wants to move to Missouri, but Lincoln thinks he should stay where he is and work.",
+    "lures": [
+     [
+      "Lincoln wants his brother to move to Missouri, but his brother plans to stay where he is and work.",
+      "reversed"
+     ],
+     [
+      "His brother wants to move to Missouri, but Lincoln thinks he should move somewhere with much richer land instead.",
+      "plausible"
+     ],
+     [
+      "His brother wants to move to Missouri, but Lincoln thinks he should wait until he can sell for more money.",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s7"
+    ],
+    "kind": "stated",
+    "explain": "Lincoln reports his brother's wish to move in s1 but says in s7 that his current home is the best place to work."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "His brother wants to move to Missouri, but Lincoln thinks he should rent out all his land and live on the income.",
+       "half-right"
+      ],
+      [
+       "His brother wants to move to Missouri, but Lincoln thinks he should first arrange for their mother to move with him.",
+       "half-right"
+      ],
+      [
+       "His brother wants to move to Missouri, but Lincoln thinks anyone who leaves a family farm is making a foolish choice.",
+       "scope"
+      ],
+      [
+       "Lincoln intends to keep forty acres for their mother, and he thinks renting that land could help provide for her needs.",
+       "true-irrelevant"
+      ],
+      [
+       "Lincoln says he learned about the proposed move in Charleston, and he has been thinking about it since he arrived there.",
+       "true-irrelevant"
+      ],
+      [
+       "His brother thinks selling the land will leave him poor, but Lincoln believes the sale will give him a fresh start.",
+       "reversed"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "His brother thinks selling the land will leave him poor, but Lincoln believes the sale will give him a fresh start.",
+     "Lincoln intends to keep forty acres for their mother, and he thinks renting that land could help provide for her needs.",
+     "His brother wants to move to Missouri, but Lincoln thinks he should wait until he can sell for more money.",
+     "His brother wants to move to Missouri, but Lincoln thinks he should stay where he is and work.",
+     "His brother wants to move to Missouri, but Lincoln thinks anyone who leaves a family farm is making a foolish choice.",
+     "His brother wants to move to Missouri, but Lincoln thinks he should rent out all his land and live on the income.",
+     "His brother wants to move to Missouri, but Lincoln thinks he should move somewhere with much richer land instead.",
+     "Lincoln says he learned about the proposed move in Charleston, and he has been thinking about it since he arrived there.",
+     "His brother wants to move to Missouri, but Lincoln thinks he should first arrange for their mother to move with him.",
+     "Lincoln wants his brother to move to Missouri, but his brother plans to stay where he is and work."
+    ],
+    "probs": [
+     0.01,
+     0.035,
+     0.02,
+     0.84,
+     0.025,
+     0.015,
+     0.01,
+     0.01,
+     0.025,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "Suitable text for this age. A few terms ('dower', 'forties', 'my life upon it', 'destitute') may need glossing, but the question does not depend on them.",
+  "appropriate": false,
+  "appropriateNote": "The first choice supplies another defensible contrast with the brother's plan to sell the land, so the question needs revision.",
   "questions": [
    {
     "n": 1,
-    "choice": "The brother hopes a move will help him, but the writer thinks work is what he needs.",
+    "choice": "His brother wants to move to Missouri, but Lincoln thinks he should stay where he is and work.",
     "evidence": [
      "s1",
-     "s3",
-     "s7",
-     "s19"
+     "s7"
     ],
-    "oneAnswer": true,
+    "oneAnswer": false,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The brother wants to keep the land for their mother, but the writer wants to sell it.",
-      "obviousWithoutReading": false
+      "choice": "Lincoln intends to keep forty acres for their mother, and he thinks renting that land could help provide for her needs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The brother wants to farm in Missouri, but the writer thinks the soil there is poor.",
-      "obviousWithoutReading": false
+      "choice": "His brother wants to move to Missouri, but Lincoln thinks anyone who leaves a family farm is making a foolish choice.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The brother wants to stay on the land, but the writer wants him to leave it.",
-      "obviousWithoutReading": false
+      "choice": "His brother wants to move to Missouri, but Lincoln thinks he should first arrange for their mother to move with him.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only the first choice is defensible. s1 shows the brother wants to sell and move. s3, s7 and s19 show the writer thinks working, not moving, is the cure. Choice B reverses the roles: the writer keeps land for mother (s14) and opposes selling (s10, s12). Choice C misreads s4. The writer asks whether Missouri land is any richer, meaning it is no better, not that it is poor. That makes C a good, subtle lure. Choice D reverses the views. A careful reader of the prompt might guess the brother is the one who wants to move, but D is still not absurd."
+    "note": "The selected choice gives the clearest comparison. However, keeping forty acres for their mother (s14) also contrasts with the brother's plan to sell the land (s1), making the first choice defensible under this broad prompt. The third choice overgeneralizes Lincoln's criticism of his brother; the fourth misreads his concern for their mother as a condition for approving the move. The wording suits grades 6–8, and the intended comparison tests the named skill."
    }
   ]
  },
@@ -591,10 +687,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-005#0",
-   "choice": "The brother hopes a move will help him, but the writer thinks work is what he needs.",
-   "confidence": 0.7,
+   "choice": "His brother wants to move to Missouri, but Lincoln thinks he should stay where he is and work.",
+   "confidence": 0.98,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-005#0",
+   "choice": "His brother wants to move to Missouri, but Lincoln thinks he should stay where he is and work.",
+   "confidence": 0.98,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

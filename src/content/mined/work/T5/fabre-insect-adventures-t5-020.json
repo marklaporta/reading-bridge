@@ -487,93 +487,209 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s3",
-     "s4"
+     "s12",
+     "s13",
+     "s14"
     ],
-    "why": "The author uses 'I' to describe Spiders he kept himself, so the passage supports a question on firsthand versus secondhand knowledge."
+    "why": "The author gives a firsthand account of watching spiders in his care catch flies."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the author know that Tarantulas are not harmed by going without food for a long time?",
-    "answer": "He saw it himself when he left the Spiders in his laboratory unfed for weeks.",
+    "prompt": "How does the author present the young spiders’ skill at catching flies?",
+    "answer": "As something he has seen while feeding spiders in his care.",
     "lures": [
      [
-      "He learned it from other scientists who had studied Tarantulas in the wild.",
+      "As an ability he has observed in all spiders at every age.",
+      "scope"
+     ],
+     [
+      "As something the flies improve by forcing young spiders to pursue them.",
       "reversed"
      ],
      [
-      "He watched young Spiders hunting in the grass and saw them go hungry for days.",
+      "As something he explains by comparing the hunting methods of different spiders.",
       "plausible"
-     ],
-     [
-      "He saw the Spiders grow weak and thin, and then they slowly got better.",
-      "opposite"
      ]
     ],
     "evidence": [
-     "s3",
-     "s4"
+     "s12",
+     "s13",
+     "s14"
     ],
     "kind": "stated",
-    "explain": "In s3 the author says 'When I had the Spiders in my laboratory, I sometimes neglected to feed them for weeks,' which is a firsthand account, and they were 'none the worse for it.'"
+    "explain": "The author describes watching his year-old spiders seize the flies he provides."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author present the young spiders’ skill at catching flies?",
+    "answer": "As something he has seen while feeding spiders in his care.",
+    "lures": [
+     [
+      "As something he has heard from people who keep young spiders.",
+      "plausible"
+     ],
+     [
+      "As something he remembers reading in a book about young spiders.",
+      "plausible"
+     ],
+     [
+      "As something he expects to see when his spiders grow older.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s12",
+     "s13",
+     "s14"
+    ],
+    "kind": "stated",
+    "explain": "The author describes watching his year-old spiders seize the flies he provides."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "As evidence that spiders can remain healthy through weeks without food.",
+       "true-irrelevant"
+      ],
+      [
+       "As an ability he has observed in all spiders at every age.",
+       "scope"
+      ],
+      [
+       "As something he has witnessed and taught the spiders through training.",
+       "half-right"
+      ],
+      [
+       "As something the flies improve by forcing young spiders to pursue them.",
+       "reversed"
+      ],
+      [
+       "As a skill that succeeds only when flies settle on grass.",
+       "scope"
+      ],
+      [
+       "As something he explains by comparing the hunting methods of different spiders.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "As something he has seen while feeding spiders in his care.",
+     "As something he has heard from people who keep young spiders.",
+     "As something the flies improve by forcing young spiders to pursue them.",
+     "As an ability he has observed in all spiders at every age.",
+     "As something he explains by comparing the hunting methods of different spiders.",
+     "As something he remembers reading in a book about young spiders.",
+     "As something he expects to see when his spiders grow older.",
+     "As a skill that succeeds only when flies settle on grass.",
+     "As something he has witnessed and taught the spiders through training.",
+     "As evidence that spiders can remain healthy through weeks without food."
+    ],
+    "probs": [
+     0.62,
+     0.06,
+     0.035,
+     0.055,
+     0.1,
+     0.055,
+     0.02,
+     0.02,
+     0.015,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question has one supported answer and suitable language, but it does not test the named viewpoint-comparison skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "He saw it himself when he left the Spiders in his laboratory unfed for weeks.",
+    "choice": "As something he has seen while feeding spiders in his care.",
     "evidence": [
-     "s3",
-     "s4"
+     "s12"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "He watched young Spiders hunting in the grass and saw them go hungry for days.",
-      "obviousWithoutReading": false
+      "choice": "As something the flies improve by forcing young spiders to pursue them.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He saw the Spiders grow weak and thin, and then they slowly got better.",
-      "obviousWithoutReading": false
+      "choice": "As an ability he has observed in all spiders at every age.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He learned it from other scientists who had studied Tarantulas in the wild.",
-      "obviousWithoutReading": false
+      "choice": "As something he explains by comparing the hunting methods of different spiders.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s3 says the author left his laboratory Spiders unfed for weeks and they were 'none the worse for it.' That is his own first-hand evidence. The young Spiders hunting in the grass (s5-s11) are about how they catch food, not about fasting. The 'grew weak and thin' choice goes against s4 ('they do not pine away'). Nothing in the text mentions other scientists. The question fits the skill: it asks where the author's knowledge comes from (his own observation versus other sources), and the 'other scientists' choice sets up that contrast directly. All three wrong choices sound believable to someone who has not read the text."
+    "note": "Sentence s12 directly establishes firsthand observation of year-old spiders catching flies he supplies. The distractors invite mistaking pursuit for skill improvement, generalizing to all ages, or treating the youth-and-elders references as a comparison explaining fly-catching skill. The item tests recognition of firsthand observation, rather than distinguishing the author's viewpoint from others' viewpoints."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-020#0",
+   "choice": "As something he has seen while feeding spiders in his care.",
+   "confidence": 0.45,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-020#0",
-   "choice": "He saw it himself when he left the Spiders in his laboratory unfed for weeks.",
-   "confidence": 0.6,
+   "choice": "As something he has seen while feeding spiders in his care.",
+   "confidence": 0.55,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

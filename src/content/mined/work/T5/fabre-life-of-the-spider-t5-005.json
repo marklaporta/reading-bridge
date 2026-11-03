@@ -509,16 +509,208 @@
    "ok": true,
    "issues": []
   },
-  "skills": [],
-  "questions": []
+  "skills": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "evidence": [
+     "s4"
+    ],
+    "why": "The author distinguishes judging from the finished canvas from watching the bird build it."
+   }
+  ],
+  "questions": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author arrive at the explanation of how the bird makes its canvas?",
+    "answer": "By examining the finished canvas and judging how it was made.",
+    "lures": [
+     [
+      "By using the bird's known building method to predict the canvas's structure.",
+      "reversed"
+     ],
+     [
+      "By examining the finished canvas and confirming that every crossing is knotted.",
+      "half-right"
+     ],
+     [
+      "By watching the bird weave the threads and tie the knots.",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "In s4, the author says the explanation comes from judging the result without having seen the bird work."
+   }
+  ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
- "done": true
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author arrive at the explanation of how the bird makes its canvas?",
+    "answer": "By examining the finished canvas and judging how it was made.",
+    "lures": [
+     [
+      "By watching the bird weave the threads and tie the knots.",
+      "opposite"
+     ],
+     [
+      "By reading another observer's account of how the bird builds its canvas.",
+      "plausible"
+     ],
+     [
+      "By listening to someone describe watching the bird interlace the fine threads.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "In s4, the author says the explanation comes from judging the result without having seen the bird work."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "By describing how the narrow entrance stretches to let the bird through.",
+       "true-irrelevant"
+      ],
+      [
+       "By noting the cotton mattress and the eggs resting upon it.",
+       "true-irrelevant"
+      ],
+      [
+       "By studying only the loose ends of the straps above the threads.",
+       "scope"
+      ],
+      [
+       "By examining the finished canvas and confirming that every crossing is knotted.",
+       "half-right"
+      ],
+      [
+       "By using the bird's known building method to predict the canvas's structure.",
+       "reversed"
+      ],
+      [
+       "By comparing the canvas's threads with cotton teased by the bird's claws.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "By describing how the narrow entrance stretches to let the bird through.",
+     "By studying only the loose ends of the straps above the threads.",
+     "By using the bird's known building method to predict the canvas's structure.",
+     "By examining the finished canvas and judging how it was made.",
+     "By listening to someone describe watching the bird interlace the fine threads.",
+     "By noting the cotton mattress and the eggs resting upon it.",
+     "By examining the finished canvas and confirming that every crossing is knotted.",
+     "By reading another observer's account of how the bird builds its canvas.",
+     "By watching the bird weave the threads and tie the knots.",
+     "By comparing the canvas's threads with cotton teased by the bird's claws."
+    ],
+    "probs": [
+     0.02,
+     0.02,
+     0.07,
+     0.6,
+     0.04,
+     0.015,
+     0.035,
+     0.07,
+     0.1,
+     0.03
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": false,
+  "appropriateNote": "The question has one clear answer and suits the age group, but it does not test the named skill.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "By examining the finished canvas and judging how it was made.",
+    "evidence": [
+     "s4"
+    ],
+    "oneAnswer": true,
+    "levelOk": true,
+    "skillOk": false,
+    "lures": [
+     {
+      "choice": "By using the bird's known building method to predict the canvas's structure.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "By examining the finished canvas and confirming that every crossing is knotted.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     },
+     {
+      "choice": "By watching the bird weave the threads and tie the knots.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
+     }
+    ],
+    "note": "Sentence s4 explicitly identifies inference from the result without observing the bird. The distractors plausibly reverse that inference, overstate the tentative reference to knots in s3, or mistake detailed description for direct observation. The question tests the author's basis for an explanation, not a distinction between the author's viewpoint and others' viewpoints."
+   }
+  ]
+ },
+ "done": true,
+ "noPassage": [
+  {
+   "id": "fabre-life-of-the-spider-t5-005#0",
+   "choice": "By examining the finished canvas and judging how it was made.",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-005#0",
+   "choice": "By examining the finished canvas and judging how it was made.",
+   "confidence": 0.45,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ]
 }

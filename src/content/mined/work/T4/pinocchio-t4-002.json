@@ -552,93 +552,188 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Contains a frightening robbery scene: two figures grab Pinocchio and threaten his life. There is no graphic violence, injury, romance, or racial or ethnic slur or depiction."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s1",
-     "s10",
-     "s20",
-     "s24"
+     "s3",
+     "s10"
     ],
-    "why": "Pinocchio's own speech says assassins are made up, while the narrator's heading and the events show they are real, so the two views can be compared."
+    "why": "Readers can distinguish Pinocchio's belief about assassins from the author's view."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "How is the author's view of the assassins different from Pinocchio's view?",
-    "answer": "The author shows they are real, but Pinocchio thinks they are made up.",
+    "prompt": "Whose view is it that parents invented assassins to frighten children?",
+    "answer": "It is Pinocchio's own view as he talks to himself.",
     "lures": [
      [
-      "The author shows they are made up, but Pinocchio thinks they are real.",
-      "reversed"
-     ],
-     [
-      "The author and Pinocchio both think parents made them up to scare children.",
-      "plausible"
-     ],
-     [
-      "The author shows they are real, but Pinocchio thinks the Cricket made them up.",
+      "It is Pinocchio's own view, formed after the attackers demand his money.",
       "half-right"
+     ],
+     [
+      "It is Pinocchio's own view, which he says his parents taught him.",
+      "half-right"
+     ],
+     [
+      "It is the author's view, shared as a fact about assassins.",
+      "reversed"
      ]
     ],
     "evidence": [
-     "s1",
-     "s10",
-     "s20",
-     "s24"
+     "s3",
+     "s10"
     ],
-    "kind": "inferred",
-    "explain": "Pinocchio says assassins were invented by parents (s10), but the author's heading (s1) and the two shadows who grab him (s20, s24) show they are real."
+    "kind": "stated",
+    "explain": "Pinocchio is talking to himself when he says he thinks parents invented assassins."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is it that parents invented assassins to frighten children?",
+    "answer": "It is Pinocchio's own view as he talks to himself.",
+    "lures": [
+     [
+      "It is the author's view, shared as a fact about assassins.",
+      "reversed"
+     ],
+     [
+      "It is the Talking Cricket's view, shared when advising Pinocchio.",
+      "plausible"
+     ],
+     [
+      "It is the two attackers' view as they threaten Pinocchio.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s10"
+    ],
+    "kind": "stated",
+    "explain": "Pinocchio is talking to himself when he says he thinks parents invented assassins."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "It is every child's view, which Pinocchio expresses for them all.",
+       "scope"
+      ],
+      [
+       "It is the parents' view that children invented assassins to frighten adults.",
+       "reversed"
+      ],
+      [
+       "It is Pinocchio's own view, which he says his parents taught him.",
+       "half-right"
+      ],
+      [
+       "It is Pinocchio's own view, formed after the attackers demand his money.",
+       "half-right"
+      ],
+      [
+       "It is Pinocchio's belief that he can make the attackers run away.",
+       "true-irrelevant"
+      ],
+      [
+       "It is a common village belief that Pinocchio remembers during his journey.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "It is Pinocchio's belief that he can make the attackers run away.",
+     "It is the two attackers' view as they threaten Pinocchio.",
+     "It is Pinocchio's own view as he talks to himself.",
+     "It is the parents' view that children invented assassins to frighten adults.",
+     "It is a common village belief that Pinocchio remembers during his journey.",
+     "It is the Talking Cricket's view, shared when advising Pinocchio.",
+     "It is Pinocchio's own view, which he says his parents taught him.",
+     "It is the author's view, shared as a fact about assassins.",
+     "It is every child's view, which Pinocchio expresses for them all.",
+     "It is Pinocchio's own view, formed after the attackers demand his money."
+    ],
+    "probs": [
+     0.004,
+     0.002,
+     0.96,
+     0.001,
+     0.004,
+     0.004,
+     0.008,
+     0.004,
+     0.003,
+     0.01
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one text-supported answer and suits readers aged 9 to 11.",
   "questions": [
    {
     "n": 1,
-    "choice": "The author shows they are real, but Pinocchio thinks they are made up.",
+    "choice": "It is Pinocchio's own view as he talks to himself.",
     "evidence": [
-     "s9",
-     "s10",
-     "s1",
-     "s20",
-     "s24"
+     "s3",
+     "s10"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The author shows they are made up, but Pinocchio thinks they are real.",
-      "obviousWithoutReading": false
+      "choice": "It is Pinocchio's own view, which he says his parents taught him.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The author and Pinocchio both think parents made them up to scare children.",
-      "obviousWithoutReading": false
+      "choice": "It is the author's view, shared as a fact about assassins.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The author shows they are real, but Pinocchio thinks the Cricket made them up.",
-      "obviousWithoutReading": false
+      "choice": "It is Pinocchio's own view, formed after the attackers demand his money.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
-    ]
+    ],
+    "note": "Sentence s3 identifies Pinocchio as speaking to himself; s10 explicitly says 'I think.' The distractors invite confusion about the parents' role, the distinction between character and author, or the order of events. His belief precedes the attackers' demand."
    }
   ]
  },
@@ -646,10 +741,25 @@
  "noPassage": [
   {
    "id": "pinocchio-t4-002#0",
-   "choice": "The author shows they are real, but Pinocchio thinks they are made up.",
-   "confidence": 0.3,
+   "choice": "It is Pinocchio's own view as he talks to himself.",
+   "confidence": 0.95,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "pinocchio-t4-002#0",
+   "choice": "It is Pinocchio's own view as he talks to himself.",
+   "confidence": 0.94,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

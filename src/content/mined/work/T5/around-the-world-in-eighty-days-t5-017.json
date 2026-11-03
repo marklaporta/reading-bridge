@@ -466,96 +466,212 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s2",
      "s3",
-     "s4",
-     "s8"
+     "s5",
+     "s8",
+     "s15"
     ],
-    "why": "The narrator's own view in s2 (Fogg is sedentary and little curious, so he is easy to detain) stands apart from the views the characters voice in dialogue in s3, s4 and s8."
+    "why": "The passage distinguishes the narrator’s judgment of the detective’s skill from statements made by characters."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which statement is the narrator's own view, not just something a character says?",
-    "answer": "Keeping Mr. Fogg in the car should not be hard.",
+    "prompt": "Which statement is the narrator’s judgment, rather than something a character says in conversation?",
+    "answer": "The detective plays well enough to be Fogg’s worthy opponent.",
     "lures": [
      [
-      "The hours on the railway are long and slow.",
-      "reported"
+      "The detective plays skilfully, but Fogg clearly proves the stronger player.",
+      "half-right"
      ],
      [
-      "Playing whist is part of an English education.",
-      "reported"
+      "Aouda offers Fogg compliments on the quality of his whist playing.",
+      "reversed"
      ],
      [
-      "The hours on the train pass by anyway.",
+      "Knowing how to play whist is part of an English education.",
       "reported"
      ]
     ],
     "evidence": [
-     "s2",
      "s3",
-     "s4",
-     "s8"
+     "s5",
+     "s8",
+     "s15"
     ],
     "kind": "stated",
-    "explain": "In s2 the narrator says the task ought not to be difficult; the other choices are views the detective, Aouda and Mr. Fogg state in their own words."
+    "explain": "In s15, the narrator describes the detective as a skilled player worthy of facing Fogg."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which statement is the narrator’s judgment, rather than something a character says in conversation?",
+    "answer": "The detective plays well enough to be Fogg’s worthy opponent.",
+    "lures": [
+     [
+      "The hours spent traveling on the railway are long and slow.",
+      "reported"
+     ],
+     [
+      "Knowing how to play whist is part of an English education.",
+      "reported"
+     ],
+     [
+      "Cards are easy to buy because all American trains sell them.",
+      "reported"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s5",
+     "s8",
+     "s15"
+    ],
+    "kind": "stated",
+    "explain": "In s15, the narrator describes the detective as a skilled player worthy of facing Fogg."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The detective plays skilfully, but Fogg clearly proves the stronger player.",
+       "half-right"
+      ],
+      [
+       "Aouda understands whist well enough to teach Fogg better playing techniques.",
+       "half-right"
+      ],
+      [
+       "Aouda offers Fogg compliments on the quality of his whist playing.",
+       "reversed"
+      ],
+      [
+       "Whist is the favourite pastime of everyone gathered for the game.",
+       "scope"
+      ],
+      [
+       "The detective claims to have some ability at playing a good game.",
+       "reported"
+      ],
+      [
+       "Three players and a dummy will provide enough partners for whist.",
+       "reported"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Knowing how to play whist is part of an English education.",
+     "Aouda offers Fogg compliments on the quality of his whist playing.",
+     "The detective claims to have some ability at playing a good game.",
+     "Aouda understands whist well enough to teach Fogg better playing techniques.",
+     "The detective plays skilfully, but Fogg clearly proves the stronger player.",
+     "Whist is the favourite pastime of everyone gathered for the game.",
+     "The detective plays well enough to be Fogg’s worthy opponent.",
+     "The hours spent traveling on the railway are long and slow.",
+     "Three players and a dummy will provide enough partners for whist.",
+     "Cards are easy to buy because all American trains sell them."
+    ],
+    "probs": [
+     0.24,
+     0.015,
+     0.01,
+     0.01,
+     0.09,
+     0.015,
+     0.57,
+     0.03,
+     0.015,
+     0.005
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one text-supported answer and suits readers aged 11–14.",
   "questions": [
    {
     "n": 1,
-    "choice": "Keeping Mr. Fogg in the car should not be hard.",
+    "choice": "The detective plays well enough to be Fogg’s worthy opponent.",
     "evidence": [
-     "s2"
+     "s15"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The hours on the railway are long and slow.",
-      "obviousWithoutReading": false
+      "choice": "Knowing how to play whist is part of an English education.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Playing whist is part of an English education.",
-      "obviousWithoutReading": false
+      "choice": "Aouda offers Fogg compliments on the quality of his whist playing.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The hours on the train pass by anyway.",
-      "obviousWithoutReading": false
+      "choice": "The detective plays skilfully, but Fogg clearly proves the stronger player.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s2 is narration, not dialogue. Each lure comes from a quoted line: the detective (s3), Aouda (s8), and Mr. Fogg (s4). That makes this a good test of telling the narrator apart from the characters. One small point: s1–s2 can be read as the narrator reporting what the detective is thinking (free indirect style). But it is still the narrator's voice and not something a character says, so the key holds."
+    "note": "Sentence s15 gives the narrator’s assessment. The first distractor repeats Aouda’s dialogue in s8; the second reverses who compliments whom in s14; the third invents Fogg’s demonstrated superiority. The question tests narration versus character speech, although two distractors can also be eliminated through factual comprehension."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-017#0",
+   "choice": "The detective plays well enough to be Fogg’s worthy opponent.",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-017#0",
-   "choice": "The hours on the train pass by anyway.",
-   "confidence": 0.3,
+   "choice": "The detective plays well enough to be Fogg’s worthy opponent.",
+   "confidence": 0.85,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

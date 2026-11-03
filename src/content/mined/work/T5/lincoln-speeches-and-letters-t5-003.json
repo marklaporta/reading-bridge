@@ -464,7 +464,9 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Brief, non-graphic mention of a parent whipping a child as punishment in s8. No slurs, racial or ethnic depictions, romance, or strongly frightening content."
+   ]
   },
   "skills": [
    {
@@ -472,76 +474,174 @@
     "evidence": [
      "s8"
     ],
-    "why": "Sentence 8 reports what a messenger says about Bob and then gives what the author finds, so a reader can tell the two accounts apart."
+    "why": "The author distinguishes a messenger's report that Bob is lost from his own experience."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the messenger's news about Bob differ from the situation the author finds when he reaches the house?",
-    "answer": "The messenger says Bob is lost, but by then his mother has already found him.",
+    "prompt": "Whose report, rather than the author's own observation, tells us that Bob is lost?",
+    "answer": "The messenger who comes to tell the author.",
     "lures": [
      [
-      "The messenger says Bob was whipped, but the author learns he was only lost.",
-      "reversed"
+      "The whole household, whose members all report Bob missing.",
+      "scope"
      ],
      [
-      "The messenger says Bob ran away, but the author finds him hiding at the house.",
+      "The author's later guess that Bob has run away again.",
+      "true-irrelevant"
+     ],
+     [
+      "William, whose letter the author has recently received.",
       "plausible"
-     ],
-     [
-      "The messenger says Bob is lost, and the author finds him himself at the house.",
-      "half-right"
      ]
     ],
     "evidence": [
      "s8"
     ],
     "kind": "stated",
-    "explain": "Sentence 8 says a messenger reported Bob lost, but his mother had already found him by the time the author arrived."
+    "explain": "The author says that a messenger came to tell him Bob was lost."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose report, rather than the author's own observation, tells us that Bob is lost?",
+    "answer": "The messenger who comes to tell the author.",
+    "lures": [
+     [
+      "Bob's mother, who later finds and punishes him.",
+      "plausible"
+     ],
+     [
+      "The author, who then goes to the house.",
+      "reversed"
+     ],
+     [
+      "William, whose letter the author has recently received.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "The author says that a messenger came to tell him Bob was lost."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Bob himself, who brings news of his own disappearance.",
+       "reversed"
+      ],
+      [
+       "The whole household, whose members all report Bob missing.",
+       "scope"
+      ],
+      [
+       "The messenger together with Bob, who confirms the report.",
+       "half-right"
+      ],
+      [
+       "The author's later guess that Bob has run away again.",
+       "true-irrelevant"
+      ],
+      [
+       "The little speech about a post-office question in the House.",
+       "true-irrelevant"
+      ],
+      [
+       "A court acquaintance who recognizes Bob away from home.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "A court acquaintance who recognizes Bob away from home.",
+     "William, whose letter the author has recently received.",
+     "The messenger who comes to tell the author.",
+     "The little speech about a post-office question in the House.",
+     "The author's later guess that Bob has run away again.",
+     "Bob himself, who brings news of his own disappearance.",
+     "The author, who then goes to the house.",
+     "The messenger together with Bob, who confirms the report.",
+     "Bob's mother, who later finds and punishes him.",
+     "The whole household, whose members all report Bob missing."
+    ],
+    "probs": [
+     0.04,
+     0.2,
+     0.54,
+     0.02,
+     0.02,
+     0.005,
+     0.015,
+     0.01,
+     0.07,
+     0.08
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain letters about family life and a first speech in the House. The mention of a child being whipped is brief, matter-of-fact, and historical, so it suits ages 11-14. The passage joins two separate letters without marking the break, which could briefly confuse readers, but the question uses only the first.",
+  "appropriateNote": "The question has one clear answer and suits the intended age and skill, though one distractor is easy to eliminate from its wording.",
   "questions": [
    {
     "n": 1,
-    "choice": "The messenger says Bob is lost, but by then his mother has already found him.",
+    "choice": "The messenger who comes to tell the author.",
     "evidence": [
      "s8"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "The messenger says Bob ran away, but the author finds him hiding at the house.",
-      "obviousWithoutReading": false
+      "choice": "William, whose letter the author has recently received.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The messenger says Bob was whipped, but the author learns he was only lost.",
-      "obviousWithoutReading": false
+      "choice": "The author's later guess that Bob has run away again.",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
      },
      {
-      "choice": "The messenger says Bob is lost, and the author finds him himself at the house.",
-      "obviousWithoutReading": false
+      "choice": "The whole household, whose members all report Bob missing.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s8 states it directly: a messenger said Bob was lost, but by the time the author reached the house his mother had found him. Only choice 3 fits. Choice 1 gets the messenger's words wrong. Choice 2 reverses the facts. Choice 4 wrongly says the author found Bob. The question is really a literal detail-retrieval question about outdated news versus what actually happened. It does not contrast the author's viewpoint or attitude with someone else's, so it does not truly test pov.author-vs-others."
+    "note": "Sentence s8 explicitly identifies the messenger as the source. This tests distinguishing another person's report from the author's observation or speculation. Careless readers might confuse William's nearby letter with the report, confuse the later guess with the initial news, or generalize the messenger's report and mother's involvement to the household. The author's guess is nevertheless an obviously different kind of answer to 'Whose report,' making it a weak distractor."
    }
   ]
  },
@@ -549,10 +649,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-003#0",
-   "choice": "The messenger says Bob is lost, and the author finds him himself at the house.",
-   "confidence": 0.25,
+   "choice": "William, whose letter the author has recently received.",
+   "confidence": 0.45,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-003#0",
+   "choice": "William, whose letter the author has recently received.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

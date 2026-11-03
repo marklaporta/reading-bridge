@@ -518,88 +518,176 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s8",
-     "s10",
-     "s13"
+     "s12"
     ],
-    "why": "Sentence 8 gives a casual impression that she is lost, and the author then gives his own, different explanation for her roaming."
+    "why": "The author identifies his own observation of a caged spider as evidence."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Her hesitations make one think the roaming Lycosa is looking for her lost home. How does the author's own explanation differ from this impression?",
-    "answer": "He says she roams to pair and to make her egg-bag, not because she is lost.",
+    "prompt": "What is the source of the author's claim that making an egg-bag requires a large space?",
+    "answer": "He has watched a spider he keeps in a cage.",
     "lures": [
      [
-      "He says she roams to find better hunting grounds, since game is scarce near her burrow.",
-      "plausible"
+      "He reasons that the roomy burrow shows how much space is needed.",
+      "reversed"
      ],
      [
-      "He agrees she is lost, and adds that she is also searching for a mate.",
+      "He has watched a captive spider widen its burrow for egg-laying.",
       "half-right"
      ],
      [
-      "He says she roams to hunt, while her hesitations suggest she is making her egg-bag.",
-      "reversed"
+      "He has watched a spider making its egg-bag inside its burrow.",
+      "close"
      ]
     ],
     "evidence": [
-     "s8",
-     "s10",
-     "s13"
+     "s12"
     ],
     "kind": "stated",
-    "explain": "Sentence 8 gives the impression that she is lost, but sentences 10 and 13 give the author's reasons: pairing and making the egg-bag in the open air."
+    "explain": "The phrase \"as my caged prisoner has shown us\" identifies the author's own observation as his source."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "What is the source of the author's claim that making an egg-bag requires a large space?",
+    "answer": "He has watched a spider he keeps in a cage.",
+    "lures": [
+     [
+      "He has read another observer's account of a spider in captivity.",
+      "plausible"
+     ],
+     [
+      "He has heard other people describe spiders working near their burrows.",
+      "plausible"
+     ],
+     [
+      "He has watched a spider making its egg-bag inside its burrow.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s12"
+    ],
+    "kind": "stated",
+    "explain": "The phrase \"as my caged prisoner has shown us\" identifies the author's own observation as his source."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He describes how the spider reattaches an egg-bag that falls off.",
+       "true-irrelevant"
+      ],
+      [
+       "He describes the spider hunting while its egg-bag drags behind it.",
+       "true-irrelevant"
+      ],
+      [
+       "He notes that the spider sometimes roams outside in late August.",
+       "true-irrelevant"
+      ],
+      [
+       "He has watched a captive spider widen its burrow for egg-laying.",
+       "half-right"
+      ],
+      [
+       "He reasons that the roomy burrow shows how much space is needed.",
+       "reversed"
+      ],
+      [
+       "He has measured the egg-bag carried behind a spider near its burrow.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He has watched a spider he keeps in a cage.",
+     "He has heard other people describe spiders working near their burrows.",
+     "He reasons that the roomy burrow shows how much space is needed.",
+     "He has watched a spider making its egg-bag inside its burrow.",
+     "He has watched a captive spider widen its burrow for egg-laying.",
+     "He notes that the spider sometimes roams outside in late August.",
+     "He describes how the spider reattaches an egg-bag that falls off.",
+     "He has measured the egg-bag carried behind a spider near its burrow.",
+     "He has read another observer's account of a spider in captivity.",
+     "He describes the spider hunting while its egg-bag drags behind it."
+    ],
+    "probs": [
+     0.68,
+     0.025,
+     0.07,
+     0.07,
+     0.055,
+     0.015,
+     0.015,
+     0.025,
+     0.03,
+     0.015
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question has one supported answer and suits the age group, but it does not test distinguishing the author's viewpoint from others' viewpoints.",
   "questions": [
    {
     "n": 1,
-    "choice": "He says she roams to pair and to make her egg-bag, not because she is lost.",
+    "choice": "He has watched a spider he keeps in a cage.",
     "evidence": [
-     "s8",
-     "s9",
-     "s10",
-     "s11",
-     "s12",
-     "s13"
+     "s12"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": false,
     "lures": [
      {
-      "choice": "He agrees she is lost, and adds that she is also searching for a mate.",
-      "obviousWithoutReading": false
+      "choice": "He reasons that the roomy burrow shows how much space is needed.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He says she roams to find better hunting grounds, since game is scarce near her burrow.",
-      "obviousWithoutReading": false
+      "choice": "He has watched a spider making its egg-bag inside its burrow.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He says she roams to hunt, while her hesitations suggest she is making her egg-bag.",
-      "obviousWithoutReading": false
+      "choice": "He has watched a captive spider widen its burrow for egg-laying.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    " note": "",
-    "note": "The key is the best answer: s10 to s13 give pairing and egg-bag making as the reasons she roams. Two problems. (1) The 'lost home' impression in s8 is the author's own ('make one think'), not someone else's view, so this is not a real author-vs-others contrast. (2) s8 states as fact that she has left her home 'for the moment and has a difficulty in finding' it. So the author never rejects the idea that she has trouble finding home. He only explains why she left. That makes 'not because she is lost' an overstatement and gives choice 1 partial support. Suggested fix: reword the stem as 'What reasons does the author give for her roaming?' and drop 'not because she is lost', or retag the skill as cause/effect explanation."
+    "note": "The phrase 'as my caged prisoner has shown us' identifies the author's observation as his source. The question tests the basis of a claim, not author-versus-others perspective. Careless readers could reverse the burrow's space limitation or confuse the burrow with the observation setting; no widening is described."
    }
   ]
  },
@@ -607,10 +695,25 @@
  "noPassage": [
   {
    "id": "fabre-life-of-the-spider-t5-006#0",
-   "choice": "He says she roams to pair and to make her egg-bag, not because she is lost.",
-   "confidence": 0.4,
+   "choice": "He has watched a spider he keeps in a cage.",
+   "confidence": 0.35,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-006#0",
+   "choice": "He has watched a spider he keeps in a cage.",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

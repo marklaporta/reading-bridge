@@ -485,101 +485,212 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Non-graphic crowd violence includes punches, thrown objects, and possible gunshots. The scene is briefly threatening; there are no slurs, harmful ethnic depictions, or romantic content."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s6",
-     "s7"
+     "s6"
     ],
-    "why": "Fix's spoken worry about being recognised can be told apart from the narrator's description of the riot and of Fix's motives."
+    "why": "The passage clearly attributes the view that leaving would be wise to Fix."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which sentence shows Fix's own view, not the narrator's description of events?",
-    "answer": "I fear it would go hard with us.",
+    "prompt": "Who expresses the view that “It would be prudent for us to retire”?",
+    "answer": "Fix, speaking to his companions",
     "lures": [
      [
-      "Fists flew about in every direction.",
-      "true-irrelevant"
+      "Mr. Fogg, speaking about England",
+      "reversed"
      ],
      [
-      "One of the parties had evidently been repulsed.",
-      "true-irrelevant"
+      "Aouda, reacting to the scene",
+      "reversed"
      ],
      [
-      "Mr. Fogg thought he even heard the crack of revolvers.",
-      "other-character"
+      "Fix, addressing the battling crowd",
+      "half-right"
      ]
     ],
     "evidence": [
-     "s7",
-     "s2",
-     "s5",
-     "s4"
+     "s6"
     ],
     "kind": "stated",
-    "explain": "In s7 Fix speaks in his own words and says what he fears; the other lines are the narrator describing the scene or Mr. Fogg's thoughts."
+    "explain": "The words “said Fix” identify this advice as Fix’s view rather than the narrator’s."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Who expresses the view that “It would be prudent for us to retire”?",
+    "answer": "Fix, speaking to his companions",
+    "lures": [
+     [
+      "Mr. Fogg, speaking about England",
+      "reversed"
+     ],
+     [
+      "Aouda, reacting to the scene",
+      "reversed"
+     ],
+     [
+      "The narrator, commenting on events",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "The words “said Fix” identify this advice as Fix’s view rather than the narrator’s."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Fix, addressing the battling crowd",
+       "half-right"
+      ],
+      [
+       "Fix, speaking privately to himself",
+       "half-right"
+      ],
+      [
+       "Fix and Fogg, jointly advising Aouda",
+       "scope"
+      ],
+      [
+       "Fix’s companions, urging him to withdraw",
+       "reversed"
+      ],
+      [
+       "The nearby man, answering Fix’s question",
+       "plausible"
+      ],
+      [
+       "Camerfield, ordering his supporters to retreat",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Aouda, reacting to the scene",
+     "Fix, speaking to his companions",
+     "Fix, speaking privately to himself",
+     "Camerfield, ordering his supporters to retreat",
+     "The narrator, commenting on events",
+     "The nearby man, answering Fix’s question",
+     "Fix’s companions, urging him to withdraw",
+     "Fix, addressing the battling crowd",
+     "Fix and Fogg, jointly advising Aouda",
+     "Mr. Fogg, speaking about England"
+    ],
+    "probs": [
+     0.005,
+     0.965,
+     0.005,
+     0.003,
+     0.002,
+     0.003,
+     0.003,
+     0.005,
+     0.003,
+     0.006
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question is clear and has one defensible answer, but it does not directly test the named skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "I fear it would go hard with us.",
+    "choice": "Fix, speaking to his companions",
     "evidence": [
      "s6",
      "s7"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "Fists flew about in every direction.",
-      "obviousWithoutReading": false
+      "choice": "Aouda, reacting to the scene",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Mr. Fogg thought he even heard the crack of revolvers.",
-      "obviousWithoutReading": true
+      "choice": "Fix, addressing the battling crowd",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "One of the parties had evidently been repulsed.",
-      "obviousWithoutReading": false
+      "choice": "Mr. Fogg, speaking about England",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only the key is first-person speech. s6 names Fix as the speaker of s7. The Fogg lure is a good test of the point-of-view idea, but its own wording names Mr. Fogg rather than Fix, so it can be ruled out without reading. The key is also the only choice that uses 'I', which signals the answer to anyone looking for someone's 'own view'. To fix this, make the Fogg lure not name him, or add a second quoted lure, such as Fogg's 'An English subject—' or the crowd's 'Hurrah for Mandiboy!'. That way the reader has to use the text to find who is speaking. The 'evidently' lure works well, because it is the narrator's own guess and not Fix's."
+    "note": "The dialogue explicitly identifies Fix; his concern for Fogg and references to 'us' and 'we' establish his companions as the audience. This tests speaker and audience identification rather than distinguishing the author's viewpoint from others'. Aouda's reaction, the surrounding crowd, and Fogg's nearby speech about England provide plausible careless misreadings."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-016#0",
+   "choice": "Fix, speaking to his companions",
+   "confidence": 0.8,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-016#0",
-   "choice": "I fear it would go hard with us.",
-   "confidence": 0.8,
+   "choice": "Fix, speaking to his companions",
+   "confidence": 0.85,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

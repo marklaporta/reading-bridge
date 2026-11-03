@@ -453,91 +453,188 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Contains derogatory terms for girls and women (\"hussies\" and \"trollops\"). Briefly mentions catching a rabbit for dinner, without graphic detail. No racial or ethnic slurs, romance, or frightening scenes."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s1",
-     "s7",
-     "s15",
-     "s30"
+     "s24",
+     "s26"
     ],
-    "why": "The passage is all dialogue, so the reader must tell which speaker holds which view: Toad's boasts versus the barge-woman's own complaints."
+    "why": "Readers can distinguish the barge-woman's opinion of her husband from the author's view."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which of these is the barge-woman's own view, not Toad's?",
-    "answer": "Her husband cannot be trusted once he goes off hunting with the dog.",
+    "prompt": "Whose view is presented in the claim that the husband avoids his work and leaves the barge to his wife?",
+    "answer": "The barge-woman's view of her husband.",
     "lures": [
      [
-      "Washing is such a pleasure that it comes without any trouble.",
-      "other-character"
+      "Toad's view of the woman's husband.",
+      "reversed"
      ],
      [
-      "Her business is the finest one in the whole country.",
-      "other-character"
+      "The barge-woman's view of all husbands.",
+      "scope"
      ],
      [
-      "Twenty girls are always hard at work in her laundry.",
-      "other-character"
+      "The author's view of the husband.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s30",
-     "s1",
-     "s7",
-     "s17"
+     "s24",
+     "s26"
     ],
     "kind": "stated",
-    "explain": "In s30 the barge-woman says she doesn't trust her husband once he is off with the dog, while the other ideas are Toad's boasts (s1, s7, s17)."
+    "explain": "The barge-woman makes this claim about her husband while speaking to Toad."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is presented in the claim that the husband avoids his work and leaves the barge to his wife?",
+    "answer": "The barge-woman's view of her husband.",
+    "lures": [
+     [
+      "The author's view of the husband.",
+      "plausible"
+     ],
+     [
+      "Toad's view of the woman's husband.",
+      "reversed"
+     ],
+     [
+      "The husband's view of his own behavior.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s24",
+     "s26"
+    ],
+    "kind": "stated",
+    "explain": "The barge-woman makes this claim about her husband while speaking to Toad."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The barge-woman's view of all husbands.",
+       "scope"
+      ],
+      [
+       "The barge-woman's view of her washing.",
+       "true-irrelevant"
+      ],
+      [
+       "The barge-woman's view of the dog.",
+       "true-irrelevant"
+      ],
+      [
+       "Toad's view of his laundry workers.",
+       "true-irrelevant"
+      ],
+      [
+       "The husband's view of his wife's work.",
+       "reversed"
+      ],
+      [
+       "The couple's shared view of the husband's work.",
+       "scope"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The author's view of the husband.",
+     "The barge-woman's view of all husbands.",
+     "Toad's view of the woman's husband.",
+     "The couple's shared view of the husband's work.",
+     "The husband's view of his own behavior.",
+     "The barge-woman's view of her washing.",
+     "The barge-woman's view of her husband.",
+     "The barge-woman's view of the dog.",
+     "Toad's view of his laundry workers.",
+     "The husband's view of his wife's work."
+    ],
+    "probs": [
+     0.025,
+     0.015,
+     0.035,
+     0.005,
+     0.005,
+     0.005,
+     0.895,
+     0.005,
+     0.005,
+     0.005
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Excerpt from The Wind in the Willows. It uses the mild period insults 'hussies' (s9) and 'trollops' (s11). These are dated and may need a gloss, but they are acceptable in this classic children's text.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "Her husband cannot be trusted once he goes off hunting with the dog.",
+    "choice": "The barge-woman's view of her husband.",
     "evidence": [
-     "s28",
-     "s30"
+     "s24",
+     "s26"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "Twenty girls are always hard at work in her laundry.",
-      "obviousWithoutReading": false
+      "choice": "The author's view of the husband.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Her business is the finest one in the whole country.",
-      "obviousWithoutReading": false
+      "choice": "The barge-woman's view of all husbands.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Washing is such a pleasure that it comes without any trouble.",
-      "obviousWithoutReading": false
+      "choice": "Toad's view of the woman's husband.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only the correct choice is the barge-woman's own view (s30: 'I don't trust him, once he gets off with that dog'). The three lures are Toad's claims (s7, s1, s16-18). The barge-woman does say she likes washing (s25), but she never says it is no trouble, so the fourth lure is still clearly Toad's. A minor point: the 'her' in choices 2-3 refers to Toad in disguise, which could briefly confuse readers, but it does not create a second answer. On skill: this item asks the reader to tell apart two characters' views. It does not contrast the author's point of view with others' views, so it fits a character-perspective skill better than 'pov.author-vs-others'."
+    "note": "The speaker is identified as the barge-woman, and she specifically says 'my husband.' The question tests attribution of a character's opinion rather than treating it as the author's view. Careless readers could confuse speakers or generalize her complaint to all husbands."
    }
   ]
  },
@@ -545,10 +642,25 @@
  "noPassage": [
   {
    "id": "wind-in-the-willows-t4-007#0",
-   "choice": "Her business is the finest one in the whole country.",
-   "confidence": 0.35,
+   "choice": "The barge-woman's view of her husband.",
+   "confidence": 0.91,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "wind-in-the-willows-t4-007#0",
+   "choice": "The barge-woman's view of her husband.",
+   "confidence": 0.94,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

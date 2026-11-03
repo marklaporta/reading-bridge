@@ -491,58 +491,152 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s5",
-     "s6"
+     "s5"
     ],
-    "why": "The author quotes a writer's words ('Now is the time'), says he joins that view, and then criticizes how the writer acted. This lets a reader tell the writer's view from the author's."
+    "why": "The author explicitly agrees with another writer's view about acting now."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "In sentence 5, the quote \"Now is the time\" comes from whom, and how does the author feel about it?",
-    "answer": "It comes from the writer, and the author agrees with it.",
+    "prompt": "In sentence 5, whose view is expressed by “Now is the time”?",
+    "answer": "Both the author and the writer he mentions.",
     "lures": [
      [
-      "It comes from the author, and the writer agrees with it.",
+      "The writer alone, whose view the author rejects.",
       "reversed"
      ],
      [
-      "It comes from the writer, but the author disagrees with it.",
-      "half-right"
+      "Everyone who wants the Union restored as it was.",
+      "scope"
      ],
      [
-      "It comes from the enemies, and the author rejects it.",
-      "other-character"
+      "The author alone, who disagrees with the writer.",
+      "close"
      ]
     ],
     "evidence": [
      "s5"
     ],
     "kind": "stated",
-    "explain": "In s5 the author says \"I join with the writer in saying, 'Now is the time,'\" so the words are the writer's and the author shares the view."
+    "explain": "The author says “I join with the writer,” showing that they share this view."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "In sentence 5, whose view is expressed by “Now is the time”?",
+    "answer": "Both the author and the writer he mentions.",
+    "lures": [
+     [
+      "The author alone, who disagrees with the writer.",
+      "close"
+     ],
+     [
+      "The writer alone, whose view the author rejects.",
+      "reversed"
+     ],
+     [
+      "The government's enemies, whose view the author repeats.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s5"
+    ],
+    "kind": "stated",
+    "explain": "The author says “I join with the writer,” showing that they share this view."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Both the author and the army at New Orleans.",
+       "half-right"
+      ],
+      [
+       "Both the writer and the editors of the Tribune.",
+       "half-right"
+      ],
+      [
+       "Everyone who wants the Union restored as it was.",
+       "scope"
+      ],
+      [
+       "All the writers who send complaining letters northward.",
+       "scope"
+      ],
+      [
+       "The people of Louisiana, speaking together about their future.",
+       "plausible"
+      ],
+      [
+       "The newspaper’s readers, responding to the author’s earlier letter.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Both the author and the army at New Orleans.",
+     "Everyone who wants the Union restored as it was.",
+     "All the writers who send complaining letters northward.",
+     "Both the author and the writer he mentions.",
+     "Both the writer and the editors of the Tribune.",
+     "The government's enemies, whose view the author repeats.",
+     "The people of Louisiana, speaking together about their future.",
+     "The author alone, who disagrees with the writer.",
+     "The writer alone, whose view the author rejects.",
+     "The newspaper’s readers, responding to the author’s earlier letter."
+    ],
+    "probs": [
+     0.06,
+     0.08,
+     0.03,
+     0.49,
+     0.06,
+     0.03,
+     0.03,
+     0.08,
+     0.1,
+     0.04
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage joins two separate Lincoln letters. s1–s6 come from a letter about Louisiana, and s7–s9 begin the reply to Horace Greeley. The change at s7 may confuse readers about who 'the writer' and 'yours' are. Words like 'contingency', 'controvert', 'instant' and 'erroneous' are hard for this age, but the question does not depend on them.",
+  "appropriateNote": "The question has one clear answer and suits the intended age and skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "It comes from the writer, and the author agrees with it.",
+    "choice": "Both the author and the writer he mentions.",
     "evidence": [
      "s5"
     ],
@@ -551,19 +645,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "It comes from the author, and the writer agrees with it.",
-      "obviousWithoutReading": false
+      "choice": "Everyone who wants the Union restored as it was.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It comes from the writer, but the author disagrees with it.",
-      "obviousWithoutReading": false
+      "choice": "The author alone, who disagrees with the writer.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It comes from the enemies, and the author rejects it.",
-      "obviousWithoutReading": false
+      "choice": "The writer alone, whose view the author rejects.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s5 says 'I join with the writer in saying, \"Now is the time.\"' That line shows both the source (the writer) and that the author agrees. The lures are good: one swaps the roles, one keeps the right source but reverses the attitude, and one points to the 'enemies' named in s4. The question is a clean test of telling the author's view apart from another person's."
+    "note": "“I join with the writer in saying” explicitly identifies a shared view. The first distractor overgeneralizes from the sentence's opening condition; the other two could tempt readers who mistake the author's criticism in sentence 6 for disagreement with the quoted view. The question tests recognition of agreement between the author's viewpoint and another person's."
    }
   ]
  },
@@ -571,10 +668,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-022#0",
-   "choice": "It comes from the enemies, and the author rejects it.",
-   "confidence": 0.15,
+   "choice": "Both the author and the writer he mentions.",
+   "confidence": 0.4,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-022#0",
+   "choice": "Both the author and the writer he mentions.",
+   "confidence": 0.98,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

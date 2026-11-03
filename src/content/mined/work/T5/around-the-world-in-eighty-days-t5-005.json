@@ -479,55 +479,150 @@
     "evidence": [
      "s4"
     ],
-    "why": "Sentence s4 reports the guide's thinking that open country is safer, so a reader can tell the guide's view from the narrator's."
+    "why": "The narrator clearly attributes the belief that open country is safer to the guide."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Whose view is it that keeping to the open country is safer than passing through inhabited places?",
-    "answer": "The guide's own idea",
+    "prompt": "Whose view is expressed in the statement that it was safer to keep to the open country?",
+    "answer": "The guide’s view about which route would be safer.",
     "lures": [
      [
-      "Mr. Fogg's private opinion",
-      "other-character"
-     ],
-     [
-      "Sir Francis's advice to the guide",
-      "other-character"
-     ],
-     [
-      "The narrator's view, given as plain fact",
+      "The narrator’s own view about which route would be safer.",
       "reversed"
+     ],
+     [
+      "The whole traveling party’s shared judgment about the safest route.",
+      "scope"
+     ],
+     [
+      "Mr. Fogg’s view about which route the travelers should take.",
+      "plausible"
      ]
     ],
     "evidence": [
      "s4"
     ],
     "kind": "stated",
-    "explain": "Sentence s4 says the guide avoided inhabited places 'thinking it safer' to keep to open country, so this is the guide's view."
+    "explain": "Sentence s4 says the guide avoided inhabited places because he thought the open country was safer."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view is expressed in the statement that it was safer to keep to the open country?",
+    "answer": "The guide’s view about which route would be safer.",
+    "lures": [
+     [
+      "The narrator’s own view about which route would be safer.",
+      "reversed"
+     ],
+     [
+      "Sir Francis’s view about which route the travelers should take.",
+      "plausible"
+     ],
+     [
+      "Mr. Fogg’s view about which route the travelers should take.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s4 says the guide avoided inhabited places because he thought the open country was safer."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The guide’s hope about reaching Allahabad before the evening ended.",
+       "true-irrelevant"
+      ],
+      [
+       "The guide’s preference for traveling under cover of the woods.",
+       "true-irrelevant"
+      ],
+      [
+       "The whole traveling party’s shared judgment about the safest route.",
+       "scope"
+      ],
+      [
+       "The guide’s view that inhabited places offered the safer route.",
+       "half-right"
+      ],
+      [
+       "The travelers’ judgment that the guide needed a safer route.",
+       "reversed"
+      ],
+      [
+       "The elephant’s instinct about which route would offer greater safety.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The guide’s view that inhabited places offered the safer route.",
+     "Sir Francis’s view about which route the travelers should take.",
+     "The elephant’s instinct about which route would offer greater safety.",
+     "The narrator’s own view about which route would be safer.",
+     "The guide’s preference for traveling under cover of the woods.",
+     "The guide’s view about which route would be safer.",
+     "The whole traveling party’s shared judgment about the safest route.",
+     "The travelers’ judgment that the guide needed a safer route.",
+     "The guide’s hope about reaching Allahabad before the evening ended.",
+     "Mr. Fogg’s view about which route the travelers should take."
+    ],
+    "probs": [
+     0.005,
+     0.035,
+     0.005,
+     0.035,
+     0.005,
+     0.85,
+     0.015,
+     0.005,
+     0.005,
+     0.04
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question is clear, age-appropriate, and has one text-supported answer.",
   "questions": [
    {
     "n": 1,
-    "choice": "The guide's own idea",
+    "choice": "The guide’s view about which route would be safer.",
     "evidence": [
      "s4"
     ],
@@ -536,19 +631,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Mr. Fogg's private opinion",
-      "obviousWithoutReading": false
+      "choice": "The narrator’s own view about which route would be safer.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The narrator's view, given as plain fact",
-      "obviousWithoutReading": false
+      "choice": "The whole traveling party’s shared judgment about the safest route.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Sir Francis's advice to the guide",
-      "obviousWithoutReading": false
+      "choice": "Mr. Fogg’s view about which route the travelers should take.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "In s4, 'thinking it safer' tells us the idea belongs to the guide. The narrator only reports the guide's reasoning and does not state it as plain fact. This makes the narrator option a good lure that tests the skill, while still leaving only one defensible answer. Nothing in the passage connects Mr. Fogg or Sir Francis to this decision."
+    "note": "In s4, 'thinking it safer' explicitly attributes the judgment to the guide. The question tests distinguishing a character’s view from the narrator’s. Careless readers might mistake narration for the narrator’s opinion or assume the party shares its guide’s judgment; attributing it to Mr. Fogg has no comparable textual cue."
    }
   ]
  },
@@ -556,10 +654,25 @@
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-005#0",
-   "choice": "The guide's own idea",
-   "confidence": 0.4,
+   "choice": "The guide’s view about which route would be safer.",
+   "confidence": 0.85,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-005#0",
+   "choice": "The guide’s view about which route would be safer.",
+   "confidence": 0.91,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

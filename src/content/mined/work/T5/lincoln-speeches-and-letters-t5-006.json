@@ -507,26 +507,26 @@
      "s4",
      "s5"
     ],
-    "why": "The writer reports what Chapman wants (s2) and then gives his own opinions and advice (s3-s5), so a reader can tell the two views apart."
+    "why": "The writer reports Chapman's wishes and separately gives his own advice and expectations."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "In the first paragraph, which idea does the writer report as what Chapman wants, rather than as the writer's own view?",
-    "answer": "That his mother should go and live with Chapman",
+    "prompt": "Which statement gives Chapman's wishes, as reported by the writer?",
+    "answer": "He wants mother to come and live with him.",
     "lures": [
      [
-      "That his mother will not get tired of living there",
-      "reversed"
+      "He wants mother to live with him for good.",
+      "half-right"
      ],
      [
-      "That his mother should try the move for a while",
-      "reversed"
+      "He feels very kindly toward mother, according to the writer.",
+      "true-irrelevant"
      ],
      [
-      "That his mother's situation there will be pleasant",
-      "reversed"
+      "Mother should try living with Chapman for a while.",
+      "other-character"
      ]
     ],
     "evidence": [
@@ -536,30 +536,129 @@
      "s5"
     ],
     "kind": "stated",
-    "explain": "Sentence 2 says Chapman wants her to live with him; the writer's own opinions come later, in sentences 3 to 5."
+    "explain": "In s2, the writer says Chapman told him he wants mother to live with him."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which statement gives Chapman's wishes, as reported by the writer?",
+    "answer": "He wants mother to come and live with him.",
+    "lures": [
+     [
+      "Mother should try living with Chapman for a while.",
+      "other-character"
+     ],
+     [
+      "Mother can return home if she gets tired of living there.",
+      "other-character"
+     ],
+     [
+      "Mother will likely find her life with Chapman very pleasant.",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3",
+     "s4",
+     "s5"
+    ],
+    "kind": "stated",
+    "explain": "In s2, the writer says Chapman told him he wants mother to live with him."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He feels very kindly toward mother, according to the writer.",
+       "true-irrelevant"
+      ],
+      [
+       "He wants mother to invite him to live with her.",
+       "reversed"
+      ],
+      [
+       "He wants mother to live with him for good.",
+       "half-right"
+      ],
+      [
+       "He wants mother's whole family to come live with him.",
+       "scope"
+      ],
+      [
+       "He wants the writer to come and live with him.",
+       "plausible"
+      ],
+      [
+       "He wants mother to keep living in her own home.",
+       "opposite"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He wants mother to invite him to live with her.",
+     "He feels very kindly toward mother, according to the writer.",
+     "He wants mother to keep living in her own home.",
+     "Mother should try living with Chapman for a while.",
+     "Mother will likely find her life with Chapman very pleasant.",
+     "He wants the writer to come and live with him.",
+     "He wants mother to live with him for good.",
+     "He wants mother's whole family to come live with him.",
+     "Mother can return home if she gets tired of living there.",
+     "He wants mother to come and live with him."
+    ],
+    "probs": [
+     0.025,
+     0.035,
+     0.035,
+     0.1,
+     0.035,
+     0.035,
+     0.1,
+     0.025,
+     0.06,
+     0.55
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage joins two unrelated Lincoln texts: a family letter (s1-s5) and notes for a law lecture (s6-s16). There is no transition between them, so young readers may look for a link that isn't there. Consider using only one of them, or adding a short introduction. The content itself suits this age.",
+  "appropriateNote": "The question has one text-supported answer and is suitable for ages 11–14.",
   "questions": [
    {
     "n": 1,
-    "choice": "That his mother should go and live with Chapman",
+    "choice": "He wants mother to come and live with him.",
     "evidence": [
+     "s1",
      "s2"
     ],
     "oneAnswer": true,
@@ -567,19 +666,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "That his mother's situation there will be pleasant",
-      "obviousWithoutReading": false
+      "choice": "He feels very kindly toward mother, according to the writer.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "That his mother will not get tired of living there",
-      "obviousWithoutReading": false
+      "choice": "Mother should try living with Chapman for a while.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "That his mother should try the move for a while",
-      "obviousWithoutReading": false
+      "choice": "He wants mother to live with him for good.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only s2 gives Chapman's own wish ('Chapman tells me he wants you to go and live with him'). The other three are the writer's views: s3 'If I were you I would try it awhile', s4 'as I think you will not', and s5 'I have no doubt he will make your situation very pleasant'. All three wrong choices are good lures because each restates a real line from the text. 'His mother' is a little loose, since s1 addresses 'mother' directly. Rewording to 'the mother' or 'Mother' would be safer."
+    "note": "Sentence s2 explicitly reports Chapman's wish. The first distractor reports his feelings (s5), the second gives the writer's advice (s3), and the third adds an unsupported permanent duration. The question tests distinguishing another person's reported wishes from the writer's own advice."
    }
   ]
  },
@@ -587,10 +689,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-006#0",
-   "choice": "That his mother should go and live with Chapman",
-   "confidence": 0.3,
+   "choice": "He wants mother to come and live with him.",
+   "confidence": 0.87,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-006#0",
+   "choice": "He wants mother to come and live with him.",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

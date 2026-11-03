@@ -432,84 +432,185 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s24",
-     "s13",
-     "s14",
-     "s29"
+     "s25",
+     "s29",
+     "s30"
     ],
-    "why": "The narrator's comment about Toad in s24 can be told apart from the opinions Badger and Toad voice in dialogue."
+    "why": "Readers can distinguish Toad's claim about the passage from the author's account and Badger's claim."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which statement is the narrator's own view, not just something a character says?",
-    "answer": "Toad never could keep a secret for long.",
+    "prompt": "Whose view is that there is no underground passage into Toad Hall?",
+    "answer": "This is Toad's view.",
     "lures": [
      [
-      "The stoats make the best sentinels in the world.",
-      "reported"
+      "This is both Toad's and Badger's view.",
+      "scope"
      ],
      [
-      "Toad knows every inch of Toad Hall, inside and out.",
-      "reported"
+      "This is all the friends' shared view.",
+      "scope"
      ],
      [
-      "It is useless to think of attacking the place.",
-      "reported"
+      "This is the stoats' view.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s24",
-     "s13",
-     "s14",
-     "s29"
+     "s25",
+     "s29",
+     "s30"
     ],
     "kind": "stated",
-    "explain": "In s24 the narrator tells us Toad never could keep a secret; the other three are things Badger or Toad say in conversation."
+    "explain": "Badger describes the passage, but Toad denies it exists, claiming to know every inch of Toad Hall."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is that there is no underground passage into Toad Hall?",
+    "answer": "This is Toad's view.",
+    "lures": [
+     [
+      "This is Badger's view.",
+      "reversed"
+     ],
+     [
+      "This is Mole's view.",
+      "plausible"
+     ],
+     [
+      "This is the author's view.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s25",
+     "s29",
+     "s30"
+    ],
+    "kind": "stated",
+    "explain": "Badger describes the passage, but Toad denies it exists, claiming to know every inch of Toad Hall."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "This is both Toad's and Badger's view.",
+       "scope"
+      ],
+      [
+       "This is all the friends' shared view.",
+       "scope"
+      ],
+      [
+       "Badger reveals a secret passage.",
+       "true-irrelevant"
+      ],
+      [
+       "The stoats guard Toad Hall.",
+       "true-irrelevant"
+      ],
+      [
+       "This is Toad's father's view.",
+       "plausible"
+      ],
+      [
+       "This is the stoats' view.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Badger reveals a secret passage.",
+     "This is Mole's view.",
+     "This is both Toad's and Badger's view.",
+     "This is Toad's view.",
+     "This is Toad's father's view.",
+     "This is Badger's view.",
+     "This is the author's view.",
+     "The stoats guard Toad Hall.",
+     "This is all the friends' shared view.",
+     "This is the stoats' view."
+    ],
+    "probs": [
+     0.002,
+     0.012,
+     0.02,
+     0.91,
+     0.01,
+     0.01,
+     0.003,
+     0.001,
+     0.012,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question has one clear answer and suits the age group, but it does not test the named skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "Toad never could keep a secret for long.",
+    "choice": "This is Toad's view.",
     "evidence": [
-     "s24"
+     "s25",
+     "s27",
+     "s29",
+     "s30"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "The stoats make the best sentinels in the world.",
-      "obviousWithoutReading": false
+      "choice": "This is both Toad's and Badger's view.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It is useless to think of attacking the place.",
-      "obviousWithoutReading": false
+      "choice": "This is all the friends' shared view.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Toad knows every inch of Toad Hall, inside and out.",
-      "obviousWithoutReading": false
+      "choice": "This is the stoats' view.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "s24 is narration ('because he never could keep one'), not dialogue. The lures come from dialogue: the Badger says s13 and s14, and Toad says s29. Minor wording issue: the text says Toad 'never could keep one' at all, so 'for long' softens it. Suggest 'Toad never could keep a secret.' 'Sentinels' (s13) may be hard for this age, but a reader can still sort the choices by speaker without knowing it."
+    "note": "Toad denies the passage exists; Badger explicitly says it exists. The question tests attribution of a character's view, rather than distinguishing the author's view from others' views. A careless reader might confuse the two speakers' positions and select the first choice."
    }
   ]
  },
@@ -517,10 +618,25 @@
  "noPassage": [
   {
    "id": "wind-in-the-willows-t4-011#0",
-   "choice": "Toad never could keep a secret for long.",
-   "confidence": 0.4,
+   "choice": "This is Toad's view.",
+   "confidence": 0.95,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "wind-in-the-willows-t4-011#0",
+   "choice": "This is Toad's view.",
+   "confidence": 0.95,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

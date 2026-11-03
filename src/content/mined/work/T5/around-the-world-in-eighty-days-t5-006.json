@@ -483,88 +483,193 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Disturbing discussion of widows being burned alive, including a planned forced sacrifice, but no graphic depiction of injury.",
+    "Descriptions of cruel treatment and dehumanizing language toward widows, including comparison to a diseased dog.",
+    "The colonial-era account portrays an Indian practice through outsiders' views and may need historical context to avoid ethnic stereotyping. No romance or sexual content."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s6",
-     "s7",
-     "s10"
+     "s3",
+     "s5",
+     "s6"
     ],
-    "why": "The passage is a conversation in which Sir Francis and the guide hold different views, so a question can ask whose view a statement is."
+    "why": "The passage clearly attributes an explanation of widows' motives to Sir Francis rather than directly to the author."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which statement shows the guide's view, not Sir Francis's general explanation?",
-    "answer": "The woman to be burned tomorrow is not doing it by choice.",
+    "prompt": "Whose view is expressed in the claim that fear of a miserable life drives many widows to accept the sacrifice?",
+    "answer": "It is Sir Francis's explanation of why widows accept the sacrifice.",
     "lures": [
      [
-      "Most widows go to the fire because they fear how they would be treated.",
-      "other-character"
+      "It is the guide's explanation of why widows accept the sacrifice.",
+      "reversed"
      ],
      [
-      "Some widows do choose it, so the Government must step in.",
-      "other-character"
+      "It is the author's direct explanation of why widows accept the sacrifice.",
+      "reversed"
      ],
      [
-      "Everyone in the town agrees that the woman should be saved.",
-      "plausible"
+      "It is Sir Francis's explanation that widows accept sacrifice mainly through devotion.",
+      "half-right"
      ]
     ],
     "evidence": [
-     "s6",
-     "s7",
-     "s10"
+     "s3",
+     "s5",
+     "s6"
     ],
     "kind": "stated",
-    "explain": "The guide says tomorrow's sacrifice is not voluntary (s10), while the other statements are Sir Francis's ideas about widows in general (s6, s7)."
+    "explain": "Sir Francis is speaking when he says that fear of cruel treatment drives widows to the sacrifice."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view is expressed in the claim that fear of a miserable life drives many widows to accept the sacrifice?",
+    "answer": "It is Sir Francis's explanation of why widows accept the sacrifice.",
+    "lures": [
+     [
+      "It is the author's direct explanation of why widows accept the sacrifice.",
+      "reversed"
+     ],
+     [
+      "It is the guide's explanation of why widows accept the sacrifice.",
+      "reversed"
+     ],
+     [
+      "It is Passepartout's explanation of why widows accept the sacrifice.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s5",
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "Sir Francis is speaking when he says that fear of cruel treatment drives widows to the sacrifice."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "It is Sir Francis's account of how the Government prevents voluntary sacrifices.",
+       "true-irrelevant"
+      ],
+      [
+       "It is the guide's statement that tomorrow's sacrifice will not be voluntary.",
+       "true-irrelevant"
+      ],
+      [
+       "It is Sir Francis's explanation that widows accept sacrifice mainly through devotion.",
+       "half-right"
+      ],
+      [
+       "It is Sir Francis's claim that every widow is forced to accept sacrifice.",
+       "scope"
+      ],
+      [
+       "It is the governor's explanation of why widows fear surviving their husbands.",
+       "reversed"
+      ],
+      [
+       "It is the young widow's explanation of why she sought the rajah's protection.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "It is the governor's explanation of why widows fear surviving their husbands.",
+     "It is the author's direct explanation of why widows accept the sacrifice.",
+     "It is Sir Francis's account of how the Government prevents voluntary sacrifices.",
+     "It is Sir Francis's claim that every widow is forced to accept sacrifice.",
+     "It is Passepartout's explanation of why widows accept the sacrifice.",
+     "It is the guide's explanation of why widows accept the sacrifice.",
+     "It is Sir Francis's explanation of why widows accept the sacrifice.",
+     "It is the young widow's explanation of why she sought the rajah's protection.",
+     "It is Sir Francis's explanation that widows accept sacrifice mainly through devotion.",
+     "It is the guide's statement that tomorrow's sacrifice will not be voluntary."
+    ],
+    "probs": [
+     0.005,
+     0.015,
+     0.005,
+     0.005,
+     0.005,
+     0.025,
+     0.92,
+     0.005,
+     0.01,
+     0.005
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "This passage from Around the World in Eighty Days describes widow-burning (sati) and the harsh treatment of widows. The topic is grim, but it is handled without graphic detail and is commonly taught at this level. Teachers may want to give some historical context.",
+  "appropriateNote": "The question has one supported answer and suits the age group, though the last choice is weakened by contradicting the explanation stated in the prompt.",
   "questions": [
    {
     "n": 1,
-    "choice": "The woman to be burned tomorrow is not doing it by choice.",
+    "choice": "It is Sir Francis's explanation of why widows accept the sacrifice.",
     "evidence": [
-     "s10"
+     "s3",
+     "s6"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "Some widows do choose it, so the Government must step in.",
-      "obviousWithoutReading": false
+      "choice": "It is the author's direct explanation of why widows accept the sacrifice.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Most widows go to the fire because they fear how they would be treated.",
-      "obviousWithoutReading": false
+      "choice": "It is the guide's explanation of why widows accept the sacrifice.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Everyone in the town agrees that the woman should be saved.",
-      "obviousWithoutReading": false
+      "choice": "It is Sir Francis's explanation that widows accept sacrifice mainly through devotion.",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
      }
     ],
-    "note": "Only the guide says this sacrifice is not voluntary (s10). Choice A restates Sir Francis (s7), and choice C restates Sir Francis (s6). Choice D is unsupported: s12 says only that everybody knows about the affair, not that anyone agrees she should be saved, and it refers to 'Bundelcund', not a town. The question does not fit the named skill (author vs. others), though. It asks readers to tell apart two characters' views (the guide vs. Sir Francis), not to separate the author's view from the characters'. Consider relabeling the skill as character-vs-character point of view."
+    "note": "Sentence s3 identifies Sir Francis as the speaker, and s6 gives his explanation. This tests distinguishing a character's view from the author's direct explanation. Careless readers might overlook the dialogue attribution, confuse Sir Francis with the guide who speaks next, or select the last choice merely because it names Sir Francis. That last choice conflicts with the fear-based explanation already specified in the prompt."
    }
   ]
  },
@@ -572,10 +677,25 @@
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-006#0",
-   "choice": "The woman to be burned tomorrow is not doing it by choice.",
-   "confidence": 0.4,
+   "choice": "It is Sir Francis's explanation of why widows accept the sacrifice.",
+   "confidence": 0.9,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-006#0",
+   "choice": "It is Sir Francis's explanation of why widows accept the sacrifice.",
+   "confidence": 0.88,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

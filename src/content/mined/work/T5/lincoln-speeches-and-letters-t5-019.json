@@ -494,82 +494,176 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s3",
      "s5"
     ],
-    "why": "The author states his own view on waiting and treats the dissatisfied group's claim of being right as only a possibility, so the two views can be told apart."
+    "why": "Lincoln separates a position he asks readers to suppose is true from his own argument against hurried action."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which idea is the author's own view, not a view he only supposes his listeners might hold?",
-    "answer": "Taking time cannot harm any good goal.",
+    "prompt": "In sentence 5, which statement is Lincoln's own view, rather than an idea he asks readers to suppose is true?",
+    "answer": "Dissatisfied citizens have no good reason to rush into taking action.",
     "lures": [
      [
-      "Quick action is the best way to end the dispute.",
-      "opposite"
+      "Dissatisfied citizens still have the old Constitution and laws of their own framing.",
+      "true-irrelevant"
      ],
      [
-      "The dissatisfied side is truly right in the dispute.",
-      "reversed"
+      "Lincoln will take a solemn oath to preserve, protect, and defend the government.",
+      "true-irrelevant"
      ],
      [
-      "The government must strike first to keep order.",
+      "Dissatisfied citizens must settle the dispute before deciding whether to take action.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s3",
-     "s5",
-     "s8"
+     "s5"
     ],
     "kind": "stated",
-    "explain": "In s3 the author says no good object can be frustrated by taking time, while in s5 he only says \"if it were admitted\" that the others are right."
+    "explain": "Lincoln only supposes that dissatisfied citizens are right, but firmly argues that hurried action has no good reason."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "In sentence 5, which statement is Lincoln's own view, rather than an idea he asks readers to suppose is true?",
+    "answer": "Dissatisfied citizens have no good reason to rush into taking action.",
+    "lures": [
+     [
+      "Dissatisfied citizens hold the right side in their dispute with the government.",
+      "close"
+     ],
+     [
+      "Dissatisfied citizens should act quickly if their side of the dispute is right.",
+      "opposite"
+     ],
+     [
+      "Dissatisfied citizens must settle the dispute before deciding whether to take action.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s5"
+    ],
+    "kind": "stated",
+    "explain": "Lincoln only supposes that dissatisfied citizens are right, but firmly argues that hurried action has no good reason."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Dissatisfied citizens still have the old Constitution and laws of their own framing.",
+       "true-irrelevant"
+      ],
+      [
+       "Lincoln will take a solemn oath to preserve, protect, and defend the government.",
+       "true-irrelevant"
+      ],
+      [
+       "Dissatisfied citizens have no good reason to take action of any kind.",
+       "scope"
+      ],
+      [
+       "Dissatisfied citizens should take time because their complaints have no merit.",
+       "half-right"
+      ],
+      [
+       "The government has no good reason to delay acting against dissatisfied citizens.",
+       "reversed"
+      ],
+      [
+       "Dissatisfied citizens should let the new administration decide which side is right.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Dissatisfied citizens must settle the dispute before deciding whether to take action.",
+     "Dissatisfied citizens hold the right side in their dispute with the government.",
+     "Lincoln will take a solemn oath to preserve, protect, and defend the government.",
+     "Dissatisfied citizens still have the old Constitution and laws of their own framing.",
+     "Dissatisfied citizens have no good reason to rush into taking action.",
+     "Dissatisfied citizens should act quickly if their side of the dispute is right.",
+     "Dissatisfied citizens should take time because their complaints have no merit.",
+     "Dissatisfied citizens have no good reason to take action of any kind.",
+     "The government has no good reason to delay acting against dissatisfied citizens.",
+     "Dissatisfied citizens should let the new administration decide which side is right."
+    ],
+    "probs": [
+     0.02,
+     0.01,
+     0.025,
+     0.035,
+     0.86,
+     0.005,
+     0.015,
+     0.02,
+     0.005,
+     0.005
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Public-domain excerpt from Lincoln's First Inaugural Address (1861). Its civic and historical content suits grades 6-8. Some words (precipitate, assail, deliberately) are demanding, but the surrounding sentences make them clear enough.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "Taking time cannot harm any good goal.",
+    "choice": "Dissatisfied citizens have no good reason to rush into taking action.",
     "evidence": [
-     "s2",
-     "s3"
+     "s5"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The government must strike first to keep order.",
-      "obviousWithoutReading": false
+      "choice": "Dissatisfied citizens must settle the dispute before deciding whether to take action.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The dissatisfied side is truly right in the dispute.",
-      "obviousWithoutReading": false
+      "choice": "Lincoln will take a solemn oath to preserve, protect, and defend the government.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Quick action is the best way to end the dispute.",
-      "obviousWithoutReading": false
+      "choice": "Dissatisfied citizens still have the old Constitution and laws of their own framing.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key fairly paraphrases s3 ('no good object can be frustrated by it') and s2. The strongest distractor is 'The dissatisfied side is truly right,' because s5 raises it only as a supposition ('If it were admitted...'), not as the author's view. That is the exact distinction the skill targets. The other two distractors are not views the author supposes his listeners hold. The text directly contradicts them: s8-s9 for striking first, s5 for quick action. So they test literal contradiction more than author-vs-others point of view. Consider replacing one with another supposed listener view to sharpen the skill. All lures are plausible enough that a reader who has not read the text could not rule them out."
+    "note": "Sentence 5 supposes that dissatisfied citizens are right but asserts that even then they have no good reason for hasty action. The first distractor turns delaying action into a requirement to settle the dispute first. The other distractors are supported by sentences 10 and 4, respectively, but do not answer the sentence-specific question. The skill is tested, though including the supposed premise as a distractor would make the distinction more demanding."
    }
   ]
  },
@@ -577,10 +671,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-019#0",
-   "choice": "Taking time cannot harm any good goal.",
-   "confidence": 0.4,
+   "choice": "Dissatisfied citizens have no good reason to rush into taking action.",
+   "confidence": 0.92,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-019#0",
+   "choice": "Dissatisfied citizens have no good reason to rush into taking action.",
+   "confidence": 0.92,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

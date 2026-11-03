@@ -95,7 +95,11 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "A woman faces death on a funeral pyre but is rescued; there are no graphic injuries.",
+    "The apparent return of a dead man creates brief supernatural fright.",
+    "The Indian crowd is depicted as terrified and superstitious, reflecting a dated cultural stereotype. There are no slurs or romantic scenes."
+   ]
   },
   "skills": [
    {
@@ -103,95 +107,213 @@
     "evidence": [
      "s5",
      "s6",
-     "s10"
+     "s10",
+     "s11"
     ],
-    "why": "The crowd's belief that the dead rajah has risen (s5, s6) differs from the truth the narrator reveals about Passepartout (s10), so a fair question can ask whose view is whose."
+    "why": "The narrator reveals the rescuer's identity, correcting the frightened crowd's apparent belief that the rajah has returned to life."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "What does the crowd believe about the figure rising from the pyre, which differs from the truth the narrator reveals at the end?",
-    "answer": "They believe the dead rajah has come back to life.",
+    "prompt": "How does the narrator's explanation differ from what the frightened crowd seems to believe?",
+    "answer": "The crowd thinks the rajah has returned to life, but the narrator explains that the rescuer is actually Passepartout.",
     "lures": [
      [
-      "They believe a servant has played a clever trick on them.",
-      "opposite"
+      "The crowd cries out in terror beside the pyre, but the narrator describes the rescuer speaking abruptly to Fogg and Sir Francis.",
+      "true-irrelevant"
      ],
      [
-      "They believe the rajah's wife has risen from the dead.",
+      "The crowd thinks the rajah has returned to life, but the narrator explains that Fogg has secretly taken his place.",
       "half-right"
      ],
      [
-      "They believe Mr. Fogg has rescued the young woman from death.",
-      "other-character"
+      "The crowd believes the guide is carrying the woman away, but the narrator explains that Passepartout is the real rescuer.",
+      "plausible"
      ]
     ],
     "evidence": [
      "s5",
      "s6",
-     "s10"
+     "s10",
+     "s11"
     ],
     "kind": "inferred",
-    "explain": "The crowd falls to the ground in terror at the 'spectre' of the rajah (s5, s6), but s10 reveals it was really Passepartout."
+    "explain": "The crowd's terror suggests belief in a risen rajah, while the narrator reveals that Passepartout is playing the part."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the narrator's explanation differ from what the frightened crowd seems to believe?",
+    "answer": "The crowd thinks the rajah has returned to life, but the narrator explains that the rescuer is actually Passepartout.",
+    "lures": [
+     [
+      "The crowd recognizes Passepartout as the woman's rescuer, but the narrator explains that the rajah has actually returned to life.",
+      "reversed"
+     ],
+     [
+      "The crowd thinks the rajah has returned to life, but the narrator explains that Fogg has secretly taken his place.",
+      "half-right"
+     ],
+     [
+      "The crowd believes the guide is carrying the woman away, but the narrator explains that Passepartout is the real rescuer.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s5",
+     "s6",
+     "s10",
+     "s11"
+    ],
+    "kind": "inferred",
+    "explain": "The crowd's terror suggests belief in a risen rajah, while the narrator reveals that Passepartout is playing the part."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The crowd lies with their faces against the ground, but the narrator describes Fogg and Sir Francis as standing upright.",
+       "true-irrelevant"
+      ],
+      [
+       "The crowd cries out in terror beside the pyre, but the narrator describes the rescuer speaking abruptly to Fogg and Sir Francis.",
+       "true-irrelevant"
+      ],
+      [
+       "The crowd thinks the rajah has returned to life, but the narrator explains that the woman has imagined the rescue.",
+       "half-right"
+      ],
+      [
+       "The narrator identifies Passepartout as the woman's rescuer, but the crowd seems to believe that the woman has rescued the rajah.",
+       "half-right"
+      ],
+      [
+       "The crowd fears that the rescuers possess supernatural powers, but the narrator explains that everyone in Fogg's party is impersonating spirits.",
+       "scope"
+      ],
+      [
+       "The crowd believes the woman has died on the pyre, but the narrator explains that she is only pretending to be unconscious.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The crowd recognizes Passepartout as the woman's rescuer, but the narrator explains that the rajah has actually returned to life.",
+     "The crowd thinks the rajah has returned to life, but the narrator explains that the woman has imagined the rescue.",
+     "The crowd thinks the rajah has returned to life, but the narrator explains that the rescuer is actually Passepartout.",
+     "The crowd fears that the rescuers possess supernatural powers, but the narrator explains that everyone in Fogg's party is impersonating spirits.",
+     "The crowd lies with their faces against the ground, but the narrator describes Fogg and Sir Francis as standing upright.",
+     "The crowd believes the woman has died on the pyre, but the narrator explains that she is only pretending to be unconscious.",
+     "The crowd thinks the rajah has returned to life, but the narrator explains that Fogg has secretly taken his place.",
+     "The crowd believes the guide is carrying the woman away, but the narrator explains that Passepartout is the real rescuer.",
+     "The narrator identifies Passepartout as the woman's rescuer, but the crowd seems to believe that the woman has rescued the rajah.",
+     "The crowd cries out in terror beside the pyre, but the narrator describes the rescuer speaking abruptly to Fogg and Sir Francis."
+    ],
+    "probs": [
+     0.001,
+     0.002,
+     0.982,
+     0.001,
+     0.002,
+     0.001,
+     0.003,
+     0.003,
+     0.001,
+     0.004
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage describes a rescue from a funeral pyre, with the woman shown unconscious. It is not graphic and suits ages 11 to 14.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "They believe the dead rajah has come back to life.",
+    "choice": "The crowd thinks the rajah has returned to life, but the narrator explains that the rescuer is actually Passepartout.",
     "evidence": [
-     "s4",
      "s5",
      "s6",
-     "s10"
+     "s10",
+     "s11"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "They believe Mr. Fogg has rescued the young woman from death.",
-      "obviousWithoutReading": false
+      "choice": "The crowd thinks the rajah has returned to life, but the narrator explains that Fogg has secretly taken his place.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "They believe the rajah's wife has risen from the dead.",
-      "obviousWithoutReading": false
+      "choice": "The crowd believes the guide is carrying the woman away, but the narrator explains that Passepartout is the real rescuer.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "They believe a servant has played a clever trick on them.",
-      "obviousWithoutReading": false
+      "choice": "The crowd cries out in terror beside the pyre, but the narrator describes the rescuer speaking abruptly to Fogg and Sir Francis.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "In s4 and s6 the crowd lies face-down in terror at 'such a prodigy'. In s5 the narrator describes how things look to them: the rajah seems to rise like a spectre. In s10 and s11 the narrator reveals that the figure is really Passepartout. The fourth choice is the hidden truth, not the crowd's belief, so it is a fair lure that tests the belief-versus-truth distinction. The second choice is wrong because Fogg is held back and stands upright (s1, s8); it was Passepartout who did the rescuing. The third choice is wrong because the wife is still limp and is carried (s7). The stem's phrase 'the truth the narrator reveals at the end' signals that the crowd is wrong. That is acceptable for this skill, but it lets a reader rule out the fourth choice without reading. Words like 'pyre' and 'rajah' may need a glossary, but the meaning is clear from context."
+    "note": "Exactly one choice contrasts the crowd's apparent belief with the narrator's revelation. Fogg's attempted rescue could tempt a careless reader toward the second choice. The third invents a belief about the guide. The fourth reports supported events but does not explain the difference in understanding. The question appropriately tests narrator-versus-character perspectives."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-009#0",
+   "choice": "The crowd thinks the rajah has returned to life, but the narrator explains that the rescuer is actually Passepartout.",
+   "confidence": 0.99,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-009#0",
-   "choice": "They believe the rajah's wife has risen from the dead.",
-   "confidence": 0.3,
+   "choice": "The crowd thinks the rajah has returned to life, but the narrator explains that the rescuer is actually Passepartout.",
+   "confidence": 0.99,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

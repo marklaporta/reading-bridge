@@ -442,34 +442,35 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Repeated whipping of a horse and a crash causing broken bones are described without graphic detail. The passage may be mildly upsetting, but contains no slurs, racial or ethnic depictions, or romance."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s8",
-     "s9"
+     "s8"
     ],
-    "why": "The opinion that the farmer was 'a low sort of man' is the speaking mare's own view, marked by 'I think', and the passage lets readers tell whose view it is."
+    "why": "The passage clearly identifies the judgment about the farmer as the speaking horse's view."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Who says the farmer was \"a low sort of man\"?",
-    "answer": "The mare who is telling the story",
+    "prompt": "Whose view is that some farmers are good masters, but this farmer was not?",
+    "answer": "The horse who tells her story.",
     "lures": [
      [
-      "The farmer she was sold to",
-      "reversed"
+      "All the horses driven by the farmer.",
+      "scope"
      ],
      [
-      "The young clergyman she knew first",
-      "other-character"
+      "The horse and her first master together.",
+      "half-right"
      ],
      [
-      "The horse who is listening to her",
+      "The author who wrote the story.",
       "plausible"
      ]
     ],
@@ -477,52 +478,150 @@
      "s8"
     ],
     "kind": "stated",
-    "explain": "In s8 the mare says 'I think this one was a low sort of man,' so it is her own opinion of the farmer."
+    "explain": "The horse says, “I think this one was a low sort of man,” marking this as her own view."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is that some farmers are good masters, but this farmer was not?",
+    "answer": "The horse who tells her story.",
+    "lures": [
+     [
+      "The farmer who drove the horse.",
+      "reversed"
+     ],
+     [
+      "The clergyman who first owned her.",
+      "other-character"
+     ],
+     [
+      "The author who wrote the story.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "The horse says, “I think this one was a low sort of man,” marking this as her own view."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "All the horses driven by the farmer.",
+       "scope"
+      ],
+      [
+       "All the farmers the horse has known.",
+       "scope"
+      ],
+      [
+       "The horse's two masters, judging each other.",
+       "reversed"
+      ],
+      [
+       "The horse and her first master together.",
+       "half-right"
+      ],
+      [
+       "The people at the farmer's usual inn.",
+       "plausible"
+      ],
+      [
+       "The people attending the clergyman's two churches.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The people attending the clergyman's two churches.",
+     "The author who wrote the story.",
+     "The farmer who drove the horse.",
+     "All the horses driven by the farmer.",
+     "All the farmers the horse has known.",
+     "The horse's two masters, judging each other.",
+     "The horse who tells her story.",
+     "The horse and her first master together.",
+     "The clergyman who first owned her.",
+     "The people at the farmer's usual inn."
+    ],
+    "probs": [
+     0.015,
+     0.08,
+     0.005,
+     0.02,
+     0.005,
+     0.01,
+     0.8,
+     0.02,
+     0.03,
+     0.015
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one clear answer and suits readers aged 9–11.",
   "questions": [
    {
     "n": 1,
-    "choice": "The mare who is telling the story",
+    "choice": "The horse who tells her story.",
     "evidence": [
      "s1",
-     "s7",
-     "s8"
+     "s8",
+     "s9"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The farmer she was sold to",
-      "obviousWithoutReading": true
+      "choice": "The author who wrote the story.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The young clergyman she knew first",
-      "obviousWithoutReading": false
+      "choice": "All the horses driven by the farmer.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "The horse who is listening to her",
-      "obviousWithoutReading": false
+      "choice": "The horse and her first master together.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "The speaker is a female horse ('said she' in s1). In s8 she gives her own opinion ('I think this one was a low sort of man'), so only the first choice works. The word 'mare' never appears, but 'she', 'horses' and 'my legs' make it clear enough for this age. The farmer lure is weak: even without reading, few people would pick a man calling himself 'a low sort of man'. Replacing it would help, for example with 'The people at the inn'. The clergyman lure is good because he is the other master she talks about. The listener lure works because the text addresses a listener ('you see', 'you know') who never speaks. The phrase 'low sort of man' is a little old-fashioned, but it is quoted and the question doesn't need the reader to know what it means. The question tests whose opinion a statement is, which fits the skill."
+    "note": "The horse explicitly says 'I think' when judging the farmer. This tests whether readers distinguish a character's opinion from the author's. The author choice is a credible confusion; the other distractors have little textual support as tempting misreadings."
    }
   ]
  },
@@ -530,10 +629,25 @@
  "noPassage": [
   {
    "id": "black-beauty-t4-007#0",
-   "choice": "The mare who is telling the story",
-   "confidence": 0.55,
+   "choice": "The horse who tells her story.",
+   "confidence": 0.85,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "black-beauty-t4-007#0",
+   "choice": "The horse who tells her story.",
+   "confidence": 0.8,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

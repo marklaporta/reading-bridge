@@ -497,78 +497,184 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s1"
+     "s3",
+     "s5",
+     "s7"
     ],
-    "why": "Lincoln refers to accusations made against him and calls them false, so his view can be set against the view of the accusers."
+    "why": "Lincoln gives a firsthand account of his feelings about leaving his home."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "In the first sentence, how does Lincoln's view of the accusations against him differ from the view of the people making them?",
-    "answer": "He believes the accusations are false, while the accusers present them as true.",
+    "prompt": "Which description best fits Lincoln's account of the sadness of parting?",
+    "answer": "He describes his own sadness as he leaves his longtime home.",
     "lures": [
      [
-      "He believes the accusations are true, while the accusers say they are false.",
-      "reversed"
-     ],
-     [
-      "He is afraid of the accusations, while the accusers do not care about them.",
-      "plausible"
-     ],
-     [
-      "He calls the accusations false, but he agrees his accusers are right about the government.",
+      "He expresses sadness at leaving but assures his friends he will return.",
       "half-right"
+     ],
+     [
+      "He credits the kindness of the people with shaping his life.",
+      "true-irrelevant"
+     ],
+     [
+      "He shares his children's sadness as they leave the place of their birth.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s1"
+     "s3",
+     "s5",
+     "s7"
     ],
-    "kind": "inferred",
-    "explain": "In s1 Lincoln calls the accusations \"false\" and says they should not pull him from his duty, which shows he rejects what the accusers claim."
+    "kind": "stated",
+    "explain": "Lincoln calls the sadness his own in s3 and describes the home he is leaving in s5 and s7."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which description best fits Lincoln's account of the sadness of parting?",
+    "answer": "He describes his own sadness as he leaves his longtime home.",
+    "lures": [
+     [
+      "He reports his friends' sadness as they leave their longtime homes.",
+      "reversed"
+     ],
+     [
+      "He recalls Washington's sadness as Washington leaves to begin a difficult task.",
+      "plausible"
+     ],
+     [
+      "He shares his children's sadness as they leave the place of their birth.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s5",
+     "s7"
+    ],
+    "kind": "stated",
+    "explain": "Lincoln calls the sadness his own in s3 and describes the home he is leaving in s5 and s7."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He credits the kindness of the people with shaping his life.",
+       "true-irrelevant"
+      ],
+      [
+       "He expresses confidence that divine assistance will help him succeed.",
+       "true-irrelevant"
+      ],
+      [
+       "He describes the sadness that all leaders feel when leaving home.",
+       "scope"
+      ],
+      [
+       "He expresses sadness at leaving but assures his friends he will return.",
+       "half-right"
+      ],
+      [
+       "He describes his relief at leaving to take on a greater task.",
+       "opposite"
+      ],
+      [
+       "He explains that his sadness comes from doubting his friends' prayers.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He recalls Washington's sadness as Washington leaves to begin a difficult task.",
+     "He describes his own sadness as he leaves his longtime home.",
+     "He explains that his sadness comes from doubting his friends' prayers.",
+     "He reports his friends' sadness as they leave their longtime homes.",
+     "He shares his children's sadness as they leave the place of their birth.",
+     "He credits the kindness of the people with shaping his life.",
+     "He describes the sadness that all leaders feel when leaving home.",
+     "He expresses confidence that divine assistance will help him succeed.",
+     "He expresses sadness at leaving but assures his friends he will return.",
+     "He describes his relief at leaving to take on a greater task."
+    ],
+    "probs": [
+     0.01,
+     0.9,
+     0.002,
+     0.003,
+     0.015,
+     0.02,
+     0.01,
+     0.01,
+     0.028,
+     0.002
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage joins two different Lincoln speeches. s1–s2 come from the Cooper Union Address (1860), and s3–s11 from the Farewell Address at Springfield (1861). Presented as one text, this could confuse readers, because s1–s2 are about political duty and s3 begins a separate farewell ('My Friends'). The passage never names Lincoln, so the question assumes knowledge the text does not give.",
+  "appropriateNote": "The question is age-appropriate and has one best answer supported by the text.",
   "questions": [
    {
     "n": 1,
-    "choice": "He believes the accusations are false, while the accusers present them as true.",
+    "choice": "He describes his own sadness as he leaves his longtime home.",
     "evidence": [
-     "s1"
+     "s3",
+     "s5",
+     "s7"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "He is afraid of the accusations, while the accusers do not care about them.",
-      "obviousWithoutReading": false
+      "choice": "He shares his children's sadness as they leave the place of their birth.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He calls the accusations false, but he agrees his accusers are right about the government.",
-      "obviousWithoutReading": false
+      "choice": "He credits the kindness of the people with shaping his life.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He believes the accusations are true, while the accusers say they are false.",
-      "obviousWithoutReading": true
+      "choice": "He expresses sadness at leaving but assures his friends he will return.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key answer is supported because s1 calls them 'false accusations', and accusers by definition present their claims as true. The skill test is thin: the answer mostly restates the word 'false', with only a small inference about the accusers. Choice C is obviously wrong without reading, since accusers would not call their own accusations false. Choice A partly contradicts 'nor frightened' in s1 but still sounds plausible. Choice B has no support. Two wording issues: s1 says 'against us', not 'against him', so the prompt should say 'against him and his supporters' or 'against us'. The prompt also names 'Lincoln', who is never identified in the text."
+    "note": "The question tests recognition that Lincoln reports his own feelings, not his children's. The second choice invents the children's feelings from s6. The third accurately reflects s4 but does not describe his sadness at parting. The fourth could attract readers who confuse his hopeful reassurance with a promise to return, which s7 explicitly leaves uncertain."
    }
   ]
  },
@@ -576,10 +682,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-016#0",
-   "choice": "He believes the accusations are false, while the accusers present them as true.",
-   "confidence": 0.6,
+   "choice": "He describes his own sadness as he leaves his longtime home.",
+   "confidence": 0.99,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-016#0",
+   "choice": "He describes his own sadness as he leaves his longtime home.",
+   "confidence": 0.99,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

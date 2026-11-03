@@ -440,97 +440,203 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s6",
-     "s9",
-     "s13",
-     "s14"
+     "s6"
     ],
-    "why": "The passage mixes the narrator's own comments (s9) with views spoken by characters (Clara in s6, s13, s14), so a reader can tell whose view is whose."
+    "why": "The passage clearly identifies whose opinion compares the meal with the food at Ragatz."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which idea comes from the narrator telling the story, not from something a character says?",
-    "answer": "Grandmamma and Uncle agreed so well they seemed like old friends.",
+    "prompt": "Whose view is that the food here tastes better than all the dishes at Ragatz?",
+    "answer": "It is Clara's view.",
     "lures": [
      [
-      "The food tastes better than the dishes at Ragatz.",
-      "reported"
+      "It is Clara and grandmamma's view.",
+      "scope"
      ],
      [
-      "The day would be better if it were ten hours long.",
-      "reported"
+      "It is grandmamma's view.",
+      "reversed"
      ],
      [
-      "The hut has things inside that still must be seen.",
-      "reported"
+      "It is Clara and Heidi's view.",
+      "scope"
      ]
     ],
     "evidence": [
-     "s9",
-     "s6",
-     "s13",
-     "s14"
+     "s6"
     ],
     "kind": "stated",
-    "explain": "In s9 the narrator says they might have been taken for old cronies, while the other ideas are things Clara says in s6, s13 and s14."
+    "explain": "In s6, Clara tells grandmamma that the food tastes better than all the dishes at Ragatz."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is that the food here tastes better than all the dishes at Ragatz?",
+    "answer": "It is Clara's view.",
+    "lures": [
+     [
+      "It is the author's view.",
+      "reversed"
+     ],
+     [
+      "It is grandmamma's view.",
+      "reversed"
+     ],
+     [
+      "It is Alm-Uncle's view.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "In s6, Clara tells grandmamma that the food tastes better than all the dishes at Ragatz."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "It is Clara and grandmamma's view.",
+       "scope"
+      ],
+      [
+       "It is Clara and Alm-Uncle's view.",
+       "scope"
+      ],
+      [
+       "It is Clara and Heidi's view.",
+       "scope"
+      ],
+      [
+       "It is the whole group's view.",
+       "scope"
+      ],
+      [
+       "It is the doctor's view.",
+       "plausible"
+      ],
+      [
+       "It is Heidi's view.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "It is grandmamma's view.",
+     "It is Clara and Alm-Uncle's view.",
+     "It is Clara's view.",
+     "It is the author's view.",
+     "It is Clara and Heidi's view.",
+     "It is the whole group's view.",
+     "It is Heidi's view.",
+     "It is Alm-Uncle's view.",
+     "It is Clara and grandmamma's view.",
+     "It is the doctor's view."
+    ],
+    "probs": [
+     0.08,
+     0.04,
+     0.57,
+     0.02,
+     0.08,
+     0.04,
+     0.03,
+     0.02,
+     0.1,
+     0.02
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage looks like it is missing a line: s5 ends with grandmamma speaking 'in a tone of surprise,' but her words never appear, and s6 is Clara's reply. Readers may briefly wonder what Clara is answering. This does not affect Question 1.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "Grandmamma and Uncle agreed so well they seemed like old friends.",
+    "choice": "It is Clara's view.",
     "evidence": [
-     "s8",
-     "s9"
+     "s6"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The food tastes better than the dishes at Ragatz.",
-      "obviousWithoutReading": false
+      "choice": "It is grandmamma's view.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The hut has things inside that still must be seen.",
-      "obviousWithoutReading": false
+      "choice": "It is Clara and Heidi's view.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "The day would be better if it were ten hours long.",
-      "obviousWithoutReading": false
+      "choice": "It is Clara and grandmamma's view.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only the first choice comes from the narrator (s9: 'might have been taken for old cronies'). The other three are all things Clara says aloud: the Ragatz dishes in s6, the unseen hut and Heidi's bed in s13, and the ten-hour day in s14. Every wrong choice fits the story's setting, so none is obviously wrong without reading. Because all three come from the same character, some children may notice they share a speaker, but they still have to check the text to be sure. The question tests narrator voice versus character voice clearly."
+    "note": "Clara explicitly makes the comparison with Ragatz. Grandmamma expresses enjoyment but does not make that comparison, and Heidi gives no opinion. The question tests attribution of an opinion to a character."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "heidi-t4-005#0",
+   "choice": "It is Clara's view.",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "heidi-t4-005#0",
-   "choice": "Grandmamma and Uncle agreed so well they seemed like old friends.",
-   "confidence": 0.7,
+   "choice": "It is Clara and grandmamma's view.",
+   "confidence": 0.4,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

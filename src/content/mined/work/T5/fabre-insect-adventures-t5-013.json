@@ -497,70 +497,164 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s1",
-     "s2",
-     "s3",
-     "s4",
-     "s5"
+     "s12",
+     "s13",
+     "s14",
+     "s15"
     ],
-    "why": "The author's early prediction (s1-s2) differs from what he later saw and accepted (s4-s5), so the passage supports a question on how his view changed."
+    "why": "The author gives a firsthand account of watching the Caterpillars."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does what the author first expected differ from what he actually saw the Caterpillars do?",
-    "answer": "He expected them to climb down within a few hours, but they kept circling the vase.",
+    "prompt": "Which statement best describes how the author knows about the Caterpillars' behavior?",
+    "answer": "He watches the Caterpillars himself and describes what he sees.",
     "lures": [
      [
-      "He expected them to circle all night, but they climbed down before the evening came.",
-      "opposite"
-     ],
-     [
-      "He expected them to climb down within a few hours, and they did, but only after dark.",
+      "He observes their evening march but presents their nighttime escape as confirmed.",
       "half-right"
      ],
      [
-      "He expected them to starve quickly, but they ate pine-needles from the vase instead.",
+      "He expects the Caterpillars to leave the vase and find food.",
+      "true-irrelevant"
+     ],
+     [
+      "He tests their reactions by moving pine branches closer to the vase.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s1",
-     "s2",
-     "s3",
-     "s4",
-     "s5"
+     "s12",
+     "s13",
+     "s14",
+     "s15"
     ],
     "kind": "stated",
-    "explain": "In s1-s2 the author predicts they will soon leave the road, but s4-s5 show he had to accept that they kept marching for hours."
+    "explain": "The author says he leaves the Caterpillars at bedtime and visits them again at dawn to observe their behavior."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which statement best describes how the author knows about the Caterpillars' behavior?",
+    "answer": "He watches the Caterpillars himself and describes what he sees.",
+    "lures": [
+     [
+      "He hears another observer's account and describes what it reports.",
+      "plausible"
+     ],
+     [
+      "He reads about the Caterpillars and summarizes what he learns.",
+      "plausible"
+     ],
+     [
+      "He imagines the Caterpillars' movements and predicts what would happen.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s12",
+     "s13",
+     "s14",
+     "s15"
+    ],
+    "kind": "stated",
+    "explain": "The author says he leaves the Caterpillars at bedtime and visits them again at dawn to observe their behavior."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He expects the Caterpillars to leave the vase and find food.",
+       "true-irrelevant"
+      ],
+      [
+       "He watches the Caterpillars continuously, following every movement throughout the night.",
+       "scope"
+      ],
+      [
+       "He observes their evening march but presents their nighttime escape as confirmed.",
+       "half-right"
+      ],
+      [
+       "He treats his predictions as reliable and dismisses observations that contradict them.",
+       "reversed"
+      ],
+      [
+       "He tests their reactions by moving pine branches closer to the vase.",
+       "plausible"
+      ],
+      [
+       "He studies the feeding Caterpillars nearby and assumes these behave the same.",
+       "other-character"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He expects the Caterpillars to leave the vase and find food.",
+     "He tests their reactions by moving pine branches closer to the vase.",
+     "He watches the Caterpillars continuously, following every movement throughout the night.",
+     "He reads about the Caterpillars and summarizes what he learns.",
+     "He studies the feeding Caterpillars nearby and assumes these behave the same.",
+     "He hears another observer's account and describes what it reports.",
+     "He observes their evening march but presents their nighttime escape as confirmed.",
+     "He imagines the Caterpillars' movements and predicts what would happen.",
+     "He treats his predictions as reliable and dismisses observations that contradict them.",
+     "He watches the Caterpillars himself and describes what he sees."
+    ],
+    "probs": [
+     0.03,
+     0.09,
+     0.025,
+     0.015,
+     0.015,
+     0.01,
+     0.19,
+     0.01,
+     0.015,
+     0.6
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question has one best answer and suits the age range, but it does not test the named skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "He expected them to climb down within a few hours, but they kept circling the vase.",
+    "choice": "He watches the Caterpillars himself and describes what he sees.",
     "evidence": [
-     "s1",
-     "s2",
-     "s5",
-     "s11",
+     "s12",
+     "s13",
      "s14",
      "s15"
     ],
@@ -569,31 +663,49 @@
     "skillOk": false,
     "lures": [
      {
-      "choice": "He expected them to climb down within a few hours, and they did, but only after dark.",
-      "obviousWithoutReading": false
+      "choice": "He expects the Caterpillars to leave the vase and find food.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He expected them to starve quickly, but they ate pine-needles from the vase instead.",
-      "obviousWithoutReading": false
+      "choice": "He tests their reactions by moving pine branches closer to the vase.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He expected them to circle all night, but they climbed down before the evening came.",
-      "obviousWithoutReading": false
+      "choice": "He observes their evening march but presents their nighttime escape as confirmed.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only the last choice is defensible. s1-s2 give his prediction that they would come down within an hour or two. s5, s11, s14 and s15 show they kept circling, through the night and into the next morning. Choices A and C are contradicted by s11-s15, since they never come down in this passage. Choice B is wrong because s1 shows he did not expect quick starvation, and s9-s11 show they never reached the pine. The question really tests how a prediction compares with what happened. It does not compare the author's point of view with another person's, so it fits 'pov.author-vs-others' poorly. A skill like comparing expectation with outcome, or the narrator's belief against the evidence, would match better. To keep this skill, the question could contrast the author's view of the caterpillars ('foolish slaves of their ribbon', s11) with how the caterpillars themselves act."
+    "note": "This tests recognition of firsthand observation, not the author's viewpoint versus others' viewpoints. The first distractor describes his expectation rather than how he knows; the second invents movement of the nearby branch; the third mistakes his nighttime prediction for a confirmed event."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-013#0",
+   "choice": "He watches the Caterpillars himself and describes what he sees.",
+   "confidence": 0.59,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-013#0",
-   "choice": "He expected them to climb down within a few hours, but they kept circling the vase.",
-   "confidence": 0.8,
+   "choice": "He watches the Caterpillars himself and describes what he sees.",
+   "confidence": 0.45,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]
