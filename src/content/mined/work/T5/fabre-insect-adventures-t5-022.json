@@ -482,28 +482,27 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s3",
      "s13"
     ],
-    "why": "The author separates what he has read (the fairy-tale Princess) from what he saw and measured himself (the nine-foot threads), so a firsthand versus secondhand question fits."
+    "why": "The author explicitly identifies his own measurements as the source of a fact."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the author know how long some of the Spider's threads are?",
-    "answer": "He measured some of them himself.",
+    "prompt": "What is the source of the author’s statement that some of the Spider’s threads were nine feet long?",
+    "answer": "His own measurements of the Spider’s threads.",
     "lures": [
      [
-      "He read the figure in another observer's report.",
-      "plausible"
+      "His observation of threads clinging along the stone.",
+      "true-irrelevant"
      ],
      [
-      "He took the figure from the fairy-tale he mentions.",
-      "word-match"
+      "His measurements of the Spider’s entire stone dwelling.",
+      "scope"
      ],
      [
-      "He guessed it from the size of the nest.",
+      "Another observer’s measurements reported to the author.",
       "plausible"
      ]
     ],
@@ -511,21 +510,116 @@
      "s13"
     ],
     "kind": "stated",
-    "explain": "In s13 the author says, \"I have measured some that were fully nine feet long,\" which is a firsthand account."
+    "explain": "The author says, “I have measured some,” showing that he gathered this information firsthand."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "What is the source of the author’s statement that some of the Spider’s threads were nine feet long?",
+    "answer": "His own measurements of the Spider’s threads.",
+    "lures": [
+     [
+      "Another observer’s measurements reported to the author.",
+      "plausible"
+     ],
+     [
+      "A written description of the Spider’s threads.",
+      "plausible"
+     ],
+     [
+      "His estimate from comparing threads with tent ropes.",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s13"
+    ],
+    "kind": "stated",
+    "explain": "The author says, “I have measured some,” showing that he gathered this information firsthand."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "His observation of threads clinging along the stone.",
+       "true-irrelevant"
+      ],
+      [
+       "His inspection of arches attached at both ends.",
+       "true-irrelevant"
+      ],
+      [
+       "His measurements of the Spider’s entire stone dwelling.",
+       "scope"
+      ],
+      [
+       "His measurements of threads stretched beyond their original length.",
+       "half-right"
+      ],
+      [
+       "His calculation based on the number of diverging threads.",
+       "plausible"
+      ],
+      [
+       "His record of the distance the Spider traveled.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "His record of the distance the Spider traveled.",
+     "His estimate from comparing threads with tent ropes.",
+     "His observation of threads clinging along the stone.",
+     "His own measurements of the Spider’s threads.",
+     "His calculation based on the number of diverging threads.",
+     "Another observer’s measurements reported to the author.",
+     "His inspection of arches attached at both ends.",
+     "A written description of the Spider’s threads.",
+     "His measurements of the Spider’s entire stone dwelling.",
+     "His measurements of threads stretched beyond their original length."
+    ],
+    "probs": [
+     0.04,
+     0.03,
+     0.08,
+     0.65,
+     0.02,
+     0.05,
+     0.03,
+     0.04,
+     0.04,
+     0.02
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -533,8 +627,9 @@
   "questions": [
    {
     "n": 1,
-    "choice": "He measured some of them himself.",
+    "choice": "His own measurements of the Spider’s threads.",
     "evidence": [
+     "s12",
      "s13"
     ],
     "oneAnswer": true,
@@ -542,19 +637,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He took the figure from the fairy-tale he mentions.",
-      "obviousWithoutReading": true
+      "choice": "His observation of threads clinging along the stone.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He guessed it from the size of the nest.",
-      "obviousWithoutReading": false
+      "choice": "Another observer’s measurements reported to the author.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "He read the figure in another observer's report.",
-      "obviousWithoutReading": false
+      "choice": "His measurements of the Spider’s entire stone dwelling.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s13 ('I have measured some that were fully nine feet long') directly supports the key. The skill fit is reasonable: the question asks the reader to tell the author's own observation apart from outside sources. The fairy-tale lure is weak. Even without reading the text, a fairy-tale is clearly not a believable source for a real measurement. Consider replacing it with something more plausible, such as 'He worked it out from how far the Spider can travel.'"
+    "note": "“I have measured” identifies the author’s own measurements as the source, and “some” refers to the threads. The question tests recognition of firsthand evidence rather than another observer’s report. Careless readers could confuse observing with measuring or mistake the dwelling for the object measured."
    }
   ]
  },
@@ -562,10 +660,25 @@
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-022#0",
-   "choice": "He measured some of them himself.",
-   "confidence": 0.4,
+   "choice": "His own measurements of the Spider’s threads.",
+   "confidence": 0.5,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-022#0",
+   "choice": "His own measurements of the Spider’s threads.",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

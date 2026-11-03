@@ -827,25 +827,70 @@
      "s20",
      "s21"
     ],
-    "why": "The idea that Badger's gloomy greeting is only from hunger is the Rat's view, spoken in dialogue, not the narrator's own statement."
+    "why": "The passage clearly identifies Rat as the speaker who expects Badger's mood to improve."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Whose view is it that Badger's gloomy greeting is only because he wants his supper?",
-    "answer": "The Rat, who whispers it to Toad",
+    "prompt": "Whose view is it that Badger will feel better once he has eaten?",
+    "answer": "The Rat's view",
     "lures": [
      [
-      "Toad, who is alarmed by the greeting",
-      "other-character"
+      "Rat and the storyteller's shared view",
+      "scope"
      ],
      [
-      "Badger, who sits down to eat the pie",
+      "The storyteller's view",
       "reversed"
      ],
      [
-      "The narrator, who tells the story of the night",
+      "Rat and Badger's shared view",
+      "scope"
+     ]
+    ],
+    "evidence": [
+     "s19",
+     "s20",
+     "s21"
+    ],
+    "kind": "stated",
+    "explain": "Rat tells Toad that Badger feels low when hungry and will soon be a different animal."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 3,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is it that Badger will feel better once he has eaten?",
+    "answer": "The Rat's view",
+    "lures": [
+     [
+      "Mr. Toad's view",
+      "reversed"
+     ],
+     [
+      "Mr. Badger's view",
+      "reversed"
+     ],
+     [
+      "The storyteller's view",
       "reversed"
      ]
     ],
@@ -855,30 +900,81 @@
      "s21"
     ],
     "kind": "stated",
-    "explain": "The Rat whispers in s19-s21 that Badger is low when he wants his food and will soon be different.",
-    "word": null
+    "explain": "Rat tells Toad that Badger feels low when hungry and will soon be a different animal."
    }
-  ]
- },
- "vocabPolicy": 1,
- "graphVersion": 2,
- "models": {
-  "writer": {
-   "model": "sonnet",
-   "effort": "medium"
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Rat and Toad's shared view",
+       "scope"
+      ],
+      [
+       "Rat and Badger's shared view",
+       "scope"
+      ],
+      [
+       "All three animals' shared view",
+       "scope"
+      ],
+      [
+       "Rat and the storyteller's shared view",
+       "scope"
+      ],
+      [
+       "Toad and Badger's shared view",
+       "plausible"
+      ],
+      [
+       "Badger and the storyteller's shared view",
+       "plausible"
+      ]
+     ]
+    }
+   ]
   },
-  "reviewer": {
-   "model": "opus",
-   "effort": "medium"
-  }
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Rat and Badger's shared view",
+     "The storyteller's view",
+     "Rat and the storyteller's shared view",
+     "The Rat's view",
+     "Badger and the storyteller's shared view",
+     "Mr. Badger's view",
+     "Rat and Toad's shared view",
+     "Toad and Badger's shared view",
+     "Mr. Toad's view",
+     "All three animals' shared view"
+    ],
+    "probs": [
+     0.05,
+     0.1,
+     0.13,
+     0.6,
+     0.02,
+     0.04,
+     0.02,
+     0.01,
+     0.01,
+     0.02
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one supported answer and is suitable for ages 9–11.",
   "questions": [
    {
     "n": 1,
-    "choice": "The Rat, who whispers it to Toad",
+    "choice": "The Rat's view",
     "evidence": [
      "s19",
      "s20",
@@ -889,19 +985,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Badger, who sits down to eat the pie",
-      "obviousWithoutReading": false
+      "choice": "Rat and Badger's shared view",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Toad, who is alarmed by the greeting",
-      "obviousWithoutReading": false
+      "choice": "The storyteller's view",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The narrator, who tells the story of the night",
-      "obviousWithoutReading": false
+      "choice": "Rat and the storyteller's shared view",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "In s19–s20 the Rat whispers that Badger is 'low and despondent when he's wanting his victuals,' so the view is clearly the Rat's. The narrator gives a different explanation: in s10 Badger looks like he has been kept away from home comforts for some nights. That separates the narrator's view from the character's, which suits the skill. Badger never explains his own mood, and Toad is only alarmed. 'Only because' is a little stronger than the Rat's 'always rather low... when he's wanting his victuals,' but it is a fair paraphrase for this age. Readers may not know the word 'victuals,' but the question's paraphrase ('wants his supper') removes that problem."
+    "note": "Sentence s19 identifies Rat as the speaker, and s20–s21 express his prediction. Neither Badger nor the storyteller independently expresses agreement. The question tests attribution of a character's view versus the storyteller's; careless readers could mistake the reported speech for the storyteller's own view."
    }
   ]
  },
@@ -909,10 +1008,25 @@
  "noPassage": [
   {
    "id": "wind-in-the-willows-t4-009#0",
-   "choice": "The Rat, who whispers it to Toad",
-   "confidence": 0.6,
+   "choice": "The Rat's view",
+   "confidence": 0.76,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "wind-in-the-willows-t4-009#0",
+   "choice": "The Rat's view",
+   "confidence": 0.8,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

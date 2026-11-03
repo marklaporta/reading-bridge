@@ -494,88 +494,189 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s14",
-     "s15",
-     "s16",
-     "s19"
+     "s5",
+     "s6",
+     "s11",
+     "s16"
     ],
-    "why": "Sentence 14 reports what 'one would think' the Spiders would do, and the author's own findings in s15-s19 differ from it, so the passage supports a fair question on how the author's view differs from a reported view."
+    "why": "The author describes experiments he performs himself and the spiders' responses he observes."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "In sentence 14, the author says what \"one would think\" the Spiders would do. How does the author's own view of what happens differ from this?",
-    "answer": "The Spiders stay calm and take the strange web for their own.",
+    "prompt": "How does the author get his information about spiders placed on unfamiliar webs?",
+    "answer": "He moves the spiders himself and watches how they behave on the unfamiliar webs.",
     "lures": [
      [
-      "The Spiders panic at first, then slowly get used to the web.",
+      "He combines other observers' reports with his own experiments involving spiders placed on unfamiliar webs.",
       "half-right"
      ],
      [
-      "The Spiders spot the change but stay to wait for prey.",
-      "close"
+      "He moves the spiders himself, then studies the replacement webs they weave in their own styles.",
+      "half-right"
      ],
      [
-      "The Spiders quickly build a new web in their own style.",
-      "opposite"
+      "He reads other observers' accounts and compares their descriptions of spiders placed on unfamiliar webs.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s14",
-     "s15",
-     "s16",
-     "s19"
+     "s5",
+     "s6",
+     "s11",
+     "s16"
     ],
     "kind": "stated",
-    "explain": "S14 says one would expect fear and flight, but s15-s16 say \"Not at all\" and the Spiders stay as though nothing had happened, and s19-s20 say they cannot tell the web is not theirs."
+    "explain": "The author says he moves the spiders between webs and describes how they behave afterward."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author get his information about spiders placed on unfamiliar webs?",
+    "answer": "He moves the spiders himself and watches how they behave on the unfamiliar webs.",
+    "lures": [
+     [
+      "He reads other observers' accounts and compares their descriptions of spiders placed on unfamiliar webs.",
+      "plausible"
+     ],
+     [
+      "He watches spiders move themselves to unfamiliar webs and records how they behave after arriving.",
+      "close"
+     ],
+     [
+      "He combines other observers' reports with his own experiments involving spiders placed on unfamiliar webs.",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s5",
+     "s6",
+     "s11",
+     "s16"
+    ],
+    "kind": "stated",
+    "explain": "The author says he moves the spiders between webs and describes how they behave afterward."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He compares the spacing of the spiral circles in the two different species' webs.",
+       "true-irrelevant"
+      ],
+      [
+       "He limits his observations to their first movements, stopping before they settle on unfamiliar webs.",
+       "scope"
+      ],
+      [
+       "He exchanges webs only between neighbouring spiders of the same species and observes their reactions.",
+       "scope"
+      ],
+      [
+       "He moves the spiders himself, then studies the replacement webs they weave in their own styles.",
+       "half-right"
+      ],
+      [
+       "He watches the spiders remain on exchanged webs and treats this as evidence of recognizing ownership.",
+       "half-right"
+      ],
+      [
+       "He predicts how unfamiliar mesh sizes will frighten the spiders and presents that prediction as his finding.",
+       "reported"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He moves the spiders himself and watches how they behave on the unfamiliar webs.",
+     "He watches the spiders remain on exchanged webs and treats this as evidence of recognizing ownership.",
+     "He moves the spiders himself, then studies the replacement webs they weave in their own styles.",
+     "He compares the spacing of the spiral circles in the two different species' webs.",
+     "He predicts how unfamiliar mesh sizes will frighten the spiders and presents that prediction as his finding.",
+     "He reads other observers' accounts and compares their descriptions of spiders placed on unfamiliar webs.",
+     "He watches spiders move themselves to unfamiliar webs and records how they behave after arriving.",
+     "He exchanges webs only between neighbouring spiders of the same species and observes their reactions.",
+     "He combines other observers' reports with his own experiments involving spiders placed on unfamiliar webs.",
+     "He limits his observations to their first movements, stopping before they settle on unfamiliar webs."
+    ],
+    "probs": [
+     0.56,
+     0.025,
+     0.07,
+     0.025,
+     0.005,
+     0.08,
+     0.035,
+     0.025,
+     0.16,
+     0.015
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question is clear and uniquely answerable, but it tests the author's method of gathering evidence rather than distinguishing his point of view from others' views.",
   "questions": [
    {
     "n": 1,
-    "choice": "The Spiders stay calm and take the strange web for their own.",
+    "choice": "He moves the spiders himself and watches how they behave on the unfamiliar webs.",
     "evidence": [
-     "s15",
+     "s5",
+     "s6",
+     "s11",
      "s16",
-     "s18",
-     "s19",
-     "s20"
+     "s18"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "The Spiders spot the change but stay to wait for prey.",
-      "obviousWithoutReading": false
+      "choice": "He moves the spiders himself, then studies the replacement webs they weave in their own styles.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The Spiders panic at first, then slowly get used to the web.",
-      "obviousWithoutReading": false
+      "choice": "He reads other observers' accounts and compares their descriptions of spiders placed on unfamiliar webs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "The Spiders quickly build a new web in their own style.",
-      "obviousWithoutReading": false
+      "choice": "He combines other observers' reports with his own experiments involving spiders placed on unfamiliar webs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    " note": "Only the correct choice fits the text. The first lure is half right, since they do stay and wait for game (s16). But s16 says they show no sign of perturbation and s19-s20 say they cannot recognize the web, so 'spot the change' is ruled out. The second lure is contradicted by s15-s16. The third is contradicted by s18. The question properly sets the hypothetical view in s14 against the author's observation and conclusion."
+    "note": "The first-person experiments and behavioral observations establish the answer. A careless reader could miss the negation in s18 and select the replacement-web choice. No other observers or reports appear, and the question does not compare viewpoints."
    }
   ]
  },
@@ -583,10 +684,25 @@
  "noPassage": [
   {
    "id": "fabre-life-of-the-spider-t5-021#0",
-   "choice": "The Spiders stay calm and take the strange web for their own.",
-   "confidence": 0.35,
+   "choice": "He moves the spiders himself and watches how they behave on the unfamiliar webs.",
+   "confidence": 0.55,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-021#0",
+   "choice": "He moves the spiders himself and watches how they behave on the unfamiliar webs.",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

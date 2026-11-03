@@ -497,55 +497,144 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s2",
-     "s4",
-     "s6",
-     "s11"
+     "s4"
     ],
-    "why": "Mother and father state opinions in dialogue, while the narrator gives his own view of the hen in s11, so the passage supports telling the narrator's view from the views of others."
+    "why": "The mother reports other people's opinion about feeding grease to ducks."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which idea is the narrator's own view, not something a character in the story says?",
-    "answer": "One black hen is careful enough to raise the ducklings",
+    "prompt": "Whose view is reported in the claim that grease from the tallow-factory is excellent for ducks?",
+    "answer": "Other people whose opinion the mother has heard.",
     "lures": [
      [
-      "Ducks sell very well if they are taken to town",
-      "reported"
+      "The mother herself, proposing cheap grease she has tested.",
+      "half-right"
      ],
      [
-      "Grease from the tallow-factory is excellent for ducks",
-      "reported"
+      "Other people who have heard this opinion from the mother.",
+      "reversed"
      ],
      [
-      "There may be difficulties in raising ducks on the farm",
-      "reported"
+      "The father, who agrees to try breeding some ducks.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s2",
-     "s4",
-     "s6",
-     "s11"
+     "s4"
     ],
     "kind": "stated",
-    "explain": "Mother says ducks sell well and grease is excellent, and father warns of difficulties, but in s11 the narrator himself says the big black hen is careful enough to raise the ducklings."
+    "explain": "The mother's words “which they say” show that she is reporting other people's opinion."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view is reported in the claim that grease from the tallow-factory is excellent for ducks?",
+    "answer": "Other people whose opinion the mother has heard.",
+    "lures": [
+     [
+      "The father, who agrees to try breeding some ducks.",
+      "plausible"
+     ],
+     [
+      "The narrator, who dreams of taking care of the ducklings.",
+      "plausible"
+     ],
+     [
+      "The neighbor, who lends the family one of the hens.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "The mother's words “which they say” show that she is reporting other people's opinion."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The mother herself, proposing cheap grease she has tested.",
+       "half-right"
+      ],
+      [
+       "The parents, who agree to try breeding ducks together.",
+       "true-irrelevant"
+      ],
+      [
+       "Everyone in town, sharing a unanimous opinion about duck feed.",
+       "scope"
+      ],
+      [
+       "Other people who have heard this opinion from the mother.",
+       "reversed"
+      ],
+      [
+       "The factory owner, recommending the grease offered for sale.",
+       "plausible"
+      ],
+      [
+       "The duck buyers, explaining which food makes ducks worth buying.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The narrator, who dreams of taking care of the ducklings.",
+     "Everyone in town, sharing a unanimous opinion about duck feed.",
+     "The duck buyers, explaining which food makes ducks worth buying.",
+     "The mother herself, proposing cheap grease she has tested.",
+     "The factory owner, recommending the grease offered for sale.",
+     "The father, who agrees to try breeding some ducks.",
+     "The parents, who agree to try breeding ducks together.",
+     "Other people who have heard this opinion from the mother.",
+     "Other people whose opinion the mother has heard.",
+     "The neighbor, who lends the family one of the hens."
+    ],
+    "probs": [
+     0.03,
+     0.02,
+     0.03,
+     0.06,
+     0.035,
+     0.035,
+     0.025,
+     0.045,
+     0.7,
+     0.02
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -553,40 +642,59 @@
   "questions": [
    {
     "n": 1,
-    "choice": "One black hen is careful enough to raise the ducklings",
+    "choice": "Other people whose opinion the mother has heard.",
     "evidence": [
-     "s11"
+     "s1",
+     "s4"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "There may be difficulties in raising ducks on the farm",
-      "obviousWithoutReading": false
+      "choice": "The mother herself, proposing cheap grease she has tested.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Ducks sell very well if they are taken to town",
-      "obviousWithoutReading": false
+      "choice": "The father, who agrees to try breeding some ducks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Grease from the tallow-factory is excellent for ducks",
-      "obviousWithoutReading": false
+      "choice": "Other people who have heard this opinion from the mother.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only s11 states this view in the narrator's own voice. The father says there may be difficulties (s6). The mother says ducks sell well in town (s2). The mother also passes on that tallow grease is excellent for ducks (s4, 'which they say'). All three wrong choices are believable claims someone could make about raising ducks, so none can be ruled out without reading."
+    "note": "Mother's phrase 'which they say' attributes the opinion to other people. Only the selected choice captures this attribution. The distractors invite confusing the speaker with the source, treating father's agreement as the source, or reversing who heard the opinion from whom. The question tests attribution of a reported viewpoint."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-001#0",
+   "choice": "Other people whose opinion the mother has heard.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-001#0",
-   "choice": "There may be difficulties in raising ducks on the farm",
-   "confidence": 0.3,
+   "choice": "Other people whose opinion the mother has heard.",
+   "confidence": 0.6,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

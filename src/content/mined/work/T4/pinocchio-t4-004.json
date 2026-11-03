@@ -845,89 +845,177 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s3",
-     "s4",
-     "s5",
-     "s6",
      "s9"
     ],
-    "why": "The Marionette and the driver react differently to the weeping donkey, so the passage supports a question about how two views differ."
+    "why": "The passage clearly identifies whose view is expressed about spending time on the weeping donkey."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "How is the Marionette's view of the weeping donkey different from the driver's view?",
-    "answer": "The Marionette finds it strange, but the driver is not worried.",
+    "prompt": "Whose view is that they should not spend time on a donkey that can weep?",
+    "answer": "The Little Man who tells Pinocchio to mount",
     "lures": [
      [
-      "The Marionette finds it funny, but the driver finds it sad.",
-      "opposite"
-     ],
-     [
-      "The Marionette wants to help it, but the driver wants to sell it.",
-      "plausible"
-     ],
-     [
-      "The Marionette thinks it can speak, but the driver says it cannot.",
+      "The boy who imitates a lion and urges the driver onward",
       "half-right"
+     ],
+     [
+      "Everyone in the wagon who is traveling toward the Land of Toys",
+      "scope"
+     ],
+     [
+      "Pinocchio, who tells the driver about the weeping donkey",
+      "reversed"
      ]
     ],
     "evidence": [
-     "s3",
-     "s4",
-     "s5",
-     "s6",
      "s9"
     ],
     "kind": "stated",
-    "explain": "The Marionette says the weeping is a strange thing, while the driver says to let him weep and tells Pinocchio not to lose time over it."
+    "explain": "The words “do not lose time over a donkey that can weep” are spoken by the Little Man."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is that they should not spend time on a donkey that can weep?",
+    "answer": "The Little Man who tells Pinocchio to mount",
+    "lures": [
+     [
+      "The author who tells the story of Pinocchio",
+      "reversed"
+     ],
+     [
+      "Pinocchio, who tells the driver about the weeping donkey",
+      "reversed"
+     ],
+     [
+      "The boys who live in the Land of Toys",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s9"
+    ],
+    "kind": "stated",
+    "explain": "The words “do not lose time over a donkey that can weep” are spoken by the Little Man."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Everyone in the wagon who is traveling toward the Land of Toys",
+       "scope"
+      ],
+      [
+       "The donkey who tells the Little Man to mount quickly",
+       "reversed"
+      ],
+      [
+       "The trained dogs with whom the donkey lived for three years",
+       "true-irrelevant"
+      ],
+      [
+       "The generals in uniform who lead regiments of cardboard soldiers",
+       "true-irrelevant"
+      ],
+      [
+       "The boy who imitates a lion and urges the driver onward",
+       "half-right"
+      ],
+      [
+       "The charcoal writer who asks travelers to ignore weeping animals",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The boys who live in the Land of Toys",
+     "Pinocchio, who tells the driver about the weeping donkey",
+     "The boy who imitates a lion and urges the driver onward",
+     "The author who tells the story of Pinocchio",
+     "The Little Man who tells Pinocchio to mount",
+     "The charcoal writer who asks travelers to ignore weeping animals",
+     "The generals in uniform who lead regiments of cardboard soldiers",
+     "Everyone in the wagon who is traveling toward the Land of Toys",
+     "The trained dogs with whom the donkey lived for three years",
+     "The donkey who tells the Little Man to mount quickly"
+    ],
+    "probs": [
+     0.01,
+     0.015,
+     0.1,
+     0.005,
+     0.83,
+     0.002,
+     0.002,
+     0.03,
+     0.002,
+     0.004
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage (Pinocchio arriving in the Land of Toys) suits ages 9 to 11. Some vocabulary such as 'pandemonium', 'blindman's buff' and 'catcalls' may be unfamiliar, but none of it is needed for this question.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "The Marionette finds it strange, but the driver is not worried.",
+    "choice": "The Little Man who tells Pinocchio to mount",
     "evidence": [
-     "s3",
-     "s4",
-     "s5",
-     "s6"
+     "s9",
+     "s10"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "The Marionette finds it funny, but the driver finds it sad.",
-      "obviousWithoutReading": false
+      "choice": "Pinocchio, who tells the driver about the weeping donkey",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The Marionette thinks it can speak, but the driver says it cannot.",
-      "obviousWithoutReading": false
+      "choice": "The boy who imitates a lion and urges the driver onward",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "The Marionette wants to help it, but the driver wants to sell it.",
-      "obviousWithoutReading": false
+      "choice": "Everyone in the wagon who is traveling toward the Land of Toys",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key is clearly supported: the Marionette calls the weeping a 'strange thing' (s3-s4), and the driver brushes it off with 'Let him weep' (s5-s6). The third choice is wrong but needs careful reading. The Marionette only asks whether the donkey was taught to speak (s7), and the driver says it did learn to mumble a few words (s8), so the driver never says it cannot speak. The skill does not match. The question compares two characters' views, but the skill tag 'pov.author-vs-others' calls for contrasting the author's or narrator's point of view with others'. Retag it as a character-vs-character point-of-view skill, or rewrite the question to involve the narrator's perspective, for example the narrator's attitude toward the Land of Toys in s15-s31."
+    "note": "The Little Man explicitly expresses this view. The question tests attribution of a character's viewpoint. Careless readers could confuse the speakers or assume the whole wagon shares his view; the lion-imitating boy has no connection to urging the driver onward."
    }
   ]
  },
@@ -935,10 +1023,25 @@
  "noPassage": [
   {
    "id": "pinocchio-t4-004#0",
-   "choice": "The Marionette finds it strange, but the driver is not worried.",
-   "confidence": 0.4,
+   "choice": "The Little Man who tells Pinocchio to mount",
+   "confidence": 0.42,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "pinocchio-t4-004#0",
+   "choice": "The Little Man who tells Pinocchio to mount",
+   "confidence": 0.77,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

@@ -507,81 +507,189 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
+     "s2",
+     "s3",
      "s4",
      "s5"
     ],
-    "why": "The author is describing his own firsthand observation and contrasts it with what he had expected, so a question can ask how his expectation differs from what he saw."
+    "why": "The author distinguishes firsthand observations from earlier expectations and digging that cannot be seen."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does what the author saw differ from what he had expected?",
-    "answer": "He expected the legs to help carry the earth, but only the mouth did.",
+    "prompt": "What is the source of the account of how the Lycosa carries earth?",
+    "answer": "The author's own observations of spiders bringing earth above ground.",
     "lures": [
      [
-      "He expected the mouth to do all the carrying, but the legs did it too.",
-      "opposite"
+      "The author's sightings of earth pellets, followed by guesses about their transport.",
+      "half-right"
      ],
      [
-      "He expected the spider to work by day, but it worked mostly at night.",
+      "The author's conclusion that fangs dig, used to infer how earth is carried.",
+      "reversed"
+     ],
+     [
+      "Another observer's report of how spiders carry earth from burrows.",
       "plausible"
-     ],
-     [
-      "He expected the fangs to be blunted by the clay, but they stayed sharp.",
-      "true-irrelevant"
      ]
     ],
     "evidence": [
+     "s2",
+     "s3",
      "s4",
      "s5"
     ],
-    "kind": "inferred",
-    "explain": "In s4 he says 'Contrary to what I expected, the legs take no part,' so he had expected the legs to help; s5 says the mouth is the barrow."
+    "kind": "stated",
+    "explain": "The author watches captive spiders bring earth outside and discovers that they use their mouths rather than their legs."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "He expected the legs to help carry the earth, but only the mouth did.",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "What is the source of the account of how the Lycosa carries earth?",
+    "answer": "The author's own observations of spiders bringing earth above ground.",
+    "lures": [
+     [
+      "The author's own observations of spiders moving earth below ground.",
+      "close"
+     ],
+     [
+      "Another observer's report of how spiders carry earth from burrows.",
+      "plausible"
+     ],
+     [
+      "The author's earlier expectations about how spiders use their legs.",
+      "reversed"
+     ]
+    ],
     "evidence": [
+     "s2",
+     "s3",
      "s4",
      "s5"
     ],
+    "kind": "stated",
+    "explain": "The author watches captive spiders bring earth outside and discovers that they use their mouths rather than their legs."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The author's explanation of how the fangs stab the prey's neck.",
+       "true-irrelevant"
+      ],
+      [
+       "The author's general knowledge of how all spiders transport building materials.",
+       "scope"
+      ],
+      [
+       "The author's sightings of earth pellets, followed by guesses about their transport.",
+       "half-right"
+      ],
+      [
+       "The author's conclusion that fangs dig, used to infer how earth is carried.",
+       "reversed"
+      ],
+      [
+       "The author's experiments testing how well the fangs withstand clay and gravel.",
+       "plausible"
+      ],
+      [
+       "The author's comparison of the spider's mouth-parts with tools used by workers.",
+       "word-match"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The author's comparison of the spider's mouth-parts with tools used by workers.",
+     "The author's explanation of how the fangs stab the prey's neck.",
+     "The author's general knowledge of how all spiders transport building materials.",
+     "The author's experiments testing how well the fangs withstand clay and gravel.",
+     "The author's sightings of earth pellets, followed by guesses about their transport.",
+     "The author's own observations of spiders moving earth below ground.",
+     "Another observer's report of how spiders carry earth from burrows.",
+     "The author's own observations of spiders bringing earth above ground.",
+     "The author's conclusion that fangs dig, used to infer how earth is carried.",
+     "The author's earlier expectations about how spiders use their legs."
+    ],
+    "probs": [
+     0.07,
+     0.01,
+     0.01,
+     0.02,
+     0.26,
+     0.04,
+     0.07,
+     0.38,
+     0.11,
+     0.03
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The question has one clearly supported answer and is suitable for readers aged 11–14.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "The author's own observations of spiders bringing earth above ground.",
+    "evidence": [
+     "s2",
+     "s3",
+     "s5",
+     "s6",
+     "s7"
+    ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "He expected the spider to work by day, but it worked mostly at night.",
-      "obviousWithoutReading": false
+      "choice": "The author's sightings of earth pellets, followed by guesses about their transport.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He expected the fangs to be blunted by the clay, but they stayed sharp.",
-      "obviousWithoutReading": false
+      "choice": "Another observer's report of how spiders carry earth from burrows.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "He expected the mouth to do all the carrying, but the legs did it too.",
-      "obviousWithoutReading": false
+      "choice": "The author's conclusion that fangs dig, used to infer how earth is carried.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only one choice is supported: s4 says 'Contrary to what I expected, the legs take no part in the carting,' and s5 names the mouth as the barrow. Choice A is wrong because s3 mentions night work but never presents it as a surprise. Choice C is wrong because s11 shows him marvelling that the fangs stay sharp, but he never says he expected them to blunt. Choice D reverses the text. The vocabulary suits this age, and the text explains 'palpi' itself. The skill tag is a poor fit. 'Author vs others' means comparing the author's view with other people's views, but this question compares the author's own expectation with what he later saw. That is closer to identifying a contrast or a change in understanding. Retag the question, or rewrite it to target a contrast the passage actually makes between the author and other people."
+    "note": "The author directly observes earth being carried above ground; only the underground digging is inferred. The question tests recognition of the author's firsthand account rather than another observer's report. Careless readers might extend the uncertainty about digging to transport or reverse the direction of the author's inference."
    }
   ]
  },
@@ -589,10 +697,25 @@
  "noPassage": [
   {
    "id": "fabre-life-of-the-spider-t5-009#0",
-   "choice": "He expected the mouth to do all the carrying, but the legs did it too.",
-   "confidence": 0.3,
+   "choice": "The author's own observations of spiders bringing earth above ground.",
+   "confidence": 0.35,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-009#0",
+   "choice": "The author's own observations of spiders bringing earth above ground.",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

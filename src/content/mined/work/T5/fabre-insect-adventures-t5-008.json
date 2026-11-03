@@ -479,25 +479,69 @@
      "s7",
      "s8"
     ],
-    "why": "The author says he will describe 'the little that I saw,' marking the following details as his own firsthand account, with limits, rather than a secondhand report."
+    "why": "The author identifies his own observations as the source of the account he will give."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "In sentence 8, the author says he will describe \"the little that I saw.\" What does this tell the reader about the information that follows?",
-    "answer": "It comes from his own limited watching of the bees.",
+    "prompt": "In sentence 8, what kind of account does the author promise to give?",
+    "answer": "A firsthand account based on the little he watched himself.",
     "lures": [
      [
-      "It was told to him by other people who study bees.",
-      "reversed"
+      "A firsthand account showing how fresh plant material supplies the nests.",
+      "half-right"
      ],
      [
-      "It explains every step of how the bees build nests.",
-      "scope"
+      "A botanical account describing the different plants that supply the cotton.",
+      "true-irrelevant"
      ],
      [
-      "It is based on guesses about bees he never watched.",
+      "A firsthand account based on watching every step of nest-making.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s7",
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "The author says he will describe “the little that I saw,” identifying his own limited observations as his source."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 3,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "In sentence 8, what kind of account does the author promise to give?",
+    "answer": "A firsthand account based on the little he watched himself.",
+    "lures": [
+     [
+      "A secondhand account based on another writer’s study of Cotton-bees.",
+      "plausible"
+     ],
+     [
+      "A firsthand account based on watching every step of nest-making.",
+      "close"
+     ],
+     [
+      "A secondhand account based on what other observers told him.",
       "plausible"
      ]
     ],
@@ -505,53 +549,107 @@
      "s7",
      "s8"
     ],
-    "kind": "inferred",
-    "explain": "Sentence 7 says the bees are hard to watch, and sentence 8 says he will share only what he saw, so this is his own limited firsthand account."
+    "kind": "stated",
+    "explain": "The author says he will describe “the little that I saw,” identifying his own limited observations as his source."
    }
-  ]
- },
- "vocabPolicy": 1,
- "graphVersion": 2,
- "models": {
-  "writer": {
-   "model": "sonnet",
-   "effort": "medium"
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "A botanical account describing the different plants that supply the cotton.",
+       "true-irrelevant"
+      ],
+      [
+       "A comparative account describing the tools shared by several nesting bees.",
+       "true-irrelevant"
+      ],
+      [
+       "A general account explaining the nesting habits of all cotton-collecting insects.",
+       "scope"
+      ],
+      [
+       "A firsthand account showing how fresh plant material supplies the nests.",
+       "half-right"
+      ],
+      [
+       "A practical account explaining how readers can raise Cotton-bees at home.",
+       "plausible"
+      ],
+      [
+       "A historical account tracing how Cotton-bees’ nest designs changed over time.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
   },
-  "reviewer": {
-   "model": "opus",
-   "effort": "medium"
-  }
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "A secondhand account based on another writer’s study of Cotton-bees.",
+     "A firsthand account based on watching every step of nest-making.",
+     "A practical account explaining how readers can raise Cotton-bees at home.",
+     "A comparative account describing the tools shared by several nesting bees.",
+     "A botanical account describing the different plants that supply the cotton.",
+     "A historical account tracing how Cotton-bees’ nest designs changed over time.",
+     "A secondhand account based on what other observers told him.",
+     "A general account explaining the nesting habits of all cotton-collecting insects.",
+     "A firsthand account based on the little he watched himself.",
+     "A firsthand account showing how fresh plant material supplies the nests."
+    ],
+    "probs": [
+     0.025,
+     0.18,
+     0.008,
+     0.018,
+     0.018,
+     0.006,
+     0.025,
+     0.01,
+     0.65,
+     0.06
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question has one clear answer and suits the age group, but it does not directly test distinguishing the author's perspective from others'.",
   "questions": [
    {
     "n": 1,
-    "choice": "It comes from his own limited watching of the bees.",
+    "choice": "A firsthand account based on the little he watched himself.",
     "evidence": [
      "s7",
      "s8"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "It was told to him by other people who study bees.",
-      "obviousWithoutReading": false
+      "choice": "A firsthand account based on watching every step of nest-making.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It is based on guesses about bees he never watched.",
-      "obviousWithoutReading": false
+      "choice": "A botanical account describing the different plants that supply the cotton.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "It explains every step of how the bees build nests.",
-      "obviousWithoutReading": false
+      "choice": "A firsthand account showing how fresh plant material supplies the nests.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    " note": "",
-    "note": "Only the key fits: 'I saw' marks firsthand observation, 'the little' marks limits, and s7 explains why he saw little (the bees work inside reeds). No lure is absurd or off-topic, but the stem quotes the key phrase, so a careful reader could rule out all three lures from the prompt alone ('I saw' rules out A and C, 'little' rules out D). That makes the item easier than intended. Consider paraphrasing the stem (e.g., 'In sentence 8, how does the author describe what he is about to tell?') so the reader has to go back to s7–s8. It tests the skill reasonably well: telling the author's firsthand observation apart from other sources."
+    "note": "Sentence 8 explicitly promises to describe the little the author saw. The question tests the source and limited scope of his account, rather than distinguishing his perspective from others'. The distractors invite overlooking 'little,' substituting the plant discussion for the stated promise, or missing 'never fresh ones.'"
    }
   ]
  },
@@ -559,10 +657,25 @@
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-008#0",
-   "choice": "It comes from his own limited watching of the bees.",
-   "confidence": 0.9,
+   "choice": "A firsthand account based on the little he watched himself.",
+   "confidence": 0.4,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-008#0",
+   "choice": "A firsthand account based on the little he watched himself.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

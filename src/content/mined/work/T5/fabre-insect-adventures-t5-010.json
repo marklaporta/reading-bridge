@@ -475,7 +475,9 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Mild, non-graphic insect fighting and capture; no slurs, racial or ethnic depictions, romance, or strongly frightening content."
+   ]
   },
   "skills": [
    {
@@ -485,26 +487,26 @@
      "s5",
      "s6"
     ],
-    "why": "The author calls the flies a 'dull herd' (his own judgment), then voices the flies' likely thoughts ('It was so hot outside! Why get excited?'), so the passage supports a question about whose view is whose."
+    "why": "The author calls the shelter dangerous but presents the Gad-flies as unwilling to leave because of the heat outside."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "In sentences 4 to 6, which choice shows the author's own view of the Gad-flies, not the view he gives the flies themselves?",
-    "answer": "The author calls the Gad-flies a dull herd that stays put.",
+    "prompt": "How does the author's view of the shelter differ from the view he gives the Gad-flies?",
+    "answer": "The author sees danger in staying, while the Gad-flies see a reason to stay out of the heat.",
     "lures": [
      [
-      "The author feels it is too hot outside to leave the shelter.",
-      "reported"
+      "The author sees danger in staying, while the Gad-flies see the heat as making it impossible to fly away.",
+      "half-right"
      ],
      [
-      "The author asks why the flies should get excited at all.",
-      "reported"
+      "The author sees danger in staying, while the Gad-flies see a chance to hide where the Wasp cannot reach them.",
+      "half-right"
      ],
      [
-      "The author says the shelter is a safe place for the flies.",
-      "opposite"
+      "The author describes the Wasp carrying off victims, while the Gad-flies remain together beneath the shelter's silken ceiling.",
+      "true-irrelevant"
      ]
     ],
     "evidence": [
@@ -513,29 +515,126 @@
      "s6"
     ],
     "kind": "inferred",
-    "explain": "'Dull herd' and 'dangerous shelter' are the author's own judgments, while 'It was so hot outside! Why get excited?' gives the flies' point of view."
+    "explain": "Calling the shelter dangerous shows the author's view, while the remarks about heat and excitement suggest the Gad-flies' view."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author's view of the shelter differ from the view he gives the Gad-flies?",
+    "answer": "The author sees danger in staying, while the Gad-flies see a reason to stay out of the heat.",
+    "lures": [
+     [
+      "The author sees safety in staying, while the Gad-flies see a reason to leave despite the heat outside.",
+      "reversed"
+     ],
+     [
+      "The author sees danger in staying, while the Gad-flies see a chance to fight back against the attacking Wasp.",
+      "half-right"
+     ],
+     [
+      "The author sees little reason to leave, while the Gad-flies see a need to wait until the Wasp leaves.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s5",
+     "s6"
+    ],
+    "kind": "inferred",
+    "explain": "Calling the shelter dangerous shows the author's view, while the remarks about heat and excitement suggest the Gad-flies' view."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The author sees danger in staying, while the Gad-flies see a chance to hide where the Wasp cannot reach them.",
+       "half-right"
+      ],
+      [
+       "The author sees protection from the heat, while the Gad-flies see the shelter as more dangerous than the outdoors.",
+       "reversed"
+      ],
+      [
+       "The author sees every shelter as dangerous, while the Gad-flies see any sheltered place as preferable to being outside.",
+       "scope"
+      ],
+      [
+       "The author describes the Wasp carrying off victims, while the Gad-flies remain together beneath the shelter's silken ceiling.",
+       "true-irrelevant"
+      ],
+      [
+       "The author sees danger in staying, while the Gad-flies see the heat as making it impossible to fly away.",
+       "half-right"
+      ],
+      [
+       "The author sees the shelter as overcrowded, while the Gad-flies see a benefit in gathering closely together beneath its ceiling.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The author sees safety in staying, while the Gad-flies see a reason to leave despite the heat outside.",
+     "The author sees every shelter as dangerous, while the Gad-flies see any sheltered place as preferable to being outside.",
+     "The author sees danger in staying, while the Gad-flies see the heat as making it impossible to fly away.",
+     "The author describes the Wasp carrying off victims, while the Gad-flies remain together beneath the shelter's silken ceiling.",
+     "The author sees danger in staying, while the Gad-flies see a reason to stay out of the heat.",
+     "The author sees danger in staying, while the Gad-flies see a chance to hide where the Wasp cannot reach them.",
+     "The author sees protection from the heat, while the Gad-flies see the shelter as more dangerous than the outdoors.",
+     "The author sees danger in staying, while the Gad-flies see a chance to fight back against the attacking Wasp.",
+     "The author sees little reason to leave, while the Gad-flies see a need to wait until the Wasp leaves.",
+     "The author sees the shelter as overcrowded, while the Gad-flies see a benefit in gathering closely together beneath its ceiling."
+    ],
+    "probs": [
+     0.015,
+     0.005,
+     0.12,
+     0.025,
+     0.72,
+     0.065,
+     0.01,
+     0.01,
+     0.01,
+     0.02
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one defensible answer and is suitable for grades 6–8.",
   "questions": [
    {
     "n": 1,
-    "choice": "The author calls the Gad-flies a dull herd that stays put.",
+    "choice": "The author sees danger in staying, while the Gad-flies see a reason to stay out of the heat.",
     "evidence": [
      "s4",
      "s5",
@@ -546,31 +645,49 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The author feels it is too hot outside to leave the shelter.",
-      "obviousWithoutReading": false
+      "choice": "The author sees danger in staying, while the Gad-flies see the heat as making it impossible to fly away.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The author says the shelter is a safe place for the flies.",
-      "obviousWithoutReading": false
+      "choice": "The author describes the Wasp carrying off victims, while the Gad-flies remain together beneath the shelter's silken ceiling.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The author asks why the flies should get excited at all.",
-      "obviousWithoutReading": false
+      "choice": "The author sees danger in staying, while the Gad-flies see a chance to hide where the Wasp cannot reach them.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only s4 gives the author's own judgment: he calls the flies a 'dull herd' that will not leave. s5 and s6 voice the flies' lazy reasoning (too hot, why get excited), so A and D are the flies' view put in the author's mouth. C contradicts the text, since s4 calls the shelter 'dangerous' and s1-s3 show Wasps catching flies there. A grade 6-8 reader who misses that s5-s6 are the flies' thoughts might pick A or D, but the question names that distinction directly, so the item is fair. Minor wording issue: B's verb 'calls' sets it apart from A and D's 'feels'/'asks' as plainly the author's own label. Each lure is still a plausible reading of s4-s6, so none is obvious without reading the text."
+    "note": "The author calls the shelter dangerous, while the thoughts attributed to the Gad-flies favor avoiding the heat. The first distractor exaggerates discomfort into inability to fly. The second describes events rather than contrasting views. The fourth mistakes shelter for protection from the Wasp, who enters and captures victims."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-010#0",
+   "choice": "The author sees danger in staying, while the Gad-flies see a reason to stay out of the heat.",
+   "confidence": 0.43,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-010#0",
-   "choice": "The author asks why the flies should get excited at all.",
-   "confidence": 0.3,
+   "choice": "The author sees danger in staying, while the Gad-flies see a reason to stay out of the heat.",
+   "confidence": 0.65,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

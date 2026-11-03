@@ -717,81 +717,183 @@
     "skill": "pov.author-vs-others@T4",
     "evidence": [
      "s1",
-     "s5",
-     "s9"
+     "s2",
+     "s5"
     ],
-    "why": "The horse narrator tells what he thinks of the driver, which differs from the driver's own view that the horse is lazy or was sent out lame."
+    "why": "The horse's firsthand account of his pain differs from the driver's claim that he is being lazy."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "What is the narrator's own view of the driver?",
-    "answer": "He was careless and took too long to notice the problem",
+    "prompt": "How does the horse's account of his lameness differ from the driver's view in sentence 5?",
+    "answer": "The horse describes pain from a stone, but the driver thinks he is just being lazy.",
     "lures": [
      [
-      "He was a gentle man who watched the horse closely",
-      "opposite"
+      "The horse describes the farmer carefully removing the stone, but the driver complains about being sent a lame horse.",
+      "true-irrelevant"
      ],
      [
-      "He was right that the horse was just being lazy",
+      "The horse describes pain from a stone, but the driver thinks the pain will disappear as they travel.",
+      "half-right"
+     ],
+     [
+      "The horse describes pain from a stone, but the driver thinks the people who supplied him are to blame.",
       "reported"
-     ],
-     [
-      "He was a good driver who was let down by the hirers",
-      "plausible"
      ]
     ],
     "evidence": [
      "s1",
+     "s2",
      "s5"
     ],
     "kind": "stated",
-    "explain": "In s1 the narrator says the man was partly blind or very careless, since he drove half a mile before seeing the stone."
+    "explain": "The horse describes a stone causing pain, while the driver calls him lazy and urges him onward."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "How does the horse's account of his lameness differ from the driver's view in sentence 5?",
+    "answer": "The horse describes pain from a stone, but the driver thinks he is just being lazy.",
+    "lures": [
+     [
+      "The horse says he is just tired, but the driver thinks a stone has hurt his foot.",
+      "plausible"
+     ],
+     [
+      "The horse says he is being lazy, but the driver thinks he is suffering from a stone.",
+      "reversed"
+     ],
+     [
+      "The horse describes pain from a stone, but the driver thinks he needs gentle treatment while recovering.",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s5"
+    ],
+    "kind": "stated",
+    "explain": "The horse describes a stone causing pain, while the driver calls him lazy and urges him onward."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The horse describes a stone wedged tightly in his foot, but the driver is surprised horses pick up stones.",
+       "true-irrelevant"
+      ],
+      [
+       "The horse describes the farmer carefully removing the stone, but the driver complains about being sent a lame horse.",
+       "true-irrelevant"
+      ],
+      [
+       "The horse describes pain from a stone, but the driver thinks the pain will disappear as they travel.",
+       "half-right"
+      ],
+      [
+       "The driver thinks the horse is being lazy, but the horse explains that his foot hurt before this journey.",
+       "half-right"
+      ],
+      [
+       "The horse describes stones as the cause of every horse's lameness, but the driver considers all lame horses lazy.",
+       "scope"
+      ],
+      [
+       "The horse describes pain from a stone, but the driver thinks the people who supplied him are to blame.",
+       "reported"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The horse describes a stone wedged tightly in his foot, but the driver is surprised horses pick up stones.",
+     "The horse says he is just tired, but the driver thinks a stone has hurt his foot.",
+     "The horse describes pain from a stone, but the driver thinks the pain will disappear as they travel.",
+     "The horse describes pain from a stone, but the driver thinks the people who supplied him are to blame.",
+     "The horse describes stones as the cause of every horse's lameness, but the driver considers all lame horses lazy.",
+     "The horse describes pain from a stone, but the driver thinks he is just being lazy.",
+     "The horse says he is being lazy, but the driver thinks he is suffering from a stone.",
+     "The driver thinks the horse is being lazy, but the horse explains that his foot hurt before this journey.",
+     "The horse describes pain from a stone, but the driver thinks he needs gentle treatment while recovering.",
+     "The horse describes the farmer carefully removing the stone, but the driver complains about being sent a lame horse."
+    ],
+    "probs": [
+     0.03,
+     0.015,
+     0.06,
+     0.2,
+     0.015,
+     0.52,
+     0.005,
+     0.04,
+     0.015,
+     0.1
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The excerpt seems to leave out the sentence where the farmer arrives. In s6 'he said' points to a speaker who has not been introduced, and s10 to s12 have no speaker named. A 9 to 11 year old may think the driver says s6. The text should be fixed or given a short bracketed note (e.g., '[A farmer rode up.]'). This gap does not affect Q1.",
+  "appropriateNote": "The question has one defensible answer and is suitable for ages 9–11.",
   "questions": [
    {
     "n": 1,
-    "choice": "He was careless and took too long to notice the problem",
+    "choice": "The horse describes pain from a stone, but the driver thinks he is just being lazy.",
     "evidence": [
      "s1",
-     "s2"
+     "s2",
+     "s5"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "He was right that the horse was just being lazy",
-      "obviousWithoutReading": false
+      "choice": "The horse describes pain from a stone, but the driver thinks the pain will disappear as they travel.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "He was a gentle man who watched the horse closely",
-      "obviousWithoutReading": false
+      "choice": "The horse describes pain from a stone, but the driver thinks the people who supplied him are to blame.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He was a good driver who was let down by the hirers",
-      "obviousWithoutReading": false
+      "choice": "The horse describes the farmer carefully removing the stone, but the driver complains about being sent a lame horse.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "In s1 the narrator says he cannot tell whether the man was 'partly blind or only very careless'. So 'careless' is only half of what the narrator suggests, but 'took too long to notice' is fully supported ('a good half-mile'), and no other choice comes close. Changing the key to 'He did not notice the stone for a long time' would make it airtight. The skill fit is strong because the narrator's view is set against the driver's own claims: blaming the horse as lazy in s5 and blaming the hirers in s3 and s9. The 'let down by the hirers' lure repeats the driver's view, which is a good distractor."
+    "note": "Sentence 5 explicitly identifies the driver's belief as laziness. The question tests the horse narrator's perspective against another character's view. The second and fourth choices use details found elsewhere, making them tempting if readers overlook the sentence 5 restriction. The first invents a belief the driver never expresses."
    }
   ]
  },
@@ -799,10 +901,25 @@
  "noPassage": [
   {
    "id": "black-beauty-t4-005#0",
-   "choice": "He was careless and took too long to notice the problem",
-   "confidence": 0.5,
+   "choice": "The horse describes pain from a stone, but the driver thinks the people who supplied him are to blame.",
+   "confidence": 0.7,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "black-beauty-t4-005#0",
+   "choice": "The horse describes pain from a stone, but the driver thinks the people who supplied him are to blame.",
+   "confidence": 0.45,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

@@ -510,70 +510,170 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Brief, non-graphic mention of hanging as punishment for theft; no slurs, harmful ethnic depictions, romance, or frightening scenes."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
+     "s5",
      "s7",
-     "s8",
      "s9",
      "s10"
     ],
-    "why": "Fix gives his own opinion about robbers in s7-s9, while the narrator comments on Fix's attitude in s10, so the reader can tell whose view is whose."
+    "why": "The narrator's comment about Fix's pride is distinct from the views expressed by Fix and the consul."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "In sentence 10, the narrator says Mr. Fix \"was not wanting in a tinge of self-conceit.\" How does the narrator's view of Fix differ from Fix's view of himself?",
-    "answer": "Fix sees himself as skilled at his work, but the narrator thinks he is a bit too proud of himself.",
+    "prompt": "Which statement expresses the narrator's own view rather than a character's view?",
+    "answer": "Mr. Fix has a somewhat high opinion of himself.",
     "lures": [
      [
-      "Fix thinks he is not clever enough for his work, but the narrator thinks he is quite good at it.",
-      "opposite"
+      "Detectives generally have an exaggerated sense of their own abilities.",
+      "scope"
      ],
      [
-      "Fix thinks great robbers look honest, but the narrator thinks that all robbers look like rascals.",
-      "reversed"
+      "Mr. Fix sounds confident because he has convincing evidence.",
+      "half-right"
      ],
      [
-      "Fix sees himself as a careful man, and the narrator agrees that he is an honest and modest one.",
-      "close"
+      "Mr. Fix will probably find this case difficult to solve.",
+      "reported"
      ]
     ],
     "evidence": [
+     "s5",
      "s7",
      "s9",
      "s10"
     ],
-    "kind": "inferred",
-    "explain": "Fix praises his own \"art\" in s9, while the narrator's remark in s10 shows Fix is a little too proud of himself."
+    "kind": "stated",
+    "explain": "In s10, the narrator directly describes Fix as having some self-conceit, or pride in himself."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which statement expresses the narrator's own view rather than a character's view?",
+    "answer": "Mr. Fix has a somewhat high opinion of himself.",
+    "lures": [
+     [
+      "Great robbers always look like people who lead honest lives.",
+      "reported"
+     ],
+     [
+      "Mr. Fix will probably find this case difficult to solve.",
+      "reported"
+     ],
+     [
+      "Exposing criminals who look honest is a form of art.",
+      "reported"
+     ]
+    ],
+    "evidence": [
+     "s5",
+     "s7",
+     "s9",
+     "s10"
+    ],
+    "kind": "stated",
+    "explain": "In s10, the narrator directly describes Fix as having some self-conceit, or pride in himself."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Detectives generally have an exaggerated sense of their own abilities.",
+       "scope"
+      ],
+      [
+       "Mr. Fix sounds confident because he has convincing evidence.",
+       "half-right"
+      ],
+      [
+       "The consul boasts while Mr. Fix doubts his own ability.",
+       "reversed"
+      ],
+      [
+       "Mr. Fix recognizes the difficulty and accepts the consul's doubts.",
+       "half-right"
+      ],
+      [
+       "Today's burglars are contemptible for stealing such small amounts.",
+       "reported"
+      ],
+      [
+       "Mr. Fix cares more about money than about solving crimes.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Mr. Fix recognizes the difficulty and accepts the consul's doubts.",
+     "Mr. Fix has a somewhat high opinion of himself.",
+     "Mr. Fix will probably find this case difficult to solve.",
+     "Great robbers always look like people who lead honest lives.",
+     "Detectives generally have an exaggerated sense of their own abilities.",
+     "Exposing criminals who look honest is a form of art.",
+     "Mr. Fix sounds confident because he has convincing evidence.",
+     "Today's burglars are contemptible for stealing such small amounts.",
+     "Mr. Fix cares more about money than about solving crimes.",
+     "The consul boasts while Mr. Fix doubts his own ability."
+    ],
+    "probs": [
+     0.015,
+     0.79,
+     0.035,
+     0.01,
+     0.1,
+     0.015,
+     0.015,
+     0.005,
+     0.01,
+     0.005
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one supported answer and suits readers aged 11–14.",
   "questions": [
    {
     "n": 1,
-    "choice": "Fix sees himself as skilled at his work, but the narrator thinks he is a bit too proud of himself.",
+    "choice": "Mr. Fix has a somewhat high opinion of himself.",
     "evidence": [
-     "s9",
      "s10"
     ],
     "oneAnswer": true,
@@ -581,19 +681,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "Fix thinks he is not clever enough for his work, but the narrator thinks he is quite good at it.",
-      "obviousWithoutReading": true
+      "choice": "Mr. Fix will probably find this case difficult to solve.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Fix sees himself as a careful man, and the narrator agrees that he is an honest and modest one.",
-      "obviousWithoutReading": true
+      "choice": "Detectives generally have an exaggerated sense of their own abilities.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Fix thinks great robbers look honest, but the narrator thinks that all robbers look like rascals.",
-      "obviousWithoutReading": false
+      "choice": "Mr. Fix sounds confident because he has convincing evidence.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Fix calls unmasking honest-looking robbers 'a real art' (s9), and the narrator says he has 'a tinge of self-conceit' (s10). Choice 3 is the only defensible answer. Choice 4 correctly states Fix's claim from s7, but the narrator never says what robbers look like, so it is a good near-miss. Choices 1 and 2 can be ruled out from the prompt alone, because both contradict the quoted 'self-conceit': choice 1 makes Fix doubt himself, and choice 2 calls him 'modest'. Consider replacing them with lures that need the text, for example one where the narrator admires Fix's confidence. The phrase 'not wanting in' is a double negative that may trip up younger readers. 'Self-conceit' may also be unfamiliar, but the choices paraphrase it as 'too proud', which helps."
+    "note": "Sentence s10 directly gives the narrator's assessment of Fix's self-conceit. The second choice reflects the consul's concern in s5; the third overgeneralizes the narrator's assessment of Fix; the fourth mistakes Fix's confident manner and possession of a description for convincing evidence. The question tests distinguishing the narrator's judgment from characters' views and unsupported inferences."
    }
   ]
  },
@@ -601,10 +704,25 @@
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-002#0",
-   "choice": "Fix sees himself as skilled at his work, but the narrator thinks he is a bit too proud of himself.",
-   "confidence": 0.9,
+   "choice": "Detectives generally have an exaggerated sense of their own abilities.",
+   "confidence": 0.85,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-002#0",
+   "choice": "Detectives generally have an exaggerated sense of their own abilities.",
+   "confidence": 0.93,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

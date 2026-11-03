@@ -499,89 +499,184 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Brief, non-graphic references to killing an animal, with a suggestion that cat meat was served as rabbit. No slurs, harmful ethnic depictions, romance, or frightening scenes."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s12",
-     "s16",
      "s17"
     ],
-    "why": "The phrase 'mysterious rogue' reflects Fix's suspicion that Fogg is the robber, not a fact the narrator confirms, so the passage supports a question on whose view it is."
+    "why": "The passage reports Fix and Passepartout’s expectation without confirming that it will come true."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "In sentence 16, Fix will not lose sight of \"the mysterious rogue.\" Whose view is it that Mr. Fogg is a rogue?",
-    "answer": "Fix's view, because he believes Fogg is the robber from London",
+    "prompt": "How does the passage present the idea that Fogg will stay in Bombay until the warrant arrives?",
+    "answer": "As an expectation that Fix and Passepartout both hold.",
     "lures": [
      [
-      "The director's view, because he refuses to give an order of arrest",
-      "other-character"
+      "As Fix's expectation, which Passepartout considers unlikely to happen.",
+      "half-right"
      ],
      [
-      "Mr. Fogg's view, because he jokes with the landlord about cats",
-      "other-character"
+      "As a legal matter controlled by the London office.",
+      "true-irrelevant"
      ],
      [
-      "The narrator's view, because the text proves Fogg robbed the bank",
-      "reported"
+      "As a hope that Fix holds despite serious doubts.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s12",
-     "s16"
+     "s17"
     ],
-    "kind": "inferred",
-    "explain": "Fix is the detective hunting a supposed robber, so 'rogue' shows his suspicion, which the text never confirms."
+    "kind": "stated",
+    "explain": "Sentence 17 says Fix, like Passepartout, does not doubt that Fogg will remain, reporting their belief."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the passage present the idea that Fogg will stay in Bombay until the warrant arrives?",
+    "answer": "As an expectation that Fix and Passepartout both hold.",
+    "lures": [
+     [
+      "As a future event that the author directly confirms.",
+      "plausible"
+     ],
+     [
+      "As a promise that Fogg has made to Fix.",
+      "plausible"
+     ],
+     [
+      "As a requirement that the police director has announced.",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s17"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 17 says Fix, like Passepartout, does not doubt that Fogg will remain, reporting their belief."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "As an expectation shared by everyone investigating the robbery.",
+       "scope"
+      ],
+      [
+       "As Fix's expectation, which Passepartout considers unlikely to happen.",
+       "half-right"
+      ],
+      [
+       "As Fogg's belief that Fix will wait for him.",
+       "reversed"
+      ],
+      [
+       "As a legal matter controlled by the London office.",
+       "true-irrelevant"
+      ],
+      [
+       "As a hope that Fix holds despite serious doubts.",
+       "plausible"
+      ],
+      [
+       "As a deliberate effort by Fogg to prove his innocence.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "As a hope that Fix holds despite serious doubts.",
+     "As a deliberate effort by Fogg to prove his innocence.",
+     "As a future event that the author directly confirms.",
+     "As an expectation shared by everyone investigating the robbery.",
+     "As Fix's expectation, which Passepartout considers unlikely to happen.",
+     "As Fogg's belief that Fix will wait for him.",
+     "As an expectation that Fix and Passepartout both hold.",
+     "As a requirement that the police director has announced.",
+     "As a legal matter controlled by the London office.",
+     "As a promise that Fogg has made to Fix."
+    ],
+    "probs": [
+     0.03,
+     0.005,
+     0.015,
+     0.01,
+     0.88,
+     0.005,
+     0.025,
+     0.01,
+     0.015,
+     0.005
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one supported answer and is suitable for grades 6–8.",
   "questions": [
    {
     "n": 1,
-    "choice": "Fix's view, because he believes Fogg is the robber from London",
+    "choice": "As an expectation that Fix and Passepartout both hold.",
     "evidence": [
-     "s11",
-     "s12",
-     "s16"
+     "s17"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Mr. Fogg's view, because he jokes with the landlord about cats",
-      "obviousWithoutReading": false
+      "choice": "As a hope that Fix holds despite serious doubts.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The narrator's view, because the text proves Fogg robbed the bank",
-      "obviousWithoutReading": false
+      "choice": "As Fix's expectation, which Passepartout considers unlikely to happen.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The director's view, because he refuses to give an order of arrest",
-      "obviousWithoutReading": false
+      "choice": "As a legal matter controlled by the London office.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    " note": "Only one choice holds up. Sentence 12 calls Fogg 'the supposed robber', and sentences 11 to 16 follow Fix's thinking. So 'mysterious rogue' is Fix's view, not the narrator's. The narrator choice is wrong because the text never proves the robbery. Sentence 13 says the warrant had not arrived, and 'supposed' marks the robbery as unproven. The director choice is wrong because sentence 15 says he refused for a legal reason, not because of his own opinion. The Fogg choice is wrong because Fogg would not call himself a rogue. One small risk: sentence 1 uses 'the rogue' for the landlord, which might briefly confuse readers. The prompt names sentence 16 and Mr. Fogg, though, so this is minor. Possible fix: change 'the text proves' to 'the narrator states' so that lure is more tempting."
+    "note": "Sentence s17 attributes the expectation to both characters rather than establishing that Fogg will actually stay. The distractors invite confusion between Fix's disappointment and doubt, misreading of 'any more than Passepartout,' or confusion between London's authority over the warrant and Fogg's plans."
    }
   ]
  },
@@ -589,10 +684,25 @@
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-004#0",
-   "choice": "Fix's view, because he believes Fogg is the robber from London",
-   "confidence": 0.92,
+   "choice": "As Fix's expectation, which Passepartout considers unlikely to happen.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-004#0",
+   "choice": "As Fix's expectation, which Passepartout considers unlikely to happen.",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

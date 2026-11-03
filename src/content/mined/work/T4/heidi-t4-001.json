@@ -663,84 +663,185 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s10",
      "s15",
-     "s16"
+     "s16",
+     "s17"
     ],
-    "why": "The grandfather gives his own opinion about why the bird croaks, so a reader can tell his view from the narrator's telling of events."
+    "why": "The passage presents the grandfather's opinion of village people through his explanation of the bird's cries."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Who thinks the great bird is mocking the people in the villages?",
-    "answer": "The grandfather, who explains the bird's cry",
+    "prompt": "Whose view is being shared when the passage says village people encourage one another to do wrong?",
+    "answer": "The grandfather's view, shared as he explains why the bird cries.",
     "lures": [
      [
-      "Heidi, who hears the bird croak",
-      "other-character"
+      "A view shared by all mountain dwellers, expressed through the grandfather's explanation.",
+      "scope"
      ],
      [
-      "The villagers, who hear it from below",
-      "plausible"
+      "The grandfather's view, offered to explain why Heidi's gathered flowers have dried.",
+      "half-right"
      ],
      [
-      "The narrator, who states it as plain fact",
-      "reversed"
+      "The bird's own view, expressed in words that the grandfather can understand.",
+      "literal"
      ]
     ],
     "evidence": [
-     "s12",
      "s15",
-     "s16"
+     "s16",
+     "s17"
     ],
     "kind": "stated",
-    "explain": "In s15 and s16 the grandfather says the bird mocks the villagers; Heidi only asks why it croaks, so this is his view."
+    "explain": "The grandfather makes this claim in his speech, and s17 confirms that he is speaking."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is being shared when the passage says village people encourage one another to do wrong?",
+    "answer": "The grandfather's view, shared as he explains why the bird cries.",
+    "lures": [
+     [
+      "The author's own view, shared directly while describing the village people.",
+      "plausible"
+     ],
+     [
+      "Heidi's view, shared as she tells her grandfather about her day.",
+      "other-character"
+     ],
+     [
+      "The village people's view, shared as they explain their own actions.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s15",
+     "s16",
+     "s17"
+    ],
+    "kind": "stated",
+    "explain": "The grandfather makes this claim in his speech, and s17 confirms that he is speaking."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "A view shared by all mountain dwellers, expressed through the grandfather's explanation.",
+       "scope"
+      ],
+      [
+       "The grandfather's view, passed on from what the villagers have told him.",
+       "half-right"
+      ],
+      [
+       "Heidi's view that flowers should stay outside, shared after seeing them wilt.",
+       "true-irrelevant"
+      ],
+      [
+       "The grandfather's view, offered to explain why Heidi's gathered flowers have dried.",
+       "half-right"
+      ],
+      [
+       "The bird's own view, expressed in words that the grandfather can understand.",
+       "literal"
+      ],
+      [
+       "The two characters' agreed view, reached after comparing their experiences of village life.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Heidi's view that flowers should stay outside, shared after seeing them wilt.",
+     "The grandfather's view, shared as he explains why the bird cries.",
+     "Heidi's view, shared as she tells her grandfather about her day.",
+     "A view shared by all mountain dwellers, expressed through the grandfather's explanation.",
+     "The bird's own view, expressed in words that the grandfather can understand.",
+     "The author's own view, shared directly while describing the village people.",
+     "The village people's view, shared as they explain their own actions.",
+     "The two characters' agreed view, reached after comparing their experiences of village life.",
+     "The grandfather's view, passed on from what the villagers have told him.",
+     "The grandfather's view, offered to explain why Heidi's gathered flowers have dried."
+    ],
+    "probs": [
+     0.005,
+     0.86,
+     0.01,
+     0.035,
+     0.02,
+     0.015,
+     0.005,
+     0.01,
+     0.015,
+     0.025
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The excerpt has gaps that may confuse readers. In s14, 'Heidi obeyed' follows no instruction, because the grandfather's line telling her to go and eat was cut. The reply to 'Why haven't the mountains any names?' (s18) is also missing, so s20 follows abruptly. Neither gap affects this question, but consider restoring the cut lines.",
+  "appropriateNote": "Suitable overall, though the flower-related distractor is weak because it is off-topic.",
   "questions": [
    {
     "n": 1,
-    "choice": "The grandfather, who explains the bird's cry",
+    "choice": "The grandfather's view, shared as he explains why the bird cries.",
     "evidence": [
      "s14",
      "s15",
-     "s16"
+     "s16",
+     "s17"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Heidi, who hears the bird croak",
-      "obviousWithoutReading": false
+      "choice": "A view shared by all mountain dwellers, expressed through the grandfather's explanation.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The narrator, who states it as plain fact",
-      "obviousWithoutReading": false
+      "choice": "The bird's own view, expressed in words that the grandfather can understand.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The villagers, who hear it from below",
-      "obviousWithoutReading": false
+      "choice": "The grandfather's view, offered to explain why Heidi's gathered flowers have dried.",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
      }
     ],
-    "note": "Heidi asks why the bird croaks (s12, s14). The grandfather answers that the bird is mocking the villagers (s15–s16). The text gives this as his interpretation, not as the narrator's fact. In s17 the narrator comments on his 'wildness', which marks the view as his own. That makes this a good test of telling a character's opinion apart from the narrator's statements. The narrator lure is the strongest distractor, but it is clearly wrong because s15 is the grandfather's spoken reply. The villagers lure is wrong because nothing shows the villagers hearing or interpreting the bird."
+    "note": "The grandfather supplies the explanation and imagines the bird's words; the passage does not establish the bird's actual thoughts or agreement among all mountain dwellers. The question tests attribution of a viewpoint to a character. A careless reader could overgeneralize his view, take the imagined bird speech literally, or confuse his two explanations."
    }
   ]
  },
@@ -748,10 +849,25 @@
  "noPassage": [
   {
    "id": "heidi-t4-001#0",
-   "choice": "The villagers, who hear it from below",
-   "confidence": 0.2,
+   "choice": "The grandfather's view, shared as he explains why the bird cries.",
+   "confidence": 0.9,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "heidi-t4-001#0",
+   "choice": "The grandfather's view, shared as he explains why the bird cries.",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

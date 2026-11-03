@@ -707,88 +707,196 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
+     "s9",
+     "s10",
+     "s11",
      "s12",
-     "s13",
      "s24",
-     "s25",
-     "s26"
+     "s25"
     ],
-    "why": "Grandmother believes Heidi is being taken away, and grandmamma gives a different view, so the passage supports a question comparing the two characters' views."
+    "why": "The passage reports grandmother's belief that Heidi is leaving, then shows that her belief is mistaken."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "How does grandmamma's view of Heidi's future differ from what grandmother fears?",
-    "answer": "Grandmamma says Heidi will stay, but grandmother fears Heidi will be taken away.",
+    "prompt": "When the passage says, \"Then they are taking her away,\" whose view does it give?",
+    "answer": "Grandmother's belief about what will happen.",
     "lures": [
      [
-      "Grandmamma says Heidi will go away, but grandmother wants her to stay.",
-      "reversed"
-     ],
-     [
-      "Grandmamma says Heidi will stay, but grandmother thinks Heidi wants to leave.",
+      "Grandmother's belief that Grandmamma later agrees with.",
       "half-right"
      ],
      [
-      "Grandmamma wants Heidi to visit Frankfurt each year, but grandmother disagrees.",
+      "The author's explanation of what will happen.",
+      "reversed"
+     ],
+     [
+      "Grandmother's memory of Heidi leaving on an earlier visit.",
       "plausible"
      ]
     ],
     "evidence": [
+     "s9",
+     "s10",
+     "s11",
      "s12",
      "s24",
-     "s25",
-     "s26"
+     "s25"
     ],
     "kind": "stated",
-    "explain": "Grandmother says 'Then they are taking her away' (s12), but grandmamma says 'Heidi is going to stay with you' (s25)."
+    "explain": "Grandmother says Heidi is being taken away, but grandmamma later explains that Heidi will stay."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "When the passage says, \"Then they are taking her away,\" whose view does it give?",
+    "answer": "Grandmother's belief about what will happen.",
+    "lures": [
+     [
+      "The author's explanation of what will happen.",
+      "reversed"
+     ],
+     [
+      "Grandmamma's plan for what will happen.",
+      "reversed"
+     ],
+     [
+      "Heidi's hope about what will happen.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s9",
+     "s10",
+     "s11",
+     "s12",
+     "s24",
+     "s25"
+    ],
+    "kind": "stated",
+    "explain": "Grandmother says Heidi is being taken away, but grandmamma later explains that Heidi will stay."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Grandmother's wish to hear Heidi's voice again.",
+       "true-irrelevant"
+      ],
+      [
+       "The whole family's belief about Heidi's future.",
+       "scope"
+      ],
+      [
+       "Grandmother's belief that Grandmamma later agrees with.",
+       "half-right"
+      ],
+      [
+       "Grandmother's belief that Heidi is sending them away.",
+       "reversed"
+      ],
+      [
+       "Brigitta's report about Uncle carrying the sick child.",
+       "other-character"
+      ],
+      [
+       "Grandmother's memory of Heidi leaving on an earlier visit.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Grandmother's memory of Heidi leaving on an earlier visit.",
+     "Heidi's hope about what will happen.",
+     "The whole family's belief about Heidi's future.",
+     "Grandmother's belief about what will happen.",
+     "Grandmother's wish to hear Heidi's voice again.",
+     "The author's explanation of what will happen.",
+     "Grandmamma's plan for what will happen.",
+     "Grandmother's belief that Heidi is sending them away.",
+     "Brigitta's report about Uncle carrying the sick child.",
+     "Grandmother's belief that Grandmamma later agrees with."
+    ],
+    "probs": [
+     0.03,
+     0.02,
+     0.025,
+     0.74,
+     0.025,
+     0.035,
+     0.025,
+     0.015,
+     0.025,
+     0.06
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The text appears to drop a line. [s20] ends 'said a little sadly,--' but grandmother's words never come, and [s21] is grandmamma speaking. This could confuse readers about who says 'What is this I hear?' and why grandmamma reacts. Consider restoring grandmother's sad reply. Otherwise the passage suits this age.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "Grandmamma says Heidi will stay, but grandmother fears Heidi will be taken away.",
+    "choice": "Grandmother's belief about what will happen.",
     "evidence": [
+     "s7",
+     "s10",
+     "s11",
      "s12",
-     "s13",
-     "s14",
+     "s24",
      "s25"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "Grandmamma says Heidi will go away, but grandmother wants her to stay.",
-      "obviousWithoutReading": false
+      "choice": "Grandmother's memory of Heidi leaving on an earlier visit.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Grandmamma wants Heidi to visit Frankfurt each year, but grandmother disagrees.",
-      "obviousWithoutReading": false
+      "choice": "The author's explanation of what will happen.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Grandmamma says Heidi will stay, but grandmother thinks Heidi wants to leave.",
-      "obviousWithoutReading": false
+      "choice": "Grandmother's belief that Grandmamma later agrees with.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The answer is clear: grandmother says 'Then they are taking her away' [s12], and grandmamma says 'Heidi is going to stay with you' [s25]. Choice C is the closest lure but is wrong because grandmother never suggests Heidi wants to leave; she fears others are taking her. The question compares two characters' views. It does not contrast the author's or narrator's point of view with a character's, so it fits a character-perspective skill better than pov.author-vs-others."
+    "note": "Grandmother infers that Heidi will leave; Grandmamma explicitly corrects her. The question tests distinguishing a character's belief from the author's account. Careless readers might mistake 'again' and 'once more' for a memory, overlook the dialogue attribution, or confuse Grandmother with Grandmamma."
    }
   ]
  },
@@ -796,10 +904,25 @@
  "noPassage": [
   {
    "id": "heidi-t4-008#0",
-   "choice": "Grandmamma says Heidi will stay, but grandmother fears Heidi will be taken away.",
-   "confidence": 0.4,
+   "choice": "Grandmother's belief about what will happen.",
+   "confidence": 0.77,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "heidi-t4-008#0",
+   "choice": "Grandmother's belief about what will happen.",
+   "confidence": 0.72,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

@@ -523,28 +523,27 @@
     "evidence": [
      "s11",
      "s14",
-     "s15",
-     "s16"
+     "s15"
     ],
-    "why": "The author reports what he found and saw himself (a firsthand account), so a question can ask how he knows about the spiders on the yucca."
+    "why": "The author gives a firsthand account of finding and observing young spiders."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the author know about the young spiders on the yucca?",
-    "answer": "He saw them himself on a plant in his enclosure.",
+    "prompt": "How does the author get his information about the newly hatched spiders on the yucca?",
+    "answer": "He finds the spider families himself and observes their appearance.",
     "lures": [
      [
-      "A visitor described them to him after seeing them there.",
-      "reversed"
+      "He finds the families himself and dates their hatching from the yucca's flowering.",
+      "half-right"
      ],
      [
-      "He read about them in a book by Walckenaer.",
-      "word-match"
+      "He observes their yellow bodies and identifies white crosses already on their backs.",
+      "half-right"
      ],
      [
-      "He pictured them from the look of the egg purse.",
+      "He reads an earlier account describing the spider families on the plant.",
       "plausible"
      ]
     ],
@@ -554,52 +553,152 @@
      "s15"
     ],
     "kind": "stated",
-    "explain": "The author says \"I find\" the family on a yucca in his enclosure and describes their color and markings, so this is his own firsthand observation."
+    "explain": "The author says he finds the families on a yucca and describes their location and coloring."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "He saw them himself on a plant in his enclosure.",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author get his information about the newly hatched spiders on the yucca?",
+    "answer": "He finds the spider families himself and observes their appearance.",
+    "lures": [
+     [
+      "He hears from a gardener who found the spider families.",
+      "plausible"
+     ],
+     [
+      "He reads an earlier account describing the spider families on the plant.",
+      "plausible"
+     ],
+     [
+      "He receives another observer's notes about the appearance of the spider families.",
+      "plausible"
+     ]
+    ],
     "evidence": [
      "s11",
      "s14",
-     "s16"
+     "s15"
+    ],
+    "kind": "stated",
+    "explain": "The author says he finds the families on a yucca and describes their location and coloring."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He describes the silk purse and the eggs it contains.",
+       "true-irrelevant"
+      ],
+      [
+       "He notes the yucca's withered flower-stem and sword-shaped green leaves.",
+       "true-irrelevant"
+      ],
+      [
+       "He considers why the young spiders must travel away from neighbours.",
+       "true-irrelevant"
+      ],
+      [
+       "He finds the families himself and dates their hatching from the yucca's flowering.",
+       "half-right"
+      ],
+      [
+       "He observes their yellow bodies and identifies white crosses already on their backs.",
+       "half-right"
+      ],
+      [
+       "He examines the eggs inside the purse to predict the young spiders' appearance.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He reads an earlier account describing the spider families on the plant.",
+     "He finds the families himself and dates their hatching from the yucca's flowering.",
+     "He examines the eggs inside the purse to predict the young spiders' appearance.",
+     "He observes their yellow bodies and identifies white crosses already on their backs.",
+     "He finds the spider families himself and observes their appearance.",
+     "He hears from a gardener who found the spider families.",
+     "He receives another observer's notes about the appearance of the spider families.",
+     "He notes the yucca's withered flower-stem and sword-shaped green leaves.",
+     "He describes the silk purse and the eggs it contains.",
+     "He considers why the young spiders must travel away from neighbours."
+    ],
+    "probs": [
+     0.025,
+     0.14,
+     0.025,
+     0.035,
+     0.66,
+     0.02,
+     0.025,
+     0.025,
+     0.025,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": false,
+  "appropriateNote": "The question has one defensible answer and suits the age group, but it does not test the named skill.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "He finds the spider families himself and observes their appearance.",
+    "evidence": [
+     "s11",
+     "s14",
+     "s15"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "He pictured them from the look of the egg purse.",
-      "obviousWithoutReading": false
+      "choice": "He reads an earlier account describing the spider families on the plant.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "A visitor described them to him after seeing them there.",
-      "obviousWithoutReading": false
+      "choice": "He finds the families himself and dates their hatching from the yucca's flowering.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He read about them in a book by Walckenaer.",
-      "obviousWithoutReading": false
+      "choice": "He observes their yellow bodies and identifies white crosses already on their backs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The author speaks in the first person ('I find', 'my find', 'will tell me'), which rules out the visitor and book choices. The 'pictured them' choice is contradicted by his description of real hatchlings on yucca leaves in May. The Walckenaer choice is a well-made lure because 'WALCK.' appears in s16, but there it is only the scientific naming credit for the species, not a source the author read. The skill fits reasonably: the question asks how the author knows something, meaning first-hand observation versus other sources."
+    "note": "This tests recognition of firsthand observation, not distinguishing the author's perspective from others' perspectives. The distractors plausibly misread 'another and much earlier Epeira' as an earlier account, connect last year's flowering to hatching, or overlook that the white crosses appear 'Later on.'"
    }
   ]
  },
@@ -607,10 +706,25 @@
  "noPassage": [
   {
    "id": "fabre-life-of-the-spider-t5-012#0",
-   "choice": "He saw them himself on a plant in his enclosure.",
-   "confidence": 0.6,
+   "choice": "He finds the spider families himself and observes their appearance.",
+   "confidence": 0.55,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-012#0",
+   "choice": "He finds the spider families himself and observes their appearance.",
+   "confidence": 0.5,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

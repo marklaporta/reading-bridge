@@ -489,30 +489,29 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s8",
      "s11",
      "s12"
     ],
-    "why": "The passage is the author's own firsthand account, and s11-s12 contrast what he expected with what he saw himself."
+    "why": "The author contrasts his own expectation with what he finds, supporting a question about firsthand knowledge."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the author learn what the bottom of the Spider's funnel is like?",
-    "answer": "He looks for himself and finds it differs from what he expected.",
+    "prompt": "How does the author present his knowledge of what is at the bottom of the Spider’s funnel?",
+    "answer": "As his own observations made while examining the Spider’s web.",
     "lures": [
      [
-      "He reads a report from another observer who explored the funnel.",
-      "plausible"
-     ],
-     [
-      "He watches the Spider at the entrance but never checks inside.",
+      "As his own findings about a door the Spider keeps shut.",
       "half-right"
      ],
      [
-      "He repeats a description from an earlier study of Spider webs.",
-      "plausible"
+      "As an earlier observation that he rejects in favor of his expectations.",
+      "reversed"
+     ],
+     [
+      "As an expectation about where the Spider rests during her leisure.",
+      "reported"
      ]
     ],
     "evidence": [
@@ -520,63 +519,177 @@
      "s12"
     ],
     "kind": "inferred",
-    "explain": "In s11-s12 the author says 'I expected to find' a cell, then 'on the contrary, there is only a sort of door,' which shows he observed it firsthand."
+    "explain": "The author describes what he expected to find, then corrects that expectation by describing what is actually there."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author present his knowledge of what is at the bottom of the Spider’s funnel?",
+    "answer": "As his own observations made while examining the Spider’s web.",
+    "lures": [
+     [
+      "As another observer’s findings shared during a visit to the web.",
+      "plausible"
+     ],
+     [
+      "As facts he remembers reading in a book about spiders.",
+      "plausible"
+     ],
+     [
+      "As guesses he makes without looking closely at the web.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s11",
+     "s12"
+    ],
+    "kind": "inferred",
+    "explain": "The author describes what he expected to find, then corrects that expectation by describing what is actually there."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "As a general rule about the bottom of every spider’s funnel.",
+       "scope"
+      ],
+      [
+       "As his own findings about a door the Spider keeps shut.",
+       "half-right"
+      ],
+      [
+       "As an earlier observation that he rejects in favor of his expectations.",
+       "reversed"
+      ],
+      [
+       "As a detailed description of the Spider’s stripes and double tail.",
+       "true-irrelevant"
+      ],
+      [
+       "As an expectation about where the Spider rests during her leisure.",
+       "reported"
+      ],
+      [
+       "As knowledge gained by watching the Spider escape on several occasions.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "As his own observations made while examining the Spider’s web.",
+     "As an earlier observation that he rejects in favor of his expectations.",
+     "As another observer’s findings shared during a visit to the web.",
+     "As an expectation about where the Spider rests during her leisure.",
+     "As guesses he makes without looking closely at the web.",
+     "As a general rule about the bottom of every spider’s funnel.",
+     "As a detailed description of the Spider’s stripes and double tail.",
+     "As facts he remembers reading in a book about spiders.",
+     "As knowledge gained by watching the Spider escape on several occasions.",
+     "As his own findings about a door the Spider keeps shut."
+    ],
+    "probs": [
+     0.25,
+     0.04,
+     0.05,
+     0.45,
+     0.06,
+     0.025,
+     0.015,
+     0.025,
+     0.045,
+     0.04
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question has one defensible answer, but it does not test the named skill of distinguishing the author's perspective from others' perspectives.",
   "questions": [
    {
     "n": 1,
-    "choice": "He looks for himself and finds it differs from what he expected.",
+    "choice": "As his own observations made while examining the Spider’s web.",
     "evidence": [
      "s11",
      "s12"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "He watches the Spider at the entrance but never checks inside.",
-      "obviousWithoutReading": false
+      "choice": "As an earlier observation that he rejects in favor of his expectations.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He repeats a description from an earlier study of Spider webs.",
-      "obviousWithoutReading": false
+      "choice": "As an expectation about where the Spider rests during her leisure.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He reads a report from another observer who explored the funnel.",
-      "obviousWithoutReading": false
+      "choice": "As his own findings about a door the Spider keeps shut.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The text never says outright that he looked inside. But 'I expected to find' followed by 'On the contrary, there is only a sort of door' shows a firsthand discovery, so the key is well supported. s12 also rules out the 'never checks inside' choice. Nothing in the passage mentions other observers or earlier studies, so the two secondhand-source choices have no support. The question tests the narrator's firsthand point of view (his expectation versus what he finds), which fits the skill. The secondhand-source choices are plausible types of answer, not absurd. One small risk: the correct choice is longer and more specific than the others, which may hint at it."
+    "note": "The author contrasts his expectation of a resting cell with his finding of a door that stands ajar. The distractors reverse that contrast, confuse expectation with finding, or misremember the door as shut. The question tests observation versus expectation; no other person's perspective is presented."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-024#0",
+   "choice": "As his own observations made while examining the Spider’s web.",
+   "confidence": 0.4,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-024#0",
-   "choice": "He looks for himself and finds it differs from what he expected.",
-   "confidence": 0.5,
+   "choice": "As his own observations made while examining the Spider’s web.",
+   "confidence": 0.45,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

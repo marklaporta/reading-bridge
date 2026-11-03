@@ -516,48 +516,144 @@
      "s4",
      "s5"
     ],
-    "why": "The author tells this as a firsthand account and states his own view of his action ('Blunderer that I am'), which can be told apart from what he intended."
+    "why": "The author expresses his own regret about putting the Caddis-worms among the Water-beetles."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "What is the author's own view of his act of flinging the Caddis-worms into the pond?",
-    "answer": "He sees it as a careless mistake that led to trouble.",
+    "prompt": "Whose view does “Blunderer that I am, what have I done!” express, and what does it mean?",
+    "answer": "The author’s view that putting the worms there was a mistake.",
     "lures": [
      [
-      "He sees it as a clever test he planned in advance.",
-      "opposite"
-     ],
-     [
-      "He sees it as a kind way to feed the hungry Beetles.",
-      "plausible"
-     ],
-     [
-      "He sees it as harmless, just as he meant it to be.",
+      "The author’s view that adding the worms mistakenly put the Beetles in danger.",
       "half-right"
+     ],
+     [
+      "The Water-beetles’ view that the author had brought them a welcome meal.",
+      "reversed"
+     ],
+     [
+      "The Caddis-worm’s view that leaving its protective sheath was a mistake.",
+      "plausible"
      ]
     ],
     "evidence": [
      "s4",
      "s5"
     ],
-    "kind": "stated",
-    "explain": "He says he meant no harm, but then calls himself a 'Blunderer' and asks 'what have I done!', showing he sees it as a mistake."
+    "kind": "inferred",
+    "explain": "The author calls himself a blunderer just after describing how he put the worms among the Beetles."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view does “Blunderer that I am, what have I done!” express, and what does it mean?",
+    "answer": "The author’s view that putting the worms there was a mistake.",
+    "lures": [
+     [
+      "The Beetle’s view that opening the empty sheath was a mistake.",
+      "other-character"
+     ],
+     [
+      "The author’s view that putting the worms there was helpful.",
+      "opposite"
+     ],
+     [
+      "The Caddis-worm’s view that leaving its protective sheath was a mistake.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s5"
+    ],
+    "kind": "inferred",
+    "explain": "The author calls himself a blunderer just after describing how he put the worms among the Beetles."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The author’s view that the Water-beetles’ diving performances were interesting to watch.",
+       "true-irrelevant"
+      ],
+      [
+       "The author’s view that keeping any water insects in ponds was a mistake.",
+       "scope"
+      ],
+      [
+       "The author’s view that adding the worms mistakenly put the Beetles in danger.",
+       "half-right"
+      ],
+      [
+       "The Water-beetles’ view that the author had brought them a welcome meal.",
+       "reversed"
+      ],
+      [
+       "The author’s view that the worms had built their protective cases badly.",
+       "close"
+      ],
+      [
+       "The author’s view that he should have added the worms more gradually.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The Beetle’s view that opening the empty sheath was a mistake.",
+     "The author’s view that the Water-beetles’ diving performances were interesting to watch.",
+     "The author’s view that putting the worms there was a mistake.",
+     "The author’s view that the worms had built their protective cases badly.",
+     "The author’s view that adding the worms mistakenly put the Beetles in danger.",
+     "The author’s view that putting the worms there was helpful.",
+     "The Water-beetles’ view that the author had brought them a welcome meal.",
+     "The author’s view that keeping any water insects in ponds was a mistake.",
+     "The Caddis-worm’s view that leaving its protective sheath was a mistake.",
+     "The author’s view that he should have added the worms more gradually."
+    ],
+    "probs": [
+     0.03,
+     0.005,
+     0.79,
+     0.015,
+     0.06,
+     0.005,
+     0.015,
+     0.01,
+     0.04,
+     0.03
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -565,44 +661,61 @@
   "questions": [
    {
     "n": 1,
-    "choice": "He sees it as a careless mistake that led to trouble.",
+    "choice": "The author’s view that putting the worms there was a mistake.",
     "evidence": [
      "s4",
      "s5",
-     "s6",
-     "s7"
+     "s7",
+     "s8"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "He sees it as a clever test he planned in advance.",
-      "obviousWithoutReading": false
+      "choice": "The author’s view that adding the worms mistakenly put the Beetles in danger.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He sees it as a kind way to feed the hungry Beetles.",
-      "obviousWithoutReading": false
+      "choice": "The Water-beetles’ view that the author had brought them a welcome meal.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He sees it as harmless, just as he meant it to be.",
-      "obviousWithoutReading": false
+      "choice": "The Caddis-worm’s view that leaving its protective sheath was a mistake.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    " note": "",
-    "note": "The key is clear. In s4 he acts 'meaning no harm and for want of a better place', and in s5 he calls himself a 'Blunderer' and exclaims 'what have I done!' The pirate Beetles' attack follows in s6-s7. The planned-test lure is ruled out by 'for want of a better place'. The feeding lure is ruled out by 'meaning no harm', since he did not intend the worms as food. The 'harmless' lure is a strong distractor because it echoes 'meaning no harm' in s4, but s5 shows he judges the act harmful in hindsight. That contrast between what he intended and how he now judges it tests the skill well."
+    "note": "The author regrets introducing the worms because the Beetles attack them. The distractors invite confusion about who is endangered, whose viewpoint the quotation expresses, or whether leaving the sheath helps the worm escape."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-003#0",
+   "choice": "The author’s view that putting the worms there was a mistake.",
+   "confidence": 0.74,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-003#0",
-   "choice": "He sees it as harmless, just as he meant it to be.",
-   "confidence": 0.4,
+   "choice": "The author’s view that putting the worms there was a mistake.",
+   "confidence": 0.7,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

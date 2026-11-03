@@ -653,54 +653,144 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s4",
-     "s6",
-     "s7",
-     "s9"
+     "s7"
     ],
-    "why": "The passage reports the men's view and Jerry's view differently, so a reader can tell whose idea each statement is."
+    "why": "Readers can identify the claim about the men's rights as a character's view."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which idea is the view of the two men, and NOT Jerry's?",
-    "answer": "Their business matters more than the woman's, so she can wait.",
+    "prompt": "Whose view is that the men have the right to stay in the cab?",
+    "answer": "One of the men who enter the cab.",
     "lures": [
      [
-      "A cab that a lady has asked for is already taken.",
-      "other-character"
+      "Jerry, who says the cab is already engaged.",
+      "reversed"
      ],
      [
-      "A kind act for a sick child is worth stopping to do.",
-      "other-character"
+      "The young woman who waits near the cab.",
+      "reversed"
      ],
      [
-      "A cab should go through the quiet by-streets to save time.",
+      "The policeman whose stern look Jerry is copying.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s4",
-     "s6",
      "s7"
     ],
     "kind": "stated",
-    "explain": "The men say the lady can wait because their business is important, while Jerry says the cab is already engaged by her."
+    "explain": "One of the men says that being first inside gives them the right to stay."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is that the men have the right to stay in the cab?",
+    "answer": "One of the men who enter the cab.",
+    "lures": [
+     [
+      "The narrator who tells us about the journey.",
+      "reversed"
+     ],
+     [
+      "Jerry, who says the cab is already engaged.",
+      "reversed"
+     ],
+     [
+      "The young woman who waits near the cab.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s7"
+    ],
+    "kind": "stated",
+    "explain": "One of the men says that being first inside gives them the right to stay."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The lady who recognizes Jerry outside the hospital.",
+       "true-irrelevant"
+      ],
+      [
+       "The porter who calls out for a cab.",
+       "true-irrelevant"
+      ],
+      [
+       "The child Jerry hopes will soon be better.",
+       "true-irrelevant"
+      ],
+      [
+       "All the people who need cabs in London.",
+       "scope"
+      ],
+      [
+       "The policeman whose stern look Jerry is copying.",
+       "plausible"
+      ],
+      [
+       "The author, explaining her own view of passengers' rights.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The policeman whose stern look Jerry is copying.",
+     "The narrator who tells us about the journey.",
+     "The child Jerry hopes will soon be better.",
+     "Jerry, who says the cab is already engaged.",
+     "The author, explaining her own view of passengers' rights.",
+     "The lady who recognizes Jerry outside the hospital.",
+     "One of the men who enter the cab.",
+     "All the people who need cabs in London.",
+     "The porter who calls out for a cab.",
+     "The young woman who waits near the cab."
+    ],
+    "probs": [
+     0.02,
+     0.015,
+     0.005,
+     0.035,
+     0.01,
+     0.015,
+     0.86,
+     0.005,
+     0.015,
+     0.02
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -708,10 +798,9 @@
   "questions": [
    {
     "n": 1,
-    "choice": "Their business matters more than the woman's, so she can wait.",
+    "choice": "One of the men who enter the cab.",
     "evidence": [
-     "s5",
-     "s6",
+     "s2",
      "s7"
     ],
     "oneAnswer": true,
@@ -719,20 +808,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "A cab that a lady has asked for is already taken.",
-      "obviousWithoutReading": false
+      "choice": "The policeman whose stern look Jerry is copying.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "A cab should go through the quiet by-streets to save time.",
-      "obviousWithoutReading": false
+      "choice": "Jerry, who says the cab is already engaged.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "A kind act for a sick child is worth stopping to do.",
-      "obviousWithoutReading": false
+      "choice": "The young woman who waits near the cab.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    " note": "",
-    "note": "Only A is the men's view: one says the lady 'can wait' because 'our business is very important' (s5-s7). B is Jerry's view (s4). D matches Jerry's kindness and his words at the hospital (s15-s16). C comes from Jerry's own driving (s13). It is not the men's view, though the reason 'to save time' is never stated in the text. The skill tag says author-vs-others, but this question compares two characters' views (the narrator is the horse, not Jerry). It still fairly tests telling apart different viewpoints. One small risk: A is the only selfish-sounding choice, so a test-wise child might guess it without reading. The other choices are still on-topic and believable."
+    "note": "One man explicitly claims, 'it is our right.' The question tests attribution of a stated viewpoint. A careless reader might mistake the policeman comparison for an actual character or Jerry's invitation to stay for agreement with the men's claim. The woman expresses no such view."
    }
   ]
  },
@@ -740,10 +831,25 @@
  "noPassage": [
   {
    "id": "black-beauty-t4-009#0",
-   "choice": "Their business matters more than the woman's, so she can wait.",
-   "confidence": 0.6,
+   "choice": "One of the men who enter the cab.",
+   "confidence": 0.85,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "black-beauty-t4-009#0",
+   "choice": "One of the men who enter the cab.",
+   "confidence": 0.85,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

@@ -473,97 +473,217 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Contains an explicit but non-graphic reference to suicide and concern that a character may harm himself; this may need sensitive framing.",
+    "Includes a broad national generalization about Englishmen and suicide. No slurs, graphic violence, or sexual content."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s3"
+     "s4",
+     "s5"
     ],
-    "why": "Sentence s3 reports Passepartout's worry about suicide, which is a character's view and not the author's own statement, so a fair question can ask whose view it is."
+    "why": "The passage clearly attributes the judgment about stopping the gas expense to Passepartout."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Sentence 3 says that Englishmen with a fixed idea sometimes turn to suicide. Whose view is this?",
-    "answer": "Passepartout's, who fears for his master's safety",
+    "prompt": "Whose view is expressed in the thought that it was “more than time to put a stop to this expense”?",
+    "answer": "Passepartout’s view of the continuing gas expense.",
     "lures": [
      [
-      "Aouda's, who is grieving over her protector",
-      "other-character"
+      "Passepartout’s view of all the household’s expenses.",
+      "scope"
      ],
      [
-      "Mr. Fogg's, who is planning his next step",
-      "other-character"
+      "Passepartout’s view of the need to watch his master.",
+      "true-irrelevant"
      ],
      [
-      "The author's, who is judging all Englishmen",
-      "reversed"
+      "The narrator’s own view of the gas expense.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s3"
+     "s4",
+     "s5"
     ],
-    "kind": "inferred",
-    "explain": "S3 begins with 'Knowing that...' and then says Passepartout kept watch, so the worry belongs to him, not to the author or the other characters."
+    "kind": "stated",
+    "explain": "Sentence s5 says that Passepartout found the bill and thought it was time to stop the expense."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view is expressed in the thought that it was “more than time to put a stop to this expense”?",
+    "answer": "Passepartout’s view of the continuing gas expense.",
+    "lures": [
+     [
+      "The narrator’s own view of the gas expense.",
+      "plausible"
+     ],
+     [
+      "Mr. Fogg’s view of the continuing gas expense.",
+      "other-character"
+     ],
+     [
+      "Aouda’s own view of the continuing gas expense.",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s5"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s5 says that Passepartout found the bill and thought it was time to stop the expense."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Passepartout’s view of all the household’s expenses.",
+       "scope"
+      ],
+      [
+       "Passepartout’s view of the expense of Fogg’s meals.",
+       "half-right"
+      ],
+      [
+       "Aouda’s view of her protector’s distressing misfortune.",
+       "true-irrelevant"
+      ],
+      [
+       "Mr. Fogg’s view of his need to arrange his affairs.",
+       "true-irrelevant"
+      ],
+      [
+       "The gas company’s view of an overdue payment.",
+       "plausible"
+      ],
+      [
+       "Passepartout’s view of the need to watch his master.",
+       "true-irrelevant"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Passepartout’s view of the need to watch his master.",
+     "Passepartout’s view of all the household’s expenses.",
+     "Passepartout’s view of the expense of Fogg’s meals.",
+     "Mr. Fogg’s view of the continuing gas expense.",
+     "Aouda’s view of her protector’s distressing misfortune.",
+     "Mr. Fogg’s view of his need to arrange his affairs.",
+     "The narrator’s own view of the gas expense.",
+     "Passepartout’s view of the continuing gas expense.",
+     "The gas company’s view of an overdue payment.",
+     "Aouda’s own view of the continuing gas expense."
+    ],
+    "probs": [
+     0.004,
+     0.004,
+     0.002,
+     0.04,
+     0.003,
+     0.003,
+     0.05,
+     0.885,
+     0.002,
+     0.007
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage mentions suicide once, briefly and without detail, as a servant's worry about his master. This is acceptable for ages 11 to 14 in a classic novel, but reviewers may want to note the topic.",
+  "appropriateNote": "The question has one text-supported answer and is suitable for grades 6–8.",
   "questions": [
    {
     "n": 1,
-    "choice": "Passepartout's, who fears for his master's safety",
+    "choice": "Passepartout’s view of the continuing gas expense.",
     "evidence": [
      "s3",
-     "s9"
+     "s4",
+     "s5"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Mr. Fogg's, who is planning his next step",
-      "obviousWithoutReading": false
+      "choice": "Passepartout’s view of the need to watch his master.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Aouda's, who is grieving over her protector",
-      "obviousWithoutReading": false
+      "choice": "Passepartout’s view of all the household’s expenses.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The author's, who is judging all Englishmen",
-      "obviousWithoutReading": false
+      "choice": "The narrator’s own view of the gas expense.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The opening phrase 'Knowing that...' belongs to Passepartout. It explains why he keeps watch over Fogg (s3) and stays at his door all night (s9). The word 'Knowing' presents the idea as fact, so a careful reader might wonder whether the narrator shares it. Still, the 'author' choice says 'judging all Englishmen', while the text limits the claim to Englishmen 'governed by a fixed idea' who 'sometimes' act this way. That keeps Passepartout's as the only defensible answer. 'Fixed idea' and 'desperate expedient' are a stretch for grade 6, but the prompt paraphrases them clearly."
+    "note": "The phrase “he thought” attributes the judgment to Passepartout, and “this expense” refers specifically to the burning gas. The distractors invite confusion with his nearby concern for his master, overgeneralization to household expenses, or confusion between the narrator’s report and the character’s opinion."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-024#0",
+   "choice": "Passepartout’s view of the continuing gas expense.",
+   "confidence": 0.95,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-024#0",
-   "choice": "Passepartout's, who fears for his master's safety",
-   "confidence": 0.4,
+   "choice": "Passepartout’s view of the continuing gas expense.",
+   "confidence": 0.98,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

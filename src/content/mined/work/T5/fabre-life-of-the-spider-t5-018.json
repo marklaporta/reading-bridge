@@ -503,61 +503,164 @@
     "skill": "pov.author-vs-others@T5",
     "evidence": [
      "s6",
+     "s7",
+     "s11",
      "s12"
     ],
-    "why": "The author writes in the first person about what he did and saw, so the passage supports a firsthand versus secondhand question."
+    "why": "The author identifies his own observations as the source of information about the threads."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which detail best shows that the author is giving a firsthand account of the spider's web?",
-    "answer": "He collects pieces of thread on glass and studies them himself under a microscope.",
+    "prompt": "How does the author get his information about the moisture inside the threads?",
+    "answer": "He personally examines thread samples that he removes from the web.",
     "lures": [
      [
-      "He watches the webs at dawn but learns about the threads from a book.",
+      "He uses a microscope, then watches moisture enter threads from the glass.",
       "half-right"
      ],
      [
-      "He compares the twisted threads to the gold cord of an officer's sword-knot.",
+      "He observes how the spiral threads glitter when sunlight falls on them.",
       "true-irrelevant"
      ],
      [
-      "He repeats what other scientists have said about the Banded Epeira's web.",
+      "He reports another observer's findings from examining threads under a microscope.",
       "plausible"
      ]
     ],
     "evidence": [
      "s6",
+     "s7",
+     "s11",
      "s12"
     ],
-    "kind": "inferred",
-    "explain": "In s6 and s12 the author says 'I take away' threads and 'I can see' the moisture, which shows he is describing what he saw and did himself."
+    "kind": "stated",
+    "explain": "The author removes thread samples for study and says he can see moisture trickling from their broken ends."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "He collects pieces of thread on glass and studies them himself under a microscope.",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author get his information about the moisture inside the threads?",
+    "answer": "He personally examines thread samples that he removes from the web.",
+    "lures": [
+     [
+      "He personally examines threads while they remain in the complete web.",
+      "close"
+     ],
+     [
+      "He reports another observer's findings from examining threads under a microscope.",
+      "plausible"
+     ],
+     [
+      "He repeats a written account describing moisture found inside spider threads.",
+      "plausible"
+     ]
+    ],
     "evidence": [
      "s6",
      "s7",
+     "s11",
+     "s12"
+    ],
+    "kind": "stated",
+    "explain": "The author removes thread samples for study and says he can see moisture trickling from their broken ends."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He observes how the spiral threads glitter when sunlight falls on them.",
+       "true-irrelevant"
+      ],
+      [
+       "He notices that the web trembles in even the slightest passing breeze.",
+       "true-irrelevant"
+      ],
+      [
+       "He removes thread samples, then identifies their moisture by feeling its stickiness.",
+       "half-right"
+      ],
+      [
+       "He uses a microscope, then watches moisture enter threads from the glass.",
+       "half-right"
+      ],
+      [
+       "He studies the whole web's construction to infer what its threads contain.",
+       "scope"
+      ],
+      [
+       "He collects liquid beneath the web and tests whether it dissolves gum.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He uses a microscope, then watches moisture enter threads from the glass.",
+     "He observes how the spiral threads glitter when sunlight falls on them.",
+     "He personally examines threads while they remain in the complete web.",
+     "He reports another observer's findings from examining threads under a microscope.",
+     "He notices that the web trembles in even the slightest passing breeze.",
+     "He personally examines thread samples that he removes from the web.",
+     "He studies the whole web's construction to infer what its threads contain.",
+     "He collects liquid beneath the web and tests whether it dissolves gum.",
+     "He repeats a written account describing moisture found inside spider threads.",
+     "He removes thread samples, then identifies their moisture by feeling its stickiness."
+    ],
+    "probs": [
+     0.08,
+     0.025,
+     0.08,
+     0.27,
+     0.005,
+     0.37,
+     0.025,
+     0.005,
+     0.12,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": true,
+  "appropriateNote": "The question has one supported answer and suits grades 6–8.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "He personally examines thread samples that he removes from the web.",
+    "evidence": [
+     "s6",
+     "s7",
+     "s11",
      "s12"
     ],
     "oneAnswer": true,
@@ -565,19 +668,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "He watches the webs at dawn but learns about the threads from a book.",
-      "obviousWithoutReading": false
+      "choice": "He uses a microscope, then watches moisture enter threads from the glass.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He repeats what other scientists have said about the Banded Epeira's web.",
-      "obviousWithoutReading": false
+      "choice": "He observes how the spiral threads glitter when sunlight falls on them.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He compares the twisted threads to the gold cord of an officer's sword-knot.",
-      "obviousWithoutReading": false
+      "choice": "He reports another observer's findings from examining threads under a microscope.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "The key is clearly supported. In s6 the author uses first person ('I take away a few pieces of thread'), and in s12 he says 'I can see' the moisture under the lens. Choices B and C are contradicted: the text never mentions a book or other scientists. Choice D is a true detail from s9 and so works as a strong lure. However, it only shows a comparison, not that he gathered the information himself. It also comes from what he saw, but A shows firsthand study much more directly, so A is the only defensible best answer. Because 'firsthand account' is the key term, reviewers might add a short gloss of it for younger readers in this range."
+    "note": "The first-person statements establish firsthand observation, testing the distinction between the author's observations and others' reports. The first lure reverses the moisture's movement and confuses the glass's role; the second substitutes a real observation of the threads' appearance for examination of their contents. No other observer is introduced, making the third lure weak."
    }
   ]
  },
@@ -585,10 +691,25 @@
  "noPassage": [
   {
    "id": "fabre-life-of-the-spider-t5-018#0",
-   "choice": "He collects pieces of thread on glass and studies them himself under a microscope.",
-   "confidence": 0.85,
+   "choice": "He personally examines thread samples that he removes from the web.",
+   "confidence": 0.4,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-018#0",
+   "choice": "He personally examines thread samples that he removes from the web.",
+   "confidence": 0.45,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

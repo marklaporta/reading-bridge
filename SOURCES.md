@@ -636,7 +636,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `grimms-fairy-tales-t4-011` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | IRON HANS | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
 | `grimms-fairy-tales-t4-012` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | SNOW-WHITE AND ROSE-RED | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
 | `grimms-fairy-tales-t4-013` | T4 | *Grimms' Fairy Tales*, Jacob Grimm | SNOW-WHITE AND ROSE-RED | [Project Gutenberg](https://www.gutenberg.org/ebooks/2591) | none |
-| `heidi-t4-001` | T4 | *Heidi*, Johanna Spyri | CHAPTER III. OUT WITH THE GOATS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
+| `heidi-t4-002` | T4 | *Heidi*, Johanna Spyri | CHAPTER XV. PREPARATIONS FOR A JOURNEY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
 | `heidi-t4-003` | T4 | *Heidi*, Johanna Spyri | CHAPTER XIX. THE WINTER CONTINUES | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
 | `heidi-t4-004` | T4 | *Heidi*, Johanna Spyri | CHAPTER XX. NEWS FROM DISTANT FRIENDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
 | `heidi-t4-005` | T4 | *Heidi*, Johanna Spyri | CHAPTER XX. NEWS FROM DISTANT FRIENDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
@@ -651,6 +651,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `pinocchio-t4-005` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 31 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t4-006` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 34 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t4-007` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 36 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
+| `pinocchio-t4-008` | T4 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 36 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `red-fairy-book-t4-001` | T4 | *The Red Fairy Book*, Andrew Lang | SORIA MORIA CASTLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/540) | none |
 | `red-fairy-book-t4-002` | T4 | *The Red Fairy Book*, Andrew Lang | THE ENCHANTED PIG | [Project Gutenberg](https://www.gutenberg.org/ebooks/540) | none |
 | `red-fairy-book-t4-003` | T4 | *The Red Fairy Book*, Andrew Lang | WONDERFUL GROWTH OF THE BEANSTALK | [Project Gutenberg](https://www.gutenberg.org/ebooks/540) | none |
@@ -661,6 +662,8 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `wind-in-the-willows-t4-002` | T4 | *The Wind in the Willows*, Kenneth Grahame | “DUCKS’ DITTY.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `wind-in-the-willows-t4-003` | T4 | *The Wind in the Willows*, Kenneth Grahame | “DUCKS’ DITTY.” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: to-day → today; modern spelling: to-morrow → tomorrow |
 | `wind-in-the-willows-t4-005` | T4 | *The Wind in the Willows*, Kenneth Grahame | IV. MR. BADGER | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
+| `wind-in-the-willows-t4-006` | T4 | *The Wind in the Willows*, Kenneth Grahame | VI. MR. TOAD | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: To-morrow → Tomorrow |
+| `wind-in-the-willows-t4-007` | T4 | *The Wind in the Willows*, Kenneth Grahame | X. THE FURTHER ADVENTURES OF TOAD | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: any one → anyone |
 | `wind-in-the-willows-t4-009` | T4 | *The Wind in the Willows*, Kenneth Grahame | XI. “LIKE SUMMER TEMPESTS CAME HIS TEARS” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | none |
 | `wind-in-the-willows-t4-010` | T4 | *The Wind in the Willows*, Kenneth Grahame | XI. “LIKE SUMMER TEMPESTS CAME HIS TEARS” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: every one → everyone |
 | `wind-in-the-willows-t4-011` | T4 | *The Wind in the Willows*, Kenneth Grahame | XI. “LIKE SUMMER TEMPESTS CAME HIS TEARS” | [Project Gutenberg](https://www.gutenberg.org/ebooks/289) | modern spelling: to-night → tonight |
@@ -699,7 +702,9 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `anne-of-green-gables-t5-024` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXXVI. The Glory and the Dream | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-025` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XXXVII. The Reaper Whose Name Is Death | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `around-the-world-in-eighty-days-t5-001` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER III. IN WHICH A CONVERSATION TAKES PLACE WHICH SEEMS LIKELY TO COST PHIL | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
+| `around-the-world-in-eighty-days-t5-002` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER VI. IN WHICH FIX, THE DETECTIVE, BETRAYS A VERY NATURAL IMPATIENCE | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-003` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER VII. WHICH ONCE MORE DEMONSTRATES THE USELESSNESS OF PASSPORTS AS AIDS T | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
+| `around-the-world-in-eighty-days-t5-004` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER X. IN WHICH PASSEPARTOUT IS ONLY TOO GLAD TO GET OFF WITH THE LOSS OF HI | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-005` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XII. IN WHICH PHILEAS FOGG AND HIS COMPANIONS VENTURE ACROSS THE INDIAN  | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-006` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XII. IN WHICH PHILEAS FOGG AND HIS COMPANIONS VENTURE ACROSS THE INDIAN  | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | modern spelling: to-morrow → tomorrow |
 | `around-the-world-in-eighty-days-t5-007` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XIII. IN WHICH PASSEPARTOUT RECEIVES A NEW PROOF THAT FORTUNE FAVORS THE | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
@@ -710,6 +715,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `around-the-world-in-eighty-days-t5-012` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XVIII. IN WHICH PHILEAS FOGG, PASSEPARTOUT, AND FIX GO EACH ABOUT HIS BU | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-013` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XXI. IN WHICH THE MASTER OF THE “TANKADERE” RUNS GREAT RISK OF LOSING A  | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-014` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XXI. IN WHICH THE MASTER OF THE “TANKADERE” RUNS GREAT RISK OF LOSING A  | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
+| `around-the-world-in-eighty-days-t5-015` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XXV. IN WHICH A SLIGHT GLIMPSE IS HAD OF SAN FRANCISCO | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-016` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XXV. IN WHICH A SLIGHT GLIMPSE IS HAD OF SAN FRANCISCO | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-017` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XXVIII. IN WHICH PASSEPARTOUT DOES NOT SUCCEED IN MAKING ANYBODY LISTEN  | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
 | `around-the-world-in-eighty-days-t5-019` | T5 | *Around the World in Eighty Days*, Jules Verne | CHAPTER XXIX. IN WHICH CERTAIN INCIDENTS ARE NARRATED WHICH ARE ONLY TO BE MET W | [Project Gutenberg](https://www.gutenberg.org/ebooks/103) | none |
@@ -753,6 +759,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fabre-life-of-the-spider-t5-009` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER IV: THE NARBONNE LYCOSA: THE BURROW | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-011` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER VI: THE NARBONNE LYCOSA: THE CLIMBING-INSTINCT | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-012` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER VII: THE SPIDERS' EXODUS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
+| `fabre-life-of-the-spider-t5-014` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER VII: THE SPIDERS' EXODUS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-015` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER IX: THE GARDEN SPIDERS: BUILDING THE WEB | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-016` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER IX: THE GARDEN SPIDERS: BUILDING THE WEB | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-017` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER X: THE GARDEN SPIDERS: MY NEIGHBOUR | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
@@ -803,13 +810,13 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `lincoln-speeches-and-letters-t5-009` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-010` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-011` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | modern spelling: to-day → today |
-| `lincoln-speeches-and-letters-t5-012` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-013` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-014` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-015` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `lincoln-speeches-and-letters-t5-016` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
+| `lincoln-speeches-and-letters-t5-017` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-018` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-019` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
-| `lincoln-speeches-and-letters-t5-020` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-021` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-022` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | A. LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |
 | `lincoln-speeches-and-letters-t5-023` | T5 | *Speeches & Letters of Abraham Lincoln, 1832-1865*, Abraham Lincoln | ABRAHAM LINCOLN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14721) | none |

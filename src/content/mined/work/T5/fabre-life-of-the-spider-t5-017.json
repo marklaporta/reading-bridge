@@ -509,85 +509,182 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s8",
-     "s4",
-     "s5",
-     "s6"
+     "s1",
+     "s9"
     ],
-    "why": "Most sentences describe what the Spider does, but s8 gives the author's own judgment that the Spiders are extremely thrifty with silk."
+    "why": "The author presents the Spider's behavior as something he observes firsthand."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which statement gives the author's own opinion instead of simply describing what the Spider does?",
-    "answer": "The Spiders are extremely thrifty with their silk.",
+    "prompt": "How does the author present his account of the Spider eating her old web?",
+    "answer": "As something he sees himself while watching the Spider renew her net.",
     "lures": [
      [
-      "Everything is raked up with the Spider's legs.",
-      "true-irrelevant"
+      "As something he sees himself while watching the Spider patch her damaged net.",
+      "half-right"
      ],
      [
-      "The suspension-cable is kept and given repairs.",
-      "true-irrelevant"
+      "As something he witnesses as the Spider consumes her entire snare, including its suspension-cable.",
+      "scope"
      ],
      [
-      "The collected ruins form a pill that she eats.",
-      "true-irrelevant"
+      "As something he guesses has happened because the Spider's old net has disappeared.",
+      "close"
      ]
     ],
     "evidence": [
-     "s8",
-     "s4",
-     "s5",
-     "s6"
+     "s1",
+     "s9"
     ],
     "kind": "stated",
-    "explain": "Sentence 8 calls the eating of the web 'supreme economy,' which is the author's judgment, while the other choices only describe actions."
+    "explain": "The author describes watching by lantern light and says, \"we now see them gobbling up the whole web.\""
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author present his account of the Spider eating her old web?",
+    "answer": "As something he sees himself while watching the Spider renew her net.",
+    "lures": [
+     [
+      "As something other observers have told him about how the Spider renews her net.",
+      "plausible"
+     ],
+     [
+      "As something he has read in an earlier account of the Spider's feeding habits.",
+      "plausible"
+     ],
+     [
+      "As something he guesses has happened because the Spider's old net has disappeared.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s9"
+    ],
+    "kind": "stated",
+    "explain": "The author describes watching by lantern light and says, \"we now see them gobbling up the whole web.\""
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "As something he sees himself while watching the Spider patch her damaged net.",
+       "half-right"
+      ],
+      [
+       "As something he observes by daylight while the Spider leaves her cypress shelter.",
+       "half-right"
+      ],
+      [
+       "As something his observations establish that every kind of Spider does each night.",
+       "scope"
+      ],
+      [
+       "As something he witnesses as the Spider consumes her entire snare, including its suspension-cable.",
+       "scope"
+      ],
+      [
+       "As something he tests by offering the Spider old silk instead of her usual prey.",
+       "plausible"
+      ],
+      [
+       "As something he proposes the Spider could do to avoid wasting her old silk.",
+       "close"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "As something his observations establish that every kind of Spider does each night.",
+     "As something he proposes the Spider could do to avoid wasting her old silk.",
+     "As something he tests by offering the Spider old silk instead of her usual prey.",
+     "As something he witnesses as the Spider consumes her entire snare, including its suspension-cable.",
+     "As something he sees himself while watching the Spider patch her damaged net.",
+     "As something he has read in an earlier account of the Spider's feeding habits.",
+     "As something he guesses has happened because the Spider's old net has disappeared.",
+     "As something he observes by daylight while the Spider leaves her cypress shelter.",
+     "As something he sees himself while watching the Spider renew her net.",
+     "As something other observers have told him about how the Spider renews her net."
+    ],
+    "probs": [
+     0.01,
+     0.07,
+     0.015,
+     0.025,
+     0.035,
+     0.02,
+     0.14,
+     0.015,
+     0.65,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "The passage is suitable for ages 11 to 14. There is a typo in s11: 'As goon as' should read 'As soon as'. It is a transcription error, not the author's old-fashioned wording, and it could confuse young readers, so it should be fixed in the displayed text.",
+  "appropriate": false,
+  "appropriateNote": "The question is clear and age-appropriate, but it does not test the named skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "The Spiders are extremely thrifty with their silk.",
+    "choice": "As something he sees himself while watching the Spider renew her net.",
     "evidence": [
-     "s8",
-     "s9"
+     "s1",
+     "s6",
+     "s9",
+     "s11"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": false,
     "lures": [
      {
-      "choice": "Everything is raked up with the Spider's legs.",
-      "obviousWithoutReading": false
+      "choice": "As something he witnesses as the Spider consumes her entire snare, including its suspension-cable.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The suspension-cable is kept and given repairs.",
-      "obviousWithoutReading": false
+      "choice": "As something he sees himself while watching the Spider patch her damaged net.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The collected ruins form a pill that she eats.",
-      "obviousWithoutReading": false
+      "choice": "As something he guesses has happened because the Spider's old net has disappeared.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only one choice is defensible. In s8 the author calls this the Spiders' 'supreme economy of their silk', which is his own judgement. The other three choices restate actions he describes in s4, s5 and s6. However, the question tests fact versus opinion, not the named skill of telling the author's view apart from other people's views. The passage offers better material for that skill in s12 and s13, where 'One would say so' gives a common view that the author then questions. A minor issue: the wording 'the Spiders are extremely thrifty' is so evaluative that some readers may spot it as the opinion just from its tone. That is acceptable for this skill, but you could tighten it by making one lure slightly evaluative too."
+    "note": "The account explicitly presents observation: 'we now see them' in s9. The distractors invite misreadings of 'whole web,' the discussion of patching, and 'Nothing remains.' However, the question tests observation versus speculation, not the author's point of view versus others' viewpoints."
    }
   ]
  },
@@ -595,10 +692,25 @@
  "noPassage": [
   {
    "id": "fabre-life-of-the-spider-t5-017#0",
-   "choice": "The Spiders are extremely thrifty with their silk.",
-   "confidence": 0.8,
+   "choice": "As something he sees himself while watching the Spider renew her net.",
+   "confidence": 0.55,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-017#0",
+   "choice": "As something he sees himself while watching the Spider renew her net.",
+   "confidence": 0.55,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

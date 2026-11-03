@@ -493,84 +493,184 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s6",
+     "s10",
      "s12",
-     "s13",
-     "s14"
+     "s15"
     ],
-    "why": "The author describes how a casual viewer might see the bundle as a heap made by weather (s6) and contrasts this with his own conclusion that it is the mother's deliberate work (s14)."
+    "why": "The author gives a firsthand account of examining the chamber and its contents."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the author's view of the bundle differ from the view of someone who only glances at it?",
-    "answer": "The author sees careful work by the mother, while a glancing viewer sees only a heap left by weather.",
+    "prompt": "Which statement best describes whose observations we read about the contents of the offspring’s chamber?",
+    "answer": "The author describes what he finds while examining the chamber himself.",
     "lures": [
      [
-      "The author thinks the weather ruined the nest, while a glancing viewer thinks the mother built it carefully.",
-      "reversed"
-     ],
-     [
-      "The author sees a real nest, but thinks muddy rain soaked into the chamber of the young.",
+      "The author examines the chamber himself but accepts rainwater as the mud’s source.",
       "half-right"
      ],
      [
-      "The author sees a clean nest inside, while a glancing viewer sees dirt in the white rooms.",
+      "The author combines his observations of many offspring’s chambers into one account.",
+      "scope"
+     ],
+     [
+      "The author repeats what another observer reports about examining the chamber.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s6",
-     "s14"
+     "s10",
+     "s12",
+     "s15"
     ],
     "kind": "stated",
-    "explain": "Sentence 6 says a casual viewer might take the bundle for the work of rain and wind, but sentence 14 says the author sees it as the mother's deliberate work."
+    "explain": "The author describes his own astonishment at the contents and reports how the material resists pressure."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which statement best describes whose observations we read about the contents of the offspring’s chamber?",
+    "answer": "The author describes what he finds while examining the chamber himself.",
+    "lures": [
+     [
+      "The author repeats what another observer reports about examining the chamber.",
+      "plausible"
+     ],
+     [
+      "The author predicts what he will find before opening the chamber.",
+      "close"
+     ],
+     [
+      "The author compares several other observers’ reports about the chamber’s contents.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s10",
+     "s12",
+     "s15"
+    ],
+    "kind": "stated",
+    "explain": "The author describes his own astonishment at the contents and reports how the material resists pressure."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The author describes how the weather has damaged the nest’s outer covering.",
+       "true-irrelevant"
+      ],
+      [
+       "The author explains how dead leaves protect the clean maternal cabin within.",
+       "true-irrelevant"
+      ],
+      [
+       "The author combines his observations of many offspring’s chambers into one account.",
+       "scope"
+      ],
+      [
+       "The author examines the chamber himself but accepts rainwater as the mud’s source.",
+       "half-right"
+      ],
+      [
+       "The author recalls the chamber’s contents from his earlier examinations inside cages.",
+       "other-character"
+      ],
+      [
+       "The author imagines the mother’s observations as she builds the offspring’s chamber.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The author recalls the chamber’s contents from his earlier examinations inside cages.",
+     "The author examines the chamber himself but accepts rainwater as the mud’s source.",
+     "The author compares several other observers’ reports about the chamber’s contents.",
+     "The author predicts what he will find before opening the chamber.",
+     "The author combines his observations of many offspring’s chambers into one account.",
+     "The author describes how the weather has damaged the nest’s outer covering.",
+     "The author repeats what another observer reports about examining the chamber.",
+     "The author explains how dead leaves protect the clean maternal cabin within.",
+     "The author describes what he finds while examining the chamber himself.",
+     "The author imagines the mother’s observations as she builds the offspring’s chamber."
+    ],
+    "probs": [
+     0.04,
+     0.12,
+     0.04,
+     0.025,
+     0.06,
+     0.015,
+     0.29,
+     0.02,
+     0.37,
+     0.02
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one defensible answer and is suitable for ages 11–14.",
   "questions": [
    {
     "n": 1,
-    "choice": "The author sees careful work by the mother, while a glancing viewer sees only a heap left by weather.",
+    "choice": "The author describes what he finds while examining the chamber himself.",
     "evidence": [
-     "s6",
-     "s14",
-     "s15"
+     "s7",
+     "s10",
+     "s12"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The author thinks the weather ruined the nest, while a glancing viewer thinks the mother built it carefully.",
-      "obviousWithoutReading": false
+      "choice": "The author examines the chamber himself but accepts rainwater as the mud’s source.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The author sees a clean nest inside, while a glancing viewer sees dirt in the white rooms.",
-      "obviousWithoutReading": false
+      "choice": "The author combines his observations of many offspring’s chambers into one account.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "The author sees a real nest, but thinks muddy rain soaked into the chamber of the young.",
-      "obviousWithoutReading": false
+      "choice": "The author repeats what another observer reports about examining the chamber.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "s6 gives the casual viewer's view: a heap made by rain and wind. s14-s15 give the author's view: deliberate, careful work by the mother. Choice 1 swaps the two views. In choice 2, a glancing viewer would not see inside the white rooms, and s9 says the rooms are clean. Choice 4 gives the author's first idea, which he rejects in s13-s14, and it does not compare him with another viewer."
+    "note": "“Our find” and “my utter astonishment” establish firsthand observation. The rainwater explanation is initially suggested but explicitly rejected in s13–s14. The question tests firsthand observation versus reporting others’ observations, though two distractors have little textual support even as misreadings."
    }
   ]
  },
@@ -578,10 +678,25 @@
  "noPassage": [
   {
    "id": "fabre-life-of-the-spider-t5-024#0",
-   "choice": "The author sees careful work by the mother, while a glancing viewer sees only a heap left by weather.",
-   "confidence": 0.6,
+   "choice": "The author describes what he finds while examining the chamber himself.",
+   "confidence": 0.45,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-024#0",
+   "choice": "The author describes what he finds while examining the chamber himself.",
+   "confidence": 0.4,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

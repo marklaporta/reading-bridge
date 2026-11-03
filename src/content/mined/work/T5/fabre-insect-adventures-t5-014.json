@@ -486,88 +486,201 @@
     "evidence": [
      "s2"
     ],
-    "why": "The author writes in the first person and says he spent a morning watching the Caterpillars, so the passage is a firsthand account, not a secondhand one."
+    "why": "The author identifies his account as firsthand by saying he watched the Caterpillars himself."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the author know about the march of the Caterpillars?",
-    "answer": "He watched the march himself over a whole morning",
+    "prompt": "How did the author get the information about the procession he describes?",
+    "answer": "He watched the Caterpillars himself during a whole morning.",
     "lures": [
      [
-      "He read about the march in another observer's notes",
-      "plausible"
+      "He observed the Caterpillars throughout their entire season of marching.",
+      "scope"
      ],
      [
-      "A farmer who saw the march described it to him",
-      "plausible"
+      "He watched them march, then uncovered their cocoons for inspection.",
+      "half-right"
      ],
      [
-      "He studied the Caterpillars' tracks after they had gone",
-      "close"
+      "He visited their nesting tree daily to compare their departures.",
+      "plausible"
      ]
     ],
     "evidence": [
      "s2"
     ],
     "kind": "stated",
-    "explain": "Sentence 2 says \"I spent a whole morning watching a file\" of Caterpillars, so this is a firsthand account."
+    "explain": "The author says he spent a whole morning watching the file of Caterpillars."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How did the author get the information about the procession he describes?",
+    "answer": "He watched the Caterpillars himself during a whole morning.",
+    "lures": [
+     [
+      "He heard another observer describe the Caterpillars' morning trip.",
+      "plausible"
+     ],
+     [
+      "He read another observer's notes about the Caterpillars' procession.",
+      "plausible"
+     ],
+     [
+      "He studied the tracks the Caterpillars left after their trip.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "The author says he spent a whole morning watching the file of Caterpillars."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "He describes the Caterpillars leaving their pine-tree nest in March.",
+       "true-irrelevant"
+      ],
+      [
+       "He observed the Caterpillars throughout their entire season of marching.",
+       "scope"
+      ],
+      [
+       "He watched only the leading Caterpillar as it explored the soil.",
+       "scope"
+      ],
+      [
+       "He watched them march, then uncovered their cocoons for inspection.",
+       "half-right"
+      ],
+      [
+       "He selected their burial spot and observed how they followed him.",
+       "reversed"
+      ],
+      [
+       "He visited their nesting tree daily to compare their departures.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "He studied the tracks the Caterpillars left after their trip.",
+     "He describes the Caterpillars leaving their pine-tree nest in March.",
+     "He observed the Caterpillars throughout their entire season of marching.",
+     "He watched only the leading Caterpillar as it explored the soil.",
+     "He visited their nesting tree daily to compare their departures.",
+     "He read another observer's notes about the Caterpillars' procession.",
+     "He heard another observer describe the Caterpillars' morning trip.",
+     "He watched the Caterpillars himself during a whole morning.",
+     "He watched them march, then uncovered their cocoons for inspection.",
+     "He selected their burial spot and observed how they followed him."
+    ],
+    "probs": [
+     0.02,
+     0.03,
+     0.12,
+     0.03,
+     0.06,
+     0.03,
+     0.02,
+     0.59,
+     0.08,
+     0.02
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question has one clear answer and suits the age group, but it does not test the named skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "He watched the march himself over a whole morning",
+    "choice": "He watched the Caterpillars himself during a whole morning.",
     "evidence": [
      "s2"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "He studied the Caterpillars' tracks after they had gone",
-      "obviousWithoutReading": false
+      "choice": "He observed the Caterpillars throughout their entire season of marching.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He read about the march in another observer's notes",
-      "obviousWithoutReading": false
+      "choice": "He visited their nesting tree daily to compare their departures.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "A farmer who saw the march described it to him",
-      "obviousWithoutReading": false
+      "choice": "He watched them march, then uncovered their cocoons for inspection.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s2 says 'I spent a whole morning watching a file,' which directly supports first-hand observation. The detailed present-tense description in s3–s13 supports the same answer. Nothing in the text points to tracks, another observer's notes, or a farmer, so each distractor is ruled out by the text. Each distractor is still a believable way to learn about animals, so none can be ruled out without reading. The question tests where the author's information came from (his own observation, not someone else's account), so it fits the named skill."
+    "note": "Sentence s2 explicitly establishes firsthand observation for a whole morning. The question tests how the author obtained information, rather than distinguishing his perspective from others' perspectives. The seasonal opening could tempt a careless reader to overextend the observation period; the underground details in s14 could invite an unsupported inference that he uncovered cocoons. Nothing suggests daily visits."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-014#0",
+   "choice": "He watched the Caterpillars himself during a whole morning.",
+   "confidence": 0.34,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-014#0",
-   "choice": "He watched the march himself over a whole morning",
-   "confidence": 0.5,
+   "choice": "He watched the Caterpillars himself during a whole morning.",
+   "confidence": 0.35,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

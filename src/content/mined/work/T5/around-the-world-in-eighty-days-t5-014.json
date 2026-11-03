@@ -492,50 +492,150 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s11"
+     "s3",
+     "s11",
+     "s14"
     ],
-    "why": "The passage reports a distance claim that belongs to John Bunsby, a character, so a reader can tell whose statement it is."
+    "why": "The narrator explicitly attributes the estimate of the distance from Shanghai to John Bunsby."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Who says that the boat is not one hundred miles from Shanghai?",
-    "answer": "John Bunsby, after the coast comes into view",
+    "prompt": "Which statement does the narrator report as John Bunsby's judgment?",
+    "answer": "They were less than one hundred miles away from Shanghai.",
     "lures": [
      [
-      "Mr. Fogg, after he checks the time he has left",
-      "other-character"
+      "Their boat was strong enough to withstand the waves' powerful shocks.",
+      "true-irrelevant"
      ],
      [
-      "The passengers, after they rest from the storm",
-      "plausible"
+      "They had lost several hours while the storm was raging.",
+      "true-irrelevant"
      ],
      [
-      "Another crew, after they sail close to the boat",
-      "word-match"
+      "They were less than thirty miles away from their destination.",
+      "close"
      ]
     ],
     "evidence": [
-     "s11"
+     "s3",
+     "s11",
+     "s14"
     ],
     "kind": "stated",
-    "explain": "Sentence 11 says John Bunsby was able to assert the distance after the coast was seen at dawn.",
-    "evidence_note": null
+    "explain": "Sentence s11 names John Bunsby as the person who could state how far they were from Shanghai."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which statement does the narrator report as John Bunsby's judgment?",
+    "answer": "They were less than one hundred miles away from Shanghai.",
+    "lures": [
+     [
+      "They had lost several hours while the storm was raging.",
+      "true-irrelevant"
+     ],
+     [
+      "Their boat was strong enough to withstand the waves' powerful shocks.",
+      "true-irrelevant"
+     ],
+     [
+      "The wind's return to the south-east helped their boat move forward.",
+      "true-irrelevant"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s11",
+     "s14"
+    ],
+    "kind": "stated",
+    "explain": "Sentence s11 names John Bunsby as the person who could state how far they were from Shanghai."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The passengers could finally eat and rest as the tempest weakened.",
+       "true-irrelevant"
+      ],
+      [
+       "They had raised some sails again during the comparatively quiet night.",
+       "true-irrelevant"
+      ],
+      [
+       "They could sometimes see the coast, but no other vessels appeared.",
+       "true-irrelevant"
+      ],
+      [
+       "Mr. Fogg needed to reach Shanghai that evening for the steamer.",
+       "true-irrelevant"
+      ],
+      [
+       "They were less than thirty miles away from their destination.",
+       "close"
+      ],
+      [
+       "They were nearing Shanghai, with several days still available to arrive.",
+       "half-right"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Their boat was strong enough to withstand the waves' powerful shocks.",
+     "The passengers could finally eat and rest as the tempest weakened.",
+     "They had raised some sails again during the comparatively quiet night.",
+     "They were nearing Shanghai, with several days still available to arrive.",
+     "They were less than one hundred miles away from Shanghai.",
+     "The wind's return to the south-east helped their boat move forward.",
+     "Mr. Fogg needed to reach Shanghai that evening for the steamer.",
+     "They had lost several hours while the storm was raging.",
+     "They could sometimes see the coast, but no other vessels appeared.",
+     "They were less than thirty miles away from their destination."
+    ],
+    "probs": [
+     0.75,
+     0.02,
+     0.02,
+     0.01,
+     0.07,
+     0.025,
+     0.015,
+     0.025,
+     0.015,
+     0.05
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -543,28 +643,31 @@
   "questions": [
    {
     "n": 1,
-    "choice": "John Bunsby, after the coast comes into view",
+    "choice": "They were less than one hundred miles away from Shanghai.",
     "evidence": [
      "s11"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "Another crew, after they sail close to the boat",
-      "obviousWithoutReading": false
+      "choice": "Their boat was strong enough to withstand the waves' powerful shocks.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The passengers, after they rest from the storm",
-      "obviousWithoutReading": false
+      "choice": "They had lost several hours while the storm was raging.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Mr. Fogg, after he checks the time he has left",
-      "obviousWithoutReading": false
+      "choice": "They were less than thirty miles away from their destination.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only one answer holds: s11 says John Bunsby made the claim after they saw the coast at dawn. The 'another crew' lure is contradicted by s4–s5, which say no other vessel was in sight. The skill fit is weak. This is a literal recall question about who spoke. It does not ask the reader to tell the narrator's view apart from a character's. For example, it could ask whether the 'not one hundred miles' estimate is Bunsby's own judgment or a fact the narrator states. Another option is to contrast Bunsby's claim with the narrator's remark in s14."
+    "note": "Only s11 explicitly attributes a judgment to Bunsby. The other choices invite confusion with the narrator's assessment of the boat in s3, the storm delay in s14, or the hypothetical distance in s14. The question appropriately tests attribution of viewpoints."
    }
   ]
  },
@@ -572,10 +675,25 @@
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-014#0",
-   "choice": "John Bunsby, after the coast comes into view",
+   "choice": "They were less than one hundred miles away from Shanghai.",
    "confidence": 0.35,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-014#0",
+   "choice": "They were less than one hundred miles away from Shanghai.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

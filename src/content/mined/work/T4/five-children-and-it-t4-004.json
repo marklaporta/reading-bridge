@@ -718,89 +718,191 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Contains mild insults about intelligence, including 'soft' and 'dotty,' and a brief, non-graphic mention of an elephant's death."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s6",
-     "s13",
      "s18",
-     "s23"
+     "s21"
     ],
-    "why": "The woman gives her own opinions about Robert, which differ from what the narrator describes and from what Robert thinks."
+    "why": "The woman expresses a view about Robert's intelligence that Robert rejects."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which of these is the woman's own opinion, not something the narrator tells us?",
-    "answer": "Robert must be silly, or he would not need children to move him.",
+    "prompt": "Whose view is it that Robert must be foolish because he needs the children to help him?",
+    "answer": "It is the woman's view.",
     "lures": [
      [
-      "Robert's huge body came out of the hay slowly and heavily.",
-      "true-irrelevant"
+      "It is the children's shared view.",
+      "scope"
      ],
      [
-      "Robert was unfair to himself by asking for too little money.",
-      "other-character"
+      "It is both the woman's and Robert's view.",
+      "half-right"
      ],
      [
-      "Robert is clever and will be hard to make a deal with.",
-      "opposite"
+      "It is Cyril's own view.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s13",
-     "s18"
+     "s18",
+     "s21"
     ],
     "kind": "stated",
-    "explain": "In s18 the woman says Robert 'must be dotty' to need kids to cart him about, while the narrator only describes what happens."
+    "explain": "The woman says Robert must be 'dotty' to need the children's help, but Robert rejects her view."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is it that Robert must be foolish because he needs the children to help him?",
+    "answer": "It is the woman's view.",
+    "lures": [
+     [
+      "It is the author's view.",
+      "reversed"
+     ],
+     [
+      "It is Robert's own view.",
+      "reversed"
+     ],
+     [
+      "It is Cyril's own view.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s18",
+     "s21"
+    ],
+    "kind": "stated",
+    "explain": "The woman says Robert must be 'dotty' to need the children's help, but Robert rejects her view."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "It is the children's shared view.",
+       "scope"
+      ],
+      [
+       "It is everyone's view in the barn.",
+       "scope"
+      ],
+      [
+       "It is both the woman's and Robert's view.",
+       "half-right"
+      ],
+      [
+       "It is the children's view of the woman.",
+       "reversed"
+      ],
+      [
+       "It is Bill's own view.",
+       "plausible"
+      ],
+      [
+       "It is the show's audience's view.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "It is both the woman's and Robert's view.",
+     "It is the woman's view.",
+     "It is the author's view.",
+     "It is the children's view of the woman.",
+     "It is Robert's own view.",
+     "It is the show's audience's view.",
+     "It is the children's shared view.",
+     "It is Cyril's own view.",
+     "It is everyone's view in the barn.",
+     "It is Bill's own view."
+    ],
+    "probs": [
+     0.04,
+     0.65,
+     0.025,
+     0.015,
+     0.025,
+     0.015,
+     0.09,
+     0.06,
+     0.03,
+     0.05
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one clear answer, and its wording helps readers interpret the older vocabulary.",
   "questions": [
    {
     "n": 1,
-    "choice": "Robert must be silly, or he would not need children to move him.",
+    "choice": "It is the woman's view.",
     "evidence": [
+     "s8",
+     "s9",
      "s18",
-     "s13"
+     "s20",
+     "s21"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Robert was unfair to himself by asking for too little money.",
-      "obviousWithoutReading": false
+      "choice": "It is both the woman's and Robert's view.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Robert's huge body came out of the hay slowly and heavily.",
-      "obviousWithoutReading": false
+      "choice": "It is the children's shared view.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Robert is clever and will be hard to make a deal with.",
-      "obviousWithoutReading": false
+      "choice": "It is Cyril's own view.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "The key paraphrases the woman's line in s18 ('He must be dotty or he wouldn't need you kids to cart him about'). 'Silly' is a softened but fair gloss of 'dotty', and s13 ('He's soft, ain't he?') supports it. The first lure is the narrator reporting Robert's own feeling (s23), not the woman's view. The second is narration (s6). The fourth is the opposite of what she thinks, since she calls him soft and agrees to his price at once. Readers who struggle with 'dotty' may still find the key by matching 'kids to cart him about' with 'children to move him'."
+    "note": "The woman explicitly states this view in s18; Robert rejects it in s20–s21. The question tests attribution of a character's viewpoint. A careless reader might miss Robert's denial or confuse the children mentioned in the woman's claim with its speakers. Cyril only calls Robert's name."
    }
   ]
  },
@@ -808,10 +910,25 @@
  "noPassage": [
   {
    "id": "five-children-and-it-t4-004#0",
-   "choice": "Robert must be silly, or he would not need children to move him.",
+   "choice": "It is the woman's view.",
    "confidence": 0.45,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "five-children-and-it-t4-004#0",
+   "choice": "It is the woman's view.",
+   "confidence": 0.4,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

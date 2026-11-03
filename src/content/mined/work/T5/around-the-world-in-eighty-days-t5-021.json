@@ -506,50 +506,149 @@
     "skill": "pov.author-vs-others@T5",
     "evidence": [
      "s1",
-     "s3"
+     "s3",
+     "s5"
     ],
-    "why": "The captain speaks in quotation marks, so his praise of Mr. Fogg is his own view, which the reader can tell apart from the narrator's description."
+    "why": "The passage clearly attributes the view that Mr. Fogg is brave to the captain."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Whose view of Mr. Fogg is shown in the words \"you are a brave man\"?",
-    "answer": "The captain's view",
+    "prompt": "Whose view is expressed in the statement “you are a brave man” in sentence 3?",
+    "answer": "It is the captain’s view of Mr. Fogg.",
     "lures": [
      [
-      "Fix's view",
-      "other-character"
+      "It is the captain’s view of Mr. Fogg, which Fix voices too.",
+      "half-right"
      ],
      [
-      "The narrator's view",
+      "It is the detective’s view of Mr. Fogg.",
       "reversed"
      ],
      [
-      "The sergeant's view",
-      "other-character"
+      "It is Aouda’s view of Mr. Fogg.",
+      "plausible"
      ]
     ],
     "evidence": [
      "s1",
-     "s3"
+     "s3",
+     "s5"
     ],
     "kind": "stated",
-    "explain": "In s1 the captain is speaking, and s3 continues his words, so the praise is the captain's opinion."
+    "explain": "Sentences 1 and 5 identify the captain as the speaker who calls Mr. Fogg brave."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view is expressed in the statement “you are a brave man” in sentence 3?",
+    "answer": "It is the captain’s view of Mr. Fogg.",
+    "lures": [
+     [
+      "It is the narrator’s view of Mr. Fogg.",
+      "reversed"
+     ],
+     [
+      "It is the detective’s view of Mr. Fogg.",
+      "reversed"
+     ],
+     [
+      "It is the sergeant’s view of Mr. Fogg.",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s3",
+     "s5"
+    ],
+    "kind": "stated",
+    "explain": "Sentences 1 and 5 identify the captain as the speaker who calls Mr. Fogg brave."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "It is Mr. Fogg’s view of the captain.",
+       "reversed"
+      ],
+      [
+       "It is the captain’s view of all thirty volunteers.",
+       "scope"
+      ],
+      [
+       "It is the whole company’s view of Mr. Fogg.",
+       "scope"
+      ],
+      [
+       "It is the captain’s view of Mr. Fogg, which Fix voices too.",
+       "half-right"
+      ],
+      [
+       "It is Aouda’s view of Mr. Fogg.",
+       "plausible"
+      ],
+      [
+       "It is the captain’s view of the old sergeant.",
+       "other-character"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "It is Mr. Fogg’s view of the captain.",
+     "It is the sergeant’s view of Mr. Fogg.",
+     "It is the captain’s view of the old sergeant.",
+     "It is the narrator’s view of Mr. Fogg.",
+     "It is Aouda’s view of Mr. Fogg.",
+     "It is the detective’s view of Mr. Fogg.",
+     "It is the whole company’s view of Mr. Fogg.",
+     "It is the captain’s view of Mr. Fogg.",
+     "It is the captain’s view of all thirty volunteers.",
+     "It is the captain’s view of Mr. Fogg, which Fix voices too."
+    ],
+    "probs": [
+     0.005,
+     0.01,
+     0.005,
+     0.005,
+     0.015,
+     0.01,
+     0.01,
+     0.88,
+     0.01,
+     0.05
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -557,41 +656,61 @@
   "questions": [
    {
     "n": 1,
-    "choice": "The captain's view",
+    "choice": "It is the captain’s view of Mr. Fogg.",
     "evidence": [
      "s1",
-     "s3"
+     "s3",
+     "s5",
+     "s9"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The narrator's view",
-      "obviousWithoutReading": false
+      "choice": "It is Aouda’s view of Mr. Fogg.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Fix's view",
-      "obviousWithoutReading": false
+      "choice": "It is the detective’s view of Mr. Fogg.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The sergeant's view",
-      "obviousWithoutReading": false
+      "choice": "It is the captain’s view of Mr. Fogg, which Fix voices too.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The quotation is spoken by the captain ('cried the captain' in s1, continued in s3), so it shows his view, not the narrator's. Fix's later reaction (s18) hints at respect but never uses these words. The sergeant never speaks. All three lures are characters or voices from the passage, so none is obviously wrong without reading."
+    "note": "The dialogue identifies the captain as the speaker, and Fogg’s thanks confirms whom he addresses. Fix never voices the same judgment. The question tests attribution of an expressed viewpoint, though only at the straightforward level of identifying a speaker. A careless reader might confuse Fix’s request to accompany Fogg with an expression of admiration."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-021#0",
+   "choice": "It is the captain’s view of Mr. Fogg.",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-021#0",
-   "choice": "The sergeant's view",
-   "confidence": 0.55,
+   "choice": "It is the captain’s view of Mr. Fogg.",
+   "confidence": 0.85,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

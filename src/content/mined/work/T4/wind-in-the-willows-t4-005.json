@@ -485,85 +485,176 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s3",
-     "s6",
-     "s21",
-     "s22"
+     "s3"
     ],
-    "why": "The narrator gives their own opinion of Mole in s3, while Badger and the voice at the door give opinions in their own speech."
+    "why": "The author calls Mole's remark intelligent, separately from reporting what Mole says."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which of these is the narrator's own view, not the view of a character?",
-    "answer": "Mole was smart to guess the sound was slippers.",
+    "prompt": "Whose view is it that Mole's remark about the slippers was intelligent?",
+    "answer": "The author, who tells this story",
     "lures": [
      [
-      "Rat has been up to his pranks again.",
-      "reported"
+      "The Badger, who opens the door",
+      "reversed"
      ],
      [
-      "Small animals should not be out on such a night.",
-      "reported"
+      "The author, explaining Badger's opinion of Mole",
+      "reversed"
      ],
      [
-      "People should not be bothered on a night like this.",
-      "reported"
+      "The Rat, who waits with Mole",
+      "reversed"
      ]
     ],
     "evidence": [
-     "s3",
-     "s6",
-     "s21",
-     "s22"
+     "s3"
     ],
     "kind": "stated",
-    "explain": "In s3 the narrator says it was 'intelligent of Mole,' while the other choices are what Badger says or thinks in s6, s21 and s22."
+    "explain": "In s3, the author adds that Mole's remark was intelligent because it was exactly right."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is it that Mole's remark about the slippers was intelligent?",
+    "answer": "The author, who tells this story",
+    "lures": [
+     [
+      "The Rat, who waits with Mole",
+      "reversed"
+     ],
+     [
+      "The Mole, who hears the footsteps",
+      "reversed"
+     ],
+     [
+      "The Badger, who opens the door",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "In s3, the author adds that Mole's remark was intelligent because it was exactly right."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The author, quoting Rat's private thoughts",
+       "reversed"
+      ],
+      [
+       "All three animals, sharing the same opinion",
+       "scope"
+      ],
+      [
+       "Mole and Rat, agreeing about Mole's cleverness",
+       "scope"
+      ],
+      [
+       "The author, explaining Badger's opinion of Mole",
+       "reversed"
+      ],
+      [
+       "The reader, rather than anyone telling the story",
+       "plausible"
+      ],
+      [
+       "An unnamed visitor, also waiting outside Badger's door",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Mole and Rat, agreeing about Mole's cleverness",
+     "The Mole, who hears the footsteps",
+     "The author, explaining Badger's opinion of Mole",
+     "All three animals, sharing the same opinion",
+     "The author, quoting Rat's private thoughts",
+     "The Rat, who waits with Mole",
+     "An unnamed visitor, also waiting outside Badger's door",
+     "The author, who tells this story",
+     "The Badger, who opens the door",
+     "The reader, rather than anyone telling the story"
+    ],
+    "probs": [
+     0.015,
+     0.025,
+     0.06,
+     0.005,
+     0.015,
+     0.04,
+     0.005,
+     0.75,
+     0.075,
+     0.01
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one supported answer and suits readers aged 9–11.",
   "questions": [
    {
     "n": 1,
-    "choice": "Mole was smart to guess the sound was slippers.",
+    "choice": "The author, who tells this story",
     "evidence": [
-     "s3",
-     "s19"
+     "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Small animals should not be out on such a night.",
-      "obviousWithoutReading": false
+      "choice": "The author, explaining Badger's opinion of Mole",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Rat has been up to his pranks again.",
-      "obviousWithoutReading": false
+      "choice": "The Rat, who waits with Mole",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "People should not be bothered on a night like this.",
-      "obviousWithoutReading": false
+      "choice": "The Badger, who opens the door",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "In s3 the narrator judges Mole directly: 'which was intelligent of Mole, because that was exactly what it was.' S19 confirms the slippers were 'indeed very down at heel.' Each lure is a view spoken by Badger: s21 (small animals out at night), s22 (Rat's pranks), and s6 (being disturbed on such a night). All lures are on-topic and plausible, so a reader must tell narrator from speaker to choose correctly. This is a sound test of the narrator-versus-character skill."
+    "note": "In s3, the storyteller calls Mole's remark intelligent; no character expresses that judgment. Strictly, this is the narrator's view, but 'the author, who tells this story' is clear at this level. Careless readers might accept the first choice's correct opening, attribute the judgment to Rat as Mole's listener, or confuse Badger's ownership of the slippers with his expressing the opinion."
    }
   ]
  },
@@ -571,10 +662,25 @@
  "noPassage": [
   {
    "id": "wind-in-the-willows-t4-005#0",
-   "choice": "Small animals should not be out on such a night.",
-   "confidence": 0.35,
+   "choice": "The author, who tells this story",
+   "confidence": 0.57,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "wind-in-the-willows-t4-005#0",
+   "choice": "The Rat, who waits with Mole",
+   "confidence": 0.9,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

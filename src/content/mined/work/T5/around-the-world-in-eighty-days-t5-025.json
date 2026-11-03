@@ -485,91 +485,206 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s11",
+     "s12",
      "s13"
     ],
-    "why": "Fogg and Aouda each voice a different view of who may be to blame, so the reader must tell whose view is whose."
+    "why": "Readers can distinguish Aouda’s suggestion about Fogg’s ruin from Fogg’s statement and the narrator’s account."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which view belongs to Aouda and NOT to Mr. Fogg?",
-    "answer": "She may have slowed Fogg down and helped cause his ruin.",
+    "prompt": "Whose view is it that Aouda may have helped cause Fogg’s ruin?",
+    "answer": "Aouda suggests it as a possibility when she asks forgiveness.",
     "lures": [
      [
-      "He may have done wrong by bringing her to England.",
-      "other-character"
+      "Aouda admits it as a certainty when she asks Fogg’s forgiveness.",
+      "half-right"
      ],
      [
-      "He once planned to give her part of his money.",
-      "other-character"
+      "Fogg presents it as a fact when he explains his ruin.",
+      "reversed"
      ],
      [
-      "Their troubles began when she agreed to leave India.",
+      "The unhappy visitor privately suspects it while sitting in Aouda’s room.",
       "plausible"
      ]
     ],
     "evidence": [
+     "s12",
      "s13"
     ],
     "kind": "stated",
-    "explain": "In s13 Aouda says she may have delayed Fogg and added to his ruin, while the other views are Fogg's own words in s7 and s11."
+    "explain": "Fogg says he is ruined, but Aouda alone suggests that she may have delayed him and contributed to his ruin."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view is it that Aouda may have helped cause Fogg’s ruin?",
+    "answer": "Aouda suggests it as a possibility when she asks forgiveness.",
+    "lures": [
+     [
+      "Fogg presents it as a fact when he explains his ruin.",
+      "reversed"
+     ],
+     [
+      "The narrator states it as a fact when describing Fogg’s return.",
+      "plausible"
+     ],
+     [
+      "Both characters accept it as a fact when discussing their losses.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s12",
+     "s13"
+    ],
+    "kind": "stated",
+    "explain": "Fogg says he is ruined, but Aouda alone suggests that she may have delayed him and contributed to his ruin."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Aouda admits it as a certainty when she asks Fogg’s forgiveness.",
+       "half-right"
+      ],
+      [
+       "Fogg explains that Aouda faced danger when describing her former circumstances.",
+       "true-irrelevant"
+      ],
+      [
+       "Aouda suggests that Fogg caused her ruin when she questions him.",
+       "reversed"
+      ],
+      [
+       "The narrator emphasizes Fogg’s unchanged calm when describing his return.",
+       "true-irrelevant"
+      ],
+      [
+       "The unhappy visitor privately suspects it while sitting in Aouda’s room.",
+       "plausible"
+      ],
+      [
+       "Aouda speaks for everyone who accompanied Fogg when she accepts responsibility.",
+       "scope"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Fogg explains that Aouda faced danger when describing her former circumstances.",
+     "Aouda admits it as a certainty when she asks Fogg’s forgiveness.",
+     "The narrator emphasizes Fogg’s unchanged calm when describing his return.",
+     "The narrator states it as a fact when describing Fogg’s return.",
+     "Aouda speaks for everyone who accompanied Fogg when she accepts responsibility.",
+     "Aouda suggests that Fogg caused her ruin when she questions him.",
+     "Both characters accept it as a fact when discussing their losses.",
+     "The unhappy visitor privately suspects it while sitting in Aouda’s room.",
+     "Fogg presents it as a fact when he explains his ruin.",
+     "Aouda suggests it as a possibility when she asks forgiveness."
+    ],
+    "probs": [
+     0.005,
+     0.04,
+     0.005,
+     0.015,
+     0.005,
+     0.005,
+     0.01,
+     0.025,
+     0.01,
+     0.88
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The excerpt is suitable for this age. One clarity problem: in s1, 'he' has no named antecedent. In the novel this is Passepartout, but here a reader may assume it is Fogg, which clashes with s3 to s4. Consider naming Passepartout or starting the excerpt at s3. 'Checking the pulsations of her heart' and 'impassibility' are old-fashioned but readable in context.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "She may have slowed Fogg down and helped cause his ruin.",
+    "choice": "Aouda suggests it as a possibility when she asks forgiveness.",
     "evidence": [
      "s13"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "He may have done wrong by bringing her to England.",
-      "obviousWithoutReading": false
+      "choice": "Aouda admits it as a certainty when she asks Fogg’s forgiveness.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Their troubles began when she agreed to leave India.",
-      "obviousWithoutReading": false
+      "choice": "The unhappy visitor privately suspects it while sitting in Aouda’s room.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "He once planned to give her part of his money.",
-      "obviousWithoutReading": false
+      "choice": "Fogg presents it as a fact when he explains his ruin.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only the key is Aouda's view and not Fogg's. In s13 she asks forgiveness for 'perhaps, delayed you, and thus contributed to your ruin.' Choice A is Fogg's view (s7), and Aouda's 'I, Mr. Fogg!' (s8) rejects it. Choice D is Fogg's own statement (s11). Choice C is stated by no one, and India is never named in the excerpt. The question is sound, but it compares two characters' views. It does not separate the author's or narrator's view from the characters', so it fits a character-vs-character POV skill better than 'author-vs-others'."
+    "note": "Aouda’s words “who knows?” and “perhaps” establish possibility, not certainty. Fogg states that he is ruined but does not blame her. The visitor’s unhappiness supplies no specific suspicion. The question tests attribution of a viewpoint and is suitable for this age."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-025#0",
+   "choice": "Aouda suggests it as a possibility when she asks forgiveness.",
+   "confidence": 0.9,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-025#0",
-   "choice": "She may have slowed Fogg down and helped cause his ruin.",
-   "confidence": 0.5,
+   "choice": "Aouda suggests it as a possibility when she asks forgiveness.",
+   "confidence": 0.93,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

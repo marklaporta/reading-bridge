@@ -445,61 +445,167 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Brief, non-graphic danger: guns are pointed and stones are thrown. No slurs, racial or ethnic depictions, romance, or strongly frightening content."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s24",
+     "s1",
+     "s3",
+     "s4",
      "s5",
-     "s17",
-     "s7"
+     "s18",
+     "s24"
     ],
-    "why": "The narrator calls the Badger 'admirable' in s24, while the other views in the passage are spoken by Mole, Toad and Rat, so the reader can tell the author's view from the characters' views."
+    "why": "The author's praise of Badger can be distinguished from views expressed by the characters."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which idea is the narrator's own view, not just something a character says or thinks?",
-    "answer": "The Badger is an admirable animal who deserves respect.",
+    "prompt": "Which view comes from the author telling the story, rather than from a character speaking?",
+    "answer": "Badger's fine qualities earn him the respect of others.",
     "lures": [
      [
-      "The laughing sentries are the worst part of the trouble.",
-      "reported"
+      "The others respect Badger, whose patience lets them finish speaking.",
+      "half-right"
      ],
      [
-      "Toad should not be ordered about by his friends.",
-      "other-character"
+      "Badger quiets the others by explaining how to recover Toad's house.",
+      "half-right"
      ],
      [
-      "The Rat knows exactly what Toad ought to do.",
+      "The situation is as bad as it can be.",
       "reported"
      ]
     ],
     "evidence": [
-     "s24",
+     "s1",
+     "s3",
+     "s4",
      "s5",
-     "s17",
-     "s7"
+     "s18",
+     "s24"
     ],
     "kind": "stated",
-    "explain": "In s24 the narrator calls the Badger 'that admirable animal' and speaks of the respect he earns. The other ideas are what Mole, Toad and Rat say."
+    "explain": "In s24, the author calls Badger admirable and says his qualities command respect."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Which view comes from the author telling the story, rather than from a character speaking?",
+    "answer": "Badger's fine qualities earn him the respect of others.",
+    "lures": [
+     [
+      "The animals' laughter is the most annoying thing.",
+      "reported"
+     ],
+     [
+      "Toad knows exactly what to do about his house.",
+      "reported"
+     ],
+     [
+      "The situation is as bad as it can be.",
+      "reported"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s3",
+     "s4",
+     "s5",
+     "s18",
+     "s24"
+    ],
+    "kind": "stated",
+    "explain": "In s24, the author calls Badger admirable and says his qualities command respect."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The others' respect is what gives Badger his fine qualities.",
+       "reversed"
+      ],
+      [
+       "Badger's fine qualities make every animal obey him without question.",
+       "scope"
+      ],
+      [
+       "The others respect Badger, whose patience lets them finish speaking.",
+       "half-right"
+      ],
+      [
+       "Badger quiets the others by explaining how to recover Toad's house.",
+       "half-right"
+      ],
+      [
+       "Rat has worked out what Toad really ought to do.",
+       "reported"
+      ],
+      [
+       "The animals guarding the house always have someone watching for visitors.",
+       "reported"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Badger quiets the others by explaining how to recover Toad's house.",
+     "Rat has worked out what Toad really ought to do.",
+     "Toad knows exactly what to do about his house.",
+     "Badger's fine qualities earn him the respect of others.",
+     "The others' respect is what gives Badger his fine qualities.",
+     "The others respect Badger, whose patience lets them finish speaking.",
+     "The animals' laughter is the most annoying thing.",
+     "The animals guarding the house always have someone watching for visitors.",
+     "Badger's fine qualities make every animal obey him without question.",
+     "The situation is as bad as it can be."
+    ],
+    "probs": [
+     0.025,
+     0.025,
+     0.01,
+     0.68,
+     0.005,
+     0.16,
+     0.015,
+     0.03,
+     0.02,
+     0.03
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -507,7 +613,7 @@
   "questions": [
    {
     "n": 1,
-    "choice": "The Badger is an admirable animal who deserves respect.",
+    "choice": "Badger's fine qualities earn him the respect of others.",
     "evidence": [
      "s24"
     ],
@@ -516,19 +622,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The laughing sentries are the worst part of the trouble.",
-      "obviousWithoutReading": false
+      "choice": "Badger quiets the others by explaining how to recover Toad's house.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Toad should not be ordered about by his friends.",
-      "obviousWithoutReading": false
+      "choice": "The others respect Badger, whose patience lets them finish speaking.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The Rat knows exactly what Toad ought to do.",
-      "obviousWithoutReading": false
+      "choice": "The situation is as bad as it can be.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only s24 gives the narrator's own view, in 'that admirable animal' and the respect his 'solid qualities' command. Each wrong choice belongs to a character. The sentries' laughing is the Mole's complaint (s3–s5). Not being ordered about is Toad's view (s17). Knowing what Toad ought to do is the Rat's claim (s7), and the Rat only says 'I think I see,' while Toad is the one who says 'I know exactly' (s18). The correct choice uses 'admirable,' which sounds like a narrator's judgment, so a test-wise reader might guess it without reading. This is a minor risk only, and none of the wrong choices is absurd or off-topic."
+    "note": "Sentence s24 gives the narrator's judgment of Badger. He silences the others with a command, not a recovery plan, and interrupts their argument rather than letting them finish. The last choice expresses Mole's view in s1. The question appropriately tests distinguishing narrator commentary from character speech."
    }
   ]
  },
@@ -536,10 +645,25 @@
  "noPassage": [
   {
    "id": "wind-in-the-willows-t4-010#0",
-   "choice": "The Badger is an admirable animal who deserves respect.",
-   "confidence": 0.4,
+   "choice": "Badger's fine qualities earn him the respect of others.",
+   "confidence": 0.58,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "wind-in-the-willows-t4-010#0",
+   "choice": "Badger's fine qualities earn him the respect of others.",
+   "confidence": 0.65,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

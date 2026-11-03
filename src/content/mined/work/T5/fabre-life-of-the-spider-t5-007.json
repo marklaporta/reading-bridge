@@ -491,81 +491,187 @@
     "skill": "pov.author-vs-others@T5",
     "evidence": [
      "s10",
-     "s11",
-     "s12"
+     "s12",
+     "s13",
+     "s14"
     ],
-    "why": "The author speaks in first person ('I sweep...') and describes his own test, so a reader can tell his firsthand observation from a secondhand account."
+    "why": "The author describes an experiment he performs himself, clearly supporting a question about firsthand observation."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the author know that the mother Lycosa does not help her young when they fall?",
-    "answer": "He saw it himself when he brushed the young off a mother's back.",
+    "prompt": "Which description best explains the author's account in sentences 10–14?",
+    "answer": "It is a firsthand account: the author brushes off the youngsters and observes their return.",
     "lures": [
      [
-      "He read it in a report written by another spider expert.",
+      "It is a firsthand account: the author brushes off the youngsters and helps them regain their places.",
+      "half-right"
+     ],
+     [
+      "It is a general account: the author explains how all young spiders recover from falling off their mothers.",
+      "scope"
+     ],
+     [
+      "It is a firsthand account: the author watches grass brush off the youngsters during their mother's expedition.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s10",
+     "s12",
+     "s13",
+     "s14"
+    ],
+    "kind": "stated",
+    "explain": "The author says he sweeps the youngsters off the mother and describes how they climb back."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 3,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which description best explains the author's account in sentences 10–14?",
+    "answer": "It is a firsthand account: the author brushes off the youngsters and observes their return.",
+    "lures": [
+     [
+      "It is a firsthand account: the author watches grass brush off the youngsters during their mother's expedition.",
+      "close"
+     ],
+     [
+      "It is a secondhand account: the author repeats another observer's report of youngsters returning to their mother.",
       "plausible"
      ],
      [
-      "He saw a blade of grass knock the young off in the wild.",
-      "word-match"
-     ],
-     [
-      "He heard it from other keepers who tested their own spiders.",
+      "It is a secondhand account: the author summarizes a written description of how fallen youngsters climb back.",
       "plausible"
      ]
     ],
     "evidence": [
      "s10",
-     "s11"
+     "s12",
+     "s13",
+     "s14"
     ],
     "kind": "stated",
-    "explain": "In s10 the author says 'I sweep the whole family from the back,' and in s11 he reports what he saw, so his account is firsthand."
+    "explain": "The author says he sweeps the youngsters off the mother and describes how they climb back."
    }
-  ]
- },
- "vocabPolicy": 1,
- "graphVersion": 2,
- "models": {
-  "writer": {
-   "model": "sonnet",
-   "effort": "medium"
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "It is a general account: the author explains how all young spiders recover from falling off their mothers.",
+       "scope"
+      ],
+      [
+       "It is a firsthand account: the author brushes off the youngsters and helps them regain their places.",
+       "half-right"
+      ],
+      [
+       "It is a firsthand account: the author returns the youngsters and observes their mother brushing them off.",
+       "reversed"
+      ],
+      [
+       "It is a description of the surroundings: the author presents sand beneath the mother's widely spread legs.",
+       "true-irrelevant"
+      ],
+      [
+       "It is an imagined account: the author invents a likely scene of fallen youngsters finding their mother.",
+       "plausible"
+      ],
+      [
+       "It is a comparative account: the author contrasts this mother's response with other mothers' searches for youngsters.",
+       "close"
+      ]
+     ]
+    }
+   ]
   },
-  "reviewer": {
-   "model": "opus",
-   "effort": "medium"
-  }
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "It is a general account: the author explains how all young spiders recover from falling off their mothers.",
+     "It is a description of the surroundings: the author presents sand beneath the mother's widely spread legs.",
+     "It is a secondhand account: the author summarizes a written description of how fallen youngsters climb back.",
+     "It is an imagined account: the author invents a likely scene of fallen youngsters finding their mother.",
+     "It is a firsthand account: the author brushes off the youngsters and observes their return.",
+     "It is a firsthand account: the author watches grass brush off the youngsters during their mother's expedition.",
+     "It is a comparative account: the author contrasts this mother's response with other mothers' searches for youngsters.",
+     "It is a secondhand account: the author repeats another observer's report of youngsters returning to their mother.",
+     "It is a firsthand account: the author brushes off the youngsters and helps them regain their places.",
+     "It is a firsthand account: the author returns the youngsters and observes their mother brushing them off."
+    ],
+    "probs": [
+     0.025,
+     0.025,
+     0.04,
+     0.045,
+     0.52,
+     0.17,
+     0.025,
+     0.04,
+     0.09,
+     0.02
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one text-supported answer and is suitable for readers aged 11–14.",
   "questions": [
    {
     "n": 1,
-    "choice": "He saw it himself when he brushed the young off a mother's back.",
+    "choice": "It is a firsthand account: the author brushes off the youngsters and observes their return.",
     "evidence": [
      "s10",
-     "s11"
+     "s12",
+     "s13",
+     "s14"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "He saw a blade of grass knock the young off in the wild.",
-      "obviousWithoutReading": false
+      "choice": "It is a general account: the author explains how all young spiders recover from falling off their mothers.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He read it in a report written by another spider expert.",
-      "obviousWithoutReading": false
+      "choice": "It is a firsthand account: the author watches grass brush off the youngsters during their mother's expedition.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He heard it from other keepers who tested their own spiders.",
-      "obviousWithoutReading": false
+      "choice": "It is a firsthand account: the author brushes off the youngsters and helps them regain their places.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "In s10 the author brushes the young off one of his own captive spiders ('my boarders') with a hair-pencil. In s11 he reports the mother showed no emotion and made no search. The blade-of-grass choice is a fair text-based lure: s2 raises it only as a possible danger, not as something he watched. No other source is mentioned, so choices 3 and 4 are clearly wrong to someone who read the text but still believable to someone who did not. The skill fits: the question asks where the author's knowledge comes from (his own observation versus other people)."
+    "note": "The author's use of 'I' identifies direct participation, and the youngsters return by climbing the mother's legs. The question tests recognition of the author's firsthand perspective. Distractors invite overgeneralizing from the opening, confusing the grass example with the author's experiment, or assuming the author helps the youngsters return."
    }
   ]
  },
@@ -573,10 +679,25 @@
  "noPassage": [
   {
    "id": "fabre-life-of-the-spider-t5-007#0",
-   "choice": "He saw it himself when he brushed the young off a mother's back.",
-   "confidence": 0.6,
+   "choice": "It is a firsthand account: the author brushes off the youngsters and observes their return.",
+   "confidence": 0.45,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-007#0",
+   "choice": "It is a firsthand account: the author brushes off the youngsters and observes their return.",
+   "confidence": 0.45,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

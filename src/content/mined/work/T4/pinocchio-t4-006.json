@@ -664,86 +664,194 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "The passage includes frightening danger: a shark chases and swallows Pinocchio, who later cries for help. There is no blood or graphic injury, and the fantasy peril is appropriate for ages 9 to 11. There are no slurs, racial or ethnic depictions, or romance."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s24",
-     "s29",
+     "s1",
+     "s20",
+     "s25",
      "s30"
     ],
-    "why": "The narrator speaks directly to the reader in s24, which differs from Pinocchio's own words in s29-s30 and from plain description of events."
+    "why": "The storyteller expresses pity for Pinocchio, while other sentences report Pinocchio’s own thoughts."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "In which line does the narrator speak straight to the reader, instead of telling what happens or what Pinocchio says?",
-    "answer": "I forgot to tell you that the Shark was suffering from asthma",
+    "prompt": "Which statement expresses the storyteller’s view rather than a thought Pinocchio has?",
+    "answer": "Pinocchio deserves pity for the terrible trouble he is in.",
     "lures": [
      [
-      "Oh, poor me! Won't someone come to save me?",
+      "The Goat offers Pinocchio a hoof to help him escape.",
+      "true-irrelevant"
+     ],
+     [
+      "Every creature in the sea deserves pity for its suffering.",
+      "scope"
+     ],
+     [
+      "Pinocchio is really and truly inside the Shark’s stomach.",
       "reported"
-     ],
-     [
-      "Around him all was darkness, a darkness so deep and so black",
-      "true-irrelevant"
-     ],
-     [
-      "The Goat leaned over and gave him one of her hoofs to help him up",
-      "true-irrelevant"
      ]
     ],
     "evidence": [
-     "s24"
+     "s1",
+     "s20",
+     "s25",
+     "s30"
     ],
-    "kind": "stated",
-    "explain": "Only in s24 does the narrator say \"I\" and \"you\" to talk to the reader; the other lines are Pinocchio's cry or story description."
+    "kind": "inferred",
+    "explain": "The storyteller’s words “Poor Pinocchio!” show pity, while the other statements describe Pinocchio’s thoughts."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Which statement expresses the storyteller’s view rather than a thought Pinocchio has?",
+    "answer": "Pinocchio deserves pity for the terrible trouble he is in.",
+    "lures": [
+     [
+      "Pinocchio may have put his head into an inkwell.",
+      "reported"
+     ],
+     [
+      "Pinocchio is really and truly inside the Shark’s stomach.",
+      "reported"
+     ],
+     [
+      "Pinocchio needs someone to come and save him from danger.",
+      "reported"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s20",
+     "s25",
+     "s30"
+    ],
+    "kind": "inferred",
+    "explain": "The storyteller’s words “Poor Pinocchio!” show pity, while the other statements describe Pinocchio’s thoughts."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The Goat offers Pinocchio a hoof to help him escape.",
+       "true-irrelevant"
+      ],
+      [
+       "Every creature in the sea deserves pity for its suffering.",
+       "scope"
+      ],
+      [
+       "Pinocchio tries to be brave and therefore needs no help.",
+       "half-right"
+      ],
+      [
+       "The Shark deserves Pinocchio’s pity for the trouble it is in.",
+       "reversed"
+      ],
+      [
+       "Pinocchio’s cries for help will soon bring the Goat to him.",
+       "plausible"
+      ],
+      [
+       "Pinocchio deserves blame for the terrible trouble he is in.",
+       "opposite"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Pinocchio tries to be brave and therefore needs no help.",
+     "Pinocchio deserves blame for the terrible trouble he is in.",
+     "Pinocchio deserves pity for the terrible trouble he is in.",
+     "Every creature in the sea deserves pity for its suffering.",
+     "Pinocchio’s cries for help will soon bring the Goat to him.",
+     "The Goat offers Pinocchio a hoof to help him escape.",
+     "Pinocchio may have put his head into an inkwell.",
+     "Pinocchio is really and truly inside the Shark’s stomach.",
+     "Pinocchio needs someone to come and save him from danger.",
+     "The Shark deserves Pinocchio’s pity for the trouble it is in."
+    ],
+    "probs": [
+     0.01,
+     0.04,
+     0.68,
+     0.015,
+     0.015,
+     0.02,
+     0.035,
+     0.14,
+     0.04,
+     0.005
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one defensible answer and suits grades 4–5, although one distractor is noticeably factual rather than a viewpoint.",
   "questions": [
    {
     "n": 1,
-    "choice": "I forgot to tell you that the Shark was suffering from asthma",
+    "choice": "Pinocchio deserves pity for the terrible trouble he is in.",
     "evidence": [
-     "s24"
+     "s1",
+     "s2"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Around him all was darkness, a darkness so deep and so black",
-      "obviousWithoutReading": false
+      "choice": "Every creature in the sea deserves pity for its suffering.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "The Goat leaned over and gave him one of her hoofs to help him up",
-      "obviousWithoutReading": false
+      "choice": "The Goat offers Pinocchio a hoof to help him escape.",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
      },
      {
-      "choice": "Oh, poor me! Won't someone come to save me?",
-      "obviousWithoutReading": false
+      "choice": "Pinocchio is really and truly inside the Shark’s stomach.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only s24 has the narrator address the reader directly ('I forgot to tell you'). The other three choices are narration of events (s20, s13) or Pinocchio's own speech (s29-s30). 'Poor Pinocchio!' (s1) is also narrator commentary, but it is not offered as a choice, so it does not create ambiguity. The key can be found from the wording alone, because 'I forgot to tell you' clearly marks a narrator aside even without reading the passage. That comes with this skill and is acceptable, but it makes the item easy. The 'Oh, poor me!' choice is an exclamation in the first person, so it works as a plausible lure. Readers can still rule it out because it is a character's cry for help, and the prompt names 'what Pinocchio says' as a category that does not count."
+    "note": "“Poor Pinocchio!” directly expresses the storyteller’s sympathy. Nothing extends that sympathy to every sea creature. The Goat choice reports an action rather than a view, though a careless reader might select it because the storyteller narrates it. The stomach choice echoes Pinocchio’s own realization in s25."
    }
   ]
  },
@@ -751,10 +859,25 @@
  "noPassage": [
   {
    "id": "pinocchio-t4-006#0",
-   "choice": "I forgot to tell you that the Shark was suffering from asthma",
-   "confidence": 0.85,
+   "choice": "Pinocchio deserves pity for the terrible trouble he is in.",
+   "confidence": 0.78,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "pinocchio-t4-006#0",
+   "choice": "Pinocchio deserves pity for the terrible trouble he is in.",
+   "confidence": 0.88,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

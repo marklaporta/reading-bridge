@@ -507,91 +507,188 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Mentions a death sentence and execution by shooting, but no execution or graphic violence is shown. The young woman's distress may be upsetting. No slurs, harmful ethnic depictions, or romance."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s4",
      "s5",
-     "s8"
+     "s7"
     ],
-    "why": "The brother's story is the young woman's account, which the narrator reports secondhand, so a fair question can ask whose account it is."
+    "why": "The passage identifies the young woman's story as the source of the explanation for her brother's desertion."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "The passage says the brother was led to desert by bad influences and then sentenced. Whose account is this?",
-    "answer": "The young woman's, which the author passes on",
+    "prompt": "Whose account explains that bad influences led the brother to desert the army?",
+    "answer": "The young woman's account of her brother's troubles.",
     "lures": [
      [
-      "The servants', who tell the gentleman at the door",
-      "other-character"
-     ],
-     [
-      "Mr. Lincoln's, who explains it to his friend",
-      "other-character"
-     ],
-     [
-      "The author's own, who saw the trial happen",
+      "The gentleman's account of his meeting with Lincoln.",
       "reversed"
+     ],
+     [
+      "The brother's account of his sister's influence on him.",
+      "reversed"
+     ],
+     [
+      "The President's account of the brother's army service.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s4",
      "s5",
-     "s8"
+     "s7"
     ],
     "kind": "stated",
-    "explain": "Sentence 4 says 'She said' and sentence 5 begins 'Her story was this,' so the events come from the young woman's telling."
+    "explain": "The words \"Her story was this\" introduce the young woman's account, including the explanation for her brother's desertion."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose account explains that bad influences led the brother to desert the army?",
+    "answer": "The young woman's account of her brother's troubles.",
+    "lures": [
+     [
+      "The author's account of personally knowing the brother.",
+      "plausible"
+     ],
+     [
+      "The gentleman's account of his meeting with Lincoln.",
+      "reversed"
+     ],
+     [
+      "The President's account of the brother's army service.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s5",
+     "s7"
+    ],
+    "kind": "stated",
+    "explain": "The words \"Her story was this\" introduce the young woman's account, including the explanation for her brother's desertion."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The President's account of being too busy for lunch.",
+       "true-irrelevant"
+      ],
+      [
+       "The gentleman's account of arriving at the appointed hour.",
+       "true-irrelevant"
+      ],
+      [
+       "The waiting visitors' shared account of the brother's troubles.",
+       "scope"
+      ],
+      [
+       "The two orphans' joint account of their army troubles.",
+       "scope"
+      ],
+      [
+       "The brother's account of his sister's influence on him.",
+       "reversed"
+      ],
+      [
+       "The servants' account of the brother's reasons for deserting.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The gentleman's account of arriving at the appointed hour.",
+     "The President's account of being too busy for lunch.",
+     "The brother's account of his sister's influence on him.",
+     "The President's account of the brother's army service.",
+     "The young woman's account of her brother's troubles.",
+     "The servants' account of the brother's reasons for deserting.",
+     "The author's account of personally knowing the brother.",
+     "The waiting visitors' shared account of the brother's troubles.",
+     "The gentleman's account of his meeting with Lincoln.",
+     "The two orphans' joint account of their army troubles."
+    ],
+    "probs": [
+     0.005,
+     0.005,
+     0.025,
+     0.09,
+     0.69,
+     0.02,
+     0.015,
+     0.015,
+     0.115,
+     0.02
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one clear answer and uses age-appropriate language.",
   "questions": [
    {
     "n": 1,
-    "choice": "The young woman's, which the author passes on",
+    "choice": "The young woman's account of her brother's troubles.",
     "evidence": [
-     "s4",
      "s5",
-     "s7",
-     "s8"
+     "s7"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The author's own, who saw the trial happen",
-      "obviousWithoutReading": false
+      "choice": "The brother's account of his sister's influence on him.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "Mr. Lincoln's, who explains it to his friend",
-      "obviousWithoutReading": false
+      "choice": "The President's account of the brother's army service.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      },
      {
-      "choice": "The servants', who tell the gentleman at the door",
-      "obviousWithoutReading": false
+      "choice": "The gentleman's account of his meeting with Lincoln.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s5 says 'Her story was this,' so the account in s5–s10 is the young woman's, retold by the author. The aside 'the old story' in s8 is the author's comment, but the facts about the desertion and sentence come from her. Lincoln appears only in s14–s17 and never discusses the case. The servants only order her away (s4, s10). Nothing suggests the author saw the trial. Each lure names a real person or group from the passage, so none can be ruled out without reading."
+    "note": "“Her story was this” identifies the young woman as the source of the explanation about bad influences. This tests attribution of a reported account rather than treating it as the narrator's own explanation. A careless reader could confuse the gentleman's central role with ownership of the account; the other distractors have little textual support."
    }
   ]
  },
@@ -599,10 +696,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-025#0",
-   "choice": "The young woman's, which the author passes on",
-   "confidence": 0.5,
+   "choice": "The young woman's account of her brother's troubles.",
+   "confidence": 0.55,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-025#0",
+   "choice": "The young woman's account of her brother's troubles.",
+   "confidence": 0.6,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

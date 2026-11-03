@@ -518,85 +518,176 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s6",
-     "s7",
-     "s11",
-     "s14",
-     "s17"
+     "s4"
     ],
-    "why": "The passage mixes the narrator's own description (s17) with opinions spoken by the pilot and Mr. Fogg, so a reader can tell whose view is whose."
+    "why": "The narrator reports John Bunsby's worry, allowing readers to distinguish a character's view from the narrator's."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which of these shows the narrator's own view, not something a character says?",
-    "answer": "The night was really terrible",
+    "prompt": "Whose view do the “dark misgivings” about the approaching darkness and growing storm in sentence 4 express?",
+    "answer": "They express John Bunsby's worry.",
     "lures": [
      [
-      "Your honour is right",
-      "reported"
+      "They express the entire crew's worry.",
+      "scope"
      ],
      [
-      "I know of but one",
-      "reported"
+      "They express the narrator's worry.",
+      "reversed"
      ],
      [
-      "I think so too",
-      "reported"
+      "They express Aouda's own worry.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s7",
-     "s11",
-     "s14",
-     "s17"
+     "s4"
     ],
     "kind": "stated",
-    "explain": "The narrator describes the night as terrible in s17, while the other lines are spoken by the pilot or Mr. Fogg."
+    "explain": "Sentence 4 directly identifies John Bunsby as the person who views the darkness and storm with worry."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view do the “dark misgivings” about the approaching darkness and growing storm in sentence 4 express?",
+    "answer": "They express John Bunsby's worry.",
+    "lures": [
+     [
+      "They express the narrator's worry.",
+      "reversed"
+     ],
+     [
+      "They express Mr. Fogg's worry.",
+      "reversed"
+     ],
+     [
+      "They express Aouda's own worry.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 4 directly identifies John Bunsby as the person who views the darkness and storm with worry."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "They express the entire crew's worry.",
+       "scope"
+      ],
+      [
+       "They express Bunsby's lifelong fear of sailing.",
+       "scope"
+      ],
+      [
+       "They express Bunsby's worry about Aouda's complaints.",
+       "half-right"
+      ],
+      [
+       "They express Mr. Fogg's firm determination.",
+       "true-irrelevant"
+      ],
+      [
+       "They express Aouda's exhaustion without complaint.",
+       "true-irrelevant"
+      ],
+      [
+       "They express Bunsby's regret over choosing Shanghai.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "They express Mr. Fogg's worry.",
+     "They express Aouda's exhaustion without complaint.",
+     "They express Bunsby's regret over choosing Shanghai.",
+     "They express the narrator's worry.",
+     "They express Mr. Fogg's firm determination.",
+     "They express the entire crew's worry.",
+     "They express Aouda's own worry.",
+     "They express John Bunsby's worry.",
+     "They express Bunsby's lifelong fear of sailing.",
+     "They express Bunsby's worry about Aouda's complaints."
+    ],
+    "probs": [
+     0.025,
+     0.01,
+     0.025,
+     0.035,
+     0.005,
+     0.06,
+     0.2,
+     0.62,
+     0.01,
+     0.01
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question is clear, age-appropriate, and has exactly one text-supported answer.",
   "questions": [
    {
     "n": 1,
-    "choice": "The night was really terrible",
+    "choice": "They express John Bunsby's worry.",
     "evidence": [
-     "s17"
+     "s4"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Your honour is right",
-      "obviousWithoutReading": true
+      "choice": "They express the narrator's worry.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "I think so too",
-      "obviousWithoutReading": false
+      "choice": "They express the entire crew's worry.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "I know of but one",
-      "obviousWithoutReading": false
+      "choice": "They express Aouda's own worry.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "s17 is the narrator's own judgment, outside any quotation. The other three are spoken lines: s14 (the pilot), s7 (Fogg) and s11 (Fogg). 'Your honour is right' addresses a listener directly, so it reads as dialogue without the text. The two 'I' lines could pass as first-person narration, but taken together all three distractors look like speech while the key looks like narration, so a test-wise reader can guess the answer from form alone. To strengthen the item, add a narrator-voiced distractor that states a character's view, such as 'John Bunsby saw the approach of darkness... with dark misgivings' (s4), or a quoted line that does not use 'I' or 'you'."
+    "note": "Sentence 4 explicitly attributes the misgivings to John Bunsby. The question tests distinguishing a character's view from the narrator's. Careless readers might mistake the narration for the narrator's feelings or generalize Bunsby's concern to the crew; Aouda's later exhaustion does not make her a strong lure."
    }
   ]
  },
@@ -604,10 +695,25 @@
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-013#0",
-   "choice": "The night was really terrible",
-   "confidence": 0.85,
+   "choice": "They express John Bunsby's worry.",
+   "confidence": 0.75,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-013#0",
+   "choice": "They express Aouda's own worry.",
+   "confidence": 0.85,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

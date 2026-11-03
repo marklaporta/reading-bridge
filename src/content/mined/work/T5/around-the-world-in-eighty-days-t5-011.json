@@ -474,60 +474,158 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Brief, non-graphic mention of possible violence; no slurs, racial or ethnic depictions, romance, or strongly frightening content."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s6",
-     "s10",
-     "s11",
-     "s12"
+     "s2",
+     "s4",
+     "s6"
     ],
-    "why": "The narrator describes Passepartout's furious view of the storm and also comments on it ('Poor fellow!'), so a reader can tell the narrator's view from the character's."
+    "why": "The description of the heavens as allies expresses Fix’s view of the storm."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which statement shows the narrator's own view rather than Passepartout's feelings?",
-    "answer": "Passepartout is a pitiable man, upset by something he cannot change.",
+    "prompt": "Whose view is expressed by the statement that “the heavens themselves became his allies”?",
+    "answer": "Fix’s view, because he hopes the storm will delay Fogg’s journey.",
     "lures": [
      [
-      "Everything had gone so well till now, and the storm ruins it.",
-      "reported"
+      "Passepartout’s view, because he thinks wind and steam have served his master.",
+      "true-irrelevant"
      ],
      [
-      "The obstinate sea should be lashed into obedience.",
-      "reported"
+      "Fix’s view, because he believes the weather always works in his favor.",
+      "scope"
      ],
      [
-      "The weather is unfair to his master and deserves his anger.",
-      "reported"
+      "Passepartout’s view, because he expects the storm to help his master.",
+      "reversed"
      ]
     ],
     "evidence": [
-     "s7",
-     "s11",
-     "s12"
+     "s2",
+     "s4",
+     "s6"
     ],
-    "kind": "inferred",
-    "explain": "In s12 the narrator steps outside Passepartout's thoughts with 'Poor fellow!', showing pity, while the other choices are his own angry thoughts."
+    "kind": "stated",
+    "explain": "Sentence 4 explains that Fix welcomes delays, so the heavens seem like allies to him."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view is expressed by the statement that “the heavens themselves became his allies”?",
+    "answer": "Fix’s view, because he hopes the storm will delay Fogg’s journey.",
+    "lures": [
+     [
+      "Passepartout’s view, because he expects the storm to help his master.",
+      "reversed"
+     ],
+     [
+      "The author’s view, because the storm brings good luck to every traveler.",
+      "plausible"
+     ],
+     [
+      "Fogg’s view, because he welcomes a longer stay at Hong Kong.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s4",
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "Sentence 4 explains that Fix welcomes delays, so the heavens seem like allies to him."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Passepartout’s view, because he feels personally anxious about the twenty thousand pounds.",
+       "true-irrelevant"
+      ],
+      [
+       "Passepartout’s view, because he thinks wind and steam have served his master.",
+       "true-irrelevant"
+      ],
+      [
+       "Fix’s view, because he believes the weather always works in his favor.",
+       "scope"
+      ],
+      [
+       "Fix’s view, because he welcomes the storm as relief from his seasickness.",
+       "half-right"
+      ],
+      [
+       "Fogg’s view, because he hopes the storm will delay Fix’s journey.",
+       "reversed"
+      ],
+      [
+       "The captain’s view, because he expects the storm to carry the Rangoon faster.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Fogg’s view, because he hopes the storm will delay Fix’s journey.",
+     "Passepartout’s view, because he feels personally anxious about the twenty thousand pounds.",
+     "The author’s view, because the storm brings good luck to every traveler.",
+     "Fix’s view, because he welcomes the storm as relief from his seasickness.",
+     "Fix’s view, because he hopes the storm will delay Fogg’s journey.",
+     "Fogg’s view, because he welcomes a longer stay at Hong Kong.",
+     "Passepartout’s view, because he expects the storm to help his master.",
+     "Fix’s view, because he believes the weather always works in his favor.",
+     "Passepartout’s view, because he thinks wind and steam have served his master.",
+     "The captain’s view, because he expects the storm to carry the Rangoon faster."
+    ],
+    "probs": [
+     0.005,
+     0.005,
+     0.003,
+     0.005,
+     0.92,
+     0.002,
+     0.01,
+     0.02,
+     0.025,
+     0.005
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -535,29 +633,32 @@
   "questions": [
    {
     "n": 1,
-    "choice": "Passepartout is a pitiable man, upset by something he cannot change.",
+    "choice": "Fix’s view, because he hopes the storm will delay Fogg’s journey.",
     "evidence": [
-     "s12",
-     "s11"
+     "s3",
+     "s4"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The obstinate sea should be lashed into obedience.",
-      "obviousWithoutReading": false
+      "choice": "Passepartout’s view, because he expects the storm to help his master.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The weather is unfair to his master and deserves his anger.",
-      "obviousWithoutReading": false
+      "choice": "Fix’s view, because he believes the weather always works in his favor.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Everything had gone so well till now, and the storm ruins it.",
-      "obviousWithoutReading": false
+      "choice": "Passepartout’s view, because he thinks wind and steam have served his master.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The narrator's aside 'Poor fellow!' (s12) is the only place the narrator comments on Passepartout instead of reporting his feelings. 'He cannot change' is supported by the futile wish to lash the sea (s11). Each lure paraphrases Passepartout's own feelings (s11, s6, s7–s8). Choice D is the strongest lure because s7 is free indirect speech and s8 partly echoes it. But 'the storm ruins it' is clearly Passepartout's reaction, so D is still wrong. 'Pitiable' and 'obstinate' are fine for grades 6–8. A test-wise reader might spot C as the only choice that judges Passepartout rather than restating anger at the storm, but it is not obvious without reading."
+    "note": "The narrator expresses Fix’s perspective: delays give him hope that Fogg will have to remain at Hong Kong. The question tests recognition of a character’s viewpoint within narration. The distractors invite confusion with Passepartout’s account of earlier favorable conditions or an unsupported generalization from Fix’s present satisfaction."
    }
   ]
  },
@@ -565,10 +666,25 @@
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-011#0",
-   "choice": "Passepartout is a pitiable man, upset by something he cannot change.",
-   "confidence": 0.55,
+   "choice": "Fix’s view, because he hopes the storm will delay Fogg’s journey.",
+   "confidence": 0.8,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-011#0",
+   "choice": "Fix’s view, because he hopes the storm will delay Fogg’s journey.",
+   "confidence": 0.94,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

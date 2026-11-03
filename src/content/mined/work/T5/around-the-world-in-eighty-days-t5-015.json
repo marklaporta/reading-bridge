@@ -490,57 +490,154 @@
      "s13",
      "s14"
     ],
-    "why": "Fix gives his own guess about the meeting's purpose, which is a character's view and not the narrator's description, and the text allows a clear question about whose view it is."
+    "why": "The passage distinguishes Fix's guess about the meeting from Fogg's response and the narrator's account."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Who says the meeting may be about the \"Alabama\"?",
-    "answer": "Fix, who says he would not be surprised if it were",
+    "prompt": "Whose view is expressed in the suggestion that the meeting might be about the “Alabama”?",
+    "answer": "Fix's own guess about the meeting's purpose.",
     "lures": [
      [
-      "Mr. Fogg, who says it is the sure reason for the crowd",
-      "close"
+      "Fogg's uncertainty about why the crowd has assembled.",
+      "true-irrelevant"
      ],
      [
-      "The narrator, who tells us the crowd gathered for it",
-      "reversed"
+      "Fix's belief that the meeting concerns an unsettled dispute.",
+      "half-right"
      ],
      [
-      "Mr. Camerfield, who is one of the two champions",
+      "Fogg's own guess that he shares with Fix.",
       "other-character"
      ]
     ],
     "evidence": [
+     "s12",
      "s13",
-     "s14",
-     "s15"
+     "s14"
     ],
     "kind": "stated",
-    "explain": "In s13 Fix gives this guess as his own opinion, while Mr. Fogg only answers \"Perhaps\" in s14."
+    "explain": "Fix suggests the meeting might concern the “Alabama,” while Fogg only replies, “Perhaps.”"
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view is expressed in the suggestion that the meeting might be about the “Alabama”?",
+    "answer": "Fix's own guess about the meeting's purpose.",
+    "lures": [
+     [
+      "Fogg's own guess that he shares with Fix.",
+      "other-character"
+     ],
+     [
+      "The narrator's explanation of the meeting's real purpose.",
+      "plausible"
+     ],
+     [
+      "The crowd's explanation of why they have gathered.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s12",
+     "s13",
+     "s14"
+    ],
+    "kind": "stated",
+    "explain": "Fix suggests the meeting might concern the “Alabama,” while Fogg only replies, “Perhaps.”"
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Fix's observation that two champions face each other.",
+       "true-irrelevant"
+      ],
+      [
+       "Fogg's uncertainty about why the crowd has assembled.",
+       "true-irrelevant"
+      ],
+      [
+       "Fix's guess that this meeting settled the Alabama question.",
+       "reversed"
+      ],
+      [
+       "Fix's belief that the meeting concerns an unsettled dispute.",
+       "half-right"
+      ],
+      [
+       "Fix's general opinion about what makes political gatherings exciting.",
+       "scope"
+      ],
+      [
+       "Mr. Camerfield's suggestion being repeated aloud by Fix.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The crowd's explanation of why they have gathered.",
+     "Fogg's uncertainty about why the crowd has assembled.",
+     "Fix's belief that the meeting concerns an unsettled dispute.",
+     "Fix's guess that this meeting settled the Alabama question.",
+     "Fogg's own guess that he shares with Fix.",
+     "Fix's own guess about the meeting's purpose.",
+     "Mr. Camerfield's suggestion being repeated aloud by Fix.",
+     "The narrator's explanation of the meeting's real purpose.",
+     "Fix's general opinion about what makes political gatherings exciting.",
+     "Fix's observation that two champions face each other."
+    ],
+    "probs": [
+     0.005,
+     0.035,
+     0.015,
+     0.005,
+     0.87,
+     0.045,
+     0.005,
+     0.005,
+     0.005,
+     0.01
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one defensible answer and is suitable for grades 6–8.",
   "questions": [
    {
     "n": 1,
-    "choice": "Fix, who says he would not be surprised if it were",
+    "choice": "Fix's own guess about the meeting's purpose.",
     "evidence": [
      "s12",
      "s13"
@@ -550,19 +647,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "The narrator, who tells us the crowd gathered for it",
-      "obviousWithoutReading": false
+      "choice": "Fogg's uncertainty about why the crowd has assembled.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Mr. Fogg, who says it is the sure reason for the crowd",
-      "obviousWithoutReading": false
+      "choice": "Fix's belief that the meeting concerns an unsettled dispute.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Mr. Camerfield, who is one of the two champions",
-      "obviousWithoutReading": false
+      "choice": "Fogg's own guess that he shares with Fix.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Fix says the meeting might be about the 'Alabama' (s12-s13). The narrator says Fogg 'could not imagine' the purpose (s3) and never names it. Fogg only says 'Perhaps' (s14), so 'sure reason' is wrong. Camerfield is named as a champion (s15) but does not speak. The question fits the skill because the reader must tell a character's guess apart from the narrator's account and from another character's reply. A reader might notice that the 'sure reason' wording in the Fogg choice sounds too strong, but it is not obviously wrong without reading the text."
+    "note": "The speech attribution identifies Fix as the speaker making the guess. He explicitly says the Alabama question is settled. Fogg's earlier uncertainty and later 'Perhaps' could tempt careless readers to attribute the suggestion to him. The item tests whose viewpoint is expressed, though it does not directly contrast a character's view with the author's."
    }
   ]
  },
@@ -570,10 +670,25 @@
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-015#0",
-   "choice": "Fix, who says he would not be surprised if it were",
-   "confidence": 0.6,
+   "choice": "Fix's own guess about the meeting's purpose.",
+   "confidence": 0.45,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-015#0",
+   "choice": "Fogg's own guess that he shares with Fix.",
+   "confidence": 0.8,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

@@ -475,7 +475,9 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "The horse wishes he could die to escape his suffering. The passage shows animal cruelty and distress, but no graphic injury or violence. There are no slurs, racial or ethnic depictions, or romance."
+   ]
   },
   "skills": [
    {
@@ -484,62 +486,159 @@
      "s7",
      "s10",
      "s15",
-     "s16"
+     "s16",
+     "s17"
     ],
-    "why": "The girl and the driver hold different views about the horse's strength, and each view is given in their own words."
+    "why": "The passage clearly attributes different views about the horse's strength to the driver and the young girl."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "How is the young girl's view of the horse different from the driver's view?",
-    "answer": "She thinks the horse is too weak for the load, but the driver thinks he is strong enough.",
+    "prompt": "Whose view is that the horse is strong enough to carry the passengers and all their luggage?",
+    "answer": "The cab driver's view",
     "lures": [
      [
-      "She thinks the horse is strong enough for the load, but the driver thinks he is too weak.",
-      "opposite"
+      "The driver and porter's shared view",
+      "scope"
      ],
      [
-      "She thinks the horse is weak, and the driver agrees but says he must work anyway.",
-      "half-right"
+      "The railway porter's view",
+      "reversed"
      ],
      [
-      "She thinks the cab is too small for the family, but the driver thinks it is big enough.",
-      "plausible"
+      "The girl's father's view",
+      "reversed"
      ]
     ],
     "evidence": [
-     "s7",
      "s10",
-     "s16"
+     "s15"
     ],
     "kind": "stated",
-    "explain": "The girl says the horse is 'very weak and worn up' (s7), while the driver says 'he's strong enough' (s10)."
+    "explain": "The driver says the horse is strong enough and could carry even more luggage."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is that the horse is strong enough to carry the passengers and all their luggage?",
+    "answer": "The cab driver's view",
+    "lures": [
+     [
+      "The young girl's view",
+      "reversed"
+     ],
+     [
+      "The railway porter's view",
+      "reversed"
+     ],
+     [
+      "The girl's father's view",
+      "reversed"
+     ]
+    ],
+    "evidence": [
+     "s10",
+     "s15"
+    ],
+    "kind": "stated",
+    "explain": "The driver says the horse is strong enough and could carry even more luggage."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The weary horse's own view",
+       "reversed"
+      ],
+      [
+       "All four passengers' shared view",
+       "scope"
+      ],
+      [
+       "The driver and porter's shared view",
+       "scope"
+      ],
+      [
+       "The driver and girl's shared view",
+       "scope"
+      ],
+      [
+       "The little boy's view",
+       "plausible"
+      ],
+      [
+       "The lady in the cab's view",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The weary horse's own view",
+     "The little boy's view",
+     "All four passengers' shared view",
+     "The young girl's view",
+     "The girl's father's view",
+     "The railway porter's view",
+     "The driver and porter's shared view",
+     "The driver and girl's shared view",
+     "The lady in the cab's view",
+     "The cab driver's view"
+    ],
+    "probs": [
+     0.01,
+     0.04,
+     0.03,
+     0.04,
+     0.06,
+     0.08,
+     0.18,
+     0.06,
+     0.04,
+     0.46
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "This passage is from Black Beauty. Its theme of an overworked horse and the wish to 'drop down dead' is serious but common in children's classics and suits ages 9 to 11.",
+  "appropriate": false,
+  "appropriateNote": "The question has one clear answer and suits the age group, but it does not test the named skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "She thinks the horse is too weak for the load, but the driver thinks he is strong enough.",
+    "choice": "The cab driver's view",
     "evidence": [
-     "s7",
+     "s9",
      "s10",
+     "s14",
      "s15"
     ],
     "oneAnswer": true,
@@ -547,19 +646,22 @@
     "skillOk": false,
     "lures": [
      {
-      "choice": "She thinks the cab is too small for the family, but the driver thinks it is big enough.",
-      "obviousWithoutReading": true
+      "choice": "The girl's father's view",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "She thinks the horse is strong enough for the load, but the driver thinks he is too weak.",
-      "obviousWithoutReading": false
+      "choice": "The railway porter's view",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "She thinks the horse is weak, and the driver agrees but says he must work anyway.",
-      "obviousWithoutReading": false
+      "choice": "The driver and porter's shared view",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only one answer is defensible. The girl says the horse 'is so very weak and worn up' (s7), and the driver says 'he's strong enough' (s10) and 'he can do it all right' (s15). Choice B is a good reversal lure. Choice C fails because the driver never agrees the horse is weak. Choice A is about the cab's size, but the question asks about the horse, so a reader can rule it out without the text. Consider replacing it with a horse-focused distractor. Skill mismatch: 'pov.author-vs-others' should contrast the author's or narrator's view (here the horse, Black Beauty) with other characters' views. This question only contrasts two other characters, the girl and the driver, so it tests comparing characters' viewpoints. To match the skill, ask how the narrator's view of his condition (s1, s15: 'I could feel the springs go down') compares with the driver's claim, or retag the skill."
+    "note": "The driver explicitly says the horse is strong enough and could carry more. The father asks whether the horse can manage; the porter suggests a second cab. Careless readers might mistake the father's willingness to proceed for the stated view, or confuse the porter with the driver during the luggage discussion. The question tests attribution of a character's opinion, not distinguishing the author's or narrator's view from others' views."
    }
   ]
  },
@@ -567,10 +669,25 @@
  "noPassage": [
   {
    "id": "black-beauty-t4-011#0",
-   "choice": "She thinks the horse is too weak for the load, but the driver thinks he is strong enough.",
-   "confidence": 0.55,
+   "choice": "The girl's father's view",
+   "confidence": 0.4,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "black-beauty-t4-011#0",
+   "choice": "The girl's father's view",
+   "confidence": 0.35,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

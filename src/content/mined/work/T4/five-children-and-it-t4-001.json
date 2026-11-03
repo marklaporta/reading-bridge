@@ -788,54 +788,150 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s1",
      "s2",
      "s3",
      "s5"
     ],
-    "why": "Cyril believes his foot is turning to stone, but the narrator tells the reader what really happened, so the two views can be compared."
+    "why": "Cyril's belief about his foot differs clearly from the author's explanation."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Cyril believes his foot is turning to stone. What does the narrator say is really true?",
-    "answer": "His foot had only gone to sleep from sitting on it.",
+    "prompt": "Which statement gives Cyril's view rather than the author's explanation?",
+    "answer": "His foot feels dead because he is turning to stone.",
     "lures": [
      [
-      "His foot really was turning to stone, just as he feared.",
-      "reported"
+      "His foot hurts because feeling is coming back to it.",
+      "true-irrelevant"
      ],
      [
-      "His foot was hurt when he sat down on something sharp.",
+      "Anthea decides she is not stone because she can feel pinching.",
+      "true-irrelevant"
+     ],
+     [
+      "His foot has gone numb because he is very frightened.",
       "plausible"
-     ],
-     [
-      "His foot felt dead because the others pinched it too hard.",
-      "word-match"
      ]
     ],
     "evidence": [
-     "s1",
      "s2",
+     "s3",
      "s5"
     ],
     "kind": "stated",
-    "explain": "Cyril says his foot is dead and turning to stone, but sentence 5 says it had only gone to sleep because he sat on it too long."
+    "explain": "Cyril says he is turning to stone, but the author explains that his foot had only gone to sleep."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Which statement gives Cyril's view rather than the author's explanation?",
+    "answer": "His foot feels dead because he is turning to stone.",
+    "lures": [
+     [
+      "His foot feels dead because he has sat on it.",
+      "close"
+     ],
+     [
+      "His foot hurts because feeling is coming back to it.",
+      "true-irrelevant"
+     ],
+     [
+      "His foot has gone numb because he is very frightened.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3",
+     "s5"
+    ],
+    "kind": "stated",
+    "explain": "Cyril says he is turning to stone, but the author explains that his foot had only gone to sleep."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The children fall asleep after feeling hungry, frightened, cross and tired.",
+       "true-irrelevant"
+      ],
+      [
+       "Anthea decides she is not stone because she can feel pinching.",
+       "true-irrelevant"
+      ],
+      [
+       "His foot goes numb because the pins and needles begin first.",
+       "reversed"
+      ],
+      [
+       "Anthea pinches the others because she cannot feel her own pinching.",
+       "reversed"
+      ],
+      [
+       "Anthea feels relieved, but she wishes Cyril still looked more beautiful.",
+       "half-right"
+      ],
+      [
+       "Robert suggests keeping Cyril's statue and hanging pretty garlands on it.",
+       "other-character"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Robert suggests keeping Cyril's statue and hanging pretty garlands on it.",
+     "His foot feels dead because he has sat on it.",
+     "His foot has gone numb because he is very frightened.",
+     "His foot goes numb because the pins and needles begin first.",
+     "The children fall asleep after feeling hungry, frightened, cross and tired.",
+     "Anthea feels relieved, but she wishes Cyril still looked more beautiful.",
+     "His foot feels dead because he is turning to stone.",
+     "His foot hurts because feeling is coming back to it.",
+     "Anthea decides she is not stone because she can feel pinching.",
+     "Anthea pinches the others because she cannot feel her own pinching."
+    ],
+    "probs": [
+     0.005,
+     0.015,
+     0.02,
+     0.005,
+     0.005,
+     0.005,
+     0.92,
+     0.01,
+     0.01,
+     0.005
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
@@ -843,9 +939,8 @@
   "questions": [
    {
     "n": 1,
-    "choice": "His foot had only gone to sleep from sitting on it.",
+    "choice": "His foot feels dead because he is turning to stone.",
     "evidence": [
-     "s1",
      "s2",
      "s3",
      "s5"
@@ -855,19 +950,22 @@
     "skillOk": true,
     "lures": [
      {
-      "choice": "His foot felt dead because the others pinched it too hard.",
-      "obviousWithoutReading": false
+      "choice": "His foot has gone numb because he is very frightened.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "His foot was hurt when he sat down on something sharp.",
-      "obviousWithoutReading": false
+      "choice": "His foot hurts because feeling is coming back to it.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "His foot really was turning to stone, just as he feared.",
-      "obviousWithoutReading": false
+      "choice": "Anthea decides she is not stone because she can feel pinching.",
+      "obviousWithoutReading": true,
+      "temptingWithText": false
      }
     ],
-    "note": "Sentences s1 to s3 give Cyril's belief, and s5 gives the narrator's account: his foot 'had only gone to sleep through his sitting too long with it under him.' That contrast is exactly what the skill targets. The pinching lure works well because Anthea does pinch the others later (s14), but that happens after they wake, not to Cyril's foot. The 'really was turning to stone' lure is slightly hinted against by the word 'really' in the question, but it is not absurd. The correct choice is a close paraphrase of s5. It is clear for this age group."
+    "note": "Cyril believes he is turning to stone; the narrator explains that his foot has gone to sleep. This tests the intended distinction using accessible wording. The Anthea distractor is weak because it explicitly identifies another character's view."
    }
   ]
  },
@@ -875,10 +973,25 @@
  "noPassage": [
   {
    "id": "five-children-and-it-t4-001#0",
-   "choice": "His foot had only gone to sleep from sitting on it.",
-   "confidence": 0.85,
+   "choice": "His foot feels dead because he is turning to stone.",
+   "confidence": 0.9,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "five-children-and-it-t4-001#0",
+   "choice": "His foot feels dead because he is turning to stone.",
+   "confidence": 0.8,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

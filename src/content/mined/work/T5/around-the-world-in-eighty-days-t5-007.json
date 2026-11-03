@@ -491,91 +491,196 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "The passage includes a threatened human sacrifice and suspense about a rescue, but no graphic violence. It contains no romance or explicit racial or ethnic slurs."
+   ]
   },
   "skills": [
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s8",
-     "s10",
-     "s11"
+     "s14",
+     "s15",
+     "s16",
+     "s17"
     ],
-    "why": "Sentence 11 gives a judgment about Fogg's possible plan, and the surrounding sentences show it is Sir Francis's view, not Fogg's."
+    "why": "The passage clearly attributes the view that an idea is worth trying to Passepartout."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Sentence 11 says a sudden rush to save the young woman \"would be utter folly.\" Whose view is this?",
-    "answer": "Sir Francis, who doubts that Fogg would try such a plan",
+    "prompt": "Whose view is expressed by “Why not, after all?” and “perhaps the only one” in sentences 16–17?",
+    "answer": "Passepartout’s view as he considers his idea.",
     "lures": [
      [
-      "Fogg, who thinks the plan is too risky to try",
-      "reversed"
+      "Passepartout’s view as he repeats a plan Fogg explained.",
+      "half-right"
      ],
      [
-      "Passepartout, who calls his own idea folly from the tree",
-      "word-match"
+      "The whole group’s view as they agree on a rescue.",
+      "scope"
      ],
      [
-      "The guide, who wants everyone to go away at once",
-      "other-character"
+      "The narrator’s view as he judges the situation.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "s8",
-     "s10",
-     "s11"
+     "s14",
+     "s15",
+     "s16",
+     "s17"
     ],
-    "kind": "inferred",
-    "explain": "Sentences 8 to 10 show Sir Francis wondering about Fogg's plan, so the judgment in sentence 11 is his."
+    "kind": "stated",
+    "explain": "The passage says Passepartout is speaking to himself before giving these thoughts."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view is expressed by “Why not, after all?” and “perhaps the only one” in sentences 16–17?",
+    "answer": "Passepartout’s view as he considers his idea.",
+    "lures": [
+     [
+      "The narrator’s view as he judges the situation.",
+      "plausible"
+     ],
+     [
+      "Fogg’s view as he explains his own plan.",
+      "plausible"
+     ],
+     [
+      "Sir Francis’s view as he considers a rescue.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s14",
+     "s15",
+     "s16",
+     "s17"
+    ],
+    "kind": "stated",
+    "explain": "The passage says Passepartout is speaking to himself before giving these thoughts."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The guide’s view as he urges them to leave.",
+       "reversed"
+      ],
+      [
+       "The whole group’s view as they agree on a rescue.",
+       "scope"
+      ],
+      [
+       "Passepartout’s view as he repeats a plan Fogg explained.",
+       "half-right"
+      ],
+      [
+       "Passepartout’s view as he decides to abandon his idea.",
+       "half-right"
+      ],
+      [
+       "Fogg’s view as he states his deadline for reaching Allahabad.",
+       "true-irrelevant"
+      ],
+      [
+       "The executioners’ view as they consider a possible rescue.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The executioners’ view as they consider a possible rescue.",
+     "Sir Francis’s view as he considers a rescue.",
+     "The whole group’s view as they agree on a rescue.",
+     "The narrator’s view as he judges the situation.",
+     "The guide’s view as he urges them to leave.",
+     "Fogg’s view as he states his deadline for reaching Allahabad.",
+     "Passepartout’s view as he decides to abandon his idea.",
+     "Fogg’s view as he explains his own plan.",
+     "Passepartout’s view as he considers his idea.",
+     "Passepartout’s view as he repeats a plan Fogg explained."
+    ],
+    "probs": [
+     0.005,
+     0.035,
+     0.015,
+     0.07,
+     0.005,
+     0.005,
+     0.015,
+     0.025,
+     0.8,
+     0.025
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one text-supported answer and is suitable for readers aged 11–14.",
   "questions": [
    {
     "n": 1,
-    "choice": "Sir Francis, who doubts that Fogg would try such a plan",
+    "choice": "Passepartout’s view as he considers his idea.",
     "evidence": [
-     "s8",
-     "s9",
-     "s10",
-     "s11"
+     "s14",
+     "s15",
+     "s16",
+     "s17"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Passepartout, who calls his own idea folly from the tree",
-      "obviousWithoutReading": false
+      "choice": "The whole group’s view as they agree on a rescue.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The guide, who wants everyone to go away at once",
-      "obviousWithoutReading": false
+      "choice": "The narrator’s view as he judges the situation.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Fogg, who thinks the plan is too risky to try",
-      "obviousWithoutReading": false
+      "choice": "Passepartout’s view as he repeats a plan Fogg explained.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Sentence 11 has no speech marks, but it continues Sir Francis's private questions about Fogg from s8–s10, so the view is his. The clause 'it was hard to admit that Fogg was such a fool' (s11) supports 'doubts that Fogg would try such a plan.' The Passepartout lure works well because he also says 'What folly!' (s15), but about his own separate idea, and it comes later. Fogg's 'Stop' and 'I am only due at Allahabad tomorrow' (s3–s4) show he does not want to give up, so the Fogg choice is wrong. The guide only echoes the call to leave (s2) and does not judge a rescue plan. This is a good test of telling a character's unspoken thoughts apart from the narrator and from other characters."
+    "note": "Sentences 14–15 identify Passepartout as considering an idea and speaking to himself; sentences 16–17 continue his thoughts. The question tests distinguishing a character’s view from the narrator’s. Careless readers could confuse the group’s involvement with agreement, narration with a character’s thoughts, or the earlier speculation about Fogg’s intentions with an explained plan."
    }
   ]
  },
@@ -583,10 +688,25 @@
  "noPassage": [
   {
    "id": "around-the-world-in-eighty-days-t5-007#0",
-   "choice": "The guide, who wants everyone to go away at once",
-   "confidence": 0.25,
+   "choice": "Passepartout’s view as he considers his idea.",
+   "confidence": 0.85,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "around-the-world-in-eighty-days-t5-007#0",
+   "choice": "Passepartout’s view as he considers his idea.",
+   "confidence": 0.89,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

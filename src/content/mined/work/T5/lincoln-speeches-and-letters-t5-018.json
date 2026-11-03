@@ -499,87 +499,180 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s1",
      "s2",
-     "s3",
-     "s5"
+     "s3"
     ],
-    "why": "The passage reports what 'all' profess in s1, then the author gives his own, different view in s3 and s5."
+    "why": "The words \"I think not\" clearly identify the author's own judgment."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "Which statement shows the author's own view, rather than the view of the people he describes?",
-    "answer": "No right plainly written in the Constitution has actually been denied to anyone.",
+    "prompt": "Whose judgment is expressed when the passage says that no plainly written constitutional right has been denied?",
+    "answer": "The author who is presenting the argument",
     "lures": [
      [
-      "People will stay in the Union only if all of their constitutional rights are kept.",
-      "reported"
+      "The political parties described as unwilling to deny rights",
+      "true-irrelevant"
      ],
      [
-      "The Constitution ought to give a clear answer to every question that comes up.",
-      "opposite"
+      "The people professing contentment if constitutional rights are maintained",
+      "true-irrelevant"
      ],
      [
-      "The national government alone should decide whether fugitives from labour are surrendered.",
-      "plausible"
+      "The author repeating a judgment expressly stated in the Constitution",
+      "half-right"
      ]
     ],
     "evidence": [
-     "s1",
      "s2",
-     "s3",
-     "s5"
+     "s3"
     ],
     "kind": "stated",
-    "explain": "In s1 'all profess' a condition for staying in the Union, but in s3 the author answers 'I think not' to the idea that a written right was denied."
+    "explain": "The author answers his own question about denied rights with \"I think not.\""
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose judgment is expressed when the passage says that no plainly written constitutional right has been denied?",
+    "answer": "The author who is presenting the argument",
+    "lures": [
+     [
+      "The majority that could deny minority rights",
+      "plausible"
+     ],
+     [
+      "The minorities whose rights the Constitution protects",
+      "plausible"
+     ],
+     [
+      "The Congress mentioned in questions about slavery",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "The author answers his own question about denied rights with \"I think not.\""
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The political parties described as unwilling to deny rights",
+       "true-irrelevant"
+      ],
+      [
+       "The national authorities mentioned as possibly surrendering fugitives",
+       "true-irrelevant"
+      ],
+      [
+       "The people professing contentment if constitutional rights are maintained",
+       "true-irrelevant"
+      ],
+      [
+       "The author speaking only about rights in the Territories",
+       "scope"
+      ],
+      [
+       "The author repeating a judgment expressly stated in the Constitution",
+       "half-right"
+      ],
+      [
+       "The Constitution's framers explaining their intentions for minority protections",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The political parties described as unwilling to deny rights",
+     "The author who is presenting the argument",
+     "The author speaking only about rights in the Territories",
+     "The minorities whose rights the Constitution protects",
+     "The author repeating a judgment expressly stated in the Constitution",
+     "The Congress mentioned in questions about slavery",
+     "The people professing contentment if constitutional rights are maintained",
+     "The Constitution's framers explaining their intentions for minority protections",
+     "The national authorities mentioned as possibly surrendering fugitives",
+     "The majority that could deny minority rights"
+    ],
+    "probs": [
+     0.025,
+     0.87,
+     0.012,
+     0.012,
+     0.018,
+     0.008,
+     0.022,
+     0.012,
+     0.006,
+     0.015
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one clear answer and suits the stated age range and skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "No right plainly written in the Constitution has actually been denied to anyone.",
+    "choice": "The author who is presenting the argument",
     "evidence": [
      "s2",
-     "s3",
-     "s4",
-     "s5"
+     "s3"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The Constitution ought to give a clear answer to every question that comes up.",
-      "obviousWithoutReading": false
+      "choice": "The political parties described as unwilling to deny rights",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "People will stay in the Union only if all of their constitutional rights are kept.",
-      "obviousWithoutReading": false
+      "choice": "The author repeating a judgment expressly stated in the Constitution",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The national government alone should decide whether fugitives from labour are surrendered.",
-      "obviousWithoutReading": false
+      "choice": "The people professing contentment if constitutional rights are maintained",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key is the author's own claim in s2-s5 ('I think not'). The choice about staying in the Union restates s1, which the author reports as what others 'profess', so it is the right contrast lure for this skill. The choice about every question contradicts s9-s10. The choice about the national government contradicts s11-s12, which say the Constitution does not answer this. 'Fugitives from labour' is copied from the text and may need a gloss for younger readers, but it does not affect the answer."
+    "note": "“I think not” explicitly identifies the judgment as the author's. The question tests attribution of a viewpoint. Careless readers could confuse that judgment with the parties discussed in s4, the constitutional provisions mentioned throughout, or the people's conditional contentment in s1."
    }
   ]
  },
@@ -587,10 +680,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-018#0",
-   "choice": "No right plainly written in the Constitution has actually been denied to anyone.",
-   "confidence": 0.6,
+   "choice": "The author who is presenting the argument",
+   "confidence": 0.98,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-018#0",
+   "choice": "The author who is presenting the argument",
+   "confidence": 0.99,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

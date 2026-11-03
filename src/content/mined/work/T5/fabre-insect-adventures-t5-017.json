@@ -493,7 +493,9 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Animal cruelty includes crushing Snails and a Frog described as flayed and mounted on a stick for bait. The Frog description is briefly graphic and may upset sensitive readers. There are no slurs, racial or ethnic depictions, romance, or sustained frightening scenes."
+   ]
   },
   "skills": [
    {
@@ -502,27 +504,75 @@
      "s2",
      "s3",
      "s4",
+     "s5",
      "s6"
     ],
-    "why": "The narrator describes the master's snail-killing outing and then gives his own different feelings about the snails, so a question can contrast the two views."
+    "why": "The author's admiration for the Snails contrasts with the master's instruction to kill them."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the narrator's view of the Snails differ from the view of the master who takes the class to kill them?",
-    "answer": "The master wants them killed, but the narrator thinks they are pretty.",
+    "prompt": "How does the author's attitude toward the Snails differ from the master's?",
+    "answer": "The author admires their beauty, while the master has the children kill them.",
     "lures": [
      [
-      "The narrator wants them killed, but the master thinks they are pretty.",
-      "reversed"
-     ],
-     [
-      "The master wants them killed, but the narrator is afraid of them.",
+      "The author admires their beauty, while the master encourages the children to preserve them.",
       "half-right"
      ],
      [
-      "The master thinks they are harmful, but the narrator is unsure why.",
+      "The author admires only yellow Snails, while the master has the children kill every color.",
+      "scope"
+     ],
+     [
+      "The author keeps the prettiest Snails, while the master wants them used as bait.",
+      "half-right"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3",
+     "s4",
+     "s5",
+     "s6"
+    ],
+    "kind": "inferred",
+    "explain": "The master takes the children to kill Snails, but the author hesitates and keeps the prettiest ones."
+   }
+  ]
+ },
+ "vocabPolicy": 1,
+ "graphVersion": 3,
+ "models": {
+  "writer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "medium"
+  },
+  "reviewer": {
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
+  }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author's attitude toward the Snails differ from the master's?",
+    "answer": "The author admires their beauty, while the master has the children kill them.",
+    "lures": [
+     [
+      "The master admires their beauty, while the author wants the children to kill them.",
+      "reversed"
+     ],
+     [
+      "The author prizes them as bait, while the master admires their dark spiral streaks.",
+      "plausible"
+     ],
+     [
+      "The author finds them frightening, while the master wants the children to study them.",
       "plausible"
      ]
     ],
@@ -530,55 +580,112 @@
      "s2",
      "s3",
      "s4",
+     "s5",
      "s6"
     ],
     "kind": "inferred",
-    "explain": "The master takes the pupils to kill the Snails, but the narrator hesitates, says 'They are so pretty!', and keeps the handsomest ones."
+    "explain": "The master takes the children to kill Snails, but the author hesitates and keeps the prettiest ones."
    }
-  ]
- },
- "vocabPolicy": 1,
- "graphVersion": 2,
- "models": {
-  "writer": {
-   "model": "sonnet",
-   "effort": "medium"
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The author admires their beauty, while the master encourages the children to preserve them.",
+       "half-right"
+      ],
+      [
+       "The author keeps the prettiest Snails, while the master wants them used as bait.",
+       "half-right"
+      ],
+      [
+       "The author admires every garden creature, while the master has the children kill them all.",
+       "scope"
+      ],
+      [
+       "The author admires only yellow Snails, while the master has the children kill every color.",
+       "scope"
+      ],
+      [
+       "The author gathers honey from flowers, while the master owns the field where haymaking occurs.",
+       "true-irrelevant"
+      ],
+      [
+       "The author considers them harmful to flowers, while the master considers them harmless garden visitors.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
   },
-  "reviewer": {
-   "model": "opus",
-   "effort": "medium"
-  }
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The author admires every garden creature, while the master has the children kill them all.",
+     "The author admires only yellow Snails, while the master has the children kill every color.",
+     "The author admires their beauty, while the master has the children kill them.",
+     "The master admires their beauty, while the author wants the children to kill them.",
+     "The author considers them harmful to flowers, while the master considers them harmless garden visitors.",
+     "The author keeps the prettiest Snails, while the master wants them used as bait.",
+     "The author finds them frightening, while the master wants the children to study them.",
+     "The author prizes them as bait, while the master admires their dark spiral streaks.",
+     "The author admires their beauty, while the master encourages the children to preserve them.",
+     "The author gathers honey from flowers, while the master owns the field where haymaking occurs."
+    ],
+    "probs": [
+     0.015,
+     0.025,
+     0.85,
+     0.015,
+     0.02,
+     0.02,
+     0.01,
+     0.01,
+     0.03,
+     0.005
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "Mild descriptions of killing snails and a flayed frog used as bait are part of the nature-study context and suit readers aged 11 to 14.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "The master wants them killed, but the narrator thinks they are pretty.",
+    "choice": "The author admires their beauty, while the master has the children kill them.",
     "evidence": [
      "s2",
-     "s3",
-     "s4"
+     "s4",
+     "s5",
+     "s6"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The narrator wants them killed, but the master thinks they are pretty.",
-      "obviousWithoutReading": true
+      "choice": "The author admires only yellow Snails, while the master has the children kill every color.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The master wants them killed, but the narrator is afraid of them.",
-      "obviousWithoutReading": false
+      "choice": "The author keeps the prettiest Snails, while the master wants them used as bait.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The master thinks they are harmful, but the narrator is unsure why.",
-      "obviousWithoutReading": false
+      "choice": "The author admires their beauty, while the master encourages the children to preserve them.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "Choice 2 can be ruled out from the stem alone, since the stem says the master takes the class to kill the Snails. Consider rewording that lure so it does not contradict the stem, for example: 'Both the master and the narrator think the Snails are pests.' Choice 4 is a good lure because it is never stated, but some readers may infer that the master sees the Snails as harmful to the box borders. That is acceptable, because the narrator's half of the choice is clearly unsupported."
+    "note": "The master's attitude is inferred from his instruction to kill the Snails. The first lure overemphasizes yellow in the color list; the second confuses the Snails with the Frog used as bait."
    }
   ]
  },
@@ -586,10 +693,25 @@
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-017#0",
-   "choice": "The master wants them killed, but the narrator thinks they are pretty.",
-   "confidence": 0.5,
+   "choice": "The author admires their beauty, while the master has the children kill them.",
+   "confidence": 0.65,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-017#0",
+   "choice": "The author admires their beauty, while the master has the children kill them.",
+   "confidence": 0.7,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

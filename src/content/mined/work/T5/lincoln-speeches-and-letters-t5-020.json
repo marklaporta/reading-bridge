@@ -484,7 +484,9 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "The passage discusses slavery and proposes moving freed people to South America; this racial depiction may need historical context. There are no slurs, graphic violence, romance, or frightening scenes."
+   ]
   },
   "skills": [
    {
@@ -493,79 +495,178 @@
      "s9",
      "s10"
     ],
-    "why": "The author describes General Hunter's view of his proclamation and contrasts it with his own, so a question can ask whose view a statement is or how the views differ."
+    "why": "Lincoln directly compares Hunter’s expectations for the proclamation with his own."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the author's view of General Hunter's proclamation differ from General Hunter's view?",
-    "answer": "Hunter expected more good and less harm from it than the author believed would follow.",
+    "prompt": "How did Hunter’s view of his proclamation differ from Lincoln’s view?",
+    "answer": "Hunter expected more good and less harm from it than Lincoln did.",
     "lures": [
      [
-      "Hunter thought men should stay enslaved, but the author wanted all men to be free.",
-      "opposite"
+      "Hunter issued a proclamation freeing people in certain States, and Lincoln rejected it.",
+      "true-irrelevant"
      ],
      [
-      "The author expected the proclamation to please everyone, but Hunter feared it would divide people.",
-      "reversed"
+      "Hunter and Lincoln shared the general wish that all people everywhere could be free.",
+      "true-irrelevant"
      ],
      [
-      "Hunter wanted to free people slowly, but the author wanted everyone freed at once.",
+      "Hunter thought it would please border States, while Lincoln thought it would anger them.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s8",
+     "s3",
      "s9",
      "s10"
     ],
     "kind": "stated",
-    "explain": "Sentence s10 says Hunter expected more good and less harm than the author could believe would follow, while s8 shows they share the wish for all to be free."
+    "explain": "Lincoln says Hunter expected more good and less harm from the proclamation than Lincoln believed would follow."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "Lincoln's 1862 appeal to border-state congressmen. Its discussion of emancipation and colonization is historically sensitive but suits grade 6-8 study of primary sources, ideally with teacher context.",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "Hunter expected more good and less harm from it than the author believed would follow.",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How did Hunter’s view of his proclamation differ from Lincoln’s view?",
+    "answer": "Hunter expected more good and less harm from it than Lincoln did.",
+    "lures": [
+     [
+      "Lincoln expected more good and less harm from it than Hunter did.",
+      "reversed"
+     ],
+     [
+      "Hunter wanted to free people gradually, while Lincoln wanted to free everyone immediately.",
+      "opposite"
+     ],
+     [
+      "Hunter thought it would please border States, while Lincoln thought it would anger them.",
+      "plausible"
+     ]
+    ],
     "evidence": [
+     "s3",
      "s9",
      "s10"
     ],
-    "oneAnswer": true,
+    "kind": "stated",
+    "explain": "Lincoln says Hunter expected more good and less harm from the proclamation than Lincoln believed would follow."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "Hunter and Lincoln shared the general wish that all people everywhere could be free.",
+       "true-irrelevant"
+      ],
+      [
+       "Hunter issued a proclamation freeing people in certain States, and Lincoln rejected it.",
+       "true-irrelevant"
+      ],
+      [
+       "Hunter expected good from the proclamation, while Lincoln believed it would cause no harm.",
+       "half-right"
+      ],
+      [
+       "Lincoln rejected immediate emancipation, while Hunter favored postponing freedom until Congress had adjourned.",
+       "half-right"
+      ],
+      [
+       "Hunter believed his proclamation freed people everywhere, while Lincoln thought it freed only some.",
+       "scope"
+      ],
+      [
+       "Hunter considered relocation necessary for his proclamation, while Lincoln expected freed people to stay.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "Hunter wanted to free people gradually, while Lincoln wanted to free everyone immediately.",
+     "Lincoln expected more good and less harm from it than Hunter did.",
+     "Hunter issued a proclamation freeing people in certain States, and Lincoln rejected it.",
+     "Hunter expected more good and less harm from it than Lincoln did.",
+     "Hunter and Lincoln shared the general wish that all people everywhere could be free.",
+     "Hunter considered relocation necessary for his proclamation, while Lincoln expected freed people to stay.",
+     "Lincoln rejected immediate emancipation, while Hunter favored postponing freedom until Congress had adjourned.",
+     "Hunter thought it would please border States, while Lincoln thought it would anger them.",
+     "Hunter believed his proclamation freed people everywhere, while Lincoln thought it freed only some.",
+     "Hunter expected good from the proclamation, while Lincoln believed it would cause no harm."
+    ],
+    "probs": [
+     0.005,
+     0.005,
+     0.09,
+     0.85,
+     0.01,
+     0.005,
+     0.005,
+     0.015,
+     0.005,
+     0.01
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": false,
+  "appropriateNote": "Two choices defensibly describe a difference between Hunter’s and Lincoln’s views.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "Hunter expected more good and less harm from it than Lincoln did.",
+    "evidence": [
+     "s10"
+    ],
+    "oneAnswer": false,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "Hunter thought men should stay enslaved, but the author wanted all men to be free.",
-      "obviousWithoutReading": false
+      "choice": "Hunter issued a proclamation freeing people in certain States, and Lincoln rejected it.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Hunter wanted to free people slowly, but the author wanted everyone freed at once.",
-      "obviousWithoutReading": false
+      "choice": "Hunter and Lincoln shared the general wish that all people everywhere could be free.",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
      },
      {
-      "choice": "The author expected the proclamation to please everyone, but Hunter feared it would divide people.",
-      "obviousWithoutReading": false
+      "choice": "Hunter thought it would please border States, while Lincoln thought it would anger them.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "Only the key is supported (s10). A is contradicted by s8: they shared the wish that all men could be free. B reverses the facts: Hunter freed people at once (s9), and the author favors gradual emancipation (s3). D is contradicted because the author repudiated the proclamation (s9), and it was his repudiation, not the proclamation, that caused division (s5, s11). One weakness: the key copies s10 almost word for word ('more good and less harm'), so a reader could match words instead of understanding the contrast. Consider paraphrasing it, e.g., 'Hunter thought the proclamation would help more than hurt, but the author doubted it would work out that well.'"
+    "note": "The selected answer states the difference most precisely, but the first choice also conveys opposing positions and is supported by s9. The third choice describes agreement rather than a difference, although s8 supports it. The fourth could attract readers who connect the border States in s2 with the dissatisfaction in s11, but the text does not attribute those predictions to either man. Ask specifically how their expectations about the proclamation’s effects differed to distinguish the intended answer."
    }
   ]
  },
@@ -573,10 +674,25 @@
  "noPassage": [
   {
    "id": "lincoln-speeches-and-letters-t5-020#0",
-   "choice": "Hunter expected more good and less harm from it than the author believed would follow.",
-   "confidence": 0.5,
+   "choice": "Hunter expected more good and less harm from it than Lincoln did.",
+   "confidence": 0.94,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "lincoln-speeches-and-letters-t5-020#0",
+   "choice": "Hunter expected more good and less harm from it than Lincoln did.",
+   "confidence": 0.98,
+   "basis": "recall",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }

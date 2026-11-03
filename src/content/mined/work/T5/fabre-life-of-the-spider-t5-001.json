@@ -522,95 +522,211 @@
    {
     "skill": "pov.author-vs-others@T5",
     "evidence": [
-     "s12",
-     "s14"
+     "s4",
+     "s5",
+     "s7"
     ],
-    "why": "The author gives his own reasoning and sets it against the idea that the poison alone causes the quick death."
+    "why": "The author describes his own handling and observation of the dead Bumble-bees, clearly supporting a question about firsthand evidence."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "The author considers the idea that the Spider's poison alone kills the Bumble-bee so quickly. What is his own view of this idea?",
-    "answer": "The spot the Spider bites matters more than how strong her poison is.",
+    "prompt": "Which description best explains where the author's account of the Bumble-bees' sudden deaths comes from?",
+    "answer": "His firsthand experience of pulling dead bees from the spider's hole.",
     "lures": [
      [
-      "How strong her poison is matters more than the spot she bites.",
-      "reversed"
+      "His firsthand experience of removing bees before their buzzing had stopped.",
+      "half-right"
      ],
      [
-      "The Spider wins because her fangs are far stronger than the Bee's dart.",
-      "plausible"
+      "His firsthand experience of finding dead bees after hours in the hole.",
+      "half-right"
      ],
      [
-      "The Spider's poison works slowly, as the rattlesnake's poison does.",
-      "word-match"
+      "His firsthand experience of watching the spider bite bees outside its hole.",
+      "close"
      ]
     ],
     "evidence": [
-     "s12",
-     "s13",
-     "s14"
+     "s4",
+     "s5",
+     "s7"
     ],
     "kind": "stated",
-    "explain": "In s12 and s14 the author doubts that poison alone explains the sudden death and points to the importance of the point attacked instead."
+    "explain": "The author says he uses forceps to remove the bees himself and observes their dead bodies."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Which description best explains where the author's account of the Bumble-bees' sudden deaths comes from?",
+    "answer": "His firsthand experience of pulling dead bees from the spider's hole.",
+    "lures": [
+     [
+      "His firsthand experience of watching the spider bite bees outside its hole.",
+      "close"
+     ],
+     [
+      "A secondhand account from other observers who removed bees from the hole.",
+      "plausible"
+     ],
+     [
+      "A secondhand account from written reports about spiders quickly killing large bees.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s5",
+     "s7"
+    ],
+    "kind": "stated",
+    "explain": "The author says he uses forceps to remove the bees himself and observes their dead bodies."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "His careful selection of large bumble-bees to compare the two animals' strength.",
+       "true-irrelevant"
+      ],
+      [
+       "His comparison of the bee's sting with the spider's formidable fangs.",
+       "true-irrelevant"
+      ],
+      [
+       "His firsthand experience of removing bees before their buzzing had stopped.",
+       "half-right"
+      ],
+      [
+       "His firsthand experience of finding dead bees after hours in the hole.",
+       "half-right"
+      ],
+      [
+       "His firsthand observations of how venomous animals generally kill their prey.",
+       "scope"
+      ],
+      [
+       "His examination of bite marks left on bees near their vital organs.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "His careful selection of large bumble-bees to compare the two animals' strength.",
+     "His firsthand experience of watching the spider bite bees outside its hole.",
+     "His firsthand experience of finding dead bees after hours in the hole.",
+     "His comparison of the bee's sting with the spider's formidable fangs.",
+     "His firsthand experience of pulling dead bees from the spider's hole.",
+     "His firsthand observations of how venomous animals generally kill their prey.",
+     "A secondhand account from written reports about spiders quickly killing large bees.",
+     "His examination of bite marks left on bees near their vital organs.",
+     "A secondhand account from other observers who removed bees from the hole.",
+     "His firsthand experience of removing bees before their buzzing had stopped."
+    ],
+    "probs": [
+     0.02,
+     0.08,
+     0.07,
+     0.02,
+     0.38,
+     0.02,
+     0.04,
+     0.03,
+     0.04,
+     0.3
+    ]
+   }
+  ],
+  "done": true
+ },
  "review": {
-  "appropriate": true,
-  "appropriateNote": "",
+  "appropriate": false,
+  "appropriateNote": "The question has one clear answer and suits the age group, but it does not test the named point-of-view skill.",
   "questions": [
    {
     "n": 1,
-    "choice": "The spot the Spider bites matters more than how strong her poison is.",
+    "choice": "His firsthand experience of pulling dead bees from the spider's hole.",
     "evidence": [
-     "s12",
-     "s13",
-     "s14"
+     "s3",
+     "s4",
+     "s7"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "The Spider wins because her fangs are far stronger than the Bee's dart.",
-      "obviousWithoutReading": false
+      "choice": "His firsthand experience of watching the spider bite bees outside its hole.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "How strong her poison is matters more than the spot she bites.",
-      "obviousWithoutReading": false
+      "choice": "His firsthand experience of finding dead bees after hours in the hole.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "The Spider's poison works slowly, as the rattlesnake's poison does.",
-      "obviousWithoutReading": false
+      "choice": "His firsthand experience of removing bees before their buzzing had stopped.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The answer is well supported. In s12 the author says he cannot believe the injection alone does it. In s14 he concludes the explanation lies in 'the vital importance of the point attacked... rather than to the virulence of the poison.' Each lure fails: s9 says the weapons are almost equal, choice B reverses s14, and s13 says the rattlesnake is slow while the Tarantula is not. On the skill, the view being tested is a possibility the author considers and rejects, not a view held by named others. That still fits author-vs-others well enough. Choices B and D are mirror images, which lets a test-taker narrow to two, but this is acceptable here."
+    "note": "All choices describe firsthand experience, so the question tests factual recall rather than distinguishing the author's perspective from others'. Careless readers could mistake the attack description for a witnessed event outside the hole, transfer the rattlesnake's 'hours' to the bees, or reverse the sequence of buzzing stopping and removal."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-life-of-the-spider-t5-001#0",
+   "choice": "His firsthand experience of pulling dead bees from the spider's hole.",
+   "confidence": 0.3,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-life-of-the-spider-t5-001#0",
-   "choice": "The spot the Spider bites matters more than how strong her poison is.",
-   "confidence": 0.7,
+   "choice": "His firsthand experience of pulling dead bees from the spider's hole.",
+   "confidence": 0.3,
+   "basis": "guess",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

@@ -508,7 +508,9 @@
  "writer": {
   "screen": {
    "ok": true,
-   "issues": []
+   "issues": [
+    "Two cats die, one from poisoning and one attributed to grief and old age. The passage includes distressing but non-graphic descriptions of death and a frightened cat. There are no slurs, racial or ethnic depictions, or romantic content."
+   ]
   },
   "skills": [
    {
@@ -517,26 +519,26 @@
      "s12",
      "s13"
     ],
-    "why": "The author gives a first view of the Cat (mad) and then corrects it, so the passage supports a question on how the author's views differ."
+    "why": "The narrator clearly identifies and corrects his own judgment about the Cat’s behavior."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "At first the author thought the Cat had gone mad. What did the author decide later?",
-    "answer": "He decided the Cat was only confused and frightened.",
+    "prompt": "Whose view is expressed in the statement that the old Cat was \"merely bewildered and frightened\"?",
+    "answer": "The narrator’s later judgment about the old Cat",
     "lures": [
      [
-      "He decided the Cat was angry at the carter.",
-      "plausible"
+      "The narrator’s revised judgment confirmed by the carter’s testimony",
+      "half-right"
      ],
      [
-      "He decided the Cat was sick from the long trip.",
-      "plausible"
+      "The narrator’s final explanation for the old Cat’s death",
+      "true-irrelevant"
      ],
      [
-      "He decided the Cat was calm but very tired.",
-      "opposite"
+      "The carter’s explanation of the old Cat’s behavior",
+      "plausible"
      ]
     ],
     "evidence": [
@@ -544,63 +546,177 @@
      "s13"
     ],
     "kind": "stated",
-    "explain": "The author says he thought the Cat mad, then says he was wrong because the Cat was merely bewildered and frightened."
+    "explain": "The narrator first thinks the Cat is mad, then says he was wrong and explains that the Cat was frightened."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "Whose view is expressed in the statement that the old Cat was \"merely bewildered and frightened\"?",
+    "answer": "The narrator’s later judgment about the old Cat",
+    "lures": [
+     [
+      "The carter’s explanation of the old Cat’s behavior",
+      "plausible"
+     ],
+     [
+      "The narrator’s first impression of the old Cat",
+      "close"
+     ],
+     [
+      "The family’s agreed view of the old Cat",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s12",
+     "s13"
+    ],
+    "kind": "stated",
+    "explain": "The narrator first thinks the Cat is mad, then says he was wrong and explains that the Cat was frightened."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The narrator’s uncertainty about what happened during the journey",
+       "true-irrelevant"
+      ],
+      [
+       "The narrator’s final explanation for the old Cat’s death",
+       "true-irrelevant"
+      ],
+      [
+       "The narrator’s general judgment about elderly cats changing homes",
+       "scope"
+      ],
+      [
+       "The narrator’s revised judgment confirmed by the carter’s testimony",
+       "half-right"
+      ],
+      [
+       "The narrator’s hesitation about whether the Cat would return",
+       "true-irrelevant"
+      ],
+      [
+       "The narrator’s prediction of the Cat’s feelings before traveling",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The narrator’s general judgment about elderly cats changing homes",
+     "The narrator’s hesitation about whether the Cat would return",
+     "The narrator’s uncertainty about what happened during the journey",
+     "The narrator’s revised judgment confirmed by the carter’s testimony",
+     "The family’s agreed view of the old Cat",
+     "The narrator’s prediction of the Cat’s feelings before traveling",
+     "The narrator’s final explanation for the old Cat’s death",
+     "The narrator’s later judgment about the old Cat",
+     "The carter’s explanation of the old Cat’s behavior",
+     "The narrator’s first impression of the old Cat"
+    ],
+    "probs": [
+     0.025,
+     0.015,
+     0.025,
+     0.23,
+     0.025,
+     0.02,
+     0.04,
+     0.34,
+     0.18,
+     0.1
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "The passage includes a poisoned cat and an old cat dying of grief. These are sad but not graphic, so they suit ages 11 to 14. The older wording ('stiff and stark', 'venture to say', 'former haunts') is understandable in context.",
+  "appropriateNote": "",
   "questions": [
    {
     "n": 1,
-    "choice": "He decided the Cat was only confused and frightened.",
+    "choice": "The narrator’s later judgment about the old Cat",
     "evidence": [
      "s12",
      "s13"
     ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": false,
+    "skillOk": true,
     "lures": [
      {
-      "choice": "He decided the Cat was calm but very tired.",
-      "obviousWithoutReading": false
+      "choice": "The narrator’s revised judgment confirmed by the carter’s testimony",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He decided the Cat was sick from the long trip.",
-      "obviousWithoutReading": false
+      "choice": "The narrator’s final explanation for the old Cat’s death",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He decided the Cat was angry at the carter.",
-      "obviousWithoutReading": false
+      "choice": "The carter’s explanation of the old Cat’s behavior",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "s13 says outright 'he was merely bewildered and frightened', so the key is clear. 'Confused' is a fair paraphrase of 'bewildered'. 'Calm but very tired' contradicts s11 ('scratching and spitting'). 'Sick from the long trip' and 'angry at the carter' draw on details the author only wonders about in s14–s15 and leaves unanswered in s16, so neither can be defended. Each lure is believable without reading the text. Skill mismatch: the question tests how the author's own view changed over time (a first impression he later corrected). It does not ask the reader to tell the author's viewpoint apart from other people's, and no other character's view appears in this part of the text. It would fit a skill like 'narrator revises judgment' or a literal-recall or inference skill better. To test author-vs-others, the question could contrast the author's view with that of the unknown poisoner (s4–s6) or the carter."
+    "note": "“I was wrong” explicitly introduces the narrator’s revised judgment. No carter testimony is given. The death is explained separately as resulting from grief and old age. The distractors invite overlooking the unsupported testimony, confusing behavior with cause of death, or attributing the judgment to the person who transported the Cat."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-005#0",
+   "choice": "The narrator’s later judgment about the old Cat",
+   "confidence": 0.45,
+   "basis": "wording",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-005#0",
-   "choice": "He decided the Cat was only confused and frightened.",
-   "confidence": 0.6,
+   "choice": "The narrator’s later judgment about the old Cat",
+   "confidence": 0.4,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

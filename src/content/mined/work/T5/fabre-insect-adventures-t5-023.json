@@ -504,25 +504,25 @@
      "s2",
      "s3"
     ],
-    "why": "The author's first-person 'I find her settled on a privet' shows a firsthand account, so a question can ask whether his knowledge is firsthand or secondhand."
+    "why": "The author presents a firsthand account of finding the spider and observing her nest."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T5",
-    "prompt": "How does the author know about the Crab-spider's nest on the privet?",
-    "answer": "He came across the spider and saw her nest himself",
+    "prompt": "How does the author present his knowledge of the spider’s nest?",
+    "answer": "As something he observes while watching the spider himself.",
     "lures": [
      [
-      "A gardener described the nest and spider to him",
-      "reported"
+      "As a silk pocket with a lid beneath a dome.",
+      "true-irrelevant"
      ],
      [
-      "He read about it in an older scientist's notes",
-      "plausible"
+      "As something he observes after the spider abandons her eggs.",
+      "half-right"
      ],
      [
-      "He learned of it from a nature guide's report",
+      "As something he discovers by opening the spider’s sealed pocket.",
       "plausible"
      ]
     ],
@@ -531,63 +531,178 @@
      "s3"
     ],
     "kind": "inferred",
-    "explain": "In s2 the author says 'I find her settled on a privet,' and s3 describes what he sees there, so this is his own firsthand account, not one passed on by others."
+    "explain": "The author says “I find her” and describes her nest, presenting himself as the observer."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
  },
- "review": {
-  "appropriate": true,
-  "appropriateNote": "",
-  "questions": [
+ "adv": {
+  "mode": "select",
+  "original": [
    {
-    "n": 1,
-    "choice": "He came across the spider and saw her nest himself",
+    "skill": "pov.author-vs-others@T5",
+    "prompt": "How does the author present his knowledge of the spider’s nest?",
+    "answer": "As something he observes while watching the spider himself.",
+    "lures": [
+     [
+      "As something another observer describes while showing him the nest.",
+      "plausible"
+     ],
+     [
+      "As something he learns by reading about the spider’s habits.",
+      "plausible"
+     ],
+     [
+      "As something local people report about spiders in the area.",
+      "plausible"
+     ]
+    ],
     "evidence": [
      "s2",
      "s3"
     ],
+    "kind": "inferred",
+    "explain": "The author says “I find her” and describes her nest, presenting himself as the observer."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "As a silk pocket with a lid beneath a dome.",
+       "true-irrelevant"
+      ],
+      [
+       "As a nesting pattern shared by every kind of spider.",
+       "scope"
+      ],
+      [
+       "As something he observes after the spider abandons her eggs.",
+       "half-right"
+      ],
+      [
+       "As something he watches while the spider feeds inside it.",
+       "half-right"
+      ],
+      [
+       "As something he reconstructs from scattered silk and faded flowers.",
+       "plausible"
+      ],
+      [
+       "As something he discovers by opening the spider’s sealed pocket.",
+       "plausible"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "As something local people report about spiders in the area.",
+     "As something he observes while watching the spider himself.",
+     "As something he learns by reading about the spider’s habits.",
+     "As something he discovers by opening the spider’s sealed pocket.",
+     "As something another observer describes while showing him the nest.",
+     "As something he reconstructs from scattered silk and faded flowers.",
+     "As something he watches while the spider feeds inside it.",
+     "As a silk pocket with a lid beneath a dome.",
+     "As a nesting pattern shared by every kind of spider.",
+     "As something he observes after the spider abandons her eggs."
+    ],
+    "probs": [
+     0.07,
+     0.44,
+     0.06,
+     0.13,
+     0.07,
+     0.035,
+     0.04,
+     0.075,
+     0.01,
+     0.07
+    ]
+   }
+  ],
+  "done": true
+ },
+ "review": {
+  "appropriate": false,
+  "appropriateNote": "The question has one best answer, but it does not clearly test the named skill, and one distractor answers a different kind of question.",
+  "questions": [
+   {
+    "n": 1,
+    "choice": "As something he observes while watching the spider himself.",
+    "evidence": [
+     "s2",
+     "s3",
+     "s9"
+    ],
     "oneAnswer": true,
     "levelOk": true,
-    "skillOk": true,
+    "skillOk": false,
     "lures": [
      {
-      "choice": "He read about it in an older scientist's notes",
-      "obviousWithoutReading": false
+      "choice": "As something he discovers by opening the spider’s sealed pocket.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "He learned of it from a nature guide's report",
-      "obviousWithoutReading": false
+      "choice": "As a silk pocket with a lid beneath a dome.",
+      "obviousWithoutReading": true,
+      "temptingWithText": true
      },
      {
-      "choice": "A gardener described the nest and spider to him",
-      "obviousWithoutReading": false
+      "choice": "As something he observes after the spider abandons her eggs.",
+      "obviousWithoutReading": false,
+      "temptingWithText": false
      }
     ],
-    "note": "In s2 the author writes in the first person ('I find her settled on a privet'), and s3 gives his own close description of the nest. The text never mentions notes, reports or other people, so only the key holds up. All three lures are plausible second-hand sources, so none can be ruled out without reading. The correct choice is somewhat longer and more specific ('saw her nest himself'), which is a mild giveaway but acceptable."
+    "note": "“I find her settled” establishes firsthand observation. The question tests the source of the author's knowledge rather than distinguishing his perspective from others'. The pocket description is accurate but describes the nest instead of how the author knows about it. A careless reader might confuse the access opening in s8 with opening the egg pocket. Abandonment conflicts with the spider's constant guarding."
    }
   ]
  },
  "done": true,
+ "noPassage2": [
+  {
+   "id": "fabre-insect-adventures-t5-023#0",
+   "choice": "As something he discovers by opening the spider’s sealed pocket.",
+   "confidence": 0.3,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "low"
+   }
+  }
+ ],
  "noPassage": [
   {
    "id": "fabre-insect-adventures-t5-023#0",
-   "choice": "He came across the spider and saw her nest himself",
-   "confidence": 0.6,
+   "choice": "As something he observes while watching the spider himself.",
+   "confidence": 0.4,
+   "basis": "wording",
    "model": {
-    "model": "sonnet",
-    "effort": "low"
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
    }
   }
  ]

@@ -576,85 +576,183 @@
    {
     "skill": "pov.author-vs-others@T4",
     "evidence": [
-     "s12",
-     "s14",
+     "s15",
      "s21",
      "s22"
     ],
-    "why": "The passage is mostly the doctor's spoken opinions, with a few narrator lines describing actions, so a reader can tell a character's view from what the narrator reports."
+    "why": "The passage clearly identifies whose view is expressed about Herr Sesemann's happiness."
    }
   ],
   "questions": [
    {
     "skill": "pov.author-vs-others@T4",
-    "prompt": "Which of these is the doctor's own opinion, not something the narrator simply tells us happened?",
-    "answer": "Herr Sesemann has less to be sad about than the doctor",
+    "prompt": "Whose view is expressed in the statement that Sesemann is \"not so greatly to be pitied\"?",
+    "answer": "The doctor's view, shared with Herr Sesemann.",
     "lures": [
      [
-      "Herr Sesemann listened to the doctor in sad and submissive silence",
-      "true-irrelevant"
+      "The author's view, shared directly with readers.",
+      "reversed"
      ],
      [
-      "Herr Sesemann suddenly jumped up when the doctor stopped talking",
-      "true-irrelevant"
+      "Herr Sesemann's view, shared with the doctor.",
+      "reversed"
      ],
      [
-      "The doctor shrugged his shoulders before he gave his answer",
-      "true-irrelevant"
+      "Both men's view, agreed on during their conversation.",
+      "scope"
      ]
     ],
     "evidence": [
-     "s12",
-     "s14",
+     "s15",
      "s21",
      "s22"
     ],
     "kind": "stated",
-    "explain": "The doctor says Sesemann is 'not so greatly to be pitied' and tells him to think of his own lonely house, which is his view; the other choices are actions the narrator describes."
+    "explain": "The doctor says Sesemann still has the happiness of being with his child, unlike the lonely doctor."
    }
   ]
  },
  "vocabPolicy": 1,
- "graphVersion": 2,
+ "graphVersion": 3,
  "models": {
   "writer": {
-   "model": "sonnet",
+   "engine": "codex",
+   "model": "gpt-6-astra",
    "effort": "medium"
   },
   "reviewer": {
-   "model": "opus",
-   "effort": "medium"
+   "engine": "codex",
+   "model": "gpt-6-astra",
+   "effort": "high"
   }
+ },
+ "adv": {
+  "mode": "select",
+  "original": [
+   {
+    "skill": "pov.author-vs-others@T4",
+    "prompt": "Whose view is expressed in the statement that Sesemann is \"not so greatly to be pitied\"?",
+    "answer": "The doctor's view, shared with Herr Sesemann.",
+    "lures": [
+     [
+      "The author's view, shared directly with readers.",
+      "reversed"
+     ],
+     [
+      "Herr Sesemann's view, shared with the doctor.",
+      "reversed"
+     ],
+     [
+      "Clara's view, shared with her father.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s15",
+     "s21",
+     "s22"
+    ],
+    "kind": "stated",
+    "explain": "The doctor says Sesemann still has the happiness of being with his child, unlike the lonely doctor."
+   }
+  ],
+  "rounds": [],
+  "candidates": {
+   "questions": [
+    {
+     "n": 1,
+     "more": [
+      [
+       "The doctor's view, explained directly to Clara.",
+       "half-right"
+      ],
+      [
+       "Both men's view, agreed on during their conversation.",
+       "scope"
+      ],
+      [
+       "The doctor's view that Clara needs careful treatment.",
+       "true-irrelevant"
+      ],
+      [
+       "Herr Sesemann's concern about Clara's chances of recovery.",
+       "true-irrelevant"
+      ],
+      [
+       "Clara's view, passed along by the doctor.",
+       "plausible"
+      ],
+      [
+       "The doctor's view of himself, shared with Sesemann.",
+       "reversed"
+      ]
+     ]
+    }
+   ]
+  },
+  "rank": [
+   {
+    "n": 1,
+    "options": [
+     "The author's view, shared directly with readers.",
+     "The doctor's view of himself, shared with Sesemann.",
+     "Herr Sesemann's view, shared with the doctor.",
+     "The doctor's view that Clara needs careful treatment.",
+     "The doctor's view, shared with Herr Sesemann.",
+     "The doctor's view, explained directly to Clara.",
+     "Both men's view, agreed on during their conversation.",
+     "Clara's view, passed along by the doctor.",
+     "Clara's view, shared with her father.",
+     "Herr Sesemann's concern about Clara's chances of recovery."
+    ],
+    "probs": [
+     0.06,
+     0.01,
+     0.035,
+     0.015,
+     0.82,
+     0.005,
+     0.025,
+     0.01,
+     0.005,
+     0.015
+    ]
+   }
+  ],
+  "done": true
  },
  "review": {
   "appropriate": true,
-  "appropriateNote": "",
+  "appropriateNote": "The question has one clear answer and is suitable for ages 9–11.",
   "questions": [
    {
     "n": 1,
-    "choice": "Herr Sesemann has less to be sad about than the doctor",
+    "choice": "The doctor's view, shared with Herr Sesemann.",
     "evidence": [
-     "s21",
-     "s22"
+     "s15",
+     "s21"
     ],
     "oneAnswer": true,
     "levelOk": true,
     "skillOk": true,
     "lures": [
      {
-      "choice": "The doctor shrugged his shoulders before he gave his answer",
-      "obviousWithoutReading": false
+      "choice": "The author's view, shared directly with readers.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Herr Sesemann suddenly jumped up when the doctor stopped talking",
-      "obviousWithoutReading": false
+      "choice": "Herr Sesemann's view, shared with the doctor.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      },
      {
-      "choice": "Herr Sesemann listened to the doctor in sad and submissive silence",
-      "obviousWithoutReading": false
+      "choice": "Both men's view, agreed on during their conversation.",
+      "obviousWithoutReading": false,
+      "temptingWithText": true
      }
     ],
-    "note": "The key is the doctor's own judgment (s21: 'you are not so greatly to be pitied'; s22: 'Think of my lonely house!'). The other three are things the narrator reports (s14, s12, s12). 'Submissive' is hard vocabulary for ages 9 to 11, but the lure is still wrong without knowing it. Because the key is the only choice phrased as a judgment, a test-savvy reader could guess it without reading the text, but that follows from the skill being tested and is not a flaw in the lures."
+    "note": "Sentence s15 identifies the doctor as the speaker, and s21 continues his speech to Sesemann. The question tests distinguishing a character's expressed view from the author's. Careless readers might attribute the judgment to the author, confuse the person addressed with the speaker, or mistake Sesemann's earlier submissive silence for agreement."
    }
   ]
  },
@@ -662,10 +760,25 @@
  "noPassage": [
   {
    "id": "heidi-t4-002#0",
-   "choice": "Herr Sesemann has less to be sad about than the doctor",
-   "confidence": 0.6,
+   "choice": "The author's view, shared directly with readers.",
+   "confidence": 0.78,
+   "basis": "recall",
    "model": {
-    "model": "sonnet",
+    "engine": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+   }
+  }
+ ],
+ "noPassage2": [
+  {
+   "id": "heidi-t4-002#0",
+   "choice": "The doctor's view, shared with Herr Sesemann.",
+   "confidence": 0.55,
+   "basis": "guess",
+   "model": {
+    "engine": "codex",
+    "model": "gpt-6-astra",
     "effort": "low"
    }
   }
