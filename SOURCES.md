@@ -272,8 +272,10 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `mcguffey-first-reader-t1-014` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-015` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXVI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-022` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXXIX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t1-023` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXXIX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-030` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XLVII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-033` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t1-039` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LXII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `adventures-of-johnny-chuck-t1-001` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | IV. JOHNNY CHUCK FINDS OUT WHO THE SWEET SINGERS ARE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-johnny-chuck-t1-005` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | VII. JOHNNY'S FIRST ADVENTURE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-johnny-chuck-t1-008` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | IX. ANOTHER STRANGE CHUCK | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | modern spelling: any one → anyone |
@@ -281,22 +283,30 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `adventures-of-johnny-chuck-t1-016` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | XIII. POLLY AND JOHNNY CHUCK GO HOUSE HUNTING | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-johnny-chuck-t1-018` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | XVI. SAMMY JAY PLANS MISCHIEF | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-johnny-chuck-t1-019` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | XVIII. FARMER BROWN'S BOY MAKES A DISCOVERY | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
+| `adventures-of-johnny-chuck-t1-020` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | XVIII. FARMER BROWN'S BOY MAKES A DISCOVERY | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-peter-cottontail-t1-001` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | III. THERE'S NOTHING LIKE THE OLD NAME AFTER ALL | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
+| `adventures-of-peter-cottontail-t1-002` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | IV. PETER RABBIT FOOLS JIMMY SKUNK | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
+| `adventures-of-peter-cottontail-t1-004` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | V. REDDY POX GETS INTO TROUBLE | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-peter-cottontail-t1-006` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | IX. REDDY FOX GETS A SCARE | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-peter-cottontail-t1-008` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XII. THE PLOT OF TWO SCAMPS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
+| `adventures-of-peter-cottontail-t1-010` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XIII. REDDY FOX COMES TO LIFE | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
+| `adventures-of-peter-cottontail-t1-011` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XV. JOHNNY CHUCK HELPS PETER | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-peter-cottontail-t1-012` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XVIII. JOHNNY CHUCK PREPARES FOR WINTER | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-peter-cottontail-t1-014` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XXII. UNC' BILLY POSSUM EXPLAINS THINGS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-peter-cottontail-t1-016` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XXII. UNC' BILLY POSSUM EXPLAINS THINGS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-reddy-fox-t1-001` | T1 | *The Adventures of Reddy Fox*, Thornton W. Burgess | II. Granny Shows Reddy a Trick | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
 | `adventures-of-reddy-fox-t1-005` | T1 | *The Adventures of Reddy Fox*, Thornton W. Burgess | XV. Reddy Fox Has a Visitor | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
+| `adventures-of-reddy-fox-t1-006` | T1 | *The Adventures of Reddy Fox*, Thornton W. Burgess | XVI. Unc' Billy Possum Visits the Smiling Pool | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
 | `adventures-of-reddy-fox-t1-008` | T1 | *The Adventures of Reddy Fox*, Thornton W. Burgess | XX. Old Granny Fox Makes a Mistake | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
 | `adventures-of-reddy-fox-t1-009` | T1 | *The Adventures of Reddy Fox*, Thornton W. Burgess | XXI. Reddy Fox Disobeys | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
 | `adventures-of-reddy-fox-t1-012` | T1 | *The Adventures of Reddy Fox*, Thornton W. Burgess | XXIV. Granny and Reddy Have To Move | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
 | `adventures-of-reddy-fox-t1-016` | T1 | *The Adventures of Reddy Fox*, Thornton W. Burgess | XXVI. Farmer Brown's Boy Works for Nothing | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
 | `aesop-for-children-t1-002` | T1 | *The Aesop for Children*, Aesop | THE DOG, THE COCK, AND THE FOX | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `aesop-for-children-t1-004` | T1 | *The Aesop for Children*, Aesop | THE LION AND THE ASS | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-007` | T1 | *The Aesop for Children*, Aesop | THE TWO GOATS | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-011` | T1 | *The Aesop for Children*, Aesop | THE MONKEY AND THE CAT | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-014` | T1 | *The Aesop for Children*, Aesop | THE FARMER AND THE CRANES | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `aesop-for-children-t1-015` | T1 | *The Aesop for Children*, Aesop | THE FARMER AND THE CRANES | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-018` | T1 | *The Aesop for Children*, Aesop | THE CAT AND THE BIRDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-022` | T1 | *The Aesop for Children*, Aesop | THE GOATHERD AND THE GOAT | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-025` | T1 | *The Aesop for Children*, Aesop | THE EAGLE AND THE KITE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
@@ -305,10 +315,12 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `blacky-the-crow-t1-003` | T1 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER III: Blacky Finds Out Who Owns The Eggs | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
 | `blacky-the-crow-t1-007` | T1 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER IV: The Cunning Of Blacky | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | modern spelling: any one → anyone |
 | `blacky-the-crow-t1-011` | T1 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER XI: Farmer Brown's Boy Is Tempted | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
+| `blacky-the-crow-t1-013` | T1 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER XII: A Tree-Top Battle | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
 | `blacky-the-crow-t1-014` | T1 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER XIII: Blacky Has A Change Of Heart | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
 | `blacky-the-crow-t1-018` | T1 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER XIX: Blacky Makes More Discoveries | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
 | `blacky-the-crow-t1-022` | T1 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER XXII: Blacky Goes Home Happy | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
 | `blacky-the-crow-t1-029` | T1 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER XXVII: The Hunter Gives Up | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
+| `blacky-the-crow-t1-034` | T1 | *Blacky the Crow*, Thornton W. Burgess | CHAPTER XXX: Blacky Screws Up His Courage | [Project Gutenberg](https://www.gutenberg.org/ebooks/4979) | none |
 | `burgess-animal-book-t1-001` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER II Peter and Jumper go to School | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | modern spelling: any one → anyone |
 | `burgess-animal-book-t1-012` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER VIII Whistler and Yap Yap | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
 | `burgess-animal-book-t1-015` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XII A Lumberman and Engineer | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
@@ -367,6 +379,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `mcguffey-third-reader-t1-041` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | LESSON LXIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | none |
 | `mother-west-winds-children-t1-001` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | DANNY MEADOW MOUSE LEARNS WHY HIS TAIL IS SHORT | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
 | `mother-west-winds-children-t1-005` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | REDDY FOX DISOBEYS | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
+| `mother-west-winds-children-t1-006` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | REDDY FOX DISOBEYS | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
 | `mother-west-winds-children-t1-009` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | GRANDFATHER FROG GETS EVEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
 | `mother-west-winds-children-t1-012` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | THE DISAPPOINTED BUSH | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
 | `mother-west-winds-children-t1-013` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | THE MERRY LITTLE BREEZES HAVE A BUSY DAY | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
@@ -376,6 +389,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `old-granny-fox-t1-009` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER IV Quacker The Duck Grows Curious | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-014` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER VIII What Farmer Brown’s Boy Did | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-017` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER IX Reddy Fox Hears About Granny Fox | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
+| `old-granny-fox-t1-023` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XIII Granny Fox Admits Growing Old | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-024` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XIII Granny Fox Admits Growing Old | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | modern spelling: every one → everyone |
 | `old-granny-fox-t1-030` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XV Reddy Fights A Battle | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-031` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XVI Reddy Is Made Truly Happy | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
@@ -383,6 +397,8 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `old-granny-fox-t1-035` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XX A Twice Stolen Dinner | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-granny-fox-t1-043` | T1 | *Old Granny Fox*, Thornton W. Burgess | CHAPTER XXV A Dinner For Two | [Project Gutenberg](https://www.gutenberg.org/ebooks/4980) | none |
 | `old-mother-west-wind-t1-002` | T1 | *Old Mother West Wind*, Thornton W. Burgess | CHAPTER III HOW REDDY FOX WAS SURPRISED | [Project Gutenberg](https://www.gutenberg.org/ebooks/2557) | none |
+| `old-mother-west-wind-t1-003` | T1 | *Old Mother West Wind*, Thornton W. Burgess | CHAPTER IV WHY JIMMY SKUNK WEARS STRIPES | [Project Gutenberg](https://www.gutenberg.org/ebooks/2557) | none |
+| `old-mother-west-wind-t1-004` | T1 | *Old Mother West Wind*, Thornton W. Burgess | CHAPTER IV WHY JIMMY SKUNK WEARS STRIPES | [Project Gutenberg](https://www.gutenberg.org/ebooks/2557) | none |
 | `winnie-the-pooh-t1-002` | T1 | *Winnie-the-Pooh*, A. A. Milne | IN WHICH PIGLET MEETS A HEFFALUMP | [Project Gutenberg](https://www.gutenberg.org/ebooks/67098) | none |
 | `mcguffey-eclectic-primer-t2-002` | T2 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXXV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t2-003` | T2 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XLV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
@@ -683,6 +699,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `a-little-princess-t5-024` | T5 | *A Little Princess*, Frances Hodgson Burnett | THE LITTLE GIRL IN THE ATTIC. | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
 | `a-little-princess-t5-025` | T5 | *A Little Princess*, Frances Hodgson Burnett | THE LITTLE GIRL IN THE ATTIC. | [Project Gutenberg](https://www.gutenberg.org/ebooks/146) | none |
 | `anne-of-green-gables-t5-002` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER III. Marilla Cuthbert Is Surprised | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
+| `anne-of-green-gables-t5-005` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER VII. Anne Says Her Prayers | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-007` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER IX. Mrs. Rachel Lynde Is Properly Horrified | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-009` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER X. Anne’s Apology | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
 | `anne-of-green-gables-t5-010` | T5 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER XII. A Solemn Vow and Promise | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
@@ -751,6 +768,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fabre-life-of-the-spider-t5-007` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER III: THE NARBONNE LYCOSA | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-008` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER IV: THE NARBONNE LYCOSA: THE BURROW | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-009` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER IV: THE NARBONNE LYCOSA: THE BURROW | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
+| `fabre-life-of-the-spider-t5-010` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER V: THE NARBONNE LYCOSA: THE FAMILY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-011` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER VI: THE NARBONNE LYCOSA: THE CLIMBING-INSTINCT | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-012` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER VII: THE SPIDERS' EXODUS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-015` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER IX: THE GARDEN SPIDERS: BUILDING THE WEB | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
@@ -761,6 +779,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fabre-life-of-the-spider-t5-020` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER XIII: THE GARDEN SPIDERS: PAIRING AND HUNTING | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | modern spelling: to-day → today |
 | `fabre-life-of-the-spider-t5-021` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER XIV: THE GARDEN SPIDERS: THE QUESTION OF PROPERTY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `fabre-life-of-the-spider-t5-024` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER XV: THE LABYRINTH SPIDER | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
+| `fabre-life-of-the-spider-t5-025` | T5 | *The Life of the Spider*, Jean-Henri Fabre | CHAPTER XVI: THE CLOTHO SPIDER | [Project Gutenberg](https://www.gutenberg.org/ebooks/1887) | none |
 | `jungle-book-t5-001` | T5 | *The Jungle Book*, Rudyard Kipling | THE JUNGLE BOOK | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
 | `jungle-book-t5-002` | T5 | *The Jungle Book*, Rudyard Kipling | THE JUNGLE BOOK | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | none |
 | `jungle-book-t5-005` | T5 | *The Jungle Book*, Rudyard Kipling | THAT HE SANG AT THE COUNCIL ROCK WHEN HE DANCED ON SHERE KHAN’S HIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/236) | modern spelling: to-day → today |
@@ -783,6 +802,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `kidnapped-t5-010` | T5 | *Kidnapped*, Robert Louis Stevenson | THE LOSS OF THE BRIG | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `kidnapped-t5-012` | T5 | *Kidnapped*, Robert Louis Stevenson | THE ISLET | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `kidnapped-t5-013` | T5 | *Kidnapped*, Robert Louis Stevenson | THE LAD WITH THE SILVER BUTTON: THROUGH THE ISLE OF MULL | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
+| `kidnapped-t5-014` | T5 | *Kidnapped*, Robert Louis Stevenson | THE LAD WITH THE SILVER BUTTON: THROUGH THE ISLE OF MULL | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `kidnapped-t5-015` | T5 | *Kidnapped*, Robert Louis Stevenson | THE DEATH OF THE RED FOX | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | none |
 | `kidnapped-t5-016` | T5 | *Kidnapped*, Robert Louis Stevenson | THE DEATH OF THE RED FOX | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | removed a bracketed note or footnote marker |
 | `kidnapped-t5-017` | T5 | *Kidnapped*, Robert Louis Stevenson | I TALK WITH ALAN IN THE WOOD OF LETTERMORE | [Project Gutenberg](https://www.gutenberg.org/ebooks/421) | modern spelling: any one → anyone |
@@ -864,6 +884,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `secret-garden-t5-016` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XX. “I SHALL LIVE FOREVER—AND EVER—AND EVER!” | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
 | `secret-garden-t5-017` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XX. “I SHALL LIVE FOREVER—AND EVER—AND EVER!” | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
 | `secret-garden-t5-018` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XXII. WHEN THE SUN WENT DOWN | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
+| `secret-garden-t5-019` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XXIII. MAGIC | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
 | `secret-garden-t5-020` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XXIV. “LET THEM LAUGH” | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
 | `secret-garden-t5-021` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XXIV. “LET THEM LAUGH” | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
 | `secret-garden-t5-025` | T5 | *The Secret Garden*, Frances Hodgson Burnett | CHAPTER XXVII. IN THE GARDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/113) | none |
@@ -918,6 +939,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `treasure-island-t5-015` | T5 | *Treasure Island*, Robert Louis Stevenson | XXI The Attack | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-016` | T5 | *Treasure Island*, Robert Louis Stevenson | XXI The Attack | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-017` | T5 | *Treasure Island*, Robert Louis Stevenson | XXIV The Cruise of the Coracle | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
+| `treasure-island-t5-018` | T5 | *Treasure Island*, Robert Louis Stevenson | XXV I Strike the Jolly Roger | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-019` | T5 | *Treasure Island*, Robert Louis Stevenson | XXVI Israel Hands | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-020` | T5 | *Treasure Island*, Robert Louis Stevenson | XXVII “Pieces of Eight” | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
 | `treasure-island-t5-021` | T5 | *Treasure Island*, Robert Louis Stevenson | XXVII “Pieces of Eight” | [Project Gutenberg](https://www.gutenberg.org/ebooks/120) | none |
