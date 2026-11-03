@@ -1,9 +1,10 @@
 // Grammar and punctuation (conventions strand) items: one real sentence from a mined
-// passage, one blank, four choices that differ only in grammar or punctuation, exactly
+// passage or corpus book, one blank, four choices that differ only in grammar or punctuation, exactly
 // one correct. Written and key-checked by headless Codex agents (codex exec), never by
 // the same agent: the verifier sees the choices in a fresh order without the key.
 //
 //   node scripts/grammar/pipeline.mjs . --candidates            # pick candidate sentences per node
+//   node scripts/grammar/pipeline.mjs . --candidates --top-up --corpus --nodes 'modifiers@T7'
 //   node scripts/grammar/pipeline.mjs . --generate [--nodes re] # writer agent, one per node
 //   node scripts/grammar/pipeline.mjs . --verify [--nodes re]   # verifier agent, one per node
 //   node scripts/grammar/pipeline.mjs . --build                 # code checks, src/content/grammar/bank.json
@@ -13,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { cleanSentence, corpusCandidates, sentenceKey, words } from './corpus.mjs';
 
 const repo = path.resolve(process.argv[2] ?? '.');
 const args = process.argv.slice(3);
@@ -51,7 +53,6 @@ const FEATURE = {
   // An opening describing phrase whose doer must come right after the comma.
   modifiers: (s) => /^((?!During|Morning|Evening|Nothing|Something|Notwithstanding|According|Speaking|Considering|Supposing|Granted|Indeed|Hundred|Garden|Children|Golden|Sudden|Often|Seven|Eleven|Heaven|Kitchen|Women)[A-Z][a-z]{2,}(ing|ed|en)|Having|Being|Like|Unlike|As an?|Once an?|Though|Although|While)\b[^,;:]{4,70}, (the |a |an |his |her |my |our |their )?[A-Za-z]+ /.test(s) && !/^(While|Though|Although) \w+ (was|is|were|had|did)\b/.test(s),
 };
-const words = (s) => s.split(/\s+/).filter(Boolean).length;
 const hash = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 function candidates() {
@@ -68,28 +69,53 @@ function candidates() {
       p.paragraphs.forEach((para, pi) =>
         para.forEach((s, si) => {
           // No dialogue (quotation punctuation is its own topic), no fragments or headings.
-          if (/["“”‘]|^[a-z]|[^.!?]$/.test(s) || /\[|\]|_|\*/.test(s)) return;
-          if (words(s) < lo || words(s) > (n.step === 'modifiers' ? hi + 10 : hi) || !FEATURE[n.step](s)) return;
+          if (!cleanSentence(s, lo, n.step === 'modifiers' ? hi + 10 : hi) || !FEATURE[n.step](s)) return;
           const prev = si > 0 ? para[si - 1] : undefined;
           pool.push({ id: `${p.id}/p${pi + 1}s${si + 1}`, passageId: p.id, book: p.title, author: p.author, chapter: p.chapter, sourceUrl: p.sourceUrl, context: prev && !/["“”]/.test(prev) && words(prev) <= hi ? prev : undefined, sentence: s });
         }),
       );
-    // A spread across books, in a fixed order (by hash) so reruns pick the same ones.
-    const byBook = new Map();
-    for (const c of pool.sort((a, b) => hash(a.id + n.id) - hash(b.id + n.id))) byBook.set(c.book, [...(byBook.get(c.book) ?? []), c]);
     const file = path.join(WORK, `${n.id}.json`);
     const w = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { node: n.id };
     // --top-up: fresh sentences only, for a second writer round on a node that came up short.
     // A top-up also skips sentences another node of the same step already made a question from.
-    const sibling = (id) => { const f = path.join(WORK, `${id}.json`); return fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, 'utf8')).writer?.items ?? []).map((it) => ({ id: it.cand })) : []; };
-    const used = new Set(flag('--top-up') ? [...(w.candidates ?? []), ...NODES.filter((x) => x.strand === n.strand && x.step === n.step && x.id !== n.id).flatMap((x) => sibling(x.id))].map((c) => c.id) : []);
-    for (const [b, list] of byBook) byBook.set(b, list.filter((c) => !used.has(c.id)));
+    const sibling = (id) => {
+      const f = path.join(WORK, `${id}.json`);
+      if (!fs.existsSync(f)) return [];
+      const other = JSON.parse(fs.readFileSync(f, 'utf8'));
+      const cands = new Map([...(other.candidates ?? []), ...(other.topup ?? [])].map((c) => [c.id, c]));
+      return (other.writer?.items ?? []).map((it) => cands.get(it.cand) ?? { id: it.cand });
+    };
+    const used = flag('--top-up') ? [...(w.candidates ?? []), ...(w.topup ?? []), ...NODES.filter((x) => x.strand === n.strand && x.step === n.step && x.id !== n.id).flatMap((x) => sibling(x.id))] : [];
+    const usedIds = new Set(used.map((c) => c.id));
+    const usedSentences = new Set(used.filter((c) => c.sentence).map((c) => sentenceKey(c.sentence)));
+    const fresh = () => {
+      const seen = new Set(usedSentences);
+      return pool.filter((c) => {
+        const key = sentenceKey(c.sentence);
+        if (usedIds.has(c.id) || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    };
+    const minedCount = pool.length;
+    if (flag('--corpus') && n.step === 'modifiers') {
+      // T7 starts with whole T6/T7 books; use T5 only if fresh supply is short.
+      pool.push(...corpusCandidates(repo, n.band === 'T7' ? ['T6', 'T7'] : [n.band], lo, hi + 10, hi));
+      if (n.band === 'T7' && fresh().length < 60) pool.push(...corpusCandidates(repo, ['T5'], lo, hi + 10, hi));
+    }
+    const eligible = fresh();
+    // A spread across books, in a fixed order (by hash) so the same inputs give the same picks.
+    const byBook = new Map();
+    for (const c of eligible.sort((a, b) => hash(a.id + n.id) - hash(b.id + n.id) || a.id.localeCompare(b.id))) {
+      if (!byBook.has(c.book)) byBook.set(c.book, []);
+      byBook.get(c.book).push(c);
+    }
     const picked = [];
     for (let k = 0; picked.length < 60 && k < 60; k++) for (const list of byBook.values()) if (list[k] && picked.length < 60) picked.push(list[k]);
     if (flag('--top-up')) w.topup = picked;
     else w.candidates = picked;
     fs.writeFileSync(file, JSON.stringify(w, null, 1) + '\n');
-    console.log(`${n.id}: ${pool.length} sentences, ${picked.length} candidates from ${byBook.size} books`);
+    console.log(`${n.id}: ${pool.length} sentences (${minedCount} mined, ${pool.length - minedCount} corpus), ${eligible.length} fresh unique sentences, ${picked.length} candidates from ${new Set(picked.map((c) => c.book)).size} books`);
   }
 }
 
@@ -285,7 +311,7 @@ function build() {
       const c = q.cand;
       const pid = `${q.id}-p`;
       const paragraph = [...(q.context ? [q.context] : []), q.text];
-      passages.push({ id: pid, band: n.band, book: c.book, title: c.book, author: c.author, chapter: c.chapter, sourceUrl: c.sourceUrl, minedFrom: c.passageId, paragraphs: [paragraph], words: words(paragraph.join(' ')) });
+      passages.push({ id: pid, band: n.band, book: c.book, title: c.book, author: c.author, chapter: c.chapter, sourceUrl: c.sourceUrl, minedFrom: c.passageId ?? c.id, paragraphs: [paragraph], words: words(paragraph.join(' ')) });
       items.push({
         id: q.id,
         passageId: pid,

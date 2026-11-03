@@ -80,9 +80,9 @@ Only **27/27** earns the saved “SAT ready” flag. A later module below that c
 
 ## Current served T7 counts
 
-Counts are after the existing screening, deduplication and availability gates. `central.theme@T7` (7 source questions), `conventions.modifiers@T7` (6), and `words.same-meaning@T7` (2) remain unavailable under the pre-existing minimum-eight gate; they do not block the module and are not represented as mastered.
+Counts are after the existing screening, deduplication and availability gates. `central.theme@T7` (7 source questions) and `words.same-meaning@T7` (2) remain unavailable under the pre-existing minimum-eight gate; they do not block the module and are not represented as mastered. `conventions.modifiers@T7` now opens with 13 items after its corpus top-up.
 
-**1546 items: 189 easy, 1092 medium, 265 hard; 31 skills; 17 confirmation fallbacks.**
+**1559 items: 191 easy, 1103 medium, 265 hard; 32 skills; 18 confirmation fallbacks.**
 
 | T7 skill | Easy | Medium | Hard | Confirmation fallback |
 |---|---:|---:|---:|---|
@@ -98,6 +98,7 @@ Counts are after the existing screening, deduplication and availability gates. `
 | conventions.commas@T7 | 0 | 11 | 0 | Yes: <5 hard |
 | conventions.complete-sentences@T7 | 9 | 16 | 0 | Yes: <5 hard |
 | conventions.joining-clauses@T7 | 0 | 13 | 0 | Yes: <5 hard |
+| conventions.modifiers@T7 | 2 | 11 | 0 | Yes: <5 hard |
 | conventions.possessives@T7 | 9 | 6 | 0 | Yes: <5 hard |
 | conventions.verb-forms@T7 | 20 | 1 | 0 | Yes: <5 hard |
 | details.cite-evidence@T7 | 11 | 23 | 1 | Yes: <5 hard |
