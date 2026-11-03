@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error: plain JS module used by the mining scripts
-import { choiceProblems, giveawayProblems, normSkill, trimTo, vocabPolicy, vocabProblems } from '../scripts/mine/checks.mjs';
+import { choiceProblems, giveawayProblems, normSkill, trimTo, vocabPolicy, vocabProblems, wordSenseProblems, wordSenseReviewProblems } from '../scripts/mine/checks.mjs';
 
 const q = (answer: string, lures: string[], extra: Record<string, unknown> = {}) => ({ skill: 'details.key-details@T4', prompt: 'Why does Tom leave home?', answer, lures: lures.map((l) => [l, 'plausible']), ...extra });
 
@@ -37,6 +37,76 @@ describe('mining checks', () => {
     expect(t.words).toBe(7);
     expect(t.trimmed).toBe(true);
     expect(trimTo(p, 100).paragraphs).toEqual(p.paragraphs);
+  });
+});
+
+describe('word senses', () => {
+  const passage = 'Robert will make him draw Bess and her doll in the cart.';
+  const draw = q('make a picture', ['pull the cart', 'wash the doll', 'ride in the cart'], { prompt: 'What will Robert make him do?' });
+  const judgement = (supported: string[]) => ({ wordSense: [draw.answer, ...draw.lures.map((l) => l[0])].map((choice) => ({ choice, supported: supported.includes(choice) })) });
+
+  it('catches the implicit draw/pull question even without draw in any choice or the prompt', () => {
+    expect(wordSenseProblems(passage, draw)).toContain('draw: pull / make a picture / take out');
+  });
+
+  it('finds a passage word in the key, a lure, the prompt, or an explicit word target', () => {
+    for (const extra of [{ answer: 'bank' }, { lures: [['bank', 'plausible']] }, { prompt: 'What does bank mean?' }, { word: 'bank' }]) {
+      expect(wordSenseProblems('A rabbit sat on the bank.', q('a rabbit', ['a cat', 'a dog', 'a rat'], extra)).join(' ')).toMatch(/bank:/);
+    }
+  });
+
+  it.each([
+    ['He drew the cart.', 'draw'], ['The rope was drawn tight.', 'draw'],
+    ['They suffered from want of food.', 'want'], ['He wanted for nothing.', 'want'],
+    ['They rode out gayly.', 'gay'], ['Presently she came.', 'presently'],
+    ['He had thought the bird was homely.', 'homely'],
+    ['A fly lighted on her cheek.', 'light'], ['They slept under a pine-tree.', 'pine'],
+    ["Did you say play', or pray'?", 'play'],
+  ])('recognizes historical or inflected uses in %s', (text, word) => {
+    expect(wordSenseProblems(text, draw).some((candidate: string) => candidate.startsWith(`${word}:`))).toBe(true);
+  });
+
+  it('does not flag an unambiguous item or a listed word absent from the passage', () => {
+    expect(wordSenseProblems('The cat sat on the mat.', q('the cat', ['the dog', 'the rat', 'the pig'], { prompt: 'Who sat on the mat?' }))).toEqual([]);
+    expect(wordSenseProblems('The cat sat on the mat.', q('a bank', ['a train', 'a bear', 'a bat']))).toEqual([]);
+    expect(wordSenseProblems('The window rattled.', q('the window', ['the door', 'the roof', 'the wall']))).toEqual([]);
+  });
+
+  it('fails a key that uses the wrong sense even if the old blind answer agreed with it', () => {
+    const review = { choice: 'make a picture', ...judgement(['pull the cart']) };
+    expect(wordSenseReviewProblems(draw, review)).toEqual([
+      'word sense: key not confirmed in context: "make a picture"',
+      'word sense: lure not ruled out in context: "pull the cart"',
+    ]);
+  });
+
+  it('allows the common-sense lure when the passage rules it out', () => {
+    const fixed = { ...draw, answer: 'pull the cart', lures: [['make a picture', 'plausible'], ...draw.lures.slice(1)] };
+    expect(wordSenseReviewProblems(fixed, judgement(['pull the cart']))).toEqual([]);
+  });
+
+  it('fails when an alternative sense leaves a lure defensible too', () => {
+    expect(wordSenseReviewProblems(draw, judgement(['make a picture', 'pull the cart']))).toEqual([
+      'word sense: lure not ruled out in context: "pull the cart"',
+    ]);
+  });
+
+  it('requires explicit boolean judgements for every choice', () => {
+    expect(wordSenseReviewProblems(draw, undefined)).not.toEqual([]);
+    expect(wordSenseReviewProblems(draw, { wordSense: [] })).not.toEqual([]);
+    const review = judgement(['make a picture']);
+    expect(wordSenseReviewProblems(draw, { wordSense: review.wordSense.slice(0, 3) })).not.toEqual([]);
+    expect(wordSenseReviewProblems(draw, { wordSense: [...review.wordSense, review.wordSense[0]] })).not.toEqual([]);
+    expect(wordSenseReviewProblems(draw, { wordSense: review.wordSense.map((j) => ({ ...j, supported: String(j.supported) })) })).not.toEqual([]);
+    expect(wordSenseReviewProblems(draw, review)).toEqual([]);
+  });
+
+  it('checks both keys for choose-two without treating the second key as a lure', () => {
+    const two = { format: 'choose-two', answers: ['pull', 'tug'], lures: [['sketch', 'plausible'], ['paint', 'plausible']] };
+    expect(wordSenseReviewProblems(two, { wordSense: [
+      { choice: 'pull', supported: true }, { choice: 'tug', supported: true },
+      { choice: 'sketch', supported: false }, { choice: 'paint', supported: false },
+    ] })).toEqual([]);
   });
 });
 

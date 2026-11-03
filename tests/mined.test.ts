@@ -9,6 +9,23 @@ const raw = (target: string, origin: 'mined' | 'retold'): RawItem =>
   ({ passage: { id: 'p', originalId: 'p', band: 'T2', words: 80, origin }, target, question: {} }) as unknown as RawItem;
 
 describe('mined real-text items', () => {
+  it('keeps the contextual pull meaning of draw in the served cart item', () => {
+    const item = mined.items.find((i) => i.id === 'mcguffey-first-reader-t0-072-r1-q1');
+    expect(item?.answer).toBe('pull the cart');
+    expect(item?.lures).toContainEqual(['make a picture', 'plausible']);
+    expect(item?.lures).toHaveLength(3);
+    expect(item?.explain).toContain('draw means pull');
+  });
+
+  it('replaces the overlapping iridescence definitions with a contextual homely question', () => {
+    const item = mined.items.find((i) => i.id === 'burgess-bird-book-t2-014-q1');
+    expect(item?.prompt).toBe('What does "homely" mean here?');
+    expect(item?.answer).toBe('plain and not pretty');
+    expect(item?.lures).toContainEqual(['warm and cozy', 'close']);
+    expect(item?.lures).toHaveLength(3);
+    expect(item?.evidence).toEqual(['s6', 's8']);
+  });
+
   it('retire retellings and templates for a skill once it has 20 real-text items', () => {
     const many = Array.from({ length: RETIRE_AT }, () => raw('central.main-idea@T2', 'mined'));
     const few = Array.from({ length: RETIRE_AT - 1 }, () => raw('details.key-details@T2', 'mined'));
