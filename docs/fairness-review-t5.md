@@ -250,3 +250,13 @@ secret-garden-t5-019
 tom-sawyer-t5-001
 tom-sawyer-t5-004
 treasure-island-t5-001
+
+## Passage-repair follow-up — 2026-11-03
+
+Reapplied all 24 deferred passage repairs against the current questions. Restored 53 sentence records directly from the local Gutenberg corpus, removed the three Pinocchio chapter synopses and Fabre paragraph-number artifacts, joined Pinocchio’s split closing punctuation, and corrected the two reported source typos. Every passage records its light edits and has recalculated readability metadata.
+
+Remapped evidence throughout 31 changed saved work files, including historical runs and swapped-pair reviews; 134 override evidence entries; and six choose-two items and their review strings. Raised the investigating-injuries, pretending-to-change, defending-occupied-homes, and creditors-and-mercy pair caps to 160, 196, 195, and 212. Five guarded prompt-only overrides maintain sentence or paragraph references in the current questions. Existing writer prompts, answers, choices, override match guards, and question drops are preserved. Strategy’s independent passage snapshots and evidence remain unchanged and internally consistent.
+
+Audited 455 old-to-new sentence mappings, all restored source records, 2,147 saved work evidence entries, 359 collected evidence entries, and 1,035 strategy evidence entries. Collection, coverage, and topics were regenerated; all 7,950 collected item IDs and pass/fail statuses match a fresh collection from the pre-repair revision, with 4,010 passing items and no new gate failures. The temporary corpus symlink was removed.
+
+Validation: `npx vitest run` — 44 files, 444 tests passed; `git diff --check` passed. No tests or assertions changed. No commit.
