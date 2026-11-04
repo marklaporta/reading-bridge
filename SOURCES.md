@@ -1404,7 +1404,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `emma-t7-005` | T7 | *Emma*, Jane Austen | CHAPTER X | [Project Gutenberg](https://www.gutenberg.org/ebooks/158) | none |
 | `emma-t7-006` | T7 | *Emma*, Jane Austen | CHAPTER XII | [Project Gutenberg](https://www.gutenberg.org/ebooks/158) | modern spelling: any one → anyone |
 | `emma-t7-007` | T7 | *Emma*, Jane Austen | CHAPTER XIII | [Project Gutenberg](https://www.gutenberg.org/ebooks/158) | none |
-| `emma-t7-008` | T7 | *Emma*, Jane Austen | CHAPTER XIV | [Project Gutenberg](https://www.gutenberg.org/ebooks/158) | modern spelling: any one → anyone |
+| `emma-t7-008` | T7 | *Emma*, Jane Austen | CHAPTER XIV | [Project Gutenberg](https://www.gutenberg.org/ebooks/158) | modern spelling: any one → anyone; fairness review: Restore the separate determiner 'any one' before individual and family; automatic modernization had produced ungrammatical 'anyone individual' and 'anyone family'. |
 | `emma-t7-009` | T7 | *Emma*, Jane Austen | CHAPTER XVI | [Project Gutenberg](https://www.gutenberg.org/ebooks/158) | none |
 | `emma-t7-010` | T7 | *Emma*, Jane Austen | CHAPTER XVIII | [Project Gutenberg](https://www.gutenberg.org/ebooks/158) | none |
 | `emma-t7-011` | T7 | *Emma*, Jane Austen | CHAPTER II | [Project Gutenberg](https://www.gutenberg.org/ebooks/158) | none |
@@ -1455,7 +1455,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `federalist-papers-t7-026` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
 | `federalist-papers-t7-027` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
 | `federalist-papers-t7-028` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
-| `federalist-papers-t7-029` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
+| `federalist-papers-t7-029` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | fairness review: Remove the orphaned parenthetical footnote marker (2). |
 | `federalist-papers-t7-030` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
 | `gettysburg-address-t7-001` | T7 | *Lincoln's Gettysburg Address*, Abraham Lincoln |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/4) | none |
 | `great-expectations-t7-001` | T7 | *Great Expectations*, Charles Dickens | “MI DEER JO i OPE U R KRWITE WELL i OPE i SHAL SON B HABELL 4 2 TEEDGE U JO AN T | [Project Gutenberg](https://www.gutenberg.org/ebooks/1400) | none |
@@ -1565,7 +1565,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `on-liberty-t7-013` | T7 | *On Liberty*, John Stuart Mill | APPLICATIONS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
 | `on-liberty-t7-014` | T7 | *On Liberty*, John Stuart Mill | APPLICATIONS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
 | `on-liberty-t7-015` | T7 | *On Liberty*, John Stuart Mill | APPLICATIONS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | none |
-| `origin-of-species-t7-001` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | LONDON: JOHN MURRAY, ALBEMARLE STREET. 1859. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
+| `origin-of-species-t7-001` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | LONDON: JOHN MURRAY, ALBEMARLE STREET. 1859. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | fairness review: Remove the stranded attribution to W. Whewell, which belongs to the preceding epigraph, not the retained quotation. |
 | `origin-of-species-t7-002` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | INTRODUCTION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `origin-of-species-t7-003` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER I. VARIATION UNDER DOMESTICATION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `origin-of-species-t7-004` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER II. VARIATION UNDER NATURE. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
@@ -1575,7 +1575,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `origin-of-species-t7-009` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER V. LAWS OF VARIATION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `origin-of-species-t7-010` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER V. LAWS OF VARIATION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `origin-of-species-t7-011` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER VI. DIFFICULTIES ON THEORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
-| `origin-of-species-t7-012` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER VI. DIFFICULTIES ON THEORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
+| `origin-of-species-t7-012` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER VI. DIFFICULTIES ON THEORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | fairness review: Remove the unrelated last question of the preceding section and the embedded section heading; retain the complete explanation of transitional varieties. |
 | `origin-of-species-t7-013` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER VI. DIFFICULTIES ON THEORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `origin-of-species-t7-014` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER VII. INSTINCT. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `origin-of-species-t7-015` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER VII. INSTINCT. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
@@ -1591,7 +1591,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `origin-of-species-t7-025` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER XI. GEOGRAPHICAL DISTRIBUTION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `origin-of-species-t7-026` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER XII. GEOGRAPHICAL DISTRIBUTION—continued. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `origin-of-species-t7-027` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER XIII. MUTUAL AFFINITIES OF ORGANIC BEINGS: MORPHOLOGY: EMBRYOLOGY: RUDIM | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
-| `origin-of-species-t7-028` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER XIII. MUTUAL AFFINITIES OF ORGANIC BEINGS: MORPHOLOGY: EMBRYOLOGY: RUDIM | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | modern spelling: any one → anyone |
+| `origin-of-species-t7-028` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER XIII. MUTUAL AFFINITIES OF ORGANIC BEINGS: MORPHOLOGY: EMBRYOLOGY: RUDIM | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | modern spelling: any one → anyone; fairness review: Restore the separate determiner 'any one' before part; automatic modernization had produced 'anyone part'. |
 | `origin-of-species-t7-029` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER XIV. RECAPITULATION AND CONCLUSION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `origin-of-species-t7-030` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER XIV. RECAPITULATION AND CONCLUSION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `persuasion-t7-001` | T7 | *Persuasion*, Jane Austen | CHAPTER II. | [Project Gutenberg](https://www.gutenberg.org/ebooks/105) | none |
@@ -1683,12 +1683,12 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `scarlet-letter-t7-028` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE PROCESSION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-029` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | THE REVELATION OF THE SCARLET LETTER. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
 | `scarlet-letter-t7-030` | T7 | *The Scarlet Letter*, Nathaniel Hawthorne | CONCLUSION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/25344) | none |
-| `us-constitution-t7-001` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `us-constitution-t7-001` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | fairness review: Remove the standalone section-number heading from the reading passage. |
 | `us-constitution-t7-002` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
 | `us-constitution-t7-003` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
 | `us-constitution-t7-004` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
 | `us-constitution-t7-005` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
-| `us-constitution-t7-006` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `us-constitution-t7-006` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | fairness review: Remove the standalone section-number heading from the reading passage. |
 | `us-constitution-t7-007` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
 | `us-constitution-t7-008` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
 | `us-constitution-t7-009` | T7 | *The United States Constitution*, United States | ARTICLE 2 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
@@ -1755,11 +1755,11 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `voyage-of-the-beagle-t6-020` | T6 | *The Voyage of the Beagle*, Charles Darwin | GALAPAGOS ARCHIPELAGO | [Project Gutenberg](https://www.gutenberg.org/ebooks/944) | none |
 | `origin-of-species-t7-009` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER V. LAWS OF VARIATION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `federalist-papers-t7-012` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
-| `us-constitution-t7-006` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `us-constitution-t7-006` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | fairness review: Remove the standalone section-number heading from the reading passage. |
 | `federalist-papers-t7-012` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
-| `us-constitution-t7-006` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `us-constitution-t7-006` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | fairness review: Remove the standalone section-number heading from the reading passage. |
 | `federalist-papers-t7-012` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
-| `us-constitution-t7-006` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
+| `us-constitution-t7-006` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | fairness review: Remove the standalone section-number heading from the reading passage. |
 | `federalist-papers-t7-023` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
 | `us-constitution-t7-004` | T7 | *The United States Constitution*, United States | THE CONSTITUTION OF THE UNITED STATES OF AMERICA, 1787 | [Project Gutenberg](https://www.gutenberg.org/ebooks/5) | none |
 | `federalist-papers-t7-023` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
@@ -1940,8 +1940,6 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `federalist-papers-t7-004` | T7 | *The Federalist Papers*, Alexander Hamilton | HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
 | `frankenstein-t6-004` | T6 | *Frankenstein; or, The modern Prometheus*, Mary Wollstonecraft Shelley | Chapter 3 | [Project Gutenberg](https://www.gutenberg.org/ebooks/84) | none |
 | `chemical-history-of-a-candle-t6-011` | T6 | *The Chemical History of a Candle*, Michael Faraday | CARBON OR CHARCOAL—COAL-GAS—RESPIRATION AND ITS ANALOGY TO THE BURNING OF A CAND | [Project Gutenberg](https://www.gutenberg.org/ebooks/14474) | none |
-| `adventures-of-sherlock-holmes-t6-006` | T6 | *The Adventures of Sherlock Holmes*, Arthur Conan Doyle | III. A CASE OF IDENTITY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1661) | none |
-| `emerson-essays-first-series-t7-015` | T7 | *Essays — First Series*, Ralph Waldo Emerson | SPIRITUAL LAWS | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
 | `age-of-innocence-t7-002` | T7 | *The Age of Innocence*, Edith Wharton | IV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/541) | none |
 | `declaration-of-sentiments-t7-006` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
 | `age-of-innocence-t7-009` | T7 | *The Age of Innocence*, Edith Wharton | XIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/541) | none |
@@ -2032,11 +2030,9 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `walden-t7-008` | T7 | *Walden, and On The Duty Of Civil Disobedience*, Henry David Thoreau | WALDEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/205) | none |
 | `middlemarch-t7-002` | T7 | *Middlemarch*, George Eliot | CHAPTER VII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/145) | none |
 | `declaration-of-sentiments-t7-012` | T7 | *Declaration of Sentiments (Seneca Falls, 1848)*, Elizabeth Cady Stanton et al. |  | [Project Gutenberg](https://www.gutenberg.org/ebooks/28020) | none |
-| `emerson-essays-first-series-t7-010` | T7 | *Essays — First Series*, Ralph Waldo Emerson | COMPENSATION | [Project Gutenberg](https://www.gutenberg.org/ebooks/2944) | none |
-| `christmas-carol-t6-004` | T6 | *A Christmas Carol in Prose; Being a Ghost Story of Christmas*, Charles Dickens | STAVE I: MARLEY'S GHOST | [Project Gutenberg](https://www.gutenberg.org/ebooks/46) | none |
 | `origin-of-species-t7-003` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER I. VARIATION UNDER DOMESTICATION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `origin-of-species-t7-016` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER VIII. HYBRIDISM. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
-| `origin-of-species-t7-012` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER VI. DIFFICULTIES ON THEORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
+| `origin-of-species-t7-012` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER VI. DIFFICULTIES ON THEORY. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | fairness review: Remove the unrelated last question of the preceding section and the embedded section heading; retain the complete explanation of transitional varieties. |
 | `origin-of-species-t7-023` | T7 | *On the Origin of Species By Means of Natural Selection*, Charles Darwin | CHAPTER X. ON THE GEOLOGICAL SUCCESSION OF ORGANIC BEINGS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/1228) | none |
 | `autobiography-of-benjamin-franklin-t6-009` | T6 | *Autobiography of Benjamin Franklin*, Benjamin Franklin | ALBANY PLAN OF UNION | [Project Gutenberg](https://www.gutenberg.org/ebooks/20203) | none |
 | `federalist-papers-t7-009` | T7 | *The Federalist Papers*, Alexander Hamilton | MADISON, with HAMILTON | [Project Gutenberg](https://www.gutenberg.org/ebooks/1404) | none |
