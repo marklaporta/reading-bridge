@@ -703,15 +703,12 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `andersens-fairy-tales-t3-002` | T3 | *Andersen's Fairy Tales*, H. C. Andersen | THE FIR TREE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
 | `andersens-fairy-tales-t3-003` | T3 | *Andersen's Fairy Tales*, H. C. Andersen | THE FIR TREE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1597) | none |
 | `black-beauty-t3-001` | T3 | *Black Beauty*, Anna Sewell | Part III | [Project Gutenberg](https://www.gutenberg.org/ebooks/271) | none |
-| `five-children-and-it-t3-001` | T3 | *Five Children and It*, E. Nesbit | 'Oh YES!' | [Project Gutenberg](https://www.gutenberg.org/ebooks/778) | none |
 | `five-children-and-it-t3-002` | T3 | *Five Children and It*, E. Nesbit | CHAPTER 5 NO WINGS | [Project Gutenberg](https://www.gutenberg.org/ebooks/778) | Fairness review: Restored the source sentence naming Cyril as the speaker and corrected a missing opening quotation mark. |
 | `five-children-and-it-t3-003` | T3 | *Five Children and It*, E. Nesbit | CHAPTER 11 THE LAST WISH | [Project Gutenberg](https://www.gutenberg.org/ebooks/778) | none |
 | `heidi-t3-001` | T3 | *Heidi*, Johanna Spyri | CHAPTER VIII. THERE IS GREAT COMMOTION IN THE LARGE HOUSE | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | Fairness review: Restored Heidi’s omitted reply about going home from the source. |
 | `heidi-t3-002` | T3 | *Heidi*, Johanna Spyri | CHAPTER XIV. SUNDAY BELLS | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
 | `heidi-t3-003` | T3 | *Heidi*, Johanna Spyri | CHAPTER XV. PREPARATIONS FOR A JOURNEY | [Project Gutenberg](https://www.gutenberg.org/ebooks/1448) | none |
 | `just-so-stories-t3-001` | T3 | *Just so stories*, Rudyard Kipling | THE BEGINNING OF THE ARMADILLOS | [Project Gutenberg](https://www.gutenberg.org/ebooks/2781) | Fairness review: Closed the missing quotation mark at the end of Tortoise’s speech. |
-| `just-so-stories-t3-002` | T3 | *Just so stories*, Rudyard Kipling | HOW THE ALPHABET WAS MADE | [Project Gutenberg](https://www.gutenberg.org/ebooks/2781) | none |
-| `mcguffey-fourth-reader-t3-002` | T3 | *McGuffey's Fourth Eclectic Reader*, William Holmes McGuffey | INFLECTION. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14880) | none |
 | `pinocchio-t3-002` | T3 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 19 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t3-004` | T3 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 29 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
 | `pinocchio-t3-005` | T3 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 29 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |

@@ -6059,8 +6059,31 @@
     "prompt": "Where does Peter sleep?",
     "answer": "Behind huckleberry bushes"
    },
-   "drop": true,
-   "reason": "Duplicates the sleeping-place question r1-q1 on this passage."
+   "set": {
+    "prompt": "What does \"friends fall out\" mean here?",
+    "answer": "Friends have an argument",
+    "lures": [
+     [
+      "Friends fall from a high place",
+      "plausible"
+     ],
+     [
+      "Friends play a game together",
+      "plausible"
+     ],
+     [
+      "Friends move to a new town",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "Reddy wonders if Johnny and Peter have argued. \"Fall out\" here means have an argument.",
+    "target": "words.non-literal@T2"
+   },
+   "reason": "Remove the hidden sentence number and shorten the meaning choices."
   },
   "adventures-of-peter-cottontail-t2-001-q2": {
    "match": {
@@ -6131,7 +6154,7 @@
     "answer": "his stomach"
    },
    "set": {
-    "prompt": "Which part of Peter does the teller say he thinks a great deal of?",
+    "prompt": "What part of his body does Peter care about a lot?",
     "answer": "His stomach",
     "lures": [
      [
@@ -6151,9 +6174,10 @@
      "s5"
     ],
     "kind": "stated",
-    "explain": "The teller says Peter thinks a great deal of his stomach."
+    "explain": "The teller says Peter thinks a great deal of his stomach.",
+    "target": "details.find-stated@T2"
    },
-   "reason": "Literal and figurative choices could all describe his concern for food."
+   "reason": "The prompt repeats the idiom and adds a needless teller question; ask the stated detail in plain language."
   },
   "adventures-of-peter-cottontail-t2-002-r1-q2": {
    "match": {
@@ -6200,7 +6224,7 @@
     "answer": "Reddy will keep running"
    },
    "set": {
-    "prompt": "What will most likely happen next?",
+    "prompt": "What will Reddy most likely do next?",
     "answer": "Keep running away from Bowser",
     "lures": [
      [
@@ -6220,9 +6244,10 @@
      "s5"
     ],
     "kind": "inferred",
-    "explain": "Reddy is badly frightened and runs at top speed. He will probably keep trying to get away."
+    "explain": "Reddy is badly frightened and runs at top speed. He will probably keep trying to get away.",
+    "target": "infer.predict@T2"
    },
-   "reason": "Going home could be part of continuing to run; choices used different actors."
+   "reason": "Name the actor so the action choices answer the prompt directly."
   },
   "adventures-of-reddy-fox-t2-001-q3": {
    "match": {
@@ -6825,32 +6850,31 @@
     "answer": "It was too full"
    },
    "set": {
-    "prompt": "What has made the animal unable to fit through the opening?",
-    "answer": "Eating too much food",
+    "prompt": "When the Weasel says 'good enough for you,' what does he really mean?",
+    "answer": "The trapped animal deserves this trouble.",
     "lures": [
      [
-      "Getting its head stuck",
-      "close"
+      "The trapped animal got a nice treat.",
+      "plausible"
      ],
      [
-      "Being held by the Weasel",
-      "other-character"
+      "The basket is a good home.",
+      "plausible"
      ],
      [
-      "Having the basket shut on it",
+      "He will help the animal get out.",
       "plausible"
      ]
     ],
     "evidence": [
-     "s1",
-     "s2",
-     "s3",
-     "s7"
+     "s8",
+     "s10"
     ],
     "kind": "inferred",
-    "explain": "Its head fits through, but the rest of it does not. The Weasel says it has been stuffing itself with food."
+    "explain": "The Weasel says \"That’s what you get.\" He thinks the animal deserves the trouble caused by eating too much.",
+    "target": "words.non-literal@T2"
    },
-   "reason": "The opening-size lure was also defensible; the cause must be inferred from clues."
+   "reason": "The excerpt never identifies the trapped animal as a fox; avoid requiring missing story context."
   },
   "aesop-for-children-t2-017-q3": {
    "match": {
@@ -7195,8 +7219,32 @@
     "prompt": "What did the boy's actions show about his feelings?",
     "answer": "He cared about the bird and its eggs."
    },
-   "drop": true,
-   "reason": "Duplicates the care inference in the rebuilt said-or-figured item r1-q3."
+   "set": {
+    "prompt": "How does this part of the story end?",
+    "answer": "He is glad he left the eggs.",
+    "lures": [
+     [
+      "The boy takes an egg home.",
+      "plausible"
+     ],
+     [
+      "Mrs. Hooty leaves her eggs behind.",
+      "plausible"
+     ],
+     [
+      "Hooty chases the boy up the tree.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s5",
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "At the end, the boy says twice that he is glad he did not take the eggs.",
+    "target": "structure.story-parts@T2"
+   },
+   "reason": "Right after skips the climb down and does not test story parts; ask about the ending while preserving the skill."
   },
   "blacky-the-crow-t2-002-q2": {
    "match": {
@@ -8146,7 +8194,7 @@
    },
    "set": {
     "prompt": "What did Killy catch?",
-    "answer": "A large grasshopper",
+    "answer": "A fat grasshopper",
     "lures": [
      [
       "A small butterfly",
@@ -8165,9 +8213,10 @@
      "s1"
     ],
     "kind": "stated",
-    "explain": "Killy drops into the grass and catches another fat grasshopper."
+    "explain": "Killy drops into the grass and catches another fat grasshopper.",
+    "target": "details.key-details@T2"
    },
-   "reason": "Catching “her home” was an absurd lure and used the wrong pronoun. (shortened to pass the code gates)"
+   "reason": "Fat does not necessarily mean large; keep the stated description."
   },
   "burgess-bird-book-t2-017-r1-q3": {
    "match": {
@@ -10913,19 +10962,19 @@
     "answer": "He was thinking of his misfortunes"
    },
    "set": {
-    "prompt": "What was the man doing before he saw the ant?",
-    "answer": "He was thinking about his bad luck.",
+    "prompt": "What was the man thinking about when he first saw the ant?",
+    "answer": "His bad luck",
     "lures": [
      [
-      "He was running away from his foes",
-      "word-match"
+      "How to carry wheat",
+      "plausible"
      ],
      [
-      "He was watching an ant climb up",
-      "close"
+      "Where to buy food",
+      "plausible"
      ],
      [
-      "He was sleeping and forgetting his troubles",
+      "How to build a house",
       "plausible"
      ]
     ],
@@ -10933,9 +10982,10 @@
      "s5"
     ],
     "kind": "stated",
-    "explain": "He lies under the tree thinking of his troubles. Then he sees the ant."
+    "explain": "The man was lying under a tree thinking of his misfortunes, or bad luck, when he noticed the ant.",
+    "target": "details.key-details@T2"
    },
-   "reason": "Watching the ant also answered the original stem; limit the time."
+   "reason": "Before includes the earlier flight from foes; anchor the question to the moment the ant appears."
   },
   "fifty-famous-people-t2-040-q1": {
    "match": {
@@ -12190,7 +12240,7 @@
     "answer": "No stone must be moved."
    },
    "set": {
-    "prompt": "What rule must the jailer follow on his own?",
+    "prompt": "What do the prison rules say about the stones?",
     "answer": "He must leave the stones in place.",
     "lures": [
      [
@@ -12212,9 +12262,10 @@
      "s7"
     ],
     "kind": "stated",
-    "explain": "The jailer cannot move the stones on his own. The highest officers must allow it."
+    "explain": "The jailer cannot move the stones on his own. The highest officers must allow it.",
+    "target": "details.key-details@T2"
    },
-   "reason": "Both the no-moving rule and its officers-only exception answer the old stem."
+   "reason": "Remove the meaningless phrase on his own from the question about the prison rule."
   },
   "fifty-famous-stories-retold-t2-032-r1-q3": {
    "match": {
@@ -12365,12 +12416,13 @@
      ]
     ],
     "evidence": [
-     "s4"
+     "s1"
     ],
     "kind": "stated",
-    "explain": "The text says to trust in the Lord, and He will guide you in the way of good men."
+    "explain": "The text says to trust in the Lord, and He will guide you in the way of good men.",
+    "target": "details.find-stated@T2"
    },
-   "reason": "Walking in love can paraphrase following good people; remove overlapping lures and invisible numbering. (shortened to pass the code gates)"
+   "reason": "Remapped evidence after repairing the passage text."
   },
   "mcguffey-third-reader-t2-001-q3": {
    "match": {
@@ -12395,13 +12447,14 @@
      ]
     ],
     "evidence": [
-     "s7",
-     "s8"
+     "s3",
+     "s4"
     ],
     "kind": "stated",
-    "explain": "The text says doing good is pleasing to God. It says He delights in people being kind to each other."
+    "explain": "The text says doing good is pleasing to God. It says He delights in people being kind to each other.",
+    "target": "argument.reasons@T2"
    },
-   "reason": "Strengthen competing reasons, keep them parallel, and remove invisible sentence numbering."
+   "reason": "Remapped evidence after repairing the passage text."
   },
   "mcguffey-third-reader-t2-002-r1-q2": {
    "match": {
@@ -12426,14 +12479,14 @@
      ]
     ],
     "evidence": [
-     "s4",
-     "s5"
+     "s2",
+     "s3"
     ],
     "kind": "inferred",
     "explain": "The words \"liked\" and \"fun\" show how John felt. Making his own toys made him very happy.",
     "target": "words.context-clues@T2"
    },
-   "reason": "John's happiness is named, so it is not inferred from actions; use the surrounding clues to a word instead."
+   "reason": "Remapped evidence after repairing the passage text."
   },
   "mcguffey-third-reader-t2-003-r1-q2": {
    "match": {
@@ -12458,12 +12511,13 @@
      ]
     ],
     "evidence": [
-     "s7"
+     "s4"
     ],
     "kind": "inferred",
-    "explain": "His mother is very busy, so she may not have time to play. Willie calls Caper instead."
+    "explain": "His mother is very busy, so she may not have time to play. Willie calls Caper instead.",
+    "target": "infer.figure-out@T2"
    },
-   "reason": "Liking the dog is also a plausible reason; replace it and remove a list number from the evidence."
+   "reason": "Remapped evidence after repairing the passage text."
   },
   "mcguffey-third-reader-t2-003-q2": {
    "match": {
@@ -12488,13 +12542,14 @@
      ]
     ],
     "evidence": [
-     "s3",
-     "s5"
+     "s1",
+     "s3"
     ],
     "kind": "stated",
-    "explain": "Willie thinks a great deal of this book. He keeps it with him in his pocket."
+    "explain": "Willie thinks a great deal of this book. He keeps it with him in his pocket.",
+    "target": "characters.traits-motives@T2"
    },
-   "reason": "One valued book does not establish how Willie treats every gift; remove absolute and overly broad lures. (shortened to pass the code gates)"
+   "reason": "Remapped evidence after repairing the passage text."
   },
   "mcguffey-third-reader-t2-003-q3": {
    "match": {
@@ -12519,13 +12574,14 @@
      ]
     ],
     "evidence": [
-     "s3",
-     "s5"
+     "s1",
+     "s3"
     ],
     "kind": "stated",
-    "explain": "Willie thinks a great deal of the little book. \"It\" means that book."
+    "explain": "Willie thinks a great deal of the little book. \"It\" means that book.",
+    "target": "sentences.who-or-what@T2"
    },
-   "reason": "The stem and explanation depend on invisible sentence numbers; the mother lure also fails as an object kept in a pocket."
+   "reason": "Remapped evidence after repairing the passage text."
   },
   "old-granny-fox-t2-001-r1-q2": {
    "match": {
@@ -13384,13 +13440,14 @@
      ]
     ],
     "evidence": [
-     "s11",
-     "s12"
+     "s10",
+     "s11"
     ],
     "kind": "stated",
-    "explain": "Johnny saw the other Chuck over near the lone elm-tree."
+    "explain": "Johnny saw the other Chuck over near the lone elm-tree.",
+    "target": "details.key-details@T3"
    },
-   "reason": "The location choices overlap, and looking over the meadows does not establish an exact position."
+   "reason": "Remapped evidence after repairing the passage text."
   },
   "adventures-of-johnny-chuck-t3-001-q1": {
    "match": {
@@ -13664,16 +13721,16 @@
     "answer": "He looks proud and important.",
     "lures": [
      [
-      "He looks anxious and watchful.",
-      "other-character"
+      "He looks angry and shows his teeth.",
+      "plausible"
      ],
      [
       "He gasps and nearly loses his balance.",
-      "other-character"
+      "plausible"
      ],
      [
       "He calls gently into the doorway.",
-      "other-character"
+      "plausible"
      ]
     ],
     "evidence": [
@@ -13681,9 +13738,10 @@
      "s15"
     ],
     "kind": "stated",
-    "explain": "Johnny sits up looking proud, then swells up with pride as the little heads appear."
+    "explain": "Johnny sits up looking proud, then swells up with pride as the little heads appear.",
+    "target": "characters.traits-motives@T3"
    },
-   "reason": "The explanation exposes sentence ids, and the lures need stronger scene details."
+   "reason": "Johnny is also watchful, so remove that partly defensible description."
   },
   "adventures-of-johnny-chuck-t3-005-r1-q3": {
    "match": {
@@ -14321,12 +14379,13 @@
      ]
     ],
     "evidence": [
-     "s20"
+     "s22"
     ],
     "kind": "stated",
-    "explain": "After apologizing, Peter says, “Snake skins.”"
+    "explain": "After apologizing, Peter says, “Snake skins.”",
+    "target": "details.key-details@T3"
    },
-   "reason": "The question assumes a missing question from Peter; ask only about his surviving words."
+   "reason": "Remapped evidence after repairing the passage text."
   },
   "burgess-bird-book-t3-004-q2": {
    "match": {
@@ -14790,29 +14849,33 @@
     "answer": "Made a second bottom and higher sides"
    },
    "set": {
-    "prompt": "What changes did Sunshine say they made to their nest?",
-    "answer": "A second bottom over the egg and taller nest sides",
+    "prompt": "What is this part of the story mostly about?",
+    "answer": "The birds covering an egg that was not theirs",
     "lures": [
      [
-      "A little roof made of fresh leaves",
+      "A worm Sunshine picked from a leaf",
+      "too-narrow"
+     ],
+     [
+      "Birds who always build nests on high branches",
       "plausible"
      ],
      [
-      "A second nest beside the first one",
-      "plausible"
-     ],
-     [
-      "A high wall around the outside branch",
-      "plausible"
+      "Why worms are good food for baby birds",
+      "not-in-text"
      ]
     ],
     "evidence": [
-     "s14"
+     "s9",
+     "s22",
+     "s23",
+     "s24"
     ],
-    "kind": "stated",
-    "explain": "Sunshine says they made a second bottom right over the egg and raised the nest's sides."
+    "kind": "inferred",
+    "explain": "The birds say they built a second bottom over the egg and kept the other bird from laying more, so the whole part is about covering that egg.",
+    "target": "central.main-idea@T3"
    },
-   "reason": "The key describes covering an existing egg, not preventing more eggs."
+   "reason": "Remapped evidence after repairing the passage text."
   },
   "burgess-bird-book-t3-012-q2": {
    "match": {
@@ -15374,14 +15437,15 @@
      ]
     ],
     "evidence": [
-     "s14",
      "s15",
-     "s16"
+     "s16",
+     "s17"
     ],
     "kind": "stated",
-    "explain": "Peter turns toward the voice and finds Slaty himself behind him."
+    "explain": "Peter turns toward the voice and finds Slaty himself behind him.",
+    "target": "sentences.who-or-what@T3"
    },
-   "reason": "The original asks a detail rather than resolving a reference."
+   "reason": "Remapped evidence after repairing the passage text."
   },
   "burgess-bird-book-t3-022-q1": {
    "match": {
@@ -15406,12 +15470,13 @@
      ]
     ],
     "evidence": [
-     "s20"
+     "s21"
     ],
     "kind": "stated",
-    "explain": "The text says 'His head, throat and breast were clear slate color.'"
+    "explain": "The text says 'His head, throat and breast were clear slate color.'",
+    "target": "details.key-details@T3"
    },
-   "reason": "The broad appearance stem permits trim and neat; ask for color with parallel options."
+   "reason": "Remapped evidence after repairing the passage text."
   },
   "burgess-bird-book-t3-022-q2": {
    "match": {
@@ -15476,13 +15541,14 @@
      ]
     ],
     "evidence": [
-     "s16",
-     "s17"
+     "s17",
+     "s18"
     ],
     "kind": "stated",
-    "explain": "Snowflake says 'He sings up in the air, and it really is a very pretty song.'"
+    "explain": "Snowflake says 'He sings up in the air, and it really is a very pretty song.'",
+    "target": "details.key-details@T3"
    },
-   "reason": "The resting-on-branches lure does not fit being up in the air; balance the action choices."
+   "reason": "Remapped evidence after repairing the passage text."
   },
   "burgess-bird-book-t3-023-q1": {
    "match": {
@@ -15853,14 +15919,15 @@
     ],
     "evidence": [
      "s10",
-     "s12",
-     "s13",
-     "s14"
+     "s14",
+     "s15",
+     "s16"
     ],
     "kind": "inferred",
-    "explain": "Gilbert has tears in his eyes but tries to look brave. He seems to want to hide his upset feelings."
+    "explain": "Gilbert has tears in his eyes but tries to look brave. He seems to want to hide his upset feelings.",
+    "target": "infer.figure-out@T3"
    },
-   "reason": "The animal reveal is missing, the key is stated by the mother, and a lure correctly notes the missing information."
+   "reason": "Remapped evidence after repairing the passage text."
   },
   "fifty-famous-people-t3-004-q1": {
    "match": {
@@ -16699,13 +16766,14 @@
      ]
     ],
     "evidence": [
-     "s8",
-     "s9"
+     "s11",
+     "s12"
     ],
     "kind": "stated",
-    "explain": "The fishermen claim they sold the fish in the net, not the tripod. The merchant and fishermen still disagree."
+    "explain": "The fishermen claim they sold the fish in the net, not the tripod. The merchant and fishermen still disagree.",
+    "target": "characters.sequence-cause@T3"
    },
-   "reason": "The answer presents the disputed bargain as settled fact; attribute it to the fishermen."
+   "reason": "Remapped evidence after repairing the passage text."
   },
   "fifty-famous-people-t3-022-q3": {
    "match": {
@@ -16960,9 +17028,10 @@
      "s12"
     ],
     "kind": "stated",
-    "explain": "The mayor looks proud and happy. He feels almost as great as Cæsar because he rules the village."
+    "explain": "The mayor looks proud and happy. He feels almost as great as Caesar because he rules the village.",
+    "target": "characters.traits-motives@T3"
    },
-   "reason": "Tighten the trait question and replace weak guesses with comparable descriptions."
+   "reason": "Use the same modern spelling Caesar as the passage."
   },
   "fifty-famous-stories-retold-t3-015-r1-q3": {
    "match": {
@@ -16970,7 +17039,7 @@
     "answer": "He conquered many countries and was wise."
    },
    "set": {
-    "prompt": "Which reason does the writer give for calling Cæsar great?",
+    "prompt": "Which reason does the writer give for calling Caesar great?",
     "answer": "He conquered lands for Rome and was wise in planning.",
     "lures": [
      [
@@ -16991,9 +17060,10 @@
      "s3"
     ],
     "kind": "stated",
-    "explain": "The writer says Cæsar conquered countries for Rome and was wise in planning and doing."
+    "explain": "The writer says Caesar conquered countries for Rome and was wise in planning and doing.",
+    "target": "argument.reasons@T3"
    },
-   "reason": "Replace generic guesses with nearby details that do not support the opening claim."
+   "reason": "Use the same modern spelling Caesar as the passage."
   },
   "fifty-famous-stories-retold-t3-015-q1": {
    "match": {
@@ -17009,7 +17079,7 @@
     "answer": "Being the leader of something"
    },
    "set": {
-    "prompt": "Which role does Cæsar say he would choose?",
+    "prompt": "Which role does Caesar say he would choose?",
     "answer": "First in a little village",
     "lures": [
      [
@@ -17026,13 +17096,14 @@
      ]
     ],
     "evidence": [
-     "s3",
-     "s4"
+     "s5",
+     "s6"
     ],
     "kind": "stated",
-    "explain": "Cæsar says he would rather lead a village than be second in Rome."
+    "explain": "Caesar says he would rather lead a village than be second in Rome.",
+    "target": "characters.traits-motives@T3"
    },
-   "reason": "Limit the broad priority claim to the preference Cæsar actually states."
+   "reason": "Remapped evidence after repairing the passage text. Use the same modern spelling Caesar as the passage."
   },
   "fifty-famous-stories-retold-t3-016-q1": {
    "match": {
@@ -17052,7 +17123,7 @@
     "answer": "The violent storm made his boat seem about to sink.",
     "lures": [
      [
-      "Cæsar had said that the boat would be lost.",
+      "Caesar had said that the boat would be lost.",
       "opposite"
      ],
      [
@@ -17065,16 +17136,17 @@
      ]
     ],
     "evidence": [
-     "s7",
-     "s8",
      "s9",
      "s10",
-     "s11"
+     "s11",
+     "s12",
+     "s13"
     ],
     "kind": "stated",
-    "explain": "The waves were high, and the boat seemed about to sink. The captain had never crossed in such a storm."
+    "explain": "The waves were high, and the boat seemed about to sink. The captain had never crossed in such a storm.",
+    "target": "characters.sequence-cause@T3"
    },
-   "reason": "Use causes drawn from this scene and include the captain’s reaction in the evidence."
+   "reason": "Remapped evidence after repairing the passage text. Use the same modern spelling Caesar as the passage."
   },
   "fifty-famous-stories-retold-t3-019-r1-q2": {
    "match": {
@@ -17821,16 +17893,17 @@
      ]
     ],
     "evidence": [
-     "s10",
      "s11",
      "s12",
-     "s14",
-     "s17"
+     "s13",
+     "s15",
+     "s18"
     ],
     "kind": "inferred",
-    "explain": "The feeling leads Pooh to think about food and eat his honey. “Creep all over him” describes his growing hunger."
+    "explain": "The feeling leads Pooh to think about food and eat his honey. “Creep all over him” describes his growing hunger.",
+    "target": "words.non-literal@T3"
    },
-   "reason": "The hunger meaning is inferred from the figurative description and eating, not stated directly."
+   "reason": "Remapped evidence after repairing the passage text."
   },
   "winnie-the-pooh-t3-001-q2": {
    "match": {
@@ -17909,29 +17982,31 @@
     "answer": "The tree had grown so large"
    },
    "set": {
-    "prompt": "Why did the hare have to go around the tree in the third winter?",
-    "answer": "The tree had grown so large",
+    "prompt": "How does the hare’s path change as the tree grows?",
+    "answer": "First it jumps over; later it goes around.",
     "lures": [
      [
-      "Snow had piled up over the branches",
-      "word-match"
+      "First it goes around; later it jumps over.",
+      "plausible"
      ],
      [
-      "Low branches had caught the hare",
-      "close"
+      "First it jumps over; later it climbs the tree.",
+      "plausible"
      ],
      [
-      "The hare had grown too old to jump",
+      "First it climbs the tree; later it jumps over.",
       "plausible"
      ]
     ],
     "evidence": [
+     "s6",
      "s8"
     ],
     "kind": "stated",
-    "explain": "The text directly states the tree was so large that the hare was obliged to go around it."
+    "explain": "The hare first jumps over the little tree. By the third winter, the tree is so large that the hare must go around it.",
+    "target": "characters.sequence@T3"
    },
-   "reason": "Replace the competing blocked-path answer and improve the other causes."
+   "reason": "Growth over two winters is not a moment just before the hare moves; ask for the clear change over time."
   },
   "andersens-fairy-tales-t3-002-q3": {
    "match": {
@@ -18065,33 +18140,8 @@
     "prompt": "What does Cyril say the children should do?",
     "answer": "Buy things and fill their pockets"
    },
-   "set": {
-    "prompt": "What does Cyril say the children should do?",
-    "answer": "Fill their pockets, then go shopping.",
-    "lures": [
-     [
-      "Stay where they are until after sunset.",
-      "opposite"
-     ],
-     [
-      "Buy the pony and cart in the village.",
-      "close"
-     ],
-     [
-      "Ask the Sammyadd to change the coins.",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s4",
-     "s5",
-     "s12",
-     "s13"
-    ],
-    "kind": "stated",
-    "explain": "Cyril tells the children to fill their pockets and buy things. He plans to hire a pony and cart to go to Rochester."
-   },
-   "reason": "Correct the action order, avoid supplying missing gold context, and use specific competing plans."
+   "drop": true,
+   "reason": "The cut excerpt omits the magical wish and trapping context needed to follow the talk about gold and the Sammyadd; a light edit cannot make it self-contained for this band."
   },
   "five-children-and-it-t3-001-q3": {
    "match": {
@@ -18349,63 +18399,16 @@
     "prompt": "What does Taffy's Daddy draw to show how the O-noise runs out?",
     "answer": "A hole at the end of the egg"
    },
-   "set": {
-    "prompt": "What change does Daddy say he will make to the round egg picture?",
-    "answer": "Leave a little opening at one end",
-    "lures": [
-     [
-      "Make it into a thin frog without an opening",
-      "close"
-     ],
-     [
-      "Add a snake beside the drying-pole",
-      "word-match"
-     ],
-     [
-      "Draw a shark’s tooth inside the egg",
-      "word-match"
-     ]
-    ],
-    "evidence": [
-     "s8",
-     "s9"
-    ],
-    "kind": "stated",
-    "explain": "Daddy says he will open a little hole at the end of the round egg to show the sound running out."
-   },
-   "reason": "Ask about the spoken plan so no missing illustration is needed; remove the overlapping egg-picture lure."
+   "drop": true,
+   "reason": "The excerpt depends on missing letter drawings (12) and (13), and has omitted dialogue; text-only light edits cannot supply the visual meaning."
   },
   "just-so-stories-t3-002-r1-q3": {
    "match": {
     "prompt": "What does 'that' refer to in 'Try if you can make out what that means'?",
     "answer": "The drawing her Daddy just made"
    },
-   "set": {
-    "prompt": "In “we might mistake it for the round egg itself,” what does “it” mean?",
-    "answer": "The thin frog they might draw",
-    "lures": [
-     [
-      "The snake Taffy already drew",
-      "close"
-     ],
-     [
-      "The shark’s tooth Taffy uses",
-      "word-match"
-     ],
-     [
-      "The hole Daddy plans to add",
-      "close"
-     ]
-    ],
-    "evidence": [
-     "s4",
-     "s5",
-     "s6"
-    ],
-    "kind": "inferred",
-    "explain": "Daddy is answering the idea of drawing a thin frog. He worries that picture would look too much like the round egg."
-   },
-   "reason": "The missing final drawing prevents distinguishing it from the earlier egg; use a reference resolved by the words alone."
+   "drop": true,
+   "reason": "The excerpt depends on missing letter drawings (12) and (13), and has omitted dialogue; text-only light edits cannot supply the visual meaning."
   },
   "mcguffey-fourth-reader-t3-001-r1-q2": {
    "match": {
@@ -18428,36 +18431,8 @@
     "prompt": "What is this text mostly about?",
     "answer": "How to practice using rising and falling voice inflections"
    },
-   "set": {
-    "prompt": "Which idea covers both the definitions and the practice examples in this text?",
-    "answer": "Making the voice slide up and down when reading aloud",
-    "lures": [
-     [
-      "Learning where to pause between two choices in a question",
-      "close"
-     ],
-     [
-      "Choosing the correct spelling of words that sound alike",
-      "word-match"
-     ],
-     [
-      "Finding the right answers to questions about everyday things",
-      "too-narrow"
-     ]
-    ],
-    "evidence": [
-     "s1",
-     "s2",
-     "s3",
-     "s4",
-     "s5",
-     "s12",
-     "s26"
-    ],
-    "kind": "stated",
-    "explain": "The text explains upward and downward slides of the voice. It then gives questions and answers for practicing those slides."
-   },
-   "reason": "The old choices overlapped; distinguish the complete topic from nearby reading tasks without depending on corrupted marks."
+   "drop": true,
+   "reason": "This elocution exercise depends on damaged pronunciation/inflection notation and is not a coherent comprehension passage for this band."
   },
   "mcguffey-fourth-reader-t3-002-q3": {
    "match": {
@@ -75635,33 +75610,35 @@
     "answer": "A high price may buy poor toys."
    },
    "set": {
-    "prompt": "How do Tom's view and the whistle compare?",
-    "answer": "Tom likes costly toys; the whistle is poor.",
+    "prompt": "How do Tom and the boy feel about costly toys?",
+    "answer": "Tom values them; the boy regrets his purchase.",
     "lures": [
      [
-      "Tom likes costly toys; the whistle is fine.",
-      "half-right"
+      "Tom values them; the boy loves his whistle.",
+      "plausible"
      ],
      [
-      "Tom likes homemade toys; the whistle is poor.",
-      "other-character"
+      "Tom dislikes them; the boy regrets his purchase.",
+      "plausible"
      ],
      [
-      "Tom likes cheap toys; the whistle is fine.",
-      "opposite"
+      "Tom dislikes them; the boy loves his whistle.",
+      "plausible"
      ]
     ],
     "evidence": [
-     "a-s7",
-     "a-s8",
+     "a-s4",
      "b-s4",
      "b-s5",
-     "b-s6"
+     "b-s7",
+     "b-s8",
+     "b-s9"
     ],
     "kind": "inferred",
-    "explain": "Tom judges toys by their high price. The boy's whistle shows that paying a lot does not make a toy good."
+    "explain": "Tom thinks toys must cost a lot to be worth anything. The boy is sorry he paid so much for a poor whistle.",
+    "target": "compare.two-texts@T2"
    },
-   "reason": "pairs review (Astra): The original key states a lesson from Text B alone. The revised choices require checking Tom's belief as well."
+   "reason": "Comparing a view to an object and calling the whistle poor is unclear for young readers; compare reactions to costly toys. Remapped evidence after repairing the passage text."
   },
   "pair-nests-in-growing-plants-t2-q2": {
    "match": {
@@ -87849,6 +87826,3348 @@
     "target": "compare.synthesis@T6"
    },
    "reason": "Remap learner sentence references and evidence after repairing the source passage."
+  },
+  "adventures-of-reddy-fox-t2-003-r2-q2": {
+   "match": {
+    "prompt": "What did Granny Fox tell Reddy to do?",
+    "answer": "Stay in the house until she returned"
+   },
+   "set": {
+    "prompt": "What did Granny Fox tell Reddy to do?",
+    "answer": "Stay in the house until she returned",
+    "lures": [
+     [
+      "Look at the sunlight through the door",
+      "plausible"
+     ],
+     [
+      "Creep down the long dark hall slowly",
+      "plausible"
+     ],
+     [
+      "Go outside before Granny returned",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s7"
+    ],
+    "kind": "stated",
+    "explain": "Granny told Reddy to stay in the house until she returned.",
+    "target": "details.key-details@T2"
+   },
+   "reason": "The absolute ban lure can sound equivalent to the stated instruction; use a clearly different instruction."
+  },
+  "mcguffey-eclectic-primer-t2-002-r2-q2": {
+   "match": {
+    "prompt": "Where do Tom and Bess want to go?",
+    "answer": "To see the mill"
+   },
+   "set": {
+    "prompt": "What place does Bess name when she asks to go?",
+    "answer": "The mill",
+    "lures": [
+     [
+      "The wood pile",
+      "plausible"
+     ],
+     [
+      "The ship",
+      "plausible"
+     ],
+     [
+      "The school",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "Bess asks if they can go and see the mill at work.",
+    "target": "details.key-details@T2"
+   },
+   "reason": "Both seeing the logs and walking in shade are possible on this trip; ask for the named place with distinct locations."
+  },
+  "fifty-famous-people-t2-007-r2-q2": {
+   "match": {
+    "prompt": "What feeling did the boy show by throwing the whistle and crying?",
+    "answer": "He was sad and sorry"
+   },
+   "set": {
+    "prompt": "What feeling did the boy show by throwing the whistle and crying?",
+    "answer": "He was sad and sorry",
+    "lures": [
+     [
+      "He was happy with his toy",
+      "plausible"
+     ],
+     [
+      "He was proud of his choice",
+      "plausible"
+     ],
+     [
+      "He was excited about the whistle",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s7",
+     "s8",
+     "s9"
+    ],
+    "kind": "inferred",
+    "explain": "His actions of throwing the whistle and crying show that he felt sad about his bad choice.",
+    "target": "infer.feelings-from-actions@T2"
+   },
+   "reason": "Anger at the brother is defensible after his criticism; replace that lure with a clearly unsupported feeling."
+  },
+  "adventures-of-peter-cottontail-t2-002-r2-q3": {
+   "match": {
+    "prompt": "How does Peter feel?",
+    "answer": "He is happy and amused"
+   },
+   "set": {
+    "prompt": "What feeling do Peter's twinkling eyes show?",
+    "answer": "He is happy and amused",
+    "lures": [
+     [
+      "He is sad and lonely",
+      "plausible"
+     ],
+     [
+      "He is angry and upset",
+      "plausible"
+     ],
+     [
+      "He is worried and afraid",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "Peter's twinkling eyes and excited words show he is happy and amused.",
+    "target": "infer.feelings-from-actions@T2"
+   },
+   "reason": "The broad feeling question makes hunger a defensible lure; tie the inference to the twinkling eyes."
+  },
+  "fifty-famous-people-t2-020-r1-q2": {
+   "match": {
+    "prompt": "Why did the boy want to draw a picture?",
+    "answer": "He thought his sister was very pretty"
+   },
+   "set": {
+    "prompt": "Why did the boy want to draw a picture?",
+    "answer": "He thought his sister was very pretty",
+    "lures": [
+     [
+      "He wanted to draw the fly.",
+      "plausible"
+     ],
+     [
+      "He wanted a picture of the fireplace.",
+      "plausible"
+     ],
+     [
+      "He wanted his sister to wake up.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "The text says he thought a pretty picture could be made of his sister's sweet face.",
+    "target": "characters.sequence-cause@T2"
+   },
+   "reason": "The fly and available materials can also be read as reasons; use lures that do not describe contributing events."
+  },
+  "burgess-bird-book-t2-027-r2-q2": {
+   "match": {
+    "prompt": "Why must Cousin Chippy go?",
+    "answer": "He eats worms and bugs, not seeds"
+   },
+   "set": {
+    "prompt": "Why must Cousin Chippy go?",
+    "answer": "He must find enough worms and bugs.",
+    "lures": [
+     [
+      "He wants to eat seeds instead.",
+      "plausible"
+     ],
+     [
+      "He wants to get away from Dotty.",
+      "plausible"
+     ],
+     [
+      "He wants to stop looking for food.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s7"
+    ],
+    "kind": "stated",
+    "explain": "Chippy mainly eats worms and bugs. He must go where he can find plenty of them.",
+    "target": "characters.sequence-cause@T2"
+   },
+   "reason": "The no-food-nearby lure is a defensible cause, and chiefly eating bugs does not mean never eating seeds."
+  },
+  "burgess-bird-book-t2-013-r1-q3": {
+   "match": {
+    "prompt": "Why did Peter show himself?",
+    "answer": "Strutter had thundered several times"
+   },
+   "set": {
+    "prompt": "Why does Peter call Strutter wonderful?",
+    "answer": "He is impressed by Strutter’s thundering.",
+    "lures": [
+     [
+      "He likes the nest Strutter built.",
+      "plausible"
+     ],
+     [
+      "He is thanking Strutter for food.",
+      "plausible"
+     ],
+     [
+      "He is glad Strutter found Mrs. Grouse.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "Peter watches Strutter thunder several times, then calls him wonderful and means it.",
+    "target": "characters.sequence-cause@T2"
+   },
+   "reason": "The original key turns sequence into cause without support; ask about the praise that his watching explains."
+  },
+  "fifty-famous-people-t2-012-r2-q1": {
+   "match": {
+    "prompt": "What does Gilbert's mother say he is?",
+    "answer": "brave"
+   },
+   "set": {
+    "prompt": "What does Gilbert's mother say he is?",
+    "answer": "brave",
+    "lures": [
+     [
+      "ashamed",
+      "plausible"
+     ],
+     [
+      "cruel",
+      "plausible"
+     ],
+     [
+      "lazy",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s9",
+     "s11"
+    ],
+    "kind": "stated",
+    "explain": "His mother tells him he was very brave and that he is her hero.",
+    "target": "characters.traits-motives@T2"
+   },
+   "reason": "Lucky is also supported by the mother’s words; replace it with an unsupported trait. Remapped evidence after repairing the passage text."
+  },
+  "mcguffey-first-reader-t2-002-r1-q2": {
+   "match": {
+    "prompt": "Why did the ball get lost?",
+    "answer": "Ponto ran to get it"
+   },
+   "set": {
+    "prompt": "Why do they look under the trees and in the grass?",
+    "answer": "They have lost the ball.",
+    "lures": [
+     [
+      "They want to find a shady wall.",
+      "plausible"
+     ],
+     [
+      "They are looking for Ponto.",
+      "plausible"
+     ],
+     [
+      "They want to hide the ball.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3",
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "The ball is lost, so they search under the trees and in the grass.",
+    "target": "characters.sequence-cause@T2"
+   },
+   "reason": "The passage never says Ponto caused the loss; ask about the supported cause of the search."
+  },
+  "old-granny-fox-t2-006-r2-q1": {
+   "match": {
+    "prompt": "How does Reddy feel about Granny's plan?",
+    "answer": "He is happy and excited"
+   },
+   "set": {
+    "prompt": "How does Reddy feel about Granny's plan?",
+    "answer": "He is happy and excited",
+    "lures": [
+     [
+      "He is scared it will not work",
+      "plausible"
+     ],
+     [
+      "He is upset that Granny has a plan",
+      "plausible"
+     ],
+     [
+      "He is sad that they must start",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3",
+     "s9",
+     "s10"
+    ],
+    "kind": "inferred",
+    "explain": "Reddy grins, laughs, and wants to start right away. These clues show that he is happy and excited.",
+    "target": "infer.feelings-from-actions@T2"
+   },
+   "reason": "Curiosity about the plan can coexist with excitement; replace that lure with a conflicting feeling."
+  },
+  "blacky-the-crow-t2-002-r2-q1": {
+   "match": {
+    "prompt": "What did the boy's actions show about his feelings?",
+    "answer": "He cared about the bird and its eggs."
+   },
+   "set": {
+    "prompt": "What does putting the egg back suggest about the boy?",
+    "answer": "He cared about the bird and its eggs.",
+    "lures": [
+     [
+      "He wants to keep the eggs for himself.",
+      "plausible"
+     ],
+     [
+      "He is angry that the birds have a nest.",
+      "plausible"
+     ],
+     [
+      "He wants to break the eggs.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s3",
+     "s5"
+    ],
+    "kind": "inferred",
+    "explain": "He puts the egg back and says he is glad he left the eggs. This suggests he cares about the birds.",
+    "target": "infer.feelings-from-actions@T2"
+   },
+   "reason": "Fear of the mother bird and enjoyment of climbing remain possible; focus on returning the egg and remove those motives."
+  },
+  "burgess-bird-book-t2-027-r2-q3": {
+   "match": {
+    "prompt": "What is this part mostly about?",
+    "answer": "That food makes the difference between the birds"
+   },
+   "set": {
+    "prompt": "What is this part mostly about?",
+    "answer": "Their food helps decide where the birds live.",
+    "lures": [
+     [
+      "The birds are learning new songs.",
+      "plausible"
+     ],
+     [
+      "Dotty is following Chippy to a new home.",
+      "plausible"
+     ],
+     [
+      "Chippy is staying to eat seeds.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s6",
+     "s7",
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "The passage explains that Chippy must leave to find his food, while Dotty can find his food here.",
+    "target": "central.main-idea@T2"
+   },
+   "reason": "The general need to find food competes with the vague key; state the actual main idea clearly."
+  },
+  "aesop-for-children-t2-017-r2-q2": {
+   "match": {
+    "prompt": "Why couldn't the animal get all the way out?",
+    "answer": "It was too full"
+   },
+   "set": {
+    "prompt": "Why couldn't the animal get all the way out?",
+    "answer": "It was too full",
+    "lures": [
+     [
+      "The basket lid was shut.",
+      "plausible"
+     ],
+     [
+      "Its feet were tied together.",
+      "plausible"
+     ],
+     [
+      "The Weasel blocked the opening.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s7"
+    ],
+    "kind": "stated",
+    "explain": "The Weasel says the animal has been stuffing itself. Only its head fits through the opening, so its full body cannot get out.",
+    "target": "characters.sequence-cause@T2"
+   },
+   "reason": "The opening is too small for the full animal, so that lure is also defensible."
+  },
+  "fifty-famous-people-t2-014-r1-q2": {
+   "match": {
+    "prompt": "Why does everything need to happen quickly?",
+    "answer": "Because a battle is coming very soon"
+   },
+   "set": {
+    "prompt": "Why does the groom ask the blacksmith to work quickly?",
+    "answer": "Because a battle is coming very soon",
+    "lures": [
+     [
+      "The blacksmith has many other horses.",
+      "plausible"
+     ],
+     [
+      "The groom wants to practice riding.",
+      "plausible"
+     ],
+     [
+      "The king is going hunting today.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s5",
+     "s6"
+    ],
+    "kind": "stated",
+    "explain": "The groom says the battle will happen very soon and today will decide who becomes king.",
+    "target": "characters.sequence-cause@T2"
+   },
+   "reason": "Everything is vague and helping the king is a plausible second reason; specify the urgent request."
+  },
+  "burgess-bird-book-t2-024-r2-q1": {
+   "match": {
+    "prompt": "What color was Mrs. Cardinal's breast?",
+    "answer": "A dull buff with a faint tinge of red"
+   },
+   "set": {
+    "prompt": "What color was Mrs. Cardinal's breast?",
+    "answer": "Buff tinged with red",
+    "lures": [
+     [
+      "Brownish-gray with no red",
+      "plausible"
+     ],
+     [
+      "Grayish-black with no red",
+      "plausible"
+     ],
+     [
+      "Bright red all over",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s5"
+    ],
+    "kind": "stated",
+    "explain": "Her breast is dull buff with a faint tinge, or small amount, of red.",
+    "target": "details.find-stated@T2"
+   },
+   "reason": "The lures add needless clauses and an invented wish; use short, parallel color choices."
+  },
+  "adventures-of-peter-cottontail-t2-002-r2-q2": {
+   "match": {
+    "prompt": "What does Johnny Chuck want to do?",
+    "answer": "Eat enough food to last all winter"
+   },
+   "set": {
+    "prompt": "What does Johnny Chuck want to do?",
+    "answer": "Eat enough food to last all winter",
+    "lures": [
+     [
+      "Save food to eat next summer",
+      "plausible"
+     ],
+     [
+      "Help his friend Peter get ready too",
+      "plausible"
+     ],
+     [
+      "Learn about all the foods Peter eats",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "Johnny Chuck tells Peter he wants to eat for the whole winter.",
+    "target": "characters.traits-motives@T2"
+   },
+   "reason": "Sleeping through winter is a defensible motive for Johnny’s eating; use a different goal."
+  },
+  "mcguffey-second-reader-t2-001-r2-q3": {
+   "match": {
+    "prompt": "What is Herbert like?",
+    "answer": "He is helpful and willing to help."
+   },
+   "set": {
+    "prompt": "What does Herbert’s quick help show about him?",
+    "answer": "He is helpful.",
+    "lures": [
+     [
+      "He is too tired to help.",
+      "plausible"
+     ],
+     [
+      "He is angry with Lucy.",
+      "plausible"
+     ],
+     [
+      "He cares only about his book.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s3"
+    ],
+    "kind": "inferred",
+    "explain": "When Lucy asks for help, Herbert puts down his book and helps right away, showing he is helpful and willing.",
+    "target": "characters.traits-motives@T2"
+   },
+   "reason": "Enjoying the book is compatible with helping; focus the trait question on the helpful action."
+  },
+  "adventures-of-reddy-fox-t2-003-r2-q3": {
+   "match": {
+    "prompt": "What is Reddy like?",
+    "answer": "He is curious about what is outside"
+   },
+   "set": {
+    "prompt": "What does Reddy’s creeping toward the door show?",
+    "answer": "He wants to see what is outside.",
+    "lures": [
+     [
+      "He wants to hide from the sunlight.",
+      "plausible"
+     ],
+     [
+      "He wants to take a nap in the hall.",
+      "plausible"
+     ],
+     [
+      "He wants to shut the open door.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s3",
+     "s9"
+    ],
+    "kind": "inferred",
+    "explain": "Reddy keeps creeping and crawling closer to the sunlight, which shows he is curious about what is outside.",
+    "target": "characters.traits-motives@T2"
+   },
+   "reason": "The ironic rule-breaking suggestion can tempt a careful reader; use clearly conflicting actions."
+  },
+  "story-of-miss-moppet-t2-001-r1-q3": {
+   "match": {
+    "prompt": "Why does the Mouse come closer to Miss Moppet?",
+    "answer": "Because Miss Moppet looks sick"
+   },
+   "drop": true,
+   "reason": "The excerpt gives no clear cause for the Mouse’s approach; feeling braver, curiosity, and wanting to help are all plausible. No distinct supported cause question remains beyond the sequence item."
+  },
+  "old-granny-fox-t2-006-r2-q2": {
+   "match": {
+    "prompt": "What is Granny Fox like?",
+    "answer": "She is clever and full of good ideas"
+   },
+   "set": {
+    "prompt": "What does Reddy’s praise suggest about Granny?",
+    "answer": "She thinks of clever plans.",
+    "lures": [
+     [
+      "She needs Reddy to make her plans.",
+      "plausible"
+     ],
+     [
+      "She cannot explain her ideas.",
+      "plausible"
+     ],
+     [
+      "She has no idea what to do.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s4",
+     "s5",
+     "s6"
+    ],
+    "kind": "inferred",
+    "explain": "Granny whispers a plan that Reddy calls wonderful and says he would not have thought of.",
+    "target": "characters.traits-motives@T2"
+   },
+   "reason": "A trick that will anger Bowser can be mean as well as clever; focus on what Reddy’s praise supports."
+  },
+  "fifty-famous-people-t2-017-r2-q1": {
+   "match": {
+    "prompt": "What was Cimabue?",
+    "answer": "The most famous painter of the time"
+   },
+   "set": {
+    "prompt": "What was Cimabue?",
+    "answer": "The most famous painter of the time",
+    "lures": [
+     [
+      "Bondone’s little boy who drew pictures",
+      "plausible"
+     ],
+     [
+      "A young artist learning new skills",
+      "plausible"
+     ],
+     [
+      "A farmer who raised sheep",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "The text directly says Cimabue was the most famous painter of the time.",
+    "target": "details.key-details@T2"
+   },
+   "reason": "An artist working in Florence is also defensible; replace that overlapping description."
+  },
+  "fifty-famous-stories-retold-t2-009-r1-q2": {
+   "match": {
+    "prompt": "Why could the boy not step across?",
+    "answer": "The puddle reached all the way across"
+   },
+   "set": {
+    "prompt": "Why could he not cross the puddle in one step?",
+    "answer": "The puddle was too wide.",
+    "lures": [
+     [
+      "His shoes were too heavy.",
+      "plausible"
+     ],
+     [
+      "He had hurt his leg.",
+      "plausible"
+     ],
+     [
+      "Someone blocked his way.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "The puddle reached all the way across the street, so he could not step across it.",
+    "target": "characters.sequence-cause@T2"
+   },
+   "reason": "Keeping shoes clean and avoiding mud are also supported reasons; ask specifically about crossing in one step."
+  },
+  "burgess-bird-book-t2-013-r2-q3": {
+   "match": {
+    "prompt": "What does Strutter think about his thundering?",
+    "answer": "He is very good at it"
+   },
+   "set": {
+    "prompt": "What does Strutter think about his thundering?",
+    "answer": "He is very good at it",
+    "lures": [
+     [
+      "He is very bad at it",
+      "plausible"
+     ],
+     [
+      "He should stop doing it",
+      "plausible"
+     ],
+     [
+      "Peter does it better than he does",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s7"
+    ],
+    "kind": "inferred",
+    "explain": "Strutter says 'I don't know of any better thunderer if I do say it myself,' showing he thinks very highly of his thundering.",
+    "target": "characters.traits-motives@T2"
+   },
+   "reason": "Peter’s praise is true and overlaps with Strutter’s view; use beliefs that conflict with his confidence."
+  },
+  "aesop-for-children-t2-017-r2-q3": {
+   "match": {
+    "prompt": "What will the animal have to do to get out?",
+    "answer": "Wait and lose weight"
+   },
+   "set": {
+    "prompt": "What will the animal have to do to get out?",
+    "answer": "Wait to feel less full.",
+    "lures": [
+     [
+      "Get stronger and push out",
+      "plausible"
+     ],
+     [
+      "Ask the Weasel for help",
+      "not-in-text"
+     ],
+     [
+      "Eat only the food inside",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s9"
+    ],
+    "kind": "inferred",
+    "explain": "The Weasel says the animal must wait until it feels as it did before eating so much.",
+    "target": "infer.predict@T2"
+   },
+   "reason": "The point is waiting until no longer full, rather than a general weight-loss instruction."
+  },
+  "fifty-famous-stories-retold-t2-014-r2-q2": {
+   "match": {
+    "prompt": "Why was the marketplace empty?",
+    "answer": "The heat drove people indoors"
+   },
+   "set": {
+    "prompt": "Why was the marketplace empty?",
+    "answer": "The heat drove people indoors",
+    "lures": [
+     [
+      "The horse scared them away",
+      "plausible"
+     ],
+     [
+      "The market gates were locked",
+      "plausible"
+     ],
+     [
+      "It was time for lunch",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "The text says 'the heat of the sun had driven them all indoors,' which tells us why no one was there.",
+    "target": "characters.sequence-cause@T2"
+   },
+   "reason": "Wanting to stay cool is a paraphrase of the keyed reason, so replace it."
+  },
+  "old-granny-fox-t2-004-r1-q1": {
+   "match": {
+    "prompt": "According to the passage, how did Granny feel after eating the food?",
+    "answer": "Two years younger"
+   },
+   "set": {
+    "prompt": "How did Granny feel after eating the food?",
+    "answer": "Two years younger",
+    "lures": [
+     [
+      "Two years older",
+      "plausible"
+     ],
+     [
+      "Too weak for another hunt",
+      "plausible"
+     ],
+     [
+      "Too sleepy to speak",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "Granny said she felt two years younger. This is what the text states in words.",
+    "target": "details.key-details@T2"
+   },
+   "reason": "Feeling stronger or ready to hunt are defensible readings of feeling younger; use conflicting feelings."
+  },
+  "burgess-bird-book-t2-001-r1-q2": {
+   "match": {
+    "prompt": "Why does Mrs. Bully sit in the doorway?",
+    "answer": "to keep them from getting in"
+   },
+   "set": {
+    "prompt": "What happens because Mrs. Bully sits in the doorway?",
+    "answer": "Jenny and Mr. Wren cannot get in.",
+    "lures": [
+     [
+      "Jenny slips past her into the house.",
+      "plausible"
+     ],
+     [
+      "Bully leaves the house at once.",
+      "plausible"
+     ],
+     [
+      "Jenny stops shouting at Bully.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "Mrs. Bully blocks the doorway, so Jenny and Mr. Wren cannot enter.",
+    "target": "characters.sequence-cause@T2"
+   },
+   "reason": "Enjoying fighting and helping Bully are also supported motives; ask for the direct effect of blocking the door."
+  },
+  "burgess-bird-book-t2-001-r2-q3": {
+   "match": {
+    "prompt": "What is Mrs. Bully doing in the doorway?",
+    "answer": "Sitting there and keeping others out"
+   },
+   "set": {
+    "prompt": "What is Mrs. Bully doing in the doorway?",
+    "answer": "Sitting there and keeping others out",
+    "lures": [
+     [
+      "Calling Bully names and fighting",
+      "plausible"
+     ],
+     [
+      "Making room for Jenny to get in",
+      "plausible"
+     ],
+     [
+      "Sleeping in the little round doorway",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "The text says Mrs. Bully sat in the doorway and made it impossible for Jenny or Mr. Wren to get in.",
+    "target": "details.key-details@T2"
+   },
+   "reason": "Trying to take over the house is also supported; remove that lure."
+  },
+  "fifty-famous-stories-retold-t2-001-r2-q3": {
+   "match": {
+    "prompt": "What kind of person is King Canute?",
+    "answer": "He thinks he is powerful"
+   },
+   "set": {
+    "prompt": "Why do the officers tell Canute the sea will obey?",
+    "answer": "They are afraid to disagree with him.",
+    "lures": [
+     [
+      "They want him to leave his chair.",
+      "plausible"
+     ],
+     [
+      "They hope he will go home.",
+      "plausible"
+     ],
+     [
+      "They want to make his robe wet.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "The officers are puzzled, but they do not dare to say no to the king.",
+    "target": "characters.traits-motives@T2"
+   },
+   "reason": "Canute’s commands do not establish that he believes he can control the sea; test the supported officers’ motive instead."
+  },
+  "burgess-bird-book-t2-015-r2-q3": {
+   "match": {
+    "prompt": "Why didn't Plunger catch the fish?",
+    "answer": "It got away in time"
+   },
+   "set": {
+    "prompt": "What might explain why Plunger missed the fish?",
+    "answer": "The fish was too deep or darted away.",
+    "lures": [
+     [
+      "His claws were too weak to hold it.",
+      "plausible"
+     ],
+     [
+      "He was not a good hunter.",
+      "plausible"
+     ],
+     [
+      "Peter got in his way.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "The passage says either the fish was too deep or it saw Plunger and darted away in time.",
+    "target": "characters.sequence-cause@T2"
+   },
+   "reason": "The text gives two possible causes, not a certain escape; preserve both possibilities."
+  },
+  "burgess-bird-book-t2-010-r1-q2": {
+   "match": {
+    "prompt": "Why did Goldy stop singing and fly down?",
+    "answer": "He saw his wife was having trouble"
+   },
+   "set": {
+    "prompt": "Why did Goldy stop singing and fly down?",
+    "answer": "He saw his wife was having trouble",
+    "lures": [
+     [
+      "He heard Peter ask for a song.",
+      "plausible"
+     ],
+     [
+      "He wanted to hide from his wife.",
+      "plausible"
+     ],
+     [
+      "He saw a worm on the ground.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "The text says Goldy saw the trouble his wife was having and flew down to help her.",
+    "target": "characters.sequence-cause@T2"
+   },
+   "reason": "Wanting to get the string overlaps with helping his wife free it; replace that lure."
+  },
+  "fifty-famous-people-t2-006-r2-q3": {
+   "match": {
+    "prompt": "What does it mean when the text says 'things might have been different'?",
+    "answer": "Benjamin's many siblings change his situation"
+   },
+   "set": {
+    "prompt": "What does the passage suggest about Benjamin and candy?",
+    "answer": "He had not eaten it much.",
+    "lures": [
+     [
+      "He ate it every day.",
+      "plausible"
+     ],
+     [
+      "He sold it in a store.",
+      "plausible"
+     ],
+     [
+      "He disliked every kind.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s5"
+    ],
+    "kind": "inferred",
+    "explain": "Benjamin hardly knows how candy tastes. This suggests he has eaten very little of it.",
+    "target": "infer.figure-out@T2"
+   },
+   "reason": "The original key is vague and leaves the missing difference unexplained; use the supported inference about rarely tasting candy."
+  },
+  "burgess-bird-book-t2-001-r2-q1": {
+   "match": {
+    "prompt": "What does the text say Mrs. Bully is like?",
+    "answer": "She likes to fight and argue"
+   },
+   "set": {
+    "prompt": "What does Mrs. Bully like to do?",
+    "answer": "She likes to fight.",
+    "lures": [
+     [
+      "Share her home",
+      "plausible"
+     ],
+     [
+      "Help Jenny get in",
+      "plausible"
+     ],
+     [
+      "Keep the birds at peace",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s3"
+    ],
+    "kind": "stated",
+    "explain": "The text says Mrs. Bully is quarrelsome and fond of fighting, which means she likes to fight and argue.",
+    "target": "characters.traits-motives@T2"
+   },
+   "reason": "Sitting in the doorway is also true; ask about the stated preference and give distinct preferences."
+  },
+  "fifty-famous-people-t2-017-r2-q3": {
+   "match": {
+    "prompt": "Why did Bondone let his son go?",
+    "answer": "Because his son could draw well"
+   },
+   "set": {
+    "prompt": "Why does Bondone think his son may do well with the painter?",
+    "answer": "His son loves drawing and draws well.",
+    "lures": [
+     [
+      "His son already knows Florence.",
+      "plausible"
+     ],
+     [
+      "His son wants to stop drawing.",
+      "plausible"
+     ],
+     [
+      "His son has taught the painter before.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s5",
+     "s6",
+     "s7"
+    ],
+    "kind": "inferred",
+    "explain": "Bondone says his son draws wonderfully well and does not like doing anything else. Those are reasons to think he may do well.",
+    "target": "characters.sequence-cause@T2"
+   },
+   "reason": "Wanting the boy to become great is a plausible second reason; ask specifically what supports the father’s confidence."
+  },
+  "fifty-famous-people-t2-038-r1-q3": {
+   "match": {
+    "prompt": "What made Carl wake up?",
+    "answer": "The king rang the bell very loudly."
+   },
+   "set": {
+    "prompt": "What sound wakes Carl?",
+    "answer": "The king’s loud bell",
+    "lures": [
+     [
+      "Gold pieces hitting the table",
+      "plausible"
+     ],
+     [
+      "A horse outside",
+      "plausible"
+     ],
+     [
+      "Someone knocking on the door",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s5"
+    ],
+    "kind": "stated",
+    "explain": "The text says the king rang the bell very loudly, and then Carl awoke with a start.",
+    "target": "characters.sequence-cause@T2"
+   },
+   "reason": "The king’s wish to summon Carl is also an indirect cause; ask for the sound that wakes him."
+  },
+  "fifty-famous-people-t2-023-r2-q3": {
+   "match": {
+    "prompt": "What did Astyages want Cyrus to do?",
+    "answer": "Stay with him in Media"
+   },
+   "set": {
+    "prompt": "What did Astyages want Cyrus to do?",
+    "answer": "Stay with him in Media",
+    "lures": [
+     [
+      "Leave Media right away",
+      "plausible"
+     ],
+     [
+      "Become king after him",
+      "plausible"
+     ],
+     [
+      "Return home without his mother",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "The text says 'He wished the lad to stay with him in Media.'",
+    "target": "characters.traits-motives@T2"
+   },
+   "reason": "Visiting for a while overlaps with staying; replace that lure."
+  },
+  "aesop-for-children-t2-022-r2-q3": {
+   "match": {
+    "prompt": "What is the lesson of this story?",
+    "answer": "Don't say you can do what you cannot do"
+   },
+   "set": {
+    "prompt": "What lesson does the Fox’s advice suggest?",
+    "answer": "Show that you can do what you claim.",
+    "lures": [
+     [
+      "Tell everyone you can do everything.",
+      "plausible"
+     ],
+     [
+      "Judge a cure by how much it costs.",
+      "plausible"
+     ],
+     [
+      "Let a neighbor choose your job.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s5",
+     "s6",
+     "s7",
+     "s8"
+    ],
+    "kind": "inferred",
+    "explain": "The Fox says others might believe the Toad if he can first show that his medicine works.",
+    "target": "central.central-message@T2"
+   },
+   "reason": "Finding a job one can do is also a lesson in the Fox’s advice; focus the lesson on proving a claim."
+  },
+  "old-granny-fox-t2-004-r1-q3": {
+   "match": {
+    "prompt": "What does this passage show about what Reddy is like?",
+    "answer": "He is helpful and kind"
+   },
+   "set": {
+    "prompt": "What does this passage show about what Reddy is like?",
+    "answer": "He is helpful and kind",
+    "lures": [
+     [
+      "He has lots of extra food to share",
+      "plausible"
+     ],
+     [
+      "He cares only about himself",
+      "plausible"
+     ],
+     [
+      "He does not want to help anyone",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s8"
+    ],
+    "kind": "inferred",
+    "explain": "Reddy brought food to Granny when she was starving and saved her life. These actions show he is helpful and kind.",
+    "target": "characters.traits-motives@T2"
+   },
+   "reason": "Hunger is defensible from bolting down the fish; replace that lure with an unsupported trait."
+  },
+  "fifty-famous-stories-retold-t2-003-r1-q3": {
+   "match": {
+    "prompt": "\"The abbot has a problem.\" Did the story say this, or did we figure it out?",
+    "answer": "We figured it out"
+   },
+   "set": {
+    "prompt": "\"The abbot has a problem.\" Did the story say this, or did we figure it out?",
+    "answer": "The story said it",
+    "lures": [
+     [
+      "We figured it out",
+      "plausible"
+     ],
+     [
+      "The story says the opposite",
+      "plausible"
+     ],
+     [
+      "The story gives no clue",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "The shepherd says he can help the abbot out of his trouble. Trouble means a problem, so the story says this.",
+    "target": "infer.said-or-figured@T2"
+   },
+   "reason": "Trouble directly states a problem; synonyms do not turn stated information into inference. Remapped evidence after repairing the passage text."
+  },
+  "burgess-bird-book-t3-012-r1-q1": {
+   "match": {
+    "prompt": "What did Sunshine do to stop the other bird from laying more eggs?",
+    "answer": "Made a second bottom and higher sides"
+   },
+   "set": {
+    "prompt": "What did Sunshine build over the other bird’s egg?",
+    "answer": "A second bottom for the nest",
+    "lures": [
+     [
+      "A new nest on a higher branch",
+      "plausible"
+     ],
+     [
+      "A roof made of leaves",
+      "plausible"
+     ],
+     [
+      "A cover made of pine cones",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s23"
+    ],
+    "kind": "stated",
+    "explain": "Sunshine says they made a second bottom right over the egg and built the nest’s sides higher.",
+    "target": "details.key-details@T3"
+   },
+   "reason": "The new floor covers the existing egg; it is not said to prevent later laying. Remapped evidence after repairing the passage text."
+  },
+  "fifty-famous-stories-retold-t3-004-r2-q1": {
+   "match": {
+    "prompt": "What must the king do to ride round the world?",
+    "answer": "Rise with the sun and ride with it."
+   },
+   "set": {
+    "prompt": "What does the shepherd tell the king to do?",
+    "answer": "Rise with the sun and ride with it.",
+    "lures": [
+     [
+      "Rise with the moon and ride all night.",
+      "plausible"
+     ],
+     [
+      "Ride until sunset, then stop for the night.",
+      "plausible"
+     ],
+     [
+      "Wait until night to begin the ride.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s7",
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "The shepherd tells the king to rise with the sun and ride with the sun until it rises again the next morning.",
+    "target": "details.key-details@T3"
+   },
+   "reason": "Frame the impossible ride as the shepherd’s advice, rather than as a factual instruction."
+  },
+  "pinocchio-t3-004-q2": {
+   "match": {
+    "prompt": "\"she called\" (s18). Who is \"she\"?",
+    "answer": "The large Snail"
+   },
+   "set": {
+    "prompt": "Who is \"she\" in \"she called\"?",
+    "answer": "The large Snail",
+    "lures": [
+     [
+      "The good little Fairy",
+      "other-character"
+     ],
+     [
+      "The village man",
+      "not-in-text"
+     ],
+     [
+      "Pinocchio himself",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s15",
+     "s18"
+    ],
+    "kind": "stated",
+    "explain": "Pinocchio saw a large Snail look out of the window, and she is the one who called to him.",
+    "target": "sentences.who-or-what@T3"
+   },
+   "reason": "Remove the hidden sentence number from the pronoun question."
+  },
+  "old-granny-fox-t3-002-r2-q1": {
+   "match": {
+    "prompt": "According to the text, what did Granny decide?",
+    "answer": "She would not go to the Old Pasture"
+   },
+   "set": {
+    "prompt": "According to the text, what did Granny decide?",
+    "answer": "She would not go to the Old Pasture",
+    "lures": [
+     [
+      "She would go but walk very slowly",
+      "plausible"
+     ],
+     [
+      "She would go after eating",
+      "plausible"
+     ],
+     [
+      "She would ask Reddy to carry her",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8",
+     "s9"
+    ],
+    "kind": "stated",
+    "explain": "Granny says directly: 'I don't believe I'll go, Reddy.'",
+    "target": "details.key-details@T3"
+   },
+   "reason": "Staying home to rest is consistent with not going, so replace overlapping choices."
+  },
+  "wind-in-the-willows-t3-007-r2-q1": {
+   "match": {
+    "prompt": "Toad says he is not clever. Why?",
+    "answer": "Because his friends told him so"
+   },
+   "set": {
+    "prompt": "Who does Toad say thinks he is not clever?",
+    "answer": "His friends",
+    "lures": [
+     [
+      "The people he fooled",
+      "plausible"
+     ],
+     [
+      "The prison guards",
+      "plausible"
+     ],
+     [
+      "Toad himself",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "Toad says he is not clever \"according to my friends.\" He is reporting their view while boasting about himself.",
+    "target": "details.key-details@T3"
+   },
+   "reason": "The original treats Toad’s sarcastic denial as his actual belief; ask whose view he reports."
+  },
+  "fifty-famous-people-t3-008-r2-q1": {
+   "match": {
+    "prompt": "What does a child do if he sees someone whisper?",
+    "answer": "He tells the master and that child takes his place."
+   },
+   "set": {
+    "prompt": "What must a child in the middle do after seeing someone whisper?",
+    "answer": "Report it and give up the spot.",
+    "lures": [
+     [
+      "Stay in the middle until school ends.",
+      "plausible"
+     ],
+     [
+      "Punish the child and keep the spot.",
+      "plausible"
+     ],
+     [
+      "Leave the room without telling the master.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s11",
+     "s12"
+    ],
+    "kind": "stated",
+    "explain": "The text says the child must tell the master, and then the whispering child takes his place in the middle.",
+    "target": "details.key-details@T3"
+   },
+   "reason": "Only the child already standing in the middle follows this rule; make the role clear."
+  },
+  "fifty-famous-stories-retold-t3-020-q1": {
+   "match": {
+    "prompt": "What was the king searching for?",
+    "answer": "A spring of water"
+   },
+   "set": {
+    "prompt": "What was the thirsty king hoping to find on his way home?",
+    "answer": "A spring of water",
+    "lures": [
+     [
+      "His pet hawk",
+      "other-character"
+     ],
+     [
+      "The nearest path",
+      "word-match"
+     ],
+     [
+      "Some game to hunt",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s10",
+     "s11"
+    ],
+    "kind": "stated",
+    "explain": "The king has seen a spring of clear water near this pathway before and hopes to find it again.",
+    "target": "details.key-details@T3"
+   },
+   "reason": "Hunting game also happened earlier; anchor the search to the ride home."
+  },
+  "fifty-famous-stories-retold-t3-027-r2-q1": {
+   "match": {
+    "prompt": "What did Mignon put on the carpet?",
+    "answer": "Eggs arranged in certain figures"
+   },
+   "set": {
+    "prompt": "What did Mignon arrange into shapes on the carpet?",
+    "answer": "Eggs",
+    "lures": [
+     [
+      "Candles",
+      "word-match"
+     ],
+     [
+      "Bands of cloth",
+      "plausible"
+     ],
+     [
+      "Violins",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8",
+     "s9"
+    ],
+    "kind": "stated",
+    "explain": "Mignon puts eggs on the carpet and arranges them into figures, or shapes.",
+    "target": "details.key-details@T3"
+   },
+   "reason": "Candles at the carpet’s corners are also defensible objects on it; ask about the stated arrangement."
+  },
+  "heidi-t3-002-r1-q2": {
+   "match": {
+    "prompt": "Why does Heidi get ready so quickly?",
+    "answer": "It was an unusual summons from her grandfather"
+   },
+   "set": {
+    "prompt": "What makes Heidi hurry to get ready?",
+    "answer": "Her grandfather’s unexpected call to go to church.",
+    "lures": [
+     [
+      "Her grandfather says church has already begun.",
+      "plausible"
+     ],
+     [
+      "Her grandfather tells her to change a dirty dress.",
+      "plausible"
+     ],
+     [
+      "Her grandfather asks her to fetch breakfast.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s7"
+    ],
+    "kind": "stated",
+    "explain": "The call to go to church with her grandfather is unusual, so Heidi makes haste, or hurries.",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "Unusual summons is needlessly hard wording, and wanting to look nice is a plausible added motive."
+  },
+  "winnie-the-pooh-t3-001-r1-q2": {
+   "match": {
+    "prompt": "Why does Pooh sit down to eat honey?",
+    "answer": "Because he felt hungry while walking"
+   },
+   "set": {
+    "prompt": "Why does Pooh begin to eat on his walk?",
+    "answer": "Because he felt hungry while walking",
+    "lures": [
+     [
+      "He wants to empty the jar for water.",
+      "plausible"
+     ],
+     [
+      "Piglet asks him to taste the honey.",
+      "plausible"
+     ],
+     [
+      "He thinks the honey has gone bad.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s11",
+     "s12",
+     "s13",
+     "s15"
+    ],
+    "kind": "inferred",
+    "explain": "Pooh feels that it is time for a little something, then opens his honey. This suggests he is hungry.",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "Resting and liking honey can both explain sitting down; ask what the feeling suggests without those overlapping causes. Remapped evidence after repairing the passage text."
+  },
+  "fifty-famous-stories-retold-t3-016-r1-q2": {
+   "match": {
+    "prompt": "What happened because of the storm?",
+    "answer": "The captain felt very afraid"
+   },
+   "set": {
+    "prompt": "How did the storm affect the captain?",
+    "answer": "The captain felt very afraid",
+    "lures": [
+     [
+      "He felt calm and sure of himself.",
+      "plausible"
+     ],
+     [
+      "He was glad to see the high waves.",
+      "plausible"
+     ],
+     [
+      "He became angry with the officers.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8",
+     "s11",
+     "s12"
+    ],
+    "kind": "stated",
+    "explain": "The text says the captain was in great fright when the storm came.",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "Caesar staying calm also happens during the storm; ask specifically about its effect on the captain. Remapped evidence after repairing the passage text."
+  },
+  "fifty-famous-stories-retold-t3-027-r2-q2": {
+   "match": {
+    "prompt": "Why does Mignon ask Wilhelm if she might dance?",
+    "answer": "She thinks it might ease his heart"
+   },
+   "set": {
+    "prompt": "Why does Mignon ask Wilhelm if she might dance?",
+    "answer": "She hopes to help him feel less sad.",
+    "lures": [
+     [
+      "She hopes to teach him the dance.",
+      "plausible"
+     ],
+     [
+      "She wants him to play the violin.",
+      "plausible"
+     ],
+     [
+      "She wants to thank him for a gift.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s4",
+     "s5"
+    ],
+    "kind": "stated",
+    "explain": "She directly tells Wilhelm her reason: 'It might ease your heart a little.'",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "Knowing dancing makes Wilhelm happy is too close to hoping to cheer him; use distinct motives."
+  },
+  "aesop-for-children-t3-005-r2-q2": {
+   "match": {
+    "prompt": "Why did the Woodman's axe slip into the pool?",
+    "answer": "He was tired"
+   },
+   "set": {
+    "prompt": "Why did the Woodman's axe slip into the pool?",
+    "answer": "He was tired",
+    "lures": [
+     [
+      "A loud shout startled him.",
+      "plausible"
+     ],
+     [
+      "The axe handle broke.",
+      "plausible"
+     ],
+     [
+      "A branch knocked it from his hands.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "The text says the Woodman was tired, so his strokes were not sure, and then the axe slipped.",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "The late hour overlaps with his all-day tiredness; use distinct causes and cite the causal chain."
+  },
+  "andersens-fairy-tales-t3-002-r2-q2": {
+   "match": {
+    "prompt": "Why did the hare have to go around the tree in the third winter?",
+    "answer": "The tree had grown so large"
+   },
+   "set": {
+    "prompt": "Why did the hare have to go around the tree in the third winter?",
+    "answer": "The tree had grown so large",
+    "lures": [
+     [
+      "The hare was too tired to jump",
+      "plausible"
+     ],
+     [
+      "Snow completely covered the tree",
+      "plausible"
+     ],
+     [
+      "The hare decided to rest instead",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "The text directly states the tree was so large that the hare was obliged to go around it.",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "The tree blocking the path is also a defensible reason; replace it with a different event."
+  },
+  "winnie-the-pooh-t3-001-r2-q3": {
+   "match": {
+    "prompt": "Why does Pooh sit down during his walk?",
+    "answer": "The funny feeling made him feel hungry"
+   },
+   "set": {
+    "prompt": "Why does Pooh sit down during his walk?",
+    "answer": "He was getting hungry.",
+    "lures": [
+     [
+      "He had finished his long walk",
+      "not-in-text"
+     ],
+     [
+      "He was too warm to keep going",
+      "close"
+     ],
+     [
+      "Piglet told him to stop there",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s10",
+     "s11",
+     "s13",
+     "s14",
+     "s15"
+    ],
+    "kind": "inferred",
+    "explain": "Pooh feels a funny feeling that means hunger, which causes him to sit down and eat his honey.",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "The funny feeling is hunger rather than its cause; state the inference accurately. Remapped evidence after repairing the passage text."
+  },
+  "andersens-fairy-tales-t3-003-r3-q2": {
+   "match": {
+    "prompt": "In sentence s2, who is \"he\" in \"he thought to himself\"?",
+    "answer": "The Fir Tree"
+   },
+   "set": {
+    "prompt": "Who is \"he\" in \"he thought to himself\"?",
+    "answer": "The Fir Tree",
+    "lures": [
+     [
+      "The little man",
+      "other-character"
+     ],
+     [
+      "The children",
+      "other-character"
+     ],
+     [
+      "The birds",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "The Fir Tree is silent and thinks to himself, so “he” is the Fir Tree.",
+    "target": "sentences.who-or-what@T3"
+   },
+   "reason": "Remove the hidden sentence id from the pronoun question."
+  },
+  "heidi-t3-001-r1-q2": {
+   "match": {
+    "prompt": "Why does Fraulein Rottenmeier's anger rise?",
+    "answer": "Heidi wants to go home"
+   },
+   "set": {
+    "prompt": "What plan makes Fraulein Rottenmeier’s anger rise?",
+    "answer": "Heidi plans to go home.",
+    "lures": [
+     [
+      "Heidi plans to visit the market.",
+      "plausible"
+     ],
+     [
+      "Heidi plans to speak to Herr Sesemann.",
+      "plausible"
+     ],
+     [
+      "Heidi plans to go to church.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s10",
+     "s11"
+    ],
+    "kind": "stated",
+    "explain": "Learning that Heidi wants to leave causes her anger to rise.",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "The clothing and broken rule also cause anger; ask which plan sparks the renewed reaction. Remapped evidence after repairing the passage text."
+  },
+  "heidi-t3-001-r2-q3": {
+   "match": {
+    "prompt": "Why does Fraulein Rottenmeier's anger rise?",
+    "answer": "She finds out Heidi wants to run away"
+   },
+   "set": {
+    "prompt": "What does Heidi want to do that makes Fraulein Rottenmeier angry?",
+    "answer": "Go home",
+    "lures": [
+     [
+      "Buy a new dress",
+      "plausible"
+     ],
+     [
+      "Stay in this house",
+      "plausible"
+     ],
+     [
+      "Invite a friend to dinner",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s9",
+     "s11",
+     "s14"
+    ],
+    "kind": "stated",
+    "explain": "Fraulein Rottenmeier’s anger rises when she learns that Heidi wants to go home.",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "Several listed facts can contribute to anger; ask about the specific plan that brings the renewed reaction. Remapped evidence after repairing the passage text."
+  },
+  "blacky-the-crow-t3-002-r2-q1": {
+   "match": {
+    "prompt": "Why did Blacky go to the top of the fence post?",
+    "answer": "To watch for the farmers and see when they left"
+   },
+   "set": {
+    "prompt": "Why did Blacky go to the top of the fence post?",
+    "answer": "To watch until the farmers were busy in the field.",
+    "lures": [
+     [
+      "To rest from flying and get some food",
+      "plausible"
+     ],
+     [
+      "To call the other crows to come join him",
+      "opposite"
+     ],
+     [
+      "To see what was growing in the cornfield",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s3",
+     "s10",
+     "s12",
+     "s14",
+     "s15",
+     "s16"
+    ],
+    "kind": "stated",
+    "explain": "Blacky waits until Farmer Brown and his boy start work in the cornfield. Then he can visit the henyard.",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "Blacky watches the farmers arrive and begin work in the field, not leave it."
+  },
+  "blacky-the-crow-t3-002-r3-q1": {
+   "match": {
+    "prompt": "What did Blacky do right after he spied two people coming down the Long Lane?",
+    "answer": "He gave a little sigh of satisfaction"
+   },
+   "set": {
+    "prompt": "What did Blacky do right after he spied two people coming down the Long Lane?",
+    "answer": "He looked at them sharply, then sighed.",
+    "lures": [
+     [
+      "He flew back into the tall pine-tree",
+      "plausible"
+     ],
+     [
+      "He dropped down onto a fence post",
+      "plausible"
+     ],
+     [
+      "Farmer Brown started working in the field",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s12",
+     "s13"
+    ],
+    "kind": "stated",
+    "explain": "After spotting the two people, Blacky looks at them sharply and then sighs with satisfaction.",
+    "target": "characters.sequence@T3"
+   },
+   "reason": "The first action after spotting them is looking sharply; include it instead of skipping straight to the sigh."
+  },
+  "pinocchio-t3-005-r2-q3": {
+   "match": {
+    "prompt": "Why did Pinocchio grab the knocker with both hands?",
+    "answer": "He lost his patience after waiting so long."
+   },
+   "set": {
+    "prompt": "Why did Pinocchio lose patience?",
+    "answer": "The door stayed shut after hours of waiting.",
+    "lures": [
+     [
+      "The Snail asked him to come back tomorrow.",
+      "plausible"
+     ],
+     [
+      "He could not find the right house.",
+      "plausible"
+     ],
+     [
+      "The door opened before he was ready.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s9",
+     "s10",
+     "s11"
+    ],
+    "kind": "stated",
+    "explain": "Hours pass and the door is still closed. Pinocchio loses patience with the long wait.",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "Waking the whole house is an explicitly stated second reason; ask about the cause of his impatience."
+  },
+  "black-beauty-t3-001-r2-q3": {
+   "match": {
+    "prompt": "Who did the two men push past when they got into the cab?",
+    "answer": "The woman standing by the cab."
+   },
+   "set": {
+    "prompt": "Who does a man push past to get into the cab?",
+    "answer": "The woman standing by the cab.",
+    "lures": [
+     [
+      "Jerry, the cab driver.",
+      "plausible"
+     ],
+     [
+      "A policeman on the street.",
+      "plausible"
+     ],
+     [
+      "A boy carrying a parcel.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "One man pushes past the woman and springs into the cab; the other follows him.",
+    "target": "details.key-details@T3"
+   },
+   "reason": "Another waiting customer can describe the same woman; name a distinct person."
+  },
+  "burgess-bird-book-t3-012-r1-q3": {
+   "match": {
+    "prompt": "Why did the other bird keep trying to lay eggs in Sunshine's nest?",
+    "answer": "She was lazy and didn't build her own"
+   },
+   "set": {
+    "prompt": "What does the new bottom let Sunshine do?",
+    "answer": "Use the nest without moving the other egg.",
+    "lures": [
+     [
+      "Push the other egg out of the nest.",
+      "plausible"
+     ],
+     [
+      "Give the other bird more space for eggs.",
+      "plausible"
+     ],
+     [
+      "Move the nest to another tree.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s22",
+     "s23",
+     "s24"
+    ],
+    "kind": "inferred",
+    "explain": "The egg is too deep to remove. Building a floor over it lets Sunshine keep using the nest while the other egg stays underneath.",
+    "target": "infer.figure-out@T3"
+   },
+   "reason": "Repeated attempts and never building a nest are not established; infer what the new floor lets Sunshine do. Remapped evidence after repairing the passage text."
+  },
+  "burgess-bird-book-t3-008-r1-q1": {
+   "match": {
+    "prompt": "What did Peter promise Mrs. Meadow Lark?",
+    "answer": "Not to tell anyone about her nest"
+   },
+   "set": {
+    "prompt": "What did Peter promise Mrs. Meadow Lark?",
+    "answer": "Not to tell anyone about her nest",
+    "lures": [
+     [
+      "Move the nest away from the fence",
+      "plausible"
+     ],
+     [
+      "Watch for Jimmy Skunk nearby",
+      "plausible"
+     ],
+     [
+      "Help her find a new nest",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s10",
+     "s11",
+     "s12"
+    ],
+    "kind": "stated",
+    "explain": "The text says Peter promised he wouldn't tell a single soul about the nest.",
+    "target": "details.key-details@T3"
+   },
+   "reason": "Keeping the nest safe can describe the purpose of the promise; use a distinct action instead."
+  },
+  "burgess-bird-book-t3-008-r1-q3": {
+   "match": {
+    "prompt": "What did Peter do after Mrs. Meadow Lark asked him to promise?",
+    "answer": "He crossed his heart and promised not to tell"
+   },
+   "set": {
+    "prompt": "What makes Mrs. Meadow Lark feel better?",
+    "answer": "He promises to keep her nest secret.",
+    "lures": [
+     [
+      "Peter helps her build a fence.",
+      "plausible"
+     ],
+     [
+      "Peter offers to move her nest.",
+      "plausible"
+     ],
+     [
+      "Peter brings food for her babies.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s12",
+     "s13"
+    ],
+    "kind": "stated",
+    "explain": "Peter promises to keep the nest secret. Right after that, Mrs. Meadow Lark seems to feel better.",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "The target is cause and effect, but the original only asks for order; ask about the effect of the promise."
+  },
+  "heidi-t3-003-r3-q1": {
+   "match": {
+    "prompt": "In sentence 2, who is 'he' in: \"Very little,\" he replied quietly?",
+    "answer": "The doctor"
+   },
+   "set": {
+    "prompt": "Who is \"he\" in \"he replied quietly\"?",
+    "answer": "The doctor",
+    "lures": [
+     [
+      "Herr Sesemann",
+      "other-character"
+     ],
+     [
+      "Heidi",
+      "other-character"
+     ],
+     [
+      "The child",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "The doctor shrugs his shoulders and then replies quietly.",
+    "target": "sentences.who-or-what@T3"
+   },
+   "reason": "Remove the hidden sentence number from the pronoun question."
+  },
+  "burgess-animal-book-t3-001-r3-q3": {
+   "match": {
+    "prompt": "In \"If there is anything in the way, he can steer himself around it\" (s9), who is \"he\"?",
+    "answer": "Timmy"
+   },
+   "set": {
+    "prompt": "Who is \"he\" in \"he can steer himself around it\"?",
+    "answer": "Timmy",
+    "lures": [
+     [
+      "Jumper",
+      "plausible"
+     ],
+     [
+      "Old Mother Nature",
+      "plausible"
+     ],
+     [
+      "A bird",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s9"
+    ],
+    "kind": "stated",
+    "explain": "Danny is describing Timmy jumping and sailing, so Timmy is the one who can steer around an object.",
+    "target": "sentences.who-or-what@T3"
+   },
+   "reason": "Remove the hidden sentence number and trim the pronoun question."
+  },
+  "wind-in-the-willows-t3-006-r3-q1": {
+   "match": {
+    "prompt": "In sentence 6, who is 'he' in 'he pinned him down'?",
+    "answer": "The Toad"
+   },
+   "set": {
+    "prompt": "Who is \"he\" in \"he pinned him down\"?",
+    "answer": "The Toad",
+    "lures": [
+     [
+      "The driver",
+      "other-character"
+     ],
+     [
+      "The gentlemen",
+      "other-character"
+     ],
+     [
+      "The police",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s6"
+    ],
+    "kind": "inferred",
+    "explain": "Toad is the one who pins the driver down and speeds up, so 'he' means Toad.",
+    "target": "sentences.who-or-what@T3"
+   },
+   "reason": "Remove the hidden sentence number from the pronoun question."
+  },
+  "fifty-famous-people-t3-010-r1-q2": {
+   "match": {
+    "prompt": "What was Cyrus like as a young boy?",
+    "answer": "He did hard work and lived simply"
+   },
+   "set": {
+    "prompt": "What was Cyrus like as a young boy?",
+    "answer": "He knew how to work and lived simply.",
+    "lures": [
+     [
+      "He was spoiled and wanted many gifts",
+      "opposite"
+     ],
+     [
+      "He liked music and liked to dance",
+      "plausible"
+     ],
+     [
+      "He was lazy and did not like work",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s5",
+     "s6",
+     "s7"
+    ],
+    "kind": "inferred",
+    "explain": "The story shows he worked with his hands, ate plain food, slept on a hard bed, and could endure cold and hunger.",
+    "target": "characters.traits-motives@T3"
+   },
+   "reason": "Knowing how to work with his hands does not establish that he did hard labor; preserve the actual description."
+  },
+  "fifty-famous-people-t3-010-r1-q3": {
+   "match": {
+    "prompt": "Why did no guests come to the feast?",
+    "answer": "He did not ask anyone to come"
+   },
+   "set": {
+    "prompt": "What can we tell about the feast?",
+    "answer": "The feast did not go as planned.",
+    "lures": [
+     [
+      "It ended before the guests arrived.",
+      "plausible"
+     ],
+     [
+      "It was held at Cyrus’s own home.",
+      "plausible"
+     ],
+     [
+      "It had no food or music ready.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s13",
+     "s14",
+     "s15",
+     "s16",
+     "s17",
+     "s18",
+     "s19",
+     "s20"
+    ],
+    "kind": "inferred",
+    "explain": "The king prepares food, music, and dancing for guests, but none come. The feast does not go as planned.",
+    "target": "infer.figure-out@T3"
+   },
+   "reason": "The excerpt never explains why guests did not come; infer the mismatch between the prepared feast and its outcome."
+  },
+  "fifty-famous-people-t3-002-r2-q3": {
+   "match": {
+    "prompt": "Why does Henry choose the turnip to write about?",
+    "answer": "Because he saw it and knew what it was"
+   },
+   "set": {
+    "prompt": "Why does Henry choose the turnip to write about?",
+    "answer": "Because he saw it and knew what it was",
+    "lures": [
+     [
+      "The teacher told him to write about it",
+      "plausible"
+     ],
+     [
+      "He wanted to copy a story from his book",
+      "plausible"
+     ],
+     [
+      "Vegetables were his favorite writing subject",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8",
+     "s9",
+     "s10"
+    ],
+    "kind": "inferred",
+    "explain": "Henry sees the turnip, says he knows what it is, then writes about it.",
+    "target": "infer.figure-out@T3"
+   },
+   "reason": "Ease of description is a defensible reason for choosing a familiar object; replace that lure."
+  },
+  "wind-in-the-willows-t3-006-r1-q2": {
+   "match": {
+    "prompt": "Why did Toad start going faster and faster?",
+    "answer": "He was annoyed at being called a washerwoman"
+   },
+   "set": {
+    "prompt": "What annoys Toad while he is driving?",
+    "answer": "The men call him washerwoman and warn him.",
+    "lures": [
+     [
+      "The car suddenly stops moving.",
+      "plausible"
+     ],
+     [
+      "The driver asks him to go faster.",
+      "plausible"
+     ],
+     [
+      "The men refuse to clap for him.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s5"
+    ],
+    "kind": "stated",
+    "explain": "The men call out, \"Be careful, washerwoman!\" The story says this annoys Toad.",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "Toad is already speeding before the warning, so the original reverses cause and order."
+  },
+  "heidi-t3-002-r1-q3": {
+   "match": {
+    "prompt": "Why might the grandfather's invitation be unusual?",
+    "answer": "He doesn't usually dress up this way"
+   },
+   "set": {
+    "prompt": "What does Heidi’s surprise suggest about the fine coat?",
+    "answer": "She is not used to seeing her grandfather wear it.",
+    "lures": [
+     [
+      "She sees him wear it every morning.",
+      "plausible"
+     ],
+     [
+      "She has asked him to give it to her.",
+      "plausible"
+     ],
+     [
+      "She thinks he wore it to work in the hut.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8",
+     "s10",
+     "s11",
+     "s12"
+    ],
+    "kind": "inferred",
+    "explain": "Heidi says she has never seen him look like this before and notices his Sunday coat.",
+    "target": "infer.figure-out@T3"
+   },
+   "reason": "The clothes explain Heidi’s surprise, not why the invitation itself is unusual."
+  },
+  "pinocchio-t3-005-r2-q1": {
+   "match": {
+    "prompt": "According to the text, why was Pinocchio knocking on the door?",
+    "answer": "He had been waiting for the Snail and was cold from the rain."
+   },
+   "set": {
+    "prompt": "How long does Pinocchio say he has been waiting?",
+    "answer": "Two hours",
+    "lures": [
+     [
+      "Half an hour",
+      "plausible"
+     ],
+     [
+      "One hour",
+      "plausible"
+     ],
+     [
+      "Two days",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "stated",
+    "explain": "Pinocchio tells the Snail, \"I have been waiting two hours for you!\"",
+    "target": "details.key-details@T3"
+   },
+   "reason": "Waking the house is another stated reason for knocking; ask a clear detail about his wait instead."
+  },
+  "burgess-bird-book-t3-019-r1-q1": {
+   "match": {
+    "prompt": "What is the main lesson from this conversation?",
+    "answer": "Don't judge folks by how they look or what you hear."
+   },
+   "set": {
+    "prompt": "What is the main lesson from this conversation?",
+    "answer": "Do not judge by looks or sounds alone.",
+    "lures": [
+     [
+      "Birds with beautiful feathers are loved the most.",
+      "plausible"
+     ],
+     [
+      "You can tell what birds are like just by listening.",
+      "opposite"
+     ],
+     [
+      "Mocker can sing better than birds in the South.",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3",
+     "s6",
+     "s16",
+     "s17"
+    ],
+    "kind": "inferred",
+    "explain": "Peter learns that looks alone and a voice alone can mislead him. He wants to both see and hear a bird before being sure.",
+    "target": "central.central-message@T3"
+   },
+   "reason": "The lesson is not to rely on one kind of clue alone, rather than to ignore what one sees or hears."
+  },
+  "fifty-famous-people-t3-007-r1-q3": {
+   "match": {
+    "prompt": "What do Daniel's clothes tell you about his family?",
+    "answer": "They did not have much money"
+   },
+   "set": {
+    "prompt": "What can we tell about how Daniel looks to strangers?",
+    "answer": "He stands out even in plain clothes.",
+    "lures": [
+     [
+      "He looks like someone they know well.",
+      "plausible"
+     ],
+     [
+      "His fine clothes are what they notice.",
+      "plausible"
+     ],
+     [
+      "They pay attention only to his saddle.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s9",
+     "s10",
+     "s11"
+    ],
+    "kind": "inferred",
+    "explain": "Daniel wears plain homemade clothes, but the people notice his eyes and face. His clothes do not stop him from standing out.",
+    "target": "infer.figure-out@T3"
+   },
+   "reason": "Homemade clothes do not reliably establish family wealth, and plain dress is a defensible alternative."
+  },
+  "five-children-and-it-t3-002-r2-q3": {
+   "match": {
+    "prompt": "Why do you think the children yelled at the Vicar's house?",
+    "answer": "To trick and scare the Vicar"
+   },
+   "set": {
+    "prompt": "Why do the children yell even louder?",
+    "answer": "They want someone to notice them.",
+    "lures": [
+     [
+      "They want to hide their voices.",
+      "plausible"
+     ],
+     [
+      "They want to sing a quiet song.",
+      "plausible"
+     ],
+     [
+      "They want the Vicar to go back inside.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s4",
+     "s8"
+    ],
+    "kind": "inferred",
+    "explain": "They watch to see what the Vicar will do, then call louder when he does not respond.",
+    "target": "infer.figure-out@T3"
+   },
+   "reason": "The excerpt does not show a plan to trick the Vicar; infer the wish to be heard from the repeated louder calls. Remapped evidence after repairing the passage text."
+  },
+  "burgess-bird-book-t3-002-q1": {
+   "match": {
+    "prompt": "Read this sentence: \"Then he reached down and tugged at something, and presently out of the ground came a long, wriggling angleworm.\" What does \"presently\" mean here?",
+    "answer": "after a short time"
+   },
+   "set": {
+    "prompt": "What does “presently” mean as Robin pulls out the worm?",
+    "answer": "after a short time",
+    "lures": [
+     [
+      "a long time before",
+      "plausible"
+     ],
+     [
+      "for many days",
+      "plausible"
+     ],
+     [
+      "in a careful way",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s11"
+    ],
+    "kind": "inferred",
+    "explain": "Robin pauses, then pulls out the worm. Presently means after a short time.",
+    "target": "words.context-clues@T3"
+   },
+   "reason": "Shorten the quotation-heavy prompt and remove near-time alternatives to presently."
+  },
+  "andersens-fairy-tales-t3-002-r2-q1": {
+   "match": {
+    "prompt": "What does the little tree want most of all?",
+    "answer": "To grow as tall as the other trees"
+   },
+   "set": {
+    "prompt": "What does the little tree want most?",
+    "answer": "To grow as tall as the other trees",
+    "lures": [
+     [
+      "To stay small forever",
+      "plausible"
+     ],
+     [
+      "To watch the sunbeams",
+      "plausible"
+     ],
+     [
+      "To have the hare jump over it",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "s9"
+    ],
+    "kind": "stated",
+    "explain": "The tree wishes to grow tall and calls growing older and taller the most delightful thing in the world.",
+    "target": "characters.traits-motives@T3"
+   },
+   "reason": "Replace real wishes of the tree that could compete with the key."
+  },
+  "burgess-bird-book-t3-019-r1-q3": {
+   "match": {
+    "prompt": "What did Peter learn during the morning?",
+    "answer": "That you can't judge folks by just their looks."
+   },
+   "set": {
+    "prompt": "Why does Peter want to see and hear birds before naming them?",
+    "answer": "One clue alone can fool him.",
+    "lures": [
+     [
+      "He has forgotten every bird name.",
+      "plausible"
+     ],
+     [
+      "Every bird now looks the same.",
+      "plausible"
+     ],
+     [
+      "He wants the birds to stop singing.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2",
+     "s3",
+     "s6"
+    ],
+    "kind": "inferred",
+    "explain": "Peter has learned that a bird’s looks or sounds alone can lead him to the wrong name.",
+    "target": "infer.figure-out@T3"
+   },
+   "reason": "Ask about the lesson supported by both misleading sights and sounds; remove partly supported lessons."
+  },
+  "burgess-bird-book-t3-003-r2-q2": {
+   "match": {
+    "prompt": "Why can't Peter find the home?",
+    "answer": "It is under the bridge"
+   },
+   "set": {
+    "prompt": "Why can't Peter find the home?",
+    "answer": "It is under the bridge",
+    "lures": [
+     [
+      "Mrs. Phoebe hides it from him",
+      "plausible"
+     ],
+     [
+      "He does not look very hard",
+      "close"
+     ],
+     [
+      "It is in a tall tree",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s7",
+     "s11",
+     "s14"
+    ],
+    "kind": "inferred",
+    "explain": "Peter looks around without spotting a nest, but Dear Me says it is hidden under the bridge Peter is sitting on.",
+    "target": "infer.figure-out@T3"
+   },
+   "reason": "The explanation incorrectly claims that the nest location is unstated."
+  },
+  "wind-in-the-willows-t3-003-r2-q3": {
+   "match": {
+    "prompt": "Why does the Rat think metal caused the cut?",
+    "answer": "Because the cut is very clean"
+   },
+   "set": {
+    "prompt": "Why does the Rat think metal caused the cut?",
+    "answer": "Because the cut is very clean",
+    "lures": [
+     [
+      "Because he saw metal nearby",
+      "plausible"
+     ],
+     [
+      "Because the Mole is clumsy",
+      "other-character"
+     ],
+     [
+      "Because branches break easily",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s8",
+     "s9",
+     "s10"
+    ],
+    "kind": "inferred",
+    "explain": "Rat notices the very clean cut and says it looks as if a sharp metal edge made it.",
+    "target": "infer.figure-out@T3"
+   },
+   "reason": "Describe Rat’s conclusion without claiming that only metal can make a clean cut."
+  },
+  "blacky-the-crow-t3-002-r2-q3": {
+   "match": {
+    "prompt": "Which best describes Blacky based on what he did?",
+    "answer": "Brave and willing to take risks"
+   },
+   "set": {
+    "prompt": "What does Blacky’s plan show about him?",
+    "answer": "He plans carefully before taking a risk.",
+    "lures": [
+     [
+      "He acts without checking for danger.",
+      "plausible"
+     ],
+     [
+      "He only wants to watch corn grow.",
+      "plausible"
+     ],
+     [
+      "He wants the farmers to see him.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s3",
+     "s7",
+     "s16"
+    ],
+    "kind": "inferred",
+    "explain": "Blacky waits until the farmers are busy elsewhere to make his visit safer.",
+    "target": "characters.traits-motives@T3"
+   },
+   "reason": "Fear and caution can coexist with bravery; focus on the care shown in Blacky’s plan."
+  },
+  "blacky-the-crow-t3-002-r2-q2": {
+   "match": {
+    "prompt": "What was Blacky trying to do?",
+    "answer": "Visit the henyard while the farmers were busy"
+   },
+   "set": {
+    "prompt": "What can you tell from Blacky’s plan?",
+    "answer": "He looks for a safer moment to act.",
+    "lures": [
+     [
+      "He wants to help the farmers work.",
+      "plausible"
+     ],
+     [
+      "He plans to invite other crows.",
+      "plausible"
+     ],
+     [
+      "He wants the farmers to catch him.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s3",
+     "s7",
+     "s16"
+    ],
+    "kind": "inferred",
+    "explain": "He waits until the farmers are away from the henyard before going there.",
+    "target": "infer.figure-out@T3"
+   },
+   "reason": "The original inference key was explicitly stated; ask what the planning suggests."
+  },
+  "andersens-fairy-tales-t3-002-r2-q3": {
+   "match": {
+    "prompt": "Why was the little tree not happy about the sunbeams, birds, and clouds?",
+    "answer": "It only cared about growing tall"
+   },
+   "set": {
+    "prompt": "Why was the little tree not happy about the sunbeams, birds, and clouds?",
+    "answer": "It only cared about growing tall",
+    "lures": [
+     [
+      "It wants the sun to stop shining.",
+      "plausible"
+     ],
+     [
+      "It wants to keep its branches bare.",
+      "plausible"
+     ],
+     [
+      "It wants to stay smaller than the hare.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2",
+     "s5"
+    ],
+    "kind": "inferred",
+    "explain": "The tree keeps wishing to grow taller and older, so it pays no attention to the pleasant things around it.",
+    "target": "infer.figure-out@T3"
+   },
+   "reason": "Wanting birds to nest in it is part of the tree’s wish; remove competing supported motives."
+  },
+  "burgess-animal-book-t3-002-r1-q3": {
+   "match": {
+    "prompt": "Why does Danny start for school now?",
+    "answer": "He needs time to watch for danger."
+   },
+   "set": {
+    "prompt": "Why does Danny start for school now?",
+    "answer": "He needs time to watch for danger.",
+    "lures": [
+     [
+      "He wants to arrive before Peter does.",
+      "plausible"
+     ],
+     [
+      "He is afraid the forest gets dark.",
+      "plausible"
+     ],
+     [
+      "He wants to race through the grass.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s7",
+     "s10"
+    ],
+    "kind": "stated",
+    "explain": "Danny says he needs to start early so he has time to watch carefully for dangers.",
+    "target": "argument.reasons@T3"
+   },
+   "reason": "Early school time is also true; replace that potentially defensible reason."
+  },
+  "wonderful-wizard-of-oz-t3-001-q2": {
+   "match": {
+    "prompt": "In sentence 2, what does 'found out' really mean?",
+    "answer": "Caught pretending"
+   },
+   "set": {
+    "prompt": "What does “found out” mean when Oz says he fooled everyone?",
+    "answer": "Caught pretending",
+    "lures": [
+     [
+      "Proved to be honest",
+      "opposite"
+     ],
+     [
+      "Found hiding somewhere",
+      "literal"
+     ],
+     [
+      "Finished a long search",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s2"
+    ],
+    "kind": "inferred",
+    "explain": "Oz says he fooled everyone and feared being discovered, so found out means his trick would be exposed.",
+    "target": "words.non-literal@T3"
+   },
+   "reason": "Remove the sentence-number reference from the child-facing prompt."
+  },
+  "five-children-and-it-t3-001-r1-q2": {
+   "match": {
+    "prompt": "Why does Cyril say they need to hurry?",
+    "answer": "The treasure won't last after sunset"
+   },
+   "drop": true,
+   "reason": "The cut excerpt omits the magical wish and trapping context needed to follow the talk about gold and the Sammyadd; a light edit cannot make it self-contained for this band."
+  },
+  "five-children-and-it-t3-001-r2-q3": {
+   "match": {
+    "prompt": "What does Cyril want to do?",
+    "answer": "Buy things with the gold"
+   },
+   "drop": true,
+   "reason": "The cut excerpt omits the magical wish and trapping context needed to follow the talk about gold and the Sammyadd; a light edit cannot make it self-contained for this band."
+  },
+  "just-so-stories-t3-002-r3-q2": {
+   "match": {
+    "prompt": "What does the paragraph that starts 'I tell you what we'll do' do?",
+    "answer": "It gives a better plan for the picture"
+   },
+   "drop": true,
+   "reason": "The excerpt depends on missing letter drawings (12) and (13), and has omitted dialogue; text-only light edits cannot supply the visual meaning."
+  },
+  "just-so-stories-t3-002-q2": {
+   "match": {
+    "prompt": "In the text, what does 'runs out' most nearly mean?",
+    "answer": "flows out"
+   },
+   "drop": true,
+   "reason": "The excerpt depends on missing letter drawings (12) and (13), and has omitted dialogue; text-only light edits cannot supply the visual meaning."
+  },
+  "mcguffey-fourth-reader-t3-002-q1": {
+   "match": {
+    "prompt": "Read sentence s1. What does the word 'inflection' mean here?",
+    "answer": "A rise or fall of the voice"
+   },
+   "drop": true,
+   "reason": "This elocution exercise depends on damaged pronunciation/inflection notation and is not a coherent comprehension passage for this band."
+  },
+  "mcguffey-fourth-reader-t3-002-r2-q3": {
+   "match": {
+    "prompt": "What is this passage mainly about?",
+    "answer": "How to understand and use rising and falling inflections"
+   },
+   "drop": true,
+   "reason": "This elocution exercise depends on damaged pronunciation/inflection notation and is not a coherent comprehension passage for this band."
+  },
+  "mcguffey-second-reader-t2-001-r2-q2": {
+   "match": {
+    "prompt": "What does Herbert ask Lucy to find?",
+    "answer": "Two sticks about ten inches long"
+   },
+   "set": {
+    "prompt": "What does Herbert ask Lucy to find?",
+    "answer": "Two sticks about ten inches long",
+    "lures": [
+     [
+      "Two orange cups for the peel",
+      "close"
+     ],
+     [
+      "An orange to practice with",
+      "plausible"
+     ],
+     [
+      "The book he was reading",
+      "word-match"
+     ]
+    ],
+    "evidence": [
+     "s9"
+    ],
+    "kind": "stated",
+    "explain": "The text says Herbert asks Lucy to find two sticks about ten inches long.",
+    "target": "details.key-details@T2"
+   },
+   "reason": "Remapped evidence after repairing the passage text."
+  },
+  "fifty-famous-people-t2-012-r2-q3": {
+   "match": {
+    "prompt": "What lesson does this story teach?",
+    "answer": "Being brave is good"
+   },
+   "set": {
+    "prompt": "What lesson does this story teach?",
+    "answer": "Being brave is good",
+    "lures": [
+     [
+      "You should never leave the pathway",
+      "too-narrow"
+     ],
+     [
+      "Wolves are very dangerous animals",
+      "not-in-text"
+     ],
+     [
+      "Mothers always praise children",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s9",
+     "s10",
+     "s11"
+    ],
+    "kind": "inferred",
+    "explain": "His mother praises Gilbert for bravely facing what he thought was danger.",
+    "target": "central.central-message@T2"
+   },
+   "reason": "Remapped evidence after repairing the passage text."
+  },
+  "fifty-famous-stories-retold-t2-003-q2": {
+   "match": {
+    "prompt": "What is the shepherd like?",
+    "answer": "Kind and helpful"
+   },
+   "set": {
+    "prompt": "What is the shepherd like?",
+    "answer": "Kind and helpful",
+    "lures": [
+     [
+      "Mean and rude",
+      "opposite"
+     ],
+     [
+      "Smart but shy",
+      "close"
+     ],
+     [
+      "Rich and powerful",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s6",
+     "s8"
+    ],
+    "kind": "inferred",
+    "explain": "From his warm greeting, kind words to cheer up the master, and offer to help, we learn what the shepherd is like.",
+    "target": "characters.traits-motives@T2"
+   },
+   "reason": "Remapped evidence after repairing the passage text."
+  },
+  "mcguffey-third-reader-t2-002-r1-q1": {
+   "match": {
+    "prompt": "What does John like to do?",
+    "answer": "Make his own toys."
+   },
+   "set": {
+    "prompt": "What does John like to do?",
+    "answer": "Make his own toys.",
+    "lures": [
+     [
+      "Buy toys that other people made",
+      "opposite"
+     ],
+     [
+      "Have the best toys of all",
+      "plausible"
+     ],
+     [
+      "Play with toys at his friend's house",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s1",
+     "s2"
+    ],
+    "kind": "stated",
+    "explain": "The text says John likes to make his own toys.",
+    "target": "characters.traits-motives@T2"
+   },
+   "reason": "Remapped evidence after repairing the passage text."
+  },
+  "mcguffey-first-reader-t2-e002-q1": {
+   "match": {
+    "prompt": "According to the text, what does Fido's \"Bowwow\" mean?",
+    "answer": "Thank you, I will"
+   },
+   "set": {
+    "prompt": "According to the text, what does Fido's \"Bowwow\" mean?",
+    "answer": "Thank you, I will",
+    "lures": [
+     [
+      "Give me your paw",
+      "word-match"
+     ],
+     [
+      "How do you do",
+      "word-match"
+     ],
+     [
+      "No, I will not",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s9"
+    ],
+    "kind": "stated",
+    "explain": "The text says \"Bowwow\" means \"Thank you, I will.\"",
+    "target": "details.key-details@T2"
+   },
+   "reason": "Remapped evidence after repairing the passage text."
+  },
+  "adventures-of-johnny-chuck-t3-001-r2-q2": {
+   "match": {
+    "prompt": "Why did Johnny Chuck start toward the lone elm-tree?",
+    "answer": "He saw another chuck and it made him angry."
+   },
+   "set": {
+    "prompt": "Why did Johnny Chuck start toward the lone elm-tree?",
+    "answer": "He saw another chuck and it made him angry.",
+    "lures": [
+     [
+      "He wanted to explore and see the world.",
+      "word-match"
+     ],
+     [
+      "He thought the other chuck was calling him.",
+      "plausible"
+     ],
+     [
+      "He was still fighting from the day before.",
+      "close"
+     ]
+    ],
+    "evidence": [
+     "s10",
+     "s11",
+     "s13",
+     "s15"
+    ],
+    "kind": "inferred",
+    "explain": "The text shows Johnny saw another chuck, felt great anger, and then rushed toward the tree. Readers must infer this cause-and-effect connection.",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "Remapped evidence after repairing the passage text."
+  },
+  "burgess-bird-book-t3-012-r1-q2": {
+   "match": {
+    "prompt": "Why did Sunshine make a second bottom in his nest?",
+    "answer": "Because he found an egg he couldn't remove"
+   },
+   "set": {
+    "prompt": "Why did Sunshine make a second bottom in his nest?",
+    "answer": "Because he found an egg he couldn't remove",
+    "lures": [
+     [
+      "Because the other bird asked him to",
+      "opposite"
+     ],
+     [
+      "Because he wanted more room in the nest",
+      "close"
+     ],
+     [
+      "Because he was practicing building skills",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s22",
+     "s23"
+    ],
+    "kind": "stated",
+    "explain": "The text says the nest was too deep to remove the egg, so Sunshine made a second bottom instead.",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "Remapped evidence after repairing the passage text."
+  },
+  "burgess-bird-book-t3-018-r1-q2": {
+   "match": {
+    "prompt": "What does Peter think about Brownie's singing?",
+    "answer": "He thinks Brownie is a truly excellent singer"
+   },
+   "set": {
+    "prompt": "What does Peter think about Brownie's singing?",
+    "answer": "He thinks Brownie is a truly excellent singer",
+    "lures": [
+     [
+      "He thinks Brownie sings worse than Mr. Wren",
+      "opposite"
+     ],
+     [
+      "He likes Brownie because Jenny told him to",
+      "not-in-text"
+     ],
+     [
+      "He wishes he could visit Brownie more often",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s13",
+     "s14"
+    ],
+    "kind": "stated",
+    "explain": "Peter says he has a wonderful voice and doesn't know of anybody he enjoys listening to more.",
+    "target": "characters.traits-motives@T3"
+   },
+   "reason": "Remapped evidence after repairing the passage text."
+  },
+  "fifty-famous-people-t3-004-r1-q3": {
+   "match": {
+    "prompt": "Why did Gilbert run to his mother?",
+    "answer": "Because he felt ashamed about what happened."
+   },
+   "set": {
+    "prompt": "Why does Gilbert feel ashamed when he sees the animal?",
+    "answer": "The beast is only a calf.",
+    "lures": [
+     [
+      "The animal has bitten him.",
+      "plausible"
+     ],
+     [
+      "His mother has scolded him.",
+      "plausible"
+     ],
+     [
+      "He has left his dog alone.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s11",
+     "s12",
+     "s13",
+     "s14"
+    ],
+    "kind": "inferred",
+    "explain": "Gilbert thinks he is facing a wolf. Once he sees that it is only a calf, he feels ashamed of his mistake.",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "With the calf reveal restored, ask about the supported cause of shame; running to tell his mother also had a plausible second motive. Remapped evidence after repairing the passage text."
+  },
+  "fifty-famous-people-t3-004-r2-q1": {
+   "match": {
+    "prompt": "What does Gilbert's mother say about Gilbert?",
+    "answer": "He was brave and is her hero"
+   },
+   "set": {
+    "prompt": "What does Gilbert's mother say about Gilbert?",
+    "answer": "He was brave and is her hero",
+    "lures": [
+     [
+      "He was foolish to go into the forest",
+      "not-in-text"
+     ],
+     [
+      "He was afraid the whole time",
+      "opposite"
+     ],
+     [
+      "He was badly hurt by the wolf",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s23",
+     "s24"
+    ],
+    "kind": "stated",
+    "explain": "His mother says 'You were very brave' and 'You are my hero.'",
+    "target": "characters.traits-motives@T3"
+   },
+   "reason": "Remapped evidence after repairing the passage text."
+  },
+  "fifty-famous-people-t3-004-r3-q2": {
+   "match": {
+    "prompt": "What is this story mostly about?",
+    "answer": "A brave boy who hugged a strange animal and then felt ashamed"
+   },
+   "set": {
+    "prompt": "What is this story mostly about?",
+    "answer": "A brave boy who hugged a strange animal and then felt ashamed",
+    "lures": [
+     [
+      "A boy who ran away from a wild wolf and hid",
+      "opposite"
+     ],
+     [
+      "A wolf that knocked a boy to the ground in the woods",
+      "too-narrow"
+     ],
+     [
+      "A mother who scolds her son for being out late",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s4",
+     "s7",
+     "s14",
+     "s23"
+    ],
+    "kind": "inferred",
+    "explain": "Gilbert grabs the animal, discovers it is a calf, and feels ashamed. His mother says he was brave to face what he thought was danger.",
+    "target": "central.main-idea@T3"
+   },
+   "reason": "Remapped evidence after repairing the passage text."
+  },
+  "winnie-the-pooh-t3-001-r3-q2": {
+   "match": {
+    "prompt": "What does the paragraph that begins 'It was a warm day' do?",
+    "answer": "It tells why Pooh stops to eat."
+   },
+   "set": {
+    "prompt": "What does the paragraph that begins 'It was a warm day' do?",
+    "answer": "It tells why Pooh stops to eat.",
+    "lures": [
+     [
+      "It tells how Piglet got a balloon.",
+      "other-character"
+     ],
+     [
+      "It shows Pooh giving Eeyore a balloon.",
+      "plausible"
+     ],
+     [
+      "It explains why Eeyore is sad.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "s10",
+     "s11",
+     "s14"
+    ],
+    "kind": "inferred",
+    "explain": "Pooh feels a funny feeling, and then he says it is later than he thought and eats his honey.",
+    "target": "structure.paragraph-roles@T3"
+   },
+   "reason": "Remapped evidence after repairing the passage text."
+  },
+  "five-children-and-it-t3-002-r1-q2": {
+   "match": {
+    "prompt": "Why did the Vicar's wife scream?",
+    "answer": "She heard a loud yell from outside."
+   },
+   "set": {
+    "prompt": "Why did the Vicar's wife scream?",
+    "answer": "She heard a loud yell from outside.",
+    "lures": [
+     [
+      "She saw a dangerous lunatic in church.",
+      "not-in-text"
+     ],
+     [
+      "She wanted to warn the servants inside.",
+      "plausible"
+     ],
+     [
+      "Her husband made her scream in fear.",
+      "not-in-text"
+     ]
+    ],
+    "evidence": [
+     "s7",
+     "s8"
+    ],
+    "kind": "stated",
+    "explain": "The children yell loudly, and the Vicar’s wife immediately screams in response.",
+    "target": "characters.sequence-cause@T3"
+   },
+   "reason": "Remapped evidence after repairing the passage text."
+  },
+  "five-children-and-it-t3-002-r3-q2": {
+   "match": {
+    "prompt": "In \"he must go immediately and catch it,\" who is \"he\"?",
+    "answer": "Andrew"
+   },
+   "set": {
+    "prompt": "In \"he must go immediately and catch it,\" who is \"he\"?",
+    "answer": "Andrew",
+    "lures": [
+     [
+      "The Vicar",
+      "other-character"
+     ],
+     [
+      "Jessie",
+      "other-character"
+     ],
+     [
+      "The lunatic",
+      "other-character"
+     ]
+    ],
+    "evidence": [
+     "s12",
+     "s13"
+    ],
+    "kind": "inferred",
+    "explain": "The wife says to send Andrew at once, and then says he must go and catch it.",
+    "target": "sentences.who-or-what@T3"
+   },
+   "reason": "Remapped evidence after repairing the passage text."
+  },
+  "five-children-and-it-t3-002-q1": {
+   "match": {
+    "prompt": "In the story, what does the word 'fancied' mean?",
+    "answer": "imagined it"
+   },
+   "set": {
+    "prompt": "In the story, what does the word 'fancied' mean?",
+    "answer": "imagined it",
+    "lures": [
+     [
+      "liked the idea",
+      "plausible"
+     ],
+     [
+      "heard it clearly",
+      "word-match"
+     ],
+     [
+      "was sure it was",
+      "opposite"
+     ]
+    ],
+    "evidence": [
+     "s4"
+    ],
+    "kind": "inferred",
+    "explain": "Cyril thinks the Vicar believes he only imagined hearing something. Here, “fancied” means imagined.",
+    "target": "words.multiple-meaning@T3"
+   },
+   "reason": "Remapped evidence after repairing the passage text."
+  },
+  "pair-keeping-secrets-t3-q1": {
+   "match": {
+    "prompt": "How do the birds keep their secrets?",
+    "answer": "Text A shows walking unseen; Text B shows not telling Peter."
+   },
+   "set": {
+    "prompt": "How do the birds keep their secrets?",
+    "answer": "Text A shows walking unseen; Text B shows not telling Peter.",
+    "lures": [
+     [
+      "Text A shows walking unseen; Text B shows telling Peter quietly.",
+      "half-right"
+     ],
+     [
+      "Text A shows flying away; Text B shows not telling Peter.",
+      "close"
+     ],
+     [
+      "Text A shows flying away; Text B shows telling Peter quietly.",
+      "plausible"
+     ]
+    ],
+    "evidence": [
+     "a-s5",
+     "a-s6",
+     "a-s7",
+     "b-s3",
+     "b-s4",
+     "b-s5"
+    ],
+    "kind": "inferred",
+    "explain": "Text A keeps others from seeing the way to the nest, while Text B keeps Peter from learning a secret he might tell.",
+    "target": "compare.two-texts@T3"
+   },
+   "reason": "Remapped evidence after repairing the passage text."
   }
  }
 }
