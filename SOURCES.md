@@ -330,16 +330,27 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `mcguffey-eclectic-primer-t1-001` | T1 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t1-004` | T1 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXXI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t1-008` | T1 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XLV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-first-reader-t1-001` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON VIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t1-002` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON IX. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t1-003` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-004` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t1-006` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-008` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XVI. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-011` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t1-012` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-014` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-015` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXVI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t1-021` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXXVI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-022` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXXIX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-023` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXXIX. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t1-026` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XLII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t1-028` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XLVII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t1-029` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XLVII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-030` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XLVII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-033` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t1-038` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LXI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `mcguffey-first-reader-t1-039` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LXII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-first-reader-t1-040` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON LXIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
 | `adventures-of-johnny-chuck-t1-001` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | IV. JOHNNY CHUCK FINDS OUT WHO THE SWEET SINGERS ARE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-johnny-chuck-t1-005` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | VII. JOHNNY'S FIRST ADVENTURE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
 | `adventures-of-johnny-chuck-t1-008` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | IX. ANOTHER STRANGE CHUCK | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | modern spelling: any one → anyone |
@@ -356,6 +367,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `adventures-of-peter-cottontail-t1-010` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XIII. REDDY FOX COMES TO LIFE | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-peter-cottontail-t1-011` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XV. JOHNNY CHUCK HELPS PETER | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-peter-cottontail-t1-012` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XVIII. JOHNNY CHUCK PREPARES FOR WINTER | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
+| `adventures-of-peter-cottontail-t1-013` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XIX. PETER RABBIT GETS ANOTHER SURPRISE | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-peter-cottontail-t1-014` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XXII. UNC' BILLY POSSUM EXPLAINS THINGS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-peter-cottontail-t1-016` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XXII. UNC' BILLY POSSUM EXPLAINS THINGS | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
 | `adventures-of-reddy-fox-t1-001` | T1 | *The Adventures of Reddy Fox*, Thornton W. Burgess | II. Granny Shows Reddy a Trick | [Project Gutenberg](https://www.gutenberg.org/ebooks/1825) | none |
@@ -369,9 +381,11 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `aesop-for-children-t1-004` | T1 | *The Aesop for Children*, Aesop | THE LION AND THE ASS | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-007` | T1 | *The Aesop for Children*, Aesop | THE TWO GOATS | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-011` | T1 | *The Aesop for Children*, Aesop | THE MONKEY AND THE CAT | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `aesop-for-children-t1-013` | T1 | *The Aesop for Children*, Aesop | THE FARMER AND THE CRANES | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-014` | T1 | *The Aesop for Children*, Aesop | THE FARMER AND THE CRANES | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-015` | T1 | *The Aesop for Children*, Aesop | THE FARMER AND THE CRANES | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-018` | T1 | *The Aesop for Children*, Aesop | THE CAT AND THE BIRDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
+| `aesop-for-children-t1-021` | T1 | *The Aesop for Children*, Aesop | THE FOX AND THE CRAB | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-022` | T1 | *The Aesop for Children*, Aesop | THE GOATHERD AND THE GOAT | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-025` | T1 | *The Aesop for Children*, Aesop | THE EAGLE AND THE KITE | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
 | `aesop-for-children-t1-027` | T1 | *The Aesop for Children*, Aesop | JUPITER AND THE MONKEY | [Project Gutenberg](https://www.gutenberg.org/ebooks/19994) | none |
@@ -416,6 +430,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fifty-famous-people-t1-012` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | I | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-016` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE MIDNIGHT RIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-023` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | II | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-people-t1-025` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE LANDLORD'S MISTAKE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-026` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | A LESSON IN MANNERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-030` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | OUR FIRST GREAT PAINTER | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
 | `fifty-famous-people-t1-034` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE WHISPERERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
@@ -435,6 +450,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `fifty-famous-stories-retold-t1-047` | T1 | *Fifty Famous Stories Retold*, James Baldwin | THE INCHCAPE ROCK. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | none |
 | `fifty-famous-stories-retold-t1-057` | T1 | *Fifty Famous Stories Retold*, James Baldwin | PICCIOLA. | [Project Gutenberg](https://www.gutenberg.org/ebooks/18442) | rejoined a printed syllable split: with-ered → withered |
 | `mcguffey-third-reader-t1-012` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | THE YOUNG TEACHER. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | none |
+| `mcguffey-third-reader-t1-018` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | LESSON XXV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | none |
 | `mcguffey-third-reader-t1-034` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | WHEN TO SAY NO. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | removed a trailing paragraph number: 4. |
 | `mcguffey-third-reader-t1-038` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | 160 ECLECTIC SERIES. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | removed a trailing paragraph number: 8. |
 | `mcguffey-third-reader-t1-041` | T1 | *McGuffey's Third Eclectic Reader*, William Holmes McGuffey | LESSON LXIV. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14766) | none |
@@ -442,6 +458,7 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `mother-west-winds-children-t1-005` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | REDDY FOX DISOBEYS | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
 | `mother-west-winds-children-t1-006` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | REDDY FOX DISOBEYS | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
 | `mother-west-winds-children-t1-009` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | GRANDFATHER FROG GETS EVEN | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
+| `mother-west-winds-children-t1-011` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | THE DISAPPOINTED BUSH | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
 | `mother-west-winds-children-t1-012` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | THE DISAPPOINTED BUSH | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
 | `mother-west-winds-children-t1-013` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | THE MERRY LITTLE BREEZES HAVE A BUSY DAY | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
 | `mother-west-winds-children-t1-016` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | DANNY MEADOW MOUSE LEARNS TO LAUGH | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
@@ -460,7 +477,37 @@ Passages in the author's own words, cut from the books in `corpus/` by `scripts/
 | `old-mother-west-wind-t1-002` | T1 | *Old Mother West Wind*, Thornton W. Burgess | CHAPTER III HOW REDDY FOX WAS SURPRISED | [Project Gutenberg](https://www.gutenberg.org/ebooks/2557) | none |
 | `old-mother-west-wind-t1-003` | T1 | *Old Mother West Wind*, Thornton W. Burgess | CHAPTER IV WHY JIMMY SKUNK WEARS STRIPES | [Project Gutenberg](https://www.gutenberg.org/ebooks/2557) | none |
 | `old-mother-west-wind-t1-004` | T1 | *Old Mother West Wind*, Thornton W. Burgess | CHAPTER IV WHY JIMMY SKUNK WEARS STRIPES | [Project Gutenberg](https://www.gutenberg.org/ebooks/2557) | none |
+| `old-mother-west-wind-t1-010` | T1 | *Old Mother West Wind*, Thornton W. Burgess | CHAPTER XVI SPOTTY THE TURTLE WINS A RACE | [Project Gutenberg](https://www.gutenberg.org/ebooks/2557) | none |
 | `winnie-the-pooh-t1-002` | T1 | *Winnie-the-Pooh*, A. A. Milne | IN WHICH PIGLET MEETS A HEFFALUMP | [Project Gutenberg](https://www.gutenberg.org/ebooks/67098) | none |
+| `mcguffey-eclectic-primer-t1-topup-44035324fb` | T1 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON L. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
+| `mcguffey-second-reader-t1-topup-121645aee7` | T1 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | PATTY AND THE SQUIRREL. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
+| `mcguffey-second-reader-t1-topup-976d44d7b3` | T1 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | THE GREEDY GIRL. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
+| `adventures-of-johnny-chuck-t1-topup-c65b57f399` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | XIX. JOHNNY CHUCK'S PRIDE | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
+| `adventures-of-johnny-chuck-t1-topup-ab391b47ef` | T1 | *The Adventures of Johnny Chuck*, Thornton W. Burgess | XX. SAMMY JAY UNDERSTANDS | [Project Gutenberg](https://www.gutenberg.org/ebooks/5844) | none |
+| `adventures-of-peter-cottontail-t1-topup-a6ccfbb5be` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | IV. PETER RABBIT FOOLS JIMMY SKUNK | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
+| `adventures-of-peter-cottontail-t1-topup-df327fdcbd` | T1 | *The Adventures of Peter Cottontail*, Thornton W. Burgess | XIII. REDDY FOX COMES TO LIFE | [Project Gutenberg](https://www.gutenberg.org/ebooks/46866) | none |
+| `burgess-animal-book-t1-topup-aa4fca17db` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XII A Lumberman and Engineer | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
+| `fifty-famous-people-t1-topup-d765f34cd2` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | A LESSON IN MANNERS | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `mother-west-winds-children-t1-topup-c08a392fce` | T1 | *Mother West Wind's Children*, Thornton W. Burgess | WHY PETER RABBIT'S EARS ARE LONG | [Project Gutenberg](https://www.gutenberg.org/ebooks/20877) | none |
+| `old-mother-west-wind-t1-topup-af93ba2a74` | T1 | *Old Mother West Wind*, Thornton W. Burgess | CHAPTER III HOW REDDY FOX WAS SURPRISED | [Project Gutenberg](https://www.gutenberg.org/ebooks/2557) | none |
+| `tom-sawyer-t1-topup-08a7f6fa8a` | T1 | *The Adventures of Tom Sawyer, Complete*, Mark Twain | CHAPTER XXVI | [Project Gutenberg](https://www.gutenberg.org/ebooks/74) | none |
+| `wonderful-wizard-of-oz-t1-topup-d3a4f61eb7` | T1 | *The Wonderful Wizard of Oz*, L. Frank Baum | Chapter I The Cyclone | [Project Gutenberg](https://www.gutenberg.org/ebooks/55) | none |
+| `mcguffey-second-reader-t1-topup-03a55b8f12` | T1 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | A SNOWSTORM. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
+| `mcguffey-first-reader-t1-topup-8cdde0be64` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XLVIII. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `fifty-famous-people-t1-topup-04225e8abb` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE BOY AND THE WOLF | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `burgess-bird-book-t1-topup-2baf63fb62` | T1 | *The Burgess Bird Book for Children*, Thornton W. Burgess | THE BURGESS BIRD BOOK FOR CHILDREN | [Project Gutenberg](https://www.gutenberg.org/ebooks/3074) | none |
+| `burgess-animal-book-t1-topup-558c10fd12` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER IX Two Queer Little Haymakers | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
+| `fifty-famous-people-t1-topup-13d55c3ea0` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | WRITING A COMPOSITION | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `fifty-famous-people-t1-topup-c1494fbd93` | T1 | *Fifty Famous People: A Book of Short Stories*, James Baldwin | THE LANDLORD'S MISTAKE | [Project Gutenberg](https://www.gutenberg.org/ebooks/6168) | none |
+| `mcguffey-first-reader-t1-topup-445f3c0f9e` | T1 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XLVI. REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |
+| `mcguffey-second-reader-t1-topup-8a97a82c5d` | T1 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | EVENING AT HOME. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
+| `burgess-animal-book-t1-topup-150fe79a51` | T1 | *The Burgess Animal Book for Children*, Thornton W. Burgess | CHAPTER XL The Mammals of the Sea | [Project Gutenberg](https://www.gutenberg.org/ebooks/2441) | none |
+| `jacob-s-room-t1-topup-5b57437c2c` | T1 | *Jacob's Room*, Virginia Woolf | CHAPTER EIGHT | [Project Gutenberg](https://www.gutenberg.org/ebooks/5670) | modern spelling: any one → anyone |
+| `mcguffey-second-reader-t1-topup-16d69cabfe` | T1 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | FRANK AND THE HOURGLASS. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
+| `mcguffey-second-reader-t1-topup-bcf9d91a52` | T1 | *McGuffey's Second Eclectic Reader*, William Holmes McGuffey | A GOOD OLD MAN. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14668) | none |
+| `anne-of-green-gables-t1-topup-cb10274216` | T1 | *Anne of Green Gables*, L. M. Montgomery | CHAPTER IV. Morning at Green Gables | [Project Gutenberg](https://www.gutenberg.org/ebooks/45) | none |
+| `pinocchio-t1-topup-c516cc3116` | T1 | *The Adventures of Pinocchio*, Carlo Collodi | CHAPTER 12 | [Project Gutenberg](https://www.gutenberg.org/ebooks/500) | none |
+| `dramatic-reader-for-lower-grades-t1-topup-55d0e82600` | T1 | *Dramatic Reader for Lower Grades*, Florence Holbrook | PERSONS IN THE PLAY--GOLDILOCKS, THE DOLLIE, FATHER BEAR, MOTHER BEAR, BABY BEAR | [Project Gutenberg](https://www.gutenberg.org/ebooks/27764) | none |
 | `mcguffey-eclectic-primer-t2-002` | T2 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XXXV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-eclectic-primer-t2-003` | T2 | *McGuffey's Eclectic Primer, Revised Edition*, William Holmes McGuffey | LESSON XLV.--REVIEW. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14642) | none |
 | `mcguffey-first-reader-t2-001` | T2 | *McGuffey's First Eclectic Reader, Revised Edition*, William Holmes McGuffey | LESSON XXVI. | [Project Gutenberg](https://www.gutenberg.org/ebooks/14640) | none |

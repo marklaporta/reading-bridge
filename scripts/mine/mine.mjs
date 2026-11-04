@@ -384,6 +384,42 @@ for (const { id, book: slug, text } of topUps) {
 }
 stats.T0.topUps = topUps.length;
 
+// Exact two- or three-sentence T1 selections. Search all contiguous windows,
+// including ones the ordinary non-overlapping cutter skipped, without changing
+// the numbered passages. The normal length, readability and content gates apply.
+const t1TopUps = JSON.parse(fs.readFileSync(path.join(repoDir, 'scripts/mine/t1-topup.json'), 'utf8'));
+for (const { id, book: slug, text } of t1TopUps) {
+  const book = books.find((b) => b.slug === slug);
+  if (!book || !id.startsWith(`${slug}-t1-topup-`)) throw new Error(`Invalid T1 top-up source: ${id}`);
+  if (!cleaned.has(slug)) cleaned.set(slug, clean(fs.readFileSync(path.join(corpusDir, book.file), 'utf8'), book.wordCount < SHORT_DOC_WORDS));
+  let selected;
+  for (const p of cleaned.get(slug)) {
+    const ss = sentencesOf(p.text);
+    for (let i = 0; i < ss.length; i++) for (const n of [2, 3]) {
+      const window = ss.slice(i, i + n);
+      if (window.length === n && window.join(' ') === text) selected = { ...p, sentences: window };
+    }
+  }
+  if (!selected) throw new Error(`T1 top-up is not 2-3 whole consecutive corpus sentences: ${id}`);
+  const r = readability(selected.sentences);
+  const why = reject('T1', slug, selected.sentences, selected.chapter);
+  if (why || r.words < PLAN.T1.min || r.words > PLAN.T1.max) throw new Error(`T1 top-up ${id}: ${why ?? 'length outside band'}`);
+  if (byBand.T1.some((p) => p.id === id || p.paragraphs.flat().join(' ') === text)) throw new Error(`Duplicate T1 top-up: ${id}`);
+  byBand.T1.push({
+    id, band: 'T1', book: slug, title: book.title, author: book.author, gutenbergId: book.gutenbergId,
+    sourceUrl: `https://www.gutenberg.org/ebooks/${book.gutenbergId}`, bookBand: book.band, chapter: selected.chapter || undefined,
+    paragraphs: [selected.sentences], ...r, edits: selected.edits,
+    screen: { keyword: 'pass', model: 'pending' }, affordances: 'pending', topUp: true,
+  });
+  const s = stats.T1.books[slug] ??= { candidates: 0, passed: 0, kept: 0 };
+  s.candidates++;
+  s.passed++;
+  s.kept++;
+  stats.T1.candidates++;
+  stats.T1.kept++;
+}
+stats.T1.topUps = t1TopUps.length;
+
 for (const [slug, x] of Object.entries(EXTRA)) {
   const book = books.find((b) => b.slug === slug);
   const raw = fs.readFileSync(path.join(corpusDir, book.file), 'utf8').replace(/\r/g, '').split(/\n\s*\n/).map((b) => b.split('\n').map((l) => l.trim()).join(' ').replace(/\s+/g, ' ').trim());

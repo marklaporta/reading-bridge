@@ -153,3 +153,46 @@ on work files whose `provenance.task` is `T0 distractor top-up`, then run
 `llm.mjs --ids` with those passage ids to obtain the independent reviewer and
 no-passage outputs. Preserve the writer and previous runs. Recollect and refresh
 coverage and topic tags after that review.
+
+## 8. Thin T1 skills top-up
+
+`t1-topup.json` records 29 additional exact corpus selections. The miner searches
+all contiguous two- and three-sentence windows within a cleaned paragraph, so it
+can recover useful cuts skipped by the ordinary non-overlapping cutter. It keeps
+the normal T1 checks: 15–60 words, at most 16 words per sentence, reading level,
+content screen and stable named ids. It rejects missing, duplicate and out-of-band
+selections. No source wording is paraphrased.
+
+The batch adds 85 questions on 56 passages (27 existing excerpts and 29 new cuts):
+
+| Served real-text skill | Before | After | Added |
+| --- | ---: | ---: | ---: |
+| `sentences.who-or-what@T1` | 18 | 36 | 18 |
+| `characters.sequence@T1` | 20 | 35 | 15 |
+| `words.same-meaning@T1` | 8 | 35 | 27 |
+| `words.word-parts@T1` | 10 | 35 | 25 |
+
+These are runtime counts, excluding templates. The word-parts total includes the
+10 unchanged literature-bank items. The worktree started with 18 who-or-what
+items, one fewer than the 19 reported at the earlier T0 top-up.
+
+Work runs carry `provenance.task: "T1 thin-skill top-up"`. Where a work file already
+existed, the additions are appended to `previous`, preserving the original current
+run, earlier runs and every existing item id. Each added run has at most three
+questions, the collector's limit. All pre-existing bank items and all pre-existing
+passage records are retained unchanged. A full remine can also regenerate older
+excerpts that have since received editorial fixes; review that diff and retain
+those fixes when collecting a targeted top-up.
+
+The review is an **in-session author review, not independent or blind review**.
+Each question records its evidence, explanation, choice-by-choice contextual
+support, and the review limitation. Independent review and no-passage checks were
+not run; no choices or confidence scores from those stages are fabricated. As in
+the T0 top-up, the collector's existing acceptance of absent no-passage results is
+unchanged. Its `blind` and `needsPassage` gate names do not certify independent
+checks for these runs. Vocabulary questions use the existing vocabulary policy.
+
+`tests/t1-topup.test.ts` checks that every addition is actually served on its
+intended skill, that each of the four skills has at least 35 real items, and that
+the new questions use two or three sentences of at most 16 words each. Rebuild
+with `llm.mjs . --collect`, `npm run topics`, and `coverage.mjs .` as above.
