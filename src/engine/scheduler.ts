@@ -18,7 +18,7 @@ import type { Tier } from './tiers';
 import type { LearnerState } from './learner';
 import { estimate, predict } from './model';
 import { pausedNodes, remediationTargets } from './remediation';
-import { bridgePracticeHeld, bridgePractised, DAY, dueReviews, EMBED_FULL, gatesHeld, reachedBand, satisfied, STRONG_WEIGHT, statuses, type Status } from './srs';
+import { bridgePracticeHeld, bridgePractised, DAY, FOUNDATION_MIN_RECORD, dueReviews, EMBED_FULL, gatesHeld, reachedBand, satisfied, STRONG_WEIGHT, statuses, type Status } from './srs';
 
 export type Mode = 'new' | 'review' | 'remediation';
 
@@ -341,6 +341,14 @@ function probeSecondLook(state: LearnerState, item: Item, node: string, now: num
   return predict(rest, item, now);
 }
 
+/** A foundation she has answered enough on to show she is below its bar, and not yet developed. */
+function foundationShort(state: LearnerState, id: string, bank: Bank, now: number) {
+  const bar = NODE[id]?.foundationBar;
+  const r = state.progress[id]?.record ?? [];
+  if (bar === undefined || r.length < FOUNDATION_MIN_RECORD || satisfied(id, state.progress, state.estimates, bank, now)) return false;
+  return r.filter(Boolean).length / r.length < bar;
+}
+
 /** The level node to probe now: at the band above the highest she has reached, if not yet open and not probed today. */
 export function probeNode(state: LearnerState, bank: Bank, now: number): string | undefined {
   const next = reachedBand(state.progress, state.estimates, bank, now) + 1;
@@ -353,6 +361,10 @@ export function probeNode(state: LearnerState, bank: Bank, now: number): string 
   // Placement can test the next band's foundations, but first meet the new demands
   // on short text. Keep earlier-band placement behavior unchanged.
   if (next === 3 && !bridgePractised(state.progress)) return undefined;
+  // A probe places a reader past work she hasn't met, but never past a foundation her own
+  // answers say she hasn't got: one the level node builds on, still developing, with a
+  // record of at least FOUNDATION_MIN_RECORD answers under its bar, comes first.
+  for (const [dep] of embedded(id)) if (foundationShort(state, dep, bank, now)) return undefined;
   if (p?.probedAt !== undefined && now - p.probedAt < DAY) {
     // After a miss, no clock: try again as soon as the evidence since the miss says so,
     // PROBE_RETRY_AFTER more answers with at least RETRY_ACCURACY of them right. A reader
