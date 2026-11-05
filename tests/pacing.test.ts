@@ -95,7 +95,7 @@ describe('the length cap never closes a skill', () => {
     const sorted = firsts.map((f) => (f < 0 ? Infinity : f)).sort((a, b) => a - b);
     expect(sorted[10]).toBeLessThanOrEqual(40);
     expect(firsts.filter((f) => f < 0)).toHaveLength(0);
-  }, 120_000);
+  });
 });
 
 describe('strands keep in step with her reading level', () => {

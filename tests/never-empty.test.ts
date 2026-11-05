@@ -35,7 +35,7 @@ describe('last-resort practice', () => {
       state = r.state;
     }
     expect(repeats).toBeGreaterThan(0);
-  }, 30_000);
+  });
 
   it('uses strict and relaxed unseen work before recently seen practice', () => {
     const item = pool.find((i) => guessRate(i) === 0.25)!;

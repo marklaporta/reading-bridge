@@ -65,5 +65,5 @@ describe('placement probe', () => {
     const firsts = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((s) => runDays(makeLearner(4.5, s * 101), 8, 20).served.findIndex((v) => v.item.band === 'T3'));
     expect(firsts.filter((f) => f >= 0).length).toBeGreaterThanOrEqual(8);
     expect(median(firsts.map((f) => (f < 0 ? Infinity : f + 1)))).toBeLessThanOrEqual(80);
-  }, 120_000);
+  });
 });

@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -35,4 +36,9 @@ function timebackMockLog(): Plugin {
 export default defineConfig({
   plugins: [react(), timebackMockLog()],
   server: { port: 5173, open: true },
+  // Many tests simulate hundreds of questions for many learners: CPU-bound
+  // work whose wall time doubles or triples when the suite (or another one)
+  // loads the machine. A test checks what the engine serves, never how fast,
+  // so one generous limit replaces per-test budgets that flaked under load.
+  test: { testTimeout: 300_000, hookTimeout: 300_000 },
 });

@@ -21,4 +21,4 @@ it('reports the always-right reader climb over 15 days of 40 questions', () => {
   expect(run.served).toHaveLength(600);
   expect(run.served.every((s) => s.correct)).toBe(true);
   expect(Object.values(firstQuestion).every((n) => n > 0)).toBe(true);
-}, 30_000); // A 600-question simulation: slow under a loaded full run.
+});

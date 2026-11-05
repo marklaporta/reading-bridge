@@ -50,7 +50,7 @@ describe('exact word matches come first', () => {
       }
       expect(other / total).toBeLessThanOrEqual(most);
     }
-  }, 120_000);
+  });
 
   it('for readers of every level, the first other question comes only once exact matches are developed at 90%', () => {
     for (const level of [1.5, 2.5, 4.5, 30])

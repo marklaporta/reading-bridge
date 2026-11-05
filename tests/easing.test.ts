@@ -89,4 +89,4 @@ describe(`weak readers, ${SEEDS} learners, eased (B) against no easing (A)`, () 
   it('mean accuracy at least as high as without easing', () => {
     expect(mean(B.map((x) => x.mean))).toBeGreaterThanOrEqual(mean(A.map((x) => x.mean)));
   });
-}, 300_000);
+});
