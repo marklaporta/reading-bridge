@@ -272,7 +272,7 @@ export function applyAnswer(
     } else p.seenComponent++;
     p.lastPracticed = now;
 
-    if (strong && (!practice || !correct)) p.record = [...(p.record ?? []), correct].slice(-FOUNDATION_RECORD);
+    if (strong && !practice) p.record = [...(p.record ?? []), correct].slice(-FOUNDATION_RECORD);
     if (p.status === 'seen' || p.status === 'developing') {
       if (isTarget) p.attemptsTarget++;
       if (correct && strong) {
@@ -311,8 +311,9 @@ export function applyAnswer(
           p.correct = Math.max(0, p.correct - 2);
           p.consecutiveMisses = 0;
           p.probePassed = false;
-          // A foundational skill shows it again from a fresh record before what builds on it goes on.
-          if (foundational(t.node)) p.record = [];
+          // A foundational skill keeps its record, miss included: it is back once her recent
+          // answers meet the bar again. (Wiping it made an 85-90% reader re-earn 20 answers
+          // after every missed review, so she cycled on T0 for weeks.)
           events.lapsed.push(t.node);
           if (prev?.status === 'confirmed') events.lapsedConfirmed!.push(t.node);
         } else if (p.consecutiveMisses >= 2) {
